@@ -1,0 +1,219 @@
+{
+  "n": 4,
+  "phases": {
+    "game_to_skse_fcl": {
+      "min": 8.478,
+      "median": 8.787,
+      "max": 10.669
+    },
+    "skse_fcl_to_post": {
+      "min": 2.456,
+      "median": 2.516,
+      "max": 2.738
+    },
+    "post_to_postpost": {
+      "min": 1.29,
+      "median": 1.3905,
+      "max": 1.407
+    },
+    "postpost_to_input": {
+      "min": 18.353,
+      "median": 19.201,
+      "max": 23.001
+    },
+    "input_to_data": {
+      "min": 32.369,
+      "median": 32.8785,
+      "max": 34.549
+    },
+    "data_to_kid_begin": {
+      "min": 25.34,
+      "median": 26.8475,
+      "max": 31.691
+    },
+    "kid_begin_to_kid_end": {
+      "min": 3.53,
+      "median": 3.9605,
+      "max": 5.254
+    },
+    "kid_end_to_sky_end": {
+      "min": 15.948,
+      "median": 17.353,
+      "max": 21.71
+    },
+    "sky_end_to_menu": {
+      "min": 3.948,
+      "median": 4.3,
+      "max": 5.04
+    }
+  },
+  "detail": {
+    "oar_total": {
+      "min": 12.918,
+      "median": 13.833,
+      "max": 15.679
+    },
+    "sky_spell": {
+      "min": 8.264517,
+      "median": 8.687,
+      "max": 10.120799
+    },
+    "mods": {
+      "min": 4.878,
+      "median": 5.1645,
+      "max": 5.577
+    },
+    "DefaultMale": {
+      "min": 3.131,
+      "median": 3.6145,
+      "max": 3.774
+    },
+    "DefaultFemale": {
+      "min": 4.899,
+      "median": 5.059,
+      "max": 6.328
+    }
+  },
+  "runs": [
+    {
+      "label": "stock1",
+      "mode": "index",
+      "phases": {
+        "game_to_skse_fcl": 10.669,
+        "skse_fcl_to_post": 2.456,
+        "post_to_postpost": 1.29,
+        "postpost_to_input": 23.001,
+        "input_to_data": 32.369,
+        "data_to_kid_begin": 25.34,
+        "kid_begin_to_kid_end": 3.53,
+        "kid_end_to_sky_end": 15.948,
+        "sky_end_to_menu": 4.377
+      },
+      "oar": {
+        "mods": {
+          "parse": 4.727,
+          "total": 4.878
+        },
+        "DefaultMale": {
+          "filtered": 11728,
+          "parse": 2.193,
+          "update": 0.938,
+          "total": 3.131
+        },
+        "DefaultFemale": {
+          "filtered": 12140,
+          "parse": 2.801,
+          "update": 2.107,
+          "total": 4.909
+        }
+      },
+      "oar_total": 12.918,
+      "sky_spell": 8.264517
+    },
+    {
+      "label": "tkl1",
+      "mode": "index",
+      "phases": {
+        "game_to_skse_fcl": 8.478,
+        "skse_fcl_to_post": 2.537,
+        "post_to_postpost": 1.377,
+        "postpost_to_input": 18.353,
+        "input_to_data": 34.549,
+        "data_to_kid_begin": 27.006,
+        "kid_begin_to_kid_end": 3.722,
+        "kid_end_to_sky_end": 16.754,
+        "sky_end_to_menu": 3.948
+      },
+      "oar": {
+        "mods": {
+          "parse": 4.949,
+          "total": 5.145
+        },
+        "DefaultMale": {
+          "filtered": 11728,
+          "parse": 2.551,
+          "update": 1.124,
+          "total": 3.677
+        },
+        "DefaultFemale": {
+          "filtered": 12140,
+          "parse": 2.703,
+          "update": 2.195,
+          "total": 4.899
+        }
+      },
+      "oar_total": 13.721,
+      "sky_spell": 8.409858
+    },
+    {
+      "label": "tkl2",
+      "mode": "index",
+      "phases": {
+        "game_to_skse_fcl": 8.689,
+        "skse_fcl_to_post": 2.738,
+        "post_to_postpost": 1.404,
+        "postpost_to_input": 19.938,
+        "input_to_data": 33.117,
+        "data_to_kid_begin": 26.689,
+        "kid_begin_to_kid_end": 4.199,
+        "kid_end_to_sky_end": 17.952,
+        "sky_end_to_menu": 4.223
+      },
+      "oar": {
+        "mods": {
+          "parse": 5.018,
+          "total": 5.184
+        },
+        "DefaultMale": {
+          "filtered": 11728,
+          "parse": 2.402,
+          "update": 1.15,
+          "total": 3.552
+        },
+        "DefaultFemale": {
+          "filtered": 12140,
+          "parse": 2.979,
+          "update": 2.229,
+          "total": 5.209
+        }
+      },
+      "oar_total": 13.945,
+      "sky_spell": 8.96405
+    },
+    {
+      "label": "stock2",
+      "mode": "index",
+      "phases": {
+        "game_to_skse_fcl": 8.885,
+        "skse_fcl_to_post": 2.495,
+        "post_to_postpost": 1.407,
+        "postpost_to_input": 18.464,
+        "input_to_data": 32.64,
+        "data_to_kid_begin": 31.691,
+        "kid_begin_to_kid_end": 5.254,
+        "kid_end_to_sky_end": 21.71,
+        "sky_end_to_menu": 5.04
+      },
+      "oar": {
+        "mods": {
+          "parse": 5.35,
+          "total": 5.577
+        },
+        "DefaultMale": {
+          "filtered": 11728,
+          "parse": 2.564,
+          "update": 1.209,
+          "total": 3.774
+        },
+        "DefaultFemale": {
+          "filtered": 12140,
+          "parse": 3.567,
+          "update": 2.759,
+          "total": 6.328
+        }
+      },
+      "oar_total": 15.679,
+      "sky_spell": 10.120799
+    }
+  ]
+}

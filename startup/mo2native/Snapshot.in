@@ -1,0 +1,85 @@
+// Generated locally from Mod Organizer 2.5.2 sources. See generate.py.
+#pragma once
+#include "Stamp.h"
+#include <QColor>
+#include <QDateTime>
+#include <QFileInfo>
+#include <QSettings>
+#include <QString>
+#include <QVariant>
+#include <imodinterface.h>
+#include <versioninfo.h>
+#include <algorithm>
+#include <atomic>
+#include <map>
+#include <optional>
+#include <set>
+#include <thread>
+#include <vector>
+
+namespace MoStartup {
+struct Snapshot {
+  Stamp identity;
+  QString m_Path;
+  QString initialGame;
+  QString categoriesString;
+  bool valid = false;
+  bool noTweaks = false;
+  bool useCurrentTime = false;
+  QDateTime nexusModified(const QDateTime& now) const {
+    return useCurrentTime
+        ? QDateTime::fromString(QVariant(now).toString(), Qt::ISODate)
+        : m_NexusLastModified;
+  }
+// @FIELDS@
+
+  void read(const QString& path, const QString& game) {
+    using namespace MOBase;
+    initialGame = game;
+    identity = stamp(path);
+    m_Path = path;
+    m_GameName = game;
+// @READER@
+  }
+
+  bool sameValues(const Snapshot& rhs) const {
+    if (valid != rhs.valid || m_Path != rhs.m_Path ||
+        noTweaks != rhs.noTweaks || categoriesString != rhs.categoriesString)
+      return false;
+    // @COMPARE@
+    return true;
+  }
+};
+
+// No live QSettings or other QObject is retained after the join. No Organizer, Python,
+// plugin callbacks, category singleton or live model is accessed by a reader.
+inline std::vector<Snapshot> readBatch(const std::vector<QString>& paths,
+                                       const QString& game, unsigned threads) {
+  std::vector<Snapshot> records(paths.size());
+  std::atomic_size_t next{0};
+  auto reader = [&] {
+    for (;;) {
+      const auto i = next.fetch_add(1, std::memory_order_relaxed);
+      if (i >= paths.size()) return;
+      try {
+        records[i].read(paths[i], game);
+      } catch (...) {
+        records[i].valid = false;
+      }
+    }
+  };
+  {
+    std::vector<std::jthread> workers;
+    const auto count = std::min<size_t>(std::clamp(threads, 1u, 12u), paths.size());
+    try {
+      workers.reserve(count);
+      for (size_t n = 1; n < count; ++n)
+        workers.emplace_back(reader);
+    } catch (const std::system_error&) {
+      // Any started threads are still joined before the array is returned.
+    }
+    reader();
+  }
+  return records;
+}
+} // namespace MoStartup

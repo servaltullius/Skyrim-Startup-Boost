@@ -1,0 +1,963 @@
+{
+  "profile": "TKL - MUNG ADDON - SPS Test",
+  "plugins": {
+    "AsyncShaderStartup.ini": "7141D0A01FB76C411E7B8DDE484652B1603C2448F6F64B8DEF67B46373ADA820",
+    "AsyncShaderStartup.dll": "25F34394CD92454B740D7B1BE5AA3853399F8DDBBE2FE95B2204FF9E39A2A45A",
+    "FasterSaveAndStartupLoading.ini": "872870A2C2FAAC9A0184DDF24228BA031B7ECA0C4CDA2D6605FE669227ECB160",
+    "FasterSaveAndStartupLoading.dll": "57C0390ACAB4AC67811DD9E4678C4B25AEB66912BDCE56479FFF57EB69BCB767"
+  },
+  "vfs": {
+    "A": {
+      "usvfs_x64.dll": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+      "usvfs_x86.dll": "39A60B09340E10A68E9AE57F68C0715AAF356B72B2F13D0618D9F311CE633060",
+      "usvfs_proxy_x64.exe": "996622D4DEA22E8CD9EA0437B63942BB70D2567FACCC9ED47462ABDD2D929E94",
+      "usvfs_proxy_x86.exe": "7393C8F90C9F492A4E249CB5A5BFBD8EA5AC83AB24435C8C0EB3CC8D2C0EDBA3"
+    },
+    "B": {
+      "usvfs_x64.dll": "0D6734C753372FB5EED30E87703D564663D91AA935545A3A496E316F3A14DDA0",
+      "usvfs_x86.dll": "BAC35E9B5D972AE77EC962F50371E854873E29784D717DF965C6B61F35B31C4E",
+      "usvfs_proxy_x64.exe": "E49D867D5FD5BCD019874803AB0AC9B65E0E1BA66FB2FDD5F7275FF3B615F79B",
+      "usvfs_proxy_x86.exe": "5C3B8D2D9807E4A5ED7F7F197635B97E201D49707C23DA50330E3C6291DA2A86"
+    }
+  },
+  "runs": [
+    {
+      "label": "A1",
+      "variant": "A",
+      "seconds": {
+        "mo_to_game": 14.173,
+        "game_to_input": 28.104,
+        "input_to_data": 27.408,
+        "game_to_data": 55.512,
+        "data_to_menu": 64.641,
+        "game_to_menu": 120.153,
+        "mo_to_menu": 134.327,
+        "menu_to_loading_closed": 0.02,
+        "kid_lookup": 2.66,
+        "kid_distribution": 21.011,
+        "sky_total": 9.967458,
+        "sky_spell_in_total": 7.736786,
+        "oar_reported_sum": 11.646,
+        "pg_main_wait": 0.651,
+        "mo_before_root": 7.406,
+        "root_build": 1.435,
+        "mappings_to_game": 5.32,
+        "game_to_skse_fcl": 8.30718,
+        "skse_fcl_to_postpost": 3.164,
+        "postpost_to_d3d": 7.484,
+        "d3d_to_pbr": 5.922,
+        "pbr_to_init3d": 2.985,
+        "init3d_to_input": 0.242,
+        "d3d_to_input": 9.149,
+        "postpost_to_input": 16.633,
+        "postpost_to_data": 44.041,
+        "mo_to_loading_closed": 134.34659,
+        "source_lists_engine": 1.77,
+        "large_refs_engine": 0.82,
+        "mo_to_ready": 134.34659
+      },
+      "timestamps": {
+        "mo": "2026-12-12T20:30:00.811411+09:00",
+        "game": "2026-12-12T20:30:14.984821+09:00",
+        "skse_fcl": "2026-12-12T20:30:23.292000+09:00",
+        "input": "2026-12-12T20:30:43.089000+09:00",
+        "data": "2026-12-12T20:31:10.497000+09:00",
+        "kid_begin": "2026-12-12T20:31:33.116000+09:00",
+        "kid_end": "2026-12-12T20:31:56.787000+09:00",
+        "sky_end": "2026-12-12T20:32:11.658000+09:00",
+        "menu": "2026-12-12T20:32:15.138000+09:00",
+        "loading_closed": "2026-12-12T20:32:15.158000+09:00"
+      },
+      "common": {
+        "skse_count": 347,
+        "skse_order_sha": "4d99d07cd332bf0913d0439b082c8ea055520ebf336452afc458214a37ce463d",
+        "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+        "kid_rows": 5786,
+        "kid_ini": 356,
+        "load_accel_calls": {
+          "source_lists": 1432963,
+          "large_refs": 153343
+        }
+      },
+      "loaded": 347,
+      "usvfs": "0.5.7.2-pr99-alpha.9",
+      "modules": {
+        "AsyncShaderStartup": null,
+        "FasterSaveAndStartupLoading": null
+      },
+      "load_accel": {
+        "source_lists": {
+          "calls": 1432963,
+          "mismatches": 0,
+          "total_s": 1.86,
+          "engine_s": 1.77
+        },
+        "large_refs": {
+          "calls": 153343,
+          "mismatches": 0,
+          "total_s": 1.95,
+          "engine_s": 0.82
+        }
+      },
+      "kid": {
+        "sha256": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba",
+        "order": {
+          "order_sha256": "40d38eb9016e10291639d0b9d8f5238518eaddde7682e623108c628023c2bf79",
+          "ordinal": {
+            "HighHeel": 1488,
+            "OCF_FeetTypeHeels_Boots": 1489
+          },
+          "totals": {
+            "HighHeel": "499/24607",
+            "OCF_FeetTypeHeels_Boots": "83/24607"
+          }
+        },
+        "removed_vs_first": [],
+        "added_vs_first": [],
+        "previous_matches": [
+          "stock2"
+        ]
+      },
+      "system_cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 7.8,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 15,
+          "mean_busy": 20.4,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 55,
+          "mean_busy": 25.0,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 65,
+          "mean_busy": 31.2,
+          "saturated": 0
+        }
+      },
+      "menu": {
+        "controls": true,
+        "main": true,
+        "message_box": false,
+        "frame": 5574,
+        "poll": "2026-12-12T20:30:49.145000+09:00"
+      }
+    },
+    {
+      "label": "B1",
+      "variant": "B",
+      "seconds": {
+        "mo_to_game": 9.771,
+        "game_to_input": 25.076,
+        "input_to_data": 19.16,
+        "game_to_data": 44.236,
+        "data_to_menu": 63.096,
+        "game_to_menu": 107.332,
+        "mo_to_menu": 117.103,
+        "menu_to_loading_closed": 0.02,
+        "kid_lookup": 2.553,
+        "kid_distribution": 21.196,
+        "sky_total": 9.832257,
+        "sky_spell_in_total": 7.664115,
+        "oar_reported_sum": 12.36,
+        "pg_main_wait": 0.405,
+        "mo_before_root": 7.195,
+        "root_build": 1.623,
+        "mappings_to_game": 0.94,
+        "game_to_skse_fcl": 8.30984,
+        "skse_fcl_to_postpost": 3.195,
+        "postpost_to_d3d": 7.02,
+        "d3d_to_pbr": 3.481,
+        "pbr_to_init3d": 2.791,
+        "init3d_to_input": 0.279,
+        "d3d_to_input": 6.551,
+        "postpost_to_input": 13.571,
+        "postpost_to_data": 32.731,
+        "mo_to_loading_closed": 117.12261,
+        "source_lists_engine": 0.33,
+        "large_refs_engine": 0.04,
+        "mo_to_ready": 117.12261
+      },
+      "timestamps": {
+        "mo": "2026-12-12T20:32:44.866392+09:00",
+        "game": "2026-12-12T20:32:54.637157+09:00",
+        "skse_fcl": "2026-12-12T20:33:02.947000+09:00",
+        "input": "2026-12-12T20:33:19.713000+09:00",
+        "data": "2026-12-12T20:33:38.873000+09:00",
+        "kid_begin": "2026-12-12T20:34:00.330000+09:00",
+        "kid_end": "2026-12-12T20:34:24.080000+09:00",
+        "sky_end": "2026-12-12T20:34:38.471000+09:00",
+        "menu": "2026-12-12T20:34:41.969000+09:00",
+        "loading_closed": "2026-12-12T20:34:41.989000+09:00"
+      },
+      "common": {
+        "skse_count": 347,
+        "skse_order_sha": "4d99d07cd332bf0913d0439b082c8ea055520ebf336452afc458214a37ce463d",
+        "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+        "kid_rows": 5786,
+        "kid_ini": 356,
+        "load_accel_calls": {
+          "source_lists": 1432963,
+          "large_refs": 153343
+        }
+      },
+      "loaded": 349,
+      "usvfs": "0.5.7.2",
+      "modules": {
+        "AsyncShaderStartup": {
+          "pixel": {
+            "queued": 14733,
+            "compiled": 14733,
+            "failed": 0,
+            "syncFallback": 0,
+            "backpressure": 0,
+            "setShaderWaits": 0,
+            "syncQi": 0,
+            "drain_s": 0.005
+          },
+          "driver": {
+            "creates": 24,
+            "reused": 23,
+            "fallback": 0,
+            "loads": 22,
+            "hits": 21,
+            "real": 1,
+            "destroys": 17,
+            "deferred": 17,
+            "mutations": 0,
+            "openRefs": 7,
+            "real_s": 0.111
+          }
+        },
+        "FasterSaveAndStartupLoading": {
+          "summaries": {
+            "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 0.933 s (budget 2048 MiB)",
+            "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+            "DynamicCastCache": "on, hits ~11403264, misses 996172 (hitRate 91.97%), extVtBypass 4, checks 11239, MISMATCHES 0",
+            "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+            "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+            "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240278, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+            "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+            "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+            "BSStringPoolFast": "on, CI 4551770 (hits 3172675, misses 1379095, fb 0), CS 68121 (hits 38147, misses 29974, fb 0), seeded 65536 buckets (2754 entries), releases 129360, missWalks 1, indexed 1310723/1420733 (128.0 MiB), checks 1649, MISMATCHES 0"
+          },
+          "checks": 19170,
+          "mismatches": 0,
+          "mapped": 4290,
+          "dynamic_cast_hit_rate": 91.97,
+          "prefetch_mib": 1108.16,
+          "string_lookups": 4619891
+        }
+      },
+      "load_accel": {
+        "source_lists": {
+          "calls": 1432963,
+          "mismatches": 0,
+          "total_s": 0.42,
+          "engine_s": 0.33
+        },
+        "large_refs": {
+          "calls": 153343,
+          "mismatches": 0,
+          "total_s": 1.17,
+          "engine_s": 0.04
+        }
+      },
+      "kid": {
+        "sha256": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+        "order": {
+          "order_sha256": "9dba91f51798df663d03b440b4be8c4f4adf6d100b98f208e8638b027758baa3",
+          "ordinal": {
+            "HighHeel": 1413,
+            "OCF_FeetTypeHeels_Boots": 1412
+          },
+          "totals": {
+            "OCF_FeetTypeHeels_Boots": "83/24607",
+            "HighHeel": "503/24607"
+          }
+        },
+        "removed_vs_first": [
+          [
+            "Armor",
+            "HighHeel",
+            "499/24607"
+          ]
+        ],
+        "added_vs_first": [
+          [
+            "Armor",
+            "HighHeel",
+            "503/24607"
+          ]
+        ],
+        "previous_matches": [
+          "stock1"
+        ]
+      },
+      "system_cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 17.3,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 10,
+          "mean_busy": 27.4,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 44,
+          "mean_busy": 25.4,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 63,
+          "mean_busy": 31.6,
+          "saturated": 0
+        }
+      },
+      "menu": {
+        "controls": true,
+        "main": true,
+        "message_box": false,
+        "frame": 4998,
+        "poll": "2026-12-12T20:33:23.895000+09:00"
+      }
+    },
+    {
+      "label": "B2",
+      "variant": "B",
+      "seconds": {
+        "mo_to_game": 9.568,
+        "game_to_input": 25.932,
+        "input_to_data": 19.599,
+        "game_to_data": 45.531,
+        "data_to_menu": 62.721,
+        "game_to_menu": 108.252,
+        "mo_to_menu": 117.82,
+        "menu_to_loading_closed": 0.019,
+        "kid_lookup": 2.592,
+        "kid_distribution": 20.938,
+        "sky_total": 9.77039,
+        "sky_spell_in_total": 7.579321,
+        "oar_reported_sum": 11.871,
+        "pg_main_wait": 0.453,
+        "mo_before_root": 6.898,
+        "root_build": 1.79,
+        "mappings_to_game": 0.868,
+        "game_to_skse_fcl": 8.33703,
+        "skse_fcl_to_postpost": 3.112,
+        "postpost_to_d3d": 7.642,
+        "d3d_to_pbr": 3.667,
+        "pbr_to_init3d": 2.932,
+        "init3d_to_input": 0.242,
+        "d3d_to_input": 6.841,
+        "postpost_to_input": 14.483,
+        "postpost_to_data": 34.082,
+        "mo_to_loading_closed": 117.83924,
+        "source_lists_engine": 0.35,
+        "large_refs_engine": 0.04,
+        "mo_to_ready": 117.83924
+      },
+      "timestamps": {
+        "mo": "2026-12-12T20:35:53.392762+09:00",
+        "game": "2026-12-12T20:36:02.960969+09:00",
+        "skse_fcl": "2026-12-12T20:36:11.298000+09:00",
+        "input": "2026-12-12T20:36:28.893000+09:00",
+        "data": "2026-12-12T20:36:48.492000+09:00",
+        "kid_begin": "2026-12-12T20:37:09.908000+09:00",
+        "kid_end": "2026-12-12T20:37:33.438000+09:00",
+        "sky_end": "2026-12-12T20:37:47.749000+09:00",
+        "menu": "2026-12-12T20:37:51.213000+09:00",
+        "loading_closed": "2026-12-12T20:37:51.232000+09:00"
+      },
+      "common": {
+        "skse_count": 347,
+        "skse_order_sha": "4d99d07cd332bf0913d0439b082c8ea055520ebf336452afc458214a37ce463d",
+        "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+        "kid_rows": 5786,
+        "kid_ini": 356,
+        "load_accel_calls": {
+          "source_lists": 1432963,
+          "large_refs": 153343
+        }
+      },
+      "loaded": 349,
+      "usvfs": "0.5.7.2",
+      "modules": {
+        "AsyncShaderStartup": {
+          "pixel": {
+            "queued": 14733,
+            "compiled": 14733,
+            "failed": 0,
+            "syncFallback": 0,
+            "backpressure": 0,
+            "setShaderWaits": 0,
+            "syncQi": 0,
+            "drain_s": 0.005
+          },
+          "driver": {
+            "creates": 24,
+            "reused": 23,
+            "fallback": 0,
+            "loads": 22,
+            "hits": 21,
+            "real": 1,
+            "destroys": 17,
+            "deferred": 17,
+            "mutations": 0,
+            "openRefs": 7,
+            "real_s": 0.124
+          }
+        },
+        "FasterSaveAndStartupLoading": {
+          "summaries": {
+            "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 0.787 s (budget 2048 MiB)",
+            "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+            "DynamicCastCache": "on, hits ~11403264, misses 996172 (hitRate 91.97%), extVtBypass 4, checks 11239, MISMATCHES 0",
+            "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+            "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+            "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240385, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+            "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+            "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+            "BSStringPoolFast": "on, CI 4552374 (hits 3173275, misses 1379099, fb 0), CS 68121 (hits 38148, misses 29973, fb 0), seeded 65536 buckets (2754 entries), releases 129361, missWalks 1, indexed 1310725/1420735 (128.0 MiB), checks 1649, MISMATCHES 0"
+          },
+          "checks": 19170,
+          "mismatches": 0,
+          "mapped": 4290,
+          "dynamic_cast_hit_rate": 91.97,
+          "prefetch_mib": 1108.16,
+          "string_lookups": 4620495
+        }
+      },
+      "load_accel": {
+        "source_lists": {
+          "calls": 1432963,
+          "mismatches": 0,
+          "total_s": 0.45,
+          "engine_s": 0.35
+        },
+        "large_refs": {
+          "calls": 153343,
+          "mismatches": 0,
+          "total_s": 1.21,
+          "engine_s": 0.04
+        }
+      },
+      "kid": {
+        "sha256": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba",
+        "order": {
+          "order_sha256": "e35fc381c49da544c1079f490ae36b8eab587588d63dc6bf53cc57a6ba745eae",
+          "ordinal": {
+            "HighHeel": 1483,
+            "OCF_FeetTypeHeels_Boots": 1484
+          },
+          "totals": {
+            "HighHeel": "499/24607",
+            "OCF_FeetTypeHeels_Boots": "83/24607"
+          }
+        },
+        "removed_vs_first": [],
+        "added_vs_first": [],
+        "previous_matches": [
+          "stock2"
+        ]
+      },
+      "system_cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 15.5,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 9,
+          "mean_busy": 26.7,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 46,
+          "mean_busy": 27.2,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 63,
+          "mean_busy": 29.9,
+          "saturated": 0
+        }
+      },
+      "menu": {
+        "controls": true,
+        "main": true,
+        "message_box": false,
+        "frame": 5042,
+        "poll": "2026-12-12T20:36:33.075000+09:00"
+      }
+    },
+    {
+      "label": "A2",
+      "variant": "A",
+      "seconds": {
+        "mo_to_game": 14.104,
+        "game_to_input": 28.262,
+        "input_to_data": 27.871,
+        "game_to_data": 56.133,
+        "data_to_menu": 64.529,
+        "game_to_menu": 120.662,
+        "mo_to_menu": 134.765,
+        "menu_to_loading_closed": 0.02,
+        "kid_lookup": 2.59,
+        "kid_distribution": 20.94,
+        "sky_total": 10.051311,
+        "sky_spell_in_total": 7.748213,
+        "oar_reported_sum": 11.502,
+        "pg_main_wait": 0.708,
+        "mo_before_root": 7.081,
+        "root_build": 1.577,
+        "mappings_to_game": 5.433,
+        "game_to_skse_fcl": 8.24851,
+        "skse_fcl_to_postpost": 3.122,
+        "postpost_to_d3d": 7.876,
+        "d3d_to_pbr": 5.771,
+        "pbr_to_init3d": 3.008,
+        "init3d_to_input": 0.236,
+        "d3d_to_input": 9.015,
+        "postpost_to_input": 16.891,
+        "postpost_to_data": 44.762,
+        "mo_to_loading_closed": 134.78507,
+        "source_lists_engine": 1.89,
+        "large_refs_engine": 0.84,
+        "mo_to_ready": 134.78507
+      },
+      "timestamps": {
+        "mo": "2026-12-12T20:38:15.785928+09:00",
+        "game": "2026-12-12T20:38:29.889493+09:00",
+        "skse_fcl": "2026-12-12T20:38:38.138000+09:00",
+        "input": "2026-12-12T20:38:58.151000+09:00",
+        "data": "2026-12-12T20:39:26.022000+09:00",
+        "kid_begin": "2026-12-12T20:39:48.488000+09:00",
+        "kid_end": "2026-12-12T20:40:12.019000+09:00",
+        "sky_end": "2026-12-12T20:40:26.990000+09:00",
+        "menu": "2026-12-12T20:40:30.551000+09:00",
+        "loading_closed": "2026-12-12T20:40:30.571000+09:00"
+      },
+      "common": {
+        "skse_count": 347,
+        "skse_order_sha": "4d99d07cd332bf0913d0439b082c8ea055520ebf336452afc458214a37ce463d",
+        "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+        "kid_rows": 5786,
+        "kid_ini": 356,
+        "load_accel_calls": {
+          "source_lists": 1432963,
+          "large_refs": 153343
+        }
+      },
+      "loaded": 347,
+      "usvfs": "0.5.7.2-pr99-alpha.9",
+      "modules": {
+        "AsyncShaderStartup": null,
+        "FasterSaveAndStartupLoading": null
+      },
+      "load_accel": {
+        "source_lists": {
+          "calls": 1432963,
+          "mismatches": 0,
+          "total_s": 1.99,
+          "engine_s": 1.89
+        },
+        "large_refs": {
+          "calls": 153343,
+          "mismatches": 0,
+          "total_s": 1.99,
+          "engine_s": 0.84
+        }
+      },
+      "kid": {
+        "sha256": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+        "order": {
+          "order_sha256": "ca80e910103dc1b1687aaa40aa1d4704bbfac3321fd755eeab430c6940bb64b8",
+          "ordinal": {
+            "HighHeel": 1410,
+            "OCF_FeetTypeHeels_Boots": 1409
+          },
+          "totals": {
+            "OCF_FeetTypeHeels_Boots": "83/24607",
+            "HighHeel": "503/24607"
+          }
+        },
+        "removed_vs_first": [
+          [
+            "Armor",
+            "HighHeel",
+            "499/24607"
+          ]
+        ],
+        "added_vs_first": [
+          [
+            "Armor",
+            "HighHeel",
+            "503/24607"
+          ]
+        ],
+        "previous_matches": [
+          "stock1"
+        ]
+      },
+      "system_cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 15.7,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 14,
+          "mean_busy": 23.8,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 56,
+          "mean_busy": 24.7,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 65,
+          "mean_busy": 31.6,
+          "saturated": 0
+        }
+      },
+      "menu": {
+        "controls": true,
+        "main": true,
+        "message_box": false,
+        "frame": 5599,
+        "poll": "2026-12-12T20:39:04.436000+09:00"
+      }
+    }
+  ],
+  "comparison": {
+    "d3d_to_input": {
+      "original_s": 9.082,
+      "trial_s": 6.696,
+      "saved_s": 2.386,
+      "saved_pct": 26.27,
+      "paired_savings_s": [
+        2.598,
+        2.174
+      ]
+    },
+    "d3d_to_pbr": {
+      "original_s": 5.8465,
+      "trial_s": 3.574,
+      "saved_s": 2.2725,
+      "saved_pct": 38.87,
+      "paired_savings_s": [
+        2.441,
+        2.104
+      ]
+    },
+    "data_to_menu": {
+      "original_s": 64.585,
+      "trial_s": 62.9085,
+      "saved_s": 1.6765,
+      "saved_pct": 2.6,
+      "paired_savings_s": [
+        1.545,
+        1.808
+      ]
+    },
+    "game_to_data": {
+      "original_s": 55.8225,
+      "trial_s": 44.8835,
+      "saved_s": 10.939,
+      "saved_pct": 19.6,
+      "paired_savings_s": [
+        11.276,
+        10.602
+      ]
+    },
+    "game_to_input": {
+      "original_s": 28.183,
+      "trial_s": 25.504,
+      "saved_s": 2.679,
+      "saved_pct": 9.51,
+      "paired_savings_s": [
+        3.028,
+        2.33
+      ]
+    },
+    "game_to_menu": {
+      "original_s": 120.4075,
+      "trial_s": 107.792,
+      "saved_s": 12.6155,
+      "saved_pct": 10.48,
+      "paired_savings_s": [
+        12.821,
+        12.41
+      ]
+    },
+    "game_to_skse_fcl": {
+      "original_s": 8.27784,
+      "trial_s": 8.32343,
+      "saved_s": -0.04559,
+      "saved_pct": -0.55,
+      "paired_savings_s": [
+        -0.0027,
+        -0.0885
+      ]
+    },
+    "init3d_to_input": {
+      "original_s": 0.239,
+      "trial_s": 0.2605,
+      "saved_s": -0.0215,
+      "saved_pct": -9.0,
+      "paired_savings_s": [
+        -0.037,
+        -0.006
+      ]
+    },
+    "input_to_data": {
+      "original_s": 27.6395,
+      "trial_s": 19.3795,
+      "saved_s": 8.26,
+      "saved_pct": 29.88,
+      "paired_savings_s": [
+        8.248,
+        8.272
+      ]
+    },
+    "kid_distribution": {
+      "original_s": 20.9755,
+      "trial_s": 21.067,
+      "saved_s": -0.0915,
+      "saved_pct": -0.44,
+      "paired_savings_s": [
+        -0.185,
+        0.002
+      ]
+    },
+    "kid_lookup": {
+      "original_s": 2.625,
+      "trial_s": 2.5725,
+      "saved_s": 0.0525,
+      "saved_pct": 2.0,
+      "paired_savings_s": [
+        0.107,
+        -0.002
+      ]
+    },
+    "large_refs_engine": {
+      "original_s": 0.83,
+      "trial_s": 0.04,
+      "saved_s": 0.79,
+      "saved_pct": 95.18,
+      "paired_savings_s": [
+        0.78,
+        0.8
+      ]
+    },
+    "mappings_to_game": {
+      "original_s": 5.3765,
+      "trial_s": 0.904,
+      "saved_s": 4.4725,
+      "saved_pct": 83.19,
+      "paired_savings_s": [
+        4.38,
+        4.565
+      ]
+    },
+    "menu_to_loading_closed": {
+      "original_s": 0.02,
+      "trial_s": 0.0195,
+      "saved_s": 0.0005,
+      "saved_pct": 2.5,
+      "paired_savings_s": [
+        0.0,
+        0.001
+      ]
+    },
+    "mo_before_root": {
+      "original_s": 7.2435,
+      "trial_s": 7.0465,
+      "saved_s": 0.197,
+      "saved_pct": 2.72,
+      "paired_savings_s": [
+        0.211,
+        0.183
+      ]
+    },
+    "mo_to_game": {
+      "original_s": 14.1385,
+      "trial_s": 9.6695,
+      "saved_s": 4.469,
+      "saved_pct": 31.61,
+      "paired_savings_s": [
+        4.402,
+        4.536
+      ]
+    },
+    "mo_to_loading_closed": {
+      "original_s": 134.56583,
+      "trial_s": 117.48092,
+      "saved_s": 17.08491,
+      "saved_pct": 12.7,
+      "paired_savings_s": [
+        17.224,
+        16.9458
+      ]
+    },
+    "mo_to_menu": {
+      "original_s": 134.546,
+      "trial_s": 117.4615,
+      "saved_s": 17.0845,
+      "saved_pct": 12.7,
+      "paired_savings_s": [
+        17.224,
+        16.945
+      ]
+    },
+    "mo_to_ready": {
+      "original_s": 134.56583,
+      "trial_s": 117.48092,
+      "saved_s": 17.08491,
+      "saved_pct": 12.7,
+      "paired_savings_s": [
+        17.224,
+        16.9458
+      ]
+    },
+    "oar_reported_sum": {
+      "original_s": 11.574,
+      "trial_s": 12.1155,
+      "saved_s": -0.5415,
+      "saved_pct": -4.68,
+      "paired_savings_s": [
+        -0.714,
+        -0.369
+      ]
+    },
+    "pbr_to_init3d": {
+      "original_s": 2.9965,
+      "trial_s": 2.8615,
+      "saved_s": 0.135,
+      "saved_pct": 4.51,
+      "paired_savings_s": [
+        0.194,
+        0.076
+      ]
+    },
+    "pg_main_wait": {
+      "original_s": 0.6795,
+      "trial_s": 0.429,
+      "saved_s": 0.2505,
+      "saved_pct": 36.87,
+      "paired_savings_s": [
+        0.246,
+        0.255
+      ]
+    },
+    "postpost_to_d3d": {
+      "original_s": 7.68,
+      "trial_s": 7.331,
+      "saved_s": 0.349,
+      "saved_pct": 4.54,
+      "paired_savings_s": [
+        0.464,
+        0.234
+      ]
+    },
+    "postpost_to_data": {
+      "original_s": 44.4015,
+      "trial_s": 33.4065,
+      "saved_s": 10.995,
+      "saved_pct": 24.76,
+      "paired_savings_s": [
+        11.31,
+        10.68
+      ]
+    },
+    "postpost_to_input": {
+      "original_s": 16.762,
+      "trial_s": 14.027,
+      "saved_s": 2.735,
+      "saved_pct": 16.32,
+      "paired_savings_s": [
+        3.062,
+        2.408
+      ]
+    },
+    "root_build": {
+      "original_s": 1.506,
+      "trial_s": 1.7065,
+      "saved_s": -0.2005,
+      "saved_pct": -13.31,
+      "paired_savings_s": [
+        -0.188,
+        -0.213
+      ]
+    },
+    "skse_fcl_to_postpost": {
+      "original_s": 3.143,
+      "trial_s": 3.1535,
+      "saved_s": -0.0105,
+      "saved_pct": -0.33,
+      "paired_savings_s": [
+        -0.031,
+        0.01
+      ]
+    },
+    "sky_spell_in_total": {
+      "original_s": 7.7425,
+      "trial_s": 7.62172,
+      "saved_s": 0.12078,
+      "saved_pct": 1.56,
+      "paired_savings_s": [
+        0.0727,
+        0.1689
+      ]
+    },
+    "sky_total": {
+      "original_s": 10.00938,
+      "trial_s": 9.80132,
+      "saved_s": 0.20806,
+      "saved_pct": 2.08,
+      "paired_savings_s": [
+        0.1352,
+        0.2809
+      ]
+    },
+    "source_lists_engine": {
+      "original_s": 1.83,
+      "trial_s": 0.34,
+      "saved_s": 1.49,
+      "saved_pct": 81.42,
+      "paired_savings_s": [
+        1.44,
+        1.54
+      ]
+    }
+  },
+  "restoration": {
+    "test_files_absent": 6,
+    "control": {
+      "modlist.txt": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+      "plugins.txt": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958",
+      "loadorder.txt": "A8562B37A25B6B341A194B8F0A43710515F1A3597CD460C1B9B3B385A8722BC2",
+      "archives.txt": "52B8DF91FB3E1F38D1EF2B6C9E93F86FECD8C4224A6F83D35671A4ACDA630EA6",
+      "skyrim.ini": "5246448D0A3569B4BD0D9ECD40F8E0C7AE8DC854F184763375249460AC64AA42",
+      "skyrimprefs.ini": "F6BC6A64C39581CA4E8FD71C3F697E8192A5FF396754C11D015637CEA2D293AC",
+      "skyrimcustom.ini": "A29A359BF7801D887AE997F267B04678BFF33436DC342E88C6A9AE9CDFF1EB1F",
+      "ModOrganizer.exe": "442B354A8F34754DA0048654C44D27F51628FEBA54CE46C3187CF58D6C43E622",
+      "SkyrimSE.exe": "C434208894F07F604B852F29B8EDC3A58C4DE63DE783373733E72B2B73F33BE9",
+      "DevBench.dll": "4C8DE5C10A481050CEB04BCB5E5F2F72536FD7CCDC7DFEE3DA596E7E6064A6E7"
+    },
+    "controls_verified": 10,
+    "rootbuilder": true,
+    "running": 0,
+    "lease_released": true,
+    "checked": "2026-12-12T20:40:55.9357332+09:00"
+  }
+}

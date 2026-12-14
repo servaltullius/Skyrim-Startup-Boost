@@ -1,0 +1,17 @@
+# Provide as CMAKE_PROJECT_PGLite_INCLUDE. Switch one translation unit only
+# in this out-of-tree test build. Leave the checkout and offline tools alone.
+function(startup_patterns)
+  if(NOT TARGET PGLite OR NOT IS_ABSOLUTE "${PATTERN_SITE}" OR NOT EXISTS "${PATTERN_SITE}/Plan.cpp")
+    message(FATAL_ERROR "The generated experiment is missing")
+  endif()
+  get_target_property(sources PGLite SOURCES)
+  set(old "${CMAKE_CURRENT_SOURCE_DIR}/src/Plan.cpp")
+  if(NOT old IN_LIST sources)
+    message(FATAL_ERROR "The PGLite build no longer has the expected source")
+  endif()
+  list(REMOVE_ITEM sources "${old}")
+  list(APPEND sources "${PATTERN_SITE}/Plan.cpp")
+  set_property(TARGET PGLite PROPERTY SOURCES "${sources}")
+  target_include_directories(PGLite PRIVATE "${CMAKE_CURRENT_FUNCTION_LIST_DIR}")
+endfunction()
+cmake_language(DEFER CALL startup_patterns)

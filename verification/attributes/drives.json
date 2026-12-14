@@ -1,0 +1,70 @@
+{
+ "B1": {
+  "drive": {
+   "mo_to_game": {
+    "read_mib": 0.85,
+    "write_mib": 2.86,
+    "reads": 33,
+    "writes": 68,
+    "begin_error_sec": 0.251,
+    "end_error_sec": -0.123
+   },
+   "game_to_input": {
+    "read_mib": 370.39,
+    "write_mib": 112.23,
+    "reads": 805,
+    "writes": 207,
+    "begin_error_sec": -0.123,
+    "end_error_sec": -0.187
+   },
+   "input_to_data": {
+    "read_mib": 521.84,
+    "write_mib": 62.61,
+    "reads": 4049,
+    "writes": 119,
+    "begin_error_sec": -0.187,
+    "end_error_sec": -0.143
+   },
+   "data_to_loading_closed": {
+    "read_mib": 178.43,
+    "write_mib": 41.6,
+    "reads": 3874,
+    "writes": 289,
+    "begin_error_sec": -0.143,
+    "end_error_sec": 0.149
+   },
+   "game_to_loading_closed": {
+    "read_mib": 1070.66,
+    "write_mib": 216.44,
+    "reads": 8728,
+    "writes": 615,
+    "begin_error_sec": -0.123,
+    "end_error_sec": 0.149
+   },
+   "mo_to_loading_closed": {
+    "read_mib": 1071.51,
+    "write_mib": 219.3,
+    "reads": 8761,
+    "writes": 683,
+    "begin_error_sec": 0.251,
+    "end_error_sec": 0.149
+   }
+  },
+  "process": {
+   "mo": {
+    "requests": 27759,
+    "read_mib": 454.16,
+    "peak_sampled_rss_mib": 662.59,
+    "cpu_sec": 10.32812,
+    "end_error_sec": 0.651
+   },
+   "game": {
+    "requests": 528135,
+    "read_mib": 7397.54,
+    "peak_sampled_rss_mib": 11939.49,
+    "cpu_sec": 148.40625,
+    "end_error_sec": 0.651
+   }
+  }
+ }
+}

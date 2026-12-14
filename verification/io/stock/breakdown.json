@@ -1,0 +1,282 @@
+{
+  "epoch": "e2-c7194850aabc4ea3",
+  "summary": {
+    "traced": {
+      "count": 1,
+      "window_s": 27.292,
+      "mo_to_menu_s": 122.038,
+      "cache_writer_s": 12.61743,
+      "main_s": 0.0,
+      "other_s": 0.0,
+      "cache_writer_unattributed_s": 14.67457
+    }
+  },
+  "runs": [
+    {
+      "label": "trace4",
+      "seconds": {
+        "mo_to_game": 15.436,
+        "game_to_input": 31.357,
+        "input_to_data": 30.065,
+        "game_to_data": 61.422,
+        "data_to_menu": 45.18,
+        "game_to_menu": 106.602,
+        "mo_to_menu": 122.038,
+        "menu_to_loading_closed": 0.019,
+        "kid_lookup": 2.35,
+        "kid_distribution": 0.987,
+        "sky_total": 10.038407,
+        "sky_spell_in_total": 7.71741,
+        "oar_reported_sum": 11.575,
+        "pg_main_wait": 0.651,
+        "mo_before_root": 7.431,
+        "root_build": 1.851,
+        "mappings_to_game": 6.14
+      },
+      "window": {
+        "wall_s": 27.292,
+        "boundary_offsets_s": [
+          -0.105,
+          -0.133
+        ],
+        "cpu_s": 94.656,
+        "kernel_s": 37.828,
+        "reads": 337231,
+        "read_mib": 1082.87,
+        "top_continuous_thread_s": 26.359,
+        "main_s": 26.359
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 27.3,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 15,
+          "mean_busy": 37.5,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 62,
+          "mean_busy": 32.7,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 45,
+          "mean_busy": 35.7,
+          "saturated": 0
+        }
+      },
+      "measurements": {
+        "first_ns": 8583480100,
+        "tid": 38188,
+        "pre_ms": 7699.1315,
+        "input_to_first_reads": 208420,
+        "input_to_first_bytes": 778619620,
+        "input_events": 8365,
+        "input_calls": 2550687,
+        "after_shader_calls": 2450840,
+        "after_shader_events": 8053,
+        "reader_threads": 4,
+        "lookup_rows": null,
+        "process_sample": {
+          "wall_s": 7.699,
+          "boundary_offsets_s": [
+            -0.105,
+            0.017
+          ],
+          "cpu_s": 32.609,
+          "kernel_s": 13.766,
+          "reads": 166400,
+          "read_mib": 514.15,
+          "top_continuous_thread_s": 7.094,
+          "main_s": 7.094
+        },
+        "read_concentration": {
+          "samples": 605,
+          "max_spacing_ms": 25.91,
+          "sampled_reads": 165432,
+          "sampled_bytes": 516942586,
+          "mean_one_byte_samples": 17,
+          "mean_one_byte_reads": 69032,
+          "mean_one_byte_s": 0.213267,
+          "start_s": 1.188906,
+          "stop_s": 1.615016,
+          "burst_s": 0.42611,
+          "burst_reads": 132454,
+          "burst_bytes": 526624,
+          "mean_bytes_per_call": 3.98,
+          "stream_activity": [
+            {
+              "key": "archive ",
+              "files": 1,
+              "opens": 6,
+              "reads": 17547,
+              "errors": 0,
+              "bytes": 35076,
+              "tiny": 17547,
+              "sum_ms": 2.431,
+              "peak_ms": 0.173
+            },
+            {
+              "key": "compressed .txt",
+              "files": 1,
+              "opens": 1,
+              "reads": 159,
+              "errors": 0,
+              "bytes": 314,
+              "tiny": 159,
+              "sum_ms": 0.1795,
+              "peak_ms": 0.1505
+            }
+          ]
+        },
+        "cell_count": 19890
+      },
+      "families": [
+        {
+          "key": "archive",
+          "files": 3186,
+          "opens": 3214,
+          "reads": 1529937,
+          "errors": 0,
+          "bytes": 9097660,
+          "tiny": 1383229,
+          "sum_ms": 375.6797,
+          "peak_ms": 4.2853
+        },
+        {
+          "key": "compressed",
+          "files": 793,
+          "opens": 805,
+          "reads": 916884,
+          "errors": 0,
+          "bytes": 13882009,
+          "tiny": 850789,
+          "sum_ms": 81.7584,
+          "peak_ms": 9.0511
+        }
+      ],
+      "top_worlds": [
+        {
+          "form_id": "0000003C",
+          "wall_ms": 2904.8278,
+          "cpu_ms": 2890.625,
+          "user_ms": 2656.25,
+          "kernel_ms": 234.375,
+          "cycles": 13581063130,
+          "process_reads": 520,
+          "process_bytes": 58431389,
+          "child_calls": 6370,
+          "cells_before": 6369,
+          "cells_after": 6369,
+          "persistent_groups_before": 4307,
+          "persistent_groups_after": 4307,
+          "large_cells_before": 8519,
+          "large_cells_after": 8554,
+          "large_forms_before": 25752,
+          "large_forms_after": 50807,
+          "filtered_cells_before": 8519,
+          "filtered_cells_after": 8519,
+          "child_ms": 2903.5249,
+          "editor_id": "Tamriel"
+        },
+        {
+          "form_id": "04000800",
+          "wall_ms": 26.6333,
+          "cpu_ms": 31.25,
+          "user_ms": 31.25,
+          "kernel_ms": 0.0,
+          "cycles": 124733770,
+          "process_reads": 7,
+          "process_bytes": 28672,
+          "child_calls": 604,
+          "cells_before": 603,
+          "cells_after": 603,
+          "persistent_groups_before": 334,
+          "persistent_groups_after": 334,
+          "large_cells_before": 674,
+          "large_cells_after": 674,
+          "large_forms_before": 2105,
+          "large_forms_after": 3052,
+          "filtered_cells_before": 674,
+          "filtered_cells_after": 674,
+          "child_ms": 26.426,
+          "editor_id": "DLC2SolstheimWorld"
+        },
+        {
+          "form_id": "1A000D62",
+          "wall_ms": 19.5195,
+          "cpu_ms": 15.625,
+          "user_ms": 15.625,
+          "kernel_ms": 0.0,
+          "cycles": 91085060,
+          "process_reads": 12,
+          "process_bytes": 49152,
+          "child_calls": 448,
+          "cells_before": 447,
+          "cells_after": 447,
+          "persistent_groups_before": 667,
+          "persistent_groups_after": 667,
+          "large_cells_before": 0,
+          "large_cells_after": 441,
+          "large_forms_before": 0,
+          "large_forms_after": 2643,
+          "filtered_cells_before": 0,
+          "filtered_cells_after": 0,
+          "child_ms": 19.3404,
+          "editor_id": "WyrmstoothWorld"
+        },
+        {
+          "form_id": "57646015",
+          "wall_ms": 14.1742,
+          "cpu_ms": 15.625,
+          "user_ms": 15.625,
+          "kernel_ms": 0.0,
+          "cycles": 66617800,
+          "process_reads": 0,
+          "process_bytes": 0,
+          "child_calls": 79,
+          "cells_before": 78,
+          "cells_after": 78,
+          "persistent_groups_before": 31,
+          "persistent_groups_after": 31,
+          "large_cells_before": 0,
+          "large_cells_after": 41,
+          "large_forms_before": 0,
+          "large_forms_after": 1699,
+          "filtered_cells_before": 0,
+          "filtered_cells_after": 0,
+          "child_ms": 14.0796,
+          "editor_id": "ERDPGrimrootHollowWorld01"
+        }
+      ],
+      "trace": "D0B4659144CF6C071ABF575A253C9B3246F80B34B8420CC4878BC54FB029962D",
+      "config": {
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "usvfs_hash": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+        "kid": "1EEEF028D404BC1D0DF93DEEEE2400E8F4A3EDF5E3211DD0F1144D829443CF52",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins_idle": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958",
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "skse": {
+          "count": 347,
+          "digest": "2587e2a408f365b2dfd5ba2882ad9bf82c4662543399215e0070d4b701641350"
+        }
+      },
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 41608,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        }
+      },
+      "kid": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+      "detail_rows": 22039,
+      "log_write_ms": 95.672
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+ "inputs": {
+  "seconds": [
+   5.383781,
+   4.6027833
+  ],
+  "digest": "0CCC079EC457C4AD73966F9AD143C5D2660FBD8FB6F8146EDF84580292114D82",
+  "percent": {
+   "Superseded": 14.1339,
+   "EarlierBytes": 32.3887,
+   "EarlierPayload": 32.5197,
+   "EarlierCompressed": 34.3782
+  }
+ },
+ "traces": [
+  {
+   "tag": "B6",
+   "launcher": {
+    "busiest": 3444,
+    "next": 158,
+    "qt6": 2000,
+    "samples": {
+     "other": 385,
+     "settings": 629,
+     "regex": 224,
+     "iterator": 648,
+     "event_loop": 114
+    },
+    "observed": {
+     "other": [
+      0.567,
+      5.5065
+     ],
+     "settings": [
+      1.7451,
+      4.5182
+     ],
+     "regex": [
+      1.7561,
+      2.8417
+     ],
+     "iterator": [
+      1.8112,
+      5.367
+     ],
+     "event_loop": [
+      3.1999,
+      4.0998
+     ]
+    }
+   },
+   "loader": {
+    "total": 11347,
+    "branch": 6226,
+    "native": 3811,
+    "decompression": 414,
+    "other": 2001,
+    "first_to_last": 6.706841,
+    "dispatch": 3525
+   },
+   "pre": 10093
+  },
+  {
+   "tag": "B7",
+   "launcher": {
+    "busiest": 3809,
+    "next": 561,
+    "qt6": 2171,
+    "samples": {
+     "other": 430,
+     "iterator": 734,
+     "settings": 666,
+     "regex": 223,
+     "event_loop": 118
+    },
+    "observed": {
+     "other": [
+      0.5914,
+      5.523
+     ],
+     "iterator": [
+      0.7823,
+      5.415
+     ],
+     "settings": [
+      0.9104,
+      4.5332
+     ],
+     "regex": [
+      1.054,
+      2.8097
+     ],
+     "event_loop": [
+      3.1542,
+      4.0492
+     ]
+    }
+   },
+   "loader": {
+    "total": 11272,
+    "branch": 6294,
+    "native": 3863,
+    "decompression": 443,
+    "other": 1988,
+    "first_to_last": 6.975529,
+    "dispatch": 3554
+   },
+   "pre": 9752
+  }
+ ],
+ "callback_groups": {
+  "wall_s": 13.482322,
+  "named_group_ms": 3535.831,
+  "all_neighbors_isolated": 0,
+  "selected": [
+   {
+    "plugin": "po3_KeywordItemDistributor.dll",
+    "ms": 1454.066,
+    "clear": 0
+   },
+   {
+    "plugin": "SkyPatcher.dll",
+    "ms": 1060.924,
+    "clear": 0
+   },
+   {
+    "plugin": "po3_SpellPerkItemDistributor.dll",
+    "ms": 284.069,
+    "clear": 0
+   },
+   {
+    "plugin": "DynamicArmorVariants.dll",
+    "ms": 238.878,
+    "clear": 0
+   },
+   {
+    "plugin": "SoundRecordDistributor.dll",
+    "ms": 203.894,
+    "clear": 0
+   },
+   {
+    "plugin": "RaceSwapper.dll",
+    "ms": 177.767,
+    "clear": 1
+   },
+   {
+    "plugin": "InventoryInjector.dll",
+    "ms": 116.233,
+    "clear": 1
+   }
+  ]
+ },
+ "qt_sha": "009C9EC26DCF18236A9213E76C7EA51C51197B943B061387E415D8651EF2EC8A",
+ "prior_to_twenty": 25.41429,
+ "all_other_s": 17.190512
+}

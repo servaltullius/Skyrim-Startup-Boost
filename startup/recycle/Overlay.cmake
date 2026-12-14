@@ -1,0 +1,17 @@
+# Separate build directory. Make the same plan changes as in 59, and wrap
+# just the data and face generation work. The allocator has no shared exports.
+include("${CMAKE_CURRENT_LIST_DIR}/../patterns/Overlay.cmake")
+function(startup_reuse)
+  get_target_property(sources PGLite SOURCES)
+  set(old "${CMAKE_CURRENT_SOURCE_DIR}/src/Runtime.cpp")
+  if(NOT old IN_LIST sources OR NOT EXISTS "${PATTERN_SITE}/Runtime.cpp")
+    message(FATAL_ERROR "Cannot verify the PGLite startup source")
+  endif()
+  list(REMOVE_ITEM sources "${old}")
+  set(pool "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/Scope.cpp")
+  list(APPEND sources "${PATTERN_SITE}/Runtime.cpp" "${pool}")
+  set_source_files_properties("${pool}" PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
+  set_property(TARGET PGLite PROPERTY SOURCES "${sources}")
+  target_include_directories(PGLite PRIVATE "${CMAKE_CURRENT_FUNCTION_LIST_DIR}")
+endfunction()
+cmake_language(DEFER CALL startup_reuse)

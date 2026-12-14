@@ -1,0 +1,174 @@
+diff --git a/src/OpenAnimationReplacer.cpp b/src/OpenAnimationReplacer.cpp
+index b7f745b..4bf4816 100644
+--- a/src/OpenAnimationReplacer.cpp
++++ b/src/OpenAnimationReplacer.cpp
+@@ -602,6 +602,7 @@ void OpenAnimationReplacer::CreateReplacementAnimations([[maybe_unused]] const c
+ 		if (search != _animationPathToSubModsMap.end()) {
+ 			if (!projectData) {
+ 				projectData = GetOrAddReplacerProjectData(a_stringData, a_projectDBData);
++				if (!StartupBatch::reference()) projectData->startupNames.emplace();
+ 			}
+ 
+ 			for (const auto& subMod : search->second) {
+@@ -613,9 +614,24 @@ void OpenAnimationReplacer::CreateReplacementAnimations([[maybe_unused]] const c
+ 
+ 	auto endOfParsingTime = std::chrono::high_resolution_clock::now();
+ 
++	const bool batch = !StartupBatch::reference();
++	const auto lookups = projectData && projectData->startupNames ? projectData->startupNames->queries : 0u;
++	if (projectData) projectData->startupNames.reset();
++
++	std::unordered_map<ReplacerProjectData*, size_t> pending;
+ 	for (auto& subMod : subModsToUpdate) {
+ 		subMod->HandleDeprecatedSettings();
+-		subMod->UpdateAnimations();
++		subMod->UpdateAnimations(batch ? &pending : nullptr);
++	}
++
++	size_t refreshes = 0;
++	for (auto& [project, count] : pending) {
++		refreshes += count;
++		project->ForEach([&](auto* replacements) {
++			replacements->TestInterruptible();
++			replacements->TestReplaceOnEcho();
++			replacements->SortByPriority(count);
++		});
+ 	}
+ 
+ 	auto endOfUpdatingTime = std::chrono::high_resolution_clock::now();
+@@ -627,6 +643,35 @@ void OpenAnimationReplacer::CreateReplacementAnimations([[maybe_unused]] const c
+ 
+ 		InitializeReplacementAnimations(a_stringData);
+ 
++		// No file names in the report. Include order, queue, priority and final flags.
++		auto state = std::uint64_t{14695981039346656037ull};
++		const auto number = [&](std::uint64_t x) { state = (state ^ x) * 1099511628211ull; };
++		const auto text = [&](std::string_view s) {
++			number(s.size());
++			for (unsigned char c : s) number(c);
++		};
++		for (const auto& entry : a_stringData->animationNames) {
++			text(entry.data() ? entry.data() : "");
++		}
++		size_t rows = 0;
++		for (int i = 0; i < numOriginalAnims; ++i) {
++			if (auto* list = projectData->GetAnimationReplacements(static_cast<uint16_t>(i))) {
++				number(i);
++				number(list->IsOriginalInterruptible());
++				number(list->ShouldOriginalReplaceOnEcho());
++				list->ForEachReplacementAnimation([&](auto* anim) {
++					++rows;
++					text(anim->GetAnimPath());
++					number(anim->GetPriority());
++					number(anim->IsDisabled());
++				});
++			}
++		}
++		for (auto id : projectData->animationsToQueue) number(id);
++		logger::info("OARB1 {} {} {} {} {} {} {} {} {} {} {}", batch, a_stringData->name.data(),
++			numOriginalAnims, a_stringData->animationNames.size(), rows, projectData->animationsToQueue.size(),
++			subModsToUpdate.size(), state, lookups, refreshes, pending.size());
++
+ 		if (Settings::bFilterOutDuplicateAnimations) {
+ 			logger::info("Filtered out {} duplicate animations in project {}", projectData->GetFilteredDuplicateCount(), projectData->stringData->name.data());
+ 		}
+diff --git a/src/ReplacerMods.cpp b/src/ReplacerMods.cpp
+index a7578d5..2ee7670 100644
+--- a/src/ReplacerMods.cpp
++++ b/src/ReplacerMods.cpp
+@@ -190,7 +190,7 @@ void SubMod::ResetAnimations()
+ 	}
+ }
+ 
+-void SubMod::UpdateAnimations() const
++void SubMod::UpdateAnimations(std::unordered_map<ReplacerProjectData*, size_t>* pending) const
+ {
+ 	// Update stuff in each anim
+ 	for (const auto& anim : _replacementAnimations) {
+@@ -202,6 +202,13 @@ void SubMod::UpdateAnimations() const
+ 		_parentMod->SortSubMods();
+ 	}
+ 
++	// During initial construction the original-index lists are already complete.
++	// Only their per-project flags and order are shared. UI edits still refresh immediately.
++	if (pending) {
++		ForEachReplacerProject([&](auto* project) { ++(*pending)[project]; });
++		return;
++	}
++
+ 	ForEachReplacerProject([](const auto a_replacerProject) {
+ 		a_replacerProject->ForEach([](auto a_animReplacements) {
+ 			a_animReplacements->TestInterruptible();
+@@ -1344,9 +1351,13 @@ void AnimationReplacements::AddReplacementAnimation(std::unique_ptr<ReplacementA
+ 	_replacements.emplace_back(std::move(a_replacementAnimation));
+ }
+ 
+-void AnimationReplacements::SortByPriority()
++void AnimationReplacements::SortByPriority(size_t repetitions)
+ {
+ 	WriteLocker locker(_lock);
++	if (repetitions > 1) {
++		StartupBatch::refresh(_replacements, repetitions, [](const auto& x) { return x->GetPriority(); });
++		return;
++	}
+ 
+ 	if (!_replacements.empty()) {
+ 		std::ranges::sort(_replacements, [](const auto& a_lhs, const auto& a_rhs) {
+@@ -1446,10 +1457,15 @@ uint16_t ReplacerProjectData::TryAddAnimationToAnimationBundleNames(std::string_
+ 		}
+ 	}
+ 
+-	// Check if the animation is already in the list and return the index if it is
+-	for (uint16_t i = 0; i < stringData->animationNames.size(); i++) {
+-		if (stringData->animationNames[i].data() == a_path) {
+-			return i;
++	// Content hash still wins. The path index lives for one append-only batch.
++	if (startupNames) {
++		if (const auto i = startupNames->find(stringData->animationNames, a_path))
++			return *i;
++	} else {
++		for (uint16_t i = 0; i < stringData->animationNames.size(); i++) {
++			if (stringData->animationNames[i].data() == a_path) {
++				return i;
++			}
+ 		}
+ 	}
+ 
+diff --git a/src/ReplacerMods.h b/src/ReplacerMods.h
+index c38ef68..e7c45ac 100644
+--- a/src/ReplacerMods.h
++++ b/src/ReplacerMods.h
+@@ -4,6 +4,7 @@
+ #include "Havok/Havok.h"
+ #include "Parsing.h"
+ #include "ReplacementAnimation.h"
++#include "StartupBatch.h"
+ 
+ namespace Jobs
+ {
+@@ -39,7 +40,7 @@ public:
+ 	void HandleDeprecatedSettings() const;
+ 
+ 	void ResetAnimations();
+-	void UpdateAnimations() const;
++	void UpdateAnimations(std::unordered_map<ReplacerProjectData*, size_t>* pending = nullptr) const;
+ 	void RestorePresetReferences();
+ 
+ 	Conditions::ConditionSet* GetConditionSet() const { return _conditionSet.get(); }
+@@ -286,7 +287,7 @@ public:
+ 	[[nodiscard]] ReplacementAnimation* EvaluateSynchronizedConditionsAndGetReplacementAnimation(RE::TESObjectREFR* a_sourceRefr, RE::TESObjectREFR* a_targetRefr, RE::hkbClipGenerator* a_clipGenerator) const;
+ 
+ 	void AddReplacementAnimation(std::unique_ptr<ReplacementAnimation>& a_replacementAnimation);
+-	void SortByPriority();
++	void SortByPriority(size_t repetitions = 1);
+ 
+ 	void ForEachReplacementAnimation(const std::function<void(ReplacementAnimation*)>& a_func, bool a_bReverse = false) const;
+ 
+@@ -338,6 +339,7 @@ public:
+ 	RE::hkRefPtr<RE::BShkbHkxDB::ProjectDBData> projectDBData;
+ 
+ 	uint16_t synchronizedClipIDOffset = 0;
++	std::optional<StartupBatch::Names> startupNames;
+ 
+ protected:
+ 	std::unordered_map<std::string, uint16_t> _fileHashToIndexMap;

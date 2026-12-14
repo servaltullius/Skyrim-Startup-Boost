@@ -1,0 +1,146 @@
+{
+  "samples": [
+    {
+      "tag": "B4",
+      "recipients": 292,
+      "all_ms": 13398.205,
+      "loader_cpu_ms": 10546.875,
+      "elapsed_ms": {
+        "OpenAnimationReplacer.dll": 1304.3985,
+        "PGLite.dll": 1914.2904,
+        "po3_KeywordItemDistributor.dll": 1413.3242,
+        "SexLabUtil.dll": 1148.2332,
+        "SkyPatcher.dll": 1073.403,
+        "wheeler.dll": 1496.6525
+      },
+      "callback_sum_ms": 8350.3018,
+      "internal_ms": {
+        "keyword_ini_to_hooks": 73,
+        "keyword_lookup": 260,
+        "keyword_distribution": 703,
+        "oar_parse": 259,
+        "oar_total": 785,
+        "sky_first_last_ini": 6,
+        "sky_finish": 1073.564
+      },
+      "pglite_ms": {
+        "environment": 6177,
+        "environment_wait": 0,
+        "work": 1608,
+        "offline_output": 202,
+        "uses": 365,
+        "plan": 633,
+        "streams": 314,
+        "records": 35,
+        "light_placer": 43,
+        "facegen_paths": 12
+      }
+    },
+    {
+      "tag": "B5",
+      "recipients": 292,
+      "all_ms": 13301.08,
+      "loader_cpu_ms": 10296.875,
+      "elapsed_ms": {
+        "OpenAnimationReplacer.dll": 1285.7132,
+        "PGLite.dll": 1901.8426,
+        "po3_KeywordItemDistributor.dll": 1415.9548,
+        "SexLabUtil.dll": 1186.0812,
+        "SkyPatcher.dll": 1068.059,
+        "wheeler.dll": 1379.6489
+      },
+      "callback_sum_ms": 8237.2997,
+      "internal_ms": {
+        "keyword_ini_to_hooks": 88,
+        "keyword_lookup": 256,
+        "keyword_distribution": 722,
+        "oar_parse": 252,
+        "oar_total": 758,
+        "sky_first_last_ini": 9,
+        "sky_finish": 1067.195
+      },
+      "pglite_ms": {
+        "environment": 6172,
+        "environment_wait": 0,
+        "work": 1597,
+        "offline_output": 193,
+        "uses": 367,
+        "plan": 632,
+        "streams": 308,
+        "records": 37,
+        "light_placer": 44,
+        "facegen_paths": 12
+      }
+    },
+    {
+      "tag": "B8",
+      "recipients": 292,
+      "all_ms": 13231.011,
+      "loader_cpu_ms": 10375.0,
+      "elapsed_ms": {
+        "OpenAnimationReplacer.dll": 1272.8063,
+        "PGLite.dll": 1908.5961,
+        "po3_KeywordItemDistributor.dll": 1399.9771,
+        "SexLabUtil.dll": 1162.9726,
+        "SkyPatcher.dll": 1061.7129,
+        "wheeler.dll": 1375.4245
+      },
+      "callback_sum_ms": 8181.4895,
+      "internal_ms": {
+        "keyword_ini_to_hooks": 81,
+        "keyword_lookup": 255,
+        "keyword_distribution": 710,
+        "oar_parse": 258,
+        "oar_total": 754,
+        "sky_first_last_ini": 6,
+        "sky_finish": 1061.873
+      },
+      "pglite_ms": {
+        "environment": 6054,
+        "environment_wait": 0,
+        "work": 1604,
+        "offline_output": 192,
+        "uses": 366,
+        "plan": 639,
+        "streams": 315,
+        "records": 35,
+        "light_placer": 43,
+        "facegen_paths": 12
+      }
+    }
+  ],
+  "average": {
+    "all_ms": 13310.099,
+    "loader_cpu_ms": 10406.25,
+    "callback_sum_ms": 8256.364,
+    "elapsed_ms": {
+      "OpenAnimationReplacer.dll": 1287.639,
+      "PGLite.dll": 1908.243,
+      "po3_KeywordItemDistributor.dll": 1409.752,
+      "SexLabUtil.dll": 1165.762,
+      "SkyPatcher.dll": 1067.725,
+      "wheeler.dll": 1417.242
+    },
+    "internal_ms": {
+      "keyword_ini_to_hooks": 80.667,
+      "keyword_lookup": 257,
+      "keyword_distribution": 711.667,
+      "oar_parse": 256.333,
+      "oar_total": 765.667,
+      "sky_first_last_ini": 7,
+      "sky_finish": 1067.544
+    },
+    "pglite_ms": {
+      "environment": 6134.333,
+      "environment_wait": 0,
+      "work": 1603,
+      "offline_output": 195.667,
+      "uses": 366,
+      "plan": 634.667,
+      "streams": 312.333,
+      "records": 35.667,
+      "light_placer": 43.333,
+      "facegen_paths": 12
+    }
+  }
+}

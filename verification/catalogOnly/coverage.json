@@ -1,0 +1,2173 @@
+{
+ "runs": {
+  "catalogPartsTrial/B6": {
+   "proof": "parent",
+   "attach_returned": 0.306901,
+   "sections": {
+    "game_start": {
+     "samples": 2199,
+     "walk": 2199,
+     "kernel_pc": 656,
+     "kernel_no_walk": 0,
+     "mapped_pc": 1267,
+     "omitted": 306,
+     "deep": 1725
+    },
+    "plugin_setup": {
+     "samples": 3120,
+     "walk": 3120,
+     "kernel_pc": 1709,
+     "kernel_no_walk": 0,
+     "mapped_pc": 1408,
+     "omitted": 10,
+     "deep": 2536
+    },
+    "before_d3d": {
+     "samples": 1497,
+     "walk": 1497,
+     "kernel_pc": 588,
+     "kernel_no_walk": 0,
+     "mapped_pc": 903,
+     "omitted": 21,
+     "deep": 1204
+    },
+    "graphics": {
+     "samples": 3634,
+     "walk": 3631,
+     "kernel_pc": 2369,
+     "kernel_no_walk": 2,
+     "mapped_pc": 1263,
+     "omitted": 20,
+     "deep": 3288
+    },
+    "input_setup": {
+     "samples": 2632,
+     "walk": 2631,
+     "kernel_pc": 589,
+     "kernel_no_walk": 1,
+     "mapped_pc": 2043,
+     "omitted": 23,
+     "deep": 2582
+    }
+   },
+   "operations": {
+    "game_start": {
+     "heap": {
+      "count": 815,
+      "owners": [
+       [
+        "betterjumpingse.dll",
+        774
+       ],
+       [
+        "accuratepenetration.dll",
+        19
+       ],
+       [
+        "usvfs_x64.dll",
+        10
+       ],
+       [
+        "unresolved",
+        4
+       ],
+       [
+        "dragonbornsbestiary.dll",
+        3
+       ],
+       [
+        "enginefixes.dll",
+        1
+       ],
+       [
+        "animationmotionrevolution.dll",
+        1
+       ],
+       [
+        "boundweaponfix.dll",
+        1
+       ],
+       [
+        "skyrimupscaler.dll",
+        1
+       ],
+       [
+        "dmenu.dll",
+        1
+       ]
+      ]
+     },
+     "unclassified": {
+      "count": 628,
+      "owners": [
+       [
+        "alternateconversationcamera.dll",
+        176
+       ],
+       [
+        "betterjumpingse.dll",
+        143
+       ],
+       [
+        "usvfs_x64.dll",
+        106
+       ],
+       [
+        "skyrimupscaler.dll",
+        73
+       ],
+       [
+        "skyrimse.exe",
+        23
+       ],
+       [
+        "enginefixes.dll",
+        11
+       ],
+       [
+        "tier0_s64.dll",
+        9
+       ],
+       [
+        "accuratepenetration.dll",
+        9
+       ],
+       [
+        "skse64_1_6_1170.dll",
+        7
+       ],
+       [
+        "diskcacheenabler.dll",
+        7
+       ]
+      ]
+     },
+     "files": {
+      "count": 226,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        202
+       ],
+       [
+        "unresolved",
+        17
+       ],
+       [
+        "dragonbornsbestiary.dll",
+        4
+       ],
+       [
+        "communityshaders.dll",
+        2
+       ],
+       [
+        "betterjumpingse.dll",
+        1
+       ]
+      ]
+     },
+     "threads": {
+      "count": 139,
+      "owners": [
+       [
+        "skyrimupscaler.dll",
+        139
+       ]
+      ]
+     },
+     "lock": {
+      "count": 59,
+      "owners": [
+       [
+        "actorlimitfix.dll",
+        15
+       ],
+       [
+        "equipenchantmentfix.dll",
+        14
+       ],
+       [
+        "enginefixes.dll",
+        13
+       ],
+       [
+        "betterjumpingse.dll",
+        13
+       ],
+       [
+        "autosneakbugfix.dll",
+        1
+       ],
+       [
+        "bettercarriagedestinations.dll",
+        1
+       ],
+       [
+        "compareequipmentng.dll",
+        1
+       ],
+       [
+        "dragonbornsbestiary.dll",
+        1
+       ]
+      ]
+     },
+     "close": {
+      "count": 26,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        26
+       ]
+      ]
+     }
+    },
+    "plugin_setup": {
+     "unclassified": {
+      "count": 1232,
+      "owners": [
+       [
+        "po3_lockvariations.dll",
+        335
+       ],
+       [
+        "usvfs_x64.dll",
+        167
+       ],
+       [
+        "skeeheadpartlookupfix.dll",
+        147
+       ],
+       [
+        "skyrimupscaler.dll",
+        127
+       ],
+       [
+        "papyrusutil.dll",
+        36
+       ],
+       [
+        "rememberlockpickangle.dll",
+        29
+       ],
+       [
+        "nativeeditoridfix.dll",
+        26
+       ],
+       [
+        "mrcrashfix.dll",
+        24
+       ],
+       [
+        "dxcore.dll",
+        24
+       ],
+       [
+        "large_sector_fix.dll",
+        22
+       ]
+      ]
+     },
+     "files": {
+      "count": 695,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        674
+       ],
+       [
+        "po3_keyworditemdistributor.dll",
+        4
+       ],
+       [
+        "npcsnamesdistributor.dll",
+        3
+       ],
+       [
+        "simpledualsheath.dll",
+        2
+       ],
+       [
+        "playernamerandomizer.dll",
+        2
+       ],
+       [
+        "mfgfix.dll",
+        1
+       ],
+       [
+        "mrcrashfix.dll",
+        1
+       ],
+       [
+        "obody.dll",
+        1
+       ],
+       [
+        "papyrusutil.dll",
+        1
+       ],
+       [
+        "po3_lightplacer.dll",
+        1
+       ]
+      ]
+     },
+     "heap": {
+      "count": 457,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        93
+       ],
+       [
+        "nativeeditoridfix.dll",
+        81
+       ],
+       [
+        "rememberlockpickangle.dll",
+        76
+       ],
+       [
+        "mrcrashfix.dll",
+        71
+       ],
+       [
+        "papyrusutil.dll",
+        65
+       ],
+       [
+        "po3_keyworditemdistributor.dll",
+        14
+       ],
+       [
+        "po3_spellperkitemdistributor.dll",
+        10
+       ],
+       [
+        "obody.dll",
+        7
+       ],
+       [
+        "playernamerandomizer.dll",
+        6
+       ],
+       [
+        "mcmhelper.dll",
+        5
+       ]
+      ]
+     },
+     "threads": {
+      "count": 456,
+      "owners": [
+       [
+        "skyrimupscaler.dll",
+        356
+       ],
+       [
+        "itemstackingtweaks.dll",
+        69
+       ],
+       [
+        "statusindicatorframework.dll",
+        31
+       ]
+      ]
+     },
+     "lock": {
+      "count": 149,
+      "owners": [
+       [
+        "haseffect.dll",
+        17
+       ],
+       [
+        "nativeeditoridfix.dll",
+        16
+       ],
+       [
+        "papyrusutil.dll",
+        15
+       ],
+       [
+        "immersiveequipmentdisplays.dll",
+        14
+       ],
+       [
+        "ssedisplaytweaks.dll",
+        13
+       ],
+       [
+        "ssmt_fix.dll",
+        13
+       ],
+       [
+        "mrcrashfix.dll",
+        12
+       ],
+       [
+        "rememberlockpickangle.dll",
+        12
+       ],
+       [
+        "skyrimuncapper.dll",
+        12
+       ],
+       [
+        "simpledualsheath.dll",
+        11
+       ]
+      ]
+     },
+     "close": {
+      "count": 90,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        90
+       ]
+      ]
+     },
+     "wait": {
+      "count": 19,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        19
+       ]
+      ]
+     },
+     "copy": {
+      "count": 11,
+      "owners": [
+       [
+        "skyrimupscaler.dll",
+        9
+       ],
+       [
+        "usvfs_x64.dll",
+        2
+       ]
+      ]
+     },
+     "compare": {
+      "count": 1,
+      "owners": [
+       [
+        "sexlabutil.dll",
+        1
+       ]
+      ]
+     }
+    },
+    "before_d3d": {
+     "unclassified": {
+      "count": 994,
+      "owners": [
+       [
+        "skyrimse.exe",
+        455
+       ],
+       [
+        "fastersaveandstartuploading.dll",
+        241
+       ],
+       [
+        "usvfs_x64.dll",
+        164
+       ],
+       [
+        "crdw.dll",
+        40
+       ],
+       [
+        "enginefixes.dll",
+        37
+       ],
+       [
+        "gameoverlayrenderer64.dll",
+        21
+       ],
+       [
+        "skyrimloadtrace.dll",
+        12
+       ],
+       [
+        "bcryptprimitives.dll",
+        7
+       ],
+       [
+        "actorvaluegenerator.dll",
+        3
+       ],
+       [
+        "skyrimstartupshaders.dll",
+        3
+       ]
+      ]
+     },
+     "files": {
+      "count": 403,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        362
+       ],
+       [
+        "skyrimse.exe",
+        30
+       ],
+       [
+        "skyrimstartupshaders.dll",
+        9
+       ],
+       [
+        "skyrimupscaler.dll",
+        2
+       ]
+      ]
+     },
+     "close": {
+      "count": 37,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        37
+       ]
+      ]
+     },
+     "heap": {
+      "count": 32,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        25
+       ],
+       [
+        "lexiconskse.dll",
+        2
+       ],
+       [
+        "actorvaluegenerator.dll",
+        1
+       ],
+       [
+        "maxsupoise.dll",
+        1
+       ],
+       [
+        "npcsnamesdistributor.dll",
+        1
+       ],
+       [
+        "skyrimstartupshaders.dll",
+        1
+       ],
+       [
+        "enginefixes.dll",
+        1
+       ]
+      ]
+     },
+     "copy": {
+      "count": 5,
+      "owners": [
+       [
+        "skyrimse.exe",
+        3
+       ],
+       [
+        "overlayfix.dll",
+        1
+       ],
+       [
+        "usvfs_x64.dll",
+        1
+       ]
+      ]
+     },
+     "lock": {
+      "count": 4,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        2
+       ],
+       [
+        "actorvaluegenerator.dll",
+        1
+       ],
+       [
+        "steamclient64.dll",
+        1
+       ]
+      ]
+     },
+     "threads": {
+      "count": 1,
+      "owners": [
+       [
+        "gameoverlayrenderer64.dll",
+        1
+       ]
+      ]
+     }
+    },
+    "graphics": {
+     "unclassified": {
+      "count": 1683,
+      "owners": [
+       [
+        "gameoverlayrenderer64.dll",
+        160
+       ],
+       [
+        "d3dcompiler_47.dll",
+        144
+       ],
+       [
+        "bcryptprimitives.dll",
+        143
+       ],
+       [
+        "sksemenuframework.dll",
+        140
+       ],
+       [
+        "nvmemmapstoragex.dll",
+        131
+       ],
+       [
+        "usvfs_x64.dll",
+        107
+       ],
+       [
+        "nvapi64_impl.dll",
+        106
+       ],
+       [
+        "communityshaders.dll",
+        89
+       ],
+       [
+        "d3d12core.dll",
+        81
+       ],
+       [
+        "dxcore.dll",
+        73
+       ]
+      ]
+     },
+     "threads": {
+      "count": 1272,
+      "owners": [
+       [
+        "skyrimupscaler.dll",
+        781
+       ],
+       [
+        "pdperfplugin.dll",
+        491
+       ]
+      ]
+     },
+     "files": {
+      "count": 457,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        392
+       ],
+       [
+        "communityshaders.dll",
+        24
+       ],
+       [
+        "wintrust.dll",
+        12
+       ],
+       [
+        "windowscodecs.dll",
+        10
+       ],
+       [
+        "dmenu.dll",
+        9
+       ],
+       [
+        "simpleime.dll",
+        5
+       ],
+       [
+        "nvcuda64.dll",
+        2
+       ],
+       [
+        "skyrimupscaler.dll",
+        1
+       ],
+       [
+        "sksemenuframework.dll",
+        1
+       ],
+       [
+        "d3dcompiler_47.dll",
+        1
+       ]
+      ]
+     },
+     "heap": {
+      "count": 99,
+      "owners": [
+       [
+        "nvapi64_impl.dll",
+        17
+       ],
+       [
+        "usvfs_x64.dll",
+        17
+       ],
+       [
+        "nvngx_dlssnr.dll",
+        9
+       ],
+       [
+        "nvcuda64.dll",
+        8
+       ],
+       [
+        "communityshaders.dll",
+        6
+       ],
+       [
+        "gameoverlayrenderer64.dll",
+        5
+       ],
+       [
+        "nvwgf2umx.dll",
+        5
+       ],
+       [
+        "ntmarta.dll",
+        4
+       ],
+       [
+        "pdperfplugin.dll",
+        4
+       ],
+       [
+        "nvmemmapstoragex.dll",
+        3
+       ]
+      ]
+     },
+     "close": {
+      "count": 51,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        51
+       ]
+      ]
+     },
+     "lock": {
+      "count": 25,
+      "owners": [
+       [
+        "gameoverlayrenderer64.dll",
+        5
+       ],
+       [
+        "nvcuda64.dll",
+        4
+       ],
+       [
+        "usvfs_x64.dll",
+        3
+       ],
+       [
+        "windowscodecs.dll",
+        3
+       ],
+       [
+        "crypt32.dll",
+        2
+       ],
+       [
+        "communityshaders.dll",
+        2
+       ],
+       [
+        "cfgmgr32.dll",
+        1
+       ],
+       [
+        "skyrimupscaler.dll",
+        1
+       ],
+       [
+        "immersiveequipmentdisplays.dll",
+        1
+       ],
+       [
+        "sksemenuframework.dll",
+        1
+       ]
+      ]
+     },
+     "wait": {
+      "count": 22,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        17
+       ],
+       [
+        "setupapi.dll",
+        3
+       ],
+       [
+        "devobj.dll",
+        2
+       ]
+      ]
+     },
+     "copy": {
+      "count": 3,
+      "owners": [
+       [
+        "crypt32.dll",
+        2
+       ],
+       [
+        "usvfs_x64.dll",
+        1
+       ]
+      ]
+     },
+     "compare": {
+      "count": 2,
+      "owners": [
+       [
+        "advapi32.dll",
+        1
+       ],
+       [
+        "d3dcompiler_47.dll",
+        1
+       ]
+      ]
+     }
+    },
+    "input_setup": {
+     "unclassified": {
+      "count": 1845,
+      "owners": [
+       [
+        "skyrimse.exe",
+        1355
+       ],
+       [
+        "fastdecompressskyrim.dll",
+        265
+       ],
+       [
+        "usvfs_x64.dll",
+        53
+       ],
+       [
+        "d3d11.dll",
+        37
+       ],
+       [
+        "communityshaders.dll",
+        33
+       ],
+       [
+        "enginefixes.dll",
+        27
+       ],
+       [
+        "scaleformtranslationpp.dll",
+        20
+       ],
+       [
+        "skse64_1_6_1170.dll",
+        13
+       ],
+       [
+        "nvwgf2umx.dll",
+        11
+       ],
+       [
+        "gameoverlayrenderer64.dll",
+        6
+       ]
+      ]
+     },
+     "wait": {
+      "count": 366,
+      "owners": [
+       [
+        "skyrimse.exe",
+        352
+       ],
+       [
+        "usvfs_x64.dll",
+        14
+       ]
+      ]
+     },
+     "files": {
+      "count": 283,
+      "owners": [
+       [
+        "skse64_1_6_1170.dll",
+        177
+       ],
+       [
+        "skyrimse.exe",
+        69
+       ],
+       [
+        "usvfs_x64.dll",
+        33
+       ],
+       [
+        "scaleformtranslationpp.dll",
+        2
+       ],
+       [
+        "immersiveequipmentdisplays.dll",
+        1
+       ],
+       [
+        "skyrimstartupforms.dll",
+        1
+       ]
+      ]
+     },
+     "heap": {
+      "count": 68,
+      "owners": [
+       [
+        "nvwgf2umx.dll",
+        22
+       ],
+       [
+        "usvfs_x64.dll",
+        13
+       ],
+       [
+        "asyncshaderstartup.dll",
+        11
+       ],
+       [
+        "communityshaders.dll",
+        10
+       ],
+       [
+        "scaleformtranslationpp.dll",
+        6
+       ],
+       [
+        "d3d11.dll",
+        2
+       ],
+       [
+        "skse64_1_6_1170.dll",
+        2
+       ],
+       [
+        "immersiveequipmentdisplays.dll",
+        1
+       ],
+       [
+        "pglite.dll",
+        1
+       ]
+      ]
+     },
+     "lock": {
+      "count": 34,
+      "owners": [
+       [
+        "skyrimse.exe",
+        13
+       ],
+       [
+        "scaleformtranslationpp.dll",
+        8
+       ],
+       [
+        "communityshaders.dll",
+        6
+       ],
+       [
+        "usvfs_x64.dll",
+        4
+       ],
+       [
+        "skyrimloadtrace.dll",
+        1
+       ],
+       [
+        "fastersaveandstartuploading.dll",
+        1
+       ],
+       [
+        "mmdevapi.dll",
+        1
+       ]
+      ]
+     },
+     "compare": {
+      "count": 7,
+      "owners": [
+       [
+        "skyrimse.exe",
+        7
+       ]
+      ]
+     },
+     "close": {
+      "count": 3,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        3
+       ]
+      ]
+     },
+     "copy": {
+      "count": 2,
+      "owners": [
+       [
+        "d3d11.dll",
+        1
+       ],
+       [
+        "scaleformtranslationpp.dll",
+        1
+       ]
+      ]
+     },
+     "threads": {
+      "count": 1,
+      "owners": [
+       [
+        "pglite.dll",
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  "catalogPartsTrial/B7": {
+   "proof": "parent",
+   "attach_returned": 0.305251,
+   "sections": {
+    "game_start": {
+     "samples": 2164,
+     "walk": 2164,
+     "kernel_pc": 735,
+     "kernel_no_walk": 0,
+     "mapped_pc": 1153,
+     "omitted": 304,
+     "deep": 1703
+    },
+    "plugin_setup": {
+     "samples": 2945,
+     "walk": 2944,
+     "kernel_pc": 1614,
+     "kernel_no_walk": 0,
+     "mapped_pc": 1329,
+     "omitted": 13,
+     "deep": 2363
+    },
+    "before_d3d": {
+     "samples": 1494,
+     "walk": 1494,
+     "kernel_pc": 600,
+     "kernel_no_walk": 0,
+     "mapped_pc": 889,
+     "omitted": 7,
+     "deep": 1190
+    },
+    "graphics": {
+     "samples": 3490,
+     "walk": 3490,
+     "kernel_pc": 2191,
+     "kernel_no_walk": 0,
+     "mapped_pc": 1289,
+     "omitted": 17,
+     "deep": 3159
+    },
+    "input_setup": {
+     "samples": 2494,
+     "walk": 2494,
+     "kernel_pc": 552,
+     "kernel_no_walk": 0,
+     "mapped_pc": 1941,
+     "omitted": 10,
+     "deep": 2458
+    }
+   },
+   "operations": {
+    "game_start": {
+     "heap": {
+      "count": 727,
+      "owners": [
+       [
+        "betterjumpingse.dll",
+        682
+       ],
+       [
+        "accuratepenetration.dll",
+        19
+       ],
+       [
+        "usvfs_x64.dll",
+        11
+       ],
+       [
+        "unresolved",
+        3
+       ],
+       [
+        "enginefixes.dll",
+        1
+       ],
+       [
+        "d3dcompiler_47.dll",
+        1
+       ],
+       [
+        "acheron.dll",
+        1
+       ],
+       [
+        "bettergrabbing.dll",
+        1
+       ],
+       [
+        "boundweaponfix.dll",
+        1
+       ],
+       [
+        "communityshaders.dll",
+        1
+       ]
+      ]
+     },
+     "unclassified": {
+      "count": 628,
+      "owners": [
+       [
+        "alternateconversationcamera.dll",
+        174
+       ],
+       [
+        "betterjumpingse.dll",
+        123
+       ],
+       [
+        "usvfs_x64.dll",
+        116
+       ],
+       [
+        "skyrimupscaler.dll",
+        81
+       ],
+       [
+        "skyrimse.exe",
+        23
+       ],
+       [
+        "skse64_1_6_1170.dll",
+        11
+       ],
+       [
+        "enginefixes.dll",
+        11
+       ],
+       [
+        "accuratepenetration.dll",
+        8
+       ],
+       [
+        "actorlimitfix.dll",
+        7
+       ],
+       [
+        "diskcacheenabler.dll",
+        7
+       ]
+      ]
+     },
+     "files": {
+      "count": 229,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        201
+       ],
+       [
+        "unresolved",
+        17
+       ],
+       [
+        "dragonbornsbestiary.dll",
+        7
+       ],
+       [
+        "skyrimupscaler.dll",
+        1
+       ],
+       [
+        "automaticpatcher.dll",
+        1
+       ],
+       [
+        "betterjumpingse.dll",
+        1
+       ],
+       [
+        "equipenchantmentfix.dll",
+        1
+       ]
+      ]
+     },
+     "threads": {
+      "count": 202,
+      "owners": [
+       [
+        "skyrimupscaler.dll",
+        202
+       ]
+      ]
+     },
+     "lock": {
+      "count": 55,
+      "owners": [
+       [
+        "actorlimitfix.dll",
+        13
+       ],
+       [
+        "betterjumpingse.dll",
+        13
+       ],
+       [
+        "equipenchantmentfix.dll",
+        13
+       ],
+       [
+        "enginefixes.dll",
+        12
+       ],
+       [
+        "skse64_1_6_1170.dll",
+        1
+       ],
+       [
+        "windowscodecs.dll",
+        1
+       ],
+       [
+        "communityshaders.dll",
+        1
+       ],
+       [
+        "crashfixcompendium.dll",
+        1
+       ]
+      ]
+     },
+     "close": {
+      "count": 19,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        19
+       ]
+      ]
+     }
+    },
+    "plugin_setup": {
+     "unclassified": {
+      "count": 1214,
+      "owners": [
+       [
+        "po3_lockvariations.dll",
+        307
+       ],
+       [
+        "usvfs_x64.dll",
+        164
+       ],
+       [
+        "skeeheadpartlookupfix.dll",
+        132
+       ],
+       [
+        "skyrimupscaler.dll",
+        129
+       ],
+       [
+        "rememberlockpickangle.dll",
+        51
+       ],
+       [
+        "mrcrashfix.dll",
+        32
+       ],
+       [
+        "papyrusutil.dll",
+        28
+       ],
+       [
+        "nativeeditoridfix.dll",
+        25
+       ],
+       [
+        "large_sector_fix.dll",
+        24
+       ],
+       [
+        "po3_keyworditemdistributor.dll",
+        22
+       ]
+      ]
+     },
+     "files": {
+      "count": 674,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        652
+       ],
+       [
+        "po3_keyworditemdistributor.dll",
+        3
+       ],
+       [
+        "dynamicstringdistributor.dll",
+        3
+       ],
+       [
+        "po3_spellperkitemdistributor.dll",
+        2
+       ],
+       [
+        "lexiconskse.dll",
+        1
+       ],
+       [
+        "mcmhelper.dll",
+        1
+       ],
+       [
+        "muimpactframework.dll",
+        1
+       ],
+       [
+        "po3_lightplacer.dll",
+        1
+       ],
+       [
+        "questjournaloverhaul.dll",
+        1
+       ],
+       [
+        "rememberlockpickangle.dll",
+        1
+       ]
+      ]
+     },
+     "heap": {
+      "count": 390,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        76
+       ],
+       [
+        "nativeeditoridfix.dll",
+        69
+       ],
+       [
+        "papyrusutil.dll",
+        65
+       ],
+       [
+        "mrcrashfix.dll",
+        61
+       ],
+       [
+        "rememberlockpickangle.dll",
+        58
+       ],
+       [
+        "obody.dll",
+        8
+       ],
+       [
+        "po3_keyworditemdistributor.dll",
+        8
+       ],
+       [
+        "po3_spellperkitemdistributor.dll",
+        8
+       ],
+       [
+        "playernamerandomizer.dll",
+        5
+       ],
+       [
+        "skyrimupscaler.dll",
+        4
+       ]
+      ]
+     },
+     "threads": {
+      "count": 383,
+      "owners": [
+       [
+        "skyrimupscaler.dll",
+        254
+       ],
+       [
+        "itemstackingtweaks.dll",
+        74
+       ],
+       [
+        "statusindicatorframework.dll",
+        55
+       ]
+      ]
+     },
+     "lock": {
+      "count": 152,
+      "owners": [
+       [
+        "rememberlockpickangle.dll",
+        21
+       ],
+       [
+        "mrcrashfix.dll",
+        19
+       ],
+       [
+        "ssedisplaytweaks.dll",
+        16
+       ],
+       [
+        "nativeeditoridfix.dll",
+        15
+       ],
+       [
+        "simpledualsheath.dll",
+        14
+       ],
+       [
+        "haseffect.dll",
+        13
+       ],
+       [
+        "ssmt_fix.dll",
+        13
+       ],
+       [
+        "immersiveequipmentdisplays.dll",
+        11
+       ],
+       [
+        "skyrimuncapper.dll",
+        11
+       ],
+       [
+        "papyrusutil.dll",
+        10
+       ]
+      ]
+     },
+     "close": {
+      "count": 84,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        84
+       ]
+      ]
+     },
+     "wait": {
+      "count": 21,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        21
+       ]
+      ]
+     },
+     "copy": {
+      "count": 13,
+      "owners": [
+       [
+        "skyrimupscaler.dll",
+        10
+       ],
+       [
+        "obody.dll",
+        1
+       ],
+       [
+        "questjournaloverhaul.dll",
+        1
+       ],
+       [
+        "directxdatabasehelper.dll",
+        1
+       ]
+      ]
+     },
+     "compare": {
+      "count": 1,
+      "owners": [
+       [
+        "payloadinterpreter.dll",
+        1
+       ]
+      ]
+     }
+    },
+    "before_d3d": {
+     "unclassified": {
+      "count": 946,
+      "owners": [
+       [
+        "skyrimse.exe",
+        426
+       ],
+       [
+        "fastersaveandstartuploading.dll",
+        254
+       ],
+       [
+        "usvfs_x64.dll",
+        140
+       ],
+       [
+        "crdw.dll",
+        39
+       ],
+       [
+        "enginefixes.dll",
+        30
+       ],
+       [
+        "gameoverlayrenderer64.dll",
+        19
+       ],
+       [
+        "skyrimloadtrace.dll",
+        16
+       ],
+       [
+        "bcryptprimitives.dll",
+        6
+       ],
+       [
+        "actorvaluegenerator.dll",
+        5
+       ],
+       [
+        "skse64_1_6_1170.dll",
+        2
+       ]
+      ]
+     },
+     "files": {
+      "count": 460,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        418
+       ],
+       [
+        "skyrimse.exe",
+        30
+       ],
+       [
+        "skyrimstartupshaders.dll",
+        10
+       ],
+       [
+        "skyrimupscaler.dll",
+        1
+       ],
+       [
+        "steamclient64.dll",
+        1
+       ]
+      ]
+     },
+     "heap": {
+      "count": 31,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        24
+       ],
+       [
+        "skyrimstartupshaders.dll",
+        3
+       ],
+       [
+        "fastersaveandstartuploading.dll",
+        2
+       ],
+       [
+        "lexiconskse.dll",
+        1
+       ],
+       [
+        "skyrimse.exe",
+        1
+       ]
+      ]
+     },
+     "close": {
+      "count": 28,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        28
+       ]
+      ]
+     },
+     "copy": {
+      "count": 12,
+      "owners": [
+       [
+        "skyrimse.exe",
+        11
+       ],
+       [
+        "overlayfix.dll",
+        1
+       ]
+      ]
+     },
+     "lock": {
+      "count": 6,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        6
+       ]
+      ]
+     },
+     "compare": {
+      "count": 2,
+      "owners": [
+       [
+        "skyrimse.exe",
+        2
+       ]
+      ]
+     },
+     "threads": {
+      "count": 1,
+      "owners": [
+       [
+        "gameoverlayrenderer64.dll",
+        1
+       ]
+      ]
+     },
+     "wait": {
+      "count": 1,
+      "owners": [
+       [
+        "skyrimse.exe",
+        1
+       ]
+      ]
+     }
+    },
+    "graphics": {
+     "unclassified": {
+      "count": 1684,
+      "owners": [
+       [
+        "gameoverlayrenderer64.dll",
+        187
+       ],
+       [
+        "bcryptprimitives.dll",
+        148
+       ],
+       [
+        "sksemenuframework.dll",
+        137
+       ],
+       [
+        "d3dcompiler_47.dll",
+        132
+       ],
+       [
+        "nvmemmapstoragex.dll",
+        130
+       ],
+       [
+        "nvapi64_impl.dll",
+        121
+       ],
+       [
+        "usvfs_x64.dll",
+        105
+       ],
+       [
+        "communityshaders.dll",
+        77
+       ],
+       [
+        "d3d12core.dll",
+        75
+       ],
+       [
+        "nvngx_dlssnr.dll",
+        68
+       ]
+      ]
+     },
+     "threads": {
+      "count": 1132,
+      "owners": [
+       [
+        "skyrimupscaler.dll",
+        757
+       ],
+       [
+        "pdperfplugin.dll",
+        375
+       ]
+      ]
+     },
+     "files": {
+      "count": 428,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        369
+       ],
+       [
+        "communityshaders.dll",
+        18
+       ],
+       [
+        "dmenu.dll",
+        10
+       ],
+       [
+        "wintrust.dll",
+        8
+       ],
+       [
+        "simpleime.dll",
+        7
+       ],
+       [
+        "windowscodecs.dll",
+        6
+       ],
+       [
+        "d3dcompiler_47.dll",
+        3
+       ],
+       [
+        "nvcuda64.dll",
+        2
+       ],
+       [
+        "sksemenuframework.dll",
+        2
+       ],
+       [
+        "cryptnet.dll",
+        1
+       ]
+      ]
+     },
+     "heap": {
+      "count": 90,
+      "owners": [
+       [
+        "nvapi64_impl.dll",
+        14
+       ],
+       [
+        "usvfs_x64.dll",
+        13
+       ],
+       [
+        "nvcuda64.dll",
+        10
+       ],
+       [
+        "nvngx_dlssnr.dll",
+        7
+       ],
+       [
+        "nvwgf2umx.dll",
+        6
+       ],
+       [
+        "sksemenuframework.dll",
+        5
+       ],
+       [
+        "communityshaders.dll",
+        5
+       ],
+       [
+        "pdperfplugin.dll",
+        4
+       ],
+       [
+        "crypt32.dll",
+        3
+       ],
+       [
+        "gameoverlayrenderer64.dll",
+        3
+       ]
+      ]
+     },
+     "close": {
+      "count": 62,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        62
+       ]
+      ]
+     },
+     "lock": {
+      "count": 37,
+      "owners": [
+       [
+        "gameoverlayrenderer64.dll",
+        15
+       ],
+       [
+        "nvcuda64.dll",
+        4
+       ],
+       [
+        "crypt32.dll",
+        3
+       ],
+       [
+        "usvfs_x64.dll",
+        3
+       ],
+       [
+        "nvwgf2umx.dll",
+        3
+       ],
+       [
+        "communityshaders.dll",
+        3
+       ],
+       [
+        "windowscodecs.dll",
+        2
+       ],
+       [
+        "cfgmgr32.dll",
+        1
+       ],
+       [
+        "nvmemmapstoragex.dll",
+        1
+       ],
+       [
+        "sl.common.dll",
+        1
+       ]
+      ]
+     },
+     "wait": {
+      "count": 34,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        28
+       ],
+       [
+        "devobj.dll",
+        4
+       ],
+       [
+        "setupapi.dll",
+        2
+       ]
+      ]
+     },
+     "copy": {
+      "count": 3,
+      "owners": [
+       [
+        "d3dcompiler_47.dll",
+        2
+       ],
+       [
+        "nvapi64_impl.dll",
+        1
+       ]
+      ]
+     },
+     "compare": {
+      "count": 3,
+      "owners": [
+       [
+        "d3dcompiler_47.dll",
+        2
+       ],
+       [
+        "skyrimupscaler.dll",
+        1
+       ]
+      ]
+     }
+    },
+    "input_setup": {
+     "unclassified": {
+      "count": 1757,
+      "owners": [
+       [
+        "skyrimse.exe",
+        1311
+       ],
+       [
+        "fastdecompressskyrim.dll",
+        226
+       ],
+       [
+        "usvfs_x64.dll",
+        50
+       ],
+       [
+        "d3d11.dll",
+        35
+       ],
+       [
+        "enginefixes.dll",
+        30
+       ],
+       [
+        "communityshaders.dll",
+        27
+       ],
+       [
+        "scaleformtranslationpp.dll",
+        16
+       ],
+       [
+        "nvwgf2umx.dll",
+        14
+       ],
+       [
+        "asyncshaderstartup.dll",
+        11
+       ],
+       [
+        "skse64_1_6_1170.dll",
+        8
+       ]
+      ]
+     },
+     "wait": {
+      "count": 381,
+      "owners": [
+       [
+        "skyrimse.exe",
+        365
+       ],
+       [
+        "usvfs_x64.dll",
+        16
+       ]
+      ]
+     },
+     "files": {
+      "count": 256,
+      "owners": [
+       [
+        "skse64_1_6_1170.dll",
+        158
+       ],
+       [
+        "skyrimse.exe",
+        65
+       ],
+       [
+        "usvfs_x64.dll",
+        29
+       ],
+       [
+        "scaleformtranslationpp.dll",
+        3
+       ],
+       [
+        "skyrimstartupforms.dll",
+        1
+       ]
+      ]
+     },
+     "heap": {
+      "count": 55,
+      "owners": [
+       [
+        "nvwgf2umx.dll",
+        13
+       ],
+       [
+        "communityshaders.dll",
+        13
+       ],
+       [
+        "asyncshaderstartup.dll",
+        12
+       ],
+       [
+        "scaleformtranslationpp.dll",
+        7
+       ],
+       [
+        "usvfs_x64.dll",
+        6
+       ],
+       [
+        "d3d11.dll",
+        2
+       ],
+       [
+        "pglite.dll",
+        1
+       ],
+       [
+        "skse64_1_6_1170.dll",
+        1
+       ]
+      ]
+     },
+     "lock": {
+      "count": 25,
+      "owners": [
+       [
+        "scaleformtranslationpp.dll",
+        9
+       ],
+       [
+        "skyrimse.exe",
+        7
+       ],
+       [
+        "nvwgf2umx.dll",
+        3
+       ],
+       [
+        "usvfs_x64.dll",
+        3
+       ],
+       [
+        "communityshaders.dll",
+        2
+       ],
+       [
+        "asyncshaderstartup.dll",
+        1
+       ]
+      ]
+     },
+     "compare": {
+      "count": 5,
+      "owners": [
+       [
+        "skyrimse.exe",
+        5
+       ]
+      ]
+     },
+     "close": {
+      "count": 4,
+      "owners": [
+       [
+        "usvfs_x64.dll",
+        4
+       ]
+      ]
+     },
+     "threads": {
+      "count": 1,
+      "owners": [
+       [
+        "pglite.dll",
+        1
+       ]
+      ]
+     }
+    }
+   }
+  }
+ },
+ "runtime": {
+  "ntdll.dll": {
+   "sha256": "7506e16aad8457c41b51983d98eb7fedf58b3f9a0cf006bc4702d83637adf0e6",
+   "image_size": 2539520,
+   "mtime": 1797081324.5853753
+  },
+  "kernelbase.dll": {
+   "sha256": "fdc5194a65b53456e86d50a1d287f2f3687ba3ccda787bd6d4344cf5c479a1e5",
+   "image_size": 4222976,
+   "mtime": 1797081324.6640325
+  },
+  "ucrtbase.dll": {
+   "sha256": "451c810612d344d6727d165bf859ac11b5519cd0b771d6adbad38abea30d06a2",
+   "image_size": 1359872,
+   "mtime": 1797081324.5832405
+  },
+  "kernel32.dll": {
+   "sha256": "4851a2b1b4feda8c7ed37d2fae1452bc16cfee8b302268898793f162bb39466f",
+   "image_size": 831488,
+   "mtime": 1797081322.6838758
+  },
+  "win32u.dll": {
+   "sha256": "afe2fc25fe61706bc77d41d3e77aecaa3a40f561a4281a8abed70eba3c9cd245",
+   "image_size": 159744,
+   "mtime": 1797081320.517993
+  },
+  "vcruntime140.dll": {
+   "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
+   "image_size": 180224,
+   "mtime": 1779825580.0
+  },
+  "msvcp140.dll": {
+   "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
+   "image_size": 643072,
+   "mtime": 1779825576.0
+  },
+  "msvcrt.dll": {
+   "sha256": "e045e776fe219818f50793ceb5024cb020f3e6a04c04d97a7712e4117025e9d9",
+   "image_size": 692224,
+   "mtime": 1797081324.7115028
+  }
+ }
+}

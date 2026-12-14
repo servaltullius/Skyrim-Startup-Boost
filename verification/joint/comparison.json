@@ -1,0 +1,1186 @@
+{
+  "seconds": {
+    "mo_to_menu": {
+      "stock": 140.894,
+      "suite": 109.273,
+      "saved": 31.621,
+      "pairs": [
+        34.365,
+        28.877
+      ]
+    },
+    "mo_to_game": {
+      "stock": 15.93,
+      "suite": 15.054,
+      "saved": 0.876,
+      "pairs": [
+        1.057,
+        0.695
+      ]
+    },
+    "game_to_input": {
+      "stock": 30.151,
+      "suite": 21.1185,
+      "saved": 9.0325,
+      "pairs": [
+        10.58,
+        7.485
+      ]
+    },
+    "input_to_data": {
+      "stock": 29.737,
+      "suite": 29.2155,
+      "saved": 0.5215,
+      "pairs": [
+        2.262,
+        -1.219
+      ]
+    },
+    "data_to_menu": {
+      "stock": 65.076,
+      "suite": 43.885,
+      "saved": 21.191,
+      "pairs": [
+        20.466,
+        21.916
+      ]
+    },
+    "game_to_menu": {
+      "stock": 124.964,
+      "suite": 94.219,
+      "saved": 30.745,
+      "pairs": [
+        33.308,
+        28.182
+      ]
+    },
+    "ce_done_to_compass": {
+      "stock": 6.003122,
+      "suite": 0.001932,
+      "saved": 6.00119,
+      "pairs": [
+        6.001084,
+        6.001296
+      ]
+    },
+    "postpost_to_d3d": {
+      "stock": 8.6095,
+      "suite": 5.5845,
+      "saved": 3.025,
+      "pairs": [
+        3.183,
+        2.867
+      ]
+    },
+    "kid_lookup": {
+      "stock": 2.6265,
+      "suite": 2.531,
+      "saved": 0.0955,
+      "pairs": [
+        0.157,
+        0.034
+      ]
+    },
+    "kid_distribution": {
+      "stock": 21.1195,
+      "suite": 0.8795,
+      "saved": 20.24,
+      "pairs": [
+        19.935,
+        20.545
+      ]
+    },
+    "sky_total": {
+      "stock": 10.309506,
+      "suite": 10.107119,
+      "saved": 0.202387,
+      "pairs": [
+        0.180657,
+        0.224118
+      ]
+    },
+    "sky_spell_in_total": {
+      "stock": 7.974861,
+      "suite": 7.835437,
+      "saved": 0.139423,
+      "pairs": [
+        0.099953,
+        0.178893
+      ]
+    },
+    "oar_reported_sum": {
+      "stock": 11.483,
+      "suite": 11.283,
+      "saved": 0.2,
+      "pairs": [
+        0.034,
+        0.366
+      ]
+    },
+    "mappings_to_game": {
+      "stock": 5.751,
+      "suite": 4.9425,
+      "saved": 0.8085,
+      "pairs": [
+        1.016,
+        0.601
+      ]
+    },
+    "root_build": {
+      "stock": 1.813,
+      "suite": 1.6785,
+      "saved": 0.1345,
+      "pairs": [
+        0.033,
+        0.236
+      ]
+    },
+    "mo_before_root": {
+      "stock": 8.351,
+      "suite": 8.4195,
+      "saved": -0.0685,
+      "pairs": [
+        0.009,
+        -0.146
+      ]
+    }
+  },
+  "kid_diff": [
+    {
+      "group": "Armor",
+      "keyword": "HighHeel",
+      "values": [
+        [
+          "499/24607"
+        ],
+        [
+          "503/24607"
+        ],
+        [
+          "499/24607"
+        ],
+        [
+          "503/24607"
+        ]
+      ]
+    }
+  ],
+  "references": {
+    "earlier_kid_controls": {
+      "stock1": [
+        "base1"
+      ],
+      "suite1": [
+        "base2"
+      ],
+      "suite2": [
+        "base1"
+      ],
+      "stock2": [
+        "base2"
+      ]
+    },
+    "ini_controls": [
+      "audit1",
+      "audit2"
+    ],
+    "directory_diffs": {
+      "base1": [
+        "interface.metadataHash"
+      ],
+      "base2": []
+    },
+    "trees": [
+      "meshes",
+      "textures",
+      "sound",
+      "interface",
+      "music"
+    ],
+    "fields": [
+      "directories",
+      "dots",
+      "wildcard",
+      "initialSingle",
+      "entries",
+      "sources",
+      "queries",
+      "returns",
+      "overflows",
+      "failures",
+      "namesHash",
+      "metadataHash"
+    ]
+  },
+  "runs": [
+    {
+      "session": {
+        "trace": "absent",
+        "crc": "absent",
+        "crc_benchmark": false,
+        "label": "stock1",
+        "mo": "2026-12-12T15:34:25.165705+09:00",
+        "game": "2026-12-12T15:34:40.3799112+09:00",
+        "mo_pid": 44140,
+        "game_pid": 58516,
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "usvfs": "0.5.7.2-pr99-alpha.9",
+        "usvfs_hash": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins_bytes": 144062,
+        "loadorder_bytes": 146152,
+        "plugins": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958",
+        "kid": "E7526B84193E04CAB0B73735698311A36C0851C3726C7EF6CF57E2C6AA2065CE",
+        "compass": "4449723B381FA111FA8F21BFDE4E899DCE53001308F0CC1920C55033BF0F51BA",
+        "compass_ini": "33B2CCE92AE3809175AAEA69F7345F310E4FB78E8F1808FD4A77D915778FFE74",
+        "plugins_idle": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958"
+      },
+      "seconds": {
+        "mo_to_game": 15.214,
+        "game_to_input": 30.955,
+        "input_to_data": 30.225,
+        "game_to_data": 61.18,
+        "data_to_menu": 64.344,
+        "game_to_menu": 125.524,
+        "mo_to_menu": 140.738,
+        "menu_to_loading_closed": 0.021,
+        "kid_lookup": 2.543,
+        "kid_distribution": 20.806,
+        "sky_total": 10.228474,
+        "sky_spell_in_total": 7.872543,
+        "oar_reported_sum": 11.457,
+        "pg_main_wait": 0.651,
+        "mo_before_root": 8.259,
+        "root_build": 1.485,
+        "mappings_to_game": 5.457,
+        "game_to_engine_preload": 0.640089,
+        "engine_preload_to_cs": 1.494,
+        "cs_to_ce_done": 0.035,
+        "ce_done_to_compass": 6.003369,
+        "compass_to_skse_fcl": 0.218631,
+        "skse_fcl_to_post": 2.234,
+        "post_to_postpost": 1.289,
+        "postpost_to_d3d": 8.784,
+        "d3d_to_original_swap": 0.343,
+        "original_swap_to_proxy": 5.501,
+        "proxy_to_pbr": 0.737,
+        "pbr_to_init3d": 3.418,
+        "init3d_to_input": 0.258,
+        "input_to_menu": 94.569
+      },
+      "kid_ini": 356,
+      "kid_rows": 5786,
+      "kid_totals": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba",
+      "kid_order": {
+        "order_sha256": "19aaac0c5d445e5280d05859b12ccf33bd7b56e5836b2e60f3dcf59336b63b52",
+        "ordinal": {
+          "HighHeel": 1390,
+          "OCF_FeetTypeHeels_Boots": 1391
+        },
+        "totals": {
+          "HighHeel": "499/24607",
+          "OCF_FeetTypeHeels_Boots": "83/24607"
+        }
+      },
+      "skse_count": 346,
+      "shared_skse": "BCB0ACA1326531CC06799A8319DBDF355CE69FB8C613D05DCC9B003185470E2E",
+      "hud": {
+        "Started loading HUD patches": 0,
+        "After replacing:": 0,
+        "Finished loading HUD patches": 0,
+        "QuestItemList added to HUD elements": 0,
+        "Extensions initialization finished": 0,
+        "Obtained NND API": 1,
+        "Failed to obtain NND API": 0
+      },
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 58516,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        }
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 4,
+          "mean_busy": 16.6,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 16,
+          "mean_busy": 25.8,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 61,
+          "mean_busy": 38.3,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 64,
+          "mean_busy": 33.4,
+          "saturated": 0
+        }
+      }
+    },
+    {
+      "session": {
+        "trace": "704A3994344A097E58623709896811C95041ACEC673FA033230B5D024A32631A",
+        "crc": "absent",
+        "crc_benchmark": false,
+        "label": "suite1",
+        "mo": "2026-12-12T15:38:03.0838265+09:00",
+        "game": "2026-12-12T15:38:17.2412334+09:00",
+        "mo_pid": 33888,
+        "game_pid": 59476,
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "usvfs": "0.5.7.2-pr99-alpha.9-tkl.2-scan3",
+        "usvfs_hash": "25763E0F0898FA660F961FCA98E7D01D2A369143F4CF24B8BC2E7B662EB2DBB7",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins_bytes": 148225,
+        "loadorder_bytes": 146152,
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "kid": "1EEEF028D404BC1D0DF93DEEEE2400E8F4A3EDF5E3211DD0F1144D829443CF52",
+        "compass": "76EBF2A101F58C85F14E6183AAF196F00F56DE551E25C607FE7F9AE2C6D22034",
+        "compass_ini": "33B2CCE92AE3809175AAEA69F7345F310E4FB78E8F1808FD4A77D915778FFE74",
+        "plugins_idle": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958"
+      },
+      "seconds": {
+        "mo_to_game": 14.157,
+        "game_to_input": 20.375,
+        "input_to_data": 27.963,
+        "game_to_data": 48.338,
+        "data_to_menu": 43.878,
+        "game_to_menu": 92.216,
+        "mo_to_menu": 106.373,
+        "menu_to_loading_closed": 0.023,
+        "kid_lookup": 2.386,
+        "kid_distribution": 0.871,
+        "sky_total": 10.047817,
+        "sky_spell_in_total": 7.77259,
+        "oar_reported_sum": 11.423,
+        "pg_main_wait": 0.6,
+        "mo_before_root": 8.25,
+        "root_build": 1.452,
+        "mappings_to_game": 4.441,
+        "game_to_engine_preload": 0.605767,
+        "engine_preload_to_cs": 1.435,
+        "cs_to_ce_done": 0.031,
+        "ce_done_to_compass": 0.002285,
+        "compass_to_skse_fcl": 0.212715,
+        "skse_fcl_to_post": 1.899,
+        "post_to_postpost": 1.005,
+        "postpost_to_d3d": 5.601,
+        "d3d_to_original_swap": 0.365,
+        "original_swap_to_proxy": 5.119,
+        "proxy_to_pbr": 0.7,
+        "pbr_to_init3d": 3.165,
+        "init3d_to_input": 0.234,
+        "input_to_menu": 71.841
+      },
+      "kid_ini": 356,
+      "kid_rows": 5786,
+      "kid_totals": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+      "kid_order": {
+        "order_sha256": "8b18223eb916b236674db918d9f5ca92bf2cf79d5d3ec78eb4b495732fb573c0",
+        "ordinal": {
+          "HighHeel": 1393,
+          "OCF_FeetTypeHeels_Boots": 1392
+        },
+        "totals": {
+          "OCF_FeetTypeHeels_Boots": "83/24607",
+          "HighHeel": "503/24607"
+        }
+      },
+      "skse_count": 347,
+      "shared_skse": "BCB0ACA1326531CC06799A8319DBDF355CE69FB8C613D05DCC9B003185470E2E",
+      "hud": {
+        "Started loading HUD patches": 0,
+        "After replacing:": 0,
+        "Finished loading HUD patches": 0,
+        "QuestItemList added to HUD elements": 0,
+        "Extensions initialization finished": 0,
+        "Obtained NND API": 1,
+        "Failed to obtain NND API": 0
+      },
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 59476,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        }
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 18.0,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 14,
+          "mean_busy": 24.6,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 49,
+          "mean_busy": 29.7,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 43,
+          "mean_busy": 33.2,
+          "saturated": 0
+        }
+      },
+      "scan": {
+        "config": {
+          "profile": "TKL - MUNG ADDON - SPS Test",
+          "mo2": "2.5.2",
+          "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+          "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+          "plugins_idle": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958",
+          "kid": "1EEEF028D404BC1D0DF93DEEEE2400E8F4A3EDF5E3211DD0F1144D829443CF52",
+          "compass": "76EBF2A101F58C85F14E6183AAF196F00F56DE551E25C607FE7F9AE2C6D22034",
+          "compass_ini": "33B2CCE92AE3809175AAEA69F7345F310E4FB78E8F1808FD4A77D915778FFE74",
+          "crc": "absent",
+          "trace": "704A3994344A097E58623709896811C95041ACEC673FA033230B5D024A32631A"
+        },
+        "label": "suite1",
+        "mode": 3,
+        "usvfs_hash": "25763E0F0898FA660F961FCA98E7D01D2A369143F4CF24B8BC2E7B662EB2DBB7",
+        "groups": {
+          "meshes": {
+            "directories": 15323,
+            "dots": 15323,
+            "wildcard": 15323,
+            "initialSingle": 15323,
+            "entries": 159421,
+            "singles": 2473,
+            "sources": 19475,
+            "sourceReads": 5648,
+            "sourceOpens": 5616,
+            "queries": 63573,
+            "returns": 190067,
+            "overflows": 0,
+            "failures": 0,
+            "buildNs": 580413300,
+            "snapshotNs": 65296100,
+            "regularOpenNs": 228035400,
+            "gatherNs": 267586000,
+            "regularNs": 128216000,
+            "virtualNs": 291067600,
+            "sourceOpenNs": 185702500,
+            "sourceReadNs": 30841400,
+            "queryNs": 422664100,
+            "primes": 13859,
+            "primedFiles": 63174,
+            "namesHash": 15558786915445347857,
+            "metadataHash": 1220416632519464387
+          },
+          "textures": {
+            "directories": 1688,
+            "dots": 1688,
+            "wildcard": 1688,
+            "initialSingle": 1688,
+            "entries": 22308,
+            "singles": 640,
+            "sources": 2638,
+            "sourceReads": 1214,
+            "sourceOpens": 1196,
+            "queries": 7209,
+            "returns": 25684,
+            "overflows": 0,
+            "failures": 0,
+            "buildNs": 87030000,
+            "snapshotNs": 8959100,
+            "regularOpenNs": 29381700,
+            "gatherNs": 45967300,
+            "regularNs": 16367100,
+            "virtualNs": 73761900,
+            "sourceOpenNs": 49056300,
+            "sourceReadNs": 7201700,
+            "queryNs": 90560100,
+            "primes": 1442,
+            "primedFiles": 5308,
+            "namesHash": 14213109956868573080,
+            "metadataHash": 16329076435129808284
+          },
+          "sound": {
+            "directories": 1559,
+            "dots": 1559,
+            "wildcard": 1559,
+            "initialSingle": 1559,
+            "entries": 36321,
+            "singles": 182,
+            "sources": 1748,
+            "sourceReads": 627,
+            "sourceOpens": 585,
+            "queries": 7338,
+            "returns": 39439,
+            "overflows": 0,
+            "failures": 0,
+            "buildNs": 90907400,
+            "snapshotNs": 10011700,
+            "regularOpenNs": 22229100,
+            "gatherNs": 56094500,
+            "regularNs": 17495800,
+            "virtualNs": 40754700,
+            "sourceOpenNs": 17945200,
+            "sourceReadNs": 6765600,
+            "queryNs": 58628900,
+            "primes": 1163,
+            "primedFiles": 6670,
+            "namesHash": 9586080063663576494,
+            "metadataHash": 16905415916972073370
+          },
+          "interface": {
+            "directories": 593,
+            "dots": 593,
+            "wildcard": 593,
+            "initialSingle": 593,
+            "entries": 5687,
+            "singles": 262,
+            "sources": 1020,
+            "sourceReads": 550,
+            "sourceOpens": 549,
+            "queries": 2405,
+            "returns": 6873,
+            "overflows": 0,
+            "failures": 0,
+            "buildNs": 20666100,
+            "snapshotNs": 2123000,
+            "regularOpenNs": 8241800,
+            "gatherNs": 9472100,
+            "regularNs": 4159100,
+            "virtualNs": 23789100,
+            "sourceOpenNs": 16193600,
+            "sourceReadNs": 2157100,
+            "queryNs": 28073500,
+            "primes": 471,
+            "primedFiles": 1837,
+            "namesHash": 6366383441288697600,
+            "metadataHash": 4840671533082886776
+          },
+          "music": {
+            "directories": 126,
+            "dots": 126,
+            "wildcard": 126,
+            "initialSingle": 126,
+            "entries": 708,
+            "singles": 9,
+            "sources": 139,
+            "sourceReads": 15,
+            "sourceOpens": 15,
+            "queries": 506,
+            "returns": 960,
+            "overflows": 0,
+            "failures": 0,
+            "buildNs": 3644800,
+            "snapshotNs": 399100,
+            "regularOpenNs": 1863700,
+            "gatherNs": 1218700,
+            "regularNs": 1629800,
+            "virtualNs": 717600,
+            "sourceOpenNs": 451800,
+            "sourceReadNs": 57600,
+            "queryNs": 2376300,
+            "primes": 124,
+            "primedFiles": 564,
+            "namesHash": 15837074653585802101,
+            "metadataHash": 13959407454886972714
+          },
+          "other": {
+            "directories": 25,
+            "dots": 25,
+            "wildcard": 24,
+            "initialSingle": 25,
+            "entries": 16282,
+            "singles": 253,
+            "sources": 553,
+            "sourceReads": 579,
+            "sourceOpens": 553,
+            "queries": 695,
+            "returns": 16330,
+            "overflows": 0,
+            "failures": 0,
+            "buildNs": 25603500,
+            "snapshotNs": 2862400,
+            "regularOpenNs": 650100,
+            "gatherNs": 21700700,
+            "regularNs": 370500,
+            "virtualNs": 31380400,
+            "sourceOpenNs": 17916100,
+            "sourceReadNs": 3468700,
+            "queryNs": 31785900,
+            "primes": 0,
+            "primedFiles": 0,
+            "namesHash": 9014288946771204109,
+            "metadataHash": 8523893059447577251
+          }
+        },
+        "total": {
+          "directories": 19289,
+          "dots": 19289,
+          "wildcard": 19289,
+          "initialSingle": 19289,
+          "entries": 224445,
+          "singles": 3566,
+          "sources": 25020,
+          "sourceReads": 8054,
+          "sourceOpens": 7961,
+          "queries": 81031,
+          "returns": 263023,
+          "overflows": 0,
+          "failures": 0,
+          "buildNs": 782661600,
+          "snapshotNs": 86789000,
+          "regularOpenNs": 289751700,
+          "gatherNs": 380338600,
+          "regularNs": 167867800,
+          "virtualNs": 430090900,
+          "sourceOpenNs": 269349400,
+          "sourceReadNs": 47023400,
+          "queryNs": 602302900,
+          "primes": 17059,
+          "primedFiles": 77553
+        },
+        "ms": {
+          "build_ms": 782.6616,
+          "snapshot_ms": 86.789,
+          "regularOpen_ms": 289.7517,
+          "gather_ms": 380.3386,
+          "regular_ms": 167.8678,
+          "virtual_ms": 430.0909,
+          "sourceOpen_ms": 269.3494,
+          "sourceRead_ms": 47.0234,
+          "query_ms": 602.3029,
+          "listing_ms": 1384.9645
+        },
+        "kid_highheel": [
+          "503/24607"
+        ],
+        "game_to_data_mean_cpu": 29.7,
+        "pre_d3d": 5.601,
+        "mo_to_menu": 106.373,
+        "save": false
+      },
+      "ini": {
+        "label": "suite1",
+        "trace": "704A3994344A097E58623709896811C95041ACEC673FA033230B5D024A32631A",
+        "fingerprint": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+        "main_menu": true,
+        "save_checked": false,
+        "calls": 38916,
+        "data_passes": 21,
+        "data_calls": 35532,
+        "changed": 23,
+        "skipped": 26295,
+        "data_s": 0.536851,
+        "post_to_d3d_s": 5.601,
+        "mo_to_game_s": 14.157,
+        "game_to_input_s": 20.375,
+        "input_to_data_s": 27.963,
+        "data_to_menu_s": 43.878,
+        "mo_to_menu_s": 106.373
+      }
+    },
+    {
+      "session": {
+        "trace": "704A3994344A097E58623709896811C95041ACEC673FA033230B5D024A32631A",
+        "crc": "absent",
+        "crc_benchmark": false,
+        "label": "suite2",
+        "mo": "2026-12-12T15:40:16.5718016+09:00",
+        "game": "2026-12-12T15:40:32.5230974+09:00",
+        "mo_pid": 62056,
+        "game_pid": 59156,
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "usvfs": "0.5.7.2-pr99-alpha.9-tkl.2-scan3",
+        "usvfs_hash": "25763E0F0898FA660F961FCA98E7D01D2A369143F4CF24B8BC2E7B662EB2DBB7",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins_bytes": 148225,
+        "loadorder_bytes": 146152,
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "kid": "1EEEF028D404BC1D0DF93DEEEE2400E8F4A3EDF5E3211DD0F1144D829443CF52",
+        "compass": "76EBF2A101F58C85F14E6183AAF196F00F56DE551E25C607FE7F9AE2C6D22034",
+        "compass_ini": "33B2CCE92AE3809175AAEA69F7345F310E4FB78E8F1808FD4A77D915778FFE74",
+        "plugins_idle": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958"
+      },
+      "seconds": {
+        "mo_to_game": 15.951,
+        "game_to_input": 21.862,
+        "input_to_data": 30.468,
+        "game_to_data": 52.33,
+        "data_to_menu": 43.892,
+        "game_to_menu": 96.222,
+        "mo_to_menu": 112.173,
+        "menu_to_loading_closed": 0.021,
+        "save_pre_to_post": 23.231,
+        "kid_lookup": 2.676,
+        "kid_distribution": 0.888,
+        "sky_total": 10.16642,
+        "sky_spell_in_total": 7.898285,
+        "oar_reported_sum": 11.143,
+        "pg_main_wait": 0.651,
+        "mo_before_root": 8.589,
+        "root_build": 1.905,
+        "mappings_to_game": 5.444,
+        "game_to_engine_preload": 0.694903,
+        "engine_preload_to_cs": 1.483,
+        "cs_to_ce_done": 0.034,
+        "ce_done_to_compass": 0.001578,
+        "compass_to_skse_fcl": 0.215422,
+        "skse_fcl_to_post": 2.001,
+        "post_to_postpost": 1.01,
+        "postpost_to_d3d": 5.568,
+        "d3d_to_original_swap": 0.368,
+        "original_swap_to_proxy": 6.082,
+        "proxy_to_pbr": 0.789,
+        "pbr_to_init3d": 3.374,
+        "init3d_to_input": 0.241,
+        "input_to_menu": 74.36
+      },
+      "kid_ini": 356,
+      "kid_rows": 5786,
+      "kid_totals": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba",
+      "kid_order": {
+        "order_sha256": "ca49c2e8c192828ffccf6bbec67069ad00a960ad246c7431f0979fa900616608",
+        "ordinal": {
+          "HighHeel": 1484,
+          "OCF_FeetTypeHeels_Boots": 1485
+        },
+        "totals": {
+          "HighHeel": "499/24607",
+          "OCF_FeetTypeHeels_Boots": "83/24607"
+        }
+      },
+      "skse_count": 347,
+      "shared_skse": "BCB0ACA1326531CC06799A8319DBDF355CE69FB8C613D05DCC9B003185470E2E",
+      "hud": {
+        "Started loading HUD patches": 1,
+        "After replacing:": 1,
+        "Finished loading HUD patches": 1,
+        "QuestItemList added to HUD elements": 1,
+        "Extensions initialization finished": 1,
+        "Obtained NND API": 1,
+        "Failed to obtain NND API": 0,
+        "snapshot": {
+          "compass": "Compass",
+          "quest_list": "QuestItemList",
+          "visible": true,
+          "xscale": 100,
+          "members_read": [
+            "SetUnits",
+            "SetMarkers",
+            "AddToHudElements"
+          ]
+        }
+      },
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 59156,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        },
+        "save": {
+          "save": "TN_autotest_base",
+          "playerLoaded": true,
+          "pid": 59156,
+          "frame": 8262,
+          "messageBoxOpen": false
+        }
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 11.8,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 15,
+          "mean_busy": 49.0,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 53,
+          "mean_busy": 50.5,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 44,
+          "mean_busy": 33.7,
+          "saturated": 0
+        }
+      },
+      "scan": {
+        "config": {
+          "profile": "TKL - MUNG ADDON - SPS Test",
+          "mo2": "2.5.2",
+          "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+          "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+          "plugins_idle": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958",
+          "kid": "1EEEF028D404BC1D0DF93DEEEE2400E8F4A3EDF5E3211DD0F1144D829443CF52",
+          "compass": "76EBF2A101F58C85F14E6183AAF196F00F56DE551E25C607FE7F9AE2C6D22034",
+          "compass_ini": "33B2CCE92AE3809175AAEA69F7345F310E4FB78E8F1808FD4A77D915778FFE74",
+          "crc": "absent",
+          "trace": "704A3994344A097E58623709896811C95041ACEC673FA033230B5D024A32631A"
+        },
+        "label": "suite2",
+        "mode": 3,
+        "usvfs_hash": "25763E0F0898FA660F961FCA98E7D01D2A369143F4CF24B8BC2E7B662EB2DBB7",
+        "groups": {
+          "meshes": {
+            "directories": 15323,
+            "dots": 15323,
+            "wildcard": 15323,
+            "initialSingle": 15323,
+            "entries": 159421,
+            "singles": 2473,
+            "sources": 19475,
+            "sourceReads": 5648,
+            "sourceOpens": 5616,
+            "queries": 63573,
+            "returns": 190067,
+            "overflows": 0,
+            "failures": 0,
+            "buildNs": 559562200,
+            "snapshotNs": 63205900,
+            "regularOpenNs": 214982000,
+            "gatherNs": 262639400,
+            "regularNs": 119354500,
+            "virtualNs": 291613100,
+            "sourceOpenNs": 187119200,
+            "sourceReadNs": 31426200,
+            "queryNs": 414299500,
+            "primes": 13859,
+            "primedFiles": 63174,
+            "namesHash": 15558786915445347857,
+            "metadataHash": 1220416632519464387
+          },
+          "textures": {
+            "directories": 1688,
+            "dots": 1688,
+            "wildcard": 1688,
+            "initialSingle": 1688,
+            "entries": 22308,
+            "singles": 640,
+            "sources": 2638,
+            "sourceReads": 1214,
+            "sourceOpens": 1196,
+            "queries": 7209,
+            "returns": 25684,
+            "overflows": 0,
+            "failures": 0,
+            "buildNs": 73907700,
+            "snapshotNs": 7812600,
+            "regularOpenNs": 25111300,
+            "gatherNs": 38508000,
+            "regularNs": 13524400,
+            "virtualNs": 67149800,
+            "sourceOpenNs": 45717100,
+            "sourceReadNs": 6428600,
+            "queryNs": 81051100,
+            "primes": 1442,
+            "primedFiles": 5308,
+            "namesHash": 14213109956868573080,
+            "metadataHash": 16329076435129808284
+          },
+          "sound": {
+            "directories": 1559,
+            "dots": 1559,
+            "wildcard": 1559,
+            "initialSingle": 1559,
+            "entries": 36321,
+            "singles": 182,
+            "sources": 1748,
+            "sourceReads": 627,
+            "sourceOpens": 585,
+            "queries": 7338,
+            "returns": 39439,
+            "overflows": 0,
+            "failures": 0,
+            "buildNs": 89300000,
+            "snapshotNs": 9748300,
+            "regularOpenNs": 23068300,
+            "gatherNs": 54051900,
+            "regularNs": 16852400,
+            "virtualNs": 42504800,
+            "sourceOpenNs": 19073500,
+            "sourceReadNs": 6770000,
+            "queryNs": 59739800,
+            "primes": 1163,
+            "primedFiles": 6670,
+            "namesHash": 9586080063663576494,
+            "metadataHash": 16905415916972073370
+          },
+          "interface": {
+            "directories": 593,
+            "dots": 593,
+            "wildcard": 593,
+            "initialSingle": 593,
+            "entries": 5687,
+            "singles": 262,
+            "sources": 1020,
+            "sourceReads": 550,
+            "sourceOpens": 549,
+            "queries": 2405,
+            "returns": 6873,
+            "overflows": 0,
+            "failures": 0,
+            "buildNs": 21245000,
+            "snapshotNs": 2325300,
+            "regularOpenNs": 8377100,
+            "gatherNs": 9825900,
+            "regularNs": 4353700,
+            "virtualNs": 25617000,
+            "sourceOpenNs": 17755000,
+            "sourceReadNs": 2316100,
+            "queryNs": 30095200,
+            "primes": 471,
+            "primedFiles": 1837,
+            "namesHash": 6366383441288697600,
+            "metadataHash": 4840671533082886776
+          },
+          "music": {
+            "directories": 126,
+            "dots": 126,
+            "wildcard": 126,
+            "initialSingle": 126,
+            "entries": 708,
+            "singles": 9,
+            "sources": 139,
+            "sourceReads": 15,
+            "sourceOpens": 15,
+            "queries": 506,
+            "returns": 960,
+            "overflows": 0,
+            "failures": 0,
+            "buildNs": 3423000,
+            "snapshotNs": 356800,
+            "regularOpenNs": 1725200,
+            "gatherNs": 1205000,
+            "regularNs": 1054800,
+            "virtualNs": 687800,
+            "sourceOpenNs": 442300,
+            "sourceReadNs": 55700,
+            "queryNs": 1766100,
+            "primes": 124,
+            "primedFiles": 564,
+            "namesHash": 15837074653585802101,
+            "metadataHash": 13959407454886972714
+          },
+          "other": {
+            "directories": 25,
+            "dots": 25,
+            "wildcard": 24,
+            "initialSingle": 25,
+            "entries": 16282,
+            "singles": 253,
+            "sources": 553,
+            "sourceReads": 579,
+            "sourceOpens": 553,
+            "queries": 695,
+            "returns": 16330,
+            "overflows": 0,
+            "failures": 0,
+            "buildNs": 23199400,
+            "snapshotNs": 2577700,
+            "regularOpenNs": 782700,
+            "gatherNs": 19441600,
+            "regularNs": 334300,
+            "virtualNs": 29566300,
+            "sourceOpenNs": 16816900,
+            "sourceReadNs": 3377300,
+            "queryNs": 29932800,
+            "primes": 0,
+            "primedFiles": 0,
+            "namesHash": 16018213535049975397,
+            "metadataHash": 321312086853458705
+          }
+        },
+        "total": {
+          "directories": 19289,
+          "dots": 19289,
+          "wildcard": 19289,
+          "initialSingle": 19289,
+          "entries": 224445,
+          "singles": 3566,
+          "sources": 25020,
+          "sourceReads": 8054,
+          "sourceOpens": 7961,
+          "queries": 81031,
+          "returns": 263023,
+          "overflows": 0,
+          "failures": 0,
+          "buildNs": 747437900,
+          "snapshotNs": 83448900,
+          "regularOpenNs": 273263900,
+          "gatherNs": 366230200,
+          "regularNs": 155139800,
+          "virtualNs": 427572500,
+          "sourceOpenNs": 270107100,
+          "sourceReadNs": 46996600,
+          "queryNs": 586951700,
+          "primes": 17059,
+          "primedFiles": 77553
+        },
+        "ms": {
+          "build_ms": 747.4379,
+          "snapshot_ms": 83.4489,
+          "regularOpen_ms": 273.2639,
+          "gather_ms": 366.2302,
+          "regular_ms": 155.1398,
+          "virtual_ms": 427.5725,
+          "sourceOpen_ms": 270.1071,
+          "sourceRead_ms": 46.9966,
+          "query_ms": 586.9517,
+          "listing_ms": 1334.3896
+        },
+        "kid_highheel": [
+          "499/24607"
+        ],
+        "game_to_data_mean_cpu": 50.5,
+        "pre_d3d": 5.568,
+        "mo_to_menu": 112.173,
+        "save": true
+      },
+      "ini": {
+        "label": "suite2",
+        "trace": "704A3994344A097E58623709896811C95041ACEC673FA033230B5D024A32631A",
+        "fingerprint": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+        "main_menu": true,
+        "save_checked": true,
+        "calls": 38916,
+        "data_passes": 21,
+        "data_calls": 35532,
+        "changed": 23,
+        "skipped": 26295,
+        "data_s": 0.563909,
+        "post_to_d3d_s": 5.568,
+        "mo_to_game_s": 15.951,
+        "game_to_input_s": 21.862,
+        "input_to_data_s": 30.468,
+        "data_to_menu_s": 43.892,
+        "mo_to_menu_s": 112.173
+      }
+    },
+    {
+      "session": {
+        "trace": "absent",
+        "crc": "absent",
+        "crc_benchmark": false,
+        "label": "stock2",
+        "mo": "2026-12-12T15:43:52.0656608+09:00",
+        "game": "2026-12-12T15:44:08.7118537+09:00",
+        "mo_pid": 62764,
+        "game_pid": 50152,
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "usvfs": "0.5.7.2-pr99-alpha.9",
+        "usvfs_hash": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins_bytes": 148225,
+        "loadorder_bytes": 146152,
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "kid": "E7526B84193E04CAB0B73735698311A36C0851C3726C7EF6CF57E2C6AA2065CE",
+        "compass": "4449723B381FA111FA8F21BFDE4E899DCE53001308F0CC1920C55033BF0F51BA",
+        "compass_ini": "33B2CCE92AE3809175AAEA69F7345F310E4FB78E8F1808FD4A77D915778FFE74",
+        "plugins_idle": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958"
+      },
+      "seconds": {
+        "mo_to_game": 16.646,
+        "game_to_input": 29.347,
+        "input_to_data": 29.249,
+        "game_to_data": 58.596,
+        "data_to_menu": 65.808,
+        "game_to_menu": 124.404,
+        "mo_to_menu": 141.05,
+        "menu_to_loading_closed": 0.021,
+        "kid_lookup": 2.71,
+        "kid_distribution": 21.433,
+        "sky_total": 10.390538,
+        "sky_spell_in_total": 8.077178,
+        "oar_reported_sum": 11.509,
+        "pg_main_wait": 0.653,
+        "mo_before_root": 8.443,
+        "root_build": 2.141,
+        "mappings_to_game": 6.045,
+        "game_to_engine_preload": 0.639147,
+        "engine_preload_to_cs": 1.364,
+        "cs_to_ce_done": 0.036,
+        "ce_done_to_compass": 6.002874,
+        "compass_to_skse_fcl": 0.210126,
+        "skse_fcl_to_post": 2.001,
+        "post_to_postpost": 1.005,
+        "postpost_to_d3d": 8.435,
+        "d3d_to_original_swap": 0.349,
+        "original_swap_to_proxy": 5.122,
+        "proxy_to_pbr": 0.677,
+        "pbr_to_init3d": 3.259,
+        "init3d_to_input": 0.247,
+        "input_to_menu": 95.057
+      },
+      "kid_ini": 356,
+      "kid_rows": 5786,
+      "kid_totals": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+      "kid_order": {
+        "order_sha256": "9edc58a148605a8ddf3d05963b88e0e5fe54f6dae3598ee623c1cce1d891bae5",
+        "ordinal": {
+          "HighHeel": 1405,
+          "OCF_FeetTypeHeels_Boots": 1404
+        },
+        "totals": {
+          "OCF_FeetTypeHeels_Boots": "83/24607",
+          "HighHeel": "503/24607"
+        }
+      },
+      "skse_count": 346,
+      "shared_skse": "BCB0ACA1326531CC06799A8319DBDF355CE69FB8C613D05DCC9B003185470E2E",
+      "hud": {
+        "Started loading HUD patches": 0,
+        "After replacing:": 0,
+        "Finished loading HUD patches": 0,
+        "QuestItemList added to HUD elements": 0,
+        "Extensions initialization finished": 0,
+        "Obtained NND API": 1,
+        "Failed to obtain NND API": 0
+      },
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 50152,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        }
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 17.4,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 17,
+          "mean_busy": 29.7,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 58,
+          "mean_busy": 30.8,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 66,
+          "mean_busy": 36.5,
+          "saturated": 0
+        }
+      }
+    }
+  ]
+}

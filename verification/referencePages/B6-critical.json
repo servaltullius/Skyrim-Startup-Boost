@@ -1,0 +1,10445 @@
+{
+ "pid": 41316,
+ "main": 43880,
+ "loader": 45916,
+ "times": {
+  "launcher": 5.79962,
+  "game_start": 2.36328,
+  "plugin_setup": 3.103,
+  "before_d3d": 2.79,
+  "graphics": 3.974,
+  "input_setup": 3.11874,
+  "data": 12.40472,
+  "listeners": 17.00055
+ },
+ "sections": {
+  "launcher": {
+   "samples": 8250,
+   "leaf": [
+    [
+     "ntdll.dll",
+     5700
+    ],
+    [
+     "qt6core.dll",
+     879
+    ],
+    [
+     "python312.dll",
+     466
+    ],
+    [
+     "modorganizer.exe",
+     218
+    ],
+    [
+     "libcrypto-3-x64.dll",
+     190
+    ],
+    [
+     "usvfs_x64.dll",
+     184
+    ],
+    [
+     "vcruntime140.dll",
+     80
+    ],
+    [
+     "win32u.dll",
+     80
+    ],
+    [
+     "ucrtbase.dll",
+     75
+    ],
+    [
+     "kernelbase.dll",
+     60
+    ],
+    [
+     "imagehlp.dll",
+     51
+    ],
+    [
+     "msvcp140.dll",
+     37
+    ],
+    [
+     "clr.dll",
+     33
+    ],
+    [
+     "clrjit.dll",
+     23
+    ],
+    [
+     "qt6gui.dll",
+     22
+    ],
+    [
+     "mobase.cp312-win_amd64.pyd",
+     17
+    ],
+    [
+     "kernel32.dll",
+     15
+    ],
+    [
+     "sip.cp312-win_amd64.pyd",
+     14
+    ],
+    [
+     "nvwgf2umx.dll",
+     11
+    ],
+    [
+     "vcruntime140_1.dll",
+     7
+    ]
+   ],
+   "groups": [
+    [
+     "qt6core.dll",
+     2865
+    ],
+    [
+     "VFS",
+     2357
+    ],
+    [
+     "modorganizer.exe",
+     1135
+    ],
+    [
+     "python312.dll",
+     1044
+    ],
+    [
+     "libcrypto-3-x64.dll",
+     192
+    ],
+    [
+     "win32u.dll",
+     80
+    ],
+    [
+     "ntdll.dll",
+     75
+    ],
+    [
+     "mobase.cp312-win_amd64.pyd",
+     74
+    ],
+    [
+     "imagehlp.dll",
+     51
+    ],
+    [
+     "clr.dll",
+     48
+    ],
+    [
+     "qt6gui.dll",
+     28
+    ],
+    [
+     "clrjit.dll",
+     23
+    ],
+    [
+     "graphics",
+     22
+    ],
+    [
+     "combase.dll",
+     19
+    ],
+    [
+     "windows.storage.dll",
+     19
+    ],
+    [
+     "runner.dll",
+     18
+    ],
+    [
+     "sip.cp312-win_amd64.pyd",
+     15
+    ],
+    [
+     "cfgmgr32.dll",
+     12
+    ],
+    [
+     "mscoreei.dll",
+     11
+    ],
+    [
+     "nvoglv64.dll",
+     10
+    ],
+    [
+     "qtcore.pyd",
+     9
+    ],
+    [
+     "fomod_plus_installer.dll",
+     8
+    ],
+    [
+     "uibase.dll",
+     7
+    ],
+    [
+     "urlmon.dll",
+     6
+    ],
+    [
+     "rpcrt4.dll",
+     6
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     7845
+    ],
+    [
+     "kernel32.dll",
+     7534
+    ],
+    [
+     "ucrtbase.dll",
+     5241
+    ],
+    [
+     "kernelbase.dll",
+     4606
+    ],
+    [
+     "modorganizer.exe",
+     4107
+    ],
+    [
+     "qt6core.dll",
+     3353
+    ],
+    [
+     "usvfs_x64.dll",
+     2961
+    ],
+    [
+     "python312.dll",
+     2955
+    ],
+    [
+     "mobase.cp312-win_amd64.pyd",
+     1388
+    ],
+    [
+     "qtcore.pyd",
+     1018
+    ],
+    [
+     "sip.cp312-win_amd64.pyd",
+     810
+    ],
+    [
+     "uibase.dll",
+     790
+    ],
+    [
+     "qt6widgets.dll",
+     601
+    ],
+    [
+     "msvcp140.dll",
+     534
+    ],
+    [
+     "qt6gui.dll",
+     490
+    ],
+    [
+     "runner.dll",
+     208
+    ],
+    [
+     "libcrypto-3-x64.dll",
+     192
+    ],
+    [
+     "plugin_python.dll",
+     186
+    ],
+    [
+     "vcruntime140.dll",
+     108
+    ],
+    [
+     "win32u.dll",
+     92
+    ],
+    [
+     "game_skyrimse.dll",
+     92
+    ],
+    [
+     "clr.dll",
+     79
+    ],
+    [
+     "user32.dll",
+     73
+    ],
+    [
+     "nvoglv64.dll",
+     62
+    ],
+    [
+     "combase.dll",
+     56
+    ]
+   ],
+   "vfs_frames": 2961,
+   "vfs": {
+    "0x10fb89": 1,
+    "0x5836d": 1,
+    "0x57d91": 1,
+    "0x10fb88": 1,
+    "0x57baf": 1,
+    "0x57183": 1480,
+    "0x57345": 176,
+    "0x65aa1": 2,
+    "0x5736b": 227,
+    "0x59138": 20,
+    "0x10fb7f": 80,
+    "0x63334": 1,
+    "0x57cf3": 1,
+    "0x63382": 2,
+    "0x54cc1": 4,
+    "0x57e96": 1,
+    "0x57a3f": 2,
+    "0x63330": 1,
+    "0xa655": 1,
+    "0x59246": 1,
+    "0x57ab8": 1,
+    "0x57fa2": 2,
+    "0x54a9f": 1,
+    "0x57ab2": 3,
+    "0x55ab3": 1,
+    "0x179d1": 1,
+    "0x55acc": 2,
+    "0xe4e97": 2,
+    "0x8a5e0": 1,
+    "0x57ab5": 1,
+    "0x57480": 1,
+    "0x4bd41": 1,
+    "0x4e0b7": 1,
+    "0x55aba": 2,
+    "0x65a1c": 2,
+    "0x54bbe": 1,
+    "0x57df3": 1,
+    "0x4e0de": 1,
+    "0x55ab7": 1,
+    "0x62bfd": 1,
+    "0x62bf6": 1,
+    "0x5a720": 123,
+    "0x110157": 1,
+    "0x5d89e": 11,
+    "0x6224e": 445,
+    "0x61ef4": 35,
+    "0x5dc71": 4,
+    "0x6212e": 9,
+    "0x5a9a2": 1,
+    "0x5a786": 4,
+    "0x6080e": 1,
+    "0x5a67c": 1,
+    "0x5a3c8": 2,
+    "0x5e5ff": 2,
+    "0x5a348": 1,
+    "0x61f77": 1,
+    "0x61c20": 1,
+    "0x5ab36": 2,
+    "0x6212a": 1,
+    "0x61c03": 1,
+    "0x61f1a": 1,
+    "0x5a38c": 1,
+    "0x61f5c": 1,
+    "0x5e8f3": 1,
+    "0x61de4": 1,
+    "0x5dcd7": 1,
+    "0x61f6a": 1,
+    "0x5a100": 1,
+    "0x61f73": 1,
+    "0x53712": 1,
+    "0x62133": 1,
+    "0x5a3d9": 1,
+    "0x6223c": 1,
+    "0x5dc82": 1,
+    "0x607f3": 2,
+    "0x614ed": 17,
+    "0x58321": 1,
+    "0x33fdd": 2,
+    "0x10fb66": 1,
+    "0x7d0b9": 1,
+    "0x7cb42": 1,
+    "0x7b3e5": 40,
+    "0x7c0ae": 5,
+    "0x7c088": 6,
+    "0x5f89": 1,
+    "0x7c113": 1,
+    "0x7bbb5": 1,
+    "0x7438": 22,
+    "0x72003": 32,
+    "0x72007": 1,
+    "0x74c51": 1,
+    "0x7165b": 2,
+    "0x87cff": 1,
+    "0x81234": 1,
+    "0x76907": 1,
+    "0x72ec9": 2,
+    "0x749c2": 1,
+    "0x71bf1": 3,
+    "0x7163d": 1,
+    "0x749c6": 4,
+    "0x80b17": 1,
+    "0x72d99": 3,
+    "0x8b9bd": 1,
+    "0x8b758": 1,
+    "0x8b7e8": 1,
+    "0x8127e": 1,
+    "0x8141a": 1,
+    "0x81246": 1,
+    "0x71653": 2,
+    "0x72de5": 1,
+    "0x71bda": 1,
+    "0x8db60": 1,
+    "0x72d65": 1,
+    "0x81242": 1,
+    "0x71bc7": 1,
+    "0x749d0": 3,
+    "0x812cc": 1,
+    "0x8dcd3": 3,
+    "0x749b4": 1,
+    "0x5bf50": 1,
+    "0x749b8": 1,
+    "0x716be": 1,
+    "0x71bce": 1,
+    "0x72f6e": 1,
+    "0x72da0": 2,
+    "0x72d79": 1,
+    "0x72d6e": 1,
+    "0x71a94": 1,
+    "0x8dd25": 1,
+    "0x71ac5": 1,
+    "0x88e9a": 1,
+    "0x71ba5": 1,
+    "0x7ede1": 1,
+    "0x834bf": 1,
+    "0x8350c": 1,
+    "0x83508": 1,
+    "0x4b18c": 1,
+    "0x836e9": 14,
+    "0x8508b": 6,
+    "0x837a1": 1,
+    "0x4ced": 2,
+    "0x4ca5": 1,
+    "0x534ba": 1,
+    "0x4d8a9": 1,
+    "0x85044": 1,
+    "0x8489c": 1,
+    "0x109a3b": 2,
+    "0x24839": 2,
+    "0x8ab95": 1,
+    "0xa56b": 1,
+    "0x29a15": 1,
+    "0x5c998": 1,
+    "0x91dae": 1,
+    "0x5ca8d": 2,
+    "0x5c96c": 1,
+    "0x5c9d9": 5,
+    "0x71821": 15,
+    "0x58495": 11,
+    "0x71807": 2
+   },
+   "engine": {}
+  },
+  "game_start": {
+   "samples": 1215,
+   "leaf": [
+    [
+     "ntdll.dll",
+     763
+    ],
+    [
+     "alternateconversationcamera.dll",
+     169
+    ],
+    [
+     "betterjumpingse.dll",
+     122
+    ],
+    [
+     "usvfs_x64.dll",
+     40
+    ],
+    [
+     "vcruntime140.dll",
+     25
+    ],
+    [
+     "skyrimupscaler.dll",
+     16
+    ],
+    [
+     "kernel32.dll",
+     15
+    ],
+    [
+     "skyrimse.exe",
+     11
+    ],
+    [
+     "ucrtbase.dll",
+     9
+    ],
+    [
+     "accuratepenetration.dll",
+     8
+    ],
+    [
+     "enginefixes.dll",
+     5
+    ],
+    [
+     "steamclient64.dll",
+     4
+    ],
+    [
+     "communityshaders.dll",
+     4
+    ],
+    [
+     "tier0_s64.dll",
+     3
+    ],
+    [
+     "windowscodecs.dll",
+     3
+    ],
+    [
+     "equipenchantmentfix.dll",
+     3
+    ],
+    [
+     "kernelbase.dll",
+     2
+    ],
+    [
+     "actorlimitfix.dll",
+     2
+    ],
+    [
+     "dragonbornsbestiary.dll",
+     2
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "ntdll.dll",
+     763
+    ],
+    [
+     "alternateconversationcamera.dll",
+     169
+    ],
+    [
+     "betterjumpingse.dll",
+     122
+    ],
+    [
+     "VFS",
+     40
+    ],
+    [
+     "vcruntime140.dll",
+     25
+    ],
+    [
+     "skyrimupscaler.dll",
+     16
+    ],
+    [
+     "kernel32.dll",
+     15
+    ],
+    [
+     "skyrimse.exe",
+     11
+    ],
+    [
+     "ucrtbase.dll",
+     9
+    ],
+    [
+     "accuratepenetration.dll",
+     8
+    ],
+    [
+     "enginefixes.dll",
+     5
+    ],
+    [
+     "steamclient64.dll",
+     4
+    ],
+    [
+     "communityshaders.dll",
+     4
+    ],
+    [
+     "tier0_s64.dll",
+     3
+    ],
+    [
+     "graphics",
+     3
+    ],
+    [
+     "equipenchantmentfix.dll",
+     3
+    ],
+    [
+     "kernelbase.dll",
+     2
+    ],
+    [
+     "actorlimitfix.dll",
+     2
+    ],
+    [
+     "dragonbornsbestiary.dll",
+     2
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ],
+    [
+     "combase.dll",
+     1
+    ],
+    [
+     "user32.dll",
+     1
+    ],
+    [
+     "bettercarriagedestinations.dll",
+     1
+    ],
+    [
+     "bugfixessse.dll",
+     1
+    ],
+    [
+     "destroy-orphan-hazards.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     763
+    ],
+    [
+     "alternateconversationcamera.dll",
+     169
+    ],
+    [
+     "betterjumpingse.dll",
+     122
+    ],
+    [
+     "usvfs_x64.dll",
+     40
+    ],
+    [
+     "vcruntime140.dll",
+     25
+    ],
+    [
+     "skyrimupscaler.dll",
+     16
+    ],
+    [
+     "kernel32.dll",
+     15
+    ],
+    [
+     "skyrimse.exe",
+     11
+    ],
+    [
+     "ucrtbase.dll",
+     9
+    ],
+    [
+     "accuratepenetration.dll",
+     8
+    ],
+    [
+     "enginefixes.dll",
+     5
+    ],
+    [
+     "steamclient64.dll",
+     4
+    ],
+    [
+     "communityshaders.dll",
+     4
+    ],
+    [
+     "tier0_s64.dll",
+     3
+    ],
+    [
+     "windowscodecs.dll",
+     3
+    ],
+    [
+     "equipenchantmentfix.dll",
+     3
+    ],
+    [
+     "kernelbase.dll",
+     2
+    ],
+    [
+     "actorlimitfix.dll",
+     2
+    ],
+    [
+     "dragonbornsbestiary.dll",
+     2
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ],
+    [
+     "combase.dll",
+     1
+    ],
+    [
+     "user32.dll",
+     1
+    ],
+    [
+     "bettercarriagedestinations.dll",
+     1
+    ],
+    [
+     "bugfixessse.dll",
+     1
+    ],
+    [
+     "destroy-orphan-hazards.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 40,
+   "vfs": {
+    "0x4db50": 1,
+    "0x46dc5": 6,
+    "0x46e40": 1,
+    "0x110150": 1,
+    "0xf0af4": 1,
+    "0xa8f3b": 1,
+    "0xbf95": 1,
+    "0xda096": 1,
+    "0x4ba0c": 1,
+    "0x88b2": 1,
+    "0xa8f61": 2,
+    "0xf1568": 1,
+    "0xc1db5": 1,
+    "0xf7742": 1,
+    "0x44047": 1,
+    "0xf1596": 2,
+    "0x10d4bc": 1,
+    "0xf0adc": 1,
+    "0x6605f": 3,
+    "0xab891": 1,
+    "0x97afb": 1,
+    "0xc1de2": 1,
+    "0xf0b06": 2,
+    "0xb7662": 1,
+    "0x5f61e": 1,
+    "0x106013": 1,
+    "0xaa683": 1,
+    "0x8932": 1,
+    "0xf1475": 1,
+    "0x5f2a5": 1
+   },
+   "engine": {
+    "0x383e2ff": 1,
+    "0x383e544": 1,
+    "0x383e7f8": 1,
+    "0x383e8f0": 4,
+    "0x383e8df": 2,
+    "0x2224c8": 1,
+    "0x142679": 1
+   }
+  },
+  "plugin_setup": {
+   "samples": 1359,
+   "leaf": [
+    [
+     "ntdll.dll",
+     592
+    ],
+    [
+     "po3_lockvariations.dll",
+     319
+    ],
+    [
+     "usvfs_x64.dll",
+     85
+    ],
+    [
+     "mrcrashfix.dll",
+     45
+    ],
+    [
+     "vcruntime140.dll",
+     37
+    ],
+    [
+     "kernel32.dll",
+     33
+    ],
+    [
+     "nativeeditoridfix.dll",
+     28
+    ],
+    [
+     "rememberlockpickangle.dll",
+     26
+    ],
+    [
+     "papyrusutil.dll",
+     25
+    ],
+    [
+     "po3_keyworditemdistributor.dll",
+     18
+    ],
+    [
+     "ucrtbase.dll",
+     16
+    ],
+    [
+     "hitchhunter.dll",
+     9
+    ],
+    [
+     "tms_aipathingfreezefix.dll",
+     9
+    ],
+    [
+     "npcsnamesdistributor.dll",
+     9
+    ],
+    [
+     "lockpickrevealbar.dll",
+     8
+    ],
+    [
+     "po3_spellperkitemdistributor.dll",
+     7
+    ],
+    [
+     "obody.dll",
+     6
+    ],
+    [
+     "directxdatabasehelper.dll",
+     6
+    ],
+    [
+     "kernelbase.dll",
+     5
+    ],
+    [
+     "simpledualsheath.dll",
+     5
+    ]
+   ],
+   "groups": [
+    [
+     "ntdll.dll",
+     592
+    ],
+    [
+     "po3_lockvariations.dll",
+     319
+    ],
+    [
+     "VFS",
+     85
+    ],
+    [
+     "mrcrashfix.dll",
+     45
+    ],
+    [
+     "vcruntime140.dll",
+     37
+    ],
+    [
+     "kernel32.dll",
+     33
+    ],
+    [
+     "nativeeditoridfix.dll",
+     28
+    ],
+    [
+     "rememberlockpickangle.dll",
+     26
+    ],
+    [
+     "papyrusutil.dll",
+     25
+    ],
+    [
+     "po3_keyworditemdistributor.dll",
+     18
+    ],
+    [
+     "ucrtbase.dll",
+     16
+    ],
+    [
+     "hitchhunter.dll",
+     9
+    ],
+    [
+     "tms_aipathingfreezefix.dll",
+     9
+    ],
+    [
+     "npcsnamesdistributor.dll",
+     9
+    ],
+    [
+     "lockpickrevealbar.dll",
+     8
+    ],
+    [
+     "po3_spellperkitemdistributor.dll",
+     7
+    ],
+    [
+     "obody.dll",
+     6
+    ],
+    [
+     "directxdatabasehelper.dll",
+     6
+    ],
+    [
+     "kernelbase.dll",
+     5
+    ],
+    [
+     "simpledualsheath.dll",
+     5
+    ],
+    [
+     "playernamerandomizer.dll",
+     5
+    ],
+    [
+     "msvcp140.dll",
+     4
+    ],
+    [
+     "questjournaloverhaul.dll",
+     4
+    ],
+    [
+     "skyrimuncapper.dll",
+     4
+    ],
+    [
+     "immersiveequipmentdisplays.dll",
+     3
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     592
+    ],
+    [
+     "po3_lockvariations.dll",
+     319
+    ],
+    [
+     "usvfs_x64.dll",
+     85
+    ],
+    [
+     "mrcrashfix.dll",
+     45
+    ],
+    [
+     "vcruntime140.dll",
+     37
+    ],
+    [
+     "kernel32.dll",
+     33
+    ],
+    [
+     "nativeeditoridfix.dll",
+     28
+    ],
+    [
+     "rememberlockpickangle.dll",
+     26
+    ],
+    [
+     "papyrusutil.dll",
+     25
+    ],
+    [
+     "po3_keyworditemdistributor.dll",
+     18
+    ],
+    [
+     "ucrtbase.dll",
+     16
+    ],
+    [
+     "hitchhunter.dll",
+     9
+    ],
+    [
+     "tms_aipathingfreezefix.dll",
+     9
+    ],
+    [
+     "npcsnamesdistributor.dll",
+     9
+    ],
+    [
+     "lockpickrevealbar.dll",
+     8
+    ],
+    [
+     "po3_spellperkitemdistributor.dll",
+     7
+    ],
+    [
+     "obody.dll",
+     6
+    ],
+    [
+     "directxdatabasehelper.dll",
+     6
+    ],
+    [
+     "kernelbase.dll",
+     5
+    ],
+    [
+     "simpledualsheath.dll",
+     5
+    ],
+    [
+     "playernamerandomizer.dll",
+     5
+    ],
+    [
+     "msvcp140.dll",
+     4
+    ],
+    [
+     "questjournaloverhaul.dll",
+     4
+    ],
+    [
+     "skyrimuncapper.dll",
+     4
+    ],
+    [
+     "immersiveequipmentdisplays.dll",
+     3
+    ]
+   ],
+   "vfs_frames": 85,
+   "vfs": {
+    "0x56e60": 5,
+    "0xefff7": 1,
+    "0xf158f": 1,
+    "0xbfdcf": 1,
+    "0x11f28": 1,
+    "0x97654": 1,
+    "0x55ffb": 3,
+    "0xf0b06": 1,
+    "0x110157": 1,
+    "0x80f9f": 3,
+    "0xda078": 1,
+    "0xf0000": 1,
+    "0xf7734": 1,
+    "0xe01d5": 1,
+    "0x7a2a5": 1,
+    "0xac917": 1,
+    "0x556f0": 1,
+    "0xf1596": 2,
+    "0xded79": 1,
+    "0xdca36": 1,
+    "0xf76b3": 2,
+    "0xd3712": 1,
+    "0xf0a66": 1,
+    "0x56eb5": 1,
+    "0x45fab": 9,
+    "0x10c502": 1,
+    "0xbe9a0": 1,
+    "0xbe988": 1,
+    "0x4bd2d": 1,
+    "0xbe968": 1,
+    "0xbe95d": 1,
+    "0x36e06": 1,
+    "0xbe97f": 1,
+    "0xf0b02": 1,
+    "0xb36d5": 1,
+    "0x10fb7f": 1,
+    "0x65da4": 1,
+    "0x54e71": 1,
+    "0xaff38": 2,
+    "0x9955d": 2,
+    "0x58663": 2,
+    "0x9765b": 2,
+    "0xf76be": 1,
+    "0xb0255": 1,
+    "0x65e64": 1,
+    "0xb01a5": 1,
+    "0xf1568": 2,
+    "0xf7690": 1,
+    "0x54ec4": 1,
+    "0x80f98": 1,
+    "0x9587b": 2,
+    "0xb01ac": 1,
+    "0xb021b": 1,
+    "0xb1d25": 1,
+    "0x11f3a": 1,
+    "0xad996": 1,
+    "0x110c10": 1,
+    "0x95870": 1,
+    "0x94d09": 1,
+    "0xa9b24": 1,
+    "0xc1e55": 1
+   },
+   "engine": {
+    "0xcec63b": 1
+   }
+  },
+  "before_d3d": {
+   "samples": 1485,
+   "leaf": [
+    [
+     "ntdll.dll",
+     624
+    ],
+    [
+     "skyrimse.exe",
+     388
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     223
+    ],
+    [
+     "usvfs_x64.dll",
+     77
+    ],
+    [
+     "ucrtbase.dll",
+     40
+    ],
+    [
+     "enginefixes.dll",
+     34
+    ],
+    [
+     "crdw.dll",
+     28
+    ],
+    [
+     "vcruntime140.dll",
+     20
+    ],
+    [
+     "kernel32.dll",
+     14
+    ],
+    [
+     "bcryptprimitives.dll",
+     9
+    ],
+    [
+     "skyrimloadtrace.dll",
+     9
+    ],
+    [
+     "lexiconskse.dll",
+     4
+    ],
+    [
+     "win32u.dll",
+     3
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     2
+    ],
+    [
+     "kernelbase.dll",
+     2
+    ],
+    [
+     "overlayfix.dll",
+     1
+    ],
+    [
+     "showplayerinmenus.dll",
+     1
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ],
+    [
+     "user32.dll",
+     1
+    ],
+    [
+     "tier0_s64.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "VFS",
+     653
+    ],
+    [
+     "skyrimse.exe",
+     485
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     223
+    ],
+    [
+     "crdw.dll",
+     39
+    ],
+    [
+     "enginefixes.dll",
+     35
+    ],
+    [
+     "skyrimloadtrace.dll",
+     14
+    ],
+    [
+     "bcryptprimitives.dll",
+     9
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     6
+    ],
+    [
+     "lexiconskse.dll",
+     4
+    ],
+    [
+     "ntdll.dll",
+     4
+    ],
+    [
+     "win32u.dll",
+     3
+    ],
+    [
+     "ucrtbase.dll",
+     2
+    ],
+    [
+     "overlayfix.dll",
+     1
+    ],
+    [
+     "showplayerinmenus.dll",
+     1
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ],
+    [
+     "user32.dll",
+     1
+    ],
+    [
+     "tier0_s64.dll",
+     1
+    ],
+    [
+     "crashlogger.dll",
+     1
+    ],
+    [
+     "ssedisplaytweaks.dll",
+     1
+    ],
+    [
+     "graphics",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     1249
+    ],
+    [
+     "kernel32.dll",
+     791
+    ],
+    [
+     "skyrimse.exe",
+     689
+    ],
+    [
+     "usvfs_x64.dll",
+     654
+    ],
+    [
+     "crdw.dll",
+     358
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     275
+    ],
+    [
+     "kernelbase.dll",
+     84
+    ],
+    [
+     "ucrtbase.dll",
+     56
+    ],
+    [
+     "enginefixes.dll",
+     35
+    ],
+    [
+     "vcruntime140.dll",
+     20
+    ],
+    [
+     "skyrimloadtrace.dll",
+     18
+    ],
+    [
+     "bcryptprimitives.dll",
+     9
+    ],
+    [
+     "ssedisplaytweaks.dll",
+     7
+    ],
+    [
+     "crashlogger.dll",
+     7
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     6
+    ],
+    [
+     "lexiconskse.dll",
+     4
+    ],
+    [
+     "user32.dll",
+     4
+    ],
+    [
+     "skyrimdiag.dll",
+     4
+    ],
+    [
+     "simpleime.dll",
+     4
+    ],
+    [
+     "skyprompt.dll",
+     4
+    ],
+    [
+     "immersiveequipmentdisplays.dll",
+     4
+    ],
+    [
+     "po3_floatingsubtitles.dll",
+     4
+    ],
+    [
+     "dmenu.dll",
+     4
+    ],
+    [
+     "openanimationreplacer.dll",
+     4
+    ],
+    [
+     "maxsudetectionmeter.dll",
+     4
+    ]
+   ],
+   "vfs_frames": 654,
+   "vfs": {
+    "0x65d20": 1,
+    "0xdaf55": 1,
+    "0xf0b06": 2,
+    "0xf76aa": 4,
+    "0x10fb7f": 9,
+    "0xd3866": 1,
+    "0xd2404": 1,
+    "0xd60eb": 2,
+    "0xda096": 26,
+    "0xcb540": 98,
+    "0xdfdd7": 142,
+    "0xc961a": 4,
+    "0x376f9": 4,
+    "0x37738": 3,
+    "0xf0aff": 1,
+    "0x10fb9c": 1,
+    "0xdb9fa": 142,
+    "0xdca35": 9,
+    "0xa8f61": 1,
+    "0xcb591": 1,
+    "0x56e60": 4,
+    "0xdd2be": 1,
+    "0xdf68b": 1,
+    "0xb77a2": 1,
+    "0xc0051": 1,
+    "0xf0ad8": 1,
+    "0x58af9": 1,
+    "0x4ba0c": 1,
+    "0x56eb5": 3,
+    "0xf76be": 3,
+    "0x56eec": 1,
+    "0x6083a": 2,
+    "0x56ef7": 2,
+    "0x7eed": 1,
+    "0x7d2c": 1,
+    "0xdfde1": 1,
+    "0xf0a66": 1,
+    "0xd40d4": 1,
+    "0x56eb9": 1,
+    "0x56e77": 1,
+    "0xd2223": 1,
+    "0xac90f": 1,
+    "0x56ec9": 2,
+    "0x6272": 1,
+    "0x3c367": 1,
+    "0xc7e4a": 12,
+    "0xbf4f0": 1,
+    "0xf158f": 2,
+    "0xda45b": 106,
+    "0xc81b6": 1,
+    "0xf0ae8": 1,
+    "0x56ec4": 2,
+    "0xc1db5": 2,
+    "0x56ee5": 1,
+    "0xf000a": 1,
+    "0xc75ad": 1,
+    "0x4603f": 2,
+    "0x36e1e": 1,
+    "0xd2158": 1,
+    "0x58b10": 1,
+    "0xf180e": 1,
+    "0x3c3cc": 1,
+    "0x33f92": 1,
+    "0xc1f97": 2,
+    "0xa843e": 1,
+    "0xf0afa": 1,
+    "0xf773c": 1,
+    "0x6255": 1,
+    "0xd7fea": 1,
+    "0xd9d04": 1,
+    "0xc00e0": 1,
+    "0xd2241": 1,
+    "0xbc8d2": 1,
+    "0x56ee7": 1,
+    "0x7ee5": 1,
+    "0xac90a": 1,
+    "0x6281": 1,
+    "0xc1bf8": 1,
+    "0xf76f5": 1,
+    "0xf1596": 1,
+    "0xc751d": 1,
+    "0xac018": 1,
+    "0xc1dd0": 1,
+    "0xf76b3": 1,
+    "0xbf4e6": 1,
+    "0xdb0fd": 3,
+    "0xcc2db": 1,
+    "0xdab6d": 1
+   },
+   "engine": {
+    "0x64049b": 1,
+    "0x1bb585": 2,
+    "0xcedeb4": 1,
+    "0xcedece": 1,
+    "0x1bb582": 1,
+    "0xe0bda6": 1,
+    "0xe0ba98": 1,
+    "0x64ed77": 1,
+    "0xd066f0": 10,
+    "0xd0f5d5": 8,
+    "0xd0f6f1": 1,
+    "0x1bb588": 1,
+    "0x1bb510": 1,
+    "0x1bb57a": 1,
+    "0x1bb593": 1,
+    "0xd0f6c9": 23,
+    "0xd0f5c8": 1,
+    "0xd0f5e1": 8,
+    "0xd03791": 7,
+    "0xcc834b": 26,
+    "0xd0f533": 4,
+    "0xd067ac": 5,
+    "0xcc8335": 18,
+    "0xd049b7": 1,
+    "0xd0cbe3": 1,
+    "0xd0f4f5": 2,
+    "0xd066c6": 5,
+    "0xd066e5": 2,
+    "0xd067a7": 3,
+    "0xd0f689": 1,
+    "0xd0f5d0": 1,
+    "0xd067ae": 2,
+    "0xd0679c": 4,
+    "0xd067b5": 3,
+    "0xd065a6": 1,
+    "0xd0f6c3": 1,
+    "0xcec6ac": 6,
+    "0xd066b3": 1,
+    "0xd05290": 3,
+    "0xcede15": 1,
+    "0xd06726": 2,
+    "0xd06763": 1,
+    "0xd0f6b3": 4,
+    "0xd0658c": 1,
+    "0xd0494f": 3,
+    "0xd0f6f3": 1,
+    "0xcedb43": 1,
+    "0xd04a88": 1,
+    "0xcec6be": 1,
+    "0xd0f5ec": 5,
+    "0xd0f536": 1,
+    "0xcc8347": 2,
+    "0xcc68b4": 1,
+    "0xd067d7": 1,
+    "0xd04a0d": 2,
+    "0xd0f68d": 1,
+    "0xd0f6c0": 1,
+    "0xd06462": 1,
+    "0xcc93a4": 1,
+    "0xcee160": 1,
+    "0xd0e542": 1,
+    "0xd065c8": 2,
+    "0xd0675e": 2,
+    "0xd12704": 2,
+    "0xd0f6b1": 2,
+    "0xd0f55e": 1,
+    "0xd066b8": 1,
+    "0xd05ff9": 1,
+    "0xd0f5aa": 3,
+    "0xd0cb93": 1,
+    "0xd0676d": 1,
+    "0xd052d6": 3,
+    "0xd06722": 1,
+    "0xd0691e": 1,
+    "0xd0f5ef": 1,
+    "0xcec63b": 18,
+    "0xd0672d": 3,
+    "0xd04afc": 1,
+    "0xd0cb85": 1,
+    "0xd0e55e": 2,
+    "0xd0f683": 1,
+    "0xd0f6d0": 2,
+    "0xcec7b6": 15,
+    "0xcec7c4": 1,
+    "0xcede89": 8,
+    "0xd0f6ad": 1,
+    "0x194a08": 1,
+    "0xd0f6e7": 1,
+    "0xd1225b": 1,
+    "0xceda5b": 1,
+    "0xcede2e": 1,
+    "0xd066c9": 1,
+    "0xd12702": 1,
+    "0xd0659d": 1,
+    "0xd036c9": 1,
+    "0xd0680f": 1,
+    "0xcc8337": 2,
+    "0xd10acd": 6,
+    "0xd126ee": 1,
+    "0xd0f8ed": 1,
+    "0xcec7ca": 20,
+    "0xd06a12": 1,
+    "0xd0f7bd": 5,
+    "0xcedb66": 5,
+    "0xcec6af": 1,
+    "0xceded2": 2,
+    "0xd0f7ae": 4,
+    "0xd05343": 1,
+    "0xcedeb7": 1,
+    "0x109a22": 1,
+    "0xd126f8": 1,
+    "0xcec622": 1,
+    "0xcc8333": 1,
+    "0xd0531b": 1,
+    "0xd0f7c1": 3,
+    "0xd0f9b8": 1,
+    "0xd0b050": 1,
+    "0xcec626": 7,
+    "0xcc8324": 1,
+    "0xd0535f": 6,
+    "0xcec63e": 1,
+    "0xd126e3": 1,
+    "0xd10ad0": 1,
+    "0xcc8344": 1,
+    "0xd05ace": 1,
+    "0xcc9384": 1,
+    "0xd0f7c4": 4,
+    "0xd0f7b3": 3,
+    "0xd0f7d6": 1,
+    "0xcec6b7": 1,
+    "0xd03ae0": 3,
+    "0xcc833f": 1,
+    "0xcedacb": 1,
+    "0x153b5df": 3,
+    "0xd0f690": 1,
+    "0xd0f7a9": 1,
+    "0xcc90f4": 2,
+    "0x1c141e": 2,
+    "0xd066de": 1,
+    "0xd0f6dd": 1,
+    "0xd066f4": 1,
+    "0x153b604": 1,
+    "0xd11791": 1
+   }
+  },
+  "graphics": {
+   "samples": 3572,
+   "leaf": [
+    [
+     "ntdll.dll",
+     1852
+    ],
+    [
+     "kernel32.dll",
+     491
+    ],
+    [
+     "win32u.dll",
+     178
+    ],
+    [
+     "bcryptprimitives.dll",
+     144
+    ],
+    [
+     "nvmemmapstoragex.dll",
+     134
+    ],
+    [
+     "sksemenuframework.dll",
+     129
+    ],
+    [
+     "nvapi64_impl.dll",
+     107
+    ],
+    [
+     "nvngx_dlssnr.dll",
+     69
+    ],
+    [
+     "communityshaders.dll",
+     69
+    ],
+    [
+     "ucrtbase.dll",
+     61
+    ],
+    [
+     "d3dcompiler_47.dll",
+     55
+    ],
+    [
+     "usvfs_x64.dll",
+     54
+    ],
+    [
+     "nvwgf2umx.dll",
+     51
+    ],
+    [
+     "imagehlp.dll",
+     31
+    ],
+    [
+     "kernelbase.dll",
+     20
+    ],
+    [
+     "nvcuda64.dll",
+     20
+    ],
+    [
+     "windowscodecs.dll",
+     14
+    ],
+    [
+     "nvngx_dlss.dll",
+     13
+    ],
+    [
+     "pdperfplugin.dll",
+     10
+    ],
+    [
+     "crypt32.dll",
+     8
+    ]
+   ],
+   "groups": [
+    [
+     "skyrimupscaler.dll",
+     840
+    ],
+    [
+     "VFS",
+     613
+    ],
+    [
+     "pdperfplugin.dll",
+     467
+    ],
+    [
+     "graphics",
+     267
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     189
+    ],
+    [
+     "win32u.dll",
+     178
+    ],
+    [
+     "bcryptprimitives.dll",
+     145
+    ],
+    [
+     "nvmemmapstoragex.dll",
+     136
+    ],
+    [
+     "sksemenuframework.dll",
+     132
+    ],
+    [
+     "nvapi64_impl.dll",
+     123
+    ],
+    [
+     "communityshaders.dll",
+     110
+    ],
+    [
+     "nvngx_dlssnr.dll",
+     82
+    ],
+    [
+     "crypt32.dll",
+     36
+    ],
+    [
+     "imagehlp.dll",
+     32
+    ],
+    [
+     "wintrust.dll",
+     32
+    ],
+    [
+     "cfgmgr32.dll",
+     31
+    ],
+    [
+     "nvcuda64.dll",
+     29
+    ],
+    [
+     "nvngx_dlss.dll",
+     16
+    ],
+    [
+     "cryptnet.dll",
+     8
+    ],
+    [
+     "fghighvaanchor.dll",
+     7
+    ],
+    [
+     "directxdatabasehelper.dll",
+     7
+    ],
+    [
+     "devobj.dll",
+     7
+    ],
+    [
+     "dmenu.dll",
+     7
+    ],
+    [
+     "simpleime.dll",
+     7
+    ],
+    [
+     "ntmarta.dll",
+     6
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     3416
+    ],
+    [
+     "skyrimse.exe",
+     2772
+    ],
+    [
+     "kernel32.dll",
+     2743
+    ],
+    [
+     "communityshaders.dll",
+     2506
+    ],
+    [
+     "skyprompt.dll",
+     2408
+    ],
+    [
+     "wheeler.dll",
+     2407
+    ],
+    [
+     "modex.dll",
+     2402
+    ],
+    [
+     "sksemenuframework.dll",
+     2399
+    ],
+    [
+     "skyrimupscaler.dll",
+     2380
+    ],
+    [
+     "simpleime.dll",
+     2274
+    ],
+    [
+     "po3_photomode.dll",
+     2267
+    ],
+    [
+     "immersiveequipmentdisplays.dll",
+     2258
+    ],
+    [
+     "dmenu.dll",
+     2256
+    ],
+    [
+     "openanimationreplacer.dll",
+     2255
+    ],
+    [
+     "maxsudetectionmeter.dll",
+     2254
+    ],
+    [
+     "po3_floatingsubtitles.dll",
+     2252
+    ],
+    [
+     "ssedisplaytweaks.dll",
+     2249
+    ],
+    [
+     "asyncshaderstartup.dll",
+     2179
+    ],
+    [
+     "d3d11.dll",
+     2000
+    ],
+    [
+     "pdperfplugin.dll",
+     1198
+    ],
+    [
+     "usvfs_x64.dll",
+     750
+    ],
+    [
+     "kernelbase.dll",
+     561
+    ],
+    [
+     "nvwgf2umx.dll",
+     454
+    ],
+    [
+     "sl.interposer.dll",
+     330
+    ],
+    [
+     "wintrust.dll",
+     259
+    ]
+   ],
+   "vfs_frames": 750,
+   "vfs": {
+    "0xda096": 86,
+    "0xcc2db": 125,
+    "0xdb0fd": 87,
+    "0xdab6d": 35,
+    "0xdb470": 99,
+    "0x890c": 1,
+    "0x4e410": 1,
+    "0xca184": 2,
+    "0x10d4d3": 1,
+    "0x10fb7f": 6,
+    "0xafed6": 4,
+    "0xf76ba": 1,
+    "0x10d4f2": 1,
+    "0xdf37e": 4,
+    "0x6083a": 2,
+    "0x6605f": 1,
+    "0xf0022": 1,
+    "0xda45b": 6,
+    "0xdef7d": 65,
+    "0x376f9": 1,
+    "0xdcc74": 1,
+    "0xcc171": 3,
+    "0x66089": 1,
+    "0xe0e69": 1,
+    "0xdfdd7": 48,
+    "0xdb615": 1,
+    "0xdca35": 14,
+    "0xadaac": 1,
+    "0xaff34": 3,
+    "0xd66bf": 1,
+    "0xad45e": 1,
+    "0x7ee5": 1,
+    "0x66015": 1,
+    "0xc4f39": 33,
+    "0x1037a0": 3,
+    "0x1039a4": 3,
+    "0xdc515": 1,
+    "0xf0b02": 2,
+    "0x4603f": 1,
+    "0xf0b06": 1,
+    "0xf76d2": 1,
+    "0x45fab": 15,
+    "0x45fbe": 39,
+    "0xc1f97": 1,
+    "0x56e60": 1,
+    "0xbe988": 1,
+    "0xf76cf": 1,
+    "0xf148a": 1,
+    "0xdb47a": 1,
+    "0x104fe4": 1,
+    "0x49309": 1,
+    "0xbfa5b": 2,
+    "0xa5c5f": 2,
+    "0xf1568": 1,
+    "0x2556c": 1,
+    "0xac60e": 1,
+    "0xc9cea": 1,
+    "0x7e75": 1,
+    "0x5f53c": 2,
+    "0xdb474": 1,
+    "0xdadfd": 1,
+    "0xdb5a8": 2,
+    "0xa8469": 1,
+    "0xbc843": 1,
+    "0xf76b3": 1,
+    "0x4ba0c": 1,
+    "0xf17f2": 1,
+    "0x56eb5": 2,
+    "0xdc65d": 2,
+    "0xb77a2": 1,
+    "0xc2069": 1,
+    "0xde57b": 1,
+    "0xeffc8": 1,
+    "0x58af9": 1,
+    "0xdb9fa": 4,
+    "0xc961a": 1,
+    "0xdf2e6": 1,
+    "0x7438": 1,
+    "0xbfa54": 1
+   },
+   "engine": {
+    "0xe2813f": 1
+   }
+  },
+  "input_setup": {
+   "samples": 2601,
+   "leaf": [
+    [
+     "skyrimse.exe",
+     1226
+    ],
+    [
+     "ntdll.dll",
+     882
+    ],
+    [
+     "fastdecompressskyrim.dll",
+     236
+    ],
+    [
+     "usvfs_x64.dll",
+     43
+    ],
+    [
+     "ucrtbase.dll",
+     31
+    ],
+    [
+     "vcruntime140.dll",
+     29
+    ],
+    [
+     "communityshaders.dll",
+     26
+    ],
+    [
+     "enginefixes.dll",
+     26
+    ],
+    [
+     "kernelbase.dll",
+     21
+    ],
+    [
+     "d3d11.dll",
+     19
+    ],
+    [
+     "nvwgf2umx.dll",
+     14
+    ],
+    [
+     "kernel32.dll",
+     11
+    ],
+    [
+     "scaleformtranslationpp.dll",
+     11
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     7
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     5
+    ],
+    [
+     "immersiveequipmentdisplays.dll",
+     3
+    ],
+    [
+     "pglite.dll",
+     3
+    ],
+    [
+     "asyncshaderstartup.dll",
+     3
+    ],
+    [
+     "bcryptprimitives.dll",
+     1
+    ],
+    [
+     "win32u.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "skyrimse.exe",
+     1787
+    ],
+    [
+     "decompression",
+     247
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     190
+    ],
+    [
+     "VFS",
+     131
+    ],
+    [
+     "graphics",
+     67
+    ],
+    [
+     "communityshaders.dll",
+     46
+    ],
+    [
+     "scaleformtranslationpp.dll",
+     43
+    ],
+    [
+     "enginefixes.dll",
+     26
+    ],
+    [
+     "asyncshaderstartup.dll",
+     19
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     17
+    ],
+    [
+     "pglite.dll",
+     7
+    ],
+    [
+     "immersiveequipmentdisplays.dll",
+     6
+    ],
+    [
+     "skyrimstartupforms.dll",
+     3
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     3
+    ],
+    [
+     "skyrimchildwalk.dll",
+     1
+    ],
+    [
+     "bcryptprimitives.dll",
+     1
+    ],
+    [
+     "skyrimstartupplacement.dll",
+     1
+    ],
+    [
+     "win32u.dll",
+     1
+    ],
+    [
+     "mmdevapi.dll",
+     1
+    ],
+    [
+     "cfgmgr32.dll",
+     1
+    ],
+    [
+     "combase.dll",
+     1
+    ],
+    [
+     "user32.dll",
+     1
+    ],
+    [
+     "skyrimdiag.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     2548
+    ],
+    [
+     "skyrimse.exe",
+     2468
+    ],
+    [
+     "kernel32.dll",
+     2467
+    ],
+    [
+     "scaleformtranslationpp.dll",
+     1666
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     1656
+    ],
+    [
+     "kernelbase.dll",
+     753
+    ],
+    [
+     "fastdecompressskyrim.dll",
+     247
+    ],
+    [
+     "communityshaders.dll",
+     206
+    ],
+    [
+     "usvfs_x64.dll",
+     133
+    ],
+    [
+     "ucrtbase.dll",
+     86
+    ],
+    [
+     "d3d11.dll",
+     68
+    ],
+    [
+     "nvwgf2umx.dll",
+     40
+    ],
+    [
+     "enginefixes.dll",
+     34
+    ],
+    [
+     "vcruntime140.dll",
+     29
+    ],
+    [
+     "msvcp140.dll",
+     22
+    ],
+    [
+     "asyncshaderstartup.dll",
+     21
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     20
+    ],
+    [
+     "immersiveequipmentdisplays.dll",
+     17
+    ],
+    [
+     "pglite.dll",
+     7
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     5
+    ],
+    [
+     "skyrimupscaler.dll",
+     5
+    ],
+    [
+     "skyrimstartupforms.dll",
+     4
+    ],
+    [
+     "dsound.dll",
+     4
+    ],
+    [
+     "bink2w64.dll",
+     4
+    ],
+    [
+     "mmdevapi.dll",
+     3
+    ]
+   ],
+   "vfs_frames": 133,
+   "vfs": {
+    "0xdca35": 3,
+    "0xda096": 6,
+    "0xd9014": 1,
+    "0x10fb7f": 3,
+    "0xb9b10": 13,
+    "0x36e3a": 1,
+    "0x66089": 12,
+    "0xdfdd7": 6,
+    "0xdf68b": 1,
+    "0xcc2db": 2,
+    "0xdef7d": 13,
+    "0xdb9fa": 6,
+    "0x56e77": 1,
+    "0xc7e4a": 1,
+    "0xdb470": 1,
+    "0x7ea4": 1,
+    "0xf76aa": 1,
+    "0xc00e0": 1,
+    "0xbfab8": 2,
+    "0xbf451": 1,
+    "0x663af": 1,
+    "0x110157": 1,
+    "0xc14a8": 1,
+    "0xbfa5b": 3,
+    "0xc7a76": 6,
+    "0x10d484": 1,
+    "0xc801c": 2,
+    "0xc7855": 1,
+    "0xf76be": 2,
+    "0x105d05": 1,
+    "0x49323": 2,
+    "0xc7f57": 1,
+    "0x5f61e": 1,
+    "0x4603f": 1,
+    "0x4e459": 1,
+    "0x6605f": 1,
+    "0x6608b": 1,
+    "0xf1577": 1,
+    "0xa8469": 1,
+    "0x88bd": 1,
+    "0xb9c16": 1,
+    "0xc817b": 1,
+    "0x46011": 1,
+    "0xc1f97": 1,
+    "0x56f09": 1,
+    "0x56eb5": 1,
+    "0xeffe0": 1,
+    "0x7438": 3,
+    "0xc1e7b": 1,
+    "0x37738": 1,
+    "0x33f92": 1,
+    "0xb9712": 1,
+    "0x556e0": 1,
+    "0xf1596": 1,
+    "0x56e60": 1,
+    "0x376f9": 1,
+    "0xac602": 1,
+    "0x5f54b": 1,
+    "0xc81c7": 1,
+    "0xd2241": 1,
+    "0x4931c": 1,
+    "0x4ba0c": 1,
+    "0x99509": 1,
+    "0xda72a": 1,
+    "0x54e55": 1
+   },
+   "engine": {
+    "0xd0f7c1": 1,
+    "0xd07c43": 1,
+    "0xd07ecc": 6,
+    "0xe4a47b": 4,
+    "0xd023b8": 4,
+    "0x150c465": 4,
+    "0xe1f0fc": 1,
+    "0xe4a834": 3,
+    "0xd07e7e": 2,
+    "0xcc3699": 1,
+    "0x150c463": 1,
+    "0xd07e99": 1,
+    "0xd01ea1": 4,
+    "0xd01eb6": 2,
+    "0xd07d13": 1,
+    "0xd07da8": 1,
+    "0xd01e94": 4,
+    "0xd0679c": 1,
+    "0xd04306": 1,
+    "0x113b43d": 1,
+    "0x1053dd2": 10,
+    "0x11039fd": 2,
+    "0x1053e02": 10,
+    "0x1103c45": 1,
+    "0x1103e0a": 3,
+    "0x1053dc4": 116,
+    "0x1053d90": 3,
+    "0x1053ddd": 21,
+    "0x1102a5e": 1,
+    "0x1100960": 1,
+    "0xfbb531": 5,
+    "0x10537c9": 19,
+    "0x10f94db": 4,
+    "0x1053d7d": 1,
+    "0x1054027": 8,
+    "0x1053d6f": 13,
+    "0x1103a35": 3,
+    "0x1053fa0": 10,
+    "0x1102a38": 2,
+    "0x1103dc4": 1,
+    "0x10f7f64": 1,
+    "0x1103996": 4,
+    "0x110385b": 2,
+    "0x110094c": 4,
+    "0x1102aa5": 6,
+    "0x10f94c3": 11,
+    "0x1103a12": 5,
+    "0x1053e3c": 4,
+    "0x1054036": 5,
+    "0x1053fc3": 3,
+    "0x1103c62": 3,
+    "0x1053ded": 10,
+    "0x10537b4": 5,
+    "0x1053e57": 4,
+    "0x1053dcd": 21,
+    "0x1103c77": 1,
+    "0x1053f9d": 12,
+    "0x10f94a8": 6,
+    "0x1053eab": 10,
+    "0x1053e2f": 8,
+    "0x1053dd6": 5,
+    "0x1053df1": 17,
+    "0x1100a0f": 2,
+    "0x10537a0": 9,
+    "0x1102b76": 5,
+    "0x1054013": 9,
+    "0x1132e82": 1,
+    "0x1132e7d": 13,
+    "0x110098b": 6,
+    "0x1102bc1": 1,
+    "0x1103c8e": 1,
+    "0x1053d16": 2,
+    "0x1053e93": 3,
+    "0x11009cc": 5,
+    "0x1053dfd": 2,
+    "0x1103c85": 1,
+    "0x1053e27": 8,
+    "0x1103abf": 1,
+    "0x1053da5": 3,
+    "0x10537ca": 15,
+    "0x1102bcf": 4,
+    "0x1053db3": 20,
+    "0x1054016": 3,
+    "0x1052670": 3,
+    "0x10f957f": 4,
+    "0x105401d": 4,
+    "0x1053dc0": 1,
+    "0x11039c7": 1,
+    "0x10f94ae": 15,
+    "0x1100a17": 2,
+    "0x1053d1d": 5,
+    "0x1053e2a": 12,
+    "0x1103979": 1,
+    "0x1100b01": 1,
+    "0x10f9630": 10,
+    "0x11027a3": 1,
+    "0x110093a": 3,
+    "0x1053e3f": 8,
+    "0x1103c56": 4,
+    "0x1053d24": 3,
+    "0x113b1b9": 1,
+    "0x1053d28": 1,
+    "0x10f945a": 2,
+    "0x11039fb": 5,
+    "0x1053db8": 6,
+    "0x10f9565": 4,
+    "0x1100a1a": 3,
+    "0x1053e65": 5,
+    "0x1103a00": 7,
+    "0x1053e84": 6,
+    "0x10ff358": 1,
+    "0x1102a77": 2,
+    "0x1053fed": 5,
+    "0x11031b2": 2,
+    "0x1053da0": 18,
+    "0x1053fca": 9,
+    "0x10537bc": 15,
+    "0x10f946d": 1,
+    "0x1053d10": 6,
+    "0x11031c7": 2,
+    "0x110095c": 1,
+    "0x1053e53": 3,
+    "0x1053d8b": 5,
+    "0x1053e41": 2,
+    "0x1100af1": 1,
+    "0x10537ad": 3,
+    "0x1053de4": 9,
+    "0x10e89c9": 1,
+    "0x1053e58": 5,
+    "0x1053e60": 4,
+    "0x1053e6e": 10,
+    "0x10e8978": 1,
+    "0x1053fbf": 10,
+    "0x1103882": 5,
+    "0x10f94ac": 5,
+    "0x1053e4c": 10,
+    "0x1102645": 1,
+    "0x10f9541": 1,
+    "0x10f9573": 2,
+    "0x1102bba": 3,
+    "0x1103c94": 2,
+    "0x1052315": 2,
+    "0xfbcb97": 1,
+    "0x10f9483": 3,
+    "0x10f9458": 1,
+    "0x11039e8": 8,
+    "0x10f959d": 4,
+    "0x1053fb1": 2,
+    "0x11031ac": 1,
+    "0x1053d4f": 1,
+    "0x1102a95": 1,
+    "0x11039c5": 2,
+    "0x1102a91": 3,
+    "0x1103bc9": 1,
+    "0x1053dda": 1,
+    "0x1100977": 2,
+    "0x10f9454": 2,
+    "0x1103890": 1,
+    "0x1100923": 4,
+    "0x1102a86": 1,
+    "0x1100a34": 1,
+    "0x1053d84": 3,
+    "0x11039c2": 1,
+    "0x1103963": 1,
+    "0x1103941": 2,
+    "0x1053fa5": 4,
+    "0x1100ae1": 2,
+    "0x110092b": 3,
+    "0x110388e": 5,
+    "0x1103c8a": 1,
+    "0x1053d12": 2,
+    "0x110319c": 1,
+    "0x1053e86": 3,
+    "0x10537a8": 2,
+    "0x10f949b": 3,
+    "0x11009b8": 3,
+    "0x1102c43": 1,
+    "0x1102bae": 1,
+    "0x1103a38": 1,
+    "0x110096b": 2,
+    "0x1053df4": 1,
+    "0x1103d90": 1,
+    "0x1100974": 1,
+    "0x1053d7a": 2,
+    "0x10f9446": 1,
+    "0x1100b0a": 2,
+    "0x1053def": 1,
+    "0x1053e9b": 3,
+    "0x1102a51": 1,
+    "0x1103908": 3,
+    "0x10fef0a": 2,
+    "0x11009e1": 16,
+    "0x1102a69": 1,
+    "0x1100988": 2,
+    "0x1100963": 2,
+    "0x1103dac": 1,
+    "0x10fd54a": 1,
+    "0x1053fff": 1,
+    "0x1053e8c": 9,
+    "0x1052676": 1,
+    "0x1103910": 2,
+    "0x10f8490": 1,
+    "0x10f9583": 2,
+    "0x1103b5d": 1,
+    "0x1103c80": 2,
+    "0x110094f": 5,
+    "0x105402c": 5,
+    "0x10537c1": 6,
+    "0x1103921": 1,
+    "0x1053e99": 2,
+    "0x1103b97": 1,
+    "0x10f965b": 2,
+    "0x1103144": 2,
+    "0x10f958f": 4,
+    "0x1103a28": 5,
+    "0x11039d0": 5,
+    "0x11039e6": 4,
+    "0x110315f": 1,
+    "0x11038c3": 1,
+    "0x1103c04": 1,
+    "0x11038cc": 1,
+    "0x110316a": 1,
+    "0x10ff351": 3,
+    "0x1053dc6": 3,
+    "0x11031a4": 1,
+    "0x10537c3": 4,
+    "0x1193fe9": 1,
+    "0x10f94a0": 4,
+    "0x1103976": 1,
+    "0x1103b2a": 2,
+    "0x10f94d1": 4,
+    "0x105404a": 1,
+    "0x10e880a": 1,
+    "0x110348d": 2,
+    "0x10537a2": 1,
+    "0x1102c40": 2,
+    "0x1102aa7": 1,
+    "0x110314f": 2,
+    "0x1053e95": 2,
+    "0x10537a6": 1,
+    "0x1053c6e": 1,
+    "0x1053faa": 2,
+    "0x1103a09": 2,
+    "0x1053dab": 2,
+    "0x10f94cd": 1,
+    "0x1103d95": 1,
+    "0x1103a25": 1,
+    "0x11038e1": 1,
+    "0x10f9561": 2,
+    "0x1103ac6": 1,
+    "0x1102a4d": 1,
+    "0x1102a97": 1,
+    "0x1054040": 1,
+    "0x10f956a": 2,
+    "0x1103a10": 1,
+    "0x10f963c": 1,
+    "0x10f80b4": 1,
+    "0x10f9579": 2,
+    "0x1053fb8": 4,
+    "0x1103bee": 1,
+    "0x1132e73": 9,
+    "0x1103187": 1,
+    "0x10f95d1": 1,
+    "0x10f951f": 2,
+    "0x10f8024": 1,
+    "0x10f9478": 2,
+    "0x1100993": 1,
+    "0x1103877": 1,
+    "0x1053e7c": 1,
+    "0x11038f2": 1,
+    "0x1103949": 1,
+    "0x1053e06": 1,
+    "0x1103896": 1,
+    "0x10e820d": 1,
+    "0x1161e08": 1,
+    "0x1100959": 1,
+    "0x110314c": 1,
+    "0x1053df7": 1,
+    "0x11038a5": 1,
+    "0x11009a3": 2,
+    "0x1052673": 1,
+    "0x1103bf1": 1,
+    "0x10f94a4": 1,
+    "0x1103a19": 1,
+    "0x1103a15": 2,
+    "0x1053daf": 3,
+    "0x110097d": 1,
+    "0x10f9472": 1,
+    "0x1103be5": 1,
+    "0x10f9490": 1,
+    "0x1053fe5": 1,
+    "0x1103c67": 1,
+    "0x11039d3": 1,
+    "0x110341f": 1,
+    "0x1054031": 1,
+    "0x10f961e": 1,
+    "0x1103c5d": 1,
+    "0x1053d69": 1,
+    "0x110399e": 1,
+    "0x10fd7d9": 1,
+    "0x110099b": 1,
+    "0x113b1a3": 1,
+    "0x113b1ad": 2,
+    "0x11026ed": 1,
+    "0x10f9577": 1,
+    "0x1100953": 1,
+    "0x1100a2c": 1,
+    "0x1103c90": 2,
+    "0x1103b0e": 1,
+    "0x1103bcd": 1,
+    "0x110326e": 1,
+    "0x1053c45": 1,
+    "0x1053fdb": 1,
+    "0x1132e76": 1,
+    "0x11039eb": 1,
+    "0xced646": 12,
+    "0xced52a": 10,
+    "0xced744": 5,
+    "0xced4b3": 2,
+    "0xced46e": 2,
+    "0xced44a": 1,
+    "0xd1241e": 1,
+    "0xced6b1": 1,
+    "0xcc84c9": 1,
+    "0xced806": 1,
+    "0xd100f0": 1,
+    "0xd12702": 1,
+    "0xced49f": 1,
+    "0xd0cb32": 1,
+    "0xced6a6": 1,
+    "0xd0f98e": 1,
+    "0xd066f0": 1,
+    "0xd126cd": 1,
+    "0xe280fc": 7,
+    "0xe2813f": 3,
+    "0x64129f": 1,
+    "0xfe6041": 1,
+    "0xfdc6ae": 1,
+    "0xfbcb46": 1,
+    "0xd123e6": 1,
+    "0xd11e93": 1,
+    "0xd3cd7c": 21,
+    "0xcee160": 1,
+    "0xd11791": 2,
+    "0x539f57": 2,
+    "0x538b18": 1,
+    "0x538b15": 1,
+    "0x539f5f": 1,
+    "0xd3cd28": 1,
+    "0xd12573": 1,
+    "0xced9f4": 1,
+    "0xd3cd80": 1,
+    "0xd3cd26": 1,
+    "0x1547a14": 1,
+    "0x6414d3": 3
+   }
+  },
+  "data": {
+   "samples": 11293,
+   "leaf": [
+    [
+     "skyrimse.exe",
+     4658
+    ],
+    [
+     "ntdll.dll",
+     2291
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     925
+    ],
+    [
+     "loadaccel.dll",
+     503
+    ],
+    [
+     "skyrimchildwalk.dll",
+     428
+    ],
+    [
+     "fastdecompressskyrim.dll",
+     409
+    ],
+    [
+     "enginefixes.dll",
+     406
+    ],
+    [
+     "po3_tweaks.dll",
+     343
+    ],
+    [
+     "ucrtbase.dll",
+     341
+    ],
+    [
+     "vcruntime140.dll",
+     331
+    ],
+    [
+     "po3_baseobjectswapper.dll",
+     172
+    ],
+    [
+     "nativeeditoridfix.dll",
+     166
+    ],
+    [
+     "usvfs_x64.dll",
+     154
+    ],
+    [
+     "kernel32.dll",
+     42
+    ],
+    [
+     "kernelbase.dll",
+     31
+    ],
+    [
+     "actorvaluegenerator.dll",
+     21
+    ],
+    [
+     "disabledreferenceintegrityfix.dll",
+     21
+    ],
+    [
+     "dynamicstringdistributor.dll",
+     15
+    ],
+    [
+     "po3_lightplacer.dll",
+     14
+    ],
+    [
+     "ssedisplaytweaks.dll",
+     8
+    ]
+   ],
+   "groups": [
+    [
+     "skyrimse.exe",
+     5686
+    ],
+    [
+     "VFS",
+     1426
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     1226
+    ],
+    [
+     "enginefixes.dll",
+     663
+    ],
+    [
+     "loadaccel.dll",
+     539
+    ],
+    [
+     "skyrimchildwalk.dll",
+     430
+    ],
+    [
+     "decompression",
+     415
+    ],
+    [
+     "po3_tweaks.dll",
+     389
+    ],
+    [
+     "po3_baseobjectswapper.dll",
+     224
+    ],
+    [
+     "nativeeditoridfix.dll",
+     169
+    ],
+    [
+     "disabledreferenceintegrityfix.dll",
+     32
+    ],
+    [
+     "dynamicstringdistributor.dll",
+     23
+    ],
+    [
+     "actorvaluegenerator.dll",
+     22
+    ],
+    [
+     "po3_lightplacer.dll",
+     14
+    ],
+    [
+     "ssedisplaytweaks.dll",
+     12
+    ],
+    [
+     "perkentrypointextender.dll",
+     3
+    ],
+    [
+     "po3_photomode.dll",
+     2
+    ],
+    [
+     "crashlogger.dll",
+     2
+    ],
+    [
+     "lexiconskse.dll",
+     2
+    ],
+    [
+     "communityshaders.dll",
+     2
+    ],
+    [
+     "comprehensiveattackratepatch.dll",
+     2
+    ],
+    [
+     "po3_spellperkitemdistributor.dll",
+     2
+    ],
+    [
+     "ccextender.dll",
+     1
+    ],
+    [
+     "nvldumdx.dll",
+     1
+    ],
+    [
+     "win32u.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     11101
+    ],
+    [
+     "kernel32.dll",
+     9860
+    ],
+    [
+     "skyrimse.exe",
+     9853
+    ],
+    [
+     "trails.dll",
+     9852
+    ],
+    [
+     "npcwateraifix.dll",
+     9852
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     1836
+    ],
+    [
+     "disabledreferenceintegrityfix.dll",
+     1571
+    ],
+    [
+     "usvfs_x64.dll",
+     1426
+    ],
+    [
+     "loadaccel.dll",
+     892
+    ],
+    [
+     "enginefixes.dll",
+     808
+    ],
+    [
+     "ucrtbase.dll",
+     709
+    ],
+    [
+     "po3_tweaks.dll",
+     631
+    ],
+    [
+     "kernelbase.dll",
+     603
+    ],
+    [
+     "skyrimchildwalk.dll",
+     453
+    ],
+    [
+     "fastdecompressskyrim.dll",
+     416
+    ],
+    [
+     "vcruntime140.dll",
+     331
+    ],
+    [
+     "po3_baseobjectswapper.dll",
+     273
+    ],
+    [
+     "actorvaluegenerator.dll",
+     270
+    ],
+    [
+     "nativeeditoridfix.dll",
+     255
+    ],
+    [
+     "dynamicstringdistributor.dll",
+     112
+    ],
+    [
+     "containerdistributionframework.dll",
+     81
+    ],
+    [
+     "po3_spellperkitemdistributor.dll",
+     39
+    ],
+    [
+     "lexiconskse.dll",
+     34
+    ],
+    [
+     "msvcp140.dll",
+     26
+    ],
+    [
+     "crashlogger.dll",
+     18
+    ]
+   ],
+   "vfs_frames": 1426,
+   "vfs": {
+    "0x10fb7f": 86,
+    "0xaba1f": 5,
+    "0x7438": 5,
+    "0x376f9": 5,
+    "0x33fdd": 18,
+    "0x80f9f": 1,
+    "0x105efa": 1,
+    "0x95856": 1,
+    "0xdef7d": 796,
+    "0x97afb": 2,
+    "0xda096": 79,
+    "0xdca35": 30,
+    "0xbfab8": 3,
+    "0x56e77": 3,
+    "0x96942": 1,
+    "0xdb9fa": 22,
+    "0x5f2c3": 1,
+    "0xdee04": 18,
+    "0xa3573": 1,
+    "0x6608b": 3,
+    "0x5f72d": 1,
+    "0xaa21b": 4,
+    "0x54e55": 1,
+    "0xc00cf": 1,
+    "0xa5c5f": 7,
+    "0xda72a": 5,
+    "0xf0b67": 3,
+    "0x66089": 26,
+    "0x99530": 1,
+    "0xaa3c5": 1,
+    "0xa655": 1,
+    "0xaa2b9": 3,
+    "0xf0008": 1,
+    "0xb77a2": 5,
+    "0xa5c12": 1,
+    "0xd7f7b": 1,
+    "0xc7a76": 4,
+    "0xa48bc": 1,
+    "0x4ba0c": 7,
+    "0xaa0db": 2,
+    "0xf769f": 2,
+    "0xf76be": 2,
+    "0xf1596": 3,
+    "0xf0adc": 1,
+    "0xb7662": 1,
+    "0x4603f": 3,
+    "0xde57b": 2,
+    "0x56ee0": 1,
+    "0x56ee5": 1,
+    "0x890c": 3,
+    "0x9953b": 1,
+    "0xdca36": 2,
+    "0xdc5c1": 1,
+    "0x4be92": 1,
+    "0xbfa0e": 1,
+    "0xac60e": 1,
+    "0x56eb5": 7,
+    "0xa0cd5": 1,
+    "0x7d66": 2,
+    "0x65d75": 1,
+    "0xea360": 1,
+    "0xdf2e6": 2,
+    "0x5f61e": 4,
+    "0x56eec": 1,
+    "0xda651": 1,
+    "0xd8481": 4,
+    "0xf1568": 2,
+    "0x10fb62": 1,
+    "0xde55b": 1,
+    "0x376ba": 1,
+    "0xb8ded": 1,
+    "0xdc255": 1,
+    "0xa0779": 1,
+    "0x2be45": 1,
+    "0x4e459": 1,
+    "0xc1f83": 1,
+    "0xbf509": 2,
+    "0xd9206": 1,
+    "0xd58c6": 1,
+    "0x56edd": 1,
+    "0x9d5eb": 1,
+    "0x5f504": 1,
+    "0x46027": 1,
+    "0xc7e4a": 2,
+    "0x49323": 1,
+    "0xd7ed7": 1,
+    "0x46011": 2,
+    "0xa8f61": 1,
+    "0x56f3f": 2,
+    "0xda85b": 1,
+    "0xf0af4": 2,
+    "0xd7f26": 1,
+    "0xaff34": 6,
+    "0x56f2c": 1,
+    "0x9fc04": 1,
+    "0x55ffb": 3,
+    "0x9588c": 1,
+    "0x9c9ec": 2,
+    "0x29a15": 1,
+    "0xad60a": 1,
+    "0x10e3f8": 2,
+    "0x10d5b2": 1,
+    "0x9cb8b": 1,
+    "0xda977": 45,
+    "0x56ec2": 1,
+    "0x6604d": 1,
+    "0x1dbd5": 1,
+    "0xc1f97": 1,
+    "0x5f53c": 1,
+    "0xa8301": 1,
+    "0x5f6f0": 1,
+    "0xa9de8": 1,
+    "0xf149f": 1,
+    "0xa11d3": 1,
+    "0x12040": 2,
+    "0x56ef4": 1,
+    "0x65fef": 1,
+    "0xd60eb": 1,
+    "0xdfdd7": 33,
+    "0xdf68b": 2,
+    "0x73f2": 1,
+    "0xae6a0": 1,
+    "0x7a34c": 1,
+    "0xae72b": 1,
+    "0xb3964": 2,
+    "0x10781b": 1,
+    "0xb31b1": 1,
+    "0x663af": 1,
+    "0x7a263": 1,
+    "0xb9b10": 15,
+    "0xac95b": 1,
+    "0xb9c16": 3,
+    "0xc751d": 2,
+    "0xc1e4a": 1,
+    "0xd2003": 1,
+    "0x97e22": 1,
+    "0xf76ba": 1,
+    "0x97e43": 1,
+    "0xd21b9": 1,
+    "0xc1e55": 1,
+    "0xc14d5": 1,
+    "0xf0b06": 1,
+    "0x56ec9": 1,
+    "0xd223e": 1,
+    "0xf0b02": 1,
+    "0x65d7e": 1,
+    "0xf0a40": 1,
+    "0xf76aa": 1,
+    "0xbfa5b": 2,
+    "0xb36d5": 1,
+    "0x9587b": 2,
+    "0xa46b3": 1,
+    "0x97af4": 1,
+    "0x99509": 1,
+    "0x9713f": 1,
+    "0xb56e4": 1,
+    "0x58aa5": 1,
+    "0x54e3d": 2,
+    "0x105d66": 1,
+    "0x37738": 1,
+    "0x95882": 1,
+    "0xb573e": 1,
+    "0xaa333": 1,
+    "0xa9b2b": 1,
+    "0xaa16d": 1,
+    "0x56ee7": 1,
+    "0xd9014": 1,
+    "0xf148a": 1,
+    "0xd9069": 1,
+    "0xa8469": 1,
+    "0xac616": 1
+   },
+   "engine": {
+    "0xd12702": 1,
+    "0x1c8d17": 54,
+    "0x1c9f5b": 1,
+    "0x1c4e01": 1,
+    "0xcfa320": 1,
+    "0x1b8de6": 2,
+    "0xd105c0": 1,
+    "0x1c8d10": 1,
+    "0xcfa06d": 1,
+    "0x1c5184": 1,
+    "0x1c5e60": 1,
+    "0xd10571": 1,
+    "0x1c5999": 1,
+    "0x1c4f85": 1,
+    "0x1c448d": 1,
+    "0x1c9d38": 169,
+    "0x1c5e17": 2,
+    "0xd00439": 1,
+    "0x1b8e07": 1,
+    "0x1e0550": 1,
+    "0xcfc97e": 1,
+    "0x1c9b1f": 15,
+    "0x1c8d19": 1,
+    "0x1b8e1c": 1,
+    "0x1b9003": 26,
+    "0x1bb585": 4,
+    "0x1bb593": 2,
+    "0x1ba643": 11,
+    "0x1ba659": 13,
+    "0x1ba65b": 3,
+    "0x1baae3": 7,
+    "0x1bac30": 8,
+    "0xceda5b": 4,
+    "0xcec626": 31,
+    "0x1bb590": 1,
+    "0x1bb57a": 1,
+    "0x1ba6f6": 2,
+    "0x1c5c83": 1,
+    "0x1bf964": 1,
+    "0x1b8619": 1,
+    "0x1c9725": 1,
+    "0xcecc08": 232,
+    "0xcecd16": 14,
+    "0xcecba1": 3,
+    "0xcecec6": 15,
+    "0xcececc": 9,
+    "0xcecb58": 10,
+    "0xcecb7b": 1,
+    "0xcecc33": 2,
+    "0x109a19": 2,
+    "0xcece14": 12,
+    "0xcec86b": 15,
+    "0xcec63b": 32,
+    "0xcede89": 9,
+    "0xe0e9ef": 1,
+    "0xcc834b": 5,
+    "0x3893ce": 1,
+    "0xced9ae": 1,
+    "0x1e10ee": 3,
+    "0xcc9180": 79,
+    "0xdff682": 61,
+    "0xd067a1": 1,
+    "0xcc93a1": 122,
+    "0x1c9ce8": 1,
+    "0x1e5ac3": 1,
+    "0x153b5e2": 2,
+    "0x278342": 1,
+    "0x1e5469": 1,
+    "0x279bc5": 1,
+    "0x1c8db1": 29,
+    "0x1db03c": 3,
+    "0x1c9d3f": 2,
+    "0xd03d7a": 1,
+    "0xd066f0": 2,
+    "0xd0f6c9": 7,
+    "0xcc90f4": 151,
+    "0xd0f6b1": 1,
+    "0xd0f6e7": 2,
+    "0xd0f6f3": 1,
+    "0xcec7ca": 15,
+    "0xcc9384": 284,
+    "0x209da0": 1,
+    "0x28872e": 1,
+    "0xcec842": 3,
+    "0x1dafef": 2,
+    "0x3b54d7": 1,
+    "0x1798e6": 1,
+    "0xcedb66": 45,
+    "0x3b5f4e": 1,
+    "0x1c85d5": 2,
+    "0xcc93a4": 113,
+    "0x3b6b09": 3,
+    "0x3b5fc4": 2,
+    "0xdfd8d3": 2,
+    "0x4dc68c": 1,
+    "0x4dc440": 4,
+    "0x11d053a": 1,
+    "0x1dd988": 30,
+    "0x2d0bf8": 3,
+    "0x1bbde3": 1,
+    "0x1c09a3": 74,
+    "0x2d5edb": 21,
+    "0x1ca585": 3,
+    "0x1767da": 15,
+    "0xcc90d7": 68,
+    "0xcc93a9": 26,
+    "0xe01197": 1,
+    "0x2c607e": 7,
+    "0x1af823": 52,
+    "0x2b219a": 3,
+    "0x156a3f": 1,
+    "0x28afae": 1,
+    "0x28db16": 1,
+    "0xcc8442": 7,
+    "0x28ee37": 1,
+    "0x28af75": 1,
+    "0xcc8428": 2,
+    "0x2d52c2": 2,
+    "0x2d0ac9": 2,
+    "0x2d52cb": 10,
+    "0x1bbba5": 1,
+    "0xcc91a9": 31,
+    "0x1af7f1": 6,
+    "0x1c86bf": 1,
+    "0x2d52a9": 5,
+    "0x2d5e42": 2,
+    "0x1ca5d6": 1,
+    "0x17912d": 1,
+    "0x2d72bd": 13,
+    "0x1ddc30": 2,
+    "0xcc8416": 2,
+    "0x1e0572": 6,
+    "0x1c098b": 26,
+    "0x1ca5e4": 1,
+    "0x1bc96a": 1,
+    "0x1c87a8": 1,
+    "0xcc849a": 1,
+    "0x1c0995": 62,
+    "0x1c0945": 3,
+    "0x49fe62": 4,
+    "0x209e0e": 2,
+    "0xcec6ac": 23,
+    "0x209e45": 1,
+    "0x1c8590": 2,
+    "0xcc368c": 1,
+    "0x3997a4": 1,
+    "0xdff7c2": 47,
+    "0x4a0e91": 8,
+    "0x1c8599": 1,
+    "0x397f03": 1,
+    "0xdff717": 52,
+    "0x10ac53": 2,
+    "0xcedeb4": 1,
+    "0x1c8657": 1,
+    "0xcedece": 1,
+    "0x1c85ce": 1,
+    "0x491539": 1,
+    "0x49fd4d": 1,
+    "0x491909": 1,
+    "0x1c9d2e": 1,
+    "0x1e0ffb": 1,
+    "0x49af58": 1,
+    "0x1c1d48": 1,
+    "0x1c8684": 1,
+    "0xcec648": 1,
+    "0x1c9c8b": 1,
+    "0x1c93f0": 1,
+    "0x483824": 1,
+    "0x49e2f2": 1,
+    "0x1c9cba": 1,
+    "0x1ca5ae": 1,
+    "0xceded2": 1,
+    "0x1dbc32": 1,
+    "0x1b11f5": 1,
+    "0xcc84fb": 4,
+    "0xcc9146": 1,
+    "0x3a3cf2": 1,
+    "0x3a3e36": 1,
+    "0x1c9c28": 1,
+    "0x3a3d7a": 1,
+    "0x3a3bcf": 1,
+    "0x1e1d85": 1,
+    "0x325989": 1,
+    "0x1ca5bf": 1,
+    "0x153b606": 3,
+    "0x9a26f0": 2,
+    "0x61d71f": 3,
+    "0x194a32": 161,
+    "0x99e092": 6,
+    "0xcee157": 1,
+    "0x99de11": 1,
+    "0x49b767": 1,
+    "0x3b5ffc": 1,
+    "0x2c608b": 15,
+    "0xcc915d": 16,
+    "0x309a5e": 6,
+    "0x179663": 9,
+    "0x1c9ca1": 1,
+    "0x345e6a": 1,
+    "0xcec7b6": 13,
+    "0xe012b2": 4,
+    "0xcc3685": 2,
+    "0x3099c4": 2,
+    "0x309a53": 5,
+    "0x442907": 3,
+    "0xcec77d": 2,
+    "0x3b5358": 1,
+    "0x6cd8fd": 2,
+    "0x2b2190": 31,
+    "0xcc9153": 3,
+    "0x2d0cc0": 6,
+    "0x49fe8c": 1,
+    "0x1e5245": 1,
+    "0x1bc3d2": 11,
+    "0x1c9484": 1,
+    "0x1ed3d9": 1,
+    "0x179083": 1,
+    "0x207c91": 1,
+    "0x141db03": 5,
+    "0xcc67e6": 1,
+    "0x1e1dce": 1,
+    "0x399eb2": 1,
+    "0x319170": 2,
+    "0x3aca19": 1,
+    "0xd0679c": 5,
+    "0x1e1685": 1,
+    "0x3b6084": 1,
+    "0x1c099d": 53,
+    "0x2d5e7a": 18,
+    "0x1caf11": 1,
+    "0x99e087": 7,
+    "0x1e5562": 1,
+    "0x141daf9": 21,
+    "0x99e19f": 4,
+    "0x3b527b": 1,
+    "0x99df78": 7,
+    "0x4bb424": 1,
+    "0x1bbd1f": 3,
+    "0x1bbcee": 7,
+    "0x1e10d8": 2,
+    "0x3e90d4": 3,
+    "0x3e90f8": 1,
+    "0x3e74a9": 1,
+    "0xcc68b4": 5,
+    "0x99e1aa": 7,
+    "0x49fd18": 1,
+    "0xcecb63": 4,
+    "0x1bbd50": 7,
+    "0x399e77": 4,
+    "0x9a591d": 5,
+    "0x14497cf": 24,
+    "0x14497da": 9,
+    "0x9a5538": 10,
+    "0x194a08": 52,
+    "0x3c73b6": 1,
+    "0x1e6481": 1,
+    "0xce956b": 2,
+    "0xd0f7b8": 1,
+    "0x389281": 1,
+    "0x1dacf6": 1,
+    "0x1ebda0": 1,
+    "0x1cae90": 4,
+    "0xcec5ed": 2,
+    "0xcec7a4": 1,
+    "0x3999f9": 1,
+    "0x1c3751": 2,
+    "0xcc851a": 3,
+    "0xcc84f8": 4,
+    "0x1c8100": 4,
+    "0x1de17e": 1,
+    "0x11cea72": 1,
+    "0x11cd8a2": 1,
+    "0xcc68b0": 4,
+    "0x3ed98b": 1,
+    "0x44c4a5": 1,
+    "0x1edd93": 1,
+    "0x442744": 1,
+    "0xcecbec": 1,
+    "0xcecb8f": 6,
+    "0x1df994": 1,
+    "0x1c99a9": 1,
+    "0x156e5f": 1,
+    "0xcc8439": 2,
+    "0x32109c": 1,
+    "0x1e1652": 12,
+    "0x3b5d3c": 3,
+    "0x1c0986": 9,
+    "0xcecd75": 1,
+    "0xdff7a8": 1,
+    "0x1dd336": 79,
+    "0x153b717": 1,
+    "0x1e26f0": 4,
+    "0x1e2761": 11,
+    "0x1e276b": 1,
+    "0x3a93a0": 1,
+    "0xdff7ac": 1,
+    "0xd0f7b3": 2,
+    "0x1dd340": 22,
+    "0x1dd98b": 1,
+    "0xcece33": 1,
+    "0xcfa04f": 1,
+    "0xe00064": 1,
+    "0x443dbb": 1,
+    "0x26c71b": 1,
+    "0x11d59a1": 1,
+    "0x145e2bc": 2,
+    "0xceccf2": 1,
+    "0x1ca6bf": 1,
+    "0x194a37": 1,
+    "0x1e154f": 2,
+    "0x3eb534": 6,
+    "0xdff61e": 1,
+    "0x4a16d5": 2,
+    "0x2d0de8": 4,
+    "0x99df6d": 20,
+    "0x3dcfeb": 1,
+    "0xcece3f": 1,
+    "0xcc9157": 1,
+    "0x1790a8": 2,
+    "0x1e11e8": 6,
+    "0x24fd46": 52,
+    "0x11d5990": 1,
+    "0x14214b4": 17,
+    "0xdfd922": 3,
+    "0xd06785": 1,
+    "0x1dd332": 5,
+    "0x28a8ee": 1,
+    "0x1dd355": 60,
+    "0x1e1510": 1,
+    "0x2d808e": 4,
+    "0x1dd36f": 2,
+    "0x399925": 1,
+    "0x24fd4e": 59,
+    "0x1bbf68": 1,
+    "0x1c9d62": 2,
+    "0x1949b0": 1,
+    "0x2b2193": 1,
+    "0xcee160": 2,
+    "0xcc90cf": 3,
+    "0x1c8808": 2,
+    "0x49f86d": 1,
+    "0x32598b": 1,
+    "0xd0f7a9": 2,
+    "0xcc834e": 1,
+    "0xcc8190": 1,
+    "0x1dd368": 22,
+    "0x1ddf00": 1,
+    "0x1491d5": 1,
+    "0x194a19": 1,
+    "0x1c85e7": 1,
+    "0x1c8686": 1,
+    "0x1949d5": 3,
+    "0x1e5236": 1,
+    "0xcec5d0": 2,
+    "0x1db005": 2,
+    "0xd03535": 1,
+    "0xd06722": 1,
+    "0xcec769": 1,
+    "0xd18218": 1,
+    "0x3268f2": 1,
+    "0x1c8542": 1,
+    "0xcc8335": 1,
+    "0x1c85ab": 1,
+    "0xcec634": 2,
+    "0x1dd9b6": 1,
+    "0x1dd339": 23,
+    "0xcec82f": 2,
+    "0x9a7c3e": 3,
+    "0x153b75c": 1,
+    "0x153b604": 1,
+    "0x1c0958": 1,
+    "0x3895bf": 1,
+    "0x1c0a09": 2,
+    "0x1c36ea": 1,
+    "0xcc84c9": 3,
+    "0xcc84e4": 4,
+    "0x1c382a": 1,
+    "0x3894f5": 1,
+    "0xd066eb": 1,
+    "0xcec7c4": 1,
+    "0x99df24": 2,
+    "0x2effc9": 8,
+    "0xcf9fc3": 1,
+    "0x9a1937": 2,
+    "0x2d5de3": 5,
+    "0x24fd41": 3,
+    "0x14214ac": 8,
+    "0xcc8465": 1,
+    "0x2d5e8b": 1,
+    "0x1e1e00": 1,
+    "0x2d1195": 1,
+    "0x2b54d0": 2,
+    "0x2d0cb6": 9,
+    "0x1ca627": 1,
+    "0x24fd3e": 4,
+    "0x25057d": 1,
+    "0x1c859f": 1,
+    "0x1bbdba": 4,
+    "0x1ddf40": 1,
+    "0xd06720": 1,
+    "0xd0cbe3": 1,
+    "0xd067a7": 1,
+    "0x1dd36c": 22,
+    "0x179052": 1,
+    "0x2effd8": 10,
+    "0x6d3b0f": 1,
+    "0x4dc461": 5,
+    "0x4dc520": 1,
+    "0x4dc690": 3,
+    "0xd0956b": 1,
+    "0x4dc540": 1,
+    "0x1e1df2": 4,
+    "0x10e9e0": 1,
+    "0x4dc670": 1,
+    "0x296db2": 3,
+    "0x17905f": 1,
+    "0x1e26f3": 2,
+    "0x1e273e": 1,
+    "0xcc8400": 1,
+    "0xcc83fd": 1,
+    "0x1e278d": 2,
+    "0x157274": 2,
+    "0xcc6d4a": 1,
+    "0x2d6875": 3,
+    "0x2d687b": 1,
+    "0x2d5e1a": 1,
+    "0xce95c8": 1,
+    "0x2d0c23": 5,
+    "0x17c777": 1,
+    "0x1c860d": 1,
+    "0x296e5f": 1,
+    "0x1c8102": 1,
+    "0x157aad": 1,
+    "0x99e328": 2,
+    "0x1af7ea": 2,
+    "0x11c1178": 1,
+    "0x1dd361": 1,
+    "0x1dd329": 21,
+    "0x1cb970": 1,
+    "0x2d67f0": 1,
+    "0x191017": 1,
+    "0x11d5a09": 1,
+    "0x1dd346": 1,
+    "0x2d5e0d": 1,
+    "0x49fcd2": 1,
+    "0x1c8006": 1,
+    "0x152237": 1,
+    "0x1dd32e": 2,
+    "0x2d5dd2": 4,
+    "0x4bc850": 1,
+    "0x167046": 1,
+    "0x2d8416": 1,
+    "0x2d840a": 1,
+    "0x4dc4a2": 1,
+    "0xcec614": 1,
+    "0xd0f7c4": 1,
+    "0x1dd351": 6,
+    "0x1dd07c": 1,
+    "0xcedacb": 11,
+    "0x3b4e92": 1,
+    "0x1bbb7c": 1,
+    "0x3e90b4": 5,
+    "0x145e2c8": 4,
+    "0x1422ef2": 5,
+    "0xcfa08c": 1,
+    "0x1e161c": 1,
+    "0x11bd92": 1,
+    "0x3984cb": 1,
+    "0xcc68e2": 1,
+    "0xce9540": 2,
+    "0x4bd986": 1,
+    "0x49f3e3": 1,
+    "0x1e1e44": 1,
+    "0x398273": 1,
+    "0x1c8546": 1,
+    "0x3983c6": 1,
+    "0x1c87a2": 1,
+    "0x1d65d1": 1,
+    "0x296e6b": 1,
+    "0x444206": 1,
+    "0x2d6892": 1,
+    "0x1422eb7": 13,
+    "0x1c09c1": 1,
+    "0x9a5913": 2,
+    "0xd0f689": 3,
+    "0x11c10c8": 1,
+    "0x3c7736": 1,
+    "0x4a1985": 1,
+    "0xceccea": 1,
+    "0x1e2b32": 1,
+    "0x99e18d": 1,
+    "0xced9f4": 1,
+    "0x109a14": 1,
+    "0x1e7db8": 1,
+    "0x1dbb69": 1,
+    "0xd03d87": 2,
+    "0xd066b3": 1,
+    "0xcec7ba": 1,
+    "0xd0f6d9": 1,
+    "0x28408e": 1,
+    "0x9a5543": 3,
+    "0x283ae2": 1,
+    "0x99df19": 7,
+    "0x4a0e7d": 1,
+    "0x1dd35f": 2,
+    "0x1c8a05": 1,
+    "0x1d9160": 1,
+    "0xcc916d": 3,
+    "0x2d11a4": 1,
+    "0x3dd567": 1,
+    "0x122d858": 1,
+    "0x284096": 1,
+    "0x1c7d7f": 1,
+    "0x143679": 1,
+    "0xcc68ab": 1,
+    "0x3e92a8": 1,
+    "0x1c8d84": 5,
+    "0xe00c9e": 2,
+    "0x3ea19a": 1,
+    "0xcc6890": 2,
+    "0x26c7b5": 1,
+    "0x1c8a46": 1,
+    "0x3de604": 1,
+    "0x14366a": 1,
+    "0xcfa07e": 3,
+    "0xcf9fa0": 1,
+    "0x2985a5": 1,
+    "0x1d5be9": 2,
+    "0x1c9dc2": 1,
+    "0x1c9879": 1,
+    "0xcc6d0a": 1,
+    "0x3b4624": 1,
+    "0x3b5761": 1,
+    "0x3b5c43": 1,
+    "0xce95c3": 2,
+    "0xcc9390": 2,
+    "0x2b2ad7": 1,
+    "0x309b46": 8,
+    "0x1c8858": 1,
+    "0xcec820": 1,
+    "0xcfa04a": 1,
+    "0xcecc60": 1,
+    "0x1dd375": 8,
+    "0x1c8332": 1,
+    "0xce9563": 1,
+    "0x1c65f6": 1,
+    "0x28ac67": 1,
+    "0xcc9393": 1,
+    "0xcc68b9": 1,
+    "0x1c85dc": 1,
+    "0x1e1e07": 4,
+    "0x1e1e60": 1,
+    "0x1dd372": 6,
+    "0x3e9107": 1,
+    "0xcc686e": 1,
+    "0x1e154a": 1,
+    "0x39ee14": 1,
+    "0xcc40c0": 1,
+    "0x3ea8cd": 1,
+    "0xdff608": 2,
+    "0x273af4": 1,
+    "0x1ca580": 1,
+    "0x3ea868": 1,
+    "0xcc8509": 5,
+    "0x3e764b": 1,
+    "0x3e7650": 1,
+    "0x49f2c7": 1,
+    "0x4dc45c": 1,
+    "0x155b26": 1,
+    "0x3e6ca6": 1,
+    "0x2d5e2a": 1,
+    "0xcc6892": 1,
+    "0xcf9faa": 1,
+    "0x39f9e4": 1,
+    "0x3e90c6": 1,
+    "0x1c946d": 1,
+    "0x3ec801": 1,
+    "0x1cc7de": 1,
+    "0xcc708b": 1,
+    "0x1c8647": 1,
+    "0x3e6c49": 1,
+    "0x3ed990": 1,
+    "0x14214fd": 4,
+    "0x11bd35": 1,
+    "0x10e9f0": 1,
+    "0x1d6a3d": 1,
+    "0xe011fd": 1,
+    "0x1c9d68": 1,
+    "0x3b5e52": 1,
+    "0x3de25e": 2,
+    "0x99e31d": 3,
+    "0x4dc6c7": 1,
+    "0xcc844d": 2,
+    "0x1502cc": 1,
+    "0x1dd078": 1,
+    "0x2d10f0": 1,
+    "0x1c8645": 1,
+    "0x1dd074": 2,
+    "0x4bc805": 1,
+    "0x2d0a7e": 1,
+    "0x156f94": 1,
+    "0x1e1d99": 1,
+    "0x1790b1": 1,
+    "0x1e26fa": 2,
+    "0xcc841e": 2,
+    "0x1e27b4": 1,
+    "0x1e2758": 2,
+    "0x1e2839": 1,
+    "0xcc83e0": 1,
+    "0xce9608": 1,
+    "0x1bc354": 1,
+    "0x1bc3aa": 1,
+    "0x2d5e97": 1,
+    "0x2d0af2": 1,
+    "0x1dd33b": 1,
+    "0x2cd422": 1,
+    "0x1c807a": 1,
+    "0x2d5ebc": 1,
+    "0x296ebf": 1,
+    "0x119c69e": 1,
+    "0x296eb2": 1,
+    "0x4a1989": 1,
+    "0xcedb43": 2,
+    "0x9a54c1": 2,
+    "0x9a7c5c": 2,
+    "0xce9557": 1,
+    "0x2b31b6": 1,
+    "0xd066c6": 1,
+    "0xcedb4b": 2,
+    "0xd066b5": 1,
+    "0x1d9d70": 1,
+    "0x1d1b70": 1,
+    "0x2770d9": 1,
+    "0x1e549a": 1,
+    "0x1ddff0": 1,
+    "0x1edd60": 1,
+    "0xce959a": 1,
+    "0x9a551a": 1,
+    "0x9a5528": 1,
+    "0x2d68a3": 1,
+    "0x2ba1b6": 1,
+    "0x1792bc": 1,
+    "0x1c7ffb": 1,
+    "0x1e165a": 1,
+    "0x30ce72": 1,
+    "0x17a772": 1,
+    "0x9a7c53": 1,
+    "0x119c719": 1,
+    "0x1c8142": 1,
+    "0x1422f0b": 3,
+    "0x442916": 1,
+    "0x14eefa": 1,
+    "0x3dd319": 1,
+    "0x1e2b7c": 1,
+    "0x2b31c3": 1,
+    "0x9a192b": 1,
+    "0x1e797e": 1,
+    "0x1c87ae": 1,
+    "0xd066f4": 1,
+    "0x1d317b": 1,
+    "0x1c9b8c": 1,
+    "0x2d67f7": 1,
+    "0x30e581": 1,
+    "0x30d580": 1,
+    "0x1c8d7a": 1,
+    "0x24fa42": 1,
+    "0x1dd342": 1,
+    "0x1bbaeb": 1,
+    "0x1972a4": 3,
+    "0x197cb9": 2,
+    "0x197c82": 2,
+    "0x197c91": 4,
+    "0xe0168f": 2,
+    "0x197ce4": 1,
+    "0x4430f9": 1,
+    "0xcfc7c2": 2,
+    "0x4a0074": 3,
+    "0x278e15": 1,
+    "0x1e7a97": 1,
+    "0x443385": 2,
+    "0x3bacdf": 1,
+    "0x1d5f30": 1,
+    "0x4432fe": 2,
+    "0x443a2b": 1,
+    "0x3c58c7": 1,
+    "0x3bc9c2": 1,
+    "0x3ba924": 1,
+    "0x443a2f": 1,
+    "0x3c5349": 1,
+    "0x3e130b": 1,
+    "0x3a93be": 1,
+    "0x3e1312": 1,
+    "0x1c8d70": 1,
+    "0x1c8d7d": 1,
+    "0x3d647c": 1,
+    "0xcc6baf": 1,
+    "0x3d3e34": 1,
+    "0x39a7d9": 1,
+    "0xcc8460": 1,
+    "0x39a336": 3,
+    "0x3d8f34": 2,
+    "0x49f41d": 1,
+    "0xcc8517": 3,
+    "0x3d8f5a": 1,
+    "0x3d8f25": 1,
+    "0xcc850c": 1,
+    "0xcc847d": 1,
+    "0x39403b": 1,
+    "0x1e0424": 1,
+    "0x1e164a": 1,
+    "0x1c65d6": 1,
+    "0x318824": 1,
+    "0x1e1640": 1,
+    "0x3a3e81": 1,
+    "0x3cc137": 1,
+    "0x1e166e": 1,
+    "0x3b7087": 1,
+    "0x3bf6cc": 1,
+    "0xced9cb": 1,
+    "0x3c58bf": 1,
+    "0x1cc437": 1,
+    "0x3c5276": 1,
+    "0x14202fd": 1,
+    "0x9a63f7": 20,
+    "0x141c538": 1,
+    "0x141f37f": 16,
+    "0x3b6c45": 1,
+    "0x145e14d": 3,
+    "0xd07ecc": 9,
+    "0x2ef615": 2,
+    "0x2d8e9a": 12,
+    "0x141f322": 2,
+    "0x11f8561": 2,
+    "0x11f9390": 1,
+    "0x2cc515": 11,
+    "0xcc3699": 2,
+    "0x2b34a9": 14,
+    "0x1e3aca": 1,
+    "0x1604a2": 5,
+    "0x2f4c60": 8,
+    "0x158184": 3,
+    "0x2ef537": 1,
+    "0x28b61b": 1,
+    "0x2b3525": 1,
+    "0xcc3666": 1,
+    "0x601382": 2,
+    "0xd07e99": 1,
+    "0x17c7b0": 1,
+    "0x9a26fb": 3,
+    "0x7773e9": 2,
+    "0x2b3563": 2,
+    "0x141f389": 14,
+    "0x144538a": 4,
+    "0x2fcafb": 1,
+    "0x14466cf": 8,
+    "0x1591f5": 1,
+    "0x2b352d": 4,
+    "0x28b2fb": 1,
+    "0x510da0": 1,
+    "0x51108f": 1,
+    "0x511011": 1,
+    "0x9a6402": 10,
+    "0x2d878d": 10,
+    "0x1421062": 1,
+    "0x2b6a01": 2,
+    "0x11f72bf": 3,
+    "0x9a1d20": 1,
+    "0x1422eaf": 1,
+    "0x1445010": 2,
+    "0x1e3d21": 1,
+    "0x15854d": 1,
+    "0x7773f8": 1,
+    "0x2f4c6b": 7,
+    "0x17977a": 6,
+    "0x1421522": 3,
+    "0x2b3534": 1,
+    "0x775644": 4,
+    "0x1e0445": 1,
+    "0x9a7da7": 6,
+    "0xd01f05": 2,
+    "0x2ef61d": 2,
+    "0x2b34f8": 9,
+    "0x1422fe0": 7,
+    "0x2ef60b": 2,
+    "0xd01eb6": 2,
+    "0x9a3961": 1,
+    "0x1e51ba": 1,
+    "0x17d680": 1,
+    "0x2e0f30": 2,
+    "0xcc689f": 1,
+    "0x1449483": 2,
+    "0x1420aeb": 1,
+    "0x1e3ac3": 2,
+    "0x77564b": 5,
+    "0x1d91c7": 1,
+    "0x3c584d": 1,
+    "0x1e3a22": 1,
+    "0x7773f5": 1,
+    "0x76e62e": 2,
+    "0x1b854e": 1,
+    "0x1daac4": 1,
+    "0x775648": 1,
+    "0x77563b": 4,
+    "0x14222a1": 2,
+    "0x1e3883": 1,
+    "0x60056c": 1,
+    "0x50ec93": 1,
+    "0x151ead": 1,
+    "0x1420fe6": 1,
+    "0xd01e94": 5,
+    "0x50f943": 1,
+    "0x2b34b3": 2,
+    "0x28b235": 1,
+    "0x9a23c5": 1,
+    "0x9a929d": 1,
+    "0x1445006": 4,
+    "0x2b34bd": 3,
+    "0x77563e": 4,
+    "0xcc9380": 1,
+    "0x1e4336": 7,
+    "0x2ef4ec": 1,
+    "0x1422f2a": 7,
+    "0xcc84b2": 1,
+    "0x775633": 3,
+    "0x141f343": 1,
+    "0x1425b2d": 2,
+    "0x142307e": 2,
+    "0x50f93f": 1,
+    "0x50f932": 1,
+    "0x2b355a": 1,
+    "0x9a7e7e": 1,
+    "0xcc848b": 1,
+    "0x2c79e4": 2,
+    "0x2c7ad4": 4,
+    "0x2d6869": 1,
+    "0x2e0dcf": 1,
+    "0x2bcb37": 1,
+    "0x17d400": 1,
+    "0xcc84bf": 2,
+    "0x1423092": 2,
+    "0xd023b8": 3,
+    "0x1580cb": 1,
+    "0x1e3879": 1,
+    "0x158853": 1,
+    "0x9a7db3": 2,
+    "0xcec839": 1,
+    "0x1e3938": 3,
+    "0x17925e": 1,
+    "0x14490a6": 2,
+    "0x11f930e": 1,
+    "0x141f366": 2,
+    "0x2e0f66": 5,
+    "0xcc90e0": 1,
+    "0xcc90c0": 1,
+    "0x1423598": 2,
+    "0x7824d9": 1,
+    "0x1422fa2": 1,
+    "0xcc3753": 1,
+    "0x14a3b4": 1,
+    "0x1daaa5": 1,
+    "0x9a3dd0": 1,
+    "0x145e2a3": 1,
+    "0x1da88e": 1,
+    "0x775638": 3,
+    "0x179340": 1,
+    "0x236c95": 1,
+    "0x12034a3": 1,
+    "0x14214ba": 1,
+    "0x9a62d3": 1,
+    "0x14202e7": 1,
+    "0x1e5190": 1,
+    "0x145e07b": 1,
+    "0xcc36a3": 1,
+    "0x3c5cfb": 1,
+    "0x1423ba5": 1,
+    "0x163860": 1,
+    "0x158632": 3,
+    "0x147320": 1,
+    "0x11f65ed": 2,
+    "0x141f20a": 1,
+    "0x29547d": 1,
+    "0x9a63df": 2,
+    "0x6013a5": 1,
+    "0x2e0f88": 1,
+    "0x9a1d40": 1,
+    "0x7773fb": 2,
+    "0x1445394": 1,
+    "0x2f4c50": 1,
+    "0x150943": 1,
+    "0x1449f5f": 2,
+    "0x600b72": 1,
+    "0x2fcdba": 1,
+    "0x1449096": 1,
+    "0x9a22da": 2,
+    "0x150da5": 1,
+    "0x14202bd": 1,
+    "0x1448f06": 1,
+    "0xd07e7e": 1,
+    "0x1420aab": 1,
+    "0xcc366a": 1,
+    "0x9a3987": 1,
+    "0x1dff90": 1,
+    "0x141f0c5": 1,
+    "0x11f95d7": 1,
+    "0xd07e18": 1,
+    "0xd12448": 1,
+    "0xcec7b2": 1,
+    "0x142e37c": 1,
+    "0x145e10d": 1,
+    "0x1580fc": 1,
+    "0x9a40cb": 1,
+    "0x9a7db9": 1,
+    "0x1420fa1": 1,
+    "0x9c5610": 1,
+    "0x2b32cf": 1,
+    "0x179258": 1,
+    "0x2d88c2": 1,
+    "0x11bc82": 1,
+    "0x142029a": 1,
+    "0x23b3d7": 1,
+    "0x1444f72": 1,
+    "0x76e625": 1,
+    "0x11f7382": 1,
+    "0x9a62cd": 1,
+    "0x142149d": 1,
+    "0xcc8525": 1,
+    "0x24585a": 1,
+    "0x147f9b": 1,
+    "0x4c14b7": 6,
+    "0x4c1563": 2,
+    "0x4c1461": 16,
+    "0x4c155e": 1,
+    "0x4c1554": 1,
+    "0x4c13de": 4,
+    "0x4c146b": 1,
+    "0x4c1596": 1,
+    "0x4c159c": 1,
+    "0x1099d3": 1,
+    "0xa5c473": 4,
+    "0x10ac31": 1,
+    "0xa5c551": 5,
+    "0xa5c481": 5,
+    "0xa5c557": 1,
+    "0xa5c546": 2,
+    "0xa5c578": 1,
+    "0xcfc768": 1,
+    "0xa5c6b2": 1,
+    "0xa5c566": 1,
+    "0x1bb588": 1,
+    "0x1bb58c": 1,
+    "0xa5d00a": 3,
+    "0xa5cf83": 3,
+    "0xa5cffc": 1,
+    "0xa5cf90": 3,
+    "0xa5cf88": 1,
+    "0xd08b7e": 1
+   }
+  },
+  "listeners": {
+   "samples": 13189,
+   "leaf": [
+    [
+     "ntdll.dll",
+     3634
+    ],
+    [
+     "pglite.dll",
+     1122
+    ],
+    [
+     "skyrimse.exe",
+     969
+    ],
+    [
+     "skypatcher.dll",
+     757
+    ],
+    [
+     "communityshaders.dll",
+     644
+    ],
+    [
+     "ucrtbase.dll",
+     617
+    ],
+    [
+     "windowscodecs.dll",
+     547
+    ],
+    [
+     "fastdecompressskyrim.dll",
+     429
+    ],
+    [
+     "po3_keyworditemdistributor.dll",
+     422
+    ],
+    [
+     "usvfs_x64.dll",
+     413
+    ],
+    [
+     "kernelbase.dll",
+     381
+    ],
+    [
+     "vcruntime140.dll",
+     327
+    ],
+    [
+     "po3_floatingsubtitles.dll",
+     269
+    ],
+    [
+     "wheeler.dll",
+     265
+    ],
+    [
+     "po3_spellperkitemdistributor.dll",
+     254
+    ],
+    [
+     "skyrimstartuppixels.dll",
+     241
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     230
+    ],
+    [
+     "win32u.dll",
+     168
+    ],
+    [
+     "nvwgf2umx.dll",
+     163
+    ],
+    [
+     "formlistmanipulator.dll",
+     145
+    ]
+   ],
+   "groups": [
+    [
+     "pglite.dll",
+     2038
+    ],
+    [
+     "VFS",
+     1419
+    ],
+    [
+     "skyrimse.exe",
+     1153
+    ],
+    [
+     "skypatcher.dll",
+     1015
+    ],
+    [
+     "graphics",
+     866
+    ],
+    [
+     "po3_floatingsubtitles.dll",
+     707
+    ],
+    [
+     "wheeler.dll",
+     698
+    ],
+    [
+     "communityshaders.dll",
+     647
+    ],
+    [
+     "po3_keyworditemdistributor.dll",
+     514
+    ],
+    [
+     "decompression",
+     440
+    ],
+    [
+     "openanimationreplacer.dll",
+     340
+    ],
+    [
+     "skyrimstartuppixels.dll",
+     290
+    ],
+    [
+     "po3_spellperkitemdistributor.dll",
+     263
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     254
+    ],
+    [
+     "dynamicarmorvariants.dll",
+     202
+    ],
+    [
+     "formlistmanipulator.dll",
+     187
+    ],
+    [
+     "shadowboxing.dll",
+     187
+    ],
+    [
+     "win32u.dll",
+     168
+    ],
+    [
+     "modex.dll",
+     168
+    ],
+    [
+     "soundrecorddistributor.dll",
+     162
+    ],
+    [
+     "crashlogger.dll",
+     155
+    ],
+    [
+     "raceswapper.dll",
+     133
+    ],
+    [
+     "skyrimpoe.dll",
+     127
+    ],
+    [
+     "magelight.dll",
+     99
+    ],
+    [
+     "immersiveequipmentdisplays.dll",
+     90
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     12759
+    ],
+    [
+     "skyrimse.exe",
+     11803
+    ],
+    [
+     "kernel32.dll",
+     11793
+    ],
+    [
+     "trails.dll",
+     11784
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     11771
+    ],
+    [
+     "npcwateraifix.dll",
+     11761
+    ],
+    [
+     "pglite.dll",
+     2228
+    ],
+    [
+     "skypatcher.dll",
+     1815
+    ],
+    [
+     "ucrtbase.dll",
+     1544
+    ],
+    [
+     "usvfs_x64.dll",
+     1426
+    ],
+    [
+     "wheeler.dll",
+     1286
+    ],
+    [
+     "po3_spellperkitemdistributor.dll",
+     1035
+    ],
+    [
+     "kernelbase.dll",
+     982
+    ],
+    [
+     "po3_keyworditemdistributor.dll",
+     974
+    ],
+    [
+     "openanimationreplacer.dll",
+     929
+    ],
+    [
+     "po3_tweaks.dll",
+     779
+    ],
+    [
+     "acheron.dll",
+     760
+    ],
+    [
+     "po3_floatingsubtitles.dll",
+     717
+    ],
+    [
+     "po3_photomode.dll",
+     689
+    ],
+    [
+     "communityshaders.dll",
+     649
+    ],
+    [
+     "modex.dll",
+     634
+    ],
+    [
+     "windowscodecs.dll",
+     578
+    ],
+    [
+     "fastdecompressskyrim.dll",
+     440
+    ],
+    [
+     "d3d11.dll",
+     369
+    ],
+    [
+     "skyrimupscaler.dll",
+     360
+    ]
+   ],
+   "vfs_frames": 1426,
+   "vfs": {
+    "0xdfdd7": 44,
+    "0xa1284": 9,
+    "0x66089": 2,
+    "0xabdd0": 1,
+    "0xaba1f": 6,
+    "0xcc2db": 7,
+    "0xdef7d": 189,
+    "0xda977": 128,
+    "0x10fb7f": 129,
+    "0xccf18": 2,
+    "0xbe97f": 2,
+    "0x56eb5": 8,
+    "0xbe898": 1,
+    "0x9e731": 1,
+    "0xda096": 61,
+    "0xaff34": 21,
+    "0x33fdd": 23,
+    "0xaf944": 2,
+    "0x1058d2": 1,
+    "0x9fa6f": 4,
+    "0xda098": 2,
+    "0x56eec": 4,
+    "0xb9b10": 77,
+    "0x510f": 1,
+    "0xdca35": 122,
+    "0x376f9": 6,
+    "0x9765b": 3,
+    "0x65d85": 1,
+    "0x97af4": 1,
+    "0x9c9b0": 2,
+    "0x65d75": 1,
+    "0xaa16d": 3,
+    "0x97afb": 2,
+    "0x9c9ec": 5,
+    "0xdb9fa": 17,
+    "0x10d5bc": 1,
+    "0xd223e": 3,
+    "0xc200b": 2,
+    "0xac90f": 3,
+    "0xac018": 7,
+    "0xc751d": 6,
+    "0x376ba": 4,
+    "0x56f2c": 1,
+    "0x5f5e9": 2,
+    "0x5f61e": 24,
+    "0xb9c16": 7,
+    "0xc1db5": 14,
+    "0xd2239": 2,
+    "0xbfa54": 9,
+    "0x10d546": 1,
+    "0xbfab8": 8,
+    "0xa9f44": 1,
+    "0xc1f97": 2,
+    "0xd2249": 1,
+    "0x65fef": 1,
+    "0x556e5": 1,
+    "0x2c002": 2,
+    "0xbfa5b": 26,
+    "0x7438": 9,
+    "0x56e60": 4,
+    "0xac60e": 1,
+    "0x4bed0": 1,
+    "0x55ffb": 3,
+    "0x26ba1": 2,
+    "0x80f9f": 1,
+    "0x9587b": 1,
+    "0xaa21b": 2,
+    "0x54e1c": 4,
+    "0x54e8c": 1,
+    "0xaa287": 1,
+    "0xa9b2b": 3,
+    "0x54e55": 4,
+    "0x29a15": 2,
+    "0x88f3": 1,
+    "0xf0a7d": 2,
+    "0xf0ae8": 2,
+    "0xbf509": 9,
+    "0x5f50c": 1,
+    "0xf769f": 1,
+    "0xc1e7b": 6,
+    "0xf0014": 1,
+    "0xf76aa": 5,
+    "0xd222f": 2,
+    "0xd2223": 1,
+    "0xb9bb5": 1,
+    "0xf0af4": 3,
+    "0x5f5db": 1,
+    "0x4e459": 4,
+    "0x105d7c": 1,
+    "0x105d56": 1,
+    "0xdb470": 16,
+    "0x9fbf9": 1,
+    "0xb01a5": 1,
+    "0xae772": 1,
+    "0x551cd": 1,
+    "0xd8cff": 1,
+    "0x104f02": 1,
+    "0xb022f": 1,
+    "0xae6a0": 2,
+    "0x99f1d": 1,
+    "0x7a263": 1,
+    "0xa2872": 1,
+    "0xf7730": 1,
+    "0xe003a": 1,
+    "0xa8f61": 1,
+    "0xa9b24": 2,
+    "0x9713f": 1,
+    "0xaa11c": 1,
+    "0xdcab5": 1,
+    "0x65e69": 2,
+    "0xdffca": 1,
+    "0xf0b2e": 1,
+    "0xb97ef": 6,
+    "0xf76b3": 6,
+    "0x6605f": 5,
+    "0xbfa0e": 1,
+    "0xbf501": 2,
+    "0xc1f9e": 1,
+    "0xc1f83": 7,
+    "0xf180e": 2,
+    "0x10e417": 1,
+    "0x56f31": 1,
+    "0x492f5": 2,
+    "0x56e77": 2,
+    "0x53593": 1,
+    "0x5f458": 1,
+    "0xac607": 1,
+    "0x4ba0c": 9,
+    "0x10d584": 1,
+    "0xf76be": 4,
+    "0xf76d6": 3,
+    "0xd42ca": 2,
+    "0xb1d25": 1,
+    "0x54e24": 1,
+    "0x3c3e0": 1,
+    "0xd61c0": 2,
+    "0x88ea": 1,
+    "0x7ee5": 3,
+    "0x535c2": 1,
+    "0x5f53c": 2,
+    "0xd2206": 3,
+    "0x10d618": 1,
+    "0x58b34": 1,
+    "0x37738": 1,
+    "0x9e2e0": 1,
+    "0xb77a2": 2,
+    "0xdc65d": 12,
+    "0xf1577": 2,
+    "0xb37e3": 1,
+    "0x1203b": 1,
+    "0x95870": 4,
+    "0xb55ee": 1,
+    "0xaa214": 1,
+    "0xaa2b9": 3,
+    "0x9cb8b": 1,
+    "0x54e44": 1,
+    "0xa5a0a": 1,
+    "0xdca36": 1,
+    "0xf76f6": 1,
+    "0xdb9fc": 1,
+    "0x10e86f": 1,
+    "0xe08e1": 1,
+    "0xe0ac0": 1,
+    "0xe0bcd": 1,
+    "0x10e212": 11,
+    "0xe0b4e": 1,
+    "0x10e257": 4,
+    "0x4ced": 2,
+    "0x4f1e": 3,
+    "0x10e251": 1,
+    "0x10e224": 1,
+    "0x36dc7": 1,
+    "0x4f58": 2,
+    "0x10ef2d": 1,
+    "0x10e275": 1,
+    "0xe0b56": 2,
+    "0xe0994": 1,
+    "0xddd1e": 1,
+    "0xddd9e": 1,
+    "0xf76d2": 1,
+    "0x46011": 1,
+    "0xae1e7": 1,
+    "0xc7e4a": 1,
+    "0x10d48a": 1,
+    "0x56e99": 2,
+    "0xd21cb": 1,
+    "0xeffcc": 1,
+    "0x33f92": 1,
+    "0xd225c": 1,
+    "0x3c363": 1,
+    "0xc1e55": 2,
+    "0xf7696": 1,
+    "0xc158b": 1,
+    "0xc14f1": 2,
+    "0x58af9": 1,
+    "0xbe968": 1,
+    "0x10db5c": 1,
+    "0xb36d5": 2,
+    "0xab98d": 1,
+    "0x11eea": 1,
+    "0x80fc8": 1,
+    "0x1058d6": 1,
+    "0x95882": 1,
+    "0x96964": 1,
+    "0x10d56c": 1,
+    "0xaa38e": 1,
+    "0xaf34b": 1,
+    "0xda72a": 3,
+    "0xf1596": 5,
+    "0xf000a": 2,
+    "0x9fc34": 1,
+    "0x9fb19": 1,
+    "0xb55a4": 1,
+    "0xaa381": 1,
+    "0x9713a": 1,
+    "0xa50d7": 1,
+    "0x7484": 1,
+    "0xf156c": 1,
+    "0xf76ba": 1,
+    "0xf1584": 1,
+    "0xf0b22": 1,
+    "0x56e9d": 1,
+    "0x56ed6": 1,
+    "0x3c370": 1,
+    "0xda274": 1,
+    "0xf0b06": 1,
+    "0x10d580": 1,
+    "0x110150": 2,
+    "0xd2246": 1,
+    "0x5f510": 1,
+    "0x56ef9": 1,
+    "0xc1e66": 1,
+    "0xc150a": 1,
+    "0xd60eb": 1,
+    "0xc1ea7": 1,
+    "0xc14fb": 1,
+    "0x10e404": 1,
+    "0x4fc0": 1,
+    "0xd2135": 2,
+    "0x890c": 1,
+    "0xf7690": 1,
+    "0xc7a76": 1,
+    "0xbf9e7": 1,
+    "0xc2009": 1,
+    "0x53698": 1,
+    "0xc14d5": 2,
+    "0xf0a55": 1,
+    "0x10d570": 1,
+    "0xc14a8": 2,
+    "0x110157": 1,
+    "0x4fcf": 1,
+    "0xc00e0": 1,
+    "0xc1df0": 1,
+    "0xac917": 1,
+    "0xd231d": 1,
+    "0xc77a9": 1,
+    "0xc1ece": 1,
+    "0xc1dd6": 1,
+    "0xc1f9a": 1,
+    "0xc1e59": 1,
+    "0xd2253": 1,
+    "0xf00a2": 1,
+    "0xf17fe": 1,
+    "0x10d58a": 1,
+    "0x5f4f7": 1,
+    "0xc1f12": 1,
+    "0x5f504": 1,
+    "0xf0000": 1,
+    "0x105efa": 1,
+    "0x65d9b": 1,
+    "0x54e3d": 1,
+    "0x5f487": 1,
+    "0x105d59": 1,
+    "0x56e56": 1,
+    "0xc151c": 1,
+    "0xc8112": 1,
+    "0x10d5ea": 1,
+    "0x36db0": 1,
+    "0xa9f04": 1,
+    "0x12050": 1,
+    "0x10d46c": 1,
+    "0x2bf7d": 1,
+    "0xb775a": 1,
+    "0xb37d3": 1,
+    "0x94edf": 1,
+    "0xaa319": 1,
+    "0x10e43e": 1,
+    "0xb56eb": 1,
+    "0x94e70": 1,
+    "0x58679": 1,
+    "0xf0b75": 1,
+    "0xd2526": 1,
+    "0xf0a5e": 1,
+    "0xd9206": 2,
+    "0xad45e": 1,
+    "0xf0a45": 1,
+    "0xc1d71": 1,
+    "0xdef8a": 1,
+    "0xdf2e6": 2,
+    "0xf0a66": 1,
+    "0xdef17": 1,
+    "0x97f5c": 1,
+    "0xdf025": 1,
+    "0xf0aff": 1
+   },
+   "engine": {
+    "0xcc90f4": 24,
+    "0xcc9384": 31,
+    "0x17933a": 3,
+    "0x1792bc": 1,
+    "0x33a584": 2,
+    "0xd0e56a": 1,
+    "0x194a08": 1,
+    "0xd0f8a7": 1,
+    "0xd040ef": 1,
+    "0xd0cbd9": 2,
+    "0xd0faf5": 1,
+    "0xd12704": 2,
+    "0xd12723": 1,
+    "0x17977a": 2,
+    "0x1c9b1f": 10,
+    "0x1c9add": 1,
+    "0x1c9d38": 2,
+    "0x1c9879": 1,
+    "0xa7cbe0": 1,
+    "0x1099f1": 1,
+    "0x1c8006": 1,
+    "0xcec63b": 30,
+    "0xcedb4b": 4,
+    "0xd07cb4": 1,
+    "0xd07ecc": 40,
+    "0xd07e99": 12,
+    "0xd023b8": 52,
+    "0xd01eb6": 8,
+    "0xd01f05": 10,
+    "0xd07e7e": 12,
+    "0xd01e94": 21,
+    "0xd01ea1": 19,
+    "0xcc9180": 11,
+    "0xd18218": 1,
+    "0xd18a60": 1,
+    "0xa982e4": 6,
+    "0xa9d860": 1,
+    "0xa982e6": 2,
+    "0xa98281": 5,
+    "0xa98299": 2,
+    "0xa982a8": 4,
+    "0xa982d5": 2,
+    "0xa9d30f": 1,
+    "0xa9829b": 2,
+    "0xa98309": 2,
+    "0xa982c8": 1,
+    "0xab7d40": 1,
+    "0xa982b9": 2,
+    "0xa9da64": 1,
+    "0xa9828a": 2,
+    "0xa9d61c": 1,
+    "0xa982bd": 2,
+    "0xa982f7": 1,
+    "0xa982b7": 2,
+    "0xa9827d": 1,
+    "0xa9829f": 2,
+    "0xa9d2fa": 1,
+    "0xbacc1a": 1,
+    "0xad8685": 1,
+    "0xa982ae": 1,
+    "0xa98275": 2,
+    "0xa9827b": 1,
+    "0xc22e54": 1,
+    "0xa982c6": 1,
+    "0xa98290": 1,
+    "0xa982ea": 1,
+    "0xa982cc": 1,
+    "0xa9b3b4": 2,
+    "0xa9b7c9": 1,
+    "0xa9bbca": 1,
+    "0xa9b3ea": 1,
+    "0xa9b398": 1,
+    "0xa8c9c7": 1,
+    "0xa8c6f1": 1,
+    "0xa8c6fa": 1,
+    "0xa8c5c3": 1,
+    "0xad894f": 1,
+    "0xbc4046": 3,
+    "0xbc4054": 16,
+    "0xcc84e1": 2,
+    "0xc28cff": 1,
+    "0xcc84f8": 1,
+    "0xc28fda": 1,
+    "0xcedb66": 12,
+    "0xcc84c9": 1,
+    "0xa8b683": 1,
+    "0xcc93a1": 7,
+    "0xcc91a9": 3,
+    "0xcec62d": 1,
+    "0xcec6ac": 10,
+    "0xb1352c": 1,
+    "0xcec86b": 4,
+    "0xbc789f": 1,
+    "0xa94775": 1,
+    "0xceda5b": 7,
+    "0xcedb43": 4,
+    "0xbc3f74": 1,
+    "0xae789f": 1,
+    "0x199665": 2,
+    "0xd0f7b3": 1,
+    "0xcfcc31": 2,
+    "0xcfc960": 1,
+    "0x3b3c73": 2,
+    "0xbc4019": 1,
+    "0xad881f": 1,
+    "0xd058cc": 1,
+    "0x1af823": 2,
+    "0xbcc519": 4,
+    "0xd0f6c9": 23,
+    "0x1af862": 1,
+    "0x153b5df": 3,
+    "0xbcc51e": 16,
+    "0xbcc534": 1,
+    "0xbcc28f": 1,
+    "0xbcc528": 5,
+    "0xbcc562": 11,
+    "0xbcc55e": 5,
+    "0xbcc52d": 11,
+    "0xcec626": 15,
+    "0xbceabe": 1,
+    "0xd12586": 1,
+    "0xcfbc07": 1,
+    "0xd125a5": 1,
+    "0xc22ce3": 1,
+    "0xbc3e1b": 1,
+    "0xcc84b5": 2,
+    "0xcc849a": 1,
+    "0xa9b7d3": 1,
+    "0xa9b40c": 1,
+    "0xa8c2d0": 1,
+    "0xbca1f3": 1,
+    "0xbc61fa": 1,
+    "0xcc93a4": 4,
+    "0xcede89": 4,
+    "0xcec634": 3,
+    "0xcc851a": 1,
+    "0xad8661": 1,
+    "0xac54e0": 1,
+    "0xcc8335": 8,
+    "0xcc834b": 10,
+    "0xcfc97e": 1,
+    "0xd0f7c4": 2,
+    "0x109a22": 1,
+    "0xd0957d": 1,
+    "0xcc850c": 1,
+    "0xcedece": 1,
+    "0xbcc559": 2,
+    "0xbcc2da": 7,
+    "0xbcc312": 4,
+    "0xbaca40": 2,
+    "0xbcc2c2": 2,
+    "0xbcc521": 1,
+    "0xbcc304": 1,
+    "0xbac9e8": 1,
+    "0xbac9f7": 1,
+    "0xbcc44e": 1,
+    "0x153b606": 2,
+    "0xcede71": 1,
+    "0xd3cf06": 1,
+    "0xd11d1c": 1,
+    "0xd11673": 1,
+    "0x1411f0": 1,
+    "0x32723d": 1,
+    "0xced9a5": 1,
+    "0xd0535f": 4,
+    "0xd066f0": 7,
+    "0xd0679c": 6,
+    "0xd0a1bd": 1,
+    "0xd05ace": 3,
+    "0xd066bc": 2,
+    "0xd03a89": 1,
+    "0xd0675e": 2,
+    "0xd06798": 1,
+    "0xd06722": 1,
+    "0xd0f686": 1,
+    "0xd01d10": 3,
+    "0xd066de": 3,
+    "0x1c141e": 9,
+    "0xd0f6e7": 2,
+    "0x153b75c": 1,
+    "0xd067ae": 2,
+    "0xd0f7b8": 1,
+    "0xd066cd": 1,
+    "0xd067a1": 1,
+    "0xd066c6": 3,
+    "0xd0f689": 3,
+    "0xd05aee": 1,
+    "0xd0f68d": 3,
+    "0xd067a7": 2,
+    "0xd03a62": 1,
+    "0xd0672d": 1,
+    "0xd0f6b3": 1,
+    "0xcc8302": 1,
+    "0xd0673d": 1,
+    "0xd0a77f": 1,
+    "0x1c140d": 2,
+    "0xd0f7ae": 1,
+    "0xd067b5": 1,
+    "0xd0590f": 1,
+    "0xd0f7a9": 2,
+    "0x153b757": 1,
+    "0xd0a1ef": 1,
+    "0xd0680f": 1,
+    "0xcc90cf": 1,
+    "0xd0f6b1": 1,
+    "0x1c143e": 1,
+    "0xcec7ca": 2,
+    "0xcec7c4": 1,
+    "0x1e5650": 1,
+    "0xcec7b6": 1,
+    "0xcec5ed": 3,
+    "0xcee16d": 1,
+    "0xceda44": 1,
+    "0x1d3358": 2,
+    "0x1d335c": 18,
+    "0x319e95": 1,
+    "0x145f80": 3,
+    "0xced9ce": 1,
+    "0x14c56c": 1,
+    "0x14cdb2": 1,
+    "0x1d3325": 1,
+    "0x14cdb0": 2,
+    "0xcec617": 1,
+    "0x1d3362": 1,
+    "0x147322": 1,
+    "0x14cde0": 1,
+    "0x1d3380": 2,
+    "0x14c5a7": 1,
+    "0x143533": 1,
+    "0xfdc507": 1,
+    "0xfcb9f5": 1,
+    "0xcec842": 1,
+    "0xd126ff": 1,
+    "0xd114d8": 1,
+    "0xcee1f0": 1,
+    "0xd171c0": 1,
+    "0xd12702": 1,
+    "0xd126f8": 2,
+    "0xd0f950": 1,
+    "0xd126e8": 1,
+    "0xd0e555": 1,
+    "0xd10156": 1,
+    "0x1547a14": 38,
+    "0x1547903": 5,
+    "0x15478f4": 3,
+    "0x1547963": 6,
+    "0x154796a": 3,
+    "0x1547985": 7,
+    "0x1547870": 4,
+    "0x1547996": 15,
+    "0x154c2da": 5,
+    "0x1547a1b": 1,
+    "0x154788a": 3,
+    "0x154c2f6": 7,
+    "0x1547943": 1,
+    "0x154c2d4": 7,
+    "0x154787c": 3,
+    "0x154c2b8": 3,
+    "0x1547999": 2,
+    "0x154c2ec": 3,
+    "0x154c2d1": 1,
+    "0x154c2bf": 5,
+    "0x154c2e8": 5,
+    "0x1547959": 4,
+    "0x1547877": 1,
+    "0x154797a": 1,
+    "0x1547931": 1,
+    "0x1547937": 1,
+    "0x154791a": 1,
+    "0x15478dd": 1,
+    "0x1547a17": 3,
+    "0x1547894": 2,
+    "0x154c2e4": 2,
+    "0x15478fb": 2,
+    "0x1547956": 1,
+    "0x1547934": 1,
+    "0x1547950": 1,
+    "0x1547982": 1,
+    "0x154c2c2": 2,
+    "0x154c2fa": 1,
+    "0x1547907": 1,
+    "0x1547880": 1,
+    "0xd0f7c1": 1,
+    "0x1d3364": 9,
+    "0x2795c5": 1,
+    "0x1d336c": 1,
+    "0x1d3336": 1,
+    "0x1d3352": 1,
+    "0x14c596": 2,
+    "0x14c59d": 1,
+    "0x1d335f": 1,
+    "0x2795a4": 1
+   }
+  }
+ },
+ "other": {
+  "game_start": {
+   "samples": 20,
+   "leaf": [
+    [
+     "ntdll.dll",
+     13
+    ],
+    [
+     "usvfs_x64.dll",
+     3
+    ],
+    [
+     "apphelp.dll",
+     1
+    ],
+    [
+     "gdi32full.dll",
+     1
+    ],
+    [
+     "tier0_s64.dll",
+     1
+    ],
+    [
+     "crashfixcompendium.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "ntdll.dll",
+     13
+    ],
+    [
+     "VFS",
+     3
+    ],
+    [
+     "apphelp.dll",
+     1
+    ],
+    [
+     "gdi32full.dll",
+     1
+    ],
+    [
+     "tier0_s64.dll",
+     1
+    ],
+    [
+     "crashfixcompendium.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     13
+    ],
+    [
+     "usvfs_x64.dll",
+     3
+    ],
+    [
+     "apphelp.dll",
+     1
+    ],
+    [
+     "gdi32full.dll",
+     1
+    ],
+    [
+     "tier0_s64.dll",
+     1
+    ],
+    [
+     "crashfixcompendium.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 3
+  },
+  "plugin_setup": {
+   "samples": 785,
+   "leaf": [
+    [
+     "bcryptprimitives.dll",
+     637
+    ],
+    [
+     "crashlogger.dll",
+     78
+    ],
+    [
+     "ntdll.dll",
+     29
+    ],
+    [
+     "kernel32.dll",
+     15
+    ],
+    [
+     "usvfs_x64.dll",
+     3
+    ],
+    [
+     "flatmapmarkerssse.dll",
+     1
+    ],
+    [
+     "combatpathingrevolution.dll",
+     1
+    ],
+    [
+     "d3dcompiler_47.dll",
+     1
+    ],
+    [
+     "animationqueuefix.dll",
+     1
+    ],
+    [
+     "po3_magicsneakattacks.dll",
+     1
+    ],
+    [
+     "po3_favoritemiscitems.dll",
+     1
+    ],
+    [
+     "po3_consoleplusplus.dll",
+     1
+    ],
+    [
+     "steam_api64.dll",
+     1
+    ],
+    [
+     "autophysicsreset.dll",
+     1
+    ],
+    [
+     "skse-auto-heels.dll",
+     1
+    ],
+    [
+     "kernelbase.dll",
+     1
+    ],
+    [
+     "consideratefollowers.dll",
+     1
+    ],
+    [
+     "po3_namethoseashpiles.dll",
+     1
+    ],
+    [
+     "papyrusutiltfc.dll",
+     1
+    ],
+    [
+     "unsearchedcorpsesindicator.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "bcryptprimitives.dll",
+     637
+    ],
+    [
+     "crashlogger.dll",
+     78
+    ],
+    [
+     "ntdll.dll",
+     29
+    ],
+    [
+     "kernel32.dll",
+     15
+    ],
+    [
+     "VFS",
+     3
+    ],
+    [
+     "flatmapmarkerssse.dll",
+     1
+    ],
+    [
+     "combatpathingrevolution.dll",
+     1
+    ],
+    [
+     "graphics",
+     1
+    ],
+    [
+     "animationqueuefix.dll",
+     1
+    ],
+    [
+     "po3_magicsneakattacks.dll",
+     1
+    ],
+    [
+     "po3_favoritemiscitems.dll",
+     1
+    ],
+    [
+     "po3_consoleplusplus.dll",
+     1
+    ],
+    [
+     "steam_api64.dll",
+     1
+    ],
+    [
+     "autophysicsreset.dll",
+     1
+    ],
+    [
+     "skse-auto-heels.dll",
+     1
+    ],
+    [
+     "kernelbase.dll",
+     1
+    ],
+    [
+     "consideratefollowers.dll",
+     1
+    ],
+    [
+     "po3_namethoseashpiles.dll",
+     1
+    ],
+    [
+     "papyrusutiltfc.dll",
+     1
+    ],
+    [
+     "unsearchedcorpsesindicator.dll",
+     1
+    ],
+    [
+     "po3_essentialfavorites.dll",
+     1
+    ],
+    [
+     "aliaslockdeadlockfix.dll",
+     1
+    ],
+    [
+     "paraglider.dll",
+     1
+    ],
+    [
+     "bettercarriagedestinations.dll",
+     1
+    ],
+    [
+     "po3_sandboxwhenidle.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "bcryptprimitives.dll",
+     637
+    ],
+    [
+     "crashlogger.dll",
+     78
+    ],
+    [
+     "ntdll.dll",
+     29
+    ],
+    [
+     "kernel32.dll",
+     15
+    ],
+    [
+     "usvfs_x64.dll",
+     3
+    ],
+    [
+     "flatmapmarkerssse.dll",
+     1
+    ],
+    [
+     "combatpathingrevolution.dll",
+     1
+    ],
+    [
+     "d3dcompiler_47.dll",
+     1
+    ],
+    [
+     "animationqueuefix.dll",
+     1
+    ],
+    [
+     "po3_magicsneakattacks.dll",
+     1
+    ],
+    [
+     "po3_favoritemiscitems.dll",
+     1
+    ],
+    [
+     "po3_consoleplusplus.dll",
+     1
+    ],
+    [
+     "steam_api64.dll",
+     1
+    ],
+    [
+     "autophysicsreset.dll",
+     1
+    ],
+    [
+     "skse-auto-heels.dll",
+     1
+    ],
+    [
+     "kernelbase.dll",
+     1
+    ],
+    [
+     "consideratefollowers.dll",
+     1
+    ],
+    [
+     "po3_namethoseashpiles.dll",
+     1
+    ],
+    [
+     "papyrusutiltfc.dll",
+     1
+    ],
+    [
+     "unsearchedcorpsesindicator.dll",
+     1
+    ],
+    [
+     "po3_essentialfavorites.dll",
+     1
+    ],
+    [
+     "aliaslockdeadlockfix.dll",
+     1
+    ],
+    [
+     "paraglider.dll",
+     1
+    ],
+    [
+     "bettercarriagedestinations.dll",
+     1
+    ],
+    [
+     "po3_sandboxwhenidle.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 3
+  },
+  "before_d3d": {
+   "samples": 3901,
+   "leaf": [
+    [
+     "ntdll.dll",
+     3225
+    ],
+    [
+     "usvfs_x64.dll",
+     460
+    ],
+    [
+     "kernel32.dll",
+     77
+    ],
+    [
+     "skyrimse.exe",
+     50
+    ],
+    [
+     "vcruntime140.dll",
+     37
+    ],
+    [
+     "ucrtbase.dll",
+     24
+    ],
+    [
+     "kernelbase.dll",
+     11
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     5
+    ],
+    [
+     "enginefixes.dll",
+     3
+    ],
+    [
+     "msvcp140.dll",
+     2
+    ],
+    [
+     "ckpe.dll",
+     1
+    ],
+    [
+     "skyrimdiag.dll",
+     1
+    ],
+    [
+     "truehud.dll",
+     1
+    ],
+    [
+     "skyrim-freeze-fix.dll",
+     1
+    ],
+    [
+     "tier0_s64.dll",
+     1
+    ],
+    [
+     "stormlightning.dll",
+     1
+    ],
+    [
+     "win32u.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "VFS",
+     3401
+    ],
+    [
+     "ntdll.dll",
+     229
+    ],
+    [
+     "skyrimdiag.dll",
+     119
+    ],
+    [
+     "skyrimse.exe",
+     76
+    ],
+    [
+     "ucrtbase.dll",
+     19
+    ],
+    [
+     "vcruntime140.dll",
+     15
+    ],
+    [
+     "kernel32.dll",
+     14
+    ],
+    [
+     "kernelbase.dll",
+     6
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     5
+    ],
+    [
+     "tier0_s64.dll",
+     3
+    ],
+    [
+     "enginefixes.dll",
+     3
+    ],
+    [
+     "ckpe.dll",
+     1
+    ],
+    [
+     "msvcp140.dll",
+     1
+    ],
+    [
+     "mswsock.dll",
+     1
+    ],
+    [
+     "tulliusnovelist.dll",
+     1
+    ],
+    [
+     "steam_api64.dll",
+     1
+    ],
+    [
+     "truehud.dll",
+     1
+    ],
+    [
+     "jcontainers64.dll",
+     1
+    ],
+    [
+     "skee64.dll",
+     1
+    ],
+    [
+     "skyrim-freeze-fix.dll",
+     1
+    ],
+    [
+     "stormlightning.dll",
+     1
+    ],
+    [
+     "win32u.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     3555
+    ],
+    [
+     "usvfs_x64.dll",
+     3401
+    ],
+    [
+     "kernel32.dll",
+     675
+    ],
+    [
+     "ucrtbase.dll",
+     418
+    ],
+    [
+     "msvcp140.dll",
+     284
+    ],
+    [
+     "skyrimdiag.dll",
+     119
+    ],
+    [
+     "skyrimse.exe",
+     85
+    ],
+    [
+     "kernelbase.dll",
+     38
+    ],
+    [
+     "vcruntime140.dll",
+     37
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     8
+    ],
+    [
+     "tier0_s64.dll",
+     3
+    ],
+    [
+     "enginefixes.dll",
+     3
+    ],
+    [
+     "ckpe.dll",
+     1
+    ],
+    [
+     "mswsock.dll",
+     1
+    ],
+    [
+     "devbench.dll",
+     1
+    ],
+    [
+     "ws2_32.dll",
+     1
+    ],
+    [
+     "tulliusnovelist.dll",
+     1
+    ],
+    [
+     "steam_api64.dll",
+     1
+    ],
+    [
+     "truehud.dll",
+     1
+    ],
+    [
+     "jcontainers64.dll",
+     1
+    ],
+    [
+     "skee64.dll",
+     1
+    ],
+    [
+     "skyrim-freeze-fix.dll",
+     1
+    ],
+    [
+     "steamclient64.dll",
+     1
+    ],
+    [
+     "stormlightning.dll",
+     1
+    ],
+    [
+     "crashtester.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 3401
+  },
+  "graphics": {
+   "samples": 468,
+   "leaf": [
+    [
+     "ntdll.dll",
+     292
+    ],
+    [
+     "kernel32.dll",
+     80
+    ],
+    [
+     "nvwgf2umx.dll",
+     25
+    ],
+    [
+     "bcryptprimitives.dll",
+     5
+    ],
+    [
+     "kernelbase.dll",
+     4
+    ],
+    [
+     "usvfs_x64.dll",
+     4
+    ],
+    [
+     "win32u.dll",
+     4
+    ],
+    [
+     "tier0_s64.dll",
+     3
+    ],
+    [
+     "ucrtbase.dll",
+     3
+    ],
+    [
+     "po3_enhancedreanimation.dll",
+     2
+    ],
+    [
+     "openanimationreplacer-iedconditionextensions.dll",
+     2
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     2
+    ],
+    [
+     "msvcp140.dll",
+     2
+    ],
+    [
+     "d3dscache.dll",
+     2
+    ],
+    [
+     "po3_enhanceddeathcamera.dll",
+     1
+    ],
+    [
+     "combatpathingrevolution.dll",
+     1
+    ],
+    [
+     "jcontainers64.dll",
+     1
+    ],
+    [
+     "prismaui.dll",
+     1
+    ],
+    [
+     "unequipquiverng.dll",
+     1
+    ],
+    [
+     "ws2_32.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "skyrimdiag.dll",
+     189
+    ],
+    [
+     "ntdll.dll",
+     54
+    ],
+    [
+     "VFS",
+     48
+    ],
+    [
+     "graphics",
+     37
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     33
+    ],
+    [
+     "sl.interposer.dll",
+     9
+    ],
+    [
+     "bcryptprimitives.dll",
+     5
+    ],
+    [
+     "crypt32.dll",
+     5
+    ],
+    [
+     "win32u.dll",
+     4
+    ],
+    [
+     "combase.dll",
+     4
+    ],
+    [
+     "tier0_s64.dll",
+     3
+    ],
+    [
+     "openanimationreplacer-iedconditionextensions.dll",
+     3
+    ],
+    [
+     "cryptnet.dll",
+     3
+    ],
+    [
+     "nvtelemetrybridge64.dll",
+     3
+    ],
+    [
+     "po3_enhancedreanimation.dll",
+     2
+    ],
+    [
+     "imagehlp.dll",
+     2
+    ],
+    [
+     "skyrimupscaler.dll",
+     2
+    ],
+    [
+     "pdperfplugin.dll",
+     2
+    ],
+    [
+     "d3dscache.dll",
+     2
+    ],
+    [
+     "communityshaders.dll",
+     2
+    ],
+    [
+     "mswsock.dll",
+     2
+    ],
+    [
+     "po3_enhanceddeathcamera.dll",
+     1
+    ],
+    [
+     "combatpathingrevolution.dll",
+     1
+    ],
+    [
+     "jcontainers64.dll",
+     1
+    ],
+    [
+     "prismaui.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     457
+    ],
+    [
+     "kernel32.dll",
+     304
+    ],
+    [
+     "ucrtbase.dll",
+     231
+    ],
+    [
+     "skyrimdiag.dll",
+     189
+    ],
+    [
+     "kernelbase.dll",
+     73
+    ],
+    [
+     "usvfs_x64.dll",
+     70
+    ],
+    [
+     "nvwgf2umx.dll",
+     42
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     40
+    ],
+    [
+     "nvdiagclt64.dll",
+     20
+    ],
+    [
+     "wintrust.dll",
+     19
+    ],
+    [
+     "crypt32.dll",
+     17
+    ],
+    [
+     "sl.interposer.dll",
+     11
+    ],
+    [
+     "simpleime.dll",
+     11
+    ],
+    [
+     "skyrimupscaler.dll",
+     10
+    ],
+    [
+     "msvcp140.dll",
+     10
+    ],
+    [
+     "nvtelemetryapi64.dll",
+     10
+    ],
+    [
+     "d3d12core.dll",
+     9
+    ],
+    [
+     "msctf.dll",
+     8
+    ],
+    [
+     "combase.dll",
+     7
+    ],
+    [
+     "bcryptprimitives.dll",
+     5
+    ],
+    [
+     "bcrypt.dll",
+     5
+    ],
+    [
+     "cryptnet.dll",
+     5
+    ],
+    [
+     "nvtelemetrybridge64.dll",
+     5
+    ],
+    [
+     "pdperfplugin.dll",
+     4
+    ],
+    [
+     "user32.dll",
+     4
+    ]
+   ],
+   "vfs_frames": 70
+  },
+  "input_setup": {
+   "samples": 20481,
+   "leaf": [
+    [
+     "ntdll.dll",
+     12065
+    ],
+    [
+     "nvwgf2umx.dll",
+     3618
+    ],
+    [
+     "usvfs_x64.dll",
+     1106
+    ],
+    [
+     "pglite.dll",
+     755
+    ],
+    [
+     "modex.dll",
+     638
+    ],
+    [
+     "skyrimse.exe",
+     329
+    ],
+    [
+     "d3d11.dll",
+     309
+    ],
+    [
+     "ucrtbase.dll",
+     249
+    ],
+    [
+     "d3dcompiler_47.dll",
+     233
+    ],
+    [
+     "kernel32.dll",
+     154
+    ],
+    [
+     "openanimationreplacer.dll",
+     128
+    ],
+    [
+     "kernelbase.dll",
+     112
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     108
+    ],
+    [
+     "communityshaders.dll",
+     100
+    ],
+    [
+     "vcruntime140.dll",
+     96
+    ],
+    [
+     "dmenu.dll",
+     90
+    ],
+    [
+     "nvngx_dlssnr.dll",
+     84
+    ],
+    [
+     "skyrimpartysheet.dll",
+     50
+    ],
+    [
+     "win32u.dll",
+     45
+    ],
+    [
+     "wheeler.dll",
+     35
+    ]
+   ],
+   "groups": [
+    [
+     "VFS",
+     9177
+    ],
+    [
+     "graphics",
+     5712
+    ],
+    [
+     "pglite.dll",
+     2044
+    ],
+    [
+     "modex.dll",
+     1055
+    ],
+    [
+     "openanimationreplacer.dll",
+     505
+    ],
+    [
+     "skyrimse.exe",
+     417
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     354
+    ],
+    [
+     "communityshaders.dll",
+     217
+    ],
+    [
+     "skyrimdiag.dll",
+     197
+    ],
+    [
+     "nvngx_dlssnr.dll",
+     109
+    ],
+    [
+     "dmenu.dll",
+     102
+    ],
+    [
+     "ntdll.dll",
+     78
+    ],
+    [
+     "asyncshaderstartup.dll",
+     63
+    ],
+    [
+     "skyrimpartysheet.dll",
+     54
+    ],
+    [
+     "cfgmgr32.dll",
+     49
+    ],
+    [
+     "steamclient64.dll",
+     47
+    ],
+    [
+     "win32u.dll",
+     45
+    ],
+    [
+     "wheeler.dll",
+     40
+    ],
+    [
+     "nvmemmapstoragex.dll",
+     35
+    ],
+    [
+     "sksemenuframework.dll",
+     22
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     18
+    ],
+    [
+     "enginefixes.dll",
+     15
+    ],
+    [
+     "xaudio2_7.dll",
+     12
+    ],
+    [
+     "mmdevapi.dll",
+     10
+    ],
+    [
+     "nvgpucomp64.dll",
+     5
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     18950
+    ],
+    [
+     "kernel32.dll",
+     11130
+    ],
+    [
+     "usvfs_x64.dll",
+     9187
+    ],
+    [
+     "nvwgf2umx.dll",
+     4810
+    ],
+    [
+     "ucrtbase.dll",
+     3328
+    ],
+    [
+     "pglite.dll",
+     2073
+    ],
+    [
+     "kernelbase.dll",
+     2066
+    ],
+    [
+     "modex.dll",
+     1273
+    ],
+    [
+     "d3d11.dll",
+     904
+    ],
+    [
+     "asyncshaderstartup.dll",
+     870
+    ],
+    [
+     "communityshaders.dll",
+     868
+    ],
+    [
+     "skyrimse.exe",
+     856
+    ],
+    [
+     "openanimationreplacer.dll",
+     661
+    ],
+    [
+     "d3dcompiler_47.dll",
+     565
+    ],
+    [
+     "msvcp140.dll",
+     443
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     357
+    ],
+    [
+     "hitchhunter.dll",
+     221
+    ],
+    [
+     "skyrimpartysheet.dll",
+     216
+    ],
+    [
+     "skyrimdiag.dll",
+     198
+    ],
+    [
+     "skyrimupscaler.dll",
+     185
+    ],
+    [
+     "wheeler.dll",
+     161
+    ],
+    [
+     "fastershadows.dll",
+     123
+    ],
+    [
+     "ssedisplaytweaks.dll",
+     123
+    ],
+    [
+     "po3_photomode.dll",
+     117
+    ],
+    [
+     "pdperfplugin.dll",
+     116
+    ]
+   ],
+   "vfs_frames": 9187
+  },
+  "data": {
+   "samples": 29121,
+   "leaf": [
+    [
+     "ntdll.dll",
+     18743
+    ],
+    [
+     "pglite.dll",
+     2772
+    ],
+    [
+     "kernelbase.dll",
+     1623
+    ],
+    [
+     "skyrimse.exe",
+     1584
+    ],
+    [
+     "usvfs_x64.dll",
+     1108
+    ],
+    [
+     "kernel32.dll",
+     706
+    ],
+    [
+     "openanimationreplacer.dll",
+     619
+    ],
+    [
+     "nvwgf2umx.dll",
+     374
+    ],
+    [
+     "win32u.dll",
+     276
+    ],
+    [
+     "ucrtbase.dll",
+     241
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     164
+    ],
+    [
+     "d3dcompiler_47.dll",
+     139
+    ],
+    [
+     "enginefixes.dll",
+     87
+    ],
+    [
+     "vcruntime140.dll",
+     82
+    ],
+    [
+     "pdperfplugin.dll",
+     52
+    ],
+    [
+     "nvngx_dlssnr.dll",
+     46
+    ],
+    [
+     "animationqueuefix.dll",
+     46
+    ],
+    [
+     "ssedisplaytweaks.dll",
+     40
+    ],
+    [
+     "communityshaders.dll",
+     36
+    ],
+    [
+     "xaudio2_7.dll",
+     34
+    ]
+   ],
+   "groups": [
+    [
+     "ssedisplaytweaks.dll",
+     9171
+    ],
+    [
+     "pglite.dll",
+     7200
+    ],
+    [
+     "VFS",
+     6316
+    ],
+    [
+     "skyrimse.exe",
+     1914
+    ],
+    [
+     "openanimationreplacer.dll",
+     1654
+    ],
+    [
+     "skyrimdiag.dll",
+     720
+    ],
+    [
+     "graphics",
+     688
+    ],
+    [
+     "win32u.dll",
+     276
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     168
+    ],
+    [
+     "cfgmgr32.dll",
+     142
+    ],
+    [
+     "pdperfplugin.dll",
+     104
+    ],
+    [
+     "enginefixes.dll",
+     102
+    ],
+    [
+     "nvngx_dlssnr.dll",
+     68
+    ],
+    [
+     "animationqueuefix.dll",
+     48
+    ],
+    [
+     "skyrimupscaler.dll",
+     46
+    ],
+    [
+     "communityshaders.dll",
+     44
+    ],
+    [
+     "ntdll.dll",
+     41
+    ],
+    [
+     "d3d12core.dll",
+     39
+    ],
+    [
+     "xaudio2_7.dll",
+     38
+    ],
+    [
+     "nvcuda64.dll",
+     29
+    ],
+    [
+     "sl.common.dll",
+     22
+    ],
+    [
+     "nvngx_dlss.dll",
+     21
+    ],
+    [
+     "sksemenuframework.dll",
+     19
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     18
+    ],
+    [
+     "wheeler.dll",
+     17
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     26741
+    ],
+    [
+     "kernel32.dll",
+     13307
+    ],
+    [
+     "kernelbase.dll",
+     11520
+    ],
+    [
+     "ssedisplaytweaks.dll",
+     9821
+    ],
+    [
+     "pglite.dll",
+     7285
+    ],
+    [
+     "usvfs_x64.dll",
+     6318
+    ],
+    [
+     "skyrimse.exe",
+     2659
+    ],
+    [
+     "ucrtbase.dll",
+     2154
+    ],
+    [
+     "openanimationreplacer.dll",
+     1687
+    ],
+    [
+     "msvcp140.dll",
+     1148
+    ],
+    [
+     "pdperfplugin.dll",
+     790
+    ],
+    [
+     "skyrimdiag.dll",
+     725
+    ],
+    [
+     "fastershadows.dll",
+     678
+    ],
+    [
+     "nvwgf2umx.dll",
+     612
+    ],
+    [
+     "skyrimupscaler.dll",
+     532
+    ],
+    [
+     "smoothcam.dll",
+     448
+    ],
+    [
+     "d3d12core.dll",
+     370
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     292
+    ],
+    [
+     "win32u.dll",
+     276
+    ],
+    [
+     "sl.interposer.dll",
+     236
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     176
+    ],
+    [
+     "enginefixes.dll",
+     164
+    ],
+    [
+     "setupapi.dll",
+     164
+    ],
+    [
+     "devobj.dll",
+     160
+    ],
+    [
+     "d3d11.dll",
+     154
+    ]
+   ],
+   "vfs_frames": 6318
+  },
+  "listeners": {
+   "samples": 30659,
+   "leaf": [
+    [
+     "ntdll.dll",
+     21161
+    ],
+    [
+     "skyrimse.exe",
+     2325
+    ],
+    [
+     "po3_keyworditemdistributor.dll",
+     1060
+    ],
+    [
+     "kernelbase.dll",
+     995
+    ],
+    [
+     "kernel32.dll",
+     870
+    ],
+    [
+     "ucrtbase.dll",
+     556
+    ],
+    [
+     "nvwgf2umx.dll",
+     518
+    ],
+    [
+     "usvfs_x64.dll",
+     450
+    ],
+    [
+     "win32u.dll",
+     360
+    ],
+    [
+     "sexlabutil.dll",
+     264
+    ],
+    [
+     "vcruntime140.dll",
+     263
+    ],
+    [
+     "openanimationreplacer.dll",
+     184
+    ],
+    [
+     "fastercelllookup.dll",
+     157
+    ],
+    [
+     "pglite.dll",
+     119
+    ],
+    [
+     "ultralightcore.dll",
+     93
+    ],
+    [
+     "enginefixes.dll",
+     83
+    ],
+    [
+     "webcore.dll",
+     83
+    ],
+    [
+     "pdperfplugin.dll",
+     72
+    ],
+    [
+     "dismemberingframework.dll",
+     58
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     54
+    ]
+   ],
+   "groups": [
+    [
+     "ssedisplaytweaks.dll",
+     13546
+    ],
+    [
+     "sexlabutil.dll",
+     3309
+    ],
+    [
+     "skyrimse.exe",
+     3129
+    ],
+    [
+     "VFS",
+     2738
+    ],
+    [
+     "po3_keyworditemdistributor.dll",
+     1153
+    ],
+    [
+     "pglite.dll",
+     970
+    ],
+    [
+     "skyrimdiag.dll",
+     922
+    ],
+    [
+     "openanimationreplacer.dll",
+     846
+    ],
+    [
+     "graphics",
+     757
+    ],
+    [
+     "fastercelllookup.dll",
+     667
+    ],
+    [
+     "ntdll.dll",
+     371
+    ],
+    [
+     "win32u.dll",
+     360
+    ],
+    [
+     "cfgmgr32.dll",
+     174
+    ],
+    [
+     "pdperfplugin.dll",
+     159
+    ],
+    [
+     "ultralightcore.dll",
+     107
+    ],
+    [
+     "dismemberingframework.dll",
+     97
+    ],
+    [
+     "webcore.dll",
+     96
+    ],
+    [
+     "enginefixes.dll",
+     87
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     79
+    ],
+    [
+     "nvngx_dlssnr.dll",
+     65
+    ],
+    [
+     "prismaui.dll",
+     53
+    ],
+    [
+     "nvcuda64.dll",
+     51
+    ],
+    [
+     "xaudio2_7.dll",
+     50
+    ],
+    [
+     "skyrimupscaler.dll",
+     48
+    ],
+    [
+     "muskeletoneditor.dll",
+     48
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     28835
+    ],
+    [
+     "ssedisplaytweaks.dll",
+     14201
+    ],
+    [
+     "kernel32.dll",
+     13734
+    ],
+    [
+     "kernelbase.dll",
+     13264
+    ],
+    [
+     "ucrtbase.dll",
+     6198
+    ],
+    [
+     "skyrimse.exe",
+     4056
+    ],
+    [
+     "sexlabutil.dll",
+     3386
+    ],
+    [
+     "usvfs_x64.dll",
+     2739
+    ],
+    [
+     "animationqueuefix.dll",
+     2652
+    ],
+    [
+     "po3_keyworditemdistributor.dll",
+     1532
+    ],
+    [
+     "msvcp140.dll",
+     1183
+    ],
+    [
+     "pglite.dll",
+     1115
+    ],
+    [
+     "pdperfplugin.dll",
+     1053
+    ],
+    [
+     "skyrimdiag.dll",
+     954
+    ],
+    [
+     "openanimationreplacer.dll",
+     935
+    ],
+    [
+     "nvwgf2umx.dll",
+     802
+    ],
+    [
+     "fastercelllookup.dll",
+     691
+    ],
+    [
+     "skyrimupscaler.dll",
+     677
+    ],
+    [
+     "magelight.dll",
+     653
+    ],
+    [
+     "fastershadows.dll",
+     639
+    ],
+    [
+     "beamwalking.dll",
+     630
+    ],
+    [
+     "smoothcam.dll",
+     565
+    ],
+    [
+     "openanimationreplacer-raysense.dll",
+     517
+    ],
+    [
+     "d3d12core.dll",
+     451
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     365
+    ]
+   ],
+   "vfs_frames": 2739
+  }
+ },
+ "dispatch_tail": 0.19442,
+ "recipients": {
+  "shared": {
+   "samples": 11017,
+   "leaf": [
+    [
+     "ntdll.dll",
+     3075
+    ],
+    [
+     "pglite.dll",
+     1115
+    ],
+    [
+     "skyrimse.exe",
+     779
+    ],
+    [
+     "skypatcher.dll",
+     757
+    ],
+    [
+     "ucrtbase.dll",
+     564
+    ],
+    [
+     "windowscodecs.dll",
+     547
+    ],
+    [
+     "fastdecompressskyrim.dll",
+     428
+    ],
+    [
+     "po3_keyworditemdistributor.dll",
+     422
+    ],
+    [
+     "kernelbase.dll",
+     378
+    ],
+    [
+     "usvfs_x64.dll",
+     336
+    ],
+    [
+     "vcruntime140.dll",
+     313
+    ],
+    [
+     "po3_floatingsubtitles.dll",
+     269
+    ],
+    [
+     "wheeler.dll",
+     265
+    ],
+    [
+     "skyrimstartuppixels.dll",
+     241
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     228
+    ],
+    [
+     "win32u.dll",
+     166
+    ],
+    [
+     "nvwgf2umx.dll",
+     163
+    ],
+    [
+     "formlistmanipulator.dll",
+     145
+    ],
+    [
+     "crashlogger.dll",
+     110
+    ],
+    [
+     "openanimationreplacer.dll",
+     89
+    ]
+   ],
+   "groups": [
+    [
+     "pglite.dll",
+     2030
+    ],
+    [
+     "VFS",
+     1198
+    ],
+    [
+     "skypatcher.dll",
+     1015
+    ],
+    [
+     "skyrimse.exe",
+     922
+    ],
+    [
+     "graphics",
+     865
+    ],
+    [
+     "po3_floatingsubtitles.dll",
+     707
+    ],
+    [
+     "wheeler.dll",
+     698
+    ],
+    [
+     "po3_keyworditemdistributor.dll",
+     514
+    ],
+    [
+     "decompression",
+     439
+    ],
+    [
+     "openanimationreplacer.dll",
+     340
+    ],
+    [
+     "skyrimstartuppixels.dll",
+     290
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     230
+    ],
+    [
+     "dynamicarmorvariants.dll",
+     202
+    ],
+    [
+     "formlistmanipulator.dll",
+     187
+    ],
+    [
+     "modex.dll",
+     168
+    ],
+    [
+     "win32u.dll",
+     166
+    ],
+    [
+     "soundrecorddistributor.dll",
+     162
+    ],
+    [
+     "crashlogger.dll",
+     145
+    ],
+    [
+     "immersiveequipmentdisplays.dll",
+     89
+    ],
+    [
+     "npcspellvariance.dll",
+     89
+    ],
+    [
+     "inventoryinjector.dll",
+     71
+    ],
+    [
+     "obody.dll",
+     67
+    ],
+    [
+     "po3_photomode.dll",
+     61
+    ],
+    [
+     "enginefixes.dll",
+     52
+    ],
+    [
+     "behaviordatainjector.dll",
+     51
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     10669
+    ],
+    [
+     "kernel32.dll",
+     9861
+    ],
+    [
+     "skyrimse.exe",
+     9859
+    ],
+    [
+     "trails.dll",
+     9853
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     9853
+    ],
+    [
+     "npcwateraifix.dll",
+     9852
+    ],
+    [
+     "pglite.dll",
+     2220
+    ],
+    [
+     "skypatcher.dll",
+     1815
+    ],
+    [
+     "ucrtbase.dll",
+     1336
+    ],
+    [
+     "wheeler.dll",
+     1286
+    ],
+    [
+     "usvfs_x64.dll",
+     1201
+    ],
+    [
+     "po3_keyworditemdistributor.dll",
+     974
+    ],
+    [
+     "openanimationreplacer.dll",
+     929
+    ],
+    [
+     "kernelbase.dll",
+     843
+    ],
+    [
+     "po3_tweaks.dll",
+     777
+    ],
+    [
+     "acheron.dll",
+     756
+    ],
+    [
+     "po3_spellperkitemdistributor.dll",
+     756
+    ],
+    [
+     "po3_floatingsubtitles.dll",
+     717
+    ],
+    [
+     "po3_photomode.dll",
+     689
+    ],
+    [
+     "modex.dll",
+     634
+    ],
+    [
+     "windowscodecs.dll",
+     578
+    ],
+    [
+     "fastdecompressskyrim.dll",
+     439
+    ],
+    [
+     "d3d11.dll",
+     367
+    ],
+    [
+     "skyrimupscaler.dll",
+     357
+    ],
+    [
+     "hitchhunter.dll",
+     357
+    ]
+   ],
+   "vfs_frames": 1201
+  },
+  "acheron.dll": {
+   "samples": 6,
+   "leaf": [
+    [
+     "ntdll.dll",
+     3
+    ],
+    [
+     "kernelbase.dll",
+     1
+    ],
+    [
+     "acheron.dll",
+     1
+    ],
+    [
+     "ucrtbase.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "acheron.dll",
+     4
+    ],
+    [
+     "VFS",
+     1
+    ],
+    [
+     "ahzmorehudplugin.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     6
+    ],
+    [
+     "trails.dll",
+     5
+    ],
+    [
+     "skyrimse.exe",
+     5
+    ],
+    [
+     "kernel32.dll",
+     5
+    ],
+    [
+     "npcwateraifix.dll",
+     5
+    ],
+    [
+     "ucrtbase.dll",
+     5
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     5
+    ],
+    [
+     "acheron.dll",
+     4
+    ],
+    [
+     "kernelbase.dll",
+     3
+    ],
+    [
+     "msvcp140.dll",
+     2
+    ],
+    [
+     "usvfs_x64.dll",
+     1
+    ],
+    [
+     "ahzmorehudplugin.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 1
+  },
+  "classicsprintingredone.dll": {
+   "samples": 1,
+   "leaf": [
+    [
+     "ucrtbase.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "coldbreathng.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "trails.dll",
+     1
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ],
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "kernel32.dll",
+     1
+    ],
+    [
+     "npcwateraifix.dll",
+     1
+    ],
+    [
+     "coldbreathng.dll",
+     1
+    ],
+    [
+     "ucrtbase.dll",
+     1
+    ],
+    [
+     "skyrimse.exe",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "communityshaders.dll": {
+   "samples": 655,
+   "leaf": [
+    [
+     "communityshaders.dll",
+     644
+    ],
+    [
+     "ntdll.dll",
+     7
+    ],
+    [
+     "usvfs_x64.dll",
+     2
+    ],
+    [
+     "skyrimse.exe",
+     2
+    ]
+   ],
+   "groups": [
+    [
+     "communityshaders.dll",
+     646
+    ],
+    [
+     "VFS",
+     7
+    ],
+    [
+     "skyrimse.exe",
+     2
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     653
+    ],
+    [
+     "communityshaders.dll",
+     648
+    ],
+    [
+     "trails.dll",
+     648
+    ],
+    [
+     "skyrimse.exe",
+     648
+    ],
+    [
+     "kernel32.dll",
+     648
+    ],
+    [
+     "npcwateraifix.dll",
+     648
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     648
+    ],
+    [
+     "usvfs_x64.dll",
+     7
+    ],
+    [
+     "ucrtbase.dll",
+     3
+    ],
+    [
+     "kernelbase.dll",
+     2
+    ]
+   ],
+   "vfs_frames": 7
+  },
+  "containeritemdistributor.dll": {
+   "samples": 25,
+   "leaf": [
+    [
+     "ntdll.dll",
+     18
+    ],
+    [
+     "usvfs_x64.dll",
+     6
+    ],
+    [
+     "coreimpactframework.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "VFS",
+     23
+    ],
+    [
+     "containeritemdistributor.dll",
+     1
+    ],
+    [
+     "coreimpactframework.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "usvfs_x64.dll",
+     23
+    ],
+    [
+     "ntdll.dll",
+     19
+    ],
+    [
+     "ucrtbase.dll",
+     9
+    ],
+    [
+     "kernelbase.dll",
+     3
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     2
+    ],
+    [
+     "kernel32.dll",
+     2
+    ],
+    [
+     "npcwateraifix.dll",
+     2
+    ],
+    [
+     "trails.dll",
+     2
+    ],
+    [
+     "skyrimse.exe",
+     2
+    ],
+    [
+     "msvcp140.dll",
+     1
+    ],
+    [
+     "containeritemdistributor.dll",
+     1
+    ],
+    [
+     "coreimpactframework.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 23
+  },
+  "coreimpactframework.dll": {
+   "samples": 32,
+   "leaf": [
+    [
+     "coreimpactframework.dll",
+     23
+    ],
+    [
+     "ntdll.dll",
+     6
+    ],
+    [
+     "skyrimse.exe",
+     2
+    ],
+    [
+     "ucrtbase.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "coreimpactframework.dll",
+     29
+    ],
+    [
+     "skyrimse.exe",
+     2
+    ],
+    [
+     "VFS",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     32
+    ],
+    [
+     "coreimpactframework.dll",
+     31
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     31
+    ],
+    [
+     "kernel32.dll",
+     31
+    ],
+    [
+     "npcwateraifix.dll",
+     31
+    ],
+    [
+     "trails.dll",
+     31
+    ],
+    [
+     "skyrimse.exe",
+     31
+    ],
+    [
+     "ucrtbase.dll",
+     6
+    ],
+    [
+     "usvfs_x64.dll",
+     1
+    ],
+    [
+     "kernelbase.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 1
+  },
+  "craftingcategories.dll": {
+   "samples": 46,
+   "leaf": [
+    [
+     "usvfs_x64.dll",
+     22
+    ],
+    [
+     "ntdll.dll",
+     16
+    ],
+    [
+     "ucrtbase.dll",
+     3
+    ],
+    [
+     "vcruntime140.dll",
+     2
+    ],
+    [
+     "skyrimse.exe",
+     1
+    ],
+    [
+     "craftingcategories.dll",
+     1
+    ],
+    [
+     "crashlogger.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "VFS",
+     40
+    ],
+    [
+     "skyrimse.exe",
+     3
+    ],
+    [
+     "craftingcategories.dll",
+     2
+    ],
+    [
+     "crashlogger.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "usvfs_x64.dll",
+     40
+    ],
+    [
+     "ntdll.dll",
+     22
+    ],
+    [
+     "kernelbase.dll",
+     7
+    ],
+    [
+     "ucrtbase.dll",
+     7
+    ],
+    [
+     "trails.dll",
+     6
+    ],
+    [
+     "skyrimse.exe",
+     6
+    ],
+    [
+     "kernel32.dll",
+     6
+    ],
+    [
+     "npcwateraifix.dll",
+     6
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     6
+    ],
+    [
+     "craftingcategories.dll",
+     5
+    ],
+    [
+     "crashlogger.dll",
+     2
+    ],
+    [
+     "vcruntime140.dll",
+     2
+    ]
+   ],
+   "vfs_frames": 40
+  },
+  "crashtester.dll": {
+   "samples": 2,
+   "leaf": [
+    [
+     "ntdll.dll",
+     2
+    ]
+   ],
+   "groups": [
+    [
+     "VFS",
+     2
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     2
+    ],
+    [
+     "usvfs_x64.dll",
+     2
+    ],
+    [
+     "ucrtbase.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 2
+  },
+  "customskillstoolkit.dll": {
+   "samples": 2,
+   "leaf": [
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "usvfs_x64.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "gameoverlayrenderer64.dll",
+     1
+    ],
+    [
+     "VFS",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "usvfs_x64.dll",
+     2
+    ],
+    [
+     "kernelbase.dll",
+     1
+    ],
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 2
+  },
+  "deathdropoverhaul.dll": {
+   "samples": 1,
+   "leaf": [
+    [
+     "ntdll.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "descriptionframework.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "trails.dll",
+     1
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ],
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "kernel32.dll",
+     1
+    ],
+    [
+     "npcwateraifix.dll",
+     1
+    ],
+    [
+     "descriptionframework.dll",
+     1
+    ],
+    [
+     "skyrimse.exe",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "dynamicbloodpoolframework.dll": {
+   "samples": 1,
+   "leaf": [
+    [
+     "ntdll.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "dynamicinventoryiconinjector.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "trails.dll",
+     1
+    ],
+    [
+     "dynamicinventoryiconinjector.dll",
+     1
+    ],
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "skyrimse.exe",
+     1
+    ],
+    [
+     "kernel32.dll",
+     1
+    ],
+    [
+     "npcwateraifix.dll",
+     1
+    ],
+    [
+     "ucrtbase.dll",
+     1
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "dynamicinventoryiconinjector.dll": {
+   "samples": 1,
+   "leaf": [
+    [
+     "ntdll.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "dynamicmagicmodificationframework.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ],
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "dynamicmagicmodificationframework.dll",
+     1
+    ],
+    [
+     "kernel32.dll",
+     1
+    ],
+    [
+     "npcwateraifix.dll",
+     1
+    ],
+    [
+     "kernelbase.dll",
+     1
+    ],
+    [
+     "trails.dll",
+     1
+    ],
+    [
+     "skyrimse.exe",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "dynamicmagicmodificationframework.dll": {
+   "samples": 1,
+   "leaf": [
+    [
+     "dynamicstringdistributor.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "dynamicstringdistributor.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "skyrimse.exe",
+     1
+    ],
+    [
+     "kernel32.dll",
+     1
+    ],
+    [
+     "npcwateraifix.dll",
+     1
+    ],
+    [
+     "dynamicstringdistributor.dll",
+     1
+    ],
+    [
+     "trails.dll",
+     1
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "dyndolod.dll": {
+   "samples": 4,
+   "leaf": [
+    [
+     "dyndolod.dll",
+     3
+    ],
+    [
+     "usvfs_x64.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "dyndolod.dll",
+     3
+    ],
+    [
+     "VFS",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     3
+    ],
+    [
+     "dyndolod.dll",
+     3
+    ],
+    [
+     "skyrimse.exe",
+     3
+    ],
+    [
+     "kernel32.dll",
+     3
+    ],
+    [
+     "npcwateraifix.dll",
+     3
+    ],
+    [
+     "trails.dll",
+     3
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     3
+    ],
+    [
+     "usvfs_x64.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 1
+  },
+  "enchantmentartextender.dll": {
+   "samples": 2,
+   "leaf": [
+    [
+     "enchantmentartextender.dll",
+     2
+    ]
+   ],
+   "groups": [
+    [
+     "enchantmentartextender.dll",
+     2
+    ]
+   ],
+   "inclusive": [
+    [
+     "skse64_1_6_1170.dll",
+     2
+    ],
+    [
+     "enchantmentartextender.dll",
+     2
+    ],
+    [
+     "ntdll.dll",
+     2
+    ],
+    [
+     "kernel32.dll",
+     2
+    ],
+    [
+     "npcwateraifix.dll",
+     2
+    ],
+    [
+     "trails.dll",
+     2
+    ],
+    [
+     "skyrimse.exe",
+     2
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "enginefixes.dll": {
+   "samples": 1,
+   "leaf": [
+    [
+     "ntdll.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "VFS",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "usvfs_x64.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 1
+  },
+  "fastersaveandstartuploading.dll": {
+   "samples": 23,
+   "leaf": [
+    [
+     "ntdll.dll",
+     22
+    ],
+    [
+     "fastershadows.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "fastersaveandstartuploading.dll",
+     22
+    ],
+    [
+     "fastershadows.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     23
+    ],
+    [
+     "skyrimse.exe",
+     23
+    ],
+    [
+     "kernel32.dll",
+     23
+    ],
+    [
+     "npcwateraifix.dll",
+     23
+    ],
+    [
+     "trails.dll",
+     23
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     23
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     22
+    ],
+    [
+     "fastershadows.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "grasscachehelperng.dll": {
+   "samples": 5,
+   "leaf": [
+    [
+     "ntdll.dll",
+     4
+    ],
+    [
+     "immersiveequipmentdisplays.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "VFS",
+     3
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     1
+    ],
+    [
+     "immersiveequipmentdisplays.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     5
+    ],
+    [
+     "usvfs_x64.dll",
+     3
+    ],
+    [
+     "skyrimse.exe",
+     2
+    ],
+    [
+     "kernel32.dll",
+     2
+    ],
+    [
+     "npcwateraifix.dll",
+     2
+    ],
+    [
+     "trails.dll",
+     2
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     2
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     1
+    ],
+    [
+     "skyrimupscaler.dll",
+     1
+    ],
+    [
+     "kernelbase.dll",
+     1
+    ],
+    [
+     "grasscachehelperng.dll",
+     1
+    ],
+    [
+     "immersiveequipmentdisplays.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 3
+  },
+  "leveledlistcrashprevention.dll": {
+   "samples": 1,
+   "leaf": [
+    [
+     "ucrtbase.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "lexiconskse.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "trails.dll",
+     1
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ],
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "lexiconskse.dll",
+     1
+    ],
+    [
+     "kernel32.dll",
+     1
+    ],
+    [
+     "npcwateraifix.dll",
+     1
+    ],
+    [
+     "ucrtbase.dll",
+     1
+    ],
+    [
+     "skyrimse.exe",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "lexiconskse.dll": {
+   "samples": 1,
+   "leaf": [
+    [
+     "ntdll.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "loadaccel.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "trails.dll",
+     1
+    ],
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "skyrimse.exe",
+     1
+    ],
+    [
+     "loadaccel.dll",
+     1
+    ],
+    [
+     "kernel32.dll",
+     1
+    ],
+    [
+     "npcwateraifix.dll",
+     1
+    ],
+    [
+     "ucrtbase.dll",
+     1
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "loadaccel.dll": {
+   "samples": 21,
+   "leaf": [
+    [
+     "loadaccel.dll",
+     15
+    ],
+    [
+     "ntdll.dll",
+     6
+    ]
+   ],
+   "groups": [
+    [
+     "loadaccel.dll",
+     21
+    ]
+   ],
+   "inclusive": [
+    [
+     "trails.dll",
+     21
+    ],
+    [
+     "ntdll.dll",
+     21
+    ],
+    [
+     "skyrimse.exe",
+     21
+    ],
+    [
+     "loadaccel.dll",
+     21
+    ],
+    [
+     "kernel32.dll",
+     21
+    ],
+    [
+     "npcwateraifix.dll",
+     21
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     21
+    ],
+    [
+     "ucrtbase.dll",
+     6
+    ],
+    [
+     "kernelbase.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "locationalencounterzones.dll": {
+   "samples": 9,
+   "leaf": [
+    [
+     "ntdll.dll",
+     9
+    ]
+   ],
+   "groups": [
+    [
+     "VFS",
+     6
+    ],
+    [
+     "locationalencounterzones.dll",
+     3
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     9
+    ],
+    [
+     "usvfs_x64.dll",
+     6
+    ],
+    [
+     "trails.dll",
+     3
+    ],
+    [
+     "skyrimse.exe",
+     3
+    ],
+    [
+     "locationalencounterzones.dll",
+     3
+    ],
+    [
+     "kernel32.dll",
+     3
+    ],
+    [
+     "npcwateraifix.dll",
+     3
+    ],
+    [
+     "kernelbase.dll",
+     3
+    ],
+    [
+     "ucrtbase.dll",
+     3
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     3
+    ]
+   ],
+   "vfs_frames": 6
+  },
+  "magelight.dll": {
+   "samples": 110,
+   "leaf": [
+    [
+     "ntdll.dll",
+     69
+    ],
+    [
+     "kernel32.dll",
+     39
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     1
+    ],
+    [
+     "vcruntime140.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "magelight.dll",
+     99
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     5
+    ],
+    [
+     "VFS",
+     5
+    ],
+    [
+     "graphics",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     109
+    ],
+    [
+     "skyrimse.exe",
+     103
+    ],
+    [
+     "magelight.dll",
+     103
+    ],
+    [
+     "kernel32.dll",
+     103
+    ],
+    [
+     "npcwateraifix.dll",
+     103
+    ],
+    [
+     "trails.dll",
+     103
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     103
+    ],
+    [
+     "kernelbase.dll",
+     7
+    ],
+    [
+     "usvfs_x64.dll",
+     7
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     5
+    ],
+    [
+     "dxgi.dll",
+     4
+    ],
+    [
+     "vcruntime140.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 7
+  },
+  "mapmarkerframework.dll": {
+   "samples": 44,
+   "leaf": [
+    [
+     "usvfs_x64.dll",
+     19
+    ],
+    [
+     "ntdll.dll",
+     16
+    ],
+    [
+     "skyrimse.exe",
+     3
+    ],
+    [
+     "ucrtbase.dll",
+     3
+    ],
+    [
+     "mapmarkerframework.dll",
+     2
+    ],
+    [
+     "vcruntime140.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "VFS",
+     34
+    ],
+    [
+     "mapmarkerframework.dll",
+     6
+    ],
+    [
+     "skyrimse.exe",
+     4
+    ]
+   ],
+   "inclusive": [
+    [
+     "usvfs_x64.dll",
+     34
+    ],
+    [
+     "ntdll.dll",
+     23
+    ],
+    [
+     "trails.dll",
+     10
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     10
+    ],
+    [
+     "mapmarkerframework.dll",
+     10
+    ],
+    [
+     "kernel32.dll",
+     10
+    ],
+    [
+     "npcwateraifix.dll",
+     10
+    ],
+    [
+     "skyrimse.exe",
+     10
+    ],
+    [
+     "ucrtbase.dll",
+     6
+    ],
+    [
+     "kernelbase.dll",
+     6
+    ],
+    [
+     "msvcp140.dll",
+     1
+    ],
+    [
+     "vcruntime140.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 34
+  },
+  "maxsuaiprocessfix.dll": {
+   "samples": 1,
+   "leaf": [
+    [
+     "win32u.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "win32u.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "nvwgf2umx.dll",
+     1
+    ],
+    [
+     "skyrimse.exe",
+     1
+    ],
+    [
+     "hitchhunter.dll",
+     1
+    ],
+    [
+     "maxsudetectionmeter.dll",
+     1
+    ],
+    [
+     "npcwateraifix.dll",
+     1
+    ],
+    [
+     "kernel32.dll",
+     1
+    ],
+    [
+     "skyrimupscaler.dll",
+     1
+    ],
+    [
+     "dxcore.dll",
+     1
+    ],
+    [
+     "d3d11.dll",
+     1
+    ],
+    [
+     "win32u.dll",
+     1
+    ],
+    [
+     "trails.dll",
+     1
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "modlistupdatechecker.dll": {
+   "samples": 1,
+   "leaf": [
+    [
+     "ntdll.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "VFS",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "usvfs_x64.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 1
+  },
+  "mufacialexpressionextended.dll": {
+   "samples": 223,
+   "leaf": [
+    [
+     "skyrimse.exe",
+     162
+    ],
+    [
+     "ntdll.dll",
+     48
+    ],
+    [
+     "vcruntime140.dll",
+     9
+    ],
+    [
+     "ucrtbase.dll",
+     1
+    ],
+    [
+     "mufacialexpressionextended.dll",
+     1
+    ],
+    [
+     "usvfs_x64.dll",
+     1
+    ],
+    [
+     "muimpactframework.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "skyrimse.exe",
+     199
+    ],
+    [
+     "mufacialexpressionextended.dll",
+     17
+    ],
+    [
+     "VFS",
+     6
+    ],
+    [
+     "muimpactframework.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     222
+    ],
+    [
+     "skyrimse.exe",
+     217
+    ],
+    [
+     "mufacialexpressionextended.dll",
+     214
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     213
+    ],
+    [
+     "trails.dll",
+     204
+    ],
+    [
+     "npcwateraifix.dll",
+     204
+    ],
+    [
+     "kernel32.dll",
+     203
+    ],
+    [
+     "kernelbase.dll",
+     38
+    ],
+    [
+     "vcruntime140.dll",
+     9
+    ],
+    [
+     "ucrtbase.dll",
+     8
+    ],
+    [
+     "usvfs_x64.dll",
+     6
+    ],
+    [
+     "muimpactframework.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 6
+  },
+  "musictypedistributor.dll": {
+   "samples": 56,
+   "leaf": [
+    [
+     "ntdll.dll",
+     37
+    ],
+    [
+     "usvfs_x64.dll",
+     8
+    ],
+    [
+     "musictypedistributor.dll",
+     8
+    ],
+    [
+     "ucrtbase.dll",
+     2
+    ],
+    [
+     "kernelbase.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "VFS",
+     33
+    ],
+    [
+     "musictypedistributor.dll",
+     23
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     48
+    ],
+    [
+     "usvfs_x64.dll",
+     33
+    ],
+    [
+     "ucrtbase.dll",
+     27
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     23
+    ],
+    [
+     "musictypedistributor.dll",
+     23
+    ],
+    [
+     "kernel32.dll",
+     23
+    ],
+    [
+     "npcwateraifix.dll",
+     23
+    ],
+    [
+     "trails.dll",
+     23
+    ],
+    [
+     "skyrimse.exe",
+     23
+    ],
+    [
+     "kernelbase.dll",
+     11
+    ],
+    [
+     "msvcp140.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 33
+  },
+  "muskeletoneditor.dll": {
+   "samples": 13,
+   "leaf": [
+    [
+     "ntdll.dll",
+     8
+    ],
+    [
+     "muskeletoneditor.dll",
+     2
+    ],
+    [
+     "msvcp140.dll",
+     2
+    ],
+    [
+     "nextgendecapitations.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "muskeletoneditor.dll",
+     10
+    ],
+    [
+     "VFS",
+     2
+    ],
+    [
+     "nextgendecapitations.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     13
+    ],
+    [
+     "trails.dll",
+     11
+    ],
+    [
+     "skyrimse.exe",
+     11
+    ],
+    [
+     "kernel32.dll",
+     11
+    ],
+    [
+     "npcwateraifix.dll",
+     11
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     11
+    ],
+    [
+     "muskeletoneditor.dll",
+     10
+    ],
+    [
+     "concrt140.dll",
+     10
+    ],
+    [
+     "ucrtbase.dll",
+     6
+    ],
+    [
+     "usvfs_x64.dll",
+     2
+    ],
+    [
+     "msvcp140.dll",
+     2
+    ],
+    [
+     "kernelbase.dll",
+     1
+    ],
+    [
+     "nextgendecapitations.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 2
+  },
+  "nextgendecapitations.dll": {
+   "samples": 1,
+   "leaf": [
+    [
+     "obody.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "obody.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ],
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "kernel32.dll",
+     1
+    ],
+    [
+     "npcwateraifix.dll",
+     1
+    ],
+    [
+     "obody.dll",
+     1
+    ],
+    [
+     "trails.dll",
+     1
+    ],
+    [
+     "skyrimse.exe",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "parryall.dll": {
+   "samples": 2,
+   "leaf": [
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "pglite.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "parryall.dll",
+     1
+    ],
+    [
+     "pglite.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "skse64_1_6_1170.dll",
+     2
+    ],
+    [
+     "ntdll.dll",
+     2
+    ],
+    [
+     "kernel32.dll",
+     2
+    ],
+    [
+     "npcwateraifix.dll",
+     2
+    ],
+    [
+     "trails.dll",
+     2
+    ],
+    [
+     "skyrimse.exe",
+     2
+    ],
+    [
+     "parryall.dll",
+     1
+    ],
+    [
+     "kernelbase.dll",
+     1
+    ],
+    [
+     "pglite.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "po3_lightplacer.dll": {
+   "samples": 13,
+   "leaf": [
+    [
+     "ntdll.dll",
+     11
+    ],
+    [
+     "po3_lightplacer.dll",
+     1
+    ],
+    [
+     "usvfs_x64.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "po3_lightplacer.dll",
+     8
+    ],
+    [
+     "VFS",
+     5
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     12
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     8
+    ],
+    [
+     "po3_lightplacer.dll",
+     8
+    ],
+    [
+     "kernel32.dll",
+     8
+    ],
+    [
+     "npcwateraifix.dll",
+     8
+    ],
+    [
+     "trails.dll",
+     8
+    ],
+    [
+     "skyrimse.exe",
+     8
+    ],
+    [
+     "usvfs_x64.dll",
+     5
+    ],
+    [
+     "kernelbase.dll",
+     5
+    ]
+   ],
+   "vfs_frames": 5
+  },
+  "po3_spellperkitemdistributor.dll": {
+   "samples": 284,
+   "leaf": [
+    [
+     "po3_spellperkitemdistributor.dll",
+     254
+    ],
+    [
+     "ntdll.dll",
+     22
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     2
+    ],
+    [
+     "kernel32.dll",
+     1
+    ],
+    [
+     "enginefixes.dll",
+     1
+    ],
+    [
+     "skyrimse.exe",
+     1
+    ],
+    [
+     "skyrimdiag.dll",
+     1
+    ],
+    [
+     "usvfs_x64.dll",
+     1
+    ],
+    [
+     "po3_tweaks.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "po3_spellperkitemdistributor.dll",
+     263
+    ],
+    [
+     "crashlogger.dll",
+     9
+    ],
+    [
+     "VFS",
+     5
+    ],
+    [
+     "enginefixes.dll",
+     2
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     2
+    ],
+    [
+     "skyrimse.exe",
+     1
+    ],
+    [
+     "skyrimdiag.dll",
+     1
+    ],
+    [
+     "po3_tweaks.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     283
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     279
+    ],
+    [
+     "po3_spellperkitemdistributor.dll",
+     279
+    ],
+    [
+     "kernel32.dll",
+     279
+    ],
+    [
+     "npcwateraifix.dll",
+     279
+    ],
+    [
+     "trails.dll",
+     279
+    ],
+    [
+     "skyrimse.exe",
+     279
+    ],
+    [
+     "kernelbase.dll",
+     17
+    ],
+    [
+     "crashlogger.dll",
+     9
+    ],
+    [
+     "usvfs_x64.dll",
+     5
+    ],
+    [
+     "enginefixes.dll",
+     2
+    ],
+    [
+     "fastersaveandstartuploading.dll",
+     2
+    ],
+    [
+     "skyrimdiag.dll",
+     1
+    ],
+    [
+     "po3_tweaks.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 5
+  },
+  "po3_tweaks.dll": {
+   "samples": 1,
+   "leaf": [
+    [
+     "po3_tweaks.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "po3_tweaks.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ],
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "kernel32.dll",
+     1
+    ],
+    [
+     "npcwateraifix.dll",
+     1
+    ],
+    [
+     "trails.dll",
+     1
+    ],
+    [
+     "skyrimse.exe",
+     1
+    ],
+    [
+     "po3_tweaks.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "precision.dll": {
+   "samples": 4,
+   "leaf": [
+    [
+     "precision.dll",
+     1
+    ],
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "ucrtbase.dll",
+     1
+    ],
+    [
+     "usvfs_x64.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "precision.dll",
+     2
+    ],
+    [
+     "VFS",
+     2
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     3
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     2
+    ],
+    [
+     "kernel32.dll",
+     2
+    ],
+    [
+     "npcwateraifix.dll",
+     2
+    ],
+    [
+     "precision.dll",
+     2
+    ],
+    [
+     "trails.dll",
+     2
+    ],
+    [
+     "skyrimse.exe",
+     2
+    ],
+    [
+     "usvfs_x64.dll",
+     2
+    ],
+    [
+     "ucrtbase.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 2
+  },
+  "quicklootie.dll": {
+   "samples": 8,
+   "leaf": [
+    [
+     "skyrimse.exe",
+     3
+    ],
+    [
+     "ntdll.dll",
+     3
+    ],
+    [
+     "fastdecompressskyrim.dll",
+     1
+    ],
+    [
+     "win32u.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "skyrimse.exe",
+     3
+    ],
+    [
+     "decompression",
+     1
+    ],
+    [
+     "win32u.dll",
+     1
+    ],
+    [
+     "VFS",
+     1
+    ],
+    [
+     "quicklootie.dll",
+     1
+    ],
+    [
+     "race-compatibility-skse.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     8
+    ],
+    [
+     "skyrimse.exe",
+     7
+    ],
+    [
+     "kernel32.dll",
+     7
+    ],
+    [
+     "npcwateraifix.dll",
+     7
+    ],
+    [
+     "trails.dll",
+     7
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     7
+    ],
+    [
+     "quicklootie.dll",
+     6
+    ],
+    [
+     "widescreenscaleremoved.dll",
+     5
+    ],
+    [
+     "ucrtbase.dll",
+     2
+    ],
+    [
+     "fastdecompressskyrim.dll",
+     1
+    ],
+    [
+     "nvwgf2umx.dll",
+     1
+    ],
+    [
+     "hitchhunter.dll",
+     1
+    ],
+    [
+     "skyrimupscaler.dll",
+     1
+    ],
+    [
+     "dxcore.dll",
+     1
+    ],
+    [
+     "d3d11.dll",
+     1
+    ],
+    [
+     "win32u.dll",
+     1
+    ],
+    [
+     "usvfs_x64.dll",
+     1
+    ],
+    [
+     "kernelbase.dll",
+     1
+    ],
+    [
+     "race-compatibility-skse.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 1
+  },
+  "raceswapper.dll": {
+   "samples": 178,
+   "leaf": [
+    [
+     "raceswapper.dll",
+     118
+    ],
+    [
+     "ntdll.dll",
+     25
+    ],
+    [
+     "skyrimse.exe",
+     16
+    ],
+    [
+     "usvfs_x64.dll",
+     10
+    ],
+    [
+     "pglite.dll",
+     6
+    ],
+    [
+     "kernel32.dll",
+     1
+    ],
+    [
+     "ucrtbase.dll",
+     1
+    ],
+    [
+     "enginefixes.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "raceswapper.dll",
+     133
+    ],
+    [
+     "VFS",
+     19
+    ],
+    [
+     "skyrimse.exe",
+     17
+    ],
+    [
+     "pglite.dll",
+     7
+    ],
+    [
+     "enginefixes.dll",
+     2
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     168
+    ],
+    [
+     "raceswapper.dll",
+     159
+    ],
+    [
+     "skyrimse.exe",
+     159
+    ],
+    [
+     "kernel32.dll",
+     159
+    ],
+    [
+     "npcwateraifix.dll",
+     159
+    ],
+    [
+     "trails.dll",
+     159
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     159
+    ],
+    [
+     "usvfs_x64.dll",
+     19
+    ],
+    [
+     "pglite.dll",
+     7
+    ],
+    [
+     "ucrtbase.dll",
+     6
+    ],
+    [
+     "kernelbase.dll",
+     3
+    ],
+    [
+     "crashlogger.dll",
+     3
+    ],
+    [
+     "enginefixes.dll",
+     2
+    ]
+   ],
+   "vfs_frames": 19
+  },
+  "readingisbad.dll": {
+   "samples": 1,
+   "leaf": [
+    [
+     "ntdll.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "VFS",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "usvfs_x64.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 1
+  },
+  "sanguinesymphony.dll": {
+   "samples": 1,
+   "leaf": [
+    [
+     "ntdll.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "sanguinesymphony.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "trails.dll",
+     1
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ],
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "kernel32.dll",
+     1
+    ],
+    [
+     "npcwateraifix.dll",
+     1
+    ],
+    [
+     "kernelbase.dll",
+     1
+    ],
+    [
+     "sanguinesymphony.dll",
+     1
+    ],
+    [
+     "skyrimse.exe",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "seamlessfasttravel.dll": {
+   "samples": 2,
+   "leaf": [
+    [
+     "ntdll.dll",
+     2
+    ]
+   ],
+   "groups": [
+    [
+     "gameoverlayrenderer64.dll",
+     1
+    ],
+    [
+     "seamlessfasttravel.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "seamlessfasttravel.dll",
+     2
+    ],
+    [
+     "ntdll.dll",
+     2
+    ],
+    [
+     "skyrimse.exe",
+     2
+    ],
+    [
+     "kernel32.dll",
+     2
+    ],
+    [
+     "npcwateraifix.dll",
+     2
+    ],
+    [
+     "kernelbase.dll",
+     2
+    ],
+    [
+     "trails.dll",
+     2
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     2
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "sexlabutil.dll": {
+   "samples": 2,
+   "leaf": [
+    [
+     "ucrtbase.dll",
+     1
+    ],
+    [
+     "ntdll.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "sexlabutil.dll",
+     1
+    ],
+    [
+     "VFS",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     2
+    ],
+    [
+     "trails.dll",
+     1
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ],
+    [
+     "sexlabutil.dll",
+     1
+    ],
+    [
+     "kernel32.dll",
+     1
+    ],
+    [
+     "npcwateraifix.dll",
+     1
+    ],
+    [
+     "ucrtbase.dll",
+     1
+    ],
+    [
+     "skyrimse.exe",
+     1
+    ],
+    [
+     "usvfs_x64.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 1
+  },
+  "shadowboxing.dll": {
+   "samples": 192,
+   "leaf": [
+    [
+     "ntdll.dll",
+     126
+    ],
+    [
+     "kernel32.dll",
+     63
+    ],
+    [
+     "usvfs_x64.dll",
+     3
+    ]
+   ],
+   "groups": [
+    [
+     "shadowboxing.dll",
+     187
+    ],
+    [
+     "VFS",
+     5
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     189
+    ],
+    [
+     "skyrimse.exe",
+     187
+    ],
+    [
+     "shadowboxing.dll",
+     187
+    ],
+    [
+     "kernel32.dll",
+     187
+    ],
+    [
+     "npcwateraifix.dll",
+     187
+    ],
+    [
+     "trails.dll",
+     187
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     187
+    ],
+    [
+     "kernelbase.dll",
+     7
+    ],
+    [
+     "usvfs_x64.dll",
+     5
+    ]
+   ],
+   "vfs_frames": 5
+  },
+  "skse_isl.dll": {
+   "samples": 20,
+   "leaf": [
+    [
+     "ntdll.dll",
+     9
+    ],
+    [
+     "skse_isl.dll",
+     7
+    ],
+    [
+     "ucrtbase.dll",
+     3
+    ],
+    [
+     "usvfs_x64.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "skse_isl.dll",
+     15
+    ],
+    [
+     "VFS",
+     4
+    ],
+    [
+     "skyparkourng.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     19
+    ],
+    [
+     "trails.dll",
+     16
+    ],
+    [
+     "skyrimse.exe",
+     16
+    ],
+    [
+     "kernel32.dll",
+     16
+    ],
+    [
+     "npcwateraifix.dll",
+     16
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     16
+    ],
+    [
+     "skse_isl.dll",
+     15
+    ],
+    [
+     "ucrtbase.dll",
+     9
+    ],
+    [
+     "msvcp140.dll",
+     5
+    ],
+    [
+     "usvfs_x64.dll",
+     4
+    ],
+    [
+     "kernelbase.dll",
+     2
+    ],
+    [
+     "skyparkourng.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 4
+  },
+  "skyprompt.dll": {
+   "samples": 1,
+   "leaf": [
+    [
+     "ntdll.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "skyrimdiag.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ],
+    [
+     "skyrimdiag.dll",
+     1
+    ],
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "kernel32.dll",
+     1
+    ],
+    [
+     "npcwateraifix.dll",
+     1
+    ],
+    [
+     "kernelbase.dll",
+     1
+    ],
+    [
+     "trails.dll",
+     1
+    ],
+    [
+     "skyrimse.exe",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "skyrimpoe.dll": {
+   "samples": 132,
+   "leaf": [
+    [
+     "skyrimpoe.dll",
+     56
+    ],
+    [
+     "ntdll.dll",
+     54
+    ],
+    [
+     "ucrtbase.dll",
+     18
+    ],
+    [
+     "bcryptprimitives.dll",
+     2
+    ],
+    [
+     "kernelbase.dll",
+     1
+    ],
+    [
+     "vcruntime140.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "skyrimpoe.dll",
+     126
+    ],
+    [
+     "bcryptprimitives.dll",
+     2
+    ],
+    [
+     "VFS",
+     2
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     2
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     132
+    ],
+    [
+     "skyrimpoe.dll",
+     129
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     128
+    ],
+    [
+     "kernel32.dll",
+     128
+    ],
+    [
+     "npcwateraifix.dll",
+     128
+    ],
+    [
+     "trails.dll",
+     128
+    ],
+    [
+     "skyrimse.exe",
+     128
+    ],
+    [
+     "ucrtbase.dll",
+     70
+    ],
+    [
+     "kernelbase.dll",
+     8
+    ],
+    [
+     "msvcp140.dll",
+     3
+    ],
+    [
+     "usvfs_x64.dll",
+     3
+    ],
+    [
+     "bcryptprimitives.dll",
+     2
+    ],
+    [
+     "bcrypt.dll",
+     2
+    ],
+    [
+     "gameoverlayrenderer64.dll",
+     2
+    ],
+    [
+     "vcruntime140.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 3
+  },
+  "skyrimstartupbulk.dll": {
+   "samples": 1,
+   "leaf": [
+    [
+     "ntdll.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "skyrimstartupbulk.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ],
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "skyrimstartupbulk.dll",
+     1
+    ],
+    [
+     "kernel32.dll",
+     1
+    ],
+    [
+     "npcwateraifix.dll",
+     1
+    ],
+    [
+     "kernelbase.dll",
+     1
+    ],
+    [
+     "trails.dll",
+     1
+    ],
+    [
+     "skyrimse.exe",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "swiftpotion-ng.dll": {
+   "samples": 1,
+   "leaf": [
+    [
+     "ntdll.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "swiftpotion-ng.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "trails.dll",
+     1
+    ],
+    [
+     "ntdll.dll",
+     1
+    ],
+    [
+     "skyrimse.exe",
+     1
+    ],
+    [
+     "swiftpotion-ng.dll",
+     1
+    ],
+    [
+     "kernel32.dll",
+     1
+    ],
+    [
+     "npcwateraifix.dll",
+     1
+    ],
+    [
+     "ucrtbase.dll",
+     1
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "truedirectionalmovement.dll": {
+   "samples": 2,
+   "leaf": [
+    [
+     "ntdll.dll",
+     2
+    ]
+   ],
+   "groups": [
+    [
+     "truedirectionalmovement.dll",
+     1
+    ],
+    [
+     "VFS",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     2
+    ],
+    [
+     "trails.dll",
+     1
+    ],
+    [
+     "msvcp140.dll",
+     1
+    ],
+    [
+     "truedirectionalmovement.dll",
+     1
+    ],
+    [
+     "skyrimse.exe",
+     1
+    ],
+    [
+     "kernel32.dll",
+     1
+    ],
+    [
+     "npcwateraifix.dll",
+     1
+    ],
+    [
+     "kernelbase.dll",
+     1
+    ],
+    [
+     "ucrtbase.dll",
+     1
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     1
+    ],
+    [
+     "usvfs_x64.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 1
+  },
+  "truehud.dll": {
+   "samples": 3,
+   "leaf": [
+    [
+     "ucrtbase.dll",
+     2
+    ],
+    [
+     "ntdll.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "truehud.dll",
+     3
+    ]
+   ],
+   "inclusive": [
+    [
+     "trails.dll",
+     3
+    ],
+    [
+     "ntdll.dll",
+     3
+    ],
+    [
+     "skyrimse.exe",
+     3
+    ],
+    [
+     "kernel32.dll",
+     3
+    ],
+    [
+     "truehud.dll",
+     3
+    ],
+    [
+     "npcwateraifix.dll",
+     3
+    ],
+    [
+     "ucrtbase.dll",
+     3
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     3
+    ],
+    [
+     "kernelbase.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  },
+  "tulliusnovelist.dll": {
+   "samples": 11,
+   "leaf": [
+    [
+     "ntdll.dll",
+     11
+    ]
+   ],
+   "groups": [
+    [
+     "VFS",
+     8
+    ],
+    [
+     "tulliusnovelist.dll",
+     3
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     11
+    ],
+    [
+     "usvfs_x64.dll",
+     8
+    ],
+    [
+     "trails.dll",
+     3
+    ],
+    [
+     "tulliusnovelist.dll",
+     3
+    ],
+    [
+     "skyrimse.exe",
+     3
+    ],
+    [
+     "kernel32.dll",
+     3
+    ],
+    [
+     "npcwateraifix.dll",
+     3
+    ],
+    [
+     "ucrtbase.dll",
+     3
+    ],
+    [
+     "skse64_1_6_1170.dll",
+     3
+    ],
+    [
+     "kernelbase.dll",
+     2
+    ]
+   ],
+   "vfs_frames": 8
+  },
+  "after": {
+   "samples": 24,
+   "leaf": [
+    [
+     "ucrtbase.dll",
+     14
+    ],
+    [
+     "ntdll.dll",
+     7
+    ],
+    [
+     "trails.dll",
+     2
+    ],
+    [
+     "libxell.dll",
+     1
+    ]
+   ],
+   "groups": [
+    [
+     "trails.dll",
+     22
+    ],
+    [
+     "libxell.dll",
+     1
+    ],
+    [
+     "ntdll.dll",
+     1
+    ]
+   ],
+   "inclusive": [
+    [
+     "ntdll.dll",
+     24
+    ],
+    [
+     "kernel32.dll",
+     24
+    ],
+    [
+     "trails.dll",
+     22
+    ],
+    [
+     "skyrimse.exe",
+     22
+    ],
+    [
+     "ucrtbase.dll",
+     20
+    ],
+    [
+     "libxell.dll",
+     1
+    ]
+   ],
+   "vfs_frames": 0
+  }
+ }
+}

@@ -1,0 +1,7607 @@
+{
+ "runs": [
+  {
+   "label": "A1",
+   "variant": "A",
+   "seconds": {
+    "mo_to_game": 14.938,
+    "game_to_input": 26.82,
+    "input_to_data": 27.735,
+    "game_to_data": 54.555,
+    "data_to_menu": 66.522,
+    "game_to_menu": 121.077,
+    "mo_to_menu": 136.015,
+    "menu_to_loading_closed": 0.024,
+    "kid_lookup": 2.544,
+    "kid_distribution": 21.08,
+    "sky_total": 10.137684,
+    "sky_spell_in_total": 7.791316,
+    "oar_reported_sum": 13.455,
+    "pg_main_wait": 0.658,
+    "mo_before_root": 8.025,
+    "root_build": 1.349,
+    "mappings_to_game": 5.549,
+    "game_to_skse_fcl": 8.28064,
+    "skse_fcl_to_postpost": 2.905,
+    "postpost_to_d3d": 7.325,
+    "d3d_to_pbr": 5.454,
+    "pbr_to_init3d": 2.619,
+    "init3d_to_input": 0.236,
+    "d3d_to_input": 8.309,
+    "postpost_to_input": 15.634,
+    "postpost_to_data": 43.369,
+    "mo_to_loading_closed": 136.0391,
+    "source_lists_engine": 1.81,
+    "large_refs_engine": 0.8,
+    "mo_to_ready": 136.0391
+   },
+   "timestamps": {
+    "mo": "2026-12-13T10:14:04.187900+09:00",
+    "game": "2026-12-13T10:14:19.126355+09:00",
+    "skse_fcl": "2026-12-13T10:14:27.407000+09:00",
+    "input": "2026-12-13T10:14:45.946000+09:00",
+    "data": "2026-12-13T10:15:13.681000+09:00",
+    "kid_begin": "2026-12-13T10:15:37.929000+09:00",
+    "kid_end": "2026-12-13T10:16:01.553000+09:00",
+    "sky_end": "2026-12-13T10:16:16.553000+09:00",
+    "menu": "2026-12-13T10:16:20.203000+09:00",
+    "loading_closed": "2026-12-13T10:16:20.227000+09:00"
+   },
+   "common": {
+    "skse_count": 347,
+    "skse_order_sha": "4d99d07cd332bf0913d0439b082c8ea055520ebf336452afc458214a37ce463d",
+    "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+    "kid_rows": 5786,
+    "kid_ini": 356,
+    "load_accel_calls": {
+     "source_lists": 1432963,
+     "large_refs": 153343
+    }
+   },
+   "loaded": 347,
+   "usvfs": "0.5.7.2-pr99-alpha.9",
+   "modules": {
+    "AsyncShaderStartup": null,
+    "FasterSaveAndStartupLoading": null
+   },
+   "load_accel": {
+    "source_lists": {
+     "calls": 1432963,
+     "mismatches": 0,
+     "total_s": 1.91,
+     "engine_s": 1.81
+    },
+    "large_refs": {
+     "calls": 153343,
+     "mismatches": 0,
+     "total_s": 1.96,
+     "engine_s": 0.8
+    }
+   },
+   "kid": {
+    "sha256": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba",
+    "order": {
+     "order_sha256": "3a273d730806165e20e49ad8c6fc8ed1833fe8263188961b159911d6530366c7",
+     "ordinal": {
+      "HighHeel": 1483,
+      "OCF_FeetTypeHeels_Boots": 1484
+     },
+     "totals": {
+      "HighHeel": "499/24607",
+      "OCF_FeetTypeHeels_Boots": "83/24607"
+     }
+    },
+    "removed_vs_first": [],
+    "added_vs_first": []
+   },
+   "system_cpu": {
+    "pre_launch": {
+     "samples": 20,
+     "mean_busy": 11.5,
+     "saturated": 0
+    },
+    "mo_to_game": {
+     "samples": 30,
+     "mean_busy": 24.0,
+     "saturated": 0
+    },
+    "game_to_data": {
+     "samples": 108,
+     "mean_busy": 24.4,
+     "saturated": 0
+    },
+    "data_to_menu": {
+     "samples": 132,
+     "mean_busy": 33.1,
+     "saturated": 1
+    }
+   },
+   "menu": {
+    "controls": true,
+    "main": true,
+    "message_box": false,
+    "frame": 5545,
+    "poll": "2026-12-13T10:14:52.359000+09:00"
+   },
+   "copy": {
+    "staged": 350,
+    "bytes": 4487281273,
+    "screenshots": 288,
+    "in_stock_game": 288
+   }
+  },
+  {
+   "label": "B1",
+   "variant": "B",
+   "seconds": {
+    "mo_to_game": 5.677,
+    "game_to_input": 16.353,
+    "input_to_data": 17.233,
+    "game_to_data": 33.586,
+    "data_to_menu": 16.549,
+    "game_to_menu": 50.135,
+    "mo_to_menu": 55.813,
+    "menu_to_loading_closed": 0.021,
+    "kid_lookup": 0.444,
+    "kid_distribution": 0.879,
+    "sky_total": 1.26088,
+    "sky_spell_in_total": 0.331159,
+    "oar_reported_sum": 0.828,
+    "pg_main_wait": 0.455,
+    "mo_before_root": 3.898,
+    "root_build": 0.542,
+    "mappings_to_game": 1.187,
+    "game_to_skse_fcl": 2.38939,
+    "skse_fcl_to_postpost": 3.318,
+    "postpost_to_d3d": 4.329,
+    "d3d_to_pbr": 3.369,
+    "pbr_to_init3d": 2.672,
+    "init3d_to_input": 0.276,
+    "d3d_to_input": 6.317,
+    "postpost_to_input": 10.646,
+    "postpost_to_data": 27.879,
+    "mo_to_loading_closed": 55.83351,
+    "source_lists_engine": 0.29,
+    "large_refs_engine": 0.04,
+    "mo_to_ready": 55.83351,
+    "main_thread_cpu": 2.96875,
+    "input_to_menu": 33.736652,
+    "dispatch_elapsed": 17.9071207,
+    "dispatch_cpu": 14.03125,
+    "outside_dispatch": 15.8295313,
+    "replacer_creation": 0.589,
+    "mapping": 0.5872615000043879,
+    "early_init": 4.670312,
+    "ini_data": 0.282194,
+    "ini_profile": 0.007116,
+    "pg_plan": 0.967,
+    "pg_total": 2.311,
+    "metadata_duration": 2.579321,
+    "metadata_release": 0.036768
+   },
+   "timestamps": {
+    "mo": "2026-12-13T10:17:30.169485+09:00",
+    "game": "2026-12-13T10:17:35.846612+09:00",
+    "skse_fcl": "2026-12-13T10:17:38.236000+09:00",
+    "input": "2026-12-13T10:17:52.200000+09:00",
+    "data": "2026-12-13T10:18:09.433000+09:00",
+    "kid_begin": "2026-12-13T10:18:17.030000+09:00",
+    "kid_end": "2026-12-13T10:18:18.354000+09:00",
+    "sky_end": "2026-12-13T10:18:23.848000+09:00",
+    "menu": "2026-12-13T10:18:25.982000+09:00",
+    "loading_closed": "2026-12-13T10:18:26.003000+09:00"
+   },
+   "common": {
+    "skse_count": 356,
+    "skse_order_sha": "af16fa373d0d8378c311ddcefd5c7d0a796a467e67b458ec4e411d5fd2e79393",
+    "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+    "kid_rows": 5786,
+    "kid_ini": 356,
+    "load_accel_calls": {
+     "source_lists": 1432963,
+     "large_refs": 153343
+    }
+   },
+   "loaded": 358,
+   "usvfs": "0.5.7.2",
+   "modules": {
+    "AsyncShaderStartup": {
+     "pixel": {
+      "queued": 14733,
+      "compiled": 14733,
+      "failed": 0,
+      "syncFallback": 0,
+      "backpressure": 0,
+      "setShaderWaits": 0,
+      "syncQi": 0,
+      "drain_s": 0.005
+     },
+     "driver": {
+      "creates": 24,
+      "reused": 23,
+      "fallback": 0,
+      "loads": 22,
+      "hits": 21,
+      "real": 1,
+      "destroys": 17,
+      "deferred": 17,
+      "mutations": 0,
+      "openRefs": 7,
+      "real_s": 0.11
+     }
+    },
+    "FasterSaveAndStartupLoading": {
+     "summaries": {
+      "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 1.317 s (budget 2048 MiB)",
+      "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+      "DynamicCastCache": "on, hits ~12369920, misses 28320 (hitRate 99.77%), extVtBypass 4, checks 12205, MISMATCHES 0",
+      "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+      "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+      "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240200, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+      "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+      "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+      "BSStringPoolFast": "on, CI 4547915 (hits 3168810, misses 1379105, fb 0), CS 68121 (hits 38148, misses 29973, fb 0), seeded 65536 buckets (2754 entries), releases 129244, missWalks 1, indexed 1310848/1420858 (128.0 MiB), checks 1648, MISMATCHES 0"
+     },
+     "checks": 20135,
+     "mismatches": 0,
+     "mapped": 4290,
+     "dynamic_cast_hit_rate": 99.77,
+     "prefetch_mib": 1108.16,
+     "string_lookups": 4616036
+    }
+   },
+   "load_accel": {
+    "source_lists": {
+     "calls": 1432963,
+     "mismatches": 0,
+     "total_s": 0.39,
+     "engine_s": 0.29
+    },
+    "large_refs": {
+     "calls": 153343,
+     "mismatches": 0,
+     "total_s": 0.28,
+     "engine_s": 0.04
+    }
+   },
+   "kid": {
+    "sha256": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+    "order": {
+     "order_sha256": "a2ea6e1101db74f6eef06b919eceaf10e9008706ba5c9d066e13b4ecfac6ee0f",
+     "ordinal": {
+      "HighHeel": 1406,
+      "OCF_FeetTypeHeels_Boots": 1405
+     },
+     "totals": {
+      "OCF_FeetTypeHeels_Boots": "83/24607",
+      "HighHeel": "503/24607"
+     }
+    },
+    "counts_previously_observed": true,
+    "removed_vs_first": [
+     [
+      "Armor",
+      "HighHeel",
+      "499/24607"
+     ]
+    ],
+    "added_vs_first": [
+     [
+      "Armor",
+      "HighHeel",
+      "503/24607"
+     ]
+    ]
+   },
+   "system_cpu": {
+    "pre_launch": {
+     "samples": 20,
+     "mean_busy": 18.4,
+     "saturated": 0
+    },
+    "mo_to_game": {
+     "samples": 12,
+     "mean_busy": 27.9,
+     "saturated": 0
+    },
+    "game_to_data": {
+     "samples": 66,
+     "mean_busy": 32.1,
+     "saturated": 1
+    },
+    "data_to_menu": {
+     "samples": 33,
+     "mean_busy": 27.0,
+     "saturated": 0
+    }
+   },
+   "menu": {
+    "controls": true,
+    "main": true,
+    "message_box": false,
+    "frame": 1888,
+    "poll": "2026-12-13T10:17:57.099000+09:00"
+   },
+   "order": {
+    "existing": 347,
+    "added": [
+     "ActiveStartup.dll",
+     "AsyncShaderStartup.dll",
+     "FasterSaveAndStartupLoading.dll",
+     "SkyrimChildWalk.dll",
+     "SkyrimLoadTrace.dll",
+     "SkyrimStartupBulk.dll",
+     "SkyrimStartupForms.dll",
+     "SkyrimStartupPixels.dll",
+     "SkyrimStartupPlacement.dll",
+     "SkyrimStartupShaders.dll",
+     "SkyrimStartupWait.dll"
+    ],
+    "changed_version_labels": []
+   },
+   "ini": {
+    "skipped": 32165,
+    "calls": 38916,
+    "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+    "scan_missing": false
+   },
+   "shader_cache": {
+    "calls": 116,
+    "bypass": 0,
+    "hits": 34,
+    "compiled": 82,
+    "added": 82,
+    "failed": 0,
+    "compared": 0,
+    "different": 0,
+    "deps_changed": 0,
+    "total_us": 2551440,
+    "compile_us": 2305692,
+    "entries": 0,
+    "signature": "4041C69BF5904E5FECBF9D304EAED7D3378D75913A88CED2E29DA3AA2327BDE1"
+   },
+   "animations": {
+    "DefaultMale": {
+     "original": 17720,
+     "registered": 28513,
+     "replacements": 21496,
+     "queue": 22521,
+     "submods": 3150,
+     "fingerprint": 6990790541944428828,
+     "lookups": 10793,
+     "visits": 3150,
+     "batches": 1,
+     "duplicates": 11728
+    },
+    "DefaultFemale": {
+     "original": 17720,
+     "registered": 29016,
+     "replacements": 22064,
+     "queue": 23436,
+     "submods": 3324,
+     "fingerprint": 12873569948033016272,
+     "lookups": 11296,
+     "visits": 6462,
+     "batches": 2,
+     "duplicates": 12140
+    }
+   },
+   "paths": {
+    "directories": 8012,
+    "files": 105883,
+    "roots": 26,
+    "elapsed_ms": 1958,
+    "wait_ms": 38,
+    "fingerprint": 10184749577879901993
+   },
+   "groups": 18,
+   "copy": {
+    "staged": 62,
+    "bytes": 158762546,
+    "screenshots": 0,
+    "in_stock_game": 0
+   },
+   "children": {
+    "calls": 82959,
+    "player": 44371,
+    "zero": 0,
+    "checks": 44370,
+    "present": 0,
+    "added": 44371,
+    "direct": 44115,
+    "mismatches": 0,
+    "foreign": 0,
+    "disabled": 0,
+    "engine_ns": 53900,
+    "search_ns": 433039500,
+    "player_ns": 442189800,
+    "total_ns": 452123000,
+    "length": 44371,
+    "tid": 27552
+   },
+   "large": {
+    "counts": {
+     "file_calls": 1432963,
+     "entries": 40096,
+     "file_checks": 25795,
+     "refs": 153343,
+     "skipped": 149085,
+     "engine_walks": 4258,
+     "checks": 6361,
+     "worlds": 107,
+     "lists": 30841,
+     "empty": 52780,
+     "distinct": 205968,
+     "rnam": 22436,
+     "before_appends": 241924
+    },
+    "observed": {
+     "appends": 281285,
+     "listed": 523209,
+     "ordered_digest": "5A33D756952C695D"
+    },
+    "same_input": null,
+    "timings": {
+     "file_lists": 0.39,
+     "file_engine": 0.29,
+     "file_index": 0.09,
+     "refs": 0.28,
+     "ref_engine": 0.04,
+     "ref_set": 0.02,
+     "checks": 0.21
+    }
+   },
+   "vfs_checks": {
+    "poll": {
+     "yields": 678,
+     "prescan_hits": 4407,
+     "prescan_misses": 2,
+     "bg_ms": 861
+    },
+    "meta": {
+     "skipped": 8802,
+     "real": 6,
+     "checks": 4,
+     "mismatch": 0,
+     "no_tweaks": 4840
+    },
+    "dir": {
+     "hits": 4407,
+     "misses": 2,
+     "checks": 38,
+     "mismatch": 0
+    }
+   },
+   "resolver": {
+    "mode": "fast",
+    "calls": 75344,
+    "learned": 3,
+    "reuse": 75341,
+    "checked": 318,
+    "fast": 75023,
+    "fallback": 3,
+    "stale": 0,
+    "mismatch": 0,
+    "failed": 0,
+    "foreign": 0,
+    "disabled": 0,
+    "tid": 27552,
+    "ns": 51368900
+   },
+   "pixels": {
+    "mode": "fast",
+    "image": {
+     "calls": 1890,
+     "pixels": 495516176,
+     "compared": 30,
+     "fast": 1860,
+     "failed": 0,
+     "mismatch": 0,
+     "skip": 0,
+     "ns": 177900000
+    },
+    "line": {
+     "calls": 1127863,
+     "pixels": 184756099,
+     "compared": 2125,
+     "fast": 1125738,
+     "failed": 0,
+     "mismatch": 0,
+     "skip": 0,
+     "ns": 62304500
+    }
+   },
+   "records": {
+    "scan": {
+     "fast": 1,
+     "opened": 4262,
+     "used": 4195,
+     "checked": 67,
+     "errors": 0,
+     "compared": 17780,
+     "matches": 17780,
+     "records": 195011,
+     "named": 34144,
+     "sequence": "32be0fd05110d8d8",
+     "map": "b25e6e49f86cb43f"
+    },
+    "stats": {
+     "ok": 4262,
+     "absent": 0,
+     "stream": 0,
+     "size": 0,
+     "changed": 0,
+     "mapping": 0,
+     "parse": 0,
+     "layout": 0,
+     "zero": 4262,
+     "header": 0,
+     "other": 0,
+     "objects": 3218734,
+     "compressed": 126257,
+     "bytes": 168787911,
+     "index_us": 19524,
+     "apply_us": 15659,
+     "vanilla_us": 456243,
+     "elapsed_us": 499540
+    },
+    "background": {
+     "observed": 4290,
+     "indexed": 4290,
+     "skipped": 0,
+     "bytes": 975475013,
+     "cells": 195011,
+     "ms": 1764
+    },
+    "detail": {
+     "expected": 195011,
+     "old": 0,
+     "mismatch_old": 0,
+     "ids": 0,
+     "presence": 0,
+     "text": 0,
+     "extra": 0,
+     "fewer": 0,
+     "more": 0,
+     "lead": 0,
+     "shifted": 0
+    },
+    "results": [
+     9809,
+     1926,
+     134529,
+     2520,
+     27
+    ]
+   },
+   "ties": {
+    "cumulative": {
+     "fast": 1,
+     "ties": 762,
+     "fixed": 762,
+     "cycles": 0,
+     "fallback": 0,
+     "predicted": 2439162,
+     "executed": 18345,
+     "positions": 44314,
+     "audited": 346,
+     "mismatches": 0
+    },
+    "update_ms": [
+     9,
+     16
+    ],
+    "both_ms": 25,
+    "stages": [
+     {
+      "fast": 1,
+      "ties": 254,
+      "fixed": 254,
+      "cycles": 0,
+      "fallback": 0,
+      "predicted": 799338,
+      "executed": 3909,
+      "positions": 14591,
+      "audited": 102,
+      "mismatches": 0
+     },
+     {
+      "fast": 1,
+      "ties": 762,
+      "fixed": 762,
+      "cycles": 0,
+      "fallback": 0,
+      "predicted": 2439162,
+      "executed": 18345,
+      "positions": 44314,
+      "audited": 346,
+      "mismatches": 0
+     }
+    ]
+   },
+   "catalog": {
+    "mode": 2,
+    "fast": 1,
+    "summary": {
+     "done": 1,
+     "failed": 0,
+     "records": 247274,
+     "lists": 28258,
+     "prepared": 56510,
+     "names": 453284,
+     "missing": 0,
+     "skipped": 6,
+     "collect_us": 39622,
+     "build_us": 2078909,
+     "changed_mods": 5,
+     "events": 15,
+     "error": 0,
+     "unusable": 0
+    },
+    "groups": [
+     {
+      "phase": 1,
+      "layout": 0,
+      "requests": 2653,
+      "found": 2629,
+      "accepted": 2629,
+      "checked": 21,
+      "different": 0,
+      "entries": 6813,
+      "used": 2608,
+      "cached": 6779,
+      "changed": 0,
+      "live_us": 1804,
+      "copy_us": 3330
+     },
+     {
+      "phase": 1,
+      "layout": 1,
+      "requests": 8466,
+      "found": 8462,
+      "accepted": 8462,
+      "checked": 67,
+      "different": 0,
+      "entries": 141818,
+      "used": 8395,
+      "cached": 141171,
+      "changed": 0,
+      "live_us": 3672,
+      "copy_us": 38070
+     },
+     {
+      "phase": 1,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 1,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 2,
+      "layout": 0,
+      "requests": 46900,
+      "found": 45344,
+      "accepted": 45342,
+      "checked": 355,
+      "different": 0,
+      "entries": 249703,
+      "used": 44987,
+      "cached": 246852,
+      "changed": 0,
+      "live_us": 25850,
+      "copy_us": 120674
+     },
+     {
+      "phase": 2,
+      "layout": 1,
+      "requests": 10468,
+      "found": 8301,
+      "accepted": 8301,
+      "checked": 65,
+      "different": 0,
+      "entries": 22116,
+      "used": 8236,
+      "cached": 21852,
+      "changed": 0,
+      "live_us": 4060,
+      "copy_us": 11729
+     },
+     {
+      "phase": 2,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 2,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 0,
+      "requests": 2826,
+      "found": 2767,
+      "accepted": 2766,
+      "checked": 22,
+      "different": 0,
+      "entries": 7367,
+      "used": 2744,
+      "cached": 7319,
+      "changed": 1,
+      "live_us": 1291,
+      "copy_us": 3324
+     },
+     {
+      "phase": 3,
+      "layout": 1,
+      "requests": 10,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     }
+    ],
+    "totals": {
+     "requests": 71323,
+     "found": 67503,
+     "accepted": 67500,
+     "checked": 530,
+     "different": 0,
+     "entries": 427817,
+     "used": 66970,
+     "cached": 423973,
+     "changed": 1,
+     "live_us": 36677,
+     "copy_us": 177127
+    }
+   },
+   "late_projects": 0,
+   "queries": {
+    "fast": 1,
+    "keyword": {
+     "fast": 1,
+     "calls": 40341,
+     "checked": 631,
+     "used": 39710,
+     "errors": 0
+    },
+    "dependency": {
+     "fast": 1,
+     "calls": 25764,
+     "checked": 403,
+     "used": 25361,
+     "errors": 0
+    },
+    "regex": {
+     "fast": 1,
+     "calls": 367,
+     "checked": 6,
+     "used": 361,
+     "errors": 0
+    },
+    "stats": {
+     "capacity": 308308965,
+     "tried": 7120073,
+     "rebuild": 1,
+     "visits": 402419,
+     "memo": 170726
+    }
+   },
+   "wait": {
+    "pid": 42020,
+    "tid": 32068,
+    "fast": 1,
+    "guard": 1,
+    "calls": 28764,
+    "timeout": 28750,
+    "input": 14,
+    "errors": 0,
+    "cpu_us": 2968750,
+    "wall_us": 33736652
+   },
+   "ahead": {
+    "mode": 2,
+    "fast": 1,
+    "audit": 0,
+    "first": 0,
+    "second": 0,
+    "nodes": 159422,
+    "nodes2": 159422,
+    "flags": 0,
+    "arm": 39,
+    "task": 5107,
+    "verify": 38,
+    "total": 4163,
+    "failed": 6,
+    "entries": 78335,
+    "hashes": 30413,
+    "bytes": 1619139414,
+    "queries": 3999,
+    "hits": 3993,
+    "checks": 63,
+    "different": 0,
+    "used": 3930,
+    "records": 27995,
+    "compared": 451,
+    "gameerror": 0,
+    "gamechanges": 9,
+    "moderror": 0,
+    "modchanges": 2
+   },
+   "placement": {
+    "fast": 1,
+    "main": {
+     "pid": 42020,
+     "main": 32068,
+     "tid": 27552,
+     "fast": 1,
+     "first": 10,
+     "before": 65535,
+     "chosen": 1024,
+     "during": 1024,
+     "restored": 65535,
+     "err": 0,
+     "cpu": 10,
+     "last": 10,
+     "us": 10547253,
+     "cycles": 40744428310,
+     "second": 14,
+     "workerbefore": 65535,
+     "workertarget": 16384,
+     "duringworker": 16384,
+     "workererr": 0,
+     "loadercpu": 14,
+     "loadermask": 16384
+    },
+    "worker": {
+     "pid": 42020,
+     "main": 32068,
+     "tid": 27552,
+     "fast": 1,
+     "armed": 1,
+     "rank": 1,
+     "error": 0,
+     "started": 1,
+     "done": 1,
+     "timing": 1,
+     "before": 15,
+     "after": 15,
+     "prior": 9,
+     "choice": 14,
+     "preferred": 14,
+     "life": 30490236,
+     "wall": 30648924,
+     "kernel": 4515625,
+     "user": 21234375,
+     "cycles": 120470945670
+    }
+   },
+   "mapper": {
+    "mode": "CACHE",
+    "fast": 0,
+    "check_seconds": 0.5872615000043879,
+    "audio": 34297,
+    "audited": 279,
+    "seen": 220622,
+    "files": 220622
+   },
+   "unified": {
+    "fast": 1
+   },
+   "metadata": {
+    "fast": 1,
+    "qt": "6.7.1",
+    "metadata": {
+     "count": 4842,
+     "missing": 0,
+     "digest": "38f6f990e01503442d64dcfb699f7d23b672493678ee7024b21a11091963b12f"
+    },
+    "duration": 2.579321,
+    "cleanup": 0.036768,
+    "lookups": 4788,
+    "ready": 0.245532,
+    "complete": true
+   },
+   "storage": {
+    "pid": 42020,
+    "mode": 2,
+    "claims": 661825,
+    "warm": 661697,
+    "checked": 5357,
+    "different": 0,
+    "stored": 656468,
+    "fallback": 4250,
+    "relative": 181737,
+    "busy": 0,
+    "fast": 1
+   },
+   "early": {
+    "pid": 42020,
+    "tid": 32068,
+    "fast": 1,
+    "ranked": 1,
+    "err": 0,
+    "start": 14,
+    "end": 14,
+    "choice": 14,
+    "before": 65535,
+    "during": 16384,
+    "restored": 65535,
+    "priority": 16,
+    "lastpriority": 16,
+    "stage": 1,
+    "init": 29946,
+    "us": 4670312,
+    "cycles": 21107840530,
+    "kernel": 1765625,
+    "user": 2734375
+   },
+   "patterns": {
+    "raw": {
+     "pid": 42020,
+     "tid": 27552,
+     "audit": 0,
+     "fast": 1,
+     "items": 93865,
+     "workers": 6,
+     "checked": 968,
+     "mismatch": 0,
+     "reused": 80124,
+     "native": 0,
+     "signature": 8685765760815674675,
+     "batch_us": 134760,
+     "compare_us": 6133,
+     "plan_us": 720857
+    },
+    "fast": 1,
+    "plan": 967,
+    "total": 2311,
+    "output": {
+     "errors": 9,
+     "details": "42979c61ff7d2d8e12b68fb5143cc2091596d130b997df85252152b09e53076a",
+     "stock": [
+      3824,
+      0,
+      12,
+      0,
+      40
+     ],
+     "uses": [
+      244853,
+      93865
+     ],
+     "planned": [
+      78739,
+      22751,
+      1074,
+      311
+     ],
+     "registered": [
+      119356,
+      3042,
+      3
+     ],
+     "models": [
+      30833,
+      0,
+      3042
+     ],
+     "lights": [
+      100
+     ],
+     "configs": [
+      105
+     ],
+     "faces": [
+      9291,
+      21186
+     ]
+    }
+   },
+   "training": {
+    "metrics": {
+     "pid": 42020,
+     "mode": 2,
+     "profile": 2,
+     "expanded": 2,
+     "learned": 2787,
+     "candidates": 5870,
+     "checked": 0,
+     "used": 5870,
+     "different": 0
+    },
+    "fast": 1,
+    "calls": 38916,
+    "skipped": 32165,
+    "data_us": 282194,
+    "global_us": 7116,
+    "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861"
+   },
+   "profiled": false
+  },
+  {
+   "label": "B2",
+   "variant": "B",
+   "seconds": {
+    "mo_to_game": 5.444,
+    "game_to_input": 13.417,
+    "input_to_data": 17.167,
+    "game_to_data": 30.584,
+    "data_to_menu": 15.693,
+    "game_to_menu": 46.277,
+    "mo_to_menu": 51.721,
+    "menu_to_loading_closed": 0.02,
+    "kid_lookup": 0.446,
+    "kid_distribution": 0.86,
+    "sky_total": 1.060537,
+    "sky_spell_in_total": 0.290546,
+    "oar_reported_sum": 0.77,
+    "pg_main_wait": 0.455,
+    "mo_before_root": 3.685,
+    "root_build": 0.533,
+    "mappings_to_game": 1.176,
+    "game_to_skse_fcl": 2.23494,
+    "skse_fcl_to_postpost": 3.152,
+    "postpost_to_d3d": 4.155,
+    "d3d_to_pbr": 3.356,
+    "pbr_to_init3d": 0.32,
+    "init3d_to_input": 0.199,
+    "d3d_to_input": 3.875,
+    "postpost_to_input": 8.03,
+    "postpost_to_data": 25.197,
+    "mo_to_loading_closed": 51.74113,
+    "source_lists_engine": 0.3,
+    "large_refs_engine": 0.04,
+    "mo_to_ready": 51.74113,
+    "main_thread_cpu": 2.921875,
+    "input_to_menu": 32.816638,
+    "dispatch_elapsed": 17.063474999999997,
+    "dispatch_cpu": 13.453125,
+    "outside_dispatch": 15.753163,
+    "replacer_creation": 0.527,
+    "mapping": 0.5745256000009249,
+    "early_init": 4.381882,
+    "ini_data": 0.306247,
+    "ini_profile": 0.008651,
+    "pg_plan": 0.98,
+    "pg_total": 2.299,
+    "metadata_duration": 2.640117,
+    "metadata_release": 0.03656
+   },
+   "timestamps": {
+    "mo": "2026-12-13T10:18:55.354867+09:00",
+    "game": "2026-12-13T10:19:00.799057+09:00",
+    "skse_fcl": "2026-12-13T10:19:03.034000+09:00",
+    "input": "2026-12-13T10:19:14.216000+09:00",
+    "data": "2026-12-13T10:19:31.383000+09:00",
+    "kid_begin": "2026-12-13T10:19:38.829000+09:00",
+    "kid_end": "2026-12-13T10:19:40.136000+09:00",
+    "sky_end": "2026-12-13T10:19:45.076000+09:00",
+    "menu": "2026-12-13T10:19:47.076000+09:00",
+    "loading_closed": "2026-12-13T10:19:47.096000+09:00"
+   },
+   "common": {
+    "skse_count": 356,
+    "skse_order_sha": "af16fa373d0d8378c311ddcefd5c7d0a796a467e67b458ec4e411d5fd2e79393",
+    "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+    "kid_rows": 5786,
+    "kid_ini": 356,
+    "load_accel_calls": {
+     "source_lists": 1432963,
+     "large_refs": 153343
+    }
+   },
+   "loaded": 358,
+   "usvfs": "0.5.7.2",
+   "modules": {
+    "AsyncShaderStartup": {
+     "pixel": {
+      "queued": 14733,
+      "compiled": 14733,
+      "failed": 0,
+      "syncFallback": 0,
+      "backpressure": 0,
+      "setShaderWaits": 0,
+      "syncQi": 0,
+      "drain_s": 0.005
+     },
+     "driver": {
+      "creates": 24,
+      "reused": 23,
+      "fallback": 0,
+      "loads": 22,
+      "hits": 21,
+      "real": 1,
+      "destroys": 17,
+      "deferred": 17,
+      "mutations": 0,
+      "openRefs": 7,
+      "real_s": 0.114
+     }
+    },
+    "FasterSaveAndStartupLoading": {
+     "summaries": {
+      "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 0.920 s (budget 2048 MiB)",
+      "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+      "DynamicCastCache": "on, hits ~12369920, misses 28320 (hitRate 99.77%), extVtBypass 4, checks 12205, MISMATCHES 0",
+      "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+      "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+      "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240454, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+      "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+      "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+      "BSStringPoolFast": "on, CI 4547721 (hits 3168630, misses 1379091, fb 0), CS 68121 (hits 38146, misses 29975, fb 0), seeded 65536 buckets (2754 entries), releases 129355, missWalks 1, indexed 1310725/1420735 (128.0 MiB), checks 1648, MISMATCHES 0"
+     },
+     "checks": 20135,
+     "mismatches": 0,
+     "mapped": 4290,
+     "dynamic_cast_hit_rate": 99.77,
+     "prefetch_mib": 1108.16,
+     "string_lookups": 4615842
+    }
+   },
+   "load_accel": {
+    "source_lists": {
+     "calls": 1432963,
+     "mismatches": 0,
+     "total_s": 0.39,
+     "engine_s": 0.3
+    },
+    "large_refs": {
+     "calls": 153343,
+     "mismatches": 0,
+     "total_s": 0.29,
+     "engine_s": 0.04
+    }
+   },
+   "kid": {
+    "sha256": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+    "order": {
+     "order_sha256": "a417f844a08e71cb0a4edf655f734b129f963ab3629419c5ee0c92d561b3960d",
+     "ordinal": {
+      "HighHeel": 1401,
+      "OCF_FeetTypeHeels_Boots": 1400
+     },
+     "totals": {
+      "OCF_FeetTypeHeels_Boots": "83/24607",
+      "HighHeel": "503/24607"
+     }
+    },
+    "counts_previously_observed": true,
+    "removed_vs_first": [
+     [
+      "Armor",
+      "HighHeel",
+      "499/24607"
+     ]
+    ],
+    "added_vs_first": [
+     [
+      "Armor",
+      "HighHeel",
+      "503/24607"
+     ]
+    ]
+   },
+   "system_cpu": {
+    "pre_launch": {
+     "samples": 20,
+     "mean_busy": 16.5,
+     "saturated": 0
+    },
+    "mo_to_game": {
+     "samples": 11,
+     "mean_busy": 31.7,
+     "saturated": 0
+    },
+    "game_to_data": {
+     "samples": 60,
+     "mean_busy": 32.3,
+     "saturated": 1
+    },
+    "data_to_menu": {
+     "samples": 32,
+     "mean_busy": 26.2,
+     "saturated": 0
+    }
+   },
+   "menu": {
+    "controls": true,
+    "main": true,
+    "message_box": false,
+    "frame": 1835,
+    "poll": "2026-12-13T10:19:19.237000+09:00"
+   },
+   "order": {
+    "existing": 347,
+    "added": [
+     "ActiveStartup.dll",
+     "AsyncShaderStartup.dll",
+     "FasterSaveAndStartupLoading.dll",
+     "SkyrimChildWalk.dll",
+     "SkyrimLoadTrace.dll",
+     "SkyrimStartupBulk.dll",
+     "SkyrimStartupForms.dll",
+     "SkyrimStartupPixels.dll",
+     "SkyrimStartupPlacement.dll",
+     "SkyrimStartupShaders.dll",
+     "SkyrimStartupWait.dll"
+    ],
+    "changed_version_labels": []
+   },
+   "ini": {
+    "skipped": 32165,
+    "calls": 38916,
+    "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+    "scan_missing": false
+   },
+   "shader_cache": {
+    "calls": 116,
+    "bypass": 0,
+    "hits": 116,
+    "compiled": 0,
+    "added": 0,
+    "failed": 0,
+    "compared": 0,
+    "different": 0,
+    "deps_changed": 0,
+    "total_us": 226943,
+    "compile_us": 0,
+    "entries": 82,
+    "signature": "4041C69BF5904E5FECBF9D304EAED7D3378D75913A88CED2E29DA3AA2327BDE1"
+   },
+   "animations": {
+    "DefaultMale": {
+     "original": 17720,
+     "registered": 28513,
+     "replacements": 21496,
+     "queue": 22521,
+     "submods": 3150,
+     "fingerprint": 4844633090395044440,
+     "lookups": 10793,
+     "visits": 3150,
+     "batches": 1,
+     "duplicates": 11728
+    },
+    "DefaultFemale": {
+     "original": 17720,
+     "registered": 29016,
+     "replacements": 22064,
+     "queue": 23436,
+     "submods": 3324,
+     "fingerprint": 12412733548091227401,
+     "lookups": 11296,
+     "visits": 6462,
+     "batches": 2,
+     "duplicates": 12140
+    }
+   },
+   "paths": {
+    "directories": 8012,
+    "files": 105883,
+    "roots": 26,
+    "elapsed_ms": 1923,
+    "wait_ms": 38,
+    "fingerprint": 10184749577879901993
+   },
+   "groups": 18,
+   "copy": {
+    "staged": 62,
+    "bytes": 158762546,
+    "screenshots": 0,
+    "in_stock_game": 0
+   },
+   "children": {
+    "calls": 82959,
+    "player": 44371,
+    "zero": 0,
+    "checks": 44370,
+    "present": 0,
+    "added": 44371,
+    "direct": 44115,
+    "mismatches": 0,
+    "foreign": 0,
+    "disabled": 0,
+    "engine_ns": 55700,
+    "search_ns": 428694500,
+    "player_ns": 438125900,
+    "total_ns": 448155600,
+    "length": 44371,
+    "tid": 11868
+   },
+   "large": {
+    "counts": {
+     "file_calls": 1432963,
+     "entries": 40096,
+     "file_checks": 25795,
+     "refs": 153343,
+     "skipped": 149085,
+     "engine_walks": 4258,
+     "checks": 6361,
+     "worlds": 107,
+     "lists": 30841,
+     "empty": 52780,
+     "distinct": 205968,
+     "rnam": 22436,
+     "before_appends": 241924
+    },
+    "observed": {
+     "appends": 281285,
+     "listed": 523209,
+     "ordered_digest": "F1C4EDBAD9E8FDDD"
+    },
+    "same_input": null,
+    "timings": {
+     "file_lists": 0.39,
+     "file_engine": 0.3,
+     "file_index": 0.09,
+     "refs": 0.29,
+     "ref_engine": 0.04,
+     "ref_set": 0.02,
+     "checks": 0.22
+    }
+   },
+   "vfs_checks": {
+    "poll": {
+     "yields": 558,
+     "prescan_hits": 4407,
+     "prescan_misses": 2,
+     "bg_ms": 877
+    },
+    "meta": {
+     "skipped": 8802,
+     "real": 6,
+     "checks": 4,
+     "mismatch": 0,
+     "no_tweaks": 4840
+    },
+    "dir": {
+     "hits": 4407,
+     "misses": 2,
+     "checks": 38,
+     "mismatch": 0
+    }
+   },
+   "resolver": {
+    "mode": "fast",
+    "calls": 75344,
+    "learned": 3,
+    "reuse": 75341,
+    "checked": 318,
+    "fast": 75023,
+    "fallback": 3,
+    "stale": 0,
+    "mismatch": 0,
+    "failed": 0,
+    "foreign": 0,
+    "disabled": 0,
+    "tid": 11868,
+    "ns": 45249300
+   },
+   "pixels": {
+    "mode": "fast",
+    "image": {
+     "calls": 1890,
+     "pixels": 495516176,
+     "compared": 30,
+     "fast": 1860,
+     "failed": 0,
+     "mismatch": 0,
+     "skip": 0,
+     "ns": 175158400
+    },
+    "line": {
+     "calls": 1127863,
+     "pixels": 184756099,
+     "compared": 2125,
+     "fast": 1125738,
+     "failed": 0,
+     "mismatch": 0,
+     "skip": 0,
+     "ns": 61047600
+    }
+   },
+   "records": {
+    "scan": {
+     "fast": 1,
+     "opened": 4262,
+     "used": 4195,
+     "checked": 67,
+     "errors": 0,
+     "compared": 17780,
+     "matches": 17780,
+     "records": 195011,
+     "named": 34144,
+     "sequence": "32be0fd05110d8d8",
+     "map": "b25e6e49f86cb43f"
+    },
+    "stats": {
+     "ok": 4262,
+     "absent": 0,
+     "stream": 0,
+     "size": 0,
+     "changed": 0,
+     "mapping": 0,
+     "parse": 0,
+     "layout": 0,
+     "zero": 4262,
+     "header": 0,
+     "other": 0,
+     "objects": 3218734,
+     "compressed": 126257,
+     "bytes": 168787911,
+     "index_us": 19832,
+     "apply_us": 17128,
+     "vanilla_us": 459209,
+     "elapsed_us": 504245
+    },
+    "background": {
+     "observed": 4290,
+     "indexed": 4290,
+     "skipped": 0,
+     "bytes": 975475013,
+     "cells": 195011,
+     "ms": 1733
+    },
+    "detail": {
+     "expected": 195011,
+     "old": 0,
+     "mismatch_old": 0,
+     "ids": 0,
+     "presence": 0,
+     "text": 0,
+     "extra": 0,
+     "fewer": 0,
+     "more": 0,
+     "lead": 0,
+     "shifted": 0
+    },
+    "results": [
+     9809,
+     1926,
+     134529,
+     2520,
+     27
+    ]
+   },
+   "ties": {
+    "cumulative": {
+     "fast": 1,
+     "ties": 762,
+     "fixed": 762,
+     "cycles": 0,
+     "fallback": 0,
+     "predicted": 2439162,
+     "executed": 18345,
+     "positions": 44314,
+     "audited": 346,
+     "mismatches": 0
+    },
+    "update_ms": [
+     11,
+     15
+    ],
+    "both_ms": 26,
+    "stages": [
+     {
+      "fast": 1,
+      "ties": 254,
+      "fixed": 254,
+      "cycles": 0,
+      "fallback": 0,
+      "predicted": 799338,
+      "executed": 3909,
+      "positions": 14591,
+      "audited": 102,
+      "mismatches": 0
+     },
+     {
+      "fast": 1,
+      "ties": 762,
+      "fixed": 762,
+      "cycles": 0,
+      "fallback": 0,
+      "predicted": 2439162,
+      "executed": 18345,
+      "positions": 44314,
+      "audited": 346,
+      "mismatches": 0
+     }
+    ]
+   },
+   "catalog": {
+    "mode": 2,
+    "fast": 1,
+    "summary": {
+     "done": 1,
+     "failed": 0,
+     "records": 247274,
+     "lists": 28258,
+     "prepared": 56510,
+     "names": 453284,
+     "missing": 0,
+     "skipped": 6,
+     "collect_us": 26571,
+     "build_us": 2029844,
+     "changed_mods": 5,
+     "events": 15,
+     "error": 0,
+     "unusable": 0
+    },
+    "groups": [
+     {
+      "phase": 1,
+      "layout": 0,
+      "requests": 2639,
+      "found": 2615,
+      "accepted": 2615,
+      "checked": 21,
+      "different": 0,
+      "entries": 6517,
+      "used": 2594,
+      "cached": 6461,
+      "changed": 0,
+      "live_us": 1468,
+      "copy_us": 3556
+     },
+     {
+      "phase": 1,
+      "layout": 1,
+      "requests": 8466,
+      "found": 8462,
+      "accepted": 8462,
+      "checked": 67,
+      "different": 0,
+      "entries": 141818,
+      "used": 8395,
+      "cached": 141171,
+      "changed": 0,
+      "live_us": 3725,
+      "copy_us": 38650
+     },
+     {
+      "phase": 1,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 1,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 2,
+      "layout": 0,
+      "requests": 46907,
+      "found": 45351,
+      "accepted": 45349,
+      "checked": 355,
+      "different": 0,
+      "entries": 250152,
+      "used": 44994,
+      "cached": 247197,
+      "changed": 0,
+      "live_us": 26010,
+      "copy_us": 114856
+     },
+     {
+      "phase": 2,
+      "layout": 1,
+      "requests": 10468,
+      "found": 8301,
+      "accepted": 8301,
+      "checked": 65,
+      "different": 0,
+      "entries": 22116,
+      "used": 8236,
+      "cached": 21852,
+      "changed": 0,
+      "live_us": 4163,
+      "copy_us": 13012
+     },
+     {
+      "phase": 2,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 2,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 0,
+      "requests": 2826,
+      "found": 2767,
+      "accepted": 2766,
+      "checked": 22,
+      "different": 0,
+      "entries": 7367,
+      "used": 2744,
+      "cached": 7319,
+      "changed": 1,
+      "live_us": 1038,
+      "copy_us": 2628
+     },
+     {
+      "phase": 3,
+      "layout": 1,
+      "requests": 10,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     }
+    ],
+    "totals": {
+     "requests": 71316,
+     "found": 67496,
+     "accepted": 67493,
+     "checked": 530,
+     "different": 0,
+     "entries": 427970,
+     "used": 66963,
+     "cached": 424000,
+     "changed": 1,
+     "live_us": 36404,
+     "copy_us": 172702
+    }
+   },
+   "late_projects": 0,
+   "queries": {
+    "fast": 1,
+    "keyword": {
+     "fast": 1,
+     "calls": 40341,
+     "checked": 631,
+     "used": 39710,
+     "errors": 0
+    },
+    "dependency": {
+     "fast": 1,
+     "calls": 25764,
+     "checked": 403,
+     "used": 25361,
+     "errors": 0
+    },
+    "regex": {
+     "fast": 1,
+     "calls": 367,
+     "checked": 6,
+     "used": 361,
+     "errors": 0
+    },
+    "stats": {
+     "capacity": 308308965,
+     "tried": 7120073,
+     "rebuild": 1,
+     "visits": 409176,
+     "memo": 175282
+    }
+   },
+   "wait": {
+    "pid": 44924,
+    "tid": 8264,
+    "fast": 1,
+    "guard": 1,
+    "calls": 27785,
+    "timeout": 27771,
+    "input": 14,
+    "errors": 0,
+    "cpu_us": 2921875,
+    "wall_us": 32816638
+   },
+   "ahead": {
+    "mode": 2,
+    "fast": 1,
+    "audit": 0,
+    "first": 0,
+    "second": 0,
+    "nodes": 159422,
+    "nodes2": 159422,
+    "flags": 0,
+    "arm": 38,
+    "task": 3897,
+    "verify": 38,
+    "total": 4163,
+    "failed": 6,
+    "entries": 78335,
+    "hashes": 30413,
+    "bytes": 1619139414,
+    "queries": 3999,
+    "hits": 3993,
+    "checks": 63,
+    "different": 0,
+    "used": 3930,
+    "records": 27995,
+    "compared": 498,
+    "gameerror": 0,
+    "gamechanges": 7,
+    "moderror": 0,
+    "modchanges": 2
+   },
+   "placement": {
+    "fast": 1,
+    "main": {
+     "pid": 44924,
+     "main": 8264,
+     "tid": 11868,
+     "fast": 1,
+     "first": 11,
+     "before": 65535,
+     "chosen": 2048,
+     "during": 2048,
+     "restored": 65535,
+     "err": 0,
+     "cpu": 11,
+     "last": 11,
+     "us": 7919795,
+     "cycles": 29783740670,
+     "second": 14,
+     "workerbefore": 65535,
+     "workertarget": 16384,
+     "duringworker": 16384,
+     "workererr": 0,
+     "loadercpu": 14,
+     "loadermask": 16384
+    },
+    "worker": {
+     "pid": 44924,
+     "main": 8264,
+     "tid": 11868,
+     "fast": 1,
+     "armed": 1,
+     "rank": 1,
+     "error": 0,
+     "started": 1,
+     "done": 1,
+     "timing": 1,
+     "before": 15,
+     "after": 15,
+     "prior": 7,
+     "choice": 14,
+     "preferred": 14,
+     "life": 29611833,
+     "wall": 29772746,
+     "kernel": 4531250,
+     "user": 20421875,
+     "cycles": 117671084230
+    }
+   },
+   "mapper": {
+    "mode": "CACHE",
+    "fast": 0,
+    "check_seconds": 0.5745256000009249,
+    "audio": 34297,
+    "audited": 279,
+    "seen": 220622,
+    "files": 220622
+   },
+   "unified": {
+    "fast": 1
+   },
+   "metadata": {
+    "fast": 1,
+    "qt": "6.7.1",
+    "metadata": {
+     "count": 4842,
+     "missing": 0,
+     "digest": "38f6f990e01503442d64dcfb699f7d23b672493678ee7024b21a11091963b12f"
+    },
+    "duration": 2.640117,
+    "cleanup": 0.03656,
+    "lookups": 4788,
+    "ready": 0.275311,
+    "complete": true
+   },
+   "storage": {
+    "pid": 44924,
+    "mode": 2,
+    "claims": 667259,
+    "warm": 667130,
+    "checked": 5404,
+    "different": 0,
+    "stored": 661855,
+    "fallback": 4165,
+    "relative": 183323,
+    "busy": 0,
+    "fast": 1
+   },
+   "early": {
+    "pid": 44924,
+    "tid": 8264,
+    "fast": 1,
+    "ranked": 1,
+    "err": 0,
+    "start": 15,
+    "end": 15,
+    "choice": 15,
+    "before": 65535,
+    "during": 32768,
+    "restored": 65535,
+    "priority": 16,
+    "lastpriority": 16,
+    "stage": 1,
+    "init": 31236,
+    "us": 4381882,
+    "cycles": 20065332120,
+    "kernel": 1765625,
+    "user": 2531250
+   },
+   "patterns": {
+    "raw": {
+     "pid": 44924,
+     "tid": 11868,
+     "audit": 0,
+     "fast": 1,
+     "items": 93865,
+     "workers": 6,
+     "checked": 968,
+     "mismatch": 0,
+     "reused": 80124,
+     "native": 0,
+     "signature": 8685765760815674675,
+     "batch_us": 149030,
+     "compare_us": 6268,
+     "plan_us": 712095
+    },
+    "fast": 1,
+    "plan": 980,
+    "total": 2299,
+    "output": {
+     "errors": 9,
+     "details": "42979c61ff7d2d8e12b68fb5143cc2091596d130b997df85252152b09e53076a",
+     "stock": [
+      3824,
+      0,
+      12,
+      0,
+      40
+     ],
+     "uses": [
+      244853,
+      93865
+     ],
+     "planned": [
+      78739,
+      22751,
+      1074,
+      311
+     ],
+     "registered": [
+      119356,
+      3042,
+      3
+     ],
+     "models": [
+      30833,
+      0,
+      3042
+     ],
+     "lights": [
+      100
+     ],
+     "configs": [
+      105
+     ],
+     "faces": [
+      9291,
+      21186
+     ]
+    }
+   },
+   "training": {
+    "metrics": {
+     "pid": 44924,
+     "mode": 2,
+     "profile": 2,
+     "expanded": 2,
+     "learned": 2787,
+     "candidates": 5870,
+     "checked": 0,
+     "used": 5870,
+     "different": 0
+    },
+    "fast": 1,
+    "calls": 38916,
+    "skipped": 32165,
+    "data_us": 306247,
+    "global_us": 8651,
+    "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861"
+   },
+   "profiled": false
+  },
+  {
+   "label": "B3",
+   "variant": "B",
+   "seconds": {
+    "mo_to_game": 5.452,
+    "game_to_input": 11.837,
+    "input_to_data": 17.208,
+    "game_to_data": 29.045,
+    "data_to_menu": 15.729,
+    "game_to_menu": 44.774,
+    "mo_to_menu": 50.226,
+    "menu_to_loading_closed": 0.022,
+    "kid_lookup": 0.453,
+    "kid_distribution": 0.899,
+    "sky_total": 1.065017,
+    "sky_spell_in_total": 0.287877,
+    "oar_reported_sum": 0.774,
+    "pg_main_wait": 0.453,
+    "mo_before_root": 3.689,
+    "root_build": 0.516,
+    "mappings_to_game": 1.197,
+    "game_to_skse_fcl": 2.32584,
+    "skse_fcl_to_postpost": 3.068,
+    "postpost_to_d3d": 2.606,
+    "d3d_to_pbr": 3.346,
+    "pbr_to_init3d": 0.304,
+    "init3d_to_input": 0.187,
+    "d3d_to_input": 3.837,
+    "postpost_to_input": 6.443,
+    "postpost_to_data": 23.651,
+    "mo_to_loading_closed": 50.248,
+    "source_lists_engine": 0.3,
+    "large_refs_engine": 0.04,
+    "mo_to_ready": 50.248,
+    "main_thread_cpu": 2.90625,
+    "input_to_menu": 32.894857,
+    "dispatch_elapsed": 17.0491846,
+    "dispatch_cpu": 13.390625,
+    "outside_dispatch": 15.845672400000002,
+    "replacer_creation": 0.53,
+    "mapping": 0.617428600002313,
+    "early_init": 4.348974,
+    "ini_data": 0.300395,
+    "ini_profile": 0.006986,
+    "pg_plan": 0.958,
+    "pg_total": 2.276,
+    "metadata_duration": 2.63894,
+    "metadata_release": 0.036156
+   },
+   "timestamps": {
+    "mo": "2026-12-13T10:21:03.288002+09:00",
+    "game": "2026-12-13T10:21:08.740163+09:00",
+    "skse_fcl": "2026-12-13T10:21:11.066000+09:00",
+    "input": "2026-12-13T10:21:20.577000+09:00",
+    "data": "2026-12-13T10:21:37.785000+09:00",
+    "kid_begin": "2026-12-13T10:21:45.228000+09:00",
+    "kid_end": "2026-12-13T10:21:46.581000+09:00",
+    "sky_end": "2026-12-13T10:21:51.553000+09:00",
+    "menu": "2026-12-13T10:21:53.514000+09:00",
+    "loading_closed": "2026-12-13T10:21:53.536000+09:00"
+   },
+   "common": {
+    "skse_count": 356,
+    "skse_order_sha": "af16fa373d0d8378c311ddcefd5c7d0a796a467e67b458ec4e411d5fd2e79393",
+    "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+    "kid_rows": 5786,
+    "kid_ini": 356,
+    "load_accel_calls": {
+     "source_lists": 1432963,
+     "large_refs": 153343
+    }
+   },
+   "loaded": 358,
+   "usvfs": "0.5.7.2",
+   "modules": {
+    "AsyncShaderStartup": {
+     "pixel": {
+      "queued": 14733,
+      "compiled": 14733,
+      "failed": 0,
+      "syncFallback": 0,
+      "backpressure": 0,
+      "setShaderWaits": 0,
+      "syncQi": 0,
+      "drain_s": 0.005
+     },
+     "driver": {
+      "creates": 24,
+      "reused": 23,
+      "fallback": 0,
+      "loads": 22,
+      "hits": 21,
+      "real": 1,
+      "destroys": 17,
+      "deferred": 17,
+      "mutations": 0,
+      "openRefs": 7,
+      "real_s": 0.109
+     }
+    },
+    "FasterSaveAndStartupLoading": {
+     "summaries": {
+      "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 1.152 s (budget 2048 MiB)",
+      "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+      "DynamicCastCache": "on, hits ~12369920, misses 28320 (hitRate 99.77%), extVtBypass 4, checks 12205, MISMATCHES 0",
+      "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+      "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+      "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240454, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+      "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+      "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+      "BSStringPoolFast": "on, CI 4547800 (hits 3168706, misses 1379094, fb 0), CS 68121 (hits 38145, misses 29976, fb 0), seeded 65536 buckets (2754 entries), releases 129353, missWalks 1, indexed 1310731/1420741 (128.0 MiB), checks 1648, MISMATCHES 0"
+     },
+     "checks": 20135,
+     "mismatches": 0,
+     "mapped": 4290,
+     "dynamic_cast_hit_rate": 99.77,
+     "prefetch_mib": 1108.16,
+     "string_lookups": 4615921
+    }
+   },
+   "load_accel": {
+    "source_lists": {
+     "calls": 1432963,
+     "mismatches": 0,
+     "total_s": 0.39,
+     "engine_s": 0.3
+    },
+    "large_refs": {
+     "calls": 153343,
+     "mismatches": 0,
+     "total_s": 0.28,
+     "engine_s": 0.04
+    }
+   },
+   "kid": {
+    "sha256": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+    "order": {
+     "order_sha256": "36cf0e57f9b04764dcddf84870321f1bf0f07cfbe042b1ad70b4c248d3fa98ce",
+     "ordinal": {
+      "HighHeel": 1393,
+      "OCF_FeetTypeHeels_Boots": 1392
+     },
+     "totals": {
+      "OCF_FeetTypeHeels_Boots": "83/24607",
+      "HighHeel": "503/24607"
+     }
+    },
+    "counts_previously_observed": true,
+    "removed_vs_first": [
+     [
+      "Armor",
+      "HighHeel",
+      "499/24607"
+     ]
+    ],
+    "added_vs_first": [
+     [
+      "Armor",
+      "HighHeel",
+      "503/24607"
+     ]
+    ]
+   },
+   "system_cpu": {
+    "pre_launch": {
+     "samples": 20,
+     "mean_busy": 15.3,
+     "saturated": 0
+    },
+    "mo_to_game": {
+     "samples": 11,
+     "mean_busy": 31.5,
+     "saturated": 0
+    },
+    "game_to_data": {
+     "samples": 58,
+     "mean_busy": 33.9,
+     "saturated": 2
+    },
+    "data_to_menu": {
+     "samples": 31,
+     "mean_busy": 26.4,
+     "saturated": 0
+    }
+   },
+   "menu": {
+    "controls": true,
+    "main": true,
+    "message_box": false,
+    "frame": 1806,
+    "poll": "2026-12-13T10:21:25.654000+09:00"
+   },
+   "order": {
+    "existing": 347,
+    "added": [
+     "ActiveStartup.dll",
+     "AsyncShaderStartup.dll",
+     "FasterSaveAndStartupLoading.dll",
+     "SkyrimChildWalk.dll",
+     "SkyrimLoadTrace.dll",
+     "SkyrimStartupBulk.dll",
+     "SkyrimStartupForms.dll",
+     "SkyrimStartupPixels.dll",
+     "SkyrimStartupPlacement.dll",
+     "SkyrimStartupShaders.dll",
+     "SkyrimStartupWait.dll"
+    ],
+    "changed_version_labels": []
+   },
+   "ini": {
+    "skipped": 32165,
+    "calls": 38916,
+    "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+    "scan_missing": false
+   },
+   "shader_cache": {
+    "calls": 116,
+    "bypass": 0,
+    "hits": 116,
+    "compiled": 0,
+    "added": 0,
+    "failed": 0,
+    "compared": 0,
+    "different": 0,
+    "deps_changed": 0,
+    "total_us": 211770,
+    "compile_us": 0,
+    "entries": 82,
+    "signature": "4041C69BF5904E5FECBF9D304EAED7D3378D75913A88CED2E29DA3AA2327BDE1"
+   },
+   "animations": {
+    "DefaultMale": {
+     "original": 17720,
+     "registered": 28513,
+     "replacements": 21496,
+     "queue": 22521,
+     "submods": 3150,
+     "fingerprint": 13548094316938193487,
+     "lookups": 10793,
+     "visits": 3150,
+     "batches": 1,
+     "duplicates": 11728
+    },
+    "DefaultFemale": {
+     "original": 17720,
+     "registered": 29016,
+     "replacements": 22064,
+     "queue": 23436,
+     "submods": 3324,
+     "fingerprint": 10565850215020773825,
+     "lookups": 11296,
+     "visits": 6462,
+     "batches": 2,
+     "duplicates": 12140
+    }
+   },
+   "paths": {
+    "directories": 8012,
+    "files": 105883,
+    "roots": 26,
+    "elapsed_ms": 1991,
+    "wait_ms": 38,
+    "fingerprint": 10184749577879901993
+   },
+   "groups": 18,
+   "copy": {
+    "staged": 62,
+    "bytes": 158762546,
+    "screenshots": 0,
+    "in_stock_game": 0
+   },
+   "children": {
+    "calls": 82959,
+    "player": 44371,
+    "zero": 0,
+    "checks": 44370,
+    "present": 0,
+    "added": 44371,
+    "direct": 44115,
+    "mismatches": 0,
+    "foreign": 0,
+    "disabled": 0,
+    "engine_ns": 56900,
+    "search_ns": 432987000,
+    "player_ns": 442523200,
+    "total_ns": 452395000,
+    "length": 44371,
+    "tid": 42640
+   },
+   "large": {
+    "counts": {
+     "file_calls": 1432963,
+     "entries": 40096,
+     "file_checks": 25795,
+     "refs": 153343,
+     "skipped": 149085,
+     "engine_walks": 4258,
+     "checks": 6361,
+     "worlds": 107,
+     "lists": 30841,
+     "empty": 52780,
+     "distinct": 205968,
+     "rnam": 22436,
+     "before_appends": 241924
+    },
+    "observed": {
+     "appends": 281284,
+     "listed": 523208,
+     "ordered_digest": "D29D9C6779E60D0C"
+    },
+    "same_input": null,
+    "timings": {
+     "file_lists": 0.39,
+     "file_engine": 0.3,
+     "file_index": 0.09,
+     "refs": 0.28,
+     "ref_engine": 0.04,
+     "ref_set": 0.02,
+     "checks": 0.21
+    }
+   },
+   "vfs_checks": {
+    "poll": {
+     "yields": 547,
+     "prescan_hits": 4407,
+     "prescan_misses": 2,
+     "bg_ms": 868
+    },
+    "meta": {
+     "skipped": 8802,
+     "real": 6,
+     "checks": 4,
+     "mismatch": 0,
+     "no_tweaks": 4840
+    },
+    "dir": {
+     "hits": 4407,
+     "misses": 2,
+     "checks": 38,
+     "mismatch": 0
+    }
+   },
+   "resolver": {
+    "mode": "fast",
+    "calls": 75344,
+    "learned": 3,
+    "reuse": 75341,
+    "checked": 318,
+    "fast": 75023,
+    "fallback": 3,
+    "stale": 0,
+    "mismatch": 0,
+    "failed": 0,
+    "foreign": 0,
+    "disabled": 0,
+    "tid": 42640,
+    "ns": 44088400
+   },
+   "pixels": {
+    "mode": "fast",
+    "image": {
+     "calls": 1890,
+     "pixels": 495516176,
+     "compared": 30,
+     "fast": 1860,
+     "failed": 0,
+     "mismatch": 0,
+     "skip": 0,
+     "ns": 171187400
+    },
+    "line": {
+     "calls": 1127863,
+     "pixels": 184756099,
+     "compared": 2125,
+     "fast": 1125738,
+     "failed": 0,
+     "mismatch": 0,
+     "skip": 0,
+     "ns": 59756600
+    }
+   },
+   "records": {
+    "scan": {
+     "fast": 1,
+     "opened": 4262,
+     "used": 4195,
+     "checked": 67,
+     "errors": 0,
+     "compared": 17780,
+     "matches": 17780,
+     "records": 195011,
+     "named": 34144,
+     "sequence": "32be0fd05110d8d8",
+     "map": "b25e6e49f86cb43f"
+    },
+    "stats": {
+     "ok": 4262,
+     "absent": 0,
+     "stream": 0,
+     "size": 0,
+     "changed": 0,
+     "mapping": 0,
+     "parse": 0,
+     "layout": 0,
+     "zero": 4262,
+     "header": 0,
+     "other": 0,
+     "objects": 3218734,
+     "compressed": 126257,
+     "bytes": 168787911,
+     "index_us": 19631,
+     "apply_us": 18159,
+     "vanilla_us": 456518,
+     "elapsed_us": 502381
+    },
+    "background": {
+     "observed": 4290,
+     "indexed": 4290,
+     "skipped": 0,
+     "bytes": 975475013,
+     "cells": 195011,
+     "ms": 1798
+    },
+    "detail": {
+     "expected": 195011,
+     "old": 0,
+     "mismatch_old": 0,
+     "ids": 0,
+     "presence": 0,
+     "text": 0,
+     "extra": 0,
+     "fewer": 0,
+     "more": 0,
+     "lead": 0,
+     "shifted": 0
+    },
+    "results": [
+     9809,
+     1926,
+     134529,
+     2520,
+     27
+    ]
+   },
+   "ties": {
+    "cumulative": {
+     "fast": 1,
+     "ties": 762,
+     "fixed": 762,
+     "cycles": 0,
+     "fallback": 0,
+     "predicted": 2439162,
+     "executed": 18345,
+     "positions": 44314,
+     "audited": 346,
+     "mismatches": 0
+    },
+    "update_ms": [
+     11,
+     15
+    ],
+    "both_ms": 26,
+    "stages": [
+     {
+      "fast": 1,
+      "ties": 254,
+      "fixed": 254,
+      "cycles": 0,
+      "fallback": 0,
+      "predicted": 799338,
+      "executed": 3909,
+      "positions": 14591,
+      "audited": 102,
+      "mismatches": 0
+     },
+     {
+      "fast": 1,
+      "ties": 762,
+      "fixed": 762,
+      "cycles": 0,
+      "fallback": 0,
+      "predicted": 2439162,
+      "executed": 18345,
+      "positions": 44314,
+      "audited": 346,
+      "mismatches": 0
+     }
+    ]
+   },
+   "catalog": {
+    "mode": 2,
+    "fast": 1,
+    "summary": {
+     "done": 1,
+     "failed": 0,
+     "records": 247274,
+     "lists": 28258,
+     "prepared": 56510,
+     "names": 453284,
+     "missing": 0,
+     "skipped": 6,
+     "collect_us": 25783,
+     "build_us": 2076626,
+     "changed_mods": 5,
+     "events": 15,
+     "error": 0,
+     "unusable": 0
+    },
+    "groups": [
+     {
+      "phase": 1,
+      "layout": 0,
+      "requests": 2649,
+      "found": 2625,
+      "accepted": 2625,
+      "checked": 21,
+      "different": 0,
+      "entries": 6702,
+      "used": 2604,
+      "cached": 6667,
+      "changed": 0,
+      "live_us": 1418,
+      "copy_us": 3728
+     },
+     {
+      "phase": 1,
+      "layout": 1,
+      "requests": 1,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 1,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 1,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 2,
+      "layout": 0,
+      "requests": 46890,
+      "found": 45334,
+      "accepted": 45332,
+      "checked": 355,
+      "different": 0,
+      "entries": 249875,
+      "used": 44977,
+      "cached": 248027,
+      "changed": 0,
+      "live_us": 25740,
+      "copy_us": 116241
+     },
+     {
+      "phase": 2,
+      "layout": 1,
+      "requests": 10468,
+      "found": 8301,
+      "accepted": 8301,
+      "checked": 65,
+      "different": 0,
+      "entries": 22116,
+      "used": 8236,
+      "cached": 21852,
+      "changed": 0,
+      "live_us": 3878,
+      "copy_us": 11707
+     },
+     {
+      "phase": 2,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 2,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 0,
+      "requests": 2826,
+      "found": 2767,
+      "accepted": 2766,
+      "checked": 22,
+      "different": 0,
+      "entries": 7367,
+      "used": 2744,
+      "cached": 7319,
+      "changed": 1,
+      "live_us": 1064,
+      "copy_us": 2577
+     },
+     {
+      "phase": 3,
+      "layout": 1,
+      "requests": 10,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     }
+    ],
+    "totals": {
+     "requests": 62844,
+     "found": 59027,
+     "accepted": 59024,
+     "checked": 463,
+     "different": 0,
+     "entries": 286060,
+     "used": 58561,
+     "cached": 283865,
+     "changed": 1,
+     "live_us": 32100,
+     "copy_us": 134253
+    }
+   },
+   "late_projects": 0,
+   "queries": {
+    "fast": 1,
+    "keyword": {
+     "fast": 1,
+     "calls": 40341,
+     "checked": 631,
+     "used": 39710,
+     "errors": 0
+    },
+    "dependency": {
+     "fast": 1,
+     "calls": 25764,
+     "checked": 403,
+     "used": 25361,
+     "errors": 0
+    },
+    "regex": {
+     "fast": 1,
+     "calls": 367,
+     "checked": 6,
+     "used": 361,
+     "errors": 0
+    },
+    "stats": {
+     "capacity": 308308965,
+     "tried": 7120073,
+     "rebuild": 1,
+     "visits": 405776,
+     "memo": 173013
+    }
+   },
+   "wait": {
+    "pid": 44064,
+    "tid": 44648,
+    "fast": 1,
+    "guard": 1,
+    "calls": 27999,
+    "timeout": 27985,
+    "input": 14,
+    "errors": 0,
+    "cpu_us": 2906250,
+    "wall_us": 32894857
+   },
+   "ahead": {
+    "mode": 2,
+    "fast": 1,
+    "audit": 0,
+    "first": 0,
+    "second": 0,
+    "nodes": 159422,
+    "nodes2": 159422,
+    "flags": 0,
+    "arm": 38,
+    "task": 3957,
+    "verify": 38,
+    "total": 4163,
+    "failed": 6,
+    "entries": 78335,
+    "hashes": 30413,
+    "bytes": 1619139414,
+    "queries": 3999,
+    "hits": 3993,
+    "checks": 63,
+    "different": 0,
+    "used": 3930,
+    "records": 27995,
+    "compared": 464,
+    "gameerror": 0,
+    "gamechanges": 7,
+    "moderror": 0,
+    "modchanges": 2
+   },
+   "placement": {
+    "fast": 1,
+    "main": {
+     "pid": 44064,
+     "main": 44648,
+     "tid": 42640,
+     "fast": 1,
+     "first": 11,
+     "before": 65535,
+     "chosen": 2048,
+     "during": 2048,
+     "restored": 65535,
+     "err": 0,
+     "cpu": 11,
+     "last": 11,
+     "us": 6346624,
+     "cycles": 22565670550,
+     "second": 14,
+     "workerbefore": 65535,
+     "workertarget": 16384,
+     "duringworker": 16384,
+     "workererr": 0,
+     "loadercpu": 14,
+     "loadermask": 16384
+    },
+    "worker": {
+     "pid": 44064,
+     "main": 44648,
+     "tid": 42640,
+     "fast": 1,
+     "armed": 1,
+     "rank": 1,
+     "error": 0,
+     "started": 1,
+     "done": 1,
+     "timing": 1,
+     "before": 15,
+     "after": 15,
+     "prior": 7,
+     "choice": 14,
+     "preferred": 14,
+     "life": 29667852,
+     "wall": 29831566,
+     "kernel": 4093750,
+     "user": 20984375,
+     "cycles": 117887733080
+    }
+   },
+   "mapper": {
+    "mode": "LOAD",
+    "fast": 1,
+    "check_seconds": 0.617428600002313,
+    "audio": 34297,
+    "audited": 279,
+    "seen": 220622,
+    "files": 220622
+   },
+   "unified": {
+    "fast": 1
+   },
+   "metadata": {
+    "fast": 1,
+    "qt": "6.7.1",
+    "metadata": {
+     "count": 4842,
+     "missing": 0,
+     "digest": "38f6f990e01503442d64dcfb699f7d23b672493678ee7024b21a11091963b12f"
+    },
+    "duration": 2.63894,
+    "cleanup": 0.036156,
+    "lookups": 4788,
+    "ready": 0.250883,
+    "complete": true
+   },
+   "storage": {
+    "pid": 44064,
+    "mode": 2,
+    "claims": 664001,
+    "warm": 663873,
+    "checked": 5378,
+    "different": 0,
+    "stored": 658623,
+    "fallback": 2434,
+    "relative": 183535,
+    "busy": 0,
+    "fast": 1
+   },
+   "early": {
+    "pid": 44064,
+    "tid": 44648,
+    "fast": 1,
+    "ranked": 1,
+    "err": 0,
+    "start": 14,
+    "end": 14,
+    "choice": 14,
+    "before": 65535,
+    "during": 16384,
+    "restored": 65535,
+    "priority": 16,
+    "lastpriority": 16,
+    "stage": 1,
+    "init": 29955,
+    "us": 4348974,
+    "cycles": 19893483670,
+    "kernel": 1625000,
+    "user": 2640625
+   },
+   "patterns": {
+    "raw": {
+     "pid": 44064,
+     "tid": 42640,
+     "audit": 0,
+     "fast": 1,
+     "items": 93865,
+     "workers": 6,
+     "checked": 968,
+     "mismatch": 0,
+     "reused": 80124,
+     "native": 0,
+     "signature": 8685765760815674675,
+     "batch_us": 132421,
+     "compare_us": 6121,
+     "plan_us": 714193
+    },
+    "fast": 1,
+    "plan": 958,
+    "total": 2276,
+    "output": {
+     "errors": 9,
+     "details": "42979c61ff7d2d8e12b68fb5143cc2091596d130b997df85252152b09e53076a",
+     "stock": [
+      3824,
+      0,
+      12,
+      0,
+      40
+     ],
+     "uses": [
+      244853,
+      93865
+     ],
+     "planned": [
+      78739,
+      22751,
+      1074,
+      311
+     ],
+     "registered": [
+      119356,
+      3042,
+      3
+     ],
+     "models": [
+      30833,
+      0,
+      3042
+     ],
+     "lights": [
+      100
+     ],
+     "configs": [
+      105
+     ],
+     "faces": [
+      9291,
+      21186
+     ]
+    }
+   },
+   "training": {
+    "metrics": {
+     "pid": 44064,
+     "mode": 2,
+     "profile": 2,
+     "expanded": 2,
+     "learned": 2787,
+     "candidates": 5870,
+     "checked": 0,
+     "used": 5870,
+     "different": 0
+    },
+    "fast": 1,
+    "calls": 38916,
+    "skipped": 32165,
+    "data_us": 300395,
+    "global_us": 6986,
+    "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861"
+   },
+   "profiled": false
+  },
+  {
+   "label": "B4",
+   "variant": "B",
+   "seconds": {
+    "mo_to_game": 5.464,
+    "game_to_input": 11.572,
+    "input_to_data": 17.347,
+    "game_to_data": 28.919,
+    "data_to_menu": 15.689,
+    "game_to_menu": 44.608,
+    "mo_to_menu": 50.072,
+    "menu_to_loading_closed": 0.021,
+    "kid_lookup": 0.449,
+    "kid_distribution": 0.824,
+    "sky_total": 1.061691,
+    "sky_spell_in_total": 0.286221,
+    "oar_reported_sum": 0.781,
+    "pg_main_wait": 0.455,
+    "mo_before_root": 3.694,
+    "root_build": 0.521,
+    "mappings_to_game": 1.199,
+    "game_to_skse_fcl": 2.25046,
+    "skse_fcl_to_postpost": 2.978,
+    "postpost_to_d3d": 2.595,
+    "d3d_to_pbr": 3.242,
+    "pbr_to_init3d": 0.322,
+    "init3d_to_input": 0.185,
+    "d3d_to_input": 3.749,
+    "postpost_to_input": 6.344,
+    "postpost_to_data": 23.691,
+    "mo_to_loading_closed": 50.09313,
+    "source_lists_engine": 0.3,
+    "large_refs_engine": 0.04,
+    "mo_to_ready": 50.09313,
+    "main_thread_cpu": 2.90625,
+    "input_to_menu": 32.991685,
+    "dispatch_elapsed": 17.013711699999998,
+    "dispatch_cpu": 13.4375,
+    "outside_dispatch": 15.977973299999999,
+    "replacer_creation": 0.528,
+    "mapping": 0.6150349000017741,
+    "early_init": 4.21337,
+    "ini_data": 0.287144,
+    "ini_profile": 0.007084,
+    "pg_plan": 0.961,
+    "pg_total": 2.331,
+    "metadata_duration": 2.650107,
+    "metadata_release": 0.036238
+   },
+   "timestamps": {
+    "mo": "2026-12-13T10:22:18.933871+09:00",
+    "game": "2026-12-13T10:22:24.397540+09:00",
+    "skse_fcl": "2026-12-13T10:22:26.648000+09:00",
+    "input": "2026-12-13T10:22:35.970000+09:00",
+    "data": "2026-12-13T10:22:53.317000+09:00",
+    "kid_begin": "2026-12-13T10:23:00.804000+09:00",
+    "kid_end": "2026-12-13T10:23:02.078000+09:00",
+    "sky_end": "2026-12-13T10:23:07.005000+09:00",
+    "menu": "2026-12-13T10:23:09.006000+09:00",
+    "loading_closed": "2026-12-13T10:23:09.027000+09:00"
+   },
+   "common": {
+    "skse_count": 356,
+    "skse_order_sha": "af16fa373d0d8378c311ddcefd5c7d0a796a467e67b458ec4e411d5fd2e79393",
+    "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+    "kid_rows": 5786,
+    "kid_ini": 356,
+    "load_accel_calls": {
+     "source_lists": 1432963,
+     "large_refs": 153343
+    }
+   },
+   "loaded": 358,
+   "usvfs": "0.5.7.2",
+   "modules": {
+    "AsyncShaderStartup": {
+     "pixel": {
+      "queued": 14733,
+      "compiled": 14733,
+      "failed": 0,
+      "syncFallback": 0,
+      "backpressure": 0,
+      "setShaderWaits": 0,
+      "syncQi": 0,
+      "drain_s": 0.006
+     },
+     "driver": {
+      "creates": 24,
+      "reused": 23,
+      "fallback": 0,
+      "loads": 22,
+      "hits": 21,
+      "real": 1,
+      "destroys": 17,
+      "deferred": 17,
+      "mutations": 0,
+      "openRefs": 7,
+      "real_s": 0.108
+     }
+    },
+    "FasterSaveAndStartupLoading": {
+     "summaries": {
+      "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 0.833 s (budget 2048 MiB)",
+      "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+      "DynamicCastCache": "on, hits ~12369920, misses 28320 (hitRate 99.77%), extVtBypass 4, checks 12205, MISMATCHES 0",
+      "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+      "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+      "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240237, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+      "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+      "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+      "BSStringPoolFast": "on, CI 4547745 (hits 3168641, misses 1379104, fb 0), CS 68121 (hits 38147, misses 29974, fb 0), seeded 65536 buckets (2754 entries), releases 129385, missWalks 1, indexed 1310707/1420717 (128.0 MiB), checks 1648, MISMATCHES 0"
+     },
+     "checks": 20135,
+     "mismatches": 0,
+     "mapped": 4290,
+     "dynamic_cast_hit_rate": 99.77,
+     "prefetch_mib": 1108.16,
+     "string_lookups": 4615866
+    }
+   },
+   "load_accel": {
+    "source_lists": {
+     "calls": 1432963,
+     "mismatches": 0,
+     "total_s": 0.39,
+     "engine_s": 0.3
+    },
+    "large_refs": {
+     "calls": 153343,
+     "mismatches": 0,
+     "total_s": 0.28,
+     "engine_s": 0.04
+    }
+   },
+   "kid": {
+    "sha256": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba",
+    "order": {
+     "order_sha256": "61bcbdeada8a54e930f9be8bd340d4f18653013d8107f0fc43dea546e1891679",
+     "ordinal": {
+      "HighHeel": 1481,
+      "OCF_FeetTypeHeels_Boots": 1482
+     },
+     "totals": {
+      "HighHeel": "499/24607",
+      "OCF_FeetTypeHeels_Boots": "83/24607"
+     }
+    },
+    "counts_previously_observed": true,
+    "removed_vs_first": [],
+    "added_vs_first": []
+   },
+   "system_cpu": {
+    "pre_launch": {
+     "samples": 20,
+     "mean_busy": 17.3,
+     "saturated": 0
+    },
+    "mo_to_game": {
+     "samples": 11,
+     "mean_busy": 32.6,
+     "saturated": 0
+    },
+    "game_to_data": {
+     "samples": 57,
+     "mean_busy": 33.7,
+     "saturated": 1
+    },
+    "data_to_menu": {
+     "samples": 31,
+     "mean_busy": 26.9,
+     "saturated": 0
+    }
+   },
+   "menu": {
+    "controls": true,
+    "main": true,
+    "message_box": false,
+    "frame": 1808,
+    "poll": "2026-12-13T10:22:41.137000+09:00"
+   },
+   "order": {
+    "existing": 347,
+    "added": [
+     "ActiveStartup.dll",
+     "AsyncShaderStartup.dll",
+     "FasterSaveAndStartupLoading.dll",
+     "SkyrimChildWalk.dll",
+     "SkyrimLoadTrace.dll",
+     "SkyrimStartupBulk.dll",
+     "SkyrimStartupForms.dll",
+     "SkyrimStartupPixels.dll",
+     "SkyrimStartupPlacement.dll",
+     "SkyrimStartupShaders.dll",
+     "SkyrimStartupWait.dll"
+    ],
+    "changed_version_labels": []
+   },
+   "ini": {
+    "skipped": 32165,
+    "calls": 38916,
+    "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+    "scan_missing": false
+   },
+   "shader_cache": {
+    "calls": 116,
+    "bypass": 0,
+    "hits": 116,
+    "compiled": 0,
+    "added": 0,
+    "failed": 0,
+    "compared": 0,
+    "different": 0,
+    "deps_changed": 0,
+    "total_us": 216802,
+    "compile_us": 0,
+    "entries": 82,
+    "signature": "4041C69BF5904E5FECBF9D304EAED7D3378D75913A88CED2E29DA3AA2327BDE1"
+   },
+   "animations": {
+    "DefaultMale": {
+     "original": 17720,
+     "registered": 28513,
+     "replacements": 21496,
+     "queue": 22521,
+     "submods": 3150,
+     "fingerprint": 3348734032614695952,
+     "lookups": 10793,
+     "visits": 3150,
+     "batches": 1,
+     "duplicates": 11728
+    },
+    "DefaultFemale": {
+     "original": 17720,
+     "registered": 29016,
+     "replacements": 22064,
+     "queue": 23436,
+     "submods": 3324,
+     "fingerprint": 17718274319599872735,
+     "lookups": 11296,
+     "visits": 6462,
+     "batches": 2,
+     "duplicates": 12140
+    }
+   },
+   "paths": {
+    "directories": 8012,
+    "files": 105883,
+    "roots": 26,
+    "elapsed_ms": 1887,
+    "wait_ms": 38,
+    "fingerprint": 10184749577879901993
+   },
+   "groups": 18,
+   "copy": {
+    "staged": 62,
+    "bytes": 158762546,
+    "screenshots": 0,
+    "in_stock_game": 0
+   },
+   "children": {
+    "calls": 82959,
+    "player": 44371,
+    "zero": 0,
+    "checks": 44370,
+    "present": 0,
+    "added": 44371,
+    "direct": 44115,
+    "mismatches": 0,
+    "foreign": 0,
+    "disabled": 0,
+    "engine_ns": 56900,
+    "search_ns": 458698200,
+    "player_ns": 467978400,
+    "total_ns": 478076600,
+    "length": 44371,
+    "tid": 23388
+   },
+   "large": {
+    "counts": {
+     "file_calls": 1432963,
+     "entries": 40096,
+     "file_checks": 25795,
+     "refs": 153343,
+     "skipped": 149085,
+     "engine_walks": 4258,
+     "checks": 6361,
+     "worlds": 107,
+     "lists": 30841,
+     "empty": 52780,
+     "distinct": 205968,
+     "rnam": 22436,
+     "before_appends": 241924
+    },
+    "observed": {
+     "appends": 281285,
+     "listed": 523209,
+     "ordered_digest": "C58C0D90FDA5AF19"
+    },
+    "same_input": null,
+    "timings": {
+     "file_lists": 0.39,
+     "file_engine": 0.3,
+     "file_index": 0.09,
+     "refs": 0.28,
+     "ref_engine": 0.04,
+     "ref_set": 0.02,
+     "checks": 0.22
+    }
+   },
+   "vfs_checks": {
+    "poll": {
+     "yields": 548,
+     "prescan_hits": 4407,
+     "prescan_misses": 2,
+     "bg_ms": 857
+    },
+    "meta": {
+     "skipped": 8802,
+     "real": 6,
+     "checks": 4,
+     "mismatch": 0,
+     "no_tweaks": 4840
+    },
+    "dir": {
+     "hits": 4407,
+     "misses": 2,
+     "checks": 38,
+     "mismatch": 0
+    }
+   },
+   "resolver": {
+    "mode": "fast",
+    "calls": 75344,
+    "learned": 3,
+    "reuse": 75341,
+    "checked": 318,
+    "fast": 75023,
+    "fallback": 3,
+    "stale": 0,
+    "mismatch": 0,
+    "failed": 0,
+    "foreign": 0,
+    "disabled": 0,
+    "tid": 23388,
+    "ns": 43951100
+   },
+   "pixels": {
+    "mode": "fast",
+    "image": {
+     "calls": 1890,
+     "pixels": 495516176,
+     "compared": 30,
+     "fast": 1860,
+     "failed": 0,
+     "mismatch": 0,
+     "skip": 0,
+     "ns": 172415900
+    },
+    "line": {
+     "calls": 1127863,
+     "pixels": 184756099,
+     "compared": 2125,
+     "fast": 1125738,
+     "failed": 0,
+     "mismatch": 0,
+     "skip": 0,
+     "ns": 60444100
+    }
+   },
+   "records": {
+    "scan": {
+     "fast": 1,
+     "opened": 4262,
+     "used": 4195,
+     "checked": 67,
+     "errors": 0,
+     "compared": 17780,
+     "matches": 17780,
+     "records": 195011,
+     "named": 34144,
+     "sequence": "32be0fd05110d8d8",
+     "map": "b25e6e49f86cb43f"
+    },
+    "stats": {
+     "ok": 4262,
+     "absent": 0,
+     "stream": 0,
+     "size": 0,
+     "changed": 0,
+     "mapping": 0,
+     "parse": 0,
+     "layout": 0,
+     "zero": 4262,
+     "header": 0,
+     "other": 0,
+     "objects": 3218734,
+     "compressed": 126257,
+     "bytes": 168787911,
+     "index_us": 20225,
+     "apply_us": 20891,
+     "vanilla_us": 450866,
+     "elapsed_us": 500398
+    },
+    "background": {
+     "observed": 4290,
+     "indexed": 4290,
+     "skipped": 0,
+     "bytes": 975475013,
+     "cells": 195011,
+     "ms": 1737
+    },
+    "detail": {
+     "expected": 195011,
+     "old": 0,
+     "mismatch_old": 0,
+     "ids": 0,
+     "presence": 0,
+     "text": 0,
+     "extra": 0,
+     "fewer": 0,
+     "more": 0,
+     "lead": 0,
+     "shifted": 0
+    },
+    "results": [
+     9809,
+     1926,
+     134529,
+     2520,
+     27
+    ]
+   },
+   "ties": {
+    "cumulative": {
+     "fast": 1,
+     "ties": 762,
+     "fixed": 762,
+     "cycles": 0,
+     "fallback": 0,
+     "predicted": 2439162,
+     "executed": 18345,
+     "positions": 44314,
+     "audited": 346,
+     "mismatches": 0
+    },
+    "update_ms": [
+     10,
+     18
+    ],
+    "both_ms": 28,
+    "stages": [
+     {
+      "fast": 1,
+      "ties": 254,
+      "fixed": 254,
+      "cycles": 0,
+      "fallback": 0,
+      "predicted": 799338,
+      "executed": 3909,
+      "positions": 14591,
+      "audited": 102,
+      "mismatches": 0
+     },
+     {
+      "fast": 1,
+      "ties": 762,
+      "fixed": 762,
+      "cycles": 0,
+      "fallback": 0,
+      "predicted": 2439162,
+      "executed": 18345,
+      "positions": 44314,
+      "audited": 346,
+      "mismatches": 0
+     }
+    ]
+   },
+   "catalog": {
+    "mode": 2,
+    "fast": 1,
+    "summary": {
+     "done": 1,
+     "failed": 0,
+     "records": 247274,
+     "lists": 28258,
+     "prepared": 56510,
+     "names": 453284,
+     "missing": 0,
+     "skipped": 6,
+     "collect_us": 26804,
+     "build_us": 2060472,
+     "changed_mods": 5,
+     "events": 15,
+     "error": 0,
+     "unusable": 0
+    },
+    "groups": [
+     {
+      "phase": 1,
+      "layout": 0,
+      "requests": 2664,
+      "found": 2640,
+      "accepted": 2640,
+      "checked": 21,
+      "different": 0,
+      "entries": 7022,
+      "used": 2619,
+      "cached": 6887,
+      "changed": 0,
+      "live_us": 1587,
+      "copy_us": 3556
+     },
+     {
+      "phase": 1,
+      "layout": 1,
+      "requests": 1,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 1,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 1,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 2,
+      "layout": 0,
+      "requests": 46867,
+      "found": 45311,
+      "accepted": 45309,
+      "checked": 354,
+      "different": 0,
+      "entries": 249313,
+      "used": 44955,
+      "cached": 247473,
+      "changed": 0,
+      "live_us": 25739,
+      "copy_us": 113902
+     },
+     {
+      "phase": 2,
+      "layout": 1,
+      "requests": 10468,
+      "found": 8301,
+      "accepted": 8301,
+      "checked": 65,
+      "different": 0,
+      "entries": 22116,
+      "used": 8236,
+      "cached": 21852,
+      "changed": 0,
+      "live_us": 4004,
+      "copy_us": 12615
+     },
+     {
+      "phase": 2,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 2,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 0,
+      "requests": 2826,
+      "found": 2767,
+      "accepted": 2766,
+      "checked": 22,
+      "different": 0,
+      "entries": 7367,
+      "used": 2744,
+      "cached": 7319,
+      "changed": 1,
+      "live_us": 1078,
+      "copy_us": 2619
+     },
+     {
+      "phase": 3,
+      "layout": 1,
+      "requests": 10,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     }
+    ],
+    "totals": {
+     "requests": 62836,
+     "found": 59019,
+     "accepted": 59016,
+     "checked": 462,
+     "different": 0,
+     "entries": 285818,
+     "used": 58554,
+     "cached": 283531,
+     "changed": 1,
+     "live_us": 32408,
+     "copy_us": 132692
+    }
+   },
+   "late_projects": 0,
+   "queries": {
+    "fast": 1,
+    "keyword": {
+     "fast": 1,
+     "calls": 40341,
+     "checked": 631,
+     "used": 39710,
+     "errors": 0
+    },
+    "dependency": {
+     "fast": 1,
+     "calls": 25764,
+     "checked": 403,
+     "used": 25361,
+     "errors": 0
+    },
+    "regex": {
+     "fast": 1,
+     "calls": 367,
+     "checked": 6,
+     "used": 361,
+     "errors": 0
+    },
+    "stats": {
+     "capacity": 308308965,
+     "tried": 7120073,
+     "rebuild": 1,
+     "visits": 410480,
+     "memo": 178045
+    }
+   },
+   "wait": {
+    "pid": 44440,
+    "tid": 32280,
+    "fast": 1,
+    "guard": 1,
+    "calls": 28030,
+    "timeout": 28016,
+    "input": 14,
+    "errors": 0,
+    "cpu_us": 2906250,
+    "wall_us": 32991685
+   },
+   "ahead": {
+    "mode": 2,
+    "fast": 1,
+    "audit": 0,
+    "first": 0,
+    "second": 0,
+    "nodes": 159422,
+    "nodes2": 159422,
+    "flags": 0,
+    "arm": 38,
+    "task": 4043,
+    "verify": 38,
+    "total": 4163,
+    "failed": 6,
+    "entries": 78335,
+    "hashes": 30413,
+    "bytes": 1619139414,
+    "queries": 3999,
+    "hits": 3993,
+    "checks": 63,
+    "different": 0,
+    "used": 3930,
+    "records": 27995,
+    "compared": 376,
+    "gameerror": 0,
+    "gamechanges": 7,
+    "moderror": 0,
+    "modchanges": 2
+   },
+   "placement": {
+    "fast": 1,
+    "main": {
+     "pid": 44440,
+     "main": 32280,
+     "tid": 23388,
+     "fast": 1,
+     "first": 11,
+     "before": 65535,
+     "chosen": 2048,
+     "during": 2048,
+     "restored": 65535,
+     "err": 0,
+     "cpu": 11,
+     "last": 11,
+     "us": 6235123,
+     "cycles": 22139703440,
+     "second": 14,
+     "workerbefore": 65535,
+     "workertarget": 16384,
+     "duringworker": 16384,
+     "workererr": 0,
+     "loadercpu": 14,
+     "loadermask": 16384
+    },
+    "worker": {
+     "pid": 44440,
+     "main": 32280,
+     "tid": 23388,
+     "fast": 1,
+     "armed": 1,
+     "rank": 1,
+     "error": 0,
+     "started": 1,
+     "done": 1,
+     "timing": 1,
+     "before": 15,
+     "after": 15,
+     "prior": 7,
+     "choice": 14,
+     "preferred": 14,
+     "life": 29735461,
+     "wall": 29903252,
+     "kernel": 3828125,
+     "user": 21281250,
+     "cycles": 118270612000
+    }
+   },
+   "mapper": {
+    "mode": "LOAD",
+    "fast": 1,
+    "check_seconds": 0.6150349000017741,
+    "audio": 34297,
+    "audited": 279,
+    "seen": 220622,
+    "files": 220622
+   },
+   "unified": {
+    "fast": 1
+   },
+   "metadata": {
+    "fast": 1,
+    "qt": "6.7.1",
+    "metadata": {
+     "count": 4842,
+     "missing": 0,
+     "digest": "38f6f990e01503442d64dcfb699f7d23b672493678ee7024b21a11091963b12f"
+    },
+    "duration": 2.650107,
+    "cleanup": 0.036238,
+    "lookups": 4788,
+    "ready": 0.282204,
+    "complete": true
+   },
+   "storage": {
+    "pid": 44440,
+    "mode": 2,
+    "claims": 666291,
+    "warm": 666160,
+    "checked": 5399,
+    "different": 0,
+    "stored": 660892,
+    "fallback": 2435,
+    "relative": 183317,
+    "busy": 0,
+    "fast": 1
+   },
+   "early": {
+    "pid": 44440,
+    "tid": 32280,
+    "fast": 1,
+    "ranked": 1,
+    "err": 0,
+    "start": 15,
+    "end": 15,
+    "choice": 15,
+    "before": 65535,
+    "during": 32768,
+    "restored": 65535,
+    "priority": 16,
+    "lastpriority": 16,
+    "stage": 1,
+    "init": 20316,
+    "us": 4213370,
+    "cycles": 19267720030,
+    "kernel": 1515625,
+    "user": 2609375
+   },
+   "patterns": {
+    "raw": {
+     "pid": 44440,
+     "tid": 23388,
+     "audit": 0,
+     "fast": 1,
+     "items": 93865,
+     "workers": 6,
+     "checked": 968,
+     "mismatch": 0,
+     "reused": 80124,
+     "native": 0,
+     "signature": 8685765760815674675,
+     "batch_us": 134765,
+     "compare_us": 6217,
+     "plan_us": 715384
+    },
+    "fast": 1,
+    "plan": 961,
+    "total": 2331,
+    "output": {
+     "errors": 9,
+     "details": "42979c61ff7d2d8e12b68fb5143cc2091596d130b997df85252152b09e53076a",
+     "stock": [
+      3824,
+      0,
+      12,
+      0,
+      40
+     ],
+     "uses": [
+      244853,
+      93865
+     ],
+     "planned": [
+      78739,
+      22751,
+      1074,
+      311
+     ],
+     "registered": [
+      119356,
+      3042,
+      3
+     ],
+     "models": [
+      30833,
+      0,
+      3042
+     ],
+     "lights": [
+      100
+     ],
+     "configs": [
+      105
+     ],
+     "faces": [
+      9291,
+      21186
+     ]
+    }
+   },
+   "training": {
+    "metrics": {
+     "pid": 44440,
+     "mode": 2,
+     "profile": 2,
+     "expanded": 2,
+     "learned": 2787,
+     "candidates": 5870,
+     "checked": 0,
+     "used": 5870,
+     "different": 0
+    },
+    "fast": 1,
+    "calls": 38916,
+    "skipped": 32165,
+    "data_us": 287144,
+    "global_us": 7084,
+    "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861"
+   },
+   "profiled": false
+  },
+  {
+   "label": "B5",
+   "variant": "B",
+   "seconds": {
+    "mo_to_game": 5.549,
+    "game_to_input": 11.036,
+    "input_to_data": 16.857,
+    "game_to_data": 27.893,
+    "data_to_menu": 15.582,
+    "game_to_menu": 43.475,
+    "mo_to_menu": 49.024,
+    "menu_to_loading_closed": 0.019,
+    "save_pre_to_post": 22.931,
+    "kid_lookup": 0.458,
+    "kid_distribution": 0.852,
+    "sky_total": 1.060363,
+    "sky_spell_in_total": 0.280546,
+    "oar_reported_sum": 0.765,
+    "pg_main_wait": 0.454,
+    "mo_before_root": 3.696,
+    "root_build": 0.545,
+    "mappings_to_game": 1.257,
+    "game_to_skse_fcl": 2.23106,
+    "skse_fcl_to_postpost": 2.91,
+    "postpost_to_d3d": 2.375,
+    "d3d_to_pbr": 3.038,
+    "pbr_to_init3d": 0.296,
+    "init3d_to_input": 0.186,
+    "d3d_to_input": 3.52,
+    "postpost_to_input": 5.895,
+    "postpost_to_data": 22.752,
+    "mo_to_loading_closed": 49.04344,
+    "source_lists_engine": 0.3,
+    "large_refs_engine": 0.04,
+    "mo_to_ready": 49.04344,
+    "main_thread_cpu": 2.8125,
+    "input_to_menu": 32.401633,
+    "dispatch_elapsed": 16.8891779,
+    "dispatch_cpu": 13.328125,
+    "outside_dispatch": 15.512455099999997,
+    "replacer_creation": 0.519,
+    "mapping": 0.6186084000000847,
+    "early_init": 4.130915,
+    "ini_data": 0.224309,
+    "ini_profile": 0.005381,
+    "pg_plan": 0.958,
+    "pg_total": 2.279,
+    "metadata_duration": 2.621851,
+    "metadata_release": 0.036638
+   },
+   "timestamps": {
+    "mo": "2026-12-13T10:23:35.141563+09:00",
+    "game": "2026-12-13T10:23:40.690937+09:00",
+    "skse_fcl": "2026-12-13T10:23:42.922000+09:00",
+    "input": "2026-12-13T10:23:51.727000+09:00",
+    "data": "2026-12-13T10:24:08.584000+09:00",
+    "kid_begin": "2026-12-13T10:24:15.978000+09:00",
+    "kid_end": "2026-12-13T10:24:17.289000+09:00",
+    "sky_end": "2026-12-13T10:24:22.185000+09:00",
+    "menu": "2026-12-13T10:24:24.166000+09:00",
+    "loading_closed": "2026-12-13T10:24:24.185000+09:00",
+    "save_start": "2026-12-13T10:24:45.263000+09:00",
+    "save_post": "2026-12-13T10:25:08.194000+09:00"
+   },
+   "common": {
+    "skse_count": 356,
+    "skse_order_sha": "af16fa373d0d8378c311ddcefd5c7d0a796a467e67b458ec4e411d5fd2e79393",
+    "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+    "kid_rows": 5786,
+    "kid_ini": 356,
+    "load_accel_calls": {
+     "source_lists": 1432963,
+     "large_refs": 153343
+    }
+   },
+   "loaded": 358,
+   "usvfs": "0.5.7.2",
+   "modules": {
+    "AsyncShaderStartup": {
+     "pixel": {
+      "queued": 14733,
+      "compiled": 14733,
+      "failed": 0,
+      "syncFallback": 0,
+      "backpressure": 0,
+      "setShaderWaits": 0,
+      "syncQi": 0,
+      "drain_s": 0.004
+     },
+     "driver": {
+      "creates": 24,
+      "reused": 23,
+      "fallback": 0,
+      "loads": 22,
+      "hits": 21,
+      "real": 1,
+      "destroys": 17,
+      "deferred": 17,
+      "mutations": 0,
+      "openRefs": 7,
+      "real_s": 0.106
+     }
+    },
+    "FasterSaveAndStartupLoading": {
+     "summaries": {
+      "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 0.710 s (budget 2048 MiB)",
+      "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+      "DynamicCastCache": "on, hits ~12369920, misses 28320 (hitRate 99.77%), extVtBypass 4, checks 12205, MISMATCHES 0",
+      "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+      "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+      "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240326, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+      "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+      "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+      "BSStringPoolFast": "on, CI 4547563 (hits 3168464, misses 1379099, fb 0), CS 68121 (hits 38148, misses 29973, fb 0), seeded 65536 buckets (2754 entries), releases 129232, missWalks 1, indexed 1310854/1420864 (128.0 MiB), checks 1648, MISMATCHES 0"
+     },
+     "checks": 20135,
+     "mismatches": 0,
+     "mapped": 4290,
+     "dynamic_cast_hit_rate": 99.77,
+     "prefetch_mib": 1108.16,
+     "string_lookups": 4615684
+    }
+   },
+   "load_accel": {
+    "source_lists": {
+     "calls": 1432963,
+     "mismatches": 0,
+     "total_s": 0.39,
+     "engine_s": 0.3
+    },
+    "large_refs": {
+     "calls": 153343,
+     "mismatches": 0,
+     "total_s": 0.28,
+     "engine_s": 0.04
+    }
+   },
+   "kid": {
+    "sha256": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba",
+    "order": {
+     "order_sha256": "87cc91d101ada8b74cbc08a14ea4c3c7cd94125a0ca5bb4c01059fd0d22ebef4",
+     "ordinal": {
+      "HighHeel": 1481,
+      "OCF_FeetTypeHeels_Boots": 1482
+     },
+     "totals": {
+      "HighHeel": "499/24607",
+      "OCF_FeetTypeHeels_Boots": "83/24607"
+     }
+    },
+    "counts_previously_observed": true,
+    "removed_vs_first": [],
+    "added_vs_first": []
+   },
+   "system_cpu": {
+    "pre_launch": {
+     "samples": 20,
+     "mean_busy": 17.6,
+     "saturated": 0
+    },
+    "mo_to_game": {
+     "samples": 11,
+     "mean_busy": 32.6,
+     "saturated": 0
+    },
+    "game_to_data": {
+     "samples": 56,
+     "mean_busy": 32.2,
+     "saturated": 1
+    },
+    "data_to_menu": {
+     "samples": 31,
+     "mean_busy": 24.4,
+     "saturated": 0
+    }
+   },
+   "menu": {
+    "controls": true,
+    "main": true,
+    "message_box": false,
+    "frame": 1790,
+    "poll": "2026-12-13T10:23:56.622000+09:00"
+   },
+   "order": {
+    "existing": 347,
+    "added": [
+     "ActiveStartup.dll",
+     "AsyncShaderStartup.dll",
+     "FasterSaveAndStartupLoading.dll",
+     "SkyrimChildWalk.dll",
+     "SkyrimLoadTrace.dll",
+     "SkyrimStartupBulk.dll",
+     "SkyrimStartupForms.dll",
+     "SkyrimStartupPixels.dll",
+     "SkyrimStartupPlacement.dll",
+     "SkyrimStartupShaders.dll",
+     "SkyrimStartupWait.dll"
+    ],
+    "changed_version_labels": []
+   },
+   "ini": {
+    "skipped": 32165,
+    "calls": 38916,
+    "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+    "scan_missing": false
+   },
+   "shader_cache": {
+    "calls": 116,
+    "bypass": 0,
+    "hits": 116,
+    "compiled": 0,
+    "added": 0,
+    "failed": 0,
+    "compared": 0,
+    "different": 0,
+    "deps_changed": 0,
+    "total_us": 206010,
+    "compile_us": 0,
+    "entries": 82,
+    "signature": "4041C69BF5904E5FECBF9D304EAED7D3378D75913A88CED2E29DA3AA2327BDE1"
+   },
+   "animations": {
+    "DefaultMale": {
+     "original": 17720,
+     "registered": 28513,
+     "replacements": 21496,
+     "queue": 22521,
+     "submods": 3150,
+     "fingerprint": 8945835804336927318,
+     "lookups": 10793,
+     "visits": 3150,
+     "batches": 1,
+     "duplicates": 11728
+    },
+    "DefaultFemale": {
+     "original": 17720,
+     "registered": 29016,
+     "replacements": 22064,
+     "queue": 23436,
+     "submods": 3324,
+     "fingerprint": 6392031171366778822,
+     "lookups": 11296,
+     "visits": 6462,
+     "batches": 2,
+     "duplicates": 12140
+    }
+   },
+   "paths": {
+    "directories": 8012,
+    "files": 105883,
+    "roots": 26,
+    "elapsed_ms": 1842,
+    "wait_ms": 44,
+    "fingerprint": 10184749577879901993
+   },
+   "groups": 18,
+   "copy": {
+    "staged": 62,
+    "bytes": 158762546,
+    "screenshots": 0,
+    "in_stock_game": 0
+   },
+   "save": {
+    "hud": true,
+    "player": true,
+    "frames": 561
+   },
+   "children": {
+    "calls": 82959,
+    "player": 44371,
+    "zero": 0,
+    "checks": 44370,
+    "present": 0,
+    "added": 44371,
+    "direct": 44115,
+    "mismatches": 0,
+    "foreign": 0,
+    "disabled": 0,
+    "engine_ns": 56600,
+    "search_ns": 437071600,
+    "player_ns": 446755500,
+    "total_ns": 456750900,
+    "length": 44371,
+    "tid": 42440
+   },
+   "large": {
+    "counts": {
+     "file_calls": 1432963,
+     "entries": 40096,
+     "file_checks": 25795,
+     "refs": 153343,
+     "skipped": 149085,
+     "engine_walks": 4258,
+     "checks": 6361,
+     "worlds": 107,
+     "lists": 30841,
+     "empty": 52780,
+     "distinct": 205968,
+     "rnam": 22436,
+     "before_appends": 241924
+    },
+    "observed": {
+     "appends": 281282,
+     "listed": 523206,
+     "ordered_digest": "37AF1ADC8A70CCC7"
+    },
+    "same_input": null,
+    "timings": {
+     "file_lists": 0.39,
+     "file_engine": 0.3,
+     "file_index": 0.09,
+     "refs": 0.28,
+     "ref_engine": 0.04,
+     "ref_set": 0.02,
+     "checks": 0.22
+    }
+   },
+   "vfs_checks": {
+    "poll": {
+     "yields": 2339,
+     "prescan_hits": 4407,
+     "prescan_misses": 2,
+     "bg_ms": 859
+    },
+    "meta": {
+     "skipped": 8802,
+     "real": 6,
+     "checks": 4,
+     "mismatch": 0,
+     "no_tweaks": 4840
+    },
+    "dir": {
+     "hits": 4407,
+     "misses": 2,
+     "checks": 38,
+     "mismatch": 0
+    }
+   },
+   "resolver": {
+    "mode": "fast",
+    "calls": 75344,
+    "learned": 3,
+    "reuse": 75341,
+    "checked": 318,
+    "fast": 75023,
+    "fallback": 3,
+    "stale": 0,
+    "mismatch": 0,
+    "failed": 0,
+    "foreign": 0,
+    "disabled": 0,
+    "tid": 42440,
+    "ns": 43416400
+   },
+   "pixels": {
+    "mode": "fast",
+    "image": {
+     "calls": 1890,
+     "pixels": 495516176,
+     "compared": 30,
+     "fast": 1860,
+     "failed": 0,
+     "mismatch": 0,
+     "skip": 0,
+     "ns": 171465100
+    },
+    "line": {
+     "calls": 1127863,
+     "pixels": 184756099,
+     "compared": 2125,
+     "fast": 1125738,
+     "failed": 0,
+     "mismatch": 0,
+     "skip": 0,
+     "ns": 59929700
+    }
+   },
+   "records": {
+    "scan": {
+     "fast": 1,
+     "opened": 4262,
+     "used": 4195,
+     "checked": 67,
+     "errors": 0,
+     "compared": 17780,
+     "matches": 17780,
+     "records": 195011,
+     "named": 34144,
+     "sequence": "32be0fd05110d8d8",
+     "map": "b25e6e49f86cb43f"
+    },
+    "stats": {
+     "ok": 4262,
+     "absent": 0,
+     "stream": 0,
+     "size": 0,
+     "changed": 0,
+     "mapping": 0,
+     "parse": 0,
+     "layout": 0,
+     "zero": 4262,
+     "header": 0,
+     "other": 0,
+     "objects": 3218734,
+     "compressed": 126257,
+     "bytes": 168787911,
+     "index_us": 19886,
+     "apply_us": 18440,
+     "vanilla_us": 463070,
+     "elapsed_us": 509614
+    },
+    "background": {
+     "observed": 4290,
+     "indexed": 4290,
+     "skipped": 0,
+     "bytes": 975475013,
+     "cells": 195011,
+     "ms": 1692
+    },
+    "detail": {
+     "expected": 195011,
+     "old": 0,
+     "mismatch_old": 0,
+     "ids": 0,
+     "presence": 0,
+     "text": 0,
+     "extra": 0,
+     "fewer": 0,
+     "more": 0,
+     "lead": 0,
+     "shifted": 0
+    },
+    "results": [
+     9809,
+     1926,
+     134529,
+     2520,
+     27
+    ]
+   },
+   "ties": {
+    "cumulative": {
+     "fast": 1,
+     "ties": 762,
+     "fixed": 762,
+     "cycles": 0,
+     "fallback": 0,
+     "predicted": 2439162,
+     "executed": 18345,
+     "positions": 44314,
+     "audited": 346,
+     "mismatches": 0
+    },
+    "update_ms": [
+     11,
+     16
+    ],
+    "both_ms": 27,
+    "stages": [
+     {
+      "fast": 1,
+      "ties": 254,
+      "fixed": 254,
+      "cycles": 0,
+      "fallback": 0,
+      "predicted": 799338,
+      "executed": 3909,
+      "positions": 14591,
+      "audited": 102,
+      "mismatches": 0
+     },
+     {
+      "fast": 1,
+      "ties": 762,
+      "fixed": 762,
+      "cycles": 0,
+      "fallback": 0,
+      "predicted": 2439162,
+      "executed": 18345,
+      "positions": 44314,
+      "audited": 346,
+      "mismatches": 0
+     }
+    ]
+   },
+   "catalog": {
+    "mode": 2,
+    "fast": 1,
+    "summary": {
+     "done": 1,
+     "failed": 0,
+     "records": 247274,
+     "lists": 28258,
+     "prepared": 56510,
+     "names": 453284,
+     "missing": 0,
+     "skipped": 6,
+     "collect_us": 26129,
+     "build_us": 1815023,
+     "changed_mods": 5,
+     "events": 15,
+     "error": 0,
+     "unusable": 0
+    },
+    "groups": [
+     {
+      "phase": 1,
+      "layout": 0,
+      "requests": 2649,
+      "found": 2625,
+      "accepted": 2625,
+      "checked": 21,
+      "different": 0,
+      "entries": 6702,
+      "used": 2604,
+      "cached": 6662,
+      "changed": 0,
+      "live_us": 1373,
+      "copy_us": 3020
+     },
+     {
+      "phase": 1,
+      "layout": 1,
+      "requests": 1,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 1,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 1,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 2,
+      "layout": 0,
+      "requests": 46902,
+      "found": 45346,
+      "accepted": 45344,
+      "checked": 355,
+      "different": 0,
+      "entries": 250001,
+      "used": 44989,
+      "cached": 247761,
+      "changed": 0,
+      "live_us": 26531,
+      "copy_us": 109939
+     },
+     {
+      "phase": 2,
+      "layout": 1,
+      "requests": 10468,
+      "found": 8301,
+      "accepted": 8301,
+      "checked": 65,
+      "different": 0,
+      "entries": 22116,
+      "used": 8236,
+      "cached": 21852,
+      "changed": 0,
+      "live_us": 4061,
+      "copy_us": 12188
+     },
+     {
+      "phase": 2,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 2,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 0,
+      "requests": 2826,
+      "found": 2767,
+      "accepted": 2766,
+      "checked": 22,
+      "different": 0,
+      "entries": 7367,
+      "used": 2744,
+      "cached": 7319,
+      "changed": 1,
+      "live_us": 1012,
+      "copy_us": 2593
+     },
+     {
+      "phase": 3,
+      "layout": 1,
+      "requests": 10,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     }
+    ],
+    "totals": {
+     "requests": 62856,
+     "found": 59039,
+     "accepted": 59036,
+     "checked": 463,
+     "different": 0,
+     "entries": 286186,
+     "used": 58573,
+     "cached": 283594,
+     "changed": 1,
+     "live_us": 32977,
+     "copy_us": 127740
+    }
+   },
+   "late_projects": 7,
+   "queries": {
+    "fast": 1,
+    "keyword": {
+     "fast": 1,
+     "calls": 40341,
+     "checked": 631,
+     "used": 39710,
+     "errors": 0
+    },
+    "dependency": {
+     "fast": 1,
+     "calls": 25764,
+     "checked": 403,
+     "used": 25361,
+     "errors": 0
+    },
+    "regex": {
+     "fast": 1,
+     "calls": 367,
+     "checked": 6,
+     "used": 361,
+     "errors": 0
+    },
+    "stats": {
+     "capacity": 308308965,
+     "tried": 7120073,
+     "rebuild": 1,
+     "visits": 396484,
+     "memo": 170867
+    }
+   },
+   "wait": {
+    "pid": 33508,
+    "tid": 36884,
+    "fast": 1,
+    "guard": 1,
+    "calls": 27917,
+    "timeout": 27521,
+    "input": 396,
+    "errors": 0,
+    "cpu_us": 2812500,
+    "wall_us": 32401633
+   },
+   "ahead": {
+    "mode": 2,
+    "fast": 1,
+    "audit": 0,
+    "first": 0,
+    "second": 0,
+    "nodes": 159422,
+    "nodes2": 159422,
+    "flags": 0,
+    "arm": 37,
+    "task": 3897,
+    "verify": 44,
+    "total": 4163,
+    "failed": 6,
+    "entries": 78335,
+    "hashes": 30413,
+    "bytes": 1619139414,
+    "queries": 3999,
+    "hits": 3993,
+    "checks": 63,
+    "different": 0,
+    "used": 3930,
+    "records": 27995,
+    "compared": 542,
+    "gameerror": 0,
+    "gamechanges": 7,
+    "moderror": 0,
+    "modchanges": 2
+   },
+   "navigation": {
+    "pid": 33508,
+    "indices": [
+     0,
+     1,
+     0
+    ],
+    "held": []
+   },
+   "placement": {
+    "fast": 1,
+    "main": {
+     "pid": 33508,
+     "main": 36884,
+     "tid": 42440,
+     "fast": 1,
+     "first": 11,
+     "before": 65535,
+     "chosen": 2048,
+     "during": 2048,
+     "restored": 65535,
+     "err": 0,
+     "cpu": 11,
+     "last": 11,
+     "us": 5796842,
+     "cycles": 20235415720,
+     "second": 15,
+     "workerbefore": 65535,
+     "workertarget": 32768,
+     "duringworker": 32768,
+     "workererr": 0,
+     "loadercpu": 15,
+     "loadermask": 32768
+    },
+    "worker": {
+     "pid": 33508,
+     "main": 36884,
+     "tid": 42440,
+     "fast": 1,
+     "armed": 1,
+     "rank": 1,
+     "error": 0,
+     "started": 1,
+     "done": 1,
+     "timing": 1,
+     "before": 15,
+     "after": 15,
+     "prior": 7,
+     "choice": 15,
+     "preferred": 15,
+     "life": 29348461,
+     "wall": 29515643,
+     "kernel": 4187500,
+     "user": 20968750,
+     "cycles": 118038488870
+    }
+   },
+   "mapper": {
+    "mode": "LOAD",
+    "fast": 1,
+    "check_seconds": 0.6186084000000847,
+    "audio": 34297,
+    "audited": 279,
+    "seen": 220622,
+    "files": 220622
+   },
+   "unified": {
+    "fast": 1
+   },
+   "metadata": {
+    "fast": 1,
+    "qt": "6.7.1",
+    "metadata": {
+     "count": 4842,
+     "missing": 0,
+     "digest": "38f6f990e01503442d64dcfb699f7d23b672493678ee7024b21a11091963b12f"
+    },
+    "duration": 2.621851,
+    "cleanup": 0.036638,
+    "lookups": 4788,
+    "ready": 0.251226,
+    "complete": true
+   },
+   "storage": {
+    "pid": 33508,
+    "mode": 2,
+    "claims": 666946,
+    "warm": 666820,
+    "checked": 5395,
+    "different": 0,
+    "stored": 661551,
+    "fallback": 2401,
+    "relative": 183843,
+    "busy": 0,
+    "fast": 1
+   },
+   "early": {
+    "pid": 33508,
+    "tid": 36884,
+    "fast": 1,
+    "ranked": 1,
+    "err": 0,
+    "start": 15,
+    "end": 15,
+    "choice": 15,
+    "before": 65535,
+    "during": 32768,
+    "restored": 65535,
+    "priority": 16,
+    "lastpriority": 16,
+    "stage": 1,
+    "init": 29412,
+    "us": 4130915,
+    "cycles": 18899420510,
+    "kernel": 1500000,
+    "user": 2531250
+   },
+   "patterns": {
+    "raw": {
+     "pid": 33508,
+     "tid": 42440,
+     "audit": 0,
+     "fast": 1,
+     "items": 93865,
+     "workers": 6,
+     "checked": 968,
+     "mismatch": 0,
+     "reused": 80124,
+     "native": 0,
+     "signature": 8685765760815674675,
+     "batch_us": 138172,
+     "compare_us": 6129,
+     "plan_us": 707798
+    },
+    "fast": 1,
+    "plan": 958,
+    "total": 2279,
+    "output": {
+     "errors": 9,
+     "details": "42979c61ff7d2d8e12b68fb5143cc2091596d130b997df85252152b09e53076a",
+     "stock": [
+      3824,
+      0,
+      12,
+      0,
+      40
+     ],
+     "uses": [
+      244853,
+      93865
+     ],
+     "planned": [
+      78739,
+      22751,
+      1074,
+      311
+     ],
+     "registered": [
+      119356,
+      3042,
+      3
+     ],
+     "models": [
+      30833,
+      0,
+      3042
+     ],
+     "lights": [
+      100
+     ],
+     "configs": [
+      105
+     ],
+     "faces": [
+      9291,
+      21186
+     ]
+    }
+   },
+   "training": {
+    "metrics": {
+     "pid": 33508,
+     "mode": 2,
+     "profile": 2,
+     "expanded": 2,
+     "learned": 2787,
+     "candidates": 5870,
+     "checked": 0,
+     "used": 5870,
+     "different": 0
+    },
+    "fast": 1,
+    "calls": 38916,
+    "skipped": 32165,
+    "data_us": 224309,
+    "global_us": 5381,
+    "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861"
+   },
+   "profiled": false
+  },
+  {
+   "label": "B6",
+   "variant": "B",
+   "seconds": {
+    "mo_to_game": 5.755,
+    "game_to_input": 12.629,
+    "input_to_data": 17.625,
+    "game_to_data": 30.254,
+    "data_to_menu": 16.669,
+    "game_to_menu": 46.923,
+    "mo_to_menu": 52.678,
+    "menu_to_loading_closed": 0.02,
+    "kid_lookup": 0.446,
+    "kid_distribution": 0.909,
+    "sky_total": 1.092139,
+    "sky_spell_in_total": 0.286906,
+    "oar_reported_sum": 0.799,
+    "pg_main_wait": 0.505,
+    "mo_before_root": 3.872,
+    "root_build": 0.561,
+    "mappings_to_game": 1.271,
+    "game_to_skse_fcl": 2.34973,
+    "skse_fcl_to_postpost": 3.583,
+    "postpost_to_d3d": 2.694,
+    "d3d_to_pbr": 3.445,
+    "pbr_to_init3d": 0.362,
+    "init3d_to_input": 0.195,
+    "d3d_to_input": 4.002,
+    "postpost_to_input": 6.696,
+    "postpost_to_data": 24.321,
+    "mo_to_loading_closed": 52.69793,
+    "source_lists_engine": 0.31,
+    "large_refs_engine": 0.04,
+    "mo_to_ready": 52.69793,
+    "main_thread_cpu": 3.03125,
+    "input_to_menu": 34.250061,
+    "dispatch_elapsed": 18.0147293,
+    "dispatch_cpu": 13.734375,
+    "outside_dispatch": 16.235331700000003,
+    "replacer_creation": 0.554,
+    "mapping": 0.6438909999997122,
+    "early_init": 4.839565,
+    "ini_data": 0.299719,
+    "ini_profile": 0.007483,
+    "pg_plan": 0.972,
+    "pg_total": 2.308,
+    "metadata_duration": 2.694878,
+    "metadata_release": 0.036962
+   },
+   "timestamps": {
+    "mo": "2026-12-13T10:25:56.091066+09:00",
+    "game": "2026-12-13T10:26:01.846271+09:00",
+    "skse_fcl": "2026-12-13T10:26:04.196000+09:00",
+    "input": "2026-12-13T10:26:14.475000+09:00",
+    "data": "2026-12-13T10:26:32.100000+09:00",
+    "kid_begin": "2026-12-13T10:26:39.824000+09:00",
+    "kid_end": "2026-12-13T10:26:41.181000+09:00",
+    "sky_end": "2026-12-13T10:26:46.749000+09:00",
+    "menu": "2026-12-13T10:26:48.769000+09:00",
+    "loading_closed": "2026-12-13T10:26:48.789000+09:00"
+   },
+   "common": {
+    "skse_count": 356,
+    "skse_order_sha": "af16fa373d0d8378c311ddcefd5c7d0a796a467e67b458ec4e411d5fd2e79393",
+    "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+    "kid_rows": 5786,
+    "kid_ini": 356,
+    "load_accel_calls": {
+     "source_lists": 1432963,
+     "large_refs": 153343
+    }
+   },
+   "loaded": 358,
+   "usvfs": "0.5.7.2",
+   "modules": {
+    "AsyncShaderStartup": {
+     "pixel": {
+      "queued": 14733,
+      "compiled": 14733,
+      "failed": 0,
+      "syncFallback": 0,
+      "backpressure": 0,
+      "setShaderWaits": 0,
+      "syncQi": 0,
+      "drain_s": 0.005
+     },
+     "driver": {
+      "creates": 24,
+      "reused": 23,
+      "fallback": 0,
+      "loads": 22,
+      "hits": 21,
+      "real": 1,
+      "destroys": 17,
+      "deferred": 17,
+      "mutations": 0,
+      "openRefs": 7,
+      "real_s": 0.117
+     }
+    },
+    "FasterSaveAndStartupLoading": {
+     "summaries": {
+      "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 0.738 s (budget 2048 MiB)",
+      "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+      "DynamicCastCache": "on, hits ~12369920, misses 28320 (hitRate 99.77%), extVtBypass 4, checks 12205, MISMATCHES 0",
+      "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+      "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+      "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240224, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+      "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+      "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+      "BSStringPoolFast": "on, CI 4548008 (hits 3168895, misses 1379113, fb 0), CS 68121 (hits 38139, misses 29982, fb 0), seeded 65536 buckets (2754 entries), releases 129376, missWalks 1, indexed 1310733/1420743 (128.0 MiB), checks 1648, MISMATCHES 0"
+     },
+     "checks": 20135,
+     "mismatches": 0,
+     "mapped": 4290,
+     "dynamic_cast_hit_rate": 99.77,
+     "prefetch_mib": 1108.16,
+     "string_lookups": 4616129
+    }
+   },
+   "load_accel": {
+    "source_lists": {
+     "calls": 1432963,
+     "mismatches": 0,
+     "total_s": 0.4,
+     "engine_s": 0.31
+    },
+    "large_refs": {
+     "calls": 153343,
+     "mismatches": 0,
+     "total_s": 0.29,
+     "engine_s": 0.04
+    }
+   },
+   "kid": {
+    "sha256": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba",
+    "order": {
+     "order_sha256": "4d5b25e2f99f72e4be860c459c2c69f8988cc53a92ae2581a232c4c9e6cf5b26",
+     "ordinal": {
+      "HighHeel": 1484,
+      "OCF_FeetTypeHeels_Boots": 1485
+     },
+     "totals": {
+      "HighHeel": "499/24607",
+      "OCF_FeetTypeHeels_Boots": "83/24607"
+     }
+    },
+    "counts_previously_observed": true,
+    "removed_vs_first": [],
+    "added_vs_first": []
+   },
+   "system_cpu": {
+    "pre_launch": {
+     "samples": 20,
+     "mean_busy": 16.7,
+     "saturated": 0
+    },
+    "mo_to_game": {
+     "samples": 12,
+     "mean_busy": 33.1,
+     "saturated": 0
+    },
+    "game_to_data": {
+     "samples": 60,
+     "mean_busy": 33.1,
+     "saturated": 1
+    },
+    "data_to_menu": {
+     "samples": 33,
+     "mean_busy": 27.5,
+     "saturated": 0
+    }
+   },
+   "menu": {
+    "controls": true,
+    "main": true,
+    "message_box": false,
+    "frame": 1899,
+    "poll": "2026-12-13T10:26:19.794000+09:00"
+   },
+   "order": {
+    "existing": 347,
+    "added": [
+     "ActiveStartup.dll",
+     "AsyncShaderStartup.dll",
+     "FasterSaveAndStartupLoading.dll",
+     "SkyrimChildWalk.dll",
+     "SkyrimLoadTrace.dll",
+     "SkyrimStartupBulk.dll",
+     "SkyrimStartupForms.dll",
+     "SkyrimStartupPixels.dll",
+     "SkyrimStartupPlacement.dll",
+     "SkyrimStartupShaders.dll",
+     "SkyrimStartupWait.dll"
+    ],
+    "changed_version_labels": []
+   },
+   "ini": {
+    "skipped": 32165,
+    "calls": 38916,
+    "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+    "scan_missing": false
+   },
+   "shader_cache": {
+    "calls": 116,
+    "bypass": 0,
+    "hits": 116,
+    "compiled": 0,
+    "added": 0,
+    "failed": 0,
+    "compared": 0,
+    "different": 0,
+    "deps_changed": 0,
+    "total_us": 252778,
+    "compile_us": 0,
+    "entries": 82,
+    "signature": "4041C69BF5904E5FECBF9D304EAED7D3378D75913A88CED2E29DA3AA2327BDE1"
+   },
+   "animations": {
+    "DefaultMale": {
+     "original": 17720,
+     "registered": 28513,
+     "replacements": 21496,
+     "queue": 22521,
+     "submods": 3150,
+     "fingerprint": 8653472745778199321,
+     "lookups": 10793,
+     "visits": 3150,
+     "batches": 1,
+     "duplicates": 11728
+    },
+    "DefaultFemale": {
+     "original": 17720,
+     "registered": 29016,
+     "replacements": 22064,
+     "queue": 23436,
+     "submods": 3324,
+     "fingerprint": 1424461857523199292,
+     "lookups": 11296,
+     "visits": 6462,
+     "batches": 2,
+     "duplicates": 12140
+    }
+   },
+   "paths": {
+    "directories": 8012,
+    "files": 105883,
+    "roots": 26,
+    "elapsed_ms": 1957,
+    "wait_ms": 39,
+    "fingerprint": 10184749577879901993
+   },
+   "groups": 18,
+   "copy": {
+    "staged": 62,
+    "bytes": 158762546,
+    "screenshots": 0,
+    "in_stock_game": 0
+   },
+   "children": {
+    "calls": 82959,
+    "player": 44371,
+    "zero": 0,
+    "checks": 44370,
+    "present": 0,
+    "added": 44371,
+    "direct": 44115,
+    "mismatches": 0,
+    "foreign": 0,
+    "disabled": 0,
+    "engine_ns": 55600,
+    "search_ns": 454624100,
+    "player_ns": 464320500,
+    "total_ns": 474311100,
+    "length": 44371,
+    "tid": 3972
+   },
+   "large": {
+    "counts": {
+     "file_calls": 1432963,
+     "entries": 40096,
+     "file_checks": 25795,
+     "refs": 153343,
+     "skipped": 149085,
+     "engine_walks": 4258,
+     "checks": 6361,
+     "worlds": 107,
+     "lists": 30841,
+     "empty": 52780,
+     "distinct": 205968,
+     "rnam": 22436,
+     "before_appends": 241924
+    },
+    "observed": {
+     "appends": 281286,
+     "listed": 523210,
+     "ordered_digest": "F037C05280BE0A2A"
+    },
+    "same_input": null,
+    "timings": {
+     "file_lists": 0.4,
+     "file_engine": 0.31,
+     "file_index": 0.09,
+     "refs": 0.29,
+     "ref_engine": 0.04,
+     "ref_set": 0.02,
+     "checks": 0.23
+    }
+   },
+   "vfs_checks": {
+    "poll": {
+     "yields": 541,
+     "prescan_hits": 4407,
+     "prescan_misses": 2,
+     "bg_ms": 924
+    },
+    "meta": {
+     "skipped": 8802,
+     "real": 6,
+     "checks": 4,
+     "mismatch": 0,
+     "no_tweaks": 4840
+    },
+    "dir": {
+     "hits": 4407,
+     "misses": 2,
+     "checks": 38,
+     "mismatch": 0
+    }
+   },
+   "resolver": {
+    "mode": "fast",
+    "calls": 75344,
+    "learned": 3,
+    "reuse": 75341,
+    "checked": 318,
+    "fast": 75023,
+    "fallback": 3,
+    "stale": 0,
+    "mismatch": 0,
+    "failed": 0,
+    "foreign": 0,
+    "disabled": 0,
+    "tid": 3972,
+    "ns": 44519800
+   },
+   "pixels": {
+    "mode": "fast",
+    "image": {
+     "calls": 1890,
+     "pixels": 495516176,
+     "compared": 30,
+     "fast": 1860,
+     "failed": 0,
+     "mismatch": 0,
+     "skip": 0,
+     "ns": 174576400
+    },
+    "line": {
+     "calls": 1127863,
+     "pixels": 184756099,
+     "compared": 2125,
+     "fast": 1125738,
+     "failed": 0,
+     "mismatch": 0,
+     "skip": 0,
+     "ns": 60992500
+    }
+   },
+   "records": {
+    "scan": {
+     "fast": 1,
+     "opened": 4262,
+     "used": 4195,
+     "checked": 67,
+     "errors": 0,
+     "compared": 17780,
+     "matches": 17780,
+     "records": 195011,
+     "named": 34144,
+     "sequence": "32be0fd05110d8d8",
+     "map": "b25e6e49f86cb43f"
+    },
+    "stats": {
+     "ok": 4262,
+     "absent": 0,
+     "stream": 0,
+     "size": 0,
+     "changed": 0,
+     "mapping": 0,
+     "parse": 0,
+     "layout": 0,
+     "zero": 4262,
+     "header": 0,
+     "other": 0,
+     "objects": 3218734,
+     "compressed": 126257,
+     "bytes": 168787911,
+     "index_us": 20532,
+     "apply_us": 22675,
+     "vanilla_us": 460533,
+     "elapsed_us": 512193
+    },
+    "background": {
+     "observed": 4290,
+     "indexed": 4290,
+     "skipped": 0,
+     "bytes": 975475013,
+     "cells": 195011,
+     "ms": 1784
+    },
+    "detail": {
+     "expected": 195011,
+     "old": 0,
+     "mismatch_old": 0,
+     "ids": 0,
+     "presence": 0,
+     "text": 0,
+     "extra": 0,
+     "fewer": 0,
+     "more": 0,
+     "lead": 0,
+     "shifted": 0
+    },
+    "results": [
+     9809,
+     1926,
+     134529,
+     2520,
+     27
+    ]
+   },
+   "ties": {
+    "cumulative": {
+     "fast": 1,
+     "ties": 762,
+     "fixed": 762,
+     "cycles": 0,
+     "fallback": 0,
+     "predicted": 2439162,
+     "executed": 18345,
+     "positions": 44314,
+     "audited": 346,
+     "mismatches": 0
+    },
+    "update_ms": [
+     9,
+     17
+    ],
+    "both_ms": 26,
+    "stages": [
+     {
+      "fast": 1,
+      "ties": 254,
+      "fixed": 254,
+      "cycles": 0,
+      "fallback": 0,
+      "predicted": 799338,
+      "executed": 3909,
+      "positions": 14591,
+      "audited": 102,
+      "mismatches": 0
+     },
+     {
+      "fast": 1,
+      "ties": 762,
+      "fixed": 762,
+      "cycles": 0,
+      "fallback": 0,
+      "predicted": 2439162,
+      "executed": 18345,
+      "positions": 44314,
+      "audited": 346,
+      "mismatches": 0
+     }
+    ]
+   },
+   "catalog": {
+    "mode": 2,
+    "fast": 1,
+    "summary": {
+     "done": 1,
+     "failed": 0,
+     "records": 247274,
+     "lists": 28258,
+     "prepared": 56510,
+     "names": 453284,
+     "missing": 0,
+     "skipped": 6,
+     "collect_us": 32126,
+     "build_us": 2196469,
+     "changed_mods": 5,
+     "events": 15,
+     "error": 0,
+     "unusable": 0
+    },
+    "groups": [
+     {
+      "phase": 1,
+      "layout": 0,
+      "requests": 2648,
+      "found": 2624,
+      "accepted": 2624,
+      "checked": 21,
+      "different": 0,
+      "entries": 6678,
+      "used": 2603,
+      "cached": 6642,
+      "changed": 0,
+      "live_us": 1722,
+      "copy_us": 3817
+     },
+     {
+      "phase": 1,
+      "layout": 1,
+      "requests": 1,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 1,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 1,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 2,
+      "layout": 0,
+      "requests": 46876,
+      "found": 45320,
+      "accepted": 45318,
+      "checked": 355,
+      "different": 0,
+      "entries": 249873,
+      "used": 44963,
+      "cached": 248334,
+      "changed": 0,
+      "live_us": 25797,
+      "copy_us": 117210
+     },
+     {
+      "phase": 2,
+      "layout": 1,
+      "requests": 10468,
+      "found": 8301,
+      "accepted": 8301,
+      "checked": 65,
+      "different": 0,
+      "entries": 22116,
+      "used": 8236,
+      "cached": 21852,
+      "changed": 0,
+      "live_us": 4804,
+      "copy_us": 12167
+     },
+     {
+      "phase": 2,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 2,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 0,
+      "requests": 2826,
+      "found": 2767,
+      "accepted": 2766,
+      "checked": 22,
+      "different": 0,
+      "entries": 7367,
+      "used": 2744,
+      "cached": 7319,
+      "changed": 1,
+      "live_us": 1167,
+      "copy_us": 2764
+     },
+     {
+      "phase": 3,
+      "layout": 1,
+      "requests": 10,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     }
+    ],
+    "totals": {
+     "requests": 62829,
+     "found": 59012,
+     "accepted": 59009,
+     "checked": 463,
+     "different": 0,
+     "entries": 286034,
+     "used": 58546,
+     "cached": 284147,
+     "changed": 1,
+     "live_us": 33490,
+     "copy_us": 135958
+    }
+   },
+   "late_projects": 0,
+   "queries": {
+    "fast": 1,
+    "keyword": {
+     "fast": 1,
+     "calls": 40341,
+     "checked": 631,
+     "used": 39710,
+     "errors": 0
+    },
+    "dependency": {
+     "fast": 1,
+     "calls": 25764,
+     "checked": 403,
+     "used": 25361,
+     "errors": 0
+    },
+    "regex": {
+     "fast": 1,
+     "calls": 367,
+     "checked": 6,
+     "used": 361,
+     "errors": 0
+    },
+    "stats": {
+     "capacity": 308308965,
+     "tried": 7120073,
+     "rebuild": 1,
+     "visits": 403124,
+     "memo": 176363
+    }
+   },
+   "wait": {
+    "pid": 24292,
+    "tid": 37960,
+    "fast": 1,
+    "guard": 1,
+    "calls": 28833,
+    "timeout": 28819,
+    "input": 14,
+    "errors": 0,
+    "cpu_us": 3031250,
+    "wall_us": 34250061
+   },
+   "ahead": {
+    "mode": 2,
+    "fast": 1,
+    "audit": 0,
+    "first": 0,
+    "second": 0,
+    "nodes": 159422,
+    "nodes2": 159422,
+    "flags": 0,
+    "arm": 39,
+    "task": 4227,
+    "verify": 38,
+    "total": 4163,
+    "failed": 6,
+    "entries": 78335,
+    "hashes": 30413,
+    "bytes": 1619139414,
+    "queries": 3999,
+    "hits": 3993,
+    "checks": 63,
+    "different": 0,
+    "used": 3930,
+    "records": 27995,
+    "compared": 464,
+    "gameerror": 0,
+    "gamechanges": 7,
+    "moderror": 0,
+    "modchanges": 2
+   },
+   "placement": {
+    "fast": 1,
+    "main": {
+     "pid": 24292,
+     "main": 37960,
+     "tid": 3972,
+     "fast": 1,
+     "first": 10,
+     "before": 65535,
+     "chosen": 1024,
+     "during": 1024,
+     "restored": 65535,
+     "err": 0,
+     "cpu": 10,
+     "last": 10,
+     "us": 6601784,
+     "cycles": 23323964790,
+     "second": 14,
+     "workerbefore": 65535,
+     "workertarget": 16384,
+     "duringworker": 16384,
+     "workererr": 0,
+     "loadercpu": 14,
+     "loadermask": 16384
+    },
+    "worker": {
+     "pid": 24292,
+     "main": 37960,
+     "tid": 3972,
+     "fast": 1,
+     "armed": 1,
+     "rank": 1,
+     "error": 0,
+     "started": 1,
+     "done": 1,
+     "timing": 1,
+     "before": 15,
+     "after": 15,
+     "prior": 7,
+     "choice": 14,
+     "preferred": 14,
+     "life": 30815210,
+     "wall": 30976010,
+     "kernel": 4500000,
+     "user": 21078125,
+     "cycles": 120172345270
+    }
+   },
+   "mapper": {
+    "mode": "LOAD",
+    "fast": 1,
+    "check_seconds": 0.6438909999997122,
+    "audio": 34297,
+    "audited": 279,
+    "seen": 220622,
+    "files": 220622
+   },
+   "unified": {
+    "fast": 1
+   },
+   "metadata": {
+    "fast": 1,
+    "qt": "6.7.1",
+    "metadata": {
+     "count": 4842,
+     "missing": 0,
+     "digest": "38f6f990e01503442d64dcfb699f7d23b672493678ee7024b21a11091963b12f"
+    },
+    "duration": 2.694878,
+    "cleanup": 0.036962,
+    "lookups": 4788,
+    "ready": 0.270321,
+    "complete": true
+   },
+   "storage": {
+    "pid": 24292,
+    "mode": 2,
+    "claims": 666886,
+    "warm": 666757,
+    "checked": 5395,
+    "different": 0,
+    "stored": 661491,
+    "fallback": 2540,
+    "relative": 183653,
+    "busy": 0,
+    "fast": 1
+   },
+   "early": {
+    "pid": 24292,
+    "tid": 37960,
+    "fast": 1,
+    "ranked": 1,
+    "err": 0,
+    "start": 15,
+    "end": 15,
+    "choice": 15,
+    "before": 65535,
+    "during": 32768,
+    "restored": 65535,
+    "priority": 16,
+    "lastpriority": 16,
+    "stage": 1,
+    "init": 30644,
+    "us": 4839565,
+    "cycles": 22002522660,
+    "kernel": 2000000,
+    "user": 2656250
+   },
+   "patterns": {
+    "raw": {
+     "pid": 24292,
+     "tid": 3972,
+     "audit": 0,
+     "fast": 1,
+     "items": 93865,
+     "workers": 6,
+     "checked": 968,
+     "mismatch": 0,
+     "reused": 80124,
+     "native": 0,
+     "signature": 8685765760815674675,
+     "batch_us": 134291,
+     "compare_us": 6212,
+     "plan_us": 725005
+    },
+    "fast": 1,
+    "plan": 972,
+    "total": 2308,
+    "output": {
+     "errors": 9,
+     "details": "42979c61ff7d2d8e12b68fb5143cc2091596d130b997df85252152b09e53076a",
+     "stock": [
+      3824,
+      0,
+      12,
+      0,
+      40
+     ],
+     "uses": [
+      244853,
+      93865
+     ],
+     "planned": [
+      78739,
+      22751,
+      1074,
+      311
+     ],
+     "registered": [
+      119356,
+      3042,
+      3
+     ],
+     "models": [
+      30833,
+      0,
+      3042
+     ],
+     "lights": [
+      100
+     ],
+     "configs": [
+      105
+     ],
+     "faces": [
+      9291,
+      21186
+     ]
+    }
+   },
+   "training": {
+    "metrics": {
+     "pid": 24292,
+     "mode": 2,
+     "profile": 2,
+     "expanded": 2,
+     "learned": 2787,
+     "candidates": 5870,
+     "checked": 0,
+     "used": 5870,
+     "different": 0
+    },
+    "fast": 1,
+    "calls": 38916,
+    "skipped": 32165,
+    "data_us": 299719,
+    "global_us": 7483,
+    "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861"
+   },
+   "profiled": true
+  },
+  {
+   "label": "B7",
+   "variant": "B",
+   "seconds": {
+    "mo_to_game": 5.638,
+    "game_to_input": 11.351,
+    "input_to_data": 17.485,
+    "game_to_data": 28.836,
+    "data_to_menu": 15.865,
+    "game_to_menu": 44.701,
+    "mo_to_menu": 50.339,
+    "menu_to_loading_closed": 0.022,
+    "kid_lookup": 0.471,
+    "kid_distribution": 0.86,
+    "sky_total": 1.080075,
+    "sky_spell_in_total": 0.288734,
+    "oar_reported_sum": 0.806,
+    "pg_main_wait": 0.455,
+    "mo_before_root": 3.767,
+    "root_build": 0.532,
+    "mappings_to_game": 1.286,
+    "game_to_skse_fcl": 2.30228,
+    "skse_fcl_to_postpost": 2.821,
+    "postpost_to_d3d": 2.414,
+    "d3d_to_pbr": 3.314,
+    "pbr_to_init3d": 0.314,
+    "init3d_to_input": 0.186,
+    "d3d_to_input": 3.814,
+    "postpost_to_input": 6.228,
+    "postpost_to_data": 23.713,
+    "mo_to_loading_closed": 50.36109,
+    "source_lists_engine": 0.31,
+    "large_refs_engine": 0.04,
+    "mo_to_ready": 50.36109,
+    "main_thread_cpu": 2.828125,
+    "input_to_menu": 33.307905,
+    "dispatch_elapsed": 17.2094463,
+    "dispatch_cpu": 13.40625,
+    "outside_dispatch": 16.0984587,
+    "replacer_creation": 0.545,
+    "mapping": 0.655628100001195,
+    "early_init": 4.076005,
+    "ini_data": 0.214947,
+    "ini_profile": 0.005442,
+    "pg_plan": 0.962,
+    "pg_total": 2.277,
+    "metadata_duration": 2.634858,
+    "metadata_release": 0.037988
+   },
+   "timestamps": {
+    "mo": "2026-12-13T10:27:21.433910+09:00",
+    "game": "2026-12-13T10:27:27.071719+09:00",
+    "skse_fcl": "2026-12-13T10:27:29.374000+09:00",
+    "input": "2026-12-13T10:27:38.423000+09:00",
+    "data": "2026-12-13T10:27:55.908000+09:00",
+    "kid_begin": "2026-12-13T10:28:03.416000+09:00",
+    "kid_end": "2026-12-13T10:28:04.749000+09:00",
+    "sky_end": "2026-12-13T10:28:09.755000+09:00",
+    "menu": "2026-12-13T10:28:11.773000+09:00",
+    "loading_closed": "2026-12-13T10:28:11.795000+09:00"
+   },
+   "common": {
+    "skse_count": 356,
+    "skse_order_sha": "af16fa373d0d8378c311ddcefd5c7d0a796a467e67b458ec4e411d5fd2e79393",
+    "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+    "kid_rows": 5786,
+    "kid_ini": 356,
+    "load_accel_calls": {
+     "source_lists": 1432963,
+     "large_refs": 153343
+    }
+   },
+   "loaded": 358,
+   "usvfs": "0.5.7.2",
+   "modules": {
+    "AsyncShaderStartup": {
+     "pixel": {
+      "queued": 14733,
+      "compiled": 14733,
+      "failed": 0,
+      "syncFallback": 0,
+      "backpressure": 0,
+      "setShaderWaits": 0,
+      "syncQi": 0,
+      "drain_s": 0.005
+     },
+     "driver": {
+      "creates": 24,
+      "reused": 23,
+      "fallback": 0,
+      "loads": 22,
+      "hits": 21,
+      "real": 1,
+      "destroys": 17,
+      "deferred": 17,
+      "mutations": 0,
+      "openRefs": 7,
+      "real_s": 0.109
+     }
+    },
+    "FasterSaveAndStartupLoading": {
+     "summaries": {
+      "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 0.651 s (budget 2048 MiB)",
+      "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+      "DynamicCastCache": "on, hits ~12369920, misses 28320 (hitRate 99.77%), extVtBypass 4, checks 12205, MISMATCHES 0",
+      "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+      "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+      "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240070, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+      "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+      "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+      "BSStringPoolFast": "on, CI 4548503 (hits 3169409, misses 1379094, fb 0), CS 68121 (hits 38147, misses 29974, fb 0), seeded 65536 buckets (2754 entries), releases 129360, missWalks 1, indexed 1310722/1420732 (128.0 MiB), checks 1648, MISMATCHES 0"
+     },
+     "checks": 20135,
+     "mismatches": 0,
+     "mapped": 4290,
+     "dynamic_cast_hit_rate": 99.77,
+     "prefetch_mib": 1108.16,
+     "string_lookups": 4616624
+    }
+   },
+   "load_accel": {
+    "source_lists": {
+     "calls": 1432963,
+     "mismatches": 0,
+     "total_s": 0.4,
+     "engine_s": 0.31
+    },
+    "large_refs": {
+     "calls": 153343,
+     "mismatches": 0,
+     "total_s": 0.29,
+     "engine_s": 0.04
+    }
+   },
+   "kid": {
+    "sha256": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+    "order": {
+     "order_sha256": "df35bd8946eb63e6171b083e6db737321d7d3c66e2d36c12c312ed9b1f1ab136",
+     "ordinal": {
+      "HighHeel": 1404,
+      "OCF_FeetTypeHeels_Boots": 1403
+     },
+     "totals": {
+      "OCF_FeetTypeHeels_Boots": "83/24607",
+      "HighHeel": "503/24607"
+     }
+    },
+    "counts_previously_observed": true,
+    "removed_vs_first": [
+     [
+      "Armor",
+      "HighHeel",
+      "499/24607"
+     ]
+    ],
+    "added_vs_first": [
+     [
+      "Armor",
+      "HighHeel",
+      "503/24607"
+     ]
+    ]
+   },
+   "system_cpu": {
+    "pre_launch": {
+     "samples": 20,
+     "mean_busy": 20.9,
+     "saturated": 0
+    },
+    "mo_to_game": {
+     "samples": 11,
+     "mean_busy": 31.2,
+     "saturated": 0
+    },
+    "game_to_data": {
+     "samples": 57,
+     "mean_busy": 34.9,
+     "saturated": 1
+    },
+    "data_to_menu": {
+     "samples": 32,
+     "mean_busy": 25.0,
+     "saturated": 0
+    }
+   },
+   "menu": {
+    "controls": true,
+    "main": true,
+    "message_box": false,
+    "frame": 1860,
+    "poll": "2026-12-13T10:27:43.653000+09:00"
+   },
+   "order": {
+    "existing": 347,
+    "added": [
+     "ActiveStartup.dll",
+     "AsyncShaderStartup.dll",
+     "FasterSaveAndStartupLoading.dll",
+     "SkyrimChildWalk.dll",
+     "SkyrimLoadTrace.dll",
+     "SkyrimStartupBulk.dll",
+     "SkyrimStartupForms.dll",
+     "SkyrimStartupPixels.dll",
+     "SkyrimStartupPlacement.dll",
+     "SkyrimStartupShaders.dll",
+     "SkyrimStartupWait.dll"
+    ],
+    "changed_version_labels": []
+   },
+   "ini": {
+    "skipped": 32165,
+    "calls": 38916,
+    "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+    "scan_missing": false
+   },
+   "shader_cache": {
+    "calls": 116,
+    "bypass": 0,
+    "hits": 116,
+    "compiled": 0,
+    "added": 0,
+    "failed": 0,
+    "compared": 0,
+    "different": 0,
+    "deps_changed": 0,
+    "total_us": 217023,
+    "compile_us": 0,
+    "entries": 82,
+    "signature": "4041C69BF5904E5FECBF9D304EAED7D3378D75913A88CED2E29DA3AA2327BDE1"
+   },
+   "animations": {
+    "DefaultMale": {
+     "original": 17720,
+     "registered": 28513,
+     "replacements": 21496,
+     "queue": 22521,
+     "submods": 3150,
+     "fingerprint": 8953406199711716517,
+     "lookups": 10793,
+     "visits": 3150,
+     "batches": 1,
+     "duplicates": 11728
+    },
+    "DefaultFemale": {
+     "original": 17720,
+     "registered": 29016,
+     "replacements": 22064,
+     "queue": 23436,
+     "submods": 3324,
+     "fingerprint": 15968650912462904356,
+     "lookups": 11296,
+     "visits": 6462,
+     "batches": 2,
+     "duplicates": 12140
+    }
+   },
+   "paths": {
+    "directories": 8012,
+    "files": 105883,
+    "roots": 26,
+    "elapsed_ms": 2069,
+    "wait_ms": 44,
+    "fingerprint": 10184749577879901993
+   },
+   "groups": 18,
+   "copy": {
+    "staged": 62,
+    "bytes": 158762546,
+    "screenshots": 0,
+    "in_stock_game": 0
+   },
+   "children": {
+    "calls": 82959,
+    "player": 44371,
+    "zero": 0,
+    "checks": 44370,
+    "present": 0,
+    "added": 44371,
+    "direct": 44115,
+    "mismatches": 0,
+    "foreign": 0,
+    "disabled": 0,
+    "engine_ns": 68500,
+    "search_ns": 445556600,
+    "player_ns": 454967600,
+    "total_ns": 464892300,
+    "length": 44371,
+    "tid": 44544
+   },
+   "large": {
+    "counts": {
+     "file_calls": 1432963,
+     "entries": 40096,
+     "file_checks": 25795,
+     "refs": 153343,
+     "skipped": 149085,
+     "engine_walks": 4258,
+     "checks": 6361,
+     "worlds": 107,
+     "lists": 30841,
+     "empty": 52780,
+     "distinct": 205968,
+     "rnam": 22436,
+     "before_appends": 241924
+    },
+    "observed": {
+     "appends": 281285,
+     "listed": 523209,
+     "ordered_digest": "54889398C77CE6AF"
+    },
+    "same_input": null,
+    "timings": {
+     "file_lists": 0.4,
+     "file_engine": 0.31,
+     "file_index": 0.09,
+     "refs": 0.29,
+     "ref_engine": 0.04,
+     "ref_set": 0.02,
+     "checks": 0.23
+    }
+   },
+   "vfs_checks": {
+    "poll": {
+     "yields": 628,
+     "prescan_hits": 4407,
+     "prescan_misses": 2,
+     "bg_ms": 932
+    },
+    "meta": {
+     "skipped": 8802,
+     "real": 6,
+     "checks": 4,
+     "mismatch": 0,
+     "no_tweaks": 4840
+    },
+    "dir": {
+     "hits": 4407,
+     "misses": 2,
+     "checks": 38,
+     "mismatch": 0
+    }
+   },
+   "resolver": {
+    "mode": "fast",
+    "calls": 75344,
+    "learned": 3,
+    "reuse": 75341,
+    "checked": 318,
+    "fast": 75023,
+    "fallback": 3,
+    "stale": 0,
+    "mismatch": 0,
+    "failed": 0,
+    "foreign": 0,
+    "disabled": 0,
+    "tid": 44544,
+    "ns": 44545600
+   },
+   "pixels": {
+    "mode": "fast",
+    "image": {
+     "calls": 1890,
+     "pixels": 495516176,
+     "compared": 30,
+     "fast": 1860,
+     "failed": 0,
+     "mismatch": 0,
+     "skip": 0,
+     "ns": 174593200
+    },
+    "line": {
+     "calls": 1127863,
+     "pixels": 184756099,
+     "compared": 2125,
+     "fast": 1125738,
+     "failed": 0,
+     "mismatch": 0,
+     "skip": 0,
+     "ns": 61151900
+    }
+   },
+   "records": {
+    "scan": {
+     "fast": 1,
+     "opened": 4262,
+     "used": 4195,
+     "checked": 67,
+     "errors": 0,
+     "compared": 17780,
+     "matches": 17780,
+     "records": 195011,
+     "named": 34144,
+     "sequence": "32be0fd05110d8d8",
+     "map": "b25e6e49f86cb43f"
+    },
+    "stats": {
+     "ok": 4262,
+     "absent": 0,
+     "stream": 0,
+     "size": 0,
+     "changed": 0,
+     "mapping": 0,
+     "parse": 0,
+     "layout": 0,
+     "zero": 4262,
+     "header": 0,
+     "other": 0,
+     "objects": 3218734,
+     "compressed": 126257,
+     "bytes": 168787911,
+     "index_us": 19714,
+     "apply_us": 16643,
+     "vanilla_us": 453254,
+     "elapsed_us": 497597
+    },
+    "background": {
+     "observed": 4290,
+     "indexed": 4290,
+     "skipped": 0,
+     "bytes": 975475013,
+     "cells": 195011,
+     "ms": 1831
+    },
+    "detail": {
+     "expected": 195011,
+     "old": 0,
+     "mismatch_old": 0,
+     "ids": 0,
+     "presence": 0,
+     "text": 0,
+     "extra": 0,
+     "fewer": 0,
+     "more": 0,
+     "lead": 0,
+     "shifted": 0
+    },
+    "results": [
+     9809,
+     1926,
+     134529,
+     2520,
+     27
+    ]
+   },
+   "ties": {
+    "cumulative": {
+     "fast": 1,
+     "ties": 762,
+     "fixed": 762,
+     "cycles": 0,
+     "fallback": 0,
+     "predicted": 2439162,
+     "executed": 18345,
+     "positions": 44314,
+     "audited": 346,
+     "mismatches": 0
+    },
+    "update_ms": [
+     10,
+     16
+    ],
+    "both_ms": 26,
+    "stages": [
+     {
+      "fast": 1,
+      "ties": 254,
+      "fixed": 254,
+      "cycles": 0,
+      "fallback": 0,
+      "predicted": 799338,
+      "executed": 3909,
+      "positions": 14591,
+      "audited": 102,
+      "mismatches": 0
+     },
+     {
+      "fast": 1,
+      "ties": 762,
+      "fixed": 762,
+      "cycles": 0,
+      "fallback": 0,
+      "predicted": 2439162,
+      "executed": 18345,
+      "positions": 44314,
+      "audited": 346,
+      "mismatches": 0
+     }
+    ]
+   },
+   "catalog": {
+    "mode": 2,
+    "fast": 1,
+    "summary": {
+     "done": 1,
+     "failed": 0,
+     "records": 247274,
+     "lists": 28258,
+     "prepared": 56510,
+     "names": 453284,
+     "missing": 0,
+     "skipped": 6,
+     "collect_us": 27972,
+     "build_us": 1941381,
+     "changed_mods": 5,
+     "events": 15,
+     "error": 0,
+     "unusable": 0
+    },
+    "groups": [
+     {
+      "phase": 1,
+      "layout": 0,
+      "requests": 2653,
+      "found": 2629,
+      "accepted": 2629,
+      "checked": 21,
+      "different": 0,
+      "entries": 6813,
+      "used": 2608,
+      "cached": 6778,
+      "changed": 0,
+      "live_us": 1420,
+      "copy_us": 2712
+     },
+     {
+      "phase": 1,
+      "layout": 1,
+      "requests": 1,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 1,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 1,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 2,
+      "layout": 0,
+      "requests": 46877,
+      "found": 45321,
+      "accepted": 45319,
+      "checked": 355,
+      "different": 0,
+      "entries": 249564,
+      "used": 44964,
+      "cached": 247939,
+      "changed": 0,
+      "live_us": 26453,
+      "copy_us": 117984
+     },
+     {
+      "phase": 2,
+      "layout": 1,
+      "requests": 10468,
+      "found": 8301,
+      "accepted": 8301,
+      "checked": 65,
+      "different": 0,
+      "entries": 22116,
+      "used": 8236,
+      "cached": 21852,
+      "changed": 0,
+      "live_us": 4369,
+      "copy_us": 12760
+     },
+     {
+      "phase": 2,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 2,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 0,
+      "requests": 2826,
+      "found": 2767,
+      "accepted": 2766,
+      "checked": 22,
+      "different": 0,
+      "entries": 7367,
+      "used": 2744,
+      "cached": 7319,
+      "changed": 1,
+      "live_us": 1070,
+      "copy_us": 2640
+     },
+     {
+      "phase": 3,
+      "layout": 1,
+      "requests": 10,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 2,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     },
+     {
+      "phase": 3,
+      "layout": 3,
+      "requests": 0,
+      "found": 0,
+      "accepted": 0,
+      "checked": 0,
+      "different": 0,
+      "entries": 0,
+      "used": 0,
+      "cached": 0,
+      "changed": 0,
+      "live_us": 0,
+      "copy_us": 0
+     }
+    ],
+    "totals": {
+     "requests": 62835,
+     "found": 59018,
+     "accepted": 59015,
+     "checked": 463,
+     "different": 0,
+     "entries": 285860,
+     "used": 58552,
+     "cached": 283888,
+     "changed": 1,
+     "live_us": 33312,
+     "copy_us": 136096
+    }
+   },
+   "late_projects": 0,
+   "queries": {
+    "fast": 1,
+    "keyword": {
+     "fast": 1,
+     "calls": 40341,
+     "checked": 631,
+     "used": 39710,
+     "errors": 0
+    },
+    "dependency": {
+     "fast": 1,
+     "calls": 25764,
+     "checked": 403,
+     "used": 25361,
+     "errors": 0
+    },
+    "regex": {
+     "fast": 1,
+     "calls": 367,
+     "checked": 6,
+     "used": 361,
+     "errors": 0
+    },
+    "stats": {
+     "capacity": 308308965,
+     "tried": 7120073,
+     "rebuild": 1,
+     "visits": 398524,
+     "memo": 170990
+    }
+   },
+   "wait": {
+    "pid": 32700,
+    "tid": 43920,
+    "fast": 1,
+    "guard": 1,
+    "calls": 28632,
+    "timeout": 28219,
+    "input": 413,
+    "errors": 0,
+    "cpu_us": 2828125,
+    "wall_us": 33307905
+   },
+   "ahead": {
+    "mode": 2,
+    "fast": 1,
+    "audit": 0,
+    "first": 0,
+    "second": 0,
+    "nodes": 159422,
+    "nodes2": 159422,
+    "flags": 0,
+    "arm": 39,
+    "task": 4450,
+    "verify": 44,
+    "total": 4163,
+    "failed": 6,
+    "entries": 78335,
+    "hashes": 30413,
+    "bytes": 1619139414,
+    "queries": 3999,
+    "hits": 3993,
+    "checks": 63,
+    "different": 0,
+    "used": 3930,
+    "records": 27995,
+    "compared": 386,
+    "gameerror": 0,
+    "gamechanges": 7,
+    "moderror": 0,
+    "modchanges": 2
+   },
+   "placement": {
+    "fast": 1,
+    "main": {
+     "pid": 32700,
+     "main": 43920,
+     "tid": 44544,
+     "fast": 1,
+     "first": 11,
+     "before": 65535,
+     "chosen": 2048,
+     "during": 2048,
+     "restored": 65535,
+     "err": 0,
+     "cpu": 11,
+     "last": 11,
+     "us": 6120116,
+     "cycles": 21450421650,
+     "second": 15,
+     "workerbefore": 65535,
+     "workertarget": 32768,
+     "duringworker": 32768,
+     "workererr": 0,
+     "loadercpu": 15,
+     "loadermask": 32768
+    },
+    "worker": {
+     "pid": 32700,
+     "main": 43920,
+     "tid": 44544,
+     "fast": 1,
+     "armed": 1,
+     "rank": 1,
+     "error": 0,
+     "started": 1,
+     "done": 1,
+     "timing": 1,
+     "before": 15,
+     "after": 15,
+     "prior": 1,
+     "choice": 15,
+     "preferred": 15,
+     "life": 30280422,
+     "wall": 30438117,
+     "kernel": 4265625,
+     "user": 21250000,
+     "cycles": 119976304980
+    }
+   },
+   "mapper": {
+    "mode": "LOAD",
+    "fast": 1,
+    "check_seconds": 0.655628100001195,
+    "audio": 34297,
+    "audited": 279,
+    "seen": 220622,
+    "files": 220622
+   },
+   "unified": {
+    "fast": 1
+   },
+   "metadata": {
+    "fast": 1,
+    "qt": "6.7.1",
+    "metadata": {
+     "count": 4842,
+     "missing": 0,
+     "digest": "38f6f990e01503442d64dcfb699f7d23b672493678ee7024b21a11091963b12f"
+    },
+    "duration": 2.634858,
+    "cleanup": 0.037988,
+    "lookups": 4788,
+    "ready": 0.263343,
+    "complete": true
+   },
+   "storage": {
+    "pid": 32700,
+    "mode": 2,
+    "claims": 665999,
+    "warm": 665870,
+    "checked": 5391,
+    "different": 0,
+    "stored": 660608,
+    "fallback": 2463,
+    "relative": 183365,
+    "busy": 0,
+    "fast": 1
+   },
+   "early": {
+    "pid": 32700,
+    "tid": 43920,
+    "fast": 1,
+    "ranked": 1,
+    "err": 0,
+    "start": 14,
+    "end": 14,
+    "choice": 14,
+    "before": 65535,
+    "during": 16384,
+    "restored": 65535,
+    "priority": 16,
+    "lastpriority": 16,
+    "stage": 1,
+    "init": 31404,
+    "us": 4076005,
+    "cycles": 18500082660,
+    "kernel": 1656250,
+    "user": 2312500
+   },
+   "patterns": {
+    "raw": {
+     "pid": 32700,
+     "tid": 44544,
+     "audit": 0,
+     "fast": 1,
+     "items": 93865,
+     "workers": 6,
+     "checked": 968,
+     "mismatch": 0,
+     "reused": 80124,
+     "native": 0,
+     "signature": 8685765760815674675,
+     "batch_us": 135235,
+     "compare_us": 6245,
+     "plan_us": 716332
+    },
+    "fast": 1,
+    "plan": 962,
+    "total": 2277,
+    "output": {
+     "errors": 9,
+     "details": "42979c61ff7d2d8e12b68fb5143cc2091596d130b997df85252152b09e53076a",
+     "stock": [
+      3824,
+      0,
+      12,
+      0,
+      40
+     ],
+     "uses": [
+      244853,
+      93865
+     ],
+     "planned": [
+      78739,
+      22751,
+      1074,
+      311
+     ],
+     "registered": [
+      119356,
+      3042,
+      3
+     ],
+     "models": [
+      30833,
+      0,
+      3042
+     ],
+     "lights": [
+      100
+     ],
+     "configs": [
+      105
+     ],
+     "faces": [
+      9291,
+      21186
+     ]
+    }
+   },
+   "training": {
+    "metrics": {
+     "pid": 32700,
+     "mode": 2,
+     "profile": 2,
+     "expanded": 2,
+     "learned": 2787,
+     "candidates": 5870,
+     "checked": 0,
+     "used": 5870,
+     "different": 0
+    },
+    "fast": 1,
+    "calls": 38916,
+    "skipped": 32165,
+    "data_us": 214947,
+    "global_us": 5442,
+    "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861"
+   },
+   "profiled": true
+  },
+  {
+   "label": "A2",
+   "variant": "A",
+   "seconds": {
+    "mo_to_game": 15.164,
+    "game_to_input": 29.151,
+    "input_to_data": 28.247,
+    "game_to_data": 57.398,
+    "data_to_menu": 64.83,
+    "game_to_menu": 122.228,
+    "mo_to_menu": 137.392,
+    "menu_to_loading_closed": 0.02,
+    "kid_lookup": 2.631,
+    "kid_distribution": 21.219,
+    "sky_total": 9.851834,
+    "sky_spell_in_total": 7.639109,
+    "oar_reported_sum": 11.651,
+    "pg_main_wait": 0.656,
+    "mo_before_root": 8.084,
+    "root_build": 1.561,
+    "mappings_to_game": 5.499,
+    "game_to_skse_fcl": 8.2561,
+    "skse_fcl_to_postpost": 3.654,
+    "postpost_to_d3d": 7.479,
+    "d3d_to_pbr": 6.354,
+    "pbr_to_init3d": 3.166,
+    "init3d_to_input": 0.242,
+    "d3d_to_input": 9.762,
+    "postpost_to_input": 17.241,
+    "postpost_to_data": 45.488,
+    "mo_to_loading_closed": 137.41228,
+    "source_lists_engine": 1.87,
+    "large_refs_engine": 0.87,
+    "mo_to_ready": 137.41228
+   },
+   "timestamps": {
+    "mo": "2026-12-13T10:29:27.488724+09:00",
+    "game": "2026-12-13T10:29:42.652905+09:00",
+    "skse_fcl": "2026-12-13T10:29:50.909000+09:00",
+    "input": "2026-12-13T10:30:11.804000+09:00",
+    "data": "2026-12-13T10:30:40.051000+09:00",
+    "kid_begin": "2026-12-13T10:31:02.751000+09:00",
+    "kid_end": "2026-12-13T10:31:26.602000+09:00",
+    "sky_end": "2026-12-13T10:31:41.383000+09:00",
+    "menu": "2026-12-13T10:31:44.881000+09:00",
+    "loading_closed": "2026-12-13T10:31:44.901000+09:00"
+   },
+   "common": {
+    "skse_count": 347,
+    "skse_order_sha": "4d99d07cd332bf0913d0439b082c8ea055520ebf336452afc458214a37ce463d",
+    "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+    "kid_rows": 5786,
+    "kid_ini": 356,
+    "load_accel_calls": {
+     "source_lists": 1432963,
+     "large_refs": 153343
+    }
+   },
+   "loaded": 347,
+   "usvfs": "0.5.7.2-pr99-alpha.9",
+   "modules": {
+    "AsyncShaderStartup": null,
+    "FasterSaveAndStartupLoading": null
+   },
+   "load_accel": {
+    "source_lists": {
+     "calls": 1432963,
+     "mismatches": 0,
+     "total_s": 1.97,
+     "engine_s": 1.87
+    },
+    "large_refs": {
+     "calls": 153343,
+     "mismatches": 0,
+     "total_s": 2.12,
+     "engine_s": 0.87
+    }
+   },
+   "kid": {
+    "sha256": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+    "order": {
+     "order_sha256": "baad9cbec06f437d74c0c140ef58cf0d666c515b370f79a84e67bcea1e559cb6",
+     "ordinal": {
+      "HighHeel": 1487,
+      "OCF_FeetTypeHeels_Boots": 1486
+     },
+     "totals": {
+      "OCF_FeetTypeHeels_Boots": "83/24607",
+      "HighHeel": "503/24607"
+     }
+    },
+    "removed_vs_first": [
+     [
+      "Armor",
+      "HighHeel",
+      "499/24607"
+     ]
+    ],
+    "added_vs_first": [
+     [
+      "Armor",
+      "HighHeel",
+      "503/24607"
+     ]
+    ]
+   },
+   "system_cpu": {
+    "pre_launch": {
+     "samples": 20,
+     "mean_busy": 10.9,
+     "saturated": 0
+    },
+    "mo_to_game": {
+     "samples": 30,
+     "mean_busy": 24.3,
+     "saturated": 0
+    },
+    "game_to_data": {
+     "samples": 114,
+     "mean_busy": 24.8,
+     "saturated": 0
+    },
+    "data_to_menu": {
+     "samples": 129,
+     "mean_busy": 30.6,
+     "saturated": 1
+    }
+   },
+   "menu": {
+    "controls": true,
+    "main": true,
+    "message_box": false,
+    "frame": 5448,
+    "poll": "2026-12-13T10:30:18.161000+09:00"
+   },
+   "copy": {
+    "staged": 350,
+    "bytes": 4487281273,
+    "screenshots": 288,
+    "in_stock_game": 288
+   }
+  }
+ ],
+ "groups": {
+  "stock": {
+   "mo_to_ready": {
+    "mean": 136.72569,
+    "median": 136.72569,
+    "min": 136.0391,
+    "max": 137.41228
+   },
+   "mo_to_menu": {
+    "mean": 136.7035,
+    "median": 136.7035,
+    "min": 136.015,
+    "max": 137.392
+   },
+   "mo_to_game": {
+    "mean": 15.051,
+    "median": 15.051,
+    "min": 14.938,
+    "max": 15.164
+   },
+   "game_to_input": {
+    "mean": 27.985500000000002,
+    "median": 27.985500000000002,
+    "min": 26.82,
+    "max": 29.151
+   },
+   "input_to_data": {
+    "mean": 27.991,
+    "median": 27.991,
+    "min": 27.735,
+    "max": 28.247
+   },
+   "data_to_menu": {
+    "mean": 65.676,
+    "median": 65.676,
+    "min": 64.83,
+    "max": 66.522
+   },
+   "game_to_menu": {
+    "mean": 121.6525,
+    "median": 121.6525,
+    "min": 121.077,
+    "max": 122.228
+   },
+   "mo_before_root": {
+    "mean": 8.0545,
+    "median": 8.0545,
+    "min": 8.025,
+    "max": 8.084
+   },
+   "root_build": {
+    "mean": 1.455,
+    "median": 1.455,
+    "min": 1.349,
+    "max": 1.561
+   },
+   "mappings_to_game": {
+    "mean": 5.524,
+    "median": 5.524,
+    "min": 5.499,
+    "max": 5.549
+   },
+   "skse_fcl_to_postpost": {
+    "mean": 3.2794999999999996,
+    "median": 3.2794999999999996,
+    "min": 2.905,
+    "max": 3.654
+   },
+   "postpost_to_d3d": {
+    "mean": 7.402,
+    "median": 7.402,
+    "min": 7.325,
+    "max": 7.479
+   },
+   "d3d_to_input": {
+    "mean": 9.035499999999999,
+    "median": 9.035499999999999,
+    "min": 8.309,
+    "max": 9.762
+   }
+  },
+  "first": {
+   "mo_to_ready": {
+    "mean": 55.83351,
+    "median": 55.83351,
+    "min": 55.83351,
+    "max": 55.83351
+   },
+   "mo_to_menu": {
+    "mean": 55.813,
+    "median": 55.813,
+    "min": 55.813,
+    "max": 55.813
+   },
+   "mo_to_game": {
+    "mean": 5.677,
+    "median": 5.677,
+    "min": 5.677,
+    "max": 5.677
+   },
+   "game_to_input": {
+    "mean": 16.353,
+    "median": 16.353,
+    "min": 16.353,
+    "max": 16.353
+   },
+   "input_to_data": {
+    "mean": 17.233,
+    "median": 17.233,
+    "min": 17.233,
+    "max": 17.233
+   },
+   "data_to_menu": {
+    "mean": 16.549,
+    "median": 16.549,
+    "min": 16.549,
+    "max": 16.549
+   },
+   "game_to_menu": {
+    "mean": 50.135,
+    "median": 50.135,
+    "min": 50.135,
+    "max": 50.135
+   },
+   "mo_before_root": {
+    "mean": 3.898,
+    "median": 3.898,
+    "min": 3.898,
+    "max": 3.898
+   },
+   "root_build": {
+    "mean": 0.542,
+    "median": 0.542,
+    "min": 0.542,
+    "max": 0.542
+   },
+   "mappings_to_game": {
+    "mean": 1.187,
+    "median": 1.187,
+    "min": 1.187,
+    "max": 1.187
+   },
+   "skse_fcl_to_postpost": {
+    "mean": 3.318,
+    "median": 3.318,
+    "min": 3.318,
+    "max": 3.318
+   },
+   "postpost_to_d3d": {
+    "mean": 4.329,
+    "median": 4.329,
+    "min": 4.329,
+    "max": 4.329
+   },
+   "d3d_to_input": {
+    "mean": 6.317,
+    "median": 6.317,
+    "min": 6.317,
+    "max": 6.317
+   }
+  },
+  "second": {
+   "mo_to_ready": {
+    "mean": 51.74113,
+    "median": 51.74113,
+    "min": 51.74113,
+    "max": 51.74113
+   },
+   "mo_to_menu": {
+    "mean": 51.721,
+    "median": 51.721,
+    "min": 51.721,
+    "max": 51.721
+   },
+   "mo_to_game": {
+    "mean": 5.444,
+    "median": 5.444,
+    "min": 5.444,
+    "max": 5.444
+   },
+   "game_to_input": {
+    "mean": 13.417,
+    "median": 13.417,
+    "min": 13.417,
+    "max": 13.417
+   },
+   "input_to_data": {
+    "mean": 17.167,
+    "median": 17.167,
+    "min": 17.167,
+    "max": 17.167
+   },
+   "data_to_menu": {
+    "mean": 15.693,
+    "median": 15.693,
+    "min": 15.693,
+    "max": 15.693
+   },
+   "game_to_menu": {
+    "mean": 46.277,
+    "median": 46.277,
+    "min": 46.277,
+    "max": 46.277
+   },
+   "mo_before_root": {
+    "mean": 3.685,
+    "median": 3.685,
+    "min": 3.685,
+    "max": 3.685
+   },
+   "root_build": {
+    "mean": 0.533,
+    "median": 0.533,
+    "min": 0.533,
+    "max": 0.533
+   },
+   "mappings_to_game": {
+    "mean": 1.176,
+    "median": 1.176,
+    "min": 1.176,
+    "max": 1.176
+   },
+   "skse_fcl_to_postpost": {
+    "mean": 3.152,
+    "median": 3.152,
+    "min": 3.152,
+    "max": 3.152
+   },
+   "postpost_to_d3d": {
+    "mean": 4.155,
+    "median": 4.155,
+    "min": 4.155,
+    "max": 4.155
+   },
+   "d3d_to_input": {
+    "mean": 3.875,
+    "median": 3.875,
+    "min": 3.875,
+    "max": 3.875
+   }
+  },
+  "warm": {
+   "mo_to_ready": {
+    "mean": 49.79485666666667,
+    "median": 50.09313,
+    "min": 49.04344,
+    "max": 50.248
+   },
+   "mo_to_menu": {
+    "mean": 49.774,
+    "median": 50.072,
+    "min": 49.024,
+    "max": 50.226
+   },
+   "mo_to_game": {
+    "mean": 5.488333333333333,
+    "median": 5.464,
+    "min": 5.452,
+    "max": 5.549
+   },
+   "game_to_input": {
+    "mean": 11.481666666666666,
+    "median": 11.572,
+    "min": 11.036,
+    "max": 11.837
+   },
+   "input_to_data": {
+    "mean": 17.137333333333334,
+    "median": 17.208,
+    "min": 16.857,
+    "max": 17.347
+   },
+   "data_to_menu": {
+    "mean": 15.666666666666666,
+    "median": 15.689,
+    "min": 15.582,
+    "max": 15.729
+   },
+   "game_to_menu": {
+    "mean": 44.285666666666664,
+    "median": 44.608,
+    "min": 43.475,
+    "max": 44.774
+   },
+   "mo_before_root": {
+    "mean": 3.693,
+    "median": 3.694,
+    "min": 3.689,
+    "max": 3.696
+   },
+   "root_build": {
+    "mean": 0.5273333333333333,
+    "median": 0.521,
+    "min": 0.516,
+    "max": 0.545
+   },
+   "mappings_to_game": {
+    "mean": 1.2176666666666667,
+    "median": 1.199,
+    "min": 1.197,
+    "max": 1.257
+   },
+   "skse_fcl_to_postpost": {
+    "mean": 2.9853333333333336,
+    "median": 2.978,
+    "min": 2.91,
+    "max": 3.068
+   },
+   "postpost_to_d3d": {
+    "mean": 2.525333333333333,
+    "median": 2.595,
+    "min": 2.375,
+    "max": 2.606
+   },
+   "d3d_to_input": {
+    "mean": 3.702,
+    "median": 3.749,
+    "min": 3.52,
+    "max": 3.837
+   }
+  },
+  "diagnostic": {
+   "mo_to_ready": {
+    "mean": 51.52951,
+    "median": 51.52951,
+    "min": 50.36109,
+    "max": 52.69793
+   },
+   "mo_to_menu": {
+    "mean": 51.5085,
+    "median": 51.5085,
+    "min": 50.339,
+    "max": 52.678
+   },
+   "mo_to_game": {
+    "mean": 5.6965,
+    "median": 5.6965,
+    "min": 5.638,
+    "max": 5.755
+   },
+   "game_to_input": {
+    "mean": 11.99,
+    "median": 11.99,
+    "min": 11.351,
+    "max": 12.629
+   },
+   "input_to_data": {
+    "mean": 17.555,
+    "median": 17.555,
+    "min": 17.485,
+    "max": 17.625
+   },
+   "data_to_menu": {
+    "mean": 16.267,
+    "median": 16.267,
+    "min": 15.865,
+    "max": 16.669
+   },
+   "game_to_menu": {
+    "mean": 45.812,
+    "median": 45.812,
+    "min": 44.701,
+    "max": 46.923
+   },
+   "mo_before_root": {
+    "mean": 3.8194999999999997,
+    "median": 3.8194999999999997,
+    "min": 3.767,
+    "max": 3.872
+   },
+   "root_build": {
+    "mean": 0.5465,
+    "median": 0.5465,
+    "min": 0.532,
+    "max": 0.561
+   },
+   "mappings_to_game": {
+    "mean": 1.2785,
+    "median": 1.2785,
+    "min": 1.271,
+    "max": 1.286
+   },
+   "skse_fcl_to_postpost": {
+    "mean": 3.202,
+    "median": 3.202,
+    "min": 2.821,
+    "max": 3.583
+   },
+   "postpost_to_d3d": {
+    "mean": 2.5540000000000003,
+    "median": 2.5540000000000003,
+    "min": 2.414,
+    "max": 2.694
+   },
+   "d3d_to_input": {
+    "mean": 3.908,
+    "median": 3.908,
+    "min": 3.814,
+    "max": 4.002
+   }
+  }
+ },
+ "reduction": {
+  "mo_to_ready": {
+   "seconds": 86.93083333333331,
+   "percent": 63.58046782088524
+  },
+  "mo_to_menu": {
+   "seconds": 86.92949999999999,
+   "percent": 63.589812989426015
+  },
+  "mo_to_game": {
+   "seconds": 9.562666666666667,
+   "percent": 63.53509179899453
+  },
+  "game_to_input": {
+   "seconds": 16.503833333333336,
+   "percent": 58.97280139119664
+  },
+  "input_to_data": {
+   "seconds": 10.853666666666665,
+   "percent": 38.77555881057006
+  },
+  "data_to_menu": {
+   "seconds": 50.00933333333334,
+   "percent": 76.14552246381224
+  },
+  "game_to_menu": {
+   "seconds": 77.36683333333335,
+   "percent": 63.59658316379305
+  },
+  "mo_before_root": {
+   "seconds": 4.361500000000001,
+   "percent": 54.14985411881558
+  },
+  "root_build": {
+   "seconds": 0.9276666666666668,
+   "percent": 63.757159221076755
+  },
+  "mappings_to_game": {
+   "seconds": 4.306333333333333,
+   "percent": 77.95679459328987
+  },
+  "skse_fcl_to_postpost": {
+   "seconds": 0.294166666666666,
+   "percent": 8.969863292168503
+  },
+  "postpost_to_d3d": {
+   "seconds": 4.876666666666667,
+   "percent": 65.88309465910115
+  },
+  "d3d_to_input": {
+   "seconds": 5.333499999999999,
+   "percent": 59.028277350451
+  }
+ },
+ "varying_counts": {
+  "HighHeel": [
+   "499/24607",
+   "503/24607",
+   "503/24607",
+   "503/24607",
+   "499/24607",
+   "499/24607",
+   "499/24607",
+   "503/24607",
+   "503/24607"
+  ]
+ },
+ "restoration": {
+  "held": 25,
+  "restored": {
+   "test_files_absent": 52,
+   "control": {
+    "modlist.txt": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+    "plugins.txt": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958",
+    "loadorder.txt": "A8562B37A25B6B341A194B8F0A43710515F1A3597CD460C1B9B3B385A8722BC2",
+    "archives.txt": "52B8DF91FB3E1F38D1EF2B6C9E93F86FECD8C4224A6F83D35671A4ACDA630EA6",
+    "skyrim.ini": "5246448D0A3569B4BD0D9ECD40F8E0C7AE8DC854F184763375249460AC64AA42",
+    "skyrimprefs.ini": "F6BC6A64C39581CA4E8FD71C3F697E8192A5FF396754C11D015637CEA2D293AC",
+    "skyrimcustom.ini": "A29A359BF7801D887AE997F267B04678BFF33436DC342E88C6A9AE9CDFF1EB1F",
+    "ModOrganizer.exe": "442B354A8F34754DA0048654C44D27F51628FEBA54CE46C3187CF58D6C43E622",
+    "SkyrimSE.exe": "C434208894F07F604B852F29B8EDC3A58C4DE63DE783373733E72B2B73F33BE9",
+    "data_grass_.cache": "BE52F89F706D1C1CE0FEC70705E8D4A9BA7C588BBE9C2770C57D696D7D07980C",
+    "data_interface_.cache": "1037F41670F43DDBC5D9621E96C84871A86288F43B1BF27DAE60EFF626460C96",
+    "data_meshes_.cache": "3F5E4E485D879E3B36C290E5DA983C994C74F69C2E46444B62A5904C7D74DD8C",
+    "data_music_.cache": "EAFA7530A0147ADABD3498AEEE42DC09C55B026B3DFE5F744142E08D6E5BFAE6",
+    "data_scripts_.cache": "FE36D9A030A1A997069B8A84DAE33375EFFD378A305746F40663632945B50BD3",
+    "data_sound_.cache": "24149CC19430FD263B5F93DDDAD6CB3D53168F71EFAB0B0805AD3FF8FFF9ED21",
+    "data_strings_.cache": "4C8C2E5210465CEFBED77B9BDE1556DB9B572D3D89807296E1619F0B36E34E0C",
+    "data_textures_.cache": "C3C1EFA2FCDFA905E3C5F6EEF8F032505A558DF92AD971C0ACA5B2E0A4885EFA",
+    "CRDW.dll": "1EAC84A1493D1BF460054078CF6F60385A189E326F94BEB0D1388E0E93F36803",
+    "CRDW.ini": "2C712D23EA5296376FDD5EE0A44052D0CB2960ECCC4C9CAE6855C16567F3AEE3",
+    "PGLite.dll": "51595D65A3853C30BEC3DACC7AA792F23ACE5BFDDA476CC801438FA888E1107D",
+    "PGLite_Variants.json": "DE1B1243746BBCABE223FBCA751187FC2D9A0F09EF7A48A6F6193B4B03ECA59D",
+    "classification.bin": "9AB5E96D36175B4747A5B7BA83288B7902FC4434563022FC002B9D60921C2D9B",
+    "DevBench.dll": "4C8DE5C10A481050CEB04BCB5E5F2F72536FD7CCDC7DFEE3DA596E7E6064A6E7"
+   },
+   "controls_verified": 23,
+   "rootbuilder": true,
+   "running": 0,
+   "lease_released": true,
+   "checked": "2026-12-13T10:32:09.9079532+09:00"
+  },
+  "images": 288,
+  "screenshot_bytes": 4328518727,
+  "run_counter_delta": 8,
+  "total_launches": 9
+ },
+ "plugins": {
+  "AsyncShaderStartup.ini": "7141D0A01FB76C411E7B8DDE484652B1603C2448F6F64B8DEF67B46373ADA820",
+  "AsyncShaderStartup.dll": "25F34394CD92454B740D7B1BE5AA3853399F8DDBBE2FE95B2204FF9E39A2A45A",
+  "FasterSaveAndStartupLoading.ini": "872870A2C2FAAC9A0184DDF24228BA031B7ECA0C4CDA2D6605FE669227ECB160",
+  "FasterSaveAndStartupLoading.dll": "57C0390ACAB4AC67811DD9E4678C4B25AEB66912BDCE56479FFF57EB69BCB767",
+  "CompassNavigationOverhaul.dll": "76EBF2A101F58C85F14E6183AAF196F00F56DE551E25C607FE7F9AE2C6D22034",
+  "OpenAnimationReplacer.dll": "A86A2AE0BF544AEA53E6D214B5C343D29E94A3FC69F127D2E0D3B9CA9E459ABB",
+  "SkyrimLoadTrace.dll": "3742F941F36DE363EA4EFED6AEA6B0E0D308E1AA038FDAB0787B1A0D34789486",
+  "SkyrimStartupShaders.dll": "25769B432AA43C488A87D3CD0C395B5A8ED1644A958738D2040B7CE4DBA151D8",
+  "po3_KeywordItemDistributor.dll": "6B471F958917395F626FD6349219A84A3F87FC27363026BE1705A5D1DEEBDF1B",
+  "LoadAccel.dll": "CC20EEE64CE6D9FD9DC55D00DE5A25CE0DFC0977E0076881C1CE63D2640942C5",
+  "SkyrimChildWalk.dll": "B0E6AC4F1CCB23B7F21BD7550266212B7142D36926CAFF5C655BDE95215EC462",
+  "SkyrimChildWalk.fast": "3B8B6CD3FF7A6BA810B2939BC3EEDD56FD49A2604F010FCDE37DFA908F519D1C",
+  "PGLite.dll": "B8A917E29A1747F282765EB958B5B31129CCD3387AFA7B213E020C2E504C2A74",
+  "ActiveStartup.dll": "B1EBE5B85940A8356C775E101F819E1B6B30681F75C6D0E3154B2B86C7116489",
+  "SkyrimStartupPlacement.dll": "C77B85B4F47780BEBE43E12181313CE4A0B0E40CBDDF75A53D6561D85E1C9483",
+  "SkyrimStartupBulk.dll": "0B99F4584E730CF756B02D75F7554318B2FB14506F12C7CAB543601B124D999C",
+  "SkyrimStartupWait.dll": "FEB7EB37BDE21E7EECF11DD3396E91DA0FF3E48EE3C92D2FB148DE8169AB8D5B",
+  "SkyrimStartupPixels.dll": "DB40346E67227EF39DE0178661F91E9B21F99D00801C40C06C035CC415E65034",
+  "SkyrimStartupForms.dll": "38BF82DC7146B9B81CCB7B3CE4955716BB7D4D14992867F3FE1BD1FAAFDD995F",
+  "SkyrimStartupForms.fast": "E2123DB89AF4ACFFE62BAF5478DF8490BF023024AD3E4CF6AC98AD07EC26B3EB",
+  "Modex.dll": "D163D329A3A96D1998A21DFEBB4BEBCE0721DE73ACED84C38B901A95AF163F06",
+  "ModexRecords.fast": "2A92174B1122E287EDB7FC24536CF716814DB2125EE83D00B7AF3A74900E5EAD",
+  "OARStartup.fastSort": "2A92174B1122E287EDB7FC24536CF716814DB2125EE83D00B7AF3A74900E5EAD",
+  "KID-Startup.queries": "2A92174B1122E287EDB7FC24536CF716814DB2125EE83D00B7AF3A74900E5EAD",
+  "SkyrimStartupWait.fast": "2A92174B1122E287EDB7FC24536CF716814DB2125EE83D00B7AF3A74900E5EAD"
+ },
+ "vfs": {
+  "usvfs_x64.dll": "54BDA2C44DF597A45DD40336E09C33A2EB9136D8AF7FEBB6D2C099C14E0F201A",
+  "usvfs_x86.dll": "BAC35E9B5D972AE77EC962F50371E854873E29784D717DF965C6B61F35B31C4E",
+  "usvfs_proxy_x64.exe": "E49D867D5FD5BCD019874803AB0AC9B65E0E1BA66FB2FDD5F7275FF3B615F79B",
+  "usvfs_proxy_x86.exe": "5C3B8D2D9807E4A5ED7F7F197635B97E201D49707C23DA50330E3C6291DA2A86"
+ },
+ "mapper": {
+  "script": "a25997ad66ff4e1e29c15d3ea38879daf75c224870efdeac0387e05afa402406",
+  "inventory": "4866244545a11b8667ba26aaf81607a04bf8354b729f1336723553afee527095"
+ },
+ "meta": {
+  "script": "6bf5137669af13008de54fefb961eadffbe8f37768510d258dc19a4b2a7b69ce",
+  "workers": 4,
+  "source": {
+   "files": 4788,
+   "bytes": 28809498,
+   "digest": "d956935444e4c8412bbff22c248952906db5569c14f89791758f06e679a996b8"
+  }
+ },
+ "package": {
+  "files": 37,
+  "archive": "SkyrimStartup-AE1170-Personal-76-CC12C4F5A9.zip",
+  "sha256": "CC12C4F5A9757DFC76575C872458687BAD446EB9DC9517E5AAB8A5882B22267B",
+  "addon_verified": true
+ },
+ "preparation": [
+  "B1",
+  "B2"
+ ],
+ "profiled": [
+  "B6",
+  "B7"
+ ],
+ "ordinary": [
+  "B3",
+  "B4",
+  "B5"
+ ]
+}

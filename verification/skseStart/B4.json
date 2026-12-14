@@ -1,0 +1,9640 @@
+{
+ "label": "B4",
+ "game_pid": 43608,
+ "mo_pid": 19796,
+ "cpu_ms": 250.0,
+ "reads": 2221,
+ "blocks": 218,
+ "phases": [
+  {
+   "name": "game_skse",
+   "observed_ms": 494.7602,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": false
+  },
+  {
+   "name": "skse_scan",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "scan_pre",
+   "observed_ms": 102.0253,
+   "min_ms": 97.464,
+   "max_ms": 596.7855,
+   "coalesced": false
+  },
+  {
+   "name": "pre_load",
+   "observed_ms": 273.1407,
+   "min_ms": 268.6035,
+   "max_ms": 277.702,
+   "coalesced": false
+  },
+  {
+   "name": "load_result",
+   "observed_ms": 3509.4985,
+   "min_ms": 3504.9947,
+   "max_ms": 3514.0357,
+   "coalesced": false
+  },
+  {
+   "name": "result_post",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "post_post2",
+   "observed_ms": 872.3103,
+   "min_ms": 867.2999,
+   "max_ms": 876.8141,
+   "coalesced": false
+  },
+  {
+   "name": "post2_done",
+   "observed_ms": 337.4713,
+   "min_ms": 332.9487,
+   "max_ms": 342.4817,
+   "coalesced": false
+  }
+ ],
+ "initialized_ms": 5589.206276,
+ "post": [
+  {
+   "name": "_SplashScreen.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "aaaa_TypeMode.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "AccuratePenetration.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "Acheron.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "ActiveStartup.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "ActorValueGenerator.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "AHZmoreHUDInventory.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "AHZmoreHUDPlugin.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "AlchemyPlus.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "AlphaBloodBlendingBug-Fix-NG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "AltTabFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "AnimationInjector.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "AnimationLedgeBlockNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "AsyncShaderStartup.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "AttackAnimationFlingFixNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "AutoPhysicsReset.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "AutoSneakBugFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "BakaWorldMapFOV.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "BakaWorldMapSpeed.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "BeamWalking.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5038,
+   "coalesced": true
+  },
+  {
+   "name": "BehaviorDataInjector.dll",
+   "observed_ms": 9.0122,
+   "min_ms": 4.6039,
+   "max_ms": 13.516,
+   "coalesced": false
+  },
+  {
+   "name": "BerserkerFrenzyInput.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4083,
+   "coalesced": true
+  },
+  {
+   "name": "BetterAltTab.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4083,
+   "coalesced": true
+  },
+  {
+   "name": "BetterGrabbing.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4083,
+   "coalesced": true
+  },
+  {
+   "name": "BetterThirdPersonSelection.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4083,
+   "coalesced": true
+  },
+  {
+   "name": "BlockCancelFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4083,
+   "coalesced": true
+  },
+  {
+   "name": "CalamityAffixes.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4083,
+   "coalesced": true
+  },
+  {
+   "name": "CameraShake.dll",
+   "observed_ms": 4.5395,
+   "min_ms": 0.0,
+   "max_ms": 8.9478,
+   "coalesced": false
+  },
+  {
+   "name": "CastingBar.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "cbp.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "CharacterSheet.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "ClassicSprintingRedone.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "ColdBreathNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "CombatMusicFixNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "CombatPathingRevolution.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "CommunityShaders.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "CompareEquipmentNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "CompassNavigationOverhaul.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "ComprehensiveAttackRatePatch.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "ConsiderateFollowers.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "ConsoleUtilSSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "ContainerDistributionFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "ContainerItemDistributor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "CoreImpactFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "CraftingCategories.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "CrashFixCompendium.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "CrashLogger.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "CrashTester.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "CRDW.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "CrosshairRefEventsFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "CustomSkills.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "CustomSkillsToolkit.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "DeathDropOverhaul.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "DeathIdleFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "DescriptionFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "destroy-orphan-hazards.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5521,
+   "coalesced": true
+  },
+  {
+   "name": "devbench.dll",
+   "observed_ms": 8.895,
+   "min_ms": 4.5393,
+   "max_ms": 13.4471,
+   "coalesced": false
+  },
+  {
+   "name": "DisabledReferenceIntegrityFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "DismemberingFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "DKAF.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "dmenu.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "DoroCollision.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "DragonbornsBestiary.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "DragonWar.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "DtryKeyUtil.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "DualWieldParryingNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicArmorVariants.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicBloodpoolFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicInventoryIconInjector.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicMagicModificationFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicPricing.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicStringDistributor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicTooltipsSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicTranslationFrameworkSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "DynDOLOD.DLL",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "EnchantmentArtExtender.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "EncounterZoneInformer.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "EnemiesRespectEncounterZones.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "EngineFixes.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "EquipEnchantmentFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "Experience.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "FactionRanks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "FasterCellLookup.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "FasterSaveAndStartupLoading.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "FasterShadows.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "FavoritesMenuEffectsDescription.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "FixToggleWalkRun.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "FlatMapMarkersSSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "FollowerEquipControl.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "FollowerScaling.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "FormListManipulator.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "FortifyAttributeRefillFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "Fuz Ro D'oh.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "GlowBeGoneSKSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "GrassCacheHelperNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "hdtsmp64.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "HitchHunter.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "HorsePoseCorrection.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "HorsePower.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "ImmersiveEquipmentDisplays.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "ImWalkinHere.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "Inertia.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "ingredient-priority-fix-ng.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "InventoryInjector.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "ItemStackingTweaks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "IWantWidgetsNative.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "JContainers64.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "Journeyman.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "LeveledListCrashPrevention.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "LexiconSKSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "LoadAccel.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "LoadingMenuOverhaul.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "LocalMapIcons.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "LocalMapUpgrade.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "LocationalEncounterZones.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "LockBashing.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "LockpickRevealBar.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "loki_DynamicAnimationCasting.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "Magelight.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "MapMarkerFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "MaxsuAIProcessFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "MaxsuCombatEscape.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "MaxsuDetectionMeter.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3557,
+   "coalesced": true
+  },
+  {
+   "name": "MaxsuPoise.dll",
+   "observed_ms": 4.6456,
+   "min_ms": 0.0,
+   "max_ms": 9.0013,
+   "coalesced": false
+  },
+  {
+   "name": "MCMHelper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6587,
+   "coalesced": true
+  },
+  {
+   "name": "ModelSwapper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6587,
+   "coalesced": true
+  },
+  {
+   "name": "ModernStaggerLock.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6587,
+   "coalesced": true
+  },
+  {
+   "name": "ModernWaitMenu.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6587,
+   "coalesced": true
+  },
+  {
+   "name": "Modex.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6587,
+   "coalesced": true
+  },
+  {
+   "name": "ModlistUpdateChecker.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6587,
+   "coalesced": true
+  },
+  {
+   "name": "MuFacialExpressionExtended.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6587,
+   "coalesced": true
+  },
+  {
+   "name": "MuImpactFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6587,
+   "coalesced": true
+  },
+  {
+   "name": "MuJointFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6587,
+   "coalesced": true
+  },
+  {
+   "name": "MultithreadedPhysicsNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6587,
+   "coalesced": true
+  },
+  {
+   "name": "MusicTypeDistributor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6587,
+   "coalesced": true
+  },
+  {
+   "name": "MuSkeletonEditor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6587,
+   "coalesced": true
+  },
+  {
+   "name": "NextGenDecapitations.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6587,
+   "coalesced": true
+  },
+  {
+   "name": "NoAutoEquipBehaviour.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6587,
+   "coalesced": true
+  },
+  {
+   "name": "NoCrimeTeleportRE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6587,
+   "coalesced": true
+  },
+  {
+   "name": "NoFurnitureCamera.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6587,
+   "coalesced": true
+  },
+  {
+   "name": "NPCsNamesDistributor.dll",
+   "observed_ms": 27.0237,
+   "min_ms": 22.497,
+   "max_ms": 31.6824,
+   "coalesced": false
+  },
+  {
+   "name": "NPCSoulGemRecharge.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "NPCSpellVariance.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "OBody.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "OpenAnimationReplacer-DetectionPlugin.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "OpenAnimationReplacer-IEDConditionExtensions.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "OpenAnimationReplacer-RaySense.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "OpenAnimationReplacer.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "OSLAroused.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "OverlayFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "OverlayFpsHelper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "oxygenMeter2.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "PapyrusCatchUp.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "PapyrusIniManipulator.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "PapyrusTweaks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "PapyrusUtilTFC.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "Paraglider.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "paragon-perks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "ParryAll.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "PayloadInterpreter.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "PerkEntryPointExtender.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "PersistentFavorites.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "PGLite.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "PickpocketCriminals.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "PlayerNameRandomizer.dll",
+   "observed_ms": 18.0238,
+   "min_ms": 13.5261,
+   "max_ms": 22.5505,
+   "coalesced": false
+  },
+  {
+   "name": "po3_AlchemyXPFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4977,
+   "coalesced": true
+  },
+  {
+   "name": "po3_AnimObjectSwapper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4977,
+   "coalesced": true
+  },
+  {
+   "name": "po3_BaseObjectSwapper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4977,
+   "coalesced": true
+  },
+  {
+   "name": "po3_CameraPersistenceFixes.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4977,
+   "coalesced": true
+  },
+  {
+   "name": "po3_ClassicParalysis.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4977,
+   "coalesced": true
+  },
+  {
+   "name": "po3_ConsolePlusPlus.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4977,
+   "coalesced": true
+  },
+  {
+   "name": "po3_CopyPasteInMenus.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4977,
+   "coalesced": true
+  },
+  {
+   "name": "po3_DualCastingFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4977,
+   "coalesced": true
+  },
+  {
+   "name": "po3_DynamicLocationPopups.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4977,
+   "coalesced": true
+  },
+  {
+   "name": "po3_EnhancedDeathCamera.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4977,
+   "coalesced": true
+  },
+  {
+   "name": "po3_EnhancedInvisibility.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4977,
+   "coalesced": true
+  },
+  {
+   "name": "po3_EnhancedReanimation.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4977,
+   "coalesced": true
+  },
+  {
+   "name": "po3_EssentialFavorites.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4977,
+   "coalesced": true
+  },
+  {
+   "name": "po3_FavoriteMiscItems.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4977,
+   "coalesced": true
+  },
+  {
+   "name": "po3_FloatingSubtitles.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4977,
+   "coalesced": true
+  },
+  {
+   "name": "po3_ItemEquipRestrictor.dll",
+   "observed_ms": 4.5005,
+   "min_ms": 0.0,
+   "max_ms": 8.9982,
+   "coalesced": false
+  },
+  {
+   "name": "po3_KeywordItemDistributor.dll",
+   "observed_ms": 180.1933,
+   "min_ms": 175.6321,
+   "max_ms": 184.7092,
+   "coalesced": false
+  },
+  {
+   "name": "po3_LightPlacer.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5612,
+   "coalesced": true
+  },
+  {
+   "name": "po3_LockVariations.dll",
+   "observed_ms": 444.6903,
+   "min_ms": 440.1578,
+   "max_ms": 449.2515,
+   "coalesced": false
+  },
+  {
+   "name": "po3_MagicSneakAttacks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5325,
+   "coalesced": true
+  },
+  {
+   "name": "po3_MenuZoom.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5325,
+   "coalesced": true
+  },
+  {
+   "name": "po3_NameThoseAshpiles.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5325,
+   "coalesced": true
+  },
+  {
+   "name": "po3_PapyrusExtender.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5325,
+   "coalesced": true
+  },
+  {
+   "name": "po3_PhotoMode.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5325,
+   "coalesced": true
+  },
+  {
+   "name": "po3_RegionalSaveNames.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5325,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SandboxWhenIdle.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5325,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SavageOffspring.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5325,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SaveUnbaker.dll",
+   "observed_ms": 4.5286,
+   "min_ms": 0.0,
+   "max_ms": 9.0611,
+   "coalesced": false
+  },
+  {
+   "name": "po3_SimpleActivateSKSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5423,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SimpleOffenceSuppression.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5423,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SlayableOffspring.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5423,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SpellPerkItemDistributor.dll",
+   "observed_ms": 156.4572,
+   "min_ms": 151.9131,
+   "max_ms": 160.9995,
+   "coalesced": false
+  },
+  {
+   "name": "po3_Tweaks.dll",
+   "observed_ms": 4.8143,
+   "min_ms": 0.0,
+   "max_ms": 9.3584,
+   "coalesced": false
+  },
+  {
+   "name": "Precision.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "PrismaUI.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "ProjectBroHesThere.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "ProjectGapClose.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "QuestJournalOverhaul.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "QuickItemTransfer.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "QuickLootIE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "race-compatibility-skse.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "race-compatibility.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "RaceSwapper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "ReadingIsBad.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "ReadItNow.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "Recipes.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "RememberLockpickAngle.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "RemoveAllItemsFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "RicochetFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "RoguesGallery.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "samrim.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "SanguineSymphony.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "SavingOnHorse.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "ScaleformTranslationPP.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "SCAR.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "ScrambledBugs.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "ScriptLatencyFixNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "SeamlessFastTravel.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "SexLabUtil.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "ShadowBoxing.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "ShowPlayerInMenus.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "ShowRaceMenu-NG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "SimpleDiving.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "SimpleDualSheath.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "SimpleIME.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "skee64.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "SKEEcosaveLoadCrashFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "SkeeHeadPartLookupFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "SkeletonAutoPatch.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "skse-auto-heels.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "SKSE_ISL.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "SkyParkourNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "SkyPatcher.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "SkyPrompt.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "skyrim-freeze-fix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimChildWalk.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8305,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimDiag.dll",
+   "observed_ms": 4.9863,
+   "min_ms": 0.0,
+   "max_ms": 9.8168,
+   "coalesced": false
+  },
+  {
+   "name": "SkyrimLoadTrace.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimPartySheet.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimPoE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimStartupBulk.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimStartupForms.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimStartupPixels.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimStartupPlacement.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimStartupShaders.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimStartupWait.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimUncapper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimUpscaler.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SmartNPCTargetSelector.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SmartTalk.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SmoothArrowTrails.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SmoothCam.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SoundRecordDistributor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SpellAbsorptionRework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SprintCancelsSneak.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SPSControls.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SSEDisplayTweaks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "StancesNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "StatusIndicatorFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "STB_NSLIC.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "StepUpOntoSKSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "StormLightning.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "StreamlinedInteractions.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "StuckUnderwater.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SurvivalControlPanel.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SurvivalModeImproved.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "SwiftPotion-NG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "tesfankeepup.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "TextureDownscaler.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "TheNewGentleman.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "TISC.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "TK_Dodge_RE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "TrueDirectionalMovement.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "TrueHUD.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "TulliusNovelist.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "TulliusNovelistAutoTest.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "TulliusWidgets.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "TweenMenuOverhaul.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "UAPNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "UAPNGPotionSafety.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "UND.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "UnpoisonedBlocking.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "UnsearchedCorpsesIndicator.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "wheeler.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "WhichKey-NG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "ZladeAndBlunt.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "zzzz_TypeMode.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  }
+ ],
+ "post2": [
+  {
+   "name": "_SplashScreen.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "aaaa_TypeMode.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "AccuratePenetration.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "Acheron.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "ActiveStartup.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "ActorValueGenerator.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "AHZmoreHUDInventory.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "AHZmoreHUDPlugin.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "AlchemyPlus.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "AlphaBloodBlendingBug-Fix-NG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "AltTabFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "AnimationInjector.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "AnimationLedgeBlockNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 5.0104,
+   "coalesced": true
+  },
+  {
+   "name": "AsyncShaderStartup.dll",
+   "observed_ms": 4.5093,
+   "min_ms": 0.0,
+   "max_ms": 9.5197,
+   "coalesced": false
+  },
+  {
+   "name": "AttackAnimationFlingFixNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "AutoPhysicsReset.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "AutoSneakBugFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "BakaWorldMapFOV.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "BakaWorldMapSpeed.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "BeamWalking.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "BehaviorDataInjector.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "BerserkerFrenzyInput.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "BetterAltTab.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "BetterGrabbing.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "BetterThirdPersonSelection.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "BlockCancelFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "CalamityAffixes.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "CameraShake.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "CastingBar.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "cbp.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "CharacterSheet.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "ClassicSprintingRedone.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "ColdBreathNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "CombatMusicFixNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "CombatPathingRevolution.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "CommunityShaders.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "CompareEquipmentNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "CompassNavigationOverhaul.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "ComprehensiveAttackRatePatch.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "ConsiderateFollowers.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "ConsoleUtilSSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "ContainerDistributionFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "ContainerItemDistributor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "CoreImpactFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "CraftingCategories.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "CrashFixCompendium.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "CrashLogger.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "CrashTester.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "CRDW.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "CrosshairRefEventsFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "CustomSkills.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "CustomSkillsToolkit.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "DeathDropOverhaul.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "DeathIdleFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "DescriptionFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "destroy-orphan-hazards.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "devbench.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "DisabledReferenceIntegrityFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "DismemberingFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "DKAF.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "dmenu.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "DoroCollision.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "DragonbornsBestiary.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "DragonWar.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "DtryKeyUtil.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "DualWieldParryingNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicArmorVariants.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicBloodpoolFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicInventoryIconInjector.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicMagicModificationFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicPricing.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5217,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicStringDistributor.dll",
+   "observed_ms": 148.7414,
+   "min_ms": 144.2557,
+   "max_ms": 153.2631,
+   "coalesced": false
+  },
+  {
+   "name": "DynamicTooltipsSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4857,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicTranslationFrameworkSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4857,
+   "coalesced": true
+  },
+  {
+   "name": "DynDOLOD.DLL",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4857,
+   "coalesced": true
+  },
+  {
+   "name": "EnchantmentArtExtender.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4857,
+   "coalesced": true
+  },
+  {
+   "name": "EncounterZoneInformer.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4857,
+   "coalesced": true
+  },
+  {
+   "name": "EnemiesRespectEncounterZones.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4857,
+   "coalesced": true
+  },
+  {
+   "name": "EngineFixes.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4857,
+   "coalesced": true
+  },
+  {
+   "name": "EquipEnchantmentFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4857,
+   "coalesced": true
+  },
+  {
+   "name": "Experience.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4857,
+   "coalesced": true
+  },
+  {
+   "name": "FactionRanks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4857,
+   "coalesced": true
+  },
+  {
+   "name": "FasterCellLookup.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4857,
+   "coalesced": true
+  },
+  {
+   "name": "FasterSaveAndStartupLoading.dll",
+   "observed_ms": 116.3196,
+   "min_ms": 111.799,
+   "max_ms": 120.8053,
+   "coalesced": false
+  },
+  {
+   "name": "FasterShadows.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5206,
+   "coalesced": true
+  },
+  {
+   "name": "FavoritesMenuEffectsDescription.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5206,
+   "coalesced": true
+  },
+  {
+   "name": "FixToggleWalkRun.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5206,
+   "coalesced": true
+  },
+  {
+   "name": "FlatMapMarkersSSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5206,
+   "coalesced": true
+  },
+  {
+   "name": "FollowerEquipControl.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5206,
+   "coalesced": true
+  },
+  {
+   "name": "FollowerScaling.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5206,
+   "coalesced": true
+  },
+  {
+   "name": "FormListManipulator.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5206,
+   "coalesced": true
+  },
+  {
+   "name": "FortifyAttributeRefillFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5206,
+   "coalesced": true
+  },
+  {
+   "name": "Fuz Ro D'oh.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5206,
+   "coalesced": true
+  },
+  {
+   "name": "GlowBeGoneSKSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5206,
+   "coalesced": true
+  },
+  {
+   "name": "GrassCacheHelperNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5206,
+   "coalesced": true
+  },
+  {
+   "name": "hdtsmp64.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5206,
+   "coalesced": true
+  },
+  {
+   "name": "HitchHunter.dll",
+   "observed_ms": 4.5348,
+   "min_ms": 0.0,
+   "max_ms": 9.0554,
+   "coalesced": false
+  },
+  {
+   "name": "HorsePoseCorrection.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "HorsePower.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "ImmersiveEquipmentDisplays.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "ImWalkinHere.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "Inertia.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "ingredient-priority-fix-ng.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "InventoryInjector.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "ItemStackingTweaks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "IWantWidgetsNative.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "JContainers64.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimPoE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "CoreImpactFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "DeathDropOverhaul.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "DescriptionFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "devbench.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "DismemberingFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "Inertia.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "Modex.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "MuFacialExpressionExtended.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "NextGenDecapitations.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "OBody.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "skee64.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "SmoothCam.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "Journeyman.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "LeveledListCrashPrevention.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "LexiconSKSE.dll",
+   "observed_ms": 14.008,
+   "min_ms": 9.4634,
+   "max_ms": 18.5554,
+   "coalesced": false
+  },
+  {
+   "name": "LoadAccel.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "LoadingMenuOverhaul.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "LocalMapIcons.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "LocalMapUpgrade.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "LocationalEncounterZones.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "LockBashing.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "LockpickRevealBar.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "loki_DynamicAnimationCasting.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "Magelight.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "MapMarkerFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "MaxsuAIProcessFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "MaxsuCombatEscape.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "MaxsuDetectionMeter.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "MaxsuPoise.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "MCMHelper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "ModelSwapper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "ModernStaggerLock.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "ModernWaitMenu.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "Modex.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "ModlistUpdateChecker.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "MuFacialExpressionExtended.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "MuImpactFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "MuJointFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "MultithreadedPhysicsNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "MusicTypeDistributor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "MuSkeletonEditor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "NextGenDecapitations.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "NoAutoEquipBehaviour.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "NoCrimeTeleportRE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "NoFurnitureCamera.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "NPCsNamesDistributor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "NPCSoulGemRecharge.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "NPCSpellVariance.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "OBody.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "OpenAnimationReplacer-DetectionPlugin.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "OpenAnimationReplacer-IEDConditionExtensions.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "OpenAnimationReplacer-RaySense.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "OpenAnimationReplacer.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "OSLAroused.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5446,
+   "coalesced": true
+  },
+  {
+   "name": "OverlayFix.dll",
+   "observed_ms": 4.8502,
+   "min_ms": 0.0,
+   "max_ms": 9.3948,
+   "coalesced": false
+  },
+  {
+   "name": "OverlayFpsHelper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "oxygenMeter2.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "PapyrusCatchUp.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "PapyrusIniManipulator.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "PapyrusTweaks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "PapyrusUtilTFC.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "Paraglider.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "paragon-perks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "ParryAll.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "PayloadInterpreter.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "PerkEntryPointExtender.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "PersistentFavorites.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "PGLite.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "PickpocketCriminals.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "PlayerNameRandomizer.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_AlchemyXPFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_AnimObjectSwapper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_BaseObjectSwapper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_CameraPersistenceFixes.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_ClassicParalysis.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_ConsolePlusPlus.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_CopyPasteInMenus.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_DualCastingFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_DynamicLocationPopups.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_EnhancedDeathCamera.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_EnhancedInvisibility.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_EnhancedReanimation.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_EssentialFavorites.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_FavoriteMiscItems.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_FloatingSubtitles.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_ItemEquipRestrictor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_KeywordItemDistributor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_LightPlacer.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_LockVariations.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_MagicSneakAttacks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_MenuZoom.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_NameThoseAshpiles.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_PapyrusExtender.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_PhotoMode.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_RegionalSaveNames.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SandboxWhenIdle.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SavageOffspring.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SaveUnbaker.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SimpleActivateSKSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SimpleOffenceSuppression.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SlayableOffspring.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SpellPerkItemDistributor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "po3_Tweaks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "Precision.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "PrismaUI.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "ProjectBroHesThere.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "ProjectGapClose.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "QuestJournalOverhaul.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "QuickItemTransfer.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "QuickLootIE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "race-compatibility-skse.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "race-compatibility.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "RaceSwapper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "ReadingIsBad.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "ReadItNow.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "Recipes.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "RememberLockpickAngle.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "RemoveAllItemsFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "RicochetFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "RoguesGallery.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "samrim.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "SanguineSymphony.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "SavingOnHorse.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "ScaleformTranslationPP.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "SCAR.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "ScrambledBugs.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "ScriptLatencyFixNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "SeamlessFastTravel.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "SexLabUtil.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "ShadowBoxing.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "ShowPlayerInMenus.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "ShowRaceMenu-NG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "SimpleDiving.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "SimpleDualSheath.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "SimpleIME.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "skee64.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "SKEEcosaveLoadCrashFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "SkeeHeadPartLookupFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "SkeletonAutoPatch.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "skse-auto-heels.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "SKSE_ISL.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "SkyParkourNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "SkyPatcher.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "SkyPrompt.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "skyrim-freeze-fix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimChildWalk.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimDiag.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.8621,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimLoadTrace.dll",
+   "observed_ms": 4.5352,
+   "min_ms": 0.0,
+   "max_ms": 9.3973,
+   "coalesced": false
+  },
+  {
+   "name": "SkyrimPartySheet.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimPoE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimStartupBulk.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimStartupForms.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimStartupPixels.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimStartupPlacement.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5474,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimStartupShaders.dll",
+   "observed_ms": 39.9728,
+   "min_ms": 35.4502,
+   "max_ms": 44.5202,
+   "coalesced": false
+  },
+  {
+   "name": "SkyrimStartupWait.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimUncapper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimUpscaler.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "SmartNPCTargetSelector.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "SmartTalk.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "SmoothArrowTrails.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "SmoothCam.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "SoundRecordDistributor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "SpellAbsorptionRework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "SprintCancelsSneak.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "SPSControls.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "SSEDisplayTweaks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "StancesNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "StatusIndicatorFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "STB_NSLIC.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "StepUpOntoSKSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "StormLightning.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "StreamlinedInteractions.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "StuckUnderwater.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "SurvivalControlPanel.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "SurvivalModeImproved.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "SwiftPotion-NG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "tesfankeepup.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "TextureDownscaler.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "TheNewGentleman.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "TISC.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "TK_Dodge_RE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "TrueDirectionalMovement.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "TrueHUD.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "TulliusNovelist.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "TulliusNovelistAutoTest.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "TulliusWidgets.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "TweenMenuOverhaul.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "UAPNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "UAPNGPotionSafety.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "UND.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "UnpoisonedBlocking.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "UnsearchedCorpsesIndicator.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "wheeler.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "WhichKey-NG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "ZladeAndBlunt.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  },
+  {
+   "name": "zzzz_TypeMode.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5226,
+   "coalesced": true
+  }
+ ],
+ "checks": [
+  {
+   "name": "!!!!!!!##$Save&LoadAcceleratorForSKSECosaves.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "_SplashScreen.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "aaaa_TypeMode.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "AccuratePenetration.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "Acheron.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "ActiveStartup.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "ActorLimitFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "ActorValueGenerator.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "AHZmoreHUDInventory.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "AHZmoreHUDPlugin.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "AlchemyPlus.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "AliasLockDeadlockFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "AlphaBloodBlendingBug-Fix-NG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "AlternateConversationCamera.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "AltTabFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "ANDR_PapyrusFunctions.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "AnimatedStaticReload.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "AnimationInjector.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "AnimationLedgeBlockNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 494.7602,
+   "coalesced": true
+  },
+  {
+   "name": "AnimationMotionRevolution.dll",
+   "observed_ms": 4.5011,
+   "min_ms": 0.0,
+   "max_ms": 499.2613,
+   "coalesced": false
+  },
+  {
+   "name": "AnimationQueueFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5433,
+   "coalesced": true
+  },
+  {
+   "name": "AsyncShaderStartup.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5433,
+   "coalesced": true
+  },
+  {
+   "name": "AttackAnimationFlingFixNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5433,
+   "coalesced": true
+  },
+  {
+   "name": "AuroraFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5433,
+   "coalesced": true
+  },
+  {
+   "name": "AutomaticPatcher.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5433,
+   "coalesced": true
+  },
+  {
+   "name": "AutoPhysicsReset.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5433,
+   "coalesced": true
+  },
+  {
+   "name": "AutoSneakBugFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5433,
+   "coalesced": true
+  },
+  {
+   "name": "BakaWorldMapFOV.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5433,
+   "coalesced": true
+  },
+  {
+   "name": "BakaWorldMapSpeed.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5433,
+   "coalesced": true
+  },
+  {
+   "name": "BarterLimitFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5433,
+   "coalesced": true
+  },
+  {
+   "name": "BeamWalking.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5433,
+   "coalesced": true
+  },
+  {
+   "name": "BehaviorDataInjector.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5433,
+   "coalesced": true
+  },
+  {
+   "name": "BerserkerFrenzyInput.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5433,
+   "coalesced": true
+  },
+  {
+   "name": "BetterAltTab.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5433,
+   "coalesced": true
+  },
+  {
+   "name": "BetterCarriageDestinations.dll",
+   "observed_ms": 4.4722,
+   "min_ms": 0.0,
+   "max_ms": 9.0155,
+   "coalesced": false
+  },
+  {
+   "name": "BetterGrabbing.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4903,
+   "coalesced": true
+  },
+  {
+   "name": "BetterJumpingSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4903,
+   "coalesced": true
+  },
+  {
+   "name": "BetterThirdPersonSelection.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4903,
+   "coalesced": true
+  },
+  {
+   "name": "BlockCancelFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4903,
+   "coalesced": true
+  },
+  {
+   "name": "BoundWeaponFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4903,
+   "coalesced": true
+  },
+  {
+   "name": "BugFixesSSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4903,
+   "coalesced": true
+  },
+  {
+   "name": "CalamityAffixes.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4903,
+   "coalesced": true
+  },
+  {
+   "name": "CameraShake.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4903,
+   "coalesced": true
+  },
+  {
+   "name": "CastingBar.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4903,
+   "coalesced": true
+  },
+  {
+   "name": "cbp.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4903,
+   "coalesced": true
+  },
+  {
+   "name": "CCExtender.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4903,
+   "coalesced": true
+  },
+  {
+   "name": "CharacterSheet.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4903,
+   "coalesced": true
+  },
+  {
+   "name": "ClassicSprintingRedone.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4903,
+   "coalesced": true
+  },
+  {
+   "name": "ColdBreathNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4903,
+   "coalesced": true
+  },
+  {
+   "name": "CombatMusicFixNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4903,
+   "coalesced": true
+  },
+  {
+   "name": "CombatPathingRevolution.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4903,
+   "coalesced": true
+  },
+  {
+   "name": "CommunityShaders.dll",
+   "observed_ms": 4.4966,
+   "min_ms": 0.0,
+   "max_ms": 8.9869,
+   "coalesced": false
+  },
+  {
+   "name": "CompareEquipmentNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.509,
+   "coalesced": true
+  },
+  {
+   "name": "CompassNavigationOverhaul.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.509,
+   "coalesced": true
+  },
+  {
+   "name": "ComprehensiveAttackRatePatch.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.509,
+   "coalesced": true
+  },
+  {
+   "name": "ConsiderateFollowers.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.509,
+   "coalesced": true
+  },
+  {
+   "name": "ConsoleUtilSSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.509,
+   "coalesced": true
+  },
+  {
+   "name": "ContainerDistributionFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.509,
+   "coalesced": true
+  },
+  {
+   "name": "ContainerItemDistributor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.509,
+   "coalesced": true
+  },
+  {
+   "name": "CoreImpactFramework.dll",
+   "observed_ms": 4.5132,
+   "min_ms": 0.0,
+   "max_ms": 9.0222,
+   "coalesced": false
+  },
+  {
+   "name": "CraftingCategories.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "CrashFixCompendium.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "CrashLogger.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "CrashTester.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "CRDW.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "CrosshairRefEventsFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "CustomSkills.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "CustomSkillsToolkit.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "CustomWindow.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "DeathDropOverhaul.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "DeathIdleFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "DescriptionFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "destroy-orphan-hazards.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "devbench.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "DialogueMovementEnabler.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "DisabledReferenceIntegrityFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "diskCacheEnabler.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "DismemberingFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "DKAF.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "dmenu.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.529,
+   "coalesced": true
+  },
+  {
+   "name": "DoroCollision.dll",
+   "observed_ms": 4.4964,
+   "min_ms": 0.0,
+   "max_ms": 9.0254,
+   "coalesced": false
+  },
+  {
+   "name": "DPIScalingFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5197,
+   "coalesced": true
+  },
+  {
+   "name": "DragonbornsBestiary.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5197,
+   "coalesced": true
+  },
+  {
+   "name": "DragonWar.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5197,
+   "coalesced": true
+  },
+  {
+   "name": "DtryKeyUtil.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5197,
+   "coalesced": true
+  },
+  {
+   "name": "DualWieldParryingNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5197,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicArmorVariants.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5197,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicBloodpoolFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5197,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicInventoryIconInjector.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5197,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicMagicModificationFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5197,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicPricing.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5197,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicStringDistributor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5197,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicTooltipsSE.dll",
+   "observed_ms": 4.5143,
+   "min_ms": 0.0,
+   "max_ms": 9.034,
+   "coalesced": false
+  },
+  {
+   "name": "DynamicTranslationFrameworkSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "DynDOLOD.DLL",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "EnchantableSpecialItemFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "EnchantmentArtExtender.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "EncounterZoneInformer.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "EnemiesRespectEncounterZones.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "EngineFixes.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "EquipEnchantmentFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "Experience.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "FaceGenFixes.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "FactionRanks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "FastDecompressSkyrim.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "FasterCellLookup.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "FasterSaveAndStartupLoading.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "FasterShadows.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "FavoritesMenuEffectsDescription.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "FGHighVaAnchor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "FirstPersonScaleFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "FixNotesForSkyUI.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "FixToggleWalkRun.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "FlatMapMarkersSSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5255,
+   "coalesced": true
+  },
+  {
+   "name": "FollowerEquipControl.dll",
+   "observed_ms": 4.5491,
+   "min_ms": 0.0,
+   "max_ms": 9.0746,
+   "coalesced": false
+  },
+  {
+   "name": "FollowerScaling.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5692,
+   "coalesced": true
+  },
+  {
+   "name": "FormListManipulator.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5692,
+   "coalesced": true
+  },
+  {
+   "name": "FortifyAttributeRefillFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5692,
+   "coalesced": true
+  },
+  {
+   "name": "FreshInk.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5692,
+   "coalesced": true
+  },
+  {
+   "name": "Fuz Ro D'oh.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5692,
+   "coalesced": true
+  },
+  {
+   "name": "GCBugFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5692,
+   "coalesced": true
+  },
+  {
+   "name": "GlowBeGoneSKSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5692,
+   "coalesced": true
+  },
+  {
+   "name": "GrassCacheHelperNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5692,
+   "coalesced": true
+  },
+  {
+   "name": "HairColourSync.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5692,
+   "coalesced": true
+  },
+  {
+   "name": "haseffect.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5692,
+   "coalesced": true
+  },
+  {
+   "name": "HDLocalMap.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5692,
+   "coalesced": true
+  },
+  {
+   "name": "hdtsmp64.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5692,
+   "coalesced": true
+  },
+  {
+   "name": "HitchHunter.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5692,
+   "coalesced": true
+  },
+  {
+   "name": "HorsePoseCorrection.dll",
+   "observed_ms": 4.5139,
+   "min_ms": 0.0,
+   "max_ms": 9.0831,
+   "coalesced": false
+  },
+  {
+   "name": "HorsePower.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.524,
+   "coalesced": true
+  },
+  {
+   "name": "ImmersiveEquipmentDisplays.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.524,
+   "coalesced": true
+  },
+  {
+   "name": "ImprovementNamesCustomizedSSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.524,
+   "coalesced": true
+  },
+  {
+   "name": "ImWalkinHere.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.524,
+   "coalesced": true
+  },
+  {
+   "name": "Inertia.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.524,
+   "coalesced": true
+  },
+  {
+   "name": "InfinityUI.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.524,
+   "coalesced": true
+  },
+  {
+   "name": "ingredient-priority-fix-ng.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.524,
+   "coalesced": true
+  },
+  {
+   "name": "inventory_injector_known_spells_skse.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.524,
+   "coalesced": true
+  },
+  {
+   "name": "InventoryInjector.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.524,
+   "coalesced": true
+  },
+  {
+   "name": "invisible-runes-fix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.524,
+   "coalesced": true
+  },
+  {
+   "name": "ItemStackingTweaks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.524,
+   "coalesced": true
+  },
+  {
+   "name": "IWantWidgetsNative.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.524,
+   "coalesced": true
+  },
+  {
+   "name": "JContainers64.dll",
+   "observed_ms": 4.5455,
+   "min_ms": 0.0,
+   "max_ms": 9.0695,
+   "coalesced": false
+  },
+  {
+   "name": "Journeyman.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5582,
+   "coalesced": true
+  },
+  {
+   "name": "large_sector_fix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5582,
+   "coalesced": true
+  },
+  {
+   "name": "LeveledListCrashPrevention.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5582,
+   "coalesced": true
+  },
+  {
+   "name": "LexiconSKSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5582,
+   "coalesced": true
+  },
+  {
+   "name": "LoadAccel.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5582,
+   "coalesced": true
+  },
+  {
+   "name": "LoadingMenuOverhaul.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5582,
+   "coalesced": true
+  },
+  {
+   "name": "LocalMapIcons.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5582,
+   "coalesced": true
+  },
+  {
+   "name": "LocalMapUpgrade.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5582,
+   "coalesced": true
+  },
+  {
+   "name": "LocationalEncounterZones.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5582,
+   "coalesced": true
+  },
+  {
+   "name": "LockBashing.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5582,
+   "coalesced": true
+  },
+  {
+   "name": "LockpickRevealBar.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5582,
+   "coalesced": true
+  },
+  {
+   "name": "loki_DynamicAnimationCasting.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5582,
+   "coalesced": true
+  },
+  {
+   "name": "Magelight.dll",
+   "observed_ms": 4.0717,
+   "min_ms": 0.0,
+   "max_ms": 8.6299,
+   "coalesced": false
+  },
+  {
+   "name": "MagicUtil.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.0855,
+   "coalesced": true
+  },
+  {
+   "name": "MapMarkerFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.0855,
+   "coalesced": true
+  },
+  {
+   "name": "MaxsuAIProcessFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.0855,
+   "coalesced": true
+  },
+  {
+   "name": "MaxsuCombatEscape.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.0855,
+   "coalesced": true
+  },
+  {
+   "name": "MaxsuDetectionMeter.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.0855,
+   "coalesced": true
+  },
+  {
+   "name": "MaxsuIFrame.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.0855,
+   "coalesced": true
+  },
+  {
+   "name": "MaxsuPoise.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.0855,
+   "coalesced": true
+  },
+  {
+   "name": "MCMHelper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.0855,
+   "coalesced": true
+  },
+  {
+   "name": "MCO.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.0855,
+   "coalesced": true
+  },
+  {
+   "name": "MediaKeysFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.0855,
+   "coalesced": true
+  },
+  {
+   "name": "mfgfix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.0855,
+   "coalesced": true
+  },
+  {
+   "name": "ModelSwapper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.0855,
+   "coalesced": true
+  },
+  {
+   "name": "ModernStaggerLock.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.0855,
+   "coalesced": true
+  },
+  {
+   "name": "ModernWaitMenu.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.0855,
+   "coalesced": true
+  },
+  {
+   "name": "Modex.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.0855,
+   "coalesced": true
+  },
+  {
+   "name": "ModlistUpdateChecker.dll",
+   "observed_ms": 4.213,
+   "min_ms": 0.0,
+   "max_ms": 8.2985,
+   "coalesced": false
+  },
+  {
+   "name": "MoreInformativeConsole.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2251,
+   "coalesced": true
+  },
+  {
+   "name": "MRCrashFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2251,
+   "coalesced": true
+  },
+  {
+   "name": "msdia140.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2251,
+   "coalesced": true
+  },
+  {
+   "name": "MuFacialExpressionExtended.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2251,
+   "coalesced": true
+  },
+  {
+   "name": "MuImpactFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2251,
+   "coalesced": true
+  },
+  {
+   "name": "MuJointFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2251,
+   "coalesced": true
+  },
+  {
+   "name": "MultithreadedPhysicsNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2251,
+   "coalesced": true
+  },
+  {
+   "name": "MusicTypeDistributor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2251,
+   "coalesced": true
+  },
+  {
+   "name": "MuSkeletonEditor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2251,
+   "coalesced": true
+  },
+  {
+   "name": "NativeEditorIDFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2251,
+   "coalesced": true
+  },
+  {
+   "name": "NextGenDecapitations.dll",
+   "observed_ms": 4.4959,
+   "min_ms": 0.0,
+   "max_ms": 8.721,
+   "coalesced": false
+  },
+  {
+   "name": "NoAutoEquipBehaviour.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5092,
+   "coalesced": true
+  },
+  {
+   "name": "NoCrimeTeleportRE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5092,
+   "coalesced": true
+  },
+  {
+   "name": "NoFurnitureCamera.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5092,
+   "coalesced": true
+  },
+  {
+   "name": "NpcGhostFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5092,
+   "coalesced": true
+  },
+  {
+   "name": "NPCsNamesDistributor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5092,
+   "coalesced": true
+  },
+  {
+   "name": "NPCSoulGemRecharge.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5092,
+   "coalesced": true
+  },
+  {
+   "name": "NPCSpellVariance.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5092,
+   "coalesced": true
+  },
+  {
+   "name": "NPCWaterAIFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5092,
+   "coalesced": true
+  },
+  {
+   "name": "OBody.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5092,
+   "coalesced": true
+  },
+  {
+   "name": "OpenAnimationReplacer-DetectionPlugin.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5092,
+   "coalesced": true
+  },
+  {
+   "name": "OpenAnimationReplacer-IEDConditionExtensions.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5092,
+   "coalesced": true
+  },
+  {
+   "name": "OpenAnimationReplacer-RaySense.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5092,
+   "coalesced": true
+  },
+  {
+   "name": "OpenAnimationReplacer.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5092,
+   "coalesced": true
+  },
+  {
+   "name": "OSLAroused.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5092,
+   "coalesced": true
+  },
+  {
+   "name": "OverlayFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5092,
+   "coalesced": true
+  },
+  {
+   "name": "OverlayFpsHelper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5092,
+   "coalesced": true
+  },
+  {
+   "name": "oxygenMeter2.dll",
+   "observed_ms": 4.4811,
+   "min_ms": 0.0,
+   "max_ms": 8.9903,
+   "coalesced": false
+  },
+  {
+   "name": "PairedAnimationImprovements.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5071,
+   "coalesced": true
+  },
+  {
+   "name": "PapyrusCatchUp.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5071,
+   "coalesced": true
+  },
+  {
+   "name": "PapyrusIniManipulator.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5071,
+   "coalesced": true
+  },
+  {
+   "name": "PapyrusTweaks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5071,
+   "coalesced": true
+  },
+  {
+   "name": "PapyrusUtil.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5071,
+   "coalesced": true
+  },
+  {
+   "name": "PapyrusUtilTFC.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5071,
+   "coalesced": true
+  },
+  {
+   "name": "Paraglider.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5071,
+   "coalesced": true
+  },
+  {
+   "name": "paragon-perks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5071,
+   "coalesced": true
+  },
+  {
+   "name": "ParryAll.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5071,
+   "coalesced": true
+  },
+  {
+   "name": "PayloadInterpreter.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5071,
+   "coalesced": true
+  },
+  {
+   "name": "PerkEntryPointExtender.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5071,
+   "coalesced": true
+  },
+  {
+   "name": "PersistentFavorites.dll",
+   "observed_ms": 4.2196,
+   "min_ms": 0.0,
+   "max_ms": 8.7267,
+   "coalesced": false
+  },
+  {
+   "name": "PGLite.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2337,
+   "coalesced": true
+  },
+  {
+   "name": "PickpocketCriminals.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2337,
+   "coalesced": true
+  },
+  {
+   "name": "PlayerNameRandomizer.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2337,
+   "coalesced": true
+  },
+  {
+   "name": "po3_AlchemyXPFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2337,
+   "coalesced": true
+  },
+  {
+   "name": "po3_AnimObjectSwapper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2337,
+   "coalesced": true
+  },
+  {
+   "name": "po3_BaseObjectSwapper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2337,
+   "coalesced": true
+  },
+  {
+   "name": "po3_CameraPersistenceFixes.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2337,
+   "coalesced": true
+  },
+  {
+   "name": "po3_ClassicParalysis.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2337,
+   "coalesced": true
+  },
+  {
+   "name": "po3_ConsolePlusPlus.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2337,
+   "coalesced": true
+  },
+  {
+   "name": "po3_CopyPasteInMenus.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2337,
+   "coalesced": true
+  },
+  {
+   "name": "po3_DualCastingFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2337,
+   "coalesced": true
+  },
+  {
+   "name": "po3_DynamicLocationPopups.dll",
+   "observed_ms": 4.4969,
+   "min_ms": 0.0,
+   "max_ms": 8.7306,
+   "coalesced": false
+  },
+  {
+   "name": "po3_EnhancedDeathCamera.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5193,
+   "coalesced": true
+  },
+  {
+   "name": "po3_EnhancedInvisibility.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5193,
+   "coalesced": true
+  },
+  {
+   "name": "po3_EnhancedReanimation.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5193,
+   "coalesced": true
+  },
+  {
+   "name": "po3_EssentialFavorites.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5193,
+   "coalesced": true
+  },
+  {
+   "name": "po3_FavoriteMiscItems.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5193,
+   "coalesced": true
+  },
+  {
+   "name": "po3_FloatingSubtitles.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5193,
+   "coalesced": true
+  },
+  {
+   "name": "po3_ItemEquipRestrictor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5193,
+   "coalesced": true
+  },
+  {
+   "name": "po3_KeywordItemDistributor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5193,
+   "coalesced": true
+  },
+  {
+   "name": "po3_LightPlacer.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5193,
+   "coalesced": true
+  },
+  {
+   "name": "po3_LockVariations.dll",
+   "observed_ms": 4.536,
+   "min_ms": 0.0,
+   "max_ms": 9.0553,
+   "coalesced": false
+  },
+  {
+   "name": "po3_MagicSneakAttacks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5486,
+   "coalesced": true
+  },
+  {
+   "name": "po3_MenuZoom.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5486,
+   "coalesced": true
+  },
+  {
+   "name": "po3_NameThoseAshpiles.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5486,
+   "coalesced": true
+  },
+  {
+   "name": "po3_PapyrusExtender.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5486,
+   "coalesced": true
+  },
+  {
+   "name": "po3_PhotoMode.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5486,
+   "coalesced": true
+  },
+  {
+   "name": "po3_RegionalSaveNames.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5486,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SandboxWhenIdle.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5486,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SavageOffspring.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5486,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SaveUnbaker.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5486,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SimpleActivateSKSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5486,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SimpleOffenceSuppression.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5486,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SlayableOffspring.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5486,
+   "coalesced": true
+  },
+  {
+   "name": "po3_SpellPerkItemDistributor.dll",
+   "observed_ms": 4.2775,
+   "min_ms": 0.0,
+   "max_ms": 8.8261,
+   "coalesced": false
+  },
+  {
+   "name": "po3_Tweaks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2903,
+   "coalesced": true
+  },
+  {
+   "name": "Precision.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2903,
+   "coalesced": true
+  },
+  {
+   "name": "PreSSEDisplayTweaks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2903,
+   "coalesced": true
+  },
+  {
+   "name": "PriorityMod.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2903,
+   "coalesced": true
+  },
+  {
+   "name": "PrismaUI.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2903,
+   "coalesced": true
+  },
+  {
+   "name": "ProjectBroHesThere.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2903,
+   "coalesced": true
+  },
+  {
+   "name": "ProjectGapClose.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2903,
+   "coalesced": true
+  },
+  {
+   "name": "QuestJournalOverhaul.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2903,
+   "coalesced": true
+  },
+  {
+   "name": "QuickItemTransfer.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2903,
+   "coalesced": true
+  },
+  {
+   "name": "QuickLootIE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2903,
+   "coalesced": true
+  },
+  {
+   "name": "race-compatibility-skse.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2903,
+   "coalesced": true
+  },
+  {
+   "name": "race-compatibility.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2903,
+   "coalesced": true
+  },
+  {
+   "name": "RaceSwapper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2903,
+   "coalesced": true
+  },
+  {
+   "name": "ReadingIsBad.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2903,
+   "coalesced": true
+  },
+  {
+   "name": "ReadItNow.dll",
+   "observed_ms": 4.4203,
+   "min_ms": 0.0,
+   "max_ms": 8.7106,
+   "coalesced": false
+  },
+  {
+   "name": "Recipes.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4313,
+   "coalesced": true
+  },
+  {
+   "name": "RememberLockpickAngle.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4313,
+   "coalesced": true
+  },
+  {
+   "name": "RemoveAllItemsFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4313,
+   "coalesced": true
+  },
+  {
+   "name": "RicochetFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4313,
+   "coalesced": true
+  },
+  {
+   "name": "RoguesGallery.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4313,
+   "coalesced": true
+  },
+  {
+   "name": "samrim.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4313,
+   "coalesced": true
+  },
+  {
+   "name": "SanguineSymphony.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4313,
+   "coalesced": true
+  },
+  {
+   "name": "SavingOnHorse.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4313,
+   "coalesced": true
+  },
+  {
+   "name": "ScaleformTranslationPP.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4313,
+   "coalesced": true
+  },
+  {
+   "name": "SCAR.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4313,
+   "coalesced": true
+  },
+  {
+   "name": "ScrabsPapyrusExtender.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4313,
+   "coalesced": true
+  },
+  {
+   "name": "ScrambledBugs.dll",
+   "observed_ms": 4.5362,
+   "min_ms": 0.0,
+   "max_ms": 8.9675,
+   "coalesced": false
+  },
+  {
+   "name": "ScriptEffectArchetypeCrashFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.549,
+   "coalesced": true
+  },
+  {
+   "name": "ScriptLatencyFixNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.549,
+   "coalesced": true
+  },
+  {
+   "name": "SeamlessFastTravel.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.549,
+   "coalesced": true
+  },
+  {
+   "name": "SexLabUtil.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.549,
+   "coalesced": true
+  },
+  {
+   "name": "ShadowBoxing.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.549,
+   "coalesced": true
+  },
+  {
+   "name": "ShadowSceneNodeCrashFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.549,
+   "coalesced": true
+  },
+  {
+   "name": "ShoutRecoveryOverhaul.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.549,
+   "coalesced": true
+  },
+  {
+   "name": "ShowPlayerInMenus.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.549,
+   "coalesced": true
+  },
+  {
+   "name": "ShowRaceMenu-NG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.549,
+   "coalesced": true
+  },
+  {
+   "name": "SimpleDiving.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.549,
+   "coalesced": true
+  },
+  {
+   "name": "SimpleDualSheath.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.549,
+   "coalesced": true
+  },
+  {
+   "name": "SimpleIME.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.549,
+   "coalesced": true
+  },
+  {
+   "name": "skee64.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.549,
+   "coalesced": true
+  },
+  {
+   "name": "SKEEcosaveLoadCrashFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.549,
+   "coalesced": true
+  },
+  {
+   "name": "SkeeHeadPartLookupFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.549,
+   "coalesced": true
+  },
+  {
+   "name": "SkeletonAutoPatch.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.549,
+   "coalesced": true
+  },
+  {
+   "name": "skse-auto-heels.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.549,
+   "coalesced": true
+  },
+  {
+   "name": "SKSE_ISL.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.549,
+   "coalesced": true
+  },
+  {
+   "name": "SKSEMenuFramework.dll",
+   "observed_ms": 4.5083,
+   "min_ms": 0.0,
+   "max_ms": 9.0573,
+   "coalesced": false
+  },
+  {
+   "name": "SkyParkourNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5319,
+   "coalesced": true
+  },
+  {
+   "name": "SkyPatcher.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5319,
+   "coalesced": true
+  },
+  {
+   "name": "SkyPrompt.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5319,
+   "coalesced": true
+  },
+  {
+   "name": "skyrim-freeze-fix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5319,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimChildWalk.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5319,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimDiag.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5319,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimLoadTrace.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5319,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimPartySheet.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5319,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimPoE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5319,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimStartupBulk.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5319,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimStartupForms.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5319,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimStartupPixels.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5319,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimStartupPlacement.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5319,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimStartupShaders.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5319,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimStartupWait.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5319,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimUncapper.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5319,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimUpscaler.dll",
+   "observed_ms": 4.1058,
+   "min_ms": 0.0,
+   "max_ms": 8.6377,
+   "coalesced": false
+  },
+  {
+   "name": "SmartNPCTargetSelector.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.1222,
+   "coalesced": true
+  },
+  {
+   "name": "SmartTalk.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.1222,
+   "coalesced": true
+  },
+  {
+   "name": "SmoothArrowTrails.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.1222,
+   "coalesced": true
+  },
+  {
+   "name": "SmoothCam.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.1222,
+   "coalesced": true
+  },
+  {
+   "name": "SoundRecordDistributor.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.1222,
+   "coalesced": true
+  },
+  {
+   "name": "SpellAbsorptionRework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.1222,
+   "coalesced": true
+  },
+  {
+   "name": "SprintCancelsSneak.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.1222,
+   "coalesced": true
+  },
+  {
+   "name": "SPSControls.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.1222,
+   "coalesced": true
+  },
+  {
+   "name": "SrtCrashFix64.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.1222,
+   "coalesced": true
+  },
+  {
+   "name": "SSEDisplayTweaks.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.1222,
+   "coalesced": true
+  },
+  {
+   "name": "SSMT_Fix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.1222,
+   "coalesced": true
+  },
+  {
+   "name": "StaggerEffectFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.1222,
+   "coalesced": true
+  },
+  {
+   "name": "StancesNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.1222,
+   "coalesced": true
+  },
+  {
+   "name": "StatusIndicatorFramework.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.1222,
+   "coalesced": true
+  },
+  {
+   "name": "StayAtSystemPageSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.1222,
+   "coalesced": true
+  },
+  {
+   "name": "STB_NSLIC.dll",
+   "observed_ms": 4.5128,
+   "min_ms": 0.0,
+   "max_ms": 8.635,
+   "coalesced": false
+  },
+  {
+   "name": "StepUpOntoSKSE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "StormLightning.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "StreamlinedInteractions.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "StuckUnderwater.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "SurvivalControlPanel.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "SurvivalModeImproved.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "SwiftPotion-NG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "tesfankeepup.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "TextureDownscaler.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "TheNewGentleman.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "TISC.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "TK_Dodge_RE.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "TMS_AIPathingFreezeFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "ToYourFace.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "Trails.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "TrueDirectionalMovement.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "TrueHUD.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "TulliusNovelist.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "TulliusNovelistAutoTest.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "TulliusWidgets.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "TweenMenuOverhaul.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "UAPNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "UAPNGPotionSafety.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "UND.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "UnequipQuiverNG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5247,
+   "coalesced": true
+  },
+  {
+   "name": "UnpoisonedBlocking.dll",
+   "observed_ms": 4.5479,
+   "min_ms": 0.0,
+   "max_ms": 9.0726,
+   "coalesced": false
+  },
+  {
+   "name": "UnsearchedCorpsesIndicator.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5613,
+   "coalesced": true
+  },
+  {
+   "name": "VendorRespawnFix.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5613,
+   "coalesced": true
+  },
+  {
+   "name": "wheeler.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5613,
+   "coalesced": true
+  },
+  {
+   "name": "WhichKey-NG.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5613,
+   "coalesced": true
+  },
+  {
+   "name": "WhoseQuestIsItAnyway.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5613,
+   "coalesced": true
+  },
+  {
+   "name": "WidescreenScaleRemoved.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5613,
+   "coalesced": true
+  },
+  {
+   "name": "YesImSure.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5613,
+   "coalesced": true
+  },
+  {
+   "name": "ZladeAndBlunt.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5613,
+   "coalesced": true
+  },
+  {
+   "name": "zzzz_TypeMode.dll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5613,
+   "coalesced": true
+  }
+ ],
+ "loads": [
+  {
+   "name": "Save & Load Accelerator for SKSE Cosaves (S.L.A.C.K.)",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5372,
+   "coalesced": true
+  },
+  {
+   "name": "_SplashScreen",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5372,
+   "coalesced": true
+  },
+  {
+   "name": "aaaa_TypeMode",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5372,
+   "coalesced": true
+  },
+  {
+   "name": "AccuratePenetration",
+   "observed_ms": 31.5173,
+   "min_ms": 26.9923,
+   "max_ms": 36.0545,
+   "coalesced": false
+  },
+  {
+   "name": "Acheron",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.525,
+   "coalesced": true
+  },
+  {
+   "name": "ActiveStartup",
+   "observed_ms": 27.0433,
+   "min_ms": 22.5255,
+   "max_ms": 31.5683,
+   "coalesced": false
+  },
+  {
+   "name": "Actor Limit Fix",
+   "observed_ms": 22.6585,
+   "min_ms": 18.1432,
+   "max_ms": 27.1763,
+   "coalesced": false
+  },
+  {
+   "name": "ActorValueGenerator",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5153,
+   "coalesced": true
+  },
+  {
+   "name": "Ahzaab's moreHUD Inventory Plugin",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5153,
+   "coalesced": true
+  },
+  {
+   "name": "Ahzaab's moreHUD Plugin",
+   "observed_ms": 4.5123,
+   "min_ms": 0.0,
+   "max_ms": 9.0276,
+   "coalesced": false
+  },
+  {
+   "name": "AlchemyPlus",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5237,
+   "coalesced": true
+  },
+  {
+   "name": "AliasLockDeadlockFix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5237,
+   "coalesced": true
+  },
+  {
+   "name": "AlphaBloodBlendingBug-Fix-NG",
+   "observed_ms": 4.522,
+   "min_ms": 0.0,
+   "max_ms": 9.0457,
+   "coalesced": false
+  },
+  {
+   "name": "Improved Alternate Conversation Camera",
+   "observed_ms": 192.1333,
+   "min_ms": 187.8362,
+   "max_ms": 196.6746,
+   "coalesced": false
+  },
+  {
+   "name": "AltTabFix",
+   "observed_ms": 4.2873,
+   "min_ms": 0.0,
+   "max_ms": 8.5844,
+   "coalesced": false
+  },
+  {
+   "name": "ANDR_PapyrusFunctions",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.304,
+   "coalesced": true
+  },
+  {
+   "name": "AnimatedStaticReload",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.304,
+   "coalesced": true
+  },
+  {
+   "name": "AnimationInjector",
+   "observed_ms": 4.262,
+   "min_ms": 0.0,
+   "max_ms": 8.566,
+   "coalesced": false
+  },
+  {
+   "name": "AnimationLedgeBlockNG",
+   "observed_ms": 4.5165,
+   "min_ms": 0.0,
+   "max_ms": 8.7942,
+   "coalesced": false
+  },
+  {
+   "name": "AnimationMotionRevolution",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5293,
+   "coalesced": true
+  },
+  {
+   "name": "AnimationQueueFix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5293,
+   "coalesced": true
+  },
+  {
+   "name": "AsyncShaderStartup",
+   "observed_ms": 4.4193,
+   "min_ms": 0.0,
+   "max_ms": 8.9486,
+   "coalesced": false
+  },
+  {
+   "name": "AttackAnimationFlingFixNG",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4348,
+   "coalesced": true
+  },
+  {
+   "name": "AuroraFix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4348,
+   "coalesced": true
+  },
+  {
+   "name": "AutomaticPatcher",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4348,
+   "coalesced": true
+  },
+  {
+   "name": "AutoPhysicsReset",
+   "observed_ms": 4.2289,
+   "min_ms": 0.0,
+   "max_ms": 8.6637,
+   "coalesced": false
+  },
+  {
+   "name": "AutoSneakBugFix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2428,
+   "coalesced": true
+  },
+  {
+   "name": "BakaWorldMapFOV",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2428,
+   "coalesced": true
+  },
+  {
+   "name": "BakaWorldMapSpeed",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2428,
+   "coalesced": true
+  },
+  {
+   "name": "Barter Limit Fix",
+   "observed_ms": 4.3365,
+   "min_ms": 0.0,
+   "max_ms": 8.5793,
+   "coalesced": false
+  },
+  {
+   "name": "BeamWalking2",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3519,
+   "coalesced": true
+  },
+  {
+   "name": "BehaviorDataInjector",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3519,
+   "coalesced": true
+  },
+  {
+   "name": "BerserkerFrenzyInput",
+   "observed_ms": 4.5072,
+   "min_ms": 0.0,
+   "max_ms": 8.8591,
+   "coalesced": false
+  },
+  {
+   "name": "BetterAltTab",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5204,
+   "coalesced": true
+  },
+  {
+   "name": "BetterCarriageDestinations",
+   "observed_ms": 4.5086,
+   "min_ms": 0.0,
+   "max_ms": 9.029,
+   "coalesced": false
+  },
+  {
+   "name": "BetterGrabbing",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5213,
+   "coalesced": true
+  },
+  {
+   "name": "BetterJumpingSE",
+   "observed_ms": 851.2794,
+   "min_ms": 846.764,
+   "max_ms": 855.8007,
+   "coalesced": false
+  },
+  {
+   "name": "BetterThirdPersonSelection",
+   "observed_ms": 4.5158,
+   "min_ms": 0.0,
+   "max_ms": 9.0312,
+   "coalesced": false
+  },
+  {
+   "name": "BlockCancelFix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5306,
+   "coalesced": true
+  },
+  {
+   "name": "BoundWeaponFix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5306,
+   "coalesced": true
+  },
+  {
+   "name": "Bug Fixes SSE",
+   "observed_ms": 4.578,
+   "min_ms": 0.0,
+   "max_ms": 9.1086,
+   "coalesced": false
+  },
+  {
+   "name": "CalamityAffixes",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5911,
+   "coalesced": true
+  },
+  {
+   "name": "CameraShake",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5911,
+   "coalesced": true
+  },
+  {
+   "name": "CastingBar",
+   "observed_ms": 4.4461,
+   "min_ms": 0.0,
+   "max_ms": 9.0372,
+   "coalesced": false
+  },
+  {
+   "name": "CBPC",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.462,
+   "coalesced": true
+  },
+  {
+   "name": "CCExtender",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.462,
+   "coalesced": true
+  },
+  {
+   "name": "CharacterSheet",
+   "observed_ms": 4.5101,
+   "min_ms": 0.0,
+   "max_ms": 8.9721,
+   "coalesced": false
+  },
+  {
+   "name": "ClassicSprintingRedone",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5262,
+   "coalesced": true
+  },
+  {
+   "name": "ColdBreathNG",
+   "observed_ms": 4.5056,
+   "min_ms": 0.0,
+   "max_ms": 9.0318,
+   "coalesced": false
+  },
+  {
+   "name": "CombatMusicFixNG",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5209,
+   "coalesced": true
+  },
+  {
+   "name": "CombatPathingRevolution",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5209,
+   "coalesced": true
+  },
+  {
+   "name": "CommunityShaders",
+   "observed_ms": 81.4507,
+   "min_ms": 76.6303,
+   "max_ms": 85.9716,
+   "coalesced": false
+  },
+  {
+   "name": "CompareEquipmentNG",
+   "observed_ms": 4.1976,
+   "min_ms": 0.0,
+   "max_ms": 9.018,
+   "coalesced": false
+  },
+  {
+   "name": "CompassNavigationOverhaul",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.2282,
+   "coalesced": true
+  },
+  {
+   "name": "ComprehensiveAttackRatePatch",
+   "observed_ms": 4.1418,
+   "min_ms": 0.0,
+   "max_ms": 8.37,
+   "coalesced": false
+  },
+  {
+   "name": "ConsiderateFollowers",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.156,
+   "coalesced": true
+  },
+  {
+   "name": "ConsoleUtilSSE",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.156,
+   "coalesced": true
+  },
+  {
+   "name": "ContainerDistributionFramework",
+   "observed_ms": 4.4817,
+   "min_ms": 0.0,
+   "max_ms": 8.6377,
+   "coalesced": false
+  },
+  {
+   "name": "ContainerItemDistributor",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5065,
+   "coalesced": true
+  },
+  {
+   "name": "CoreImpactFramework",
+   "observed_ms": 4.5292,
+   "min_ms": 0.0,
+   "max_ms": 9.0357,
+   "coalesced": false
+  },
+  {
+   "name": "CraftingCategories",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5416,
+   "coalesced": true
+  },
+  {
+   "name": "CrashFixCompendium",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5416,
+   "coalesced": true
+  },
+  {
+   "name": "CrashLogger",
+   "observed_ms": 4.498,
+   "min_ms": 0.0,
+   "max_ms": 9.0396,
+   "coalesced": false
+  },
+  {
+   "name": "CrashTester",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5201,
+   "coalesced": true
+  },
+  {
+   "name": "CRDW",
+   "observed_ms": 4.5103,
+   "min_ms": 0.0,
+   "max_ms": 9.0304,
+   "coalesced": false
+  },
+  {
+   "name": "CrosshairRefEventsFix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5272,
+   "coalesced": true
+  },
+  {
+   "name": "CustomSkills",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5272,
+   "coalesced": true
+  },
+  {
+   "name": "CustomSkillsToolkit",
+   "observed_ms": 4.5608,
+   "min_ms": 0.0,
+   "max_ms": 9.088,
+   "coalesced": false
+  },
+  {
+   "name": "CustomWindow",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5777,
+   "coalesced": true
+  },
+  {
+   "name": "DeathDropOverhaul",
+   "observed_ms": 4.4545,
+   "min_ms": 0.0,
+   "max_ms": 9.0322,
+   "coalesced": false
+  },
+  {
+   "name": "DeathIdleFix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4771,
+   "coalesced": true
+  },
+  {
+   "name": "DescriptionFramework",
+   "observed_ms": 4.5063,
+   "min_ms": 0.0,
+   "max_ms": 8.9834,
+   "coalesced": false
+  },
+  {
+   "name": "destroy-orphan-hazards",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5181,
+   "coalesced": true
+  },
+  {
+   "name": "devbench",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5181,
+   "coalesced": true
+  },
+  {
+   "name": "DialogueMovementEnabler",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5181,
+   "coalesced": true
+  },
+  {
+   "name": "DisabledReferenceIntegrityFix",
+   "observed_ms": 4.1969,
+   "min_ms": 0.0,
+   "max_ms": 8.715,
+   "coalesced": false
+  },
+  {
+   "name": "Skyrim Disk Cache Enabler",
+   "observed_ms": 4.4507,
+   "min_ms": 0.0,
+   "max_ms": 8.6623,
+   "coalesced": false
+  },
+  {
+   "name": "DismemberingFramework",
+   "observed_ms": 4.1823,
+   "min_ms": 0.0,
+   "max_ms": 8.6572,
+   "coalesced": false
+  },
+  {
+   "name": "DKAF",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.1957,
+   "coalesced": true
+  },
+  {
+   "name": "dmenu",
+   "observed_ms": 4.5004,
+   "min_ms": 0.0,
+   "max_ms": 8.6961,
+   "coalesced": false
+  },
+  {
+   "name": "DoroCollision",
+   "observed_ms": 4.5406,
+   "min_ms": 0.0,
+   "max_ms": 9.0517,
+   "coalesced": false
+  },
+  {
+   "name": "DPIScalingFix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5535,
+   "coalesced": true
+  },
+  {
+   "name": "DragonbornsBestiary",
+   "observed_ms": 76.7318,
+   "min_ms": 72.2022,
+   "max_ms": 81.2853,
+   "coalesced": false
+  },
+  {
+   "name": "DragonWar",
+   "observed_ms": 4.5,
+   "min_ms": 0.0,
+   "max_ms": 9.0296,
+   "coalesced": false
+  },
+  {
+   "name": "DtryKeyUtil",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5188,
+   "coalesced": true
+  },
+  {
+   "name": "DualWieldParryingNG",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5188,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicArmorVariants",
+   "observed_ms": 4.5401,
+   "min_ms": 0.0,
+   "max_ms": 9.0589,
+   "coalesced": false
+  },
+  {
+   "name": "DynamicBloodpoolFramework",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5515,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicInventoryIconInjector",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5515,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicMagicModificationFramework",
+   "observed_ms": 4.4826,
+   "min_ms": 0.0,
+   "max_ms": 9.0341,
+   "coalesced": false
+  },
+  {
+   "name": "DynamicPricing",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5123,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicStringDistributor",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5123,
+   "coalesced": true
+  },
+  {
+   "name": "DynamicTooltipsSE",
+   "observed_ms": 4.5933,
+   "min_ms": 0.0,
+   "max_ms": 9.1056,
+   "coalesced": false
+  },
+  {
+   "name": "DynamicTranslationFrameworkSE",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6059,
+   "coalesced": true
+  },
+  {
+   "name": "DynDOLOD",
+   "observed_ms": 4.4184,
+   "min_ms": 0.0,
+   "max_ms": 9.0243,
+   "coalesced": false
+  },
+  {
+   "name": "EnchantableSpecialItemFix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4352,
+   "coalesced": true
+  },
+  {
+   "name": "EnchantmentArtExtender",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4352,
+   "coalesced": true
+  },
+  {
+   "name": "EncounterZoneInformer",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4352,
+   "coalesced": true
+  },
+  {
+   "name": "EnemiesRespectEncounterZones",
+   "observed_ms": 4.5224,
+   "min_ms": 0.0,
+   "max_ms": 8.9576,
+   "coalesced": false
+  },
+  {
+   "name": "EngineFixes",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5339,
+   "coalesced": true
+  },
+  {
+   "name": "EquipEnchantmentFix",
+   "observed_ms": 18.05,
+   "min_ms": 13.5486,
+   "max_ms": 22.5839,
+   "coalesced": false
+  },
+  {
+   "name": "Experience",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5014,
+   "coalesced": true
+  },
+  {
+   "name": "FaceGenFixes",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5014,
+   "coalesced": true
+  },
+  {
+   "name": "FactionRanks",
+   "observed_ms": 4.6256,
+   "min_ms": 0.0,
+   "max_ms": 9.127,
+   "coalesced": false
+  },
+  {
+   "name": "FastDecompressSkyrim",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6375,
+   "coalesced": true
+  },
+  {
+   "name": "FasterCellLookup",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6375,
+   "coalesced": true
+  },
+  {
+   "name": "FasterSaveAndStartupLoading",
+   "observed_ms": 4.4131,
+   "min_ms": 0.0,
+   "max_ms": 9.0506,
+   "coalesced": false
+  },
+  {
+   "name": "FasterShadows",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4276,
+   "coalesced": true
+  },
+  {
+   "name": "FavoritesMenuEffectsDescription",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4276,
+   "coalesced": true
+  },
+  {
+   "name": "FGHighVaAnchor",
+   "observed_ms": 4.5045,
+   "min_ms": 0.0,
+   "max_ms": 8.9321,
+   "coalesced": false
+  },
+  {
+   "name": "FirstPersonScaleFix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5182,
+   "coalesced": true
+  },
+  {
+   "name": "FixNotesForSkyUI",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5182,
+   "coalesced": true
+  },
+  {
+   "name": "FixToggleWalkRun",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5182,
+   "coalesced": true
+  },
+  {
+   "name": "FlatMapMarkersSSE",
+   "observed_ms": 4.5161,
+   "min_ms": 0.0,
+   "max_ms": 9.0343,
+   "coalesced": false
+  },
+  {
+   "name": "FollowerEquipControl",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.532,
+   "coalesced": true
+  },
+  {
+   "name": "FollowerScaling",
+   "observed_ms": 4.5088,
+   "min_ms": 0.0,
+   "max_ms": 9.0408,
+   "coalesced": false
+  },
+  {
+   "name": "FormListManipulator",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5237,
+   "coalesced": true
+  },
+  {
+   "name": "FortifyAttributeRefillFix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5237,
+   "coalesced": true
+  },
+  {
+   "name": "FreshInk",
+   "observed_ms": 4.5301,
+   "min_ms": 0.0,
+   "max_ms": 9.0538,
+   "coalesced": false
+  },
+  {
+   "name": "Fuz Ro D'oh",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.541,
+   "coalesced": true
+  },
+  {
+   "name": "GCBugFix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.541,
+   "coalesced": true
+  },
+  {
+   "name": "GlowBeGoneSKSE",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.541,
+   "coalesced": true
+  },
+  {
+   "name": "GrassCacheHelperNG",
+   "observed_ms": 4.4887,
+   "min_ms": 0.0,
+   "max_ms": 9.0297,
+   "coalesced": false
+  },
+  {
+   "name": "HairColourSync",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5001,
+   "coalesced": true
+  },
+  {
+   "name": "haseffect",
+   "observed_ms": 22.5482,
+   "min_ms": 18.0216,
+   "max_ms": 27.0483,
+   "coalesced": false
+  },
+  {
+   "name": "HDLocalMap",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5266,
+   "coalesced": true
+  },
+  {
+   "name": "hdtsmp64",
+   "observed_ms": 13.5539,
+   "min_ms": 9.006,
+   "max_ms": 18.0805,
+   "coalesced": false
+  },
+  {
+   "name": "HitchHunter",
+   "observed_ms": 18.035,
+   "min_ms": 13.4942,
+   "max_ms": 22.5829,
+   "coalesced": false
+  },
+  {
+   "name": "HorsePoseCorrection",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5408,
+   "coalesced": true
+  },
+  {
+   "name": "HorsePower",
+   "observed_ms": 4.4924,
+   "min_ms": 0.0,
+   "max_ms": 9.0332,
+   "coalesced": false
+  },
+  {
+   "name": "ImmersiveEquipmentDisplays",
+   "observed_ms": 17.6882,
+   "min_ms": 13.5783,
+   "max_ms": 22.2054,
+   "coalesced": false
+  },
+  {
+   "name": "ImprovementNamesCustomizedAE",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.1099,
+   "coalesced": true
+  },
+  {
+   "name": "ImWalkinHere",
+   "observed_ms": 4.5283,
+   "min_ms": 0.0,
+   "max_ms": 8.6382,
+   "coalesced": false
+  },
+  {
+   "name": "Inertia",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5425,
+   "coalesced": true
+  },
+  {
+   "name": "InfinityUI",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5425,
+   "coalesced": true
+  },
+  {
+   "name": "ingredient-priority-fix-ng",
+   "observed_ms": 4.4876,
+   "min_ms": 0.0,
+   "max_ms": 9.0301,
+   "coalesced": false
+  },
+  {
+   "name": "inventory_injector_known_spells_skse",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5126,
+   "coalesced": true
+  },
+  {
+   "name": "InventoryInjector",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5126,
+   "coalesced": true
+  },
+  {
+   "name": "invisible-runes-fix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5126,
+   "coalesced": true
+  },
+  {
+   "name": "ItemStackingTweaks",
+   "observed_ms": 102.3635,
+   "min_ms": 97.834,
+   "max_ms": 106.8761,
+   "coalesced": false
+  },
+  {
+   "name": "IWantWidgetsNative",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5295,
+   "coalesced": true
+  },
+  {
+   "name": "JContainers64",
+   "observed_ms": 4.5158,
+   "min_ms": 0.0,
+   "max_ms": 9.0453,
+   "coalesced": false
+  },
+  {
+   "name": "JourneymanFastTravel",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5313,
+   "coalesced": true
+  },
+  {
+   "name": "large sector fix patch",
+   "observed_ms": 26.8613,
+   "min_ms": 22.4501,
+   "max_ms": 31.3926,
+   "coalesced": false
+  },
+  {
+   "name": "LeveledListCrashPrevention",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4112,
+   "coalesced": true
+  },
+  {
+   "name": "LexiconSKSE",
+   "observed_ms": 9.1431,
+   "min_ms": 4.4999,
+   "max_ms": 13.5543,
+   "coalesced": false
+  },
+  {
+   "name": "LoadAccel",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6432,
+   "coalesced": true
+  },
+  {
+   "name": "LoadingMenuOverhaul",
+   "observed_ms": 4.5187,
+   "min_ms": 0.0,
+   "max_ms": 9.1619,
+   "coalesced": false
+  },
+  {
+   "name": "LocalMapIcons",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5301,
+   "coalesced": true
+  },
+  {
+   "name": "LocalMapUpgrade",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5301,
+   "coalesced": true
+  },
+  {
+   "name": "LocationalEncounterZones",
+   "observed_ms": 4.5043,
+   "min_ms": 0.0,
+   "max_ms": 9.0344,
+   "coalesced": false
+  },
+  {
+   "name": "LockBashing",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5202,
+   "coalesced": true
+  },
+  {
+   "name": "LockpickRevealBar",
+   "observed_ms": 9.0069,
+   "min_ms": 4.4952,
+   "max_ms": 13.5271,
+   "coalesced": false
+  },
+  {
+   "name": "DynamicAnimationCasting",
+   "observed_ms": 4.5111,
+   "min_ms": 0.0,
+   "max_ms": 9.0228,
+   "coalesced": false
+  },
+  {
+   "name": "Magelight",
+   "observed_ms": 4.5079,
+   "min_ms": 0.0,
+   "max_ms": 9.0304,
+   "coalesced": false
+  },
+  {
+   "name": "MagicUtil",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5212,
+   "coalesced": true
+  },
+  {
+   "name": "MapMarkerFramework",
+   "observed_ms": 4.516,
+   "min_ms": 0.0,
+   "max_ms": 9.0372,
+   "coalesced": false
+  },
+  {
+   "name": "PluginName",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "PluginName",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "MaxsuDetectionMeter",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5267,
+   "coalesced": true
+  },
+  {
+   "name": "MaxsuIFrame",
+   "observed_ms": 4.5013,
+   "min_ms": 0.0,
+   "max_ms": 9.028,
+   "coalesced": false
+  },
+  {
+   "name": "MaxsuPoise",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5146,
+   "coalesced": true
+  },
+  {
+   "name": "MCMHelper",
+   "observed_ms": 18.0748,
+   "min_ms": 13.5368,
+   "max_ms": 22.5894,
+   "coalesced": false
+  },
+  {
+   "name": "MCO",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.538,
+   "coalesced": true
+  },
+  {
+   "name": "MediaKeysFix",
+   "observed_ms": 4.4939,
+   "min_ms": 0.0,
+   "max_ms": 9.0319,
+   "coalesced": false
+  },
+  {
+   "name": "mfgfix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5148,
+   "coalesced": true
+  },
+  {
+   "name": "ModelSwapper",
+   "observed_ms": 117.0405,
+   "min_ms": 112.5706,
+   "max_ms": 121.5553,
+   "coalesced": false
+  },
+  {
+   "name": "ModernStaggerLock",
+   "observed_ms": 4.5107,
+   "min_ms": 0.0,
+   "max_ms": 8.9806,
+   "coalesced": false
+  },
+  {
+   "name": "ModernWaitMenu",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.533,
+   "coalesced": true
+  },
+  {
+   "name": "Modex",
+   "observed_ms": 4.5002,
+   "min_ms": 0.0,
+   "max_ms": 9.0332,
+   "coalesced": false
+  },
+  {
+   "name": "ModlistUpdateChecker",
+   "observed_ms": 4.5198,
+   "min_ms": 0.0,
+   "max_ms": 9.0352,
+   "coalesced": false
+  },
+  {
+   "name": "More Informative Console",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5327,
+   "coalesced": true
+  },
+  {
+   "name": "MRCrashFix",
+   "observed_ms": 130.2087,
+   "min_ms": 125.6979,
+   "max_ms": 134.7414,
+   "coalesced": false
+  },
+  {
+   "name": "MuFacialExpressionExtended",
+   "observed_ms": 4.6244,
+   "min_ms": 0.0,
+   "max_ms": 9.1352,
+   "coalesced": false
+  },
+  {
+   "name": "MuImpactFramework",
+   "observed_ms": 4.413,
+   "min_ms": 0.0,
+   "max_ms": 9.0487,
+   "coalesced": false
+  },
+  {
+   "name": "MuJointFix",
+   "observed_ms": 9.013,
+   "min_ms": 4.4842,
+   "max_ms": 13.4412,
+   "coalesced": false
+  },
+  {
+   "name": "MultithreadedPhysicsNG",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5288,
+   "coalesced": true
+  },
+  {
+   "name": "MusicTypeDistributor",
+   "observed_ms": 4.5113,
+   "min_ms": 0.0,
+   "max_ms": 9.0401,
+   "coalesced": false
+  },
+  {
+   "name": "MuSkeletonEditor",
+   "observed_ms": 4.5064,
+   "min_ms": 0.0,
+   "max_ms": 9.0312,
+   "coalesced": false
+  },
+  {
+   "name": "Native EditorID Fix",
+   "observed_ms": 121.7763,
+   "min_ms": 117.2505,
+   "max_ms": 126.2976,
+   "coalesced": false
+  },
+  {
+   "name": "NextGenDecapitations",
+   "observed_ms": 4.5309,
+   "min_ms": 0.0,
+   "max_ms": 9.0567,
+   "coalesced": false
+  },
+  {
+   "name": "NoAutoEquipBehaviour",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5438,
+   "coalesced": true
+  },
+  {
+   "name": "NoCrimeTeleportRE",
+   "observed_ms": 4.497,
+   "min_ms": 0.0,
+   "max_ms": 9.0408,
+   "coalesced": false
+  },
+  {
+   "name": "NoFurnitureCamera",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5121,
+   "coalesced": true
+  },
+  {
+   "name": "NPCsNamesDistributor",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5121,
+   "coalesced": true
+  },
+  {
+   "name": "NPCSoulGemRecharge",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5121,
+   "coalesced": true
+  },
+  {
+   "name": "NPCSpellVariance",
+   "observed_ms": 4.5444,
+   "min_ms": 0.0,
+   "max_ms": 9.0565,
+   "coalesced": false
+  },
+  {
+   "name": "NPC Water AI Fix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5594,
+   "coalesced": true
+  },
+  {
+   "name": "OBody",
+   "observed_ms": 31.6281,
+   "min_ms": 27.0009,
+   "max_ms": 36.1875,
+   "coalesced": false
+  },
+  {
+   "name": "OpenAnimationReplacer-DetectionPlugin",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6272,
+   "coalesced": true
+  },
+  {
+   "name": "OpenAnimationReplacer-IEDConditionExtensions",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6272,
+   "coalesced": true
+  },
+  {
+   "name": "Open Animation Replacer - RaySense",
+   "observed_ms": 4.4,
+   "min_ms": 0.0,
+   "max_ms": 9.0272,
+   "coalesced": false
+  },
+  {
+   "name": "OpenAnimationReplacer",
+   "observed_ms": 4.5135,
+   "min_ms": 0.0,
+   "max_ms": 8.9257,
+   "coalesced": false
+  },
+  {
+   "name": "OSLAroused",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5253,
+   "coalesced": true
+  },
+  {
+   "name": "OverlayFix",
+   "observed_ms": 4.5226,
+   "min_ms": 0.0,
+   "max_ms": 9.0479,
+   "coalesced": false
+  },
+  {
+   "name": "OverlayFpsHelper",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5353,
+   "coalesced": true
+  },
+  {
+   "name": "Oxygen Meter 2",
+   "observed_ms": 4.5039,
+   "min_ms": 0.0,
+   "max_ms": 9.0392,
+   "coalesced": false
+  },
+  {
+   "name": "PairedAnimationImprovements",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5172,
+   "coalesced": true
+  },
+  {
+   "name": "PapyrusCatchUp",
+   "observed_ms": 4.504,
+   "min_ms": 0.0,
+   "max_ms": 9.0212,
+   "coalesced": false
+  },
+  {
+   "name": "PapyrusIniManipulator",
+   "observed_ms": 4.5109,
+   "min_ms": 0.0,
+   "max_ms": 9.0292,
+   "coalesced": false
+  },
+  {
+   "name": "PapyrusTweaks",
+   "observed_ms": 4.5617,
+   "min_ms": 0.0,
+   "max_ms": 9.0814,
+   "coalesced": false
+  },
+  {
+   "name": "PapyrusUtil",
+   "observed_ms": 125.3427,
+   "min_ms": 120.7546,
+   "max_ms": 129.9141,
+   "coalesced": false
+  },
+  {
+   "name": "PapyrusUtilTFC",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5881,
+   "coalesced": true
+  },
+  {
+   "name": "Paraglider",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5881,
+   "coalesced": true
+  },
+  {
+   "name": "paragon-perks",
+   "observed_ms": 4.4577,
+   "min_ms": 0.0,
+   "max_ms": 9.0458,
+   "coalesced": false
+  },
+  {
+   "name": "ParryAll",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4735,
+   "coalesced": true
+  },
+  {
+   "name": "PayloadInterpreter",
+   "observed_ms": 18.0875,
+   "min_ms": 13.4952,
+   "max_ms": 22.561,
+   "coalesced": false
+  },
+  {
+   "name": "PerkEntryPointExtender",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5923,
+   "coalesced": true
+  },
+  {
+   "name": "PersistentFavorites",
+   "observed_ms": 4.4828,
+   "min_ms": 0.0,
+   "max_ms": 9.0751,
+   "coalesced": false
+  },
+  {
+   "name": "PGLite",
+   "observed_ms": 4.553,
+   "min_ms": 0.0,
+   "max_ms": 9.051,
+   "coalesced": false
+  },
+  {
+   "name": "PickpocketCriminals",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5665,
+   "coalesced": true
+  },
+  {
+   "name": "PlayerNameRandomizer",
+   "observed_ms": 4.4686,
+   "min_ms": 0.0,
+   "max_ms": 9.0351,
+   "coalesced": false
+  },
+  {
+   "name": "AlchemyXPFix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4836,
+   "coalesced": true
+  },
+  {
+   "name": "Anim Object Swapper",
+   "observed_ms": 4.513,
+   "min_ms": 0.0,
+   "max_ms": 8.9966,
+   "coalesced": false
+  },
+  {
+   "name": "Base Object Swapper",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5274,
+   "coalesced": true
+  },
+  {
+   "name": "CameraPersistenceFixes",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5274,
+   "coalesced": true
+  },
+  {
+   "name": "Classic Paralysis",
+   "observed_ms": 4.5005,
+   "min_ms": 0.0,
+   "max_ms": 9.0279,
+   "coalesced": false
+  },
+  {
+   "name": "Console++",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5152,
+   "coalesced": true
+  },
+  {
+   "name": "CopyPasteInMenus",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5152,
+   "coalesced": true
+  },
+  {
+   "name": "DualCastingFix",
+   "observed_ms": 4.5163,
+   "min_ms": 0.0,
+   "max_ms": 9.0315,
+   "coalesced": false
+  },
+  {
+   "name": "DynamicLocationPopups",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5319,
+   "coalesced": true
+  },
+  {
+   "name": "Enhanced Death Cam",
+   "observed_ms": 4.5552,
+   "min_ms": 0.0,
+   "max_ms": 9.0871,
+   "coalesced": false
+  },
+  {
+   "name": "Enhanced Invisibility",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5717,
+   "coalesced": true
+  },
+  {
+   "name": "Enhanced Reanimation",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5717,
+   "coalesced": true
+  },
+  {
+   "name": "Essential Favorites",
+   "observed_ms": 4.5471,
+   "min_ms": 0.0,
+   "max_ms": 9.1188,
+   "coalesced": false
+  },
+  {
+   "name": "Favorite Misc Items",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5629,
+   "coalesced": true
+  },
+  {
+   "name": "FloatingSubtitles",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5629,
+   "coalesced": true
+  },
+  {
+   "name": "Item Equip Restrictor",
+   "observed_ms": 4.6669,
+   "min_ms": 0.0,
+   "max_ms": 9.2298,
+   "coalesced": false
+  },
+  {
+   "name": "Keyword Item Distributor",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.6826,
+   "coalesced": true
+  },
+  {
+   "name": "Light Placer",
+   "observed_ms": 22.2016,
+   "min_ms": 17.6795,
+   "max_ms": 26.8842,
+   "coalesced": false
+  },
+  {
+   "name": "Lock Variations",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5221,
+   "coalesced": true
+  },
+  {
+   "name": "Magic Sneak Attacks",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5221,
+   "coalesced": true
+  },
+  {
+   "name": "MenuZoom",
+   "observed_ms": 4.5044,
+   "min_ms": 0.0,
+   "max_ms": 9.0265,
+   "coalesced": false
+  },
+  {
+   "name": "NameThoseAshpiles",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5199,
+   "coalesced": true
+  },
+  {
+   "name": "powerofthree's Papyrus Extender",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5199,
+   "coalesced": true
+  },
+  {
+   "name": "PhotoMode",
+   "observed_ms": 4.5607,
+   "min_ms": 0.0,
+   "max_ms": 9.0806,
+   "coalesced": false
+  },
+  {
+   "name": "Regional Save Names",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5751,
+   "coalesced": true
+  },
+  {
+   "name": "SandboxWhenIdle",
+   "observed_ms": 4.4742,
+   "min_ms": 0.0,
+   "max_ms": 9.0493,
+   "coalesced": false
+  },
+  {
+   "name": "Savage Offspring SKSE",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4985,
+   "coalesced": true
+  },
+  {
+   "name": "Save Unbaker",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4985,
+   "coalesced": true
+  },
+  {
+   "name": "SimpleActivateSKSE",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4985,
+   "coalesced": true
+  },
+  {
+   "name": "Simple Offence Suppression",
+   "observed_ms": 4.5072,
+   "min_ms": 0.0,
+   "max_ms": 9.0057,
+   "coalesced": false
+  },
+  {
+   "name": "Slayable Offspring SKSE",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5231,
+   "coalesced": true
+  },
+  {
+   "name": "Spell Perk Item Distributor",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5231,
+   "coalesced": true
+  },
+  {
+   "name": "po3_Tweaks",
+   "observed_ms": 4.4969,
+   "min_ms": 0.0,
+   "max_ms": 9.02,
+   "coalesced": false
+  },
+  {
+   "name": "Precision",
+   "observed_ms": 4.5093,
+   "min_ms": 0.0,
+   "max_ms": 9.0272,
+   "coalesced": false
+  },
+  {
+   "name": "PreSSEDisplayTweaks",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5249,
+   "coalesced": true
+  },
+  {
+   "name": "FallrimPriority",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5249,
+   "coalesced": true
+  },
+  {
+   "name": "PrismaUI",
+   "observed_ms": 13.5771,
+   "min_ms": 9.013,
+   "max_ms": 18.102,
+   "coalesced": false
+  },
+  {
+   "name": "ProjectBroHesThere",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5641,
+   "coalesced": true
+  },
+  {
+   "name": "PluginName",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5641,
+   "coalesced": true
+  },
+  {
+   "name": "QuestJournalOverhaul",
+   "observed_ms": 22.5164,
+   "min_ms": 17.9783,
+   "max_ms": 27.0805,
+   "coalesced": false
+  },
+  {
+   "name": "QuickItemTransfer",
+   "observed_ms": 4.4948,
+   "min_ms": 0.0,
+   "max_ms": 9.0329,
+   "coalesced": false
+  },
+  {
+   "name": "QuickLootIE",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5091,
+   "coalesced": true
+  },
+  {
+   "name": "race-compatibility-skse",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5091,
+   "coalesced": true
+  },
+  {
+   "name": "race-compatibility",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5091,
+   "coalesced": true
+  },
+  {
+   "name": "RaceSwapper",
+   "observed_ms": 4.572,
+   "min_ms": 0.0,
+   "max_ms": 9.0811,
+   "coalesced": false
+  },
+  {
+   "name": "ReadingIsBad",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5844,
+   "coalesced": true
+  },
+  {
+   "name": "ReadItNow",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5844,
+   "coalesced": true
+  },
+  {
+   "name": "Learn ingredients",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5844,
+   "coalesced": true
+  },
+  {
+   "name": "Remember Lockpick Angle",
+   "observed_ms": 127.7792,
+   "min_ms": 123.2416,
+   "max_ms": 132.3636,
+   "coalesced": false
+  },
+  {
+   "name": "RemoveAllItemsFix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5376,
+   "coalesced": true
+  },
+  {
+   "name": "RicochetFramework",
+   "observed_ms": 4.6924,
+   "min_ms": 0.0,
+   "max_ms": 9.23,
+   "coalesced": false
+  },
+  {
+   "name": "RoguesGallery",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.7094,
+   "coalesced": true
+  },
+  {
+   "name": "ScreenArcherMenu",
+   "observed_ms": 4.4992,
+   "min_ms": 0.0,
+   "max_ms": 9.2086,
+   "coalesced": false
+  },
+  {
+   "name": "SanguineSymphony",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5136,
+   "coalesced": true
+  },
+  {
+   "name": "SavingOnHorse",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5136,
+   "coalesced": true
+  },
+  {
+   "name": "ScaleformTranslationPP",
+   "observed_ms": 4.5092,
+   "min_ms": 0.0,
+   "max_ms": 9.0228,
+   "coalesced": false
+  },
+  {
+   "name": "SCAR",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5232,
+   "coalesced": true
+  },
+  {
+   "name": "ScrabsPapyrusExtender",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5232,
+   "coalesced": true
+  },
+  {
+   "name": "Scrambled Bugs",
+   "observed_ms": 4.5049,
+   "min_ms": 0.0,
+   "max_ms": 9.0281,
+   "coalesced": false
+  },
+  {
+   "name": "Script Effect Archetype Crash Fix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5218,
+   "coalesced": true
+  },
+  {
+   "name": "ScriptLatencyFixNG",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5218,
+   "coalesced": true
+  },
+  {
+   "name": "SeamlessFastTravel",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5218,
+   "coalesced": true
+  },
+  {
+   "name": "SexLabUtil",
+   "observed_ms": 4.5076,
+   "min_ms": 0.0,
+   "max_ms": 9.0294,
+   "coalesced": false
+  },
+  {
+   "name": "ShadowBoxing",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5204,
+   "coalesced": true
+  },
+  {
+   "name": "ShadowSceneNodeCrashFix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5204,
+   "coalesced": true
+  },
+  {
+   "name": "ShoutRecoveryOverhaul",
+   "observed_ms": 4.5128,
+   "min_ms": 0.0,
+   "max_ms": 9.0332,
+   "coalesced": false
+  },
+  {
+   "name": "ShowPlayerInMenus",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5251,
+   "coalesced": true
+  },
+  {
+   "name": "ShowRaceMenu-NG",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5251,
+   "coalesced": true
+  },
+  {
+   "name": "SimpleDiving",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5251,
+   "coalesced": true
+  },
+  {
+   "name": "SimpleDualSheath",
+   "observed_ms": 18.0265,
+   "min_ms": 13.5178,
+   "max_ms": 22.5516,
+   "coalesced": false
+  },
+  {
+   "name": "SimpleIME",
+   "observed_ms": 4.5109,
+   "min_ms": 0.0,
+   "max_ms": 9.0196,
+   "coalesced": false
+  },
+  {
+   "name": "skee",
+   "observed_ms": 4.5118,
+   "min_ms": 0.0,
+   "max_ms": 9.0346,
+   "coalesced": false
+  },
+  {
+   "name": "SKEEcosaveLoadCrashFix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5245,
+   "coalesced": true
+  },
+  {
+   "name": "SkeeHeadPartLookupFix",
+   "observed_ms": 4.5507,
+   "min_ms": 0.0,
+   "max_ms": 9.0752,
+   "coalesced": false
+  },
+  {
+   "name": "SkeletonAutoPatch",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5636,
+   "coalesced": true
+  },
+  {
+   "name": "skse-auto-heels",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5636,
+   "coalesced": true
+  },
+  {
+   "name": "SKSE_ISL",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5636,
+   "coalesced": true
+  },
+  {
+   "name": "SKSEMenuFramework",
+   "observed_ms": 4.5121,
+   "min_ms": 0.0,
+   "max_ms": 9.0757,
+   "coalesced": false
+  },
+  {
+   "name": "SkyParkourNG",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5339,
+   "coalesced": true
+  },
+  {
+   "name": "Skypatcher",
+   "observed_ms": 9.0475,
+   "min_ms": 4.5242,
+   "max_ms": 13.5814,
+   "coalesced": false
+  },
+  {
+   "name": "SkyPrompt",
+   "observed_ms": 4.5304,
+   "min_ms": 0.0,
+   "max_ms": 9.0537,
+   "coalesced": false
+  },
+  {
+   "name": "skyrim-freeze-fix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5445,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimChildWalk",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5445,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimDiag",
+   "observed_ms": 13.6823,
+   "min_ms": 9.0053,
+   "max_ms": 18.2268,
+   "coalesced": false
+  },
+  {
+   "name": "SkyrimLoadTrace",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.677,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimPartySheet",
+   "observed_ms": 53.9799,
+   "min_ms": 49.4693,
+   "max_ms": 58.6569,
+   "coalesced": false
+  },
+  {
+   "name": "SkyrimPoE",
+   "observed_ms": 36.0668,
+   "min_ms": 31.5445,
+   "max_ms": 40.5774,
+   "coalesced": false
+  },
+  {
+   "name": "SkyrimStartupBulk",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5223,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimStartupForms",
+   "observed_ms": 4.5358,
+   "min_ms": 0.0,
+   "max_ms": 9.0581,
+   "coalesced": false
+  },
+  {
+   "name": "SkyrimStartupPixels",
+   "observed_ms": 4.5364,
+   "min_ms": 0.0,
+   "max_ms": 9.085,
+   "coalesced": false
+  },
+  {
+   "name": "SkyrimStartupPlacement",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5507,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimStartupShaders",
+   "observed_ms": 4.5089,
+   "min_ms": 0.0,
+   "max_ms": 9.0596,
+   "coalesced": false
+  },
+  {
+   "name": "SkyrimStartupWait",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5237,
+   "coalesced": true
+  },
+  {
+   "name": "SkyrimUncapper",
+   "observed_ms": 21.5523,
+   "min_ms": 17.5033,
+   "max_ms": 26.076,
+   "coalesced": false
+  },
+  {
+   "name": "SkyrimUpscaler",
+   "observed_ms": 456.5626,
+   "min_ms": 452.0462,
+   "max_ms": 460.6116,
+   "coalesced": false
+  },
+  {
+   "name": "SmartNPCTargetSelector",
+   "observed_ms": 4.5091,
+   "min_ms": 0.0,
+   "max_ms": 9.0255,
+   "coalesced": false
+  },
+  {
+   "name": "SmartTalk",
+   "observed_ms": 4.5127,
+   "min_ms": 0.0,
+   "max_ms": 9.034,
+   "coalesced": false
+  },
+  {
+   "name": "SmoothArrowTrails",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5241,
+   "coalesced": true
+  },
+  {
+   "name": "SmoothCam",
+   "observed_ms": 4.5377,
+   "min_ms": 0.0,
+   "max_ms": 9.0618,
+   "coalesced": false
+  },
+  {
+   "name": "SoundRecordDistributor",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5508,
+   "coalesced": true
+  },
+  {
+   "name": "SpellAbsorptionRework",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5508,
+   "coalesced": true
+  },
+  {
+   "name": "SprintCancelsSneak",
+   "observed_ms": 4.5237,
+   "min_ms": 0.0,
+   "max_ms": 9.0745,
+   "coalesced": false
+  },
+  {
+   "name": "SPSControls",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5392,
+   "coalesced": true
+  },
+  {
+   "name": "Animation Limit Crash Fix",
+   "observed_ms": 4.6839,
+   "min_ms": 0.0,
+   "max_ms": 9.2231,
+   "coalesced": false
+  },
+  {
+   "name": "SSEDisplayTweaks",
+   "observed_ms": 18.0485,
+   "min_ms": 13.5119,
+   "max_ms": 22.7453,
+   "coalesced": false
+  },
+  {
+   "name": "SSMT_Fix",
+   "observed_ms": 17.603,
+   "min_ms": 13.0698,
+   "max_ms": 22.1396,
+   "coalesced": false
+  },
+  {
+   "name": "StaggerEffectFix",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5332,
+   "coalesced": true
+  },
+  {
+   "name": "StancesNG",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5332,
+   "coalesced": true
+  },
+  {
+   "name": "StatusIndicatorFramework",
+   "observed_ms": 39.0811,
+   "min_ms": 34.7064,
+   "max_ms": 43.6143,
+   "coalesced": false
+  },
+  {
+   "name": "StayAtSystemPageSE",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.3747,
+   "coalesced": true
+  },
+  {
+   "name": "STB_NSLIC",
+   "observed_ms": 4.553,
+   "min_ms": 0.0,
+   "max_ms": 8.9277,
+   "coalesced": false
+  },
+  {
+   "name": "StepUpOntoSKSE",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5626,
+   "coalesced": true
+  },
+  {
+   "name": "Storm Lightning",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5626,
+   "coalesced": true
+  },
+  {
+   "name": "StreamlinedInteractions",
+   "observed_ms": 4.5282,
+   "min_ms": 0.0,
+   "max_ms": 9.0908,
+   "coalesced": false
+  },
+  {
+   "name": "StuckUnderwater",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5413,
+   "coalesced": true
+  },
+  {
+   "name": "SurvivalControlPanel",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5413,
+   "coalesced": true
+  },
+  {
+   "name": "SurvivalModeImproved",
+   "observed_ms": 4.4672,
+   "min_ms": 0.0,
+   "max_ms": 9.0085,
+   "coalesced": false
+  },
+  {
+   "name": "SwiftPotion-NG",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4867,
+   "coalesced": true
+  },
+  {
+   "name": "KeepUp",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.4867,
+   "coalesced": true
+  },
+  {
+   "name": "TextureDownscaler",
+   "observed_ms": 4.516,
+   "min_ms": 0.0,
+   "max_ms": 9.0027,
+   "coalesced": false
+  },
+  {
+   "name": "TheNewGentleman",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5289,
+   "coalesced": true
+  },
+  {
+   "name": "TISC",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5289,
+   "coalesced": true
+  },
+  {
+   "name": "TK_Dodge_RE",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5289,
+   "coalesced": true
+  },
+  {
+   "name": "AI Pathing Freeze Fix",
+   "observed_ms": 9.0181,
+   "min_ms": 4.4984,
+   "max_ms": 13.547,
+   "coalesced": false
+  },
+  {
+   "name": "To Your Face AE",
+   "observed_ms": 4.5095,
+   "min_ms": 0.0,
+   "max_ms": 9.0292,
+   "coalesced": false
+  },
+  {
+   "name": "Trails",
+   "observed_ms": 4.5757,
+   "min_ms": 0.0,
+   "max_ms": 9.0954,
+   "coalesced": false
+  },
+  {
+   "name": "TrueDirectionalMovement",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5859,
+   "coalesced": true
+  },
+  {
+   "name": "TrueHUD",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5859,
+   "coalesced": true
+  },
+  {
+   "name": "TulliusNovelist",
+   "observed_ms": 4.4906,
+   "min_ms": 0.0,
+   "max_ms": 9.0765,
+   "coalesced": false
+  },
+  {
+   "name": "TulliusNovelistAutoTest",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.501,
+   "coalesced": true
+  },
+  {
+   "name": "TulliusWidgets",
+   "observed_ms": 4.465,
+   "min_ms": 0.0,
+   "max_ms": 8.966,
+   "coalesced": false
+  },
+  {
+   "name": "TweenMenuOverhaul",
+   "observed_ms": 4.5141,
+   "min_ms": 0.0,
+   "max_ms": 8.9956,
+   "coalesced": false
+  },
+  {
+   "name": "UAPNG",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5293,
+   "coalesced": true
+  },
+  {
+   "name": "UAPNGPotionSafety",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5293,
+   "coalesced": true
+  },
+  {
+   "name": "PluginName",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5293,
+   "coalesced": true
+  },
+  {
+   "name": "UnequipQuiverNG",
+   "observed_ms": 4.5038,
+   "min_ms": 0.0,
+   "max_ms": 9.0331,
+   "coalesced": false
+  },
+  {
+   "name": "UnpoisonedBlocking",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5184,
+   "coalesced": true
+  },
+  {
+   "name": "UnsearchedCorpsesIndicator",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5184,
+   "coalesced": true
+  },
+  {
+   "name": "Vendor Respawn Fix",
+   "observed_ms": 4.5226,
+   "min_ms": 0.0,
+   "max_ms": 9.041,
+   "coalesced": false
+  },
+  {
+   "name": "wheeler",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5394,
+   "coalesced": true
+  },
+  {
+   "name": "WhichKey-NG",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5394,
+   "coalesced": true
+  },
+  {
+   "name": "WhoseQuestIsItAnyway",
+   "observed_ms": 4.5108,
+   "min_ms": 0.0,
+   "max_ms": 9.0502,
+   "coalesced": false
+  },
+  {
+   "name": "WidescreenScaleRemoved",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5353,
+   "coalesced": true
+  },
+  {
+   "name": "YesImSure",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5353,
+   "coalesced": true
+  },
+  {
+   "name": "BladeAndBlunt",
+   "observed_ms": 0.0,
+   "min_ms": 0.0,
+   "max_ms": 4.5353,
+   "coalesced": true
+  },
+  {
+   "name": "zzzz_TypeMode",
+   "observed_ms": 4.4893,
+   "min_ms": 0.0,
+   "max_ms": 9.0246,
+   "coalesced": false
+  }
+ ],
+ "modules": [
+  "!!!!!!!##$Save&LoadAcceleratorForSKSECosaves.dll",
+  "_SplashScreen.dll",
+  "aaaa_TypeMode.dll",
+  "AccuratePenetration.dll",
+  "Acheron.dll",
+  "ActiveStartup.dll",
+  "ActorLimitFix.dll",
+  "ActorValueGenerator.dll",
+  "AHZmoreHUDInventory.dll",
+  "AHZmoreHUDPlugin.dll",
+  "AlchemyPlus.dll",
+  "AliasLockDeadlockFix.dll",
+  "AlphaBloodBlendingBug-Fix-NG.dll",
+  "AlternateConversationCamera.dll",
+  "AltTabFix.dll",
+  "ANDR_PapyrusFunctions.dll",
+  "AnimatedStaticReload.dll",
+  "AnimationInjector.dll",
+  "AnimationLedgeBlockNG.dll",
+  "AnimationMotionRevolution.dll",
+  "AnimationQueueFix.dll",
+  "AsyncShaderStartup.dll",
+  "AttackAnimationFlingFixNG.dll",
+  "AuroraFix.dll",
+  "AutomaticPatcher.dll",
+  "AutoPhysicsReset.dll",
+  "AutoSneakBugFix.dll",
+  "BakaWorldMapFOV.dll",
+  "BakaWorldMapSpeed.dll",
+  "BarterLimitFix.dll",
+  "BeamWalking.dll",
+  "BehaviorDataInjector.dll",
+  "BerserkerFrenzyInput.dll",
+  "BetterAltTab.dll",
+  "BetterCarriageDestinations.dll",
+  "BetterGrabbing.dll",
+  "BetterJumpingSE.dll",
+  "BetterThirdPersonSelection.dll",
+  "BlockCancelFix.dll",
+  "BoundWeaponFix.dll",
+  "BugFixesSSE.dll",
+  "CalamityAffixes.dll",
+  "CameraShake.dll",
+  "CastingBar.dll",
+  "cbp.dll",
+  "CCExtender.dll",
+  "CharacterSheet.dll",
+  "ClassicSprintingRedone.dll",
+  "ColdBreathNG.dll",
+  "CombatMusicFixNG.dll",
+  "CombatPathingRevolution.dll",
+  "CommunityShaders.dll",
+  "CompareEquipmentNG.dll",
+  "CompassNavigationOverhaul.dll",
+  "ComprehensiveAttackRatePatch.dll",
+  "ConsiderateFollowers.dll",
+  "ConsoleUtilSSE.dll",
+  "ContainerDistributionFramework.dll",
+  "ContainerItemDistributor.dll",
+  "CoreImpactFramework.dll",
+  "CraftingCategories.dll",
+  "CrashFixCompendium.dll",
+  "CrashLogger.dll",
+  "CrashTester.dll",
+  "CRDW.dll",
+  "CrosshairRefEventsFix.dll",
+  "CustomSkills.dll",
+  "CustomSkillsToolkit.dll",
+  "CustomWindow.dll",
+  "DeathDropOverhaul.dll",
+  "DeathIdleFix.dll",
+  "DescriptionFramework.dll",
+  "destroy-orphan-hazards.dll",
+  "devbench.dll",
+  "DialogueMovementEnabler.dll",
+  "DisabledReferenceIntegrityFix.dll",
+  "diskCacheEnabler.dll",
+  "DismemberingFramework.dll",
+  "DKAF.dll",
+  "dmenu.dll",
+  "DoroCollision.dll",
+  "DPIScalingFix.dll",
+  "DragonbornsBestiary.dll",
+  "DragonWar.dll",
+  "DtryKeyUtil.dll",
+  "DualWieldParryingNG.dll",
+  "DynamicArmorVariants.dll",
+  "DynamicBloodpoolFramework.dll",
+  "DynamicInventoryIconInjector.dll",
+  "DynamicMagicModificationFramework.dll",
+  "DynamicPricing.dll",
+  "DynamicStringDistributor.dll",
+  "DynamicTooltipsSE.dll",
+  "DynamicTranslationFrameworkSE.dll",
+  "DynDOLOD.DLL",
+  "EnchantableSpecialItemFix.dll",
+  "EnchantmentArtExtender.dll",
+  "EncounterZoneInformer.dll",
+  "EnemiesRespectEncounterZones.dll",
+  "EngineFixes.dll",
+  "EquipEnchantmentFix.dll",
+  "Experience.dll",
+  "FaceGenFixes.dll",
+  "FactionRanks.dll",
+  "FastDecompressSkyrim.dll",
+  "FasterCellLookup.dll",
+  "FasterSaveAndStartupLoading.dll",
+  "FasterShadows.dll",
+  "FavoritesMenuEffectsDescription.dll",
+  "FGHighVaAnchor.dll",
+  "FirstPersonScaleFix.dll",
+  "FixNotesForSkyUI.dll",
+  "FixToggleWalkRun.dll",
+  "FlatMapMarkersSSE.dll",
+  "FollowerEquipControl.dll",
+  "FollowerScaling.dll",
+  "FormListManipulator.dll",
+  "FortifyAttributeRefillFix.dll",
+  "FreshInk.dll",
+  "Fuz Ro D'oh.dll",
+  "GCBugFix.dll",
+  "GlowBeGoneSKSE.dll",
+  "GrassCacheHelperNG.dll",
+  "HairColourSync.dll",
+  "haseffect.dll",
+  "HDLocalMap.dll",
+  "hdtsmp64.dll",
+  "HitchHunter.dll",
+  "HorsePoseCorrection.dll",
+  "HorsePower.dll",
+  "ImmersiveEquipmentDisplays.dll",
+  "ImprovementNamesCustomizedSSE.dll",
+  "ImWalkinHere.dll",
+  "Inertia.dll",
+  "InfinityUI.dll",
+  "ingredient-priority-fix-ng.dll",
+  "inventory_injector_known_spells_skse.dll",
+  "InventoryInjector.dll",
+  "invisible-runes-fix.dll",
+  "ItemStackingTweaks.dll",
+  "IWantWidgetsNative.dll",
+  "JContainers64.dll",
+  "Journeyman.dll",
+  "large_sector_fix.dll",
+  "LeveledListCrashPrevention.dll",
+  "LexiconSKSE.dll",
+  "LoadAccel.dll",
+  "LoadingMenuOverhaul.dll",
+  "LocalMapIcons.dll",
+  "LocalMapUpgrade.dll",
+  "LocationalEncounterZones.dll",
+  "LockBashing.dll",
+  "LockpickRevealBar.dll",
+  "loki_DynamicAnimationCasting.dll",
+  "Magelight.dll",
+  "MagicUtil.dll",
+  "MapMarkerFramework.dll",
+  "MaxsuAIProcessFix.dll",
+  "MaxsuCombatEscape.dll",
+  "MaxsuDetectionMeter.dll",
+  "MaxsuIFrame.dll",
+  "MaxsuPoise.dll",
+  "MCMHelper.dll",
+  "MCO.dll",
+  "MediaKeysFix.dll",
+  "mfgfix.dll",
+  "ModelSwapper.dll",
+  "ModernStaggerLock.dll",
+  "ModernWaitMenu.dll",
+  "Modex.dll",
+  "ModlistUpdateChecker.dll",
+  "MoreInformativeConsole.dll",
+  "MRCrashFix.dll",
+  "MuFacialExpressionExtended.dll",
+  "MuImpactFramework.dll",
+  "MuJointFix.dll",
+  "MultithreadedPhysicsNG.dll",
+  "MusicTypeDistributor.dll",
+  "MuSkeletonEditor.dll",
+  "NativeEditorIDFix.dll",
+  "NextGenDecapitations.dll",
+  "NoAutoEquipBehaviour.dll",
+  "NoCrimeTeleportRE.dll",
+  "NoFurnitureCamera.dll",
+  "NPCsNamesDistributor.dll",
+  "NPCSoulGemRecharge.dll",
+  "NPCSpellVariance.dll",
+  "NPCWaterAIFix.dll",
+  "OBody.dll",
+  "OpenAnimationReplacer-DetectionPlugin.dll",
+  "OpenAnimationReplacer-IEDConditionExtensions.dll",
+  "OpenAnimationReplacer-RaySense.dll",
+  "OpenAnimationReplacer.dll",
+  "OSLAroused.dll",
+  "OverlayFix.dll",
+  "OverlayFpsHelper.dll",
+  "oxygenMeter2.dll",
+  "PairedAnimationImprovements.dll",
+  "PapyrusCatchUp.dll",
+  "PapyrusIniManipulator.dll",
+  "PapyrusTweaks.dll",
+  "PapyrusUtil.dll",
+  "PapyrusUtilTFC.dll",
+  "Paraglider.dll",
+  "paragon-perks.dll",
+  "ParryAll.dll",
+  "PayloadInterpreter.dll",
+  "PerkEntryPointExtender.dll",
+  "PersistentFavorites.dll",
+  "PGLite.dll",
+  "PickpocketCriminals.dll",
+  "PlayerNameRandomizer.dll",
+  "po3_AlchemyXPFix.dll",
+  "po3_AnimObjectSwapper.dll",
+  "po3_BaseObjectSwapper.dll",
+  "po3_CameraPersistenceFixes.dll",
+  "po3_ClassicParalysis.dll",
+  "po3_ConsolePlusPlus.dll",
+  "po3_CopyPasteInMenus.dll",
+  "po3_DualCastingFix.dll",
+  "po3_DynamicLocationPopups.dll",
+  "po3_EnhancedDeathCamera.dll",
+  "po3_EnhancedInvisibility.dll",
+  "po3_EnhancedReanimation.dll",
+  "po3_EssentialFavorites.dll",
+  "po3_FavoriteMiscItems.dll",
+  "po3_FloatingSubtitles.dll",
+  "po3_ItemEquipRestrictor.dll",
+  "po3_KeywordItemDistributor.dll",
+  "po3_LightPlacer.dll",
+  "po3_LockVariations.dll",
+  "po3_MagicSneakAttacks.dll",
+  "po3_MenuZoom.dll",
+  "po3_NameThoseAshpiles.dll",
+  "po3_PapyrusExtender.dll",
+  "po3_PhotoMode.dll",
+  "po3_RegionalSaveNames.dll",
+  "po3_SandboxWhenIdle.dll",
+  "po3_SavageOffspring.dll",
+  "po3_SaveUnbaker.dll",
+  "po3_SimpleActivateSKSE.dll",
+  "po3_SimpleOffenceSuppression.dll",
+  "po3_SlayableOffspring.dll",
+  "po3_SpellPerkItemDistributor.dll",
+  "po3_Tweaks.dll",
+  "Precision.dll",
+  "PreSSEDisplayTweaks.dll",
+  "PriorityMod.dll",
+  "PrismaUI.dll",
+  "ProjectBroHesThere.dll",
+  "ProjectGapClose.dll",
+  "QuestJournalOverhaul.dll",
+  "QuickItemTransfer.dll",
+  "QuickLootIE.dll",
+  "race-compatibility-skse.dll",
+  "race-compatibility.dll",
+  "RaceSwapper.dll",
+  "ReadingIsBad.dll",
+  "ReadItNow.dll",
+  "Recipes.dll",
+  "RememberLockpickAngle.dll",
+  "RemoveAllItemsFix.dll",
+  "RicochetFramework.dll",
+  "RoguesGallery.dll",
+  "samrim.dll",
+  "SanguineSymphony.dll",
+  "SavingOnHorse.dll",
+  "ScaleformTranslationPP.dll",
+  "SCAR.dll",
+  "ScrabsPapyrusExtender.dll",
+  "ScrambledBugs.dll",
+  "ScriptEffectArchetypeCrashFix.dll",
+  "ScriptLatencyFixNG.dll",
+  "SeamlessFastTravel.dll",
+  "SexLabUtil.dll",
+  "ShadowBoxing.dll",
+  "ShadowSceneNodeCrashFix.dll",
+  "ShoutRecoveryOverhaul.dll",
+  "ShowPlayerInMenus.dll",
+  "ShowRaceMenu-NG.dll",
+  "SimpleDiving.dll",
+  "SimpleDualSheath.dll",
+  "SimpleIME.dll",
+  "skee64.dll",
+  "SKEEcosaveLoadCrashFix.dll",
+  "SkeeHeadPartLookupFix.dll",
+  "SkeletonAutoPatch.dll",
+  "skse-auto-heels.dll",
+  "SKSE_ISL.dll",
+  "SKSEMenuFramework.dll",
+  "SkyParkourNG.dll",
+  "SkyPatcher.dll",
+  "SkyPrompt.dll",
+  "skyrim-freeze-fix.dll",
+  "SkyrimChildWalk.dll",
+  "SkyrimDiag.dll",
+  "SkyrimLoadTrace.dll",
+  "SkyrimPartySheet.dll",
+  "SkyrimPoE.dll",
+  "SkyrimStartupBulk.dll",
+  "SkyrimStartupForms.dll",
+  "SkyrimStartupPixels.dll",
+  "SkyrimStartupPlacement.dll",
+  "SkyrimStartupShaders.dll",
+  "SkyrimStartupWait.dll",
+  "SkyrimUncapper.dll",
+  "SkyrimUpscaler.dll",
+  "SmartNPCTargetSelector.dll",
+  "SmartTalk.dll",
+  "SmoothArrowTrails.dll",
+  "SmoothCam.dll",
+  "SoundRecordDistributor.dll",
+  "SpellAbsorptionRework.dll",
+  "SprintCancelsSneak.dll",
+  "SPSControls.dll",
+  "SrtCrashFix64.dll",
+  "SSEDisplayTweaks.dll",
+  "SSMT_Fix.dll",
+  "StaggerEffectFix.dll",
+  "StancesNG.dll",
+  "StatusIndicatorFramework.dll",
+  "StayAtSystemPageSE.dll",
+  "STB_NSLIC.dll",
+  "StepUpOntoSKSE.dll",
+  "StormLightning.dll",
+  "StreamlinedInteractions.dll",
+  "StuckUnderwater.dll",
+  "SurvivalControlPanel.dll",
+  "SurvivalModeImproved.dll",
+  "SwiftPotion-NG.dll",
+  "tesfankeepup.dll",
+  "TextureDownscaler.dll",
+  "TheNewGentleman.dll",
+  "TISC.dll",
+  "TK_Dodge_RE.dll",
+  "TMS_AIPathingFreezeFix.dll",
+  "ToYourFace.dll",
+  "Trails.dll",
+  "TrueDirectionalMovement.dll",
+  "TrueHUD.dll",
+  "TulliusNovelist.dll",
+  "TulliusNovelistAutoTest.dll",
+  "TulliusWidgets.dll",
+  "TweenMenuOverhaul.dll",
+  "UAPNG.dll",
+  "UAPNGPotionSafety.dll",
+  "UND.dll",
+  "UnequipQuiverNG.dll",
+  "UnpoisonedBlocking.dll",
+  "UnsearchedCorpsesIndicator.dll",
+  "VendorRespawnFix.dll",
+  "wheeler.dll",
+  "WhichKey-NG.dll",
+  "WhoseQuestIsItAnyway.dll",
+  "WidescreenScaleRemoved.dll",
+  "YesImSure.dll",
+  "ZladeAndBlunt.dll",
+  "zzzz_TypeMode.dll"
+ ]
+}

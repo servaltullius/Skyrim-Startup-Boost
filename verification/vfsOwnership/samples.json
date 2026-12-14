@@ -1,0 +1,317 @@
+{
+ "binary": {
+  "bytes_in_image": 1888256,
+  "dll_sha256": "5c319c3b9b375aa235c370957c2e37d5f9eef971e0ad91eab453994486323b66",
+  "pdb_signature_verified": true
+ },
+ "sources": {
+  "ntdll.cpp": "5FC61497634F1D853D1DC564A3F29CFE38E95EEB7C9863EDF7582BC6095394E4",
+  "kernel32.cpp": "9AC44F4DC40498FE2E17F4E0FF7E99AD815B00CE0517590F5AD51678707177AE",
+  "directory_scan.cpp": "0D37EE0FFA4B602B5A6A9A174DB7B5DC7AC0834B3B29B52FEEF2316C56A4F1CE"
+ },
+ "reviewed_sites": 13,
+ "unit": "samples",
+ "game_uses_one_thread_at_a_time": true,
+ "launcher_includes_workers": true,
+ "reports": {
+  "B6": {
+   "launcher": {
+    "total": 6056,
+    "assigned": 545,
+    "samples": {
+     "in_vfs": 243,
+     "at_system_call": 0,
+     "other_callee": 302
+    },
+    "calls": {},
+    "other_by_leaf": {
+     "ntdll.dll": 270,
+     "vcruntime140.dll": 28,
+     "ucrtbase.dll": 1,
+     "kernelbase.dll": 1,
+     "kernel32.dll": 2
+    }
+   },
+   "pre": {
+    "total": 10093,
+    "assigned": 2570,
+    "samples": {
+     "in_vfs": 294,
+     "at_system_call": 1857,
+     "other_callee": 419
+    },
+    "calls": {
+     "NtClose": 204,
+     "LoadLibraryExW": 56,
+     "NtOpenFile": 701,
+     "NtCreateFile": 348,
+     "NtQueryAttributesFile": 244,
+     "NtQueryDirectoryFile": 57,
+     "NtQueryFullAttributesFile": 126,
+     "NtQueryInformationFile": 33,
+     "GetPrivateProfileStringA": 88
+    },
+    "other_by_leaf": {
+     "ntdll.dll": 370,
+     "ucrtbase.dll": 12,
+     "kernelbase.dll": 9,
+     "vcruntime140.dll": 7,
+     "kernel32.dll": 20,
+     "msvcp140.dll": 1
+    }
+   },
+   "transition": {
+    "total": 2609,
+    "assigned": 120,
+    "samples": {
+     "in_vfs": 42,
+     "at_system_call": 35,
+     "other_callee": 43
+    },
+    "calls": {
+     "NtOpenFile": 3,
+     "NtQueryAttributesFile": 6,
+     "NtClose": 3,
+     "NtQueryFullAttributesFile": 2,
+     "NtCreateFile": 21
+    },
+    "other_by_leaf": {
+     "ntdll.dll": 37,
+     "ucrtbase.dll": 1,
+     "kernel32.dll": 3,
+     "vcruntime140.dll": 1,
+     "kernelbase.dll": 1
+    }
+   },
+   "data": {
+    "total": 11347,
+    "assigned": 1616,
+    "samples": {
+     "in_vfs": 170,
+     "at_system_call": 1202,
+     "other_callee": 244
+    },
+    "calls": {
+     "NtQueryFullAttributesFile": 28,
+     "NtCreateFile": 869,
+     "NtQueryInformationFile": 33,
+     "NtClose": 97,
+     "NtOpenFile": 167,
+     "NtQueryDirectoryFile": 8
+    },
+    "other_by_leaf": {
+     "ntdll.dll": 208,
+     "kernelbase.dll": 9,
+     "kernel32.dll": 11,
+     "vcruntime140.dll": 10,
+     "ucrtbase.dll": 6
+    }
+   },
+   "dispatch": {
+    "total": 10825,
+    "assigned": 1400,
+    "samples": {
+     "in_vfs": 393,
+     "at_system_call": 622,
+     "other_callee": 385
+    },
+    "calls": {
+     "NtOpenFile": 175,
+     "NtClose": 51,
+     "NtQueryInformationFile": 113,
+     "NtQueryAttributesFile": 14,
+     "NtCreateFile": 218,
+     "NtQueryDirectoryFile": 21,
+     "NtQueryFullAttributesFile": 26,
+     "GetPrivateProfileStringA": 4
+    },
+    "other_by_leaf": {
+     "ntdll.dll": 317,
+     "vcruntime140.dll": 24,
+     "ucrtbase.dll": 24,
+     "kernelbase.dll": 8,
+     "kernel32.dll": 12
+    }
+   },
+   "game": {
+    "total": 34874,
+    "assigned": 5706,
+    "samples": {
+     "in_vfs": 899,
+     "at_system_call": 3716,
+     "other_callee": 1091
+    },
+    "calls": {
+     "NtClose": 355,
+     "LoadLibraryExW": 56,
+     "NtOpenFile": 1046,
+     "NtCreateFile": 1456,
+     "NtQueryAttributesFile": 264,
+     "NtQueryDirectoryFile": 86,
+     "NtQueryFullAttributesFile": 182,
+     "NtQueryInformationFile": 179,
+     "GetPrivateProfileStringA": 92
+    },
+    "other_by_leaf": {
+     "ntdll.dll": 932,
+     "ucrtbase.dll": 43,
+     "kernelbase.dll": 27,
+     "vcruntime140.dll": 42,
+     "kernel32.dll": 46,
+     "msvcp140.dll": 1
+    }
+   }
+  },
+  "B7": {
+   "launcher": {
+    "total": 8300,
+    "assigned": 2525,
+    "samples": {
+     "in_vfs": 243,
+     "at_system_call": 0,
+     "other_callee": 2282
+    },
+    "calls": {},
+    "other_by_leaf": {
+     "ntdll.dll": 2223,
+     "kernel32.dll": 2,
+     "kernelbase.dll": 12,
+     "ucrtbase.dll": 16,
+     "vcruntime140.dll": 29
+    }
+   },
+   "pre": {
+    "total": 9752,
+    "assigned": 2541,
+    "samples": {
+     "in_vfs": 278,
+     "at_system_call": 1872,
+     "other_callee": 391
+    },
+    "calls": {
+     "NtClose": 193,
+     "NtOpenFile": 699,
+     "LoadLibraryExW": 68,
+     "NtQueryAttributesFile": 245,
+     "NtCreateFile": 357,
+     "NtQueryFullAttributesFile": 146,
+     "NtQueryInformationFile": 44,
+     "NtQueryDirectoryFile": 45,
+     "GetPrivateProfileStringA": 75
+    },
+    "other_by_leaf": {
+     "ntdll.dll": 351,
+     "ucrtbase.dll": 10,
+     "kernel32.dll": 22,
+     "kernelbase.dll": 3,
+     "vcruntime140.dll": 2,
+     "msvcp140.dll": 3
+    }
+   },
+   "transition": {
+    "total": 2484,
+    "assigned": 108,
+    "samples": {
+     "in_vfs": 40,
+     "at_system_call": 32,
+     "other_callee": 36
+    },
+    "calls": {
+     "NtCreateFile": 16,
+     "NtQueryDirectoryFile": 1,
+     "NtClose": 4,
+     "NtQueryInformationFile": 1,
+     "NtQueryAttributesFile": 5,
+     "NtQueryFullAttributesFile": 2,
+     "NtOpenFile": 3
+    },
+    "other_by_leaf": {
+     "ntdll.dll": 30,
+     "kernel32.dll": 1,
+     "ucrtbase.dll": 2,
+     "kernelbase.dll": 2,
+     "vcruntime140.dll": 1
+    }
+   },
+   "data": {
+    "total": 11272,
+    "assigned": 1532,
+    "samples": {
+     "in_vfs": 202,
+     "at_system_call": 1126,
+     "other_callee": 204
+    },
+    "calls": {
+     "NtOpenFile": 100,
+     "NtCreateFile": 896,
+     "NtQueryInformationFile": 24,
+     "NtQueryFullAttributesFile": 24,
+     "NtClose": 79,
+     "NtQueryDirectoryFile": 3
+    },
+    "other_by_leaf": {
+     "ucrtbase.dll": 11,
+     "ntdll.dll": 177,
+     "vcruntime140.dll": 6,
+     "kernel32.dll": 9,
+     "kernelbase.dll": 1
+    }
+   },
+   "dispatch": {
+    "total": 10719,
+    "assigned": 1351,
+    "samples": {
+     "in_vfs": 413,
+     "at_system_call": 596,
+     "other_callee": 342
+    },
+    "calls": {
+     "NtOpenFile": 183,
+     "NtClose": 52,
+     "NtQueryFullAttributesFile": 22,
+     "NtCreateFile": 197,
+     "NtQueryAttributesFile": 17,
+     "NtQueryDirectoryFile": 19,
+     "NtQueryInformationFile": 105,
+     "GetPrivateProfileStringA": 1
+    },
+    "other_by_leaf": {
+     "ntdll.dll": 291,
+     "kernel32.dll": 14,
+     "msvcp140.dll": 1,
+     "kernelbase.dll": 9,
+     "vcruntime140.dll": 15,
+     "ucrtbase.dll": 12
+    }
+   },
+   "game": {
+    "total": 34227,
+    "assigned": 5532,
+    "samples": {
+     "in_vfs": 933,
+     "at_system_call": 3626,
+     "other_callee": 973
+    },
+    "calls": {
+     "NtClose": 328,
+     "NtOpenFile": 985,
+     "LoadLibraryExW": 68,
+     "NtQueryAttributesFile": 267,
+     "NtCreateFile": 1466,
+     "NtQueryFullAttributesFile": 194,
+     "NtQueryInformationFile": 174,
+     "NtQueryDirectoryFile": 68,
+     "GetPrivateProfileStringA": 76
+    },
+    "other_by_leaf": {
+     "ntdll.dll": 849,
+     "ucrtbase.dll": 35,
+     "kernel32.dll": 46,
+     "kernelbase.dll": 15,
+     "vcruntime140.dll": 24,
+     "msvcp140.dll": 4
+    }
+   }
+  }
+ }
+}

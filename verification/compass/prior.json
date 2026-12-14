@@ -1,0 +1,475 @@
+{
+  "medians": {
+    "archive": {
+      "game_to_engine_preload": 0.709642,
+      "engine_preload_to_cs": 1.7155,
+      "cs_to_skse_fcl": 6.288,
+      "skse_fcl_to_post": 2.6235,
+      "post_to_postpost": 1.3705,
+      "postpost_to_d3d": 9.224,
+      "d3d_to_original_swap": 0.4195,
+      "original_swap_to_proxy": 5.4415,
+      "proxy_to_pbr": 0.7365,
+      "pbr_to_init3d": 3.3895,
+      "init3d_to_input": 0.261,
+      "game_to_input": 32.263,
+      "input_to_menu": 80.7085,
+      "mo_to_menu": 130.492,
+      "mo_to_game": 16.5315
+    }
+  },
+  "runs": [
+    {
+      "label": "trace5",
+      "game": "2026-12-12T13:52:21.0608057+09:00",
+      "config": {
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "usvfs_hash": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+        "kid": "1EEEF028D404BC1D0DF93DEEEE2400E8F4A3EDF5E3211DD0F1144D829443CF52",
+        "crc": "absent",
+        "trace": "4776B08219F5C3E04423C18E90CF4A9CB01BCF9AEABEC3E58D6CCC00191C6977",
+        "compass_ini": null,
+        "skse_count": 348,
+        "skse_plugins": "6bdb23112b1f1cfbdfdc8ddc7596cf3bb3ba0905670810813cc7c8e5b6a955bc"
+      },
+      "compass": null,
+      "seconds": {
+        "game_to_engine_preload": 0.729195,
+        "engine_preload_to_cs": 1.664,
+        "cs_to_skse_fcl": 6.273,
+        "skse_fcl_to_post": 2.82,
+        "post_to_postpost": 1.437,
+        "postpost_to_d3d": 10.165,
+        "d3d_to_original_swap": 0.416,
+        "original_swap_to_proxy": 5.427,
+        "proxy_to_pbr": 0.736,
+        "pbr_to_init3d": 3.558,
+        "init3d_to_input": 0.252,
+        "game_to_input": 33.477,
+        "input_to_menu": 80.479,
+        "mo_to_menu": 131.68,
+        "mo_to_game": 17.724
+      },
+      "system": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 36.8,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 17,
+          "mean_busy": 51.7,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 66,
+          "mean_busy": 50.0,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 48,
+          "mean_busy": 46.3,
+          "saturated": 0
+        }
+      },
+      "interior": {
+        "postpost_to_d3d": {
+          "from_ms": 1664.5,
+          "to_ms": 101.8,
+          "wall_s": 8.399,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 8.844,
+          "kernel_s": 5.859,
+          "reads": 39162,
+          "read_mib": 112.75,
+          "top_continuous_thread_s": 8.078,
+          "main_s": 8.078
+        },
+        "d3d_to_proxy": {
+          "from_ms": 206.1,
+          "to_ms": 122.8,
+          "wall_s": 5.514,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 5.969,
+          "kernel_s": 2.297,
+          "reads": 417,
+          "read_mib": 77.72,
+          "top_continuous_thread_s": 5.172,
+          "main_s": 5.172
+        },
+        "proxy_to_input": {
+          "from_ms": 186.5,
+          "to_ms": 95.2,
+          "wall_s": 4.264,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 4.453,
+          "kernel_s": 1.109,
+          "reads": 6540,
+          "read_mib": 112.63,
+          "top_continuous_thread_s": 4.031,
+          "main_s": 4.031
+        }
+      },
+      "hud": {},
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 52044,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        }
+      }
+    },
+    {
+      "label": "trace6",
+      "game": "2026-12-12T13:55:17.106912+09:00",
+      "config": {
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "usvfs_hash": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+        "kid": "1EEEF028D404BC1D0DF93DEEEE2400E8F4A3EDF5E3211DD0F1144D829443CF52",
+        "crc": "absent",
+        "trace": "4776B08219F5C3E04423C18E90CF4A9CB01BCF9AEABEC3E58D6CCC00191C6977",
+        "compass_ini": null,
+        "skse_count": 348,
+        "skse_plugins": "6bdb23112b1f1cfbdfdc8ddc7596cf3bb3ba0905670810813cc7c8e5b6a955bc"
+      },
+      "compass": null,
+      "seconds": {
+        "game_to_engine_preload": 0.690088,
+        "engine_preload_to_cs": 1.844,
+        "cs_to_skse_fcl": 6.345,
+        "skse_fcl_to_post": 2.526,
+        "post_to_postpost": 1.281,
+        "postpost_to_d3d": 9.345,
+        "d3d_to_original_swap": 0.378,
+        "original_swap_to_proxy": 5.454,
+        "proxy_to_pbr": 0.699,
+        "pbr_to_init3d": 3.111,
+        "init3d_to_input": 0.27,
+        "game_to_input": 31.943,
+        "input_to_menu": 83.275,
+        "mo_to_menu": 131.735,
+        "mo_to_game": 16.517
+      },
+      "system": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 22.7,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 17,
+          "mean_busy": 46.5,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 66,
+          "mean_busy": 51.3,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 49,
+          "mean_busy": 63.4,
+          "saturated": 1
+        }
+      },
+      "interior": {
+        "postpost_to_d3d": {
+          "from_ms": 178.7,
+          "to_ms": 67.9,
+          "wall_s": 9.098,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 8.688,
+          "kernel_s": 5.766,
+          "reads": 43941,
+          "read_mib": 132.17,
+          "top_continuous_thread_s": 8.0,
+          "main_s": 8.0
+        },
+        "d3d_to_proxy": {
+          "from_ms": 228.8,
+          "to_ms": 175.7,
+          "wall_s": 5.427,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 6.0,
+          "kernel_s": 2.062,
+          "reads": 407,
+          "read_mib": 77.72,
+          "top_continuous_thread_s": 5.219,
+          "main_s": 5.219
+        },
+        "proxy_to_input": {
+          "from_ms": 124.2,
+          "to_ms": 50.7,
+          "wall_s": 3.905,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 4.109,
+          "kernel_s": 0.906,
+          "reads": 6540,
+          "read_mib": 112.63,
+          "top_continuous_thread_s": 3.688,
+          "main_s": 3.688
+        }
+      },
+      "hud": {},
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 48976,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        }
+      }
+    },
+    {
+      "label": "trace7",
+      "game": "2026-12-12T13:58:07.6533567+09:00",
+      "config": {
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "usvfs_hash": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+        "kid": "1EEEF028D404BC1D0DF93DEEEE2400E8F4A3EDF5E3211DD0F1144D829443CF52",
+        "crc": "absent",
+        "trace": "4776B08219F5C3E04423C18E90CF4A9CB01BCF9AEABEC3E58D6CCC00191C6977",
+        "compass_ini": null,
+        "skse_count": 348,
+        "skse_plugins": "6bdb23112b1f1cfbdfdc8ddc7596cf3bb3ba0905670810813cc7c8e5b6a955bc"
+      },
+      "compass": null,
+      "seconds": {
+        "game_to_engine_preload": 0.642644,
+        "engine_preload_to_cs": 1.67,
+        "cs_to_skse_fcl": 6.281,
+        "skse_fcl_to_post": 2.671,
+        "post_to_postpost": 1.51,
+        "postpost_to_d3d": 9.103,
+        "d3d_to_original_swap": 0.423,
+        "original_swap_to_proxy": 5.719,
+        "proxy_to_pbr": 0.737,
+        "pbr_to_init3d": 3.46,
+        "init3d_to_input": 0.366,
+        "game_to_input": 32.583,
+        "input_to_menu": 78.608,
+        "mo_to_menu": 127.383,
+        "mo_to_game": 16.192
+      },
+      "system": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 41.2,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 16,
+          "mean_busy": 48.7,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 66,
+          "mean_busy": 53.3,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 45,
+          "mean_busy": 51.4,
+          "saturated": 0
+        }
+      },
+      "interior": {
+        "postpost_to_d3d": {
+          "from_ms": 209.7,
+          "to_ms": 98.9,
+          "wall_s": 8.794,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 8.422,
+          "kernel_s": 5.406,
+          "reads": 43941,
+          "read_mib": 132.17,
+          "top_continuous_thread_s": 7.703,
+          "main_s": 7.703
+        },
+        "d3d_to_proxy": {
+          "from_ms": 234.3,
+          "to_ms": 25.1,
+          "wall_s": 5.883,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 6.312,
+          "kernel_s": 2.344,
+          "reads": 424,
+          "read_mib": 77.75,
+          "top_continuous_thread_s": 5.625,
+          "main_s": 5.625
+        },
+        "proxy_to_input": {
+          "from_ms": 279.5,
+          "to_ms": 279.4,
+          "wall_s": 4.004,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 4.312,
+          "kernel_s": 0.875,
+          "reads": 6485,
+          "read_mib": 112.39,
+          "top_continuous_thread_s": 3.938,
+          "main_s": 3.938
+        }
+      },
+      "hud": {},
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 2404,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        }
+      }
+    },
+    {
+      "label": "trace8",
+      "game": "2026-12-12T14:00:48.4719895+09:00",
+      "config": {
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "usvfs_hash": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+        "kid": "1EEEF028D404BC1D0DF93DEEEE2400E8F4A3EDF5E3211DD0F1144D829443CF52",
+        "crc": "absent",
+        "trace": "4776B08219F5C3E04423C18E90CF4A9CB01BCF9AEABEC3E58D6CCC00191C6977",
+        "compass_ini": null,
+        "skse_count": 348,
+        "skse_plugins": "6bdb23112b1f1cfbdfdc8ddc7596cf3bb3ba0905670810813cc7c8e5b6a955bc"
+      },
+      "compass": null,
+      "seconds": {
+        "game_to_engine_preload": 0.775011,
+        "engine_preload_to_cs": 1.761,
+        "cs_to_skse_fcl": 6.295,
+        "skse_fcl_to_post": 2.576,
+        "post_to_postpost": 1.304,
+        "postpost_to_d3d": 8.938,
+        "d3d_to_original_swap": 0.447,
+        "original_swap_to_proxy": 5.429,
+        "proxy_to_pbr": 0.741,
+        "pbr_to_init3d": 3.319,
+        "init3d_to_input": 0.235,
+        "game_to_input": 31.82,
+        "input_to_menu": 80.938,
+        "mo_to_menu": 129.304,
+        "mo_to_game": 16.546
+      },
+      "system": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 38.6,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 17,
+          "mean_busy": 61.6,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 62,
+          "mean_busy": 44.7,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 50,
+          "mean_busy": 47.6,
+          "saturated": 0
+        }
+      },
+      "interior": {
+        "postpost_to_d3d": {
+          "from_ms": 130.5,
+          "to_ms": 122.2,
+          "wall_s": 8.685,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 8.031,
+          "kernel_s": 5.422,
+          "reads": 43941,
+          "read_mib": 132.17,
+          "top_continuous_thread_s": 7.391,
+          "main_s": 7.391
+        },
+        "d3d_to_proxy": {
+          "from_ms": 177.5,
+          "to_ms": 226.6,
+          "wall_s": 5.472,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 5.812,
+          "kernel_s": 1.875,
+          "reads": 426,
+          "read_mib": 77.71,
+          "top_continuous_thread_s": 5.266,
+          "main_s": 5.266
+        },
+        "proxy_to_input": {
+          "from_ms": 68.3,
+          "to_ms": 288.7,
+          "wall_s": 3.938,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 4.328,
+          "kernel_s": 1.219,
+          "reads": 6475,
+          "read_mib": 95.71,
+          "top_continuous_thread_s": 3.922,
+          "main_s": 3.922
+        }
+      },
+      "hud": {},
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 63300,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        }
+      }
+    }
+  ]
+}

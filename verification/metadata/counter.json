@@ -1,0 +1,1439 @@
+{
+  "digests": {
+    "469016996868730652": {
+      "evidence": []
+    },
+    "3619190388702198973": {
+      "evidence": [
+        {
+          "bytes": 2535,
+          "offset_ms": -0.271,
+          "event": "reviewScanTrial/B4",
+          "ticks": 134415554391657292
+        }
+      ]
+    },
+    "4840671533082886776": {
+      "evidence": [
+        {
+          "bytes": 2535,
+          "offset_ms": -0.136,
+          "event": "dirScanTrial/stable1",
+          "ticks": 134415302638448647
+        }
+      ]
+    },
+    "8021608367600578695": {
+      "evidence": [
+        {
+          "bytes": 2535,
+          "offset_ms": 0.259,
+          "event": "shaderTrial/fast2",
+          "ticks": 134415361454192598
+        }
+      ]
+    },
+    "9226585965156164018": {
+      "evidence": [
+        {
+          "bytes": 2535,
+          "offset_ms": 0.347,
+          "event": "batchTrial/fast2",
+          "ticks": 134415325970383473
+        }
+      ]
+    },
+    "9926891477283723748": {
+      "evidence": [
+        {
+          "bytes": 2535,
+          "offset_ms": -0.214,
+          "event": "dataTrial/fast2",
+          "ticks": 134415378362017867
+        }
+      ]
+    },
+    "13294039662475212749": {
+      "evidence": [
+        {
+          "bytes": 2535,
+          "offset_ms": 0.193,
+          "event": "jointTrial/suite2",
+          "ticks": 134415313709091932
+        }
+      ]
+    },
+    "13840984580070228336": {
+      "evidence": [
+        {
+          "bytes": 2535,
+          "offset_ms": -0.082,
+          "event": "childrenTrial/fast2",
+          "ticks": 134415406819969183
+        }
+      ]
+    },
+    "15051982050728640264": {
+      "evidence": [
+        {
+          "bytes": 2535,
+          "offset_ms": -0.136,
+          "event": "pixelsTrial/B4",
+          "ticks": 134415528510258647
+        }
+      ]
+    },
+    "16548330102309197366": {
+      "evidence": [
+        {
+          "bytes": 2535,
+          "offset_ms": 0.169,
+          "event": "perfTrial/fast2",
+          "ticks": 134415342497081693
+        }
+      ]
+    }
+  },
+  "measurement": {
+    "label": "B1",
+    "variant": "B",
+    "seconds": {
+      "mo_to_game": 5.35,
+      "game_to_input": 16.025,
+      "input_to_data": 17.452,
+      "game_to_data": 33.477,
+      "data_to_menu": 23.643,
+      "game_to_menu": 57.12,
+      "mo_to_menu": 62.47,
+      "menu_to_loading_closed": 0.021,
+      "kid_lookup": 2.288,
+      "kid_distribution": 0.908,
+      "sky_total": 1.12369,
+      "sky_spell_in_total": 0.299392,
+      "oar_reported_sum": 3.987,
+      "pg_main_wait": 0.455,
+      "mo_before_root": 4.226,
+      "root_build": 0.531,
+      "mappings_to_game": 0.58,
+      "game_to_skse_fcl": 2.26098,
+      "skse_fcl_to_postpost": 2.872,
+      "postpost_to_d3d": 4.757,
+      "d3d_to_pbr": 3.468,
+      "pbr_to_init3d": 2.44,
+      "init3d_to_input": 0.227,
+      "d3d_to_input": 6.135,
+      "postpost_to_input": 10.892,
+      "postpost_to_data": 28.344,
+      "mo_to_loading_closed": 62.49125,
+      "source_lists_engine": 0.32,
+      "large_refs_engine": 0.04,
+      "mo_to_ready": 62.49125
+    },
+    "timestamps": {
+      "mo": "2026-12-12T22:31:45.174747+09:00",
+      "game": "2026-12-12T22:31:50.525023+09:00",
+      "skse_fcl": "2026-12-12T22:31:52.786000+09:00",
+      "input": "2026-12-12T22:32:06.550000+09:00",
+      "data": "2026-12-12T22:32:24.002000+09:00",
+      "kid_begin": "2026-12-12T22:32:36.973000+09:00",
+      "kid_end": "2026-12-12T22:32:40.169000+09:00",
+      "sky_end": "2026-12-12T22:32:45.500000+09:00",
+      "menu": "2026-12-12T22:32:47.645000+09:00",
+      "loading_closed": "2026-12-12T22:32:47.666000+09:00"
+    },
+    "common": {
+      "skse_count": 352,
+      "skse_order_sha": "d30693d33772127a9650c17a7de15896e4b1e82e663afa46533cf4f017036666",
+      "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+      "kid_rows": 5786,
+      "kid_ini": 356,
+      "load_accel_calls": {
+        "source_lists": 1432963,
+        "large_refs": 153343
+      }
+    },
+    "loaded": 354,
+    "usvfs": "0.5.7.2",
+    "modules": {
+      "AsyncShaderStartup": {
+        "pixel": {
+          "queued": 14733,
+          "compiled": 14733,
+          "failed": 0,
+          "syncFallback": 0,
+          "backpressure": 0,
+          "setShaderWaits": 0,
+          "syncQi": 0,
+          "drain_s": 0.004
+        },
+        "driver": {
+          "creates": 24,
+          "reused": 23,
+          "fallback": 0,
+          "loads": 22,
+          "hits": 21,
+          "real": 1,
+          "destroys": 17,
+          "deferred": 17,
+          "mutations": 0,
+          "openRefs": 7,
+          "real_s": 0.116
+        }
+      },
+      "FasterSaveAndStartupLoading": {
+        "summaries": {
+          "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 0.942 s (budget 2048 MiB)",
+          "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+          "DynamicCastCache": "on, hits ~11403264, misses 996172 (hitRate 91.97%), extVtBypass 4, checks 11239, MISMATCHES 0",
+          "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+          "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+          "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240025, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+          "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+          "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+          "BSStringPoolFast": "on, CI 4548920 (hits 3169820, misses 1379100, fb 0), CS 68121 (hits 38148, misses 29973, fb 0), seeded 65536 buckets (2754 entries), releases 129368, missWalks 1, indexed 1310719/1420729 (128.0 MiB), checks 1648, MISMATCHES 0"
+        },
+        "checks": 19169,
+        "mismatches": 0,
+        "mapped": 4290,
+        "dynamic_cast_hit_rate": 91.97,
+        "prefetch_mib": 1108.16,
+        "string_lookups": 4617041
+      }
+    },
+    "load_accel": {
+      "source_lists": {
+        "calls": 1432963,
+        "mismatches": 0,
+        "total_s": 0.41,
+        "engine_s": 0.32
+      },
+      "large_refs": {
+        "calls": 153343,
+        "mismatches": 0,
+        "total_s": 0.34,
+        "engine_s": 0.04
+      }
+    },
+    "kid": {
+      "sha256": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+      "order": {
+        "order_sha256": "6ab7bd4049938111957e6e76d20277aa0e4c9385c48dba3037d59a867c164bf2",
+        "ordinal": {
+          "HighHeel": 1405,
+          "OCF_FeetTypeHeels_Boots": 1404
+        },
+        "totals": {
+          "OCF_FeetTypeHeels_Boots": "83/24607",
+          "HighHeel": "503/24607"
+        }
+      },
+      "counts_previously_observed": true
+    },
+    "system_cpu": {
+      "pre_launch": {
+        "samples": 9,
+        "mean_busy": 9.3,
+        "saturated": 0
+      },
+      "mo_to_game": {
+        "samples": 6,
+        "mean_busy": 23.0,
+        "saturated": 0
+      },
+      "game_to_data": {
+        "samples": 33,
+        "mean_busy": 30.4,
+        "saturated": 0
+      },
+      "data_to_menu": {
+        "samples": 24,
+        "mean_busy": 32.5,
+        "saturated": 0
+      }
+    },
+    "menu": {
+      "controls": true,
+      "main": true,
+      "message_box": false,
+      "frame": 2548,
+      "poll": "2026-12-12T22:32:11.274000+09:00"
+    },
+    "order": {
+      "existing": 347,
+      "added": [
+        "AsyncShaderStartup.dll",
+        "FasterSaveAndStartupLoading.dll",
+        "SkyrimChildWalk.dll",
+        "SkyrimLoadTrace.dll",
+        "SkyrimStartupForms.dll",
+        "SkyrimStartupPixels.dll",
+        "SkyrimStartupShaders.dll"
+      ],
+      "changed_version_labels": []
+    },
+    "ini": {
+      "skipped": 26295,
+      "calls": 38916,
+      "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+      "scan_missing": false
+    },
+    "shader_cache": {
+      "calls": 116,
+      "bypass": 0,
+      "hits": 34,
+      "compiled": 82,
+      "added": 82,
+      "failed": 0,
+      "compared": 0,
+      "different": 0,
+      "deps_changed": 0,
+      "total_us": 2364823,
+      "compile_us": 2124642,
+      "entries": 0,
+      "signature": "CBBEF6E63E030A300E7648E971203910FAE7E5D5128D0B74FF76AFDA6BAF5AF7"
+    },
+    "animations": {
+      "DefaultMale": {
+        "original": 17720,
+        "registered": 28513,
+        "replacements": 21496,
+        "queue": 22521,
+        "submods": 3150,
+        "fingerprint": 10304606831823920960,
+        "lookups": 10793,
+        "visits": 3150,
+        "batches": 1,
+        "duplicates": 11728
+      },
+      "DefaultFemale": {
+        "original": 17720,
+        "registered": 29016,
+        "replacements": 22064,
+        "queue": 23436,
+        "submods": 3324,
+        "fingerprint": 5194849860449305965,
+        "lookups": 11296,
+        "visits": 6462,
+        "batches": 2,
+        "duplicates": 12140
+      }
+    },
+    "paths": {
+      "directories": 8012,
+      "files": 105883,
+      "roots": 26,
+      "elapsed_ms": 2239,
+      "wait_ms": 0,
+      "fingerprint": 10184749577879901993
+    },
+    "groups": 18,
+    "copy": {
+      "staged": 62,
+      "bytes": 158762546,
+      "screenshots": 0,
+      "in_stock_game": 0
+    },
+    "children": {
+      "calls": 82959,
+      "player": 44371,
+      "zero": 0,
+      "checks": 44370,
+      "present": 0,
+      "added": 44371,
+      "direct": 44115,
+      "mismatches": 0,
+      "foreign": 0,
+      "disabled": 0,
+      "engine_ns": 61200,
+      "search_ns": 441726900,
+      "player_ns": 451614900,
+      "total_ns": 461646600,
+      "length": 44371,
+      "tid": 48368
+    },
+    "large": {
+      "counts": {
+        "file_calls": 1432963,
+        "entries": 40096,
+        "file_checks": 25795,
+        "refs": 153343,
+        "skipped": 149085,
+        "engine_walks": 4258,
+        "checks": 6361,
+        "worlds": 107,
+        "lists": 30841,
+        "empty": 52780,
+        "distinct": 205968,
+        "rnam": 22436,
+        "before_appends": 241924
+      },
+      "observed": {
+        "appends": 281286,
+        "listed": 523210,
+        "ordered_digest": "5DA0CEA2FB1C36F5"
+      },
+      "same_input": null,
+      "timings": {
+        "file_lists": 0.41,
+        "file_engine": 0.32,
+        "file_index": 0.09,
+        "refs": 0.34,
+        "ref_engine": 0.04,
+        "ref_set": 0.03,
+        "checks": 0.27
+      }
+    },
+    "vfs_checks": {
+      "poll": {
+        "yields": 562,
+        "prescan_hits": 4407,
+        "prescan_misses": 2,
+        "bg_ms": 877
+      },
+      "meta": {
+        "skipped": 8802,
+        "real": 6,
+        "checks": 4,
+        "mismatch": 0,
+        "no_tweaks": 4840
+      },
+      "dir": {
+        "hits": 4407,
+        "misses": 2,
+        "checks": 38,
+        "mismatch": 0
+      }
+    },
+    "resolver": {
+      "mode": "fast",
+      "calls": 75344,
+      "learned": 3,
+      "reuse": 75341,
+      "checked": 318,
+      "fast": 75023,
+      "fallback": 3,
+      "stale": 0,
+      "mismatch": 0,
+      "failed": 0,
+      "foreign": 0,
+      "disabled": 0,
+      "tid": 48368,
+      "ns": 46896400
+    },
+    "pixels": {
+      "mode": "fast",
+      "image": {
+        "calls": 1890,
+        "pixels": 495516176,
+        "compared": 30,
+        "fast": 1860,
+        "failed": 0,
+        "mismatch": 0,
+        "skip": 0,
+        "ns": 187637800
+      },
+      "line": {
+        "calls": 1127863,
+        "pixels": 184756099,
+        "compared": 2125,
+        "fast": 1125738,
+        "failed": 0,
+        "mismatch": 0,
+        "skip": 0,
+        "ns": 69048400
+      }
+    },
+    "measurements": {
+      "ms": 10787.657,
+      "counters": {
+        "open_dir": {
+          "n": 19823,
+          "ms": 711.575,
+          "max_ms": 1.2688
+        },
+        "open_other": {
+          "n": 13996,
+          "ms": 355.1042,
+          "max_ms": 0.2215
+        },
+        "inner_open": {
+          "n": 8576,
+          "ms": 290.3551,
+          "max_ms": 0.4866
+        },
+        "create_dir": {
+          "n": 72,
+          "ms": 5.926,
+          "max_ms": 0.1599
+        },
+        "create_other": {
+          "n": 7480,
+          "ms": 246.185,
+          "max_ms": 4.0775
+        },
+        "listing": {
+          "n": 82738,
+          "ms": 1136.4868,
+          "max_ms": 12.8097
+        },
+        "close_file": {
+          "n": 78657,
+          "ms": 290.1156,
+          "max_ms": 0.2822
+        },
+        "first_file": {
+          "n": 42,
+          "ms": 4.9205,
+          "max_ms": 1.0042
+        },
+        "regular_open": {
+          "n": 19314,
+          "ms": 26.2777,
+          "max_ms": 0.1562
+        },
+        "mapped_open": {
+          "n": 8574,
+          "ms": 298.3785,
+          "max_ms": 0.4886
+        },
+        "folder_snapshot": {
+          "n": 19314,
+          "ms": 0.0,
+          "max_ms": 0.0
+        },
+        "ready_stat": {
+          "n": 0,
+          "ms": 0.0,
+          "max_ms": 0.0
+        },
+        "disabled_stat": {
+          "n": 19314,
+          "ms": 0.0,
+          "max_ms": 0.0
+        },
+        "synthesized": {
+          "n": 0,
+          "ms": 0.0,
+          "max_ms": 0.0
+        },
+        "read_record": {
+          "n": 245546,
+          "ms": 0.0,
+          "max_ms": 0.0
+        },
+        "expired": {
+          "n": 0,
+          "ms": 0.0,
+          "max_ms": 0.0
+        },
+        "no_layout": {
+          "n": 0,
+          "ms": 0.0,
+          "max_ms": 0.0
+        },
+        "bad_stat": {
+          "n": 245546,
+          "ms": 0.0,
+          "max_ms": 0.0
+        },
+        "dirty_target": {
+          "n": 0,
+          "ms": 0.0,
+          "max_ms": 0.0
+        }
+      },
+      "folders": {
+        "meshes": {
+          "directories": 15323,
+          "dots": 15323,
+          "wildcard": 15323,
+          "initialSingle": 15323,
+          "entries": 159421,
+          "singles": 2473,
+          "sources": 19475,
+          "sourceReads": 5648,
+          "sourceOpens": 5616,
+          "queries": 63573,
+          "returns": 190067,
+          "overflows": 0,
+          "failures": 0,
+          "buildNs": 276134700,
+          "snapshotNs": 65895600,
+          "regularOpenNs": 20467200,
+          "gatherNs": 170468100,
+          "regularNs": 163811500,
+          "virtualNs": 306603700,
+          "sourceOpenNs": 197311300,
+          "sourceReadNs": 31303700,
+          "queryNs": 473734600,
+          "primes": 13859,
+          "primedFiles": 63174,
+          "namesHash": 15558786915445347857,
+          "metadataHash": 1220416632519464387
+        },
+        "textures": {
+          "directories": 1688,
+          "dots": 1688,
+          "wildcard": 1688,
+          "initialSingle": 1688,
+          "entries": 22308,
+          "singles": 640,
+          "sources": 2638,
+          "sourceReads": 1214,
+          "sourceOpens": 1196,
+          "queries": 7209,
+          "returns": 25684,
+          "overflows": 0,
+          "failures": 0,
+          "buildNs": 40033700,
+          "snapshotNs": 7669100,
+          "regularOpenNs": 2896700,
+          "gatherNs": 27058200,
+          "regularNs": 18142400,
+          "virtualNs": 68300800,
+          "sourceOpenNs": 45683700,
+          "sourceReadNs": 6717400,
+          "queryNs": 86838300,
+          "primes": 1442,
+          "primedFiles": 5308,
+          "namesHash": 14213109956868573080,
+          "metadataHash": 16329076435129808284
+        },
+        "sound": {
+          "directories": 1559,
+          "dots": 1559,
+          "wildcard": 1559,
+          "initialSingle": 1559,
+          "entries": 36321,
+          "singles": 182,
+          "sources": 1748,
+          "sourceReads": 627,
+          "sourceOpens": 585,
+          "queries": 7338,
+          "returns": 39439,
+          "overflows": 0,
+          "failures": 0,
+          "buildNs": 49622500,
+          "snapshotNs": 8514900,
+          "regularOpenNs": 2129900,
+          "gatherNs": 36594100,
+          "regularNs": 27084800,
+          "virtualNs": 41843500,
+          "sourceOpenNs": 19362300,
+          "sourceReadNs": 6432000,
+          "queryNs": 69307300,
+          "primes": 1163,
+          "primedFiles": 6670,
+          "namesHash": 9586080063663576494,
+          "metadataHash": 16905415916972073370
+        },
+        "interface": {
+          "directories": 593,
+          "dots": 593,
+          "wildcard": 593,
+          "initialSingle": 593,
+          "entries": 5687,
+          "singles": 262,
+          "sources": 1020,
+          "sourceReads": 550,
+          "sourceOpens": 549,
+          "queries": 2405,
+          "returns": 6873,
+          "overflows": 0,
+          "failures": 0,
+          "buildNs": 9829900,
+          "snapshotNs": 1966600,
+          "regularOpenNs": 760700,
+          "gatherNs": 6386100,
+          "regularNs": 5660700,
+          "virtualNs": 24264800,
+          "sourceOpenNs": 16759000,
+          "sourceReadNs": 2150900,
+          "queryNs": 30053200,
+          "primes": 471,
+          "primedFiles": 1837,
+          "namesHash": 6366383441288697600,
+          "metadataHash": 3619190388702198973
+        },
+        "music": {
+          "directories": 126,
+          "dots": 126,
+          "wildcard": 126,
+          "initialSingle": 126,
+          "entries": 708,
+          "singles": 9,
+          "sources": 139,
+          "sourceReads": 15,
+          "sourceOpens": 15,
+          "queries": 506,
+          "returns": 960,
+          "overflows": 0,
+          "failures": 0,
+          "buildNs": 1470600,
+          "snapshotNs": 356100,
+          "regularOpenNs": 185200,
+          "gatherNs": 791600,
+          "regularNs": 1091500,
+          "virtualNs": 791200,
+          "sourceOpenNs": 525800,
+          "sourceReadNs": 59000,
+          "queryNs": 1908500,
+          "primes": 124,
+          "primedFiles": 564,
+          "namesHash": 15837074653585802101,
+          "metadataHash": 13959407454886972714
+        },
+        "other": {
+          "directories": 25,
+          "dots": 25,
+          "wildcard": 24,
+          "initialSingle": 25,
+          "entries": 16282,
+          "singles": 253,
+          "sources": 553,
+          "sourceReads": 579,
+          "sourceOpens": 553,
+          "queries": 695,
+          "returns": 16330,
+          "overflows": 0,
+          "failures": 0,
+          "buildNs": 20289600,
+          "snapshotNs": 2386100,
+          "regularOpenNs": 785600,
+          "gatherNs": 16642700,
+          "regularNs": 420700,
+          "virtualNs": 32883400,
+          "sourceOpenNs": 17944200,
+          "sourceReadNs": 3690700,
+          "queryNs": 33350300,
+          "primes": 0,
+          "primedFiles": 0,
+          "namesHash": 7909927287999658180,
+          "metadataHash": 12233355964822545307
+        }
+      },
+      "assets": {
+        "directories": 19289,
+        "dots": 19289,
+        "wildcard": 19289,
+        "initialSingle": 19289,
+        "entries": 224445,
+        "singles": 3566,
+        "sources": 25020,
+        "sourceReads": 8054,
+        "sourceOpens": 7961,
+        "queries": 81031,
+        "returns": 263023,
+        "overflows": 0,
+        "failures": 0,
+        "buildNs": 377091400,
+        "snapshotNs": 84402300,
+        "regularOpenNs": 26439700,
+        "gatherNs": 241298100,
+        "regularNs": 215790900,
+        "virtualNs": 441804000,
+        "sourceOpenNs": 279642100,
+        "sourceReadNs": 46663000,
+        "queryNs": 661841900,
+        "primes": 17059,
+        "primedFiles": 77553
+      },
+      "timings": {
+        "build_ms": 377.0914,
+        "snapshot_ms": 84.4023,
+        "regularOpen_ms": 26.4397,
+        "gather_ms": 241.2981,
+        "regular_ms": 215.7909,
+        "virtual_ms": 441.804,
+        "sourceOpen_ms": 279.6421,
+        "sourceRead_ms": 46.663,
+        "query_ms": 661.8419,
+        "listing_ms": 1038.9333
+      }
+    }
+  },
+  "warm": {
+    "label": "B2",
+    "variant": "B",
+    "seconds": {
+      "mo_to_game": 5.538,
+      "game_to_input": 13.738,
+      "input_to_data": 17.535,
+      "game_to_data": 31.273,
+      "data_to_menu": 23.851,
+      "game_to_menu": 55.124,
+      "mo_to_menu": 60.662,
+      "menu_to_loading_closed": 0.024,
+      "kid_lookup": 2.267,
+      "kid_distribution": 0.857,
+      "sky_total": 1.118946,
+      "sky_spell_in_total": 0.308446,
+      "oar_reported_sum": 4.13,
+      "pg_main_wait": 0.503,
+      "mo_before_root": 4.341,
+      "root_build": 0.557,
+      "mappings_to_game": 0.627,
+      "game_to_skse_fcl": 2.22969,
+      "skse_fcl_to_postpost": 2.899,
+      "postpost_to_d3d": 4.758,
+      "d3d_to_pbr": 3.356,
+      "pbr_to_init3d": 0.311,
+      "init3d_to_input": 0.184,
+      "d3d_to_input": 3.851,
+      "postpost_to_input": 8.609,
+      "postpost_to_data": 26.144,
+      "mo_to_loading_closed": 60.68551,
+      "source_lists_engine": 0.34,
+      "large_refs_engine": 0.04,
+      "mo_to_ready": 60.68551
+    },
+    "timestamps": {
+      "mo": "2026-12-12T22:33:16.931491+09:00",
+      "game": "2026-12-12T22:33:22.469311+09:00",
+      "skse_fcl": "2026-12-12T22:33:24.699000+09:00",
+      "input": "2026-12-12T22:33:36.207000+09:00",
+      "data": "2026-12-12T22:33:53.742000+09:00",
+      "kid_begin": "2026-12-12T22:34:06.990000+09:00",
+      "kid_end": "2026-12-12T22:34:10.115000+09:00",
+      "sky_end": "2026-12-12T22:34:15.455000+09:00",
+      "menu": "2026-12-12T22:34:17.593000+09:00",
+      "loading_closed": "2026-12-12T22:34:17.617000+09:00"
+    },
+    "common": {
+      "skse_count": 352,
+      "skse_order_sha": "d30693d33772127a9650c17a7de15896e4b1e82e663afa46533cf4f017036666",
+      "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+      "kid_rows": 5786,
+      "kid_ini": 356,
+      "load_accel_calls": {
+        "source_lists": 1432963,
+        "large_refs": 153343
+      }
+    },
+    "loaded": 354,
+    "usvfs": "0.5.7.2",
+    "modules": {
+      "AsyncShaderStartup": {
+        "pixel": {
+          "queued": 14733,
+          "compiled": 14733,
+          "failed": 0,
+          "syncFallback": 0,
+          "backpressure": 0,
+          "setShaderWaits": 0,
+          "syncQi": 0,
+          "drain_s": 0.005
+        },
+        "driver": {
+          "creates": 24,
+          "reused": 23,
+          "fallback": 0,
+          "loads": 22,
+          "hits": 21,
+          "real": 1,
+          "destroys": 17,
+          "deferred": 17,
+          "mutations": 0,
+          "openRefs": 7,
+          "real_s": 0.111
+        }
+      },
+      "FasterSaveAndStartupLoading": {
+        "summaries": {
+          "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 0.929 s (budget 2048 MiB)",
+          "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+          "DynamicCastCache": "on, hits ~11403264, misses 996172 (hitRate 91.97%), extVtBypass 4, checks 11239, MISMATCHES 0",
+          "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+          "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+          "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240140, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+          "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+          "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+          "BSStringPoolFast": "on, CI 4549051 (hits 3169944, misses 1379107, fb 0), CS 68121 (hits 38148, misses 29973, fb 0), seeded 65536 buckets (2754 entries), releases 129374, missWalks 1, indexed 1310720/1420730 (128.0 MiB), checks 1648, MISMATCHES 0"
+        },
+        "checks": 19169,
+        "mismatches": 0,
+        "mapped": 4290,
+        "dynamic_cast_hit_rate": 91.97,
+        "prefetch_mib": 1108.16,
+        "string_lookups": 4617172
+      }
+    },
+    "load_accel": {
+      "source_lists": {
+        "calls": 1432963,
+        "mismatches": 0,
+        "total_s": 0.43,
+        "engine_s": 0.34
+      },
+      "large_refs": {
+        "calls": 153343,
+        "mismatches": 0,
+        "total_s": 0.35,
+        "engine_s": 0.04
+      }
+    },
+    "kid": {
+      "sha256": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba",
+      "order": {
+        "order_sha256": "ec767ddd3d98c2891cdc5da4c2c091fc32741d365b1d9edb53fe5961b8dc8d43",
+        "ordinal": {
+          "HighHeel": 1482,
+          "OCF_FeetTypeHeels_Boots": 1483
+        },
+        "totals": {
+          "HighHeel": "499/24607",
+          "OCF_FeetTypeHeels_Boots": "83/24607"
+        }
+      },
+      "counts_previously_observed": true
+    },
+    "system_cpu": {
+      "pre_launch": {
+        "samples": 10,
+        "mean_busy": 9.0,
+        "saturated": 0
+      },
+      "mo_to_game": {
+        "samples": 6,
+        "mean_busy": 25.8,
+        "saturated": 0
+      },
+      "game_to_data": {
+        "samples": 31,
+        "mean_busy": 31.2,
+        "saturated": 0
+      },
+      "data_to_menu": {
+        "samples": 24,
+        "mean_busy": 33.6,
+        "saturated": 0
+      }
+    },
+    "menu": {
+      "controls": true,
+      "main": true,
+      "message_box": false,
+      "frame": 2553,
+      "poll": "2026-12-12T22:33:40.847000+09:00"
+    },
+    "order": {
+      "existing": 347,
+      "added": [
+        "AsyncShaderStartup.dll",
+        "FasterSaveAndStartupLoading.dll",
+        "SkyrimChildWalk.dll",
+        "SkyrimLoadTrace.dll",
+        "SkyrimStartupForms.dll",
+        "SkyrimStartupPixels.dll",
+        "SkyrimStartupShaders.dll"
+      ],
+      "changed_version_labels": []
+    },
+    "ini": {
+      "skipped": 26295,
+      "calls": 38916,
+      "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+      "scan_missing": false
+    },
+    "shader_cache": {
+      "calls": 116,
+      "bypass": 0,
+      "hits": 116,
+      "compiled": 0,
+      "added": 0,
+      "failed": 0,
+      "compared": 0,
+      "different": 0,
+      "deps_changed": 0,
+      "total_us": 213787,
+      "compile_us": 0,
+      "entries": 82,
+      "signature": "CBBEF6E63E030A300E7648E971203910FAE7E5D5128D0B74FF76AFDA6BAF5AF7"
+    },
+    "animations": {
+      "DefaultMale": {
+        "original": 17720,
+        "registered": 28513,
+        "replacements": 21496,
+        "queue": 22521,
+        "submods": 3150,
+        "fingerprint": 9983963880966770420,
+        "lookups": 10793,
+        "visits": 3150,
+        "batches": 1,
+        "duplicates": 11728
+      },
+      "DefaultFemale": {
+        "original": 17720,
+        "registered": 29016,
+        "replacements": 22064,
+        "queue": 23436,
+        "submods": 3324,
+        "fingerprint": 17343529517901137798,
+        "lookups": 11296,
+        "visits": 6462,
+        "batches": 2,
+        "duplicates": 12140
+      }
+    },
+    "paths": {
+      "directories": 8012,
+      "files": 105883,
+      "roots": 26,
+      "elapsed_ms": 2259,
+      "wait_ms": 0,
+      "fingerprint": 10184749577879901993
+    },
+    "groups": 18,
+    "copy": {
+      "staged": 62,
+      "bytes": 158762546,
+      "screenshots": 0,
+      "in_stock_game": 0
+    },
+    "children": {
+      "calls": 82959,
+      "player": 44371,
+      "zero": 0,
+      "checks": 44370,
+      "present": 0,
+      "added": 44371,
+      "direct": 44115,
+      "mismatches": 0,
+      "foreign": 0,
+      "disabled": 0,
+      "engine_ns": 63400,
+      "search_ns": 438553200,
+      "player_ns": 448940100,
+      "total_ns": 459242700,
+      "length": 44371,
+      "tid": 43396
+    },
+    "large": {
+      "counts": {
+        "file_calls": 1432963,
+        "entries": 40096,
+        "file_checks": 25795,
+        "refs": 153343,
+        "skipped": 149085,
+        "engine_walks": 4258,
+        "checks": 6361,
+        "worlds": 107,
+        "lists": 30841,
+        "empty": 52780,
+        "distinct": 205968,
+        "rnam": 22436,
+        "before_appends": 241924
+      },
+      "observed": {
+        "appends": 281283,
+        "listed": 523207,
+        "ordered_digest": "3BA0555B7D27F535"
+      },
+      "same_input": null,
+      "timings": {
+        "file_lists": 0.43,
+        "file_engine": 0.34,
+        "file_index": 0.09,
+        "refs": 0.35,
+        "ref_engine": 0.04,
+        "ref_set": 0.03,
+        "checks": 0.29
+      }
+    },
+    "vfs_checks": {
+      "poll": {
+        "yields": 621,
+        "prescan_hits": 4407,
+        "prescan_misses": 2,
+        "bg_ms": 873
+      },
+      "meta": {
+        "skipped": 8802,
+        "real": 6,
+        "checks": 4,
+        "mismatch": 0,
+        "no_tweaks": 4840
+      },
+      "dir": {
+        "hits": 4407,
+        "misses": 2,
+        "checks": 38,
+        "mismatch": 0
+      }
+    },
+    "resolver": {
+      "mode": "fast",
+      "calls": 75344,
+      "learned": 3,
+      "reuse": 75341,
+      "checked": 318,
+      "fast": 75023,
+      "fallback": 3,
+      "stale": 0,
+      "mismatch": 0,
+      "failed": 0,
+      "foreign": 0,
+      "disabled": 0,
+      "tid": 43396,
+      "ns": 46262000
+    },
+    "pixels": {
+      "mode": "fast",
+      "image": {
+        "calls": 1890,
+        "pixels": 495516176,
+        "compared": 30,
+        "fast": 1860,
+        "failed": 0,
+        "mismatch": 0,
+        "skip": 0,
+        "ns": 183328900
+      },
+      "line": {
+        "calls": 1127863,
+        "pixels": 184756099,
+        "compared": 2125,
+        "fast": 1125738,
+        "failed": 0,
+        "mismatch": 0,
+        "skip": 0,
+        "ns": 66871500
+      }
+    },
+    "measurements": {
+      "ms": 8502.351,
+      "counters": {
+        "open_dir": {
+          "n": 19823,
+          "ms": 716.0941,
+          "max_ms": 1.3657
+        },
+        "open_other": {
+          "n": 13996,
+          "ms": 344.4564,
+          "max_ms": 0.192
+        },
+        "inner_open": {
+          "n": 8576,
+          "ms": 290.9152,
+          "max_ms": 0.321
+        },
+        "create_dir": {
+          "n": 72,
+          "ms": 6.3704,
+          "max_ms": 0.2571
+        },
+        "create_other": {
+          "n": 6574,
+          "ms": 210.9194,
+          "max_ms": 4.033
+        },
+        "listing": {
+          "n": 82738,
+          "ms": 1134.3074,
+          "max_ms": 10.199
+        },
+        "close_file": {
+          "n": 77745,
+          "ms": 281.6575,
+          "max_ms": 0.2039
+        },
+        "first_file": {
+          "n": 42,
+          "ms": 4.4976,
+          "max_ms": 0.9982
+        },
+        "regular_open": {
+          "n": 19314,
+          "ms": 26.4814,
+          "max_ms": 0.2057
+        },
+        "mapped_open": {
+          "n": 8574,
+          "ms": 299.2407,
+          "max_ms": 0.3246
+        },
+        "folder_snapshot": {
+          "n": 19314,
+          "ms": 0.0,
+          "max_ms": 0.0
+        },
+        "ready_stat": {
+          "n": 0,
+          "ms": 0.0,
+          "max_ms": 0.0
+        },
+        "disabled_stat": {
+          "n": 19314,
+          "ms": 0.0,
+          "max_ms": 0.0
+        },
+        "synthesized": {
+          "n": 0,
+          "ms": 0.0,
+          "max_ms": 0.0
+        },
+        "read_record": {
+          "n": 245546,
+          "ms": 0.0,
+          "max_ms": 0.0
+        },
+        "expired": {
+          "n": 0,
+          "ms": 0.0,
+          "max_ms": 0.0
+        },
+        "no_layout": {
+          "n": 0,
+          "ms": 0.0,
+          "max_ms": 0.0
+        },
+        "bad_stat": {
+          "n": 245546,
+          "ms": 0.0,
+          "max_ms": 0.0
+        },
+        "dirty_target": {
+          "n": 0,
+          "ms": 0.0,
+          "max_ms": 0.0
+        }
+      },
+      "folders": {
+        "meshes": {
+          "directories": 15323,
+          "dots": 15323,
+          "wildcard": 15323,
+          "initialSingle": 15323,
+          "entries": 159421,
+          "singles": 2473,
+          "sources": 19475,
+          "sourceReads": 5648,
+          "sourceOpens": 5616,
+          "queries": 63573,
+          "returns": 190067,
+          "overflows": 0,
+          "failures": 0,
+          "buildNs": 277377600,
+          "snapshotNs": 65946000,
+          "regularOpenNs": 20679300,
+          "gatherNs": 171341900,
+          "regularNs": 162801600,
+          "virtualNs": 309168100,
+          "sourceOpenNs": 198161000,
+          "sourceReadNs": 31837300,
+          "queryNs": 475348500,
+          "primes": 13859,
+          "primedFiles": 63174,
+          "namesHash": 15558786915445347857,
+          "metadataHash": 1220416632519464387
+        },
+        "textures": {
+          "directories": 1688,
+          "dots": 1688,
+          "wildcard": 1688,
+          "initialSingle": 1688,
+          "entries": 22308,
+          "singles": 640,
+          "sources": 2638,
+          "sourceReads": 1214,
+          "sourceOpens": 1196,
+          "queries": 7209,
+          "returns": 25684,
+          "overflows": 0,
+          "failures": 0,
+          "buildNs": 36501900,
+          "snapshotNs": 6874000,
+          "regularOpenNs": 2724300,
+          "gatherNs": 24666500,
+          "regularNs": 16699800,
+          "virtualNs": 64408000,
+          "sourceOpenNs": 43384400,
+          "sourceReadNs": 6254100,
+          "queryNs": 81503200,
+          "primes": 1442,
+          "primedFiles": 5308,
+          "namesHash": 14213109956868573080,
+          "metadataHash": 16329076435129808284
+        },
+        "sound": {
+          "directories": 1559,
+          "dots": 1559,
+          "wildcard": 1559,
+          "initialSingle": 1559,
+          "entries": 36321,
+          "singles": 182,
+          "sources": 1748,
+          "sourceReads": 627,
+          "sourceOpens": 585,
+          "queries": 7338,
+          "returns": 39439,
+          "overflows": 0,
+          "failures": 0,
+          "buildNs": 52154600,
+          "snapshotNs": 9157300,
+          "regularOpenNs": 2299300,
+          "gatherNs": 38146700,
+          "regularNs": 28941400,
+          "virtualNs": 44602600,
+          "sourceOpenNs": 21136400,
+          "sourceReadNs": 6767900,
+          "queryNs": 73995900,
+          "primes": 1163,
+          "primedFiles": 6670,
+          "namesHash": 9586080063663576494,
+          "metadataHash": 16905415916972073370
+        },
+        "interface": {
+          "directories": 593,
+          "dots": 593,
+          "wildcard": 593,
+          "initialSingle": 593,
+          "entries": 5687,
+          "singles": 262,
+          "sources": 1020,
+          "sourceReads": 550,
+          "sourceOpens": 549,
+          "queries": 2405,
+          "returns": 6873,
+          "overflows": 0,
+          "failures": 0,
+          "buildNs": 10131400,
+          "snapshotNs": 2214300,
+          "regularOpenNs": 779300,
+          "gatherNs": 6443800,
+          "regularNs": 5975700,
+          "virtualNs": 25229700,
+          "sourceOpenNs": 17840500,
+          "sourceReadNs": 2073900,
+          "queryNs": 31333700,
+          "primes": 471,
+          "primedFiles": 1837,
+          "namesHash": 6366383441288697600,
+          "metadataHash": 3619190388702198973
+        },
+        "music": {
+          "directories": 126,
+          "dots": 126,
+          "wildcard": 126,
+          "initialSingle": 126,
+          "entries": 708,
+          "singles": 9,
+          "sources": 139,
+          "sourceReads": 15,
+          "sourceOpens": 15,
+          "queries": 506,
+          "returns": 960,
+          "overflows": 0,
+          "failures": 0,
+          "buildNs": 1472300,
+          "snapshotNs": 367400,
+          "regularOpenNs": 184600,
+          "gatherNs": 785200,
+          "regularNs": 1320200,
+          "virtualNs": 795400,
+          "sourceOpenNs": 536200,
+          "sourceReadNs": 59400,
+          "queryNs": 2142500,
+          "primes": 124,
+          "primedFiles": 564,
+          "namesHash": 15837074653585802101,
+          "metadataHash": 13959407454886972714
+        },
+        "other": {
+          "directories": 25,
+          "dots": 25,
+          "wildcard": 24,
+          "initialSingle": 25,
+          "entries": 16282,
+          "singles": 253,
+          "sources": 553,
+          "sourceReads": 579,
+          "sourceOpens": 553,
+          "queries": 695,
+          "returns": 16330,
+          "overflows": 0,
+          "failures": 0,
+          "buildNs": 17546900,
+          "snapshotNs": 1774700,
+          "regularOpenNs": 748800,
+          "gatherNs": 14602700,
+          "regularNs": 336900,
+          "virtualNs": 31057400,
+          "sourceOpenNs": 17469500,
+          "sourceReadNs": 3473000,
+          "queryNs": 31434000,
+          "primes": 0,
+          "primedFiles": 0,
+          "namesHash": 315230327121729912,
+          "metadataHash": 18150960779632031034
+        }
+      },
+      "assets": {
+        "directories": 19289,
+        "dots": 19289,
+        "wildcard": 19289,
+        "initialSingle": 19289,
+        "entries": 224445,
+        "singles": 3566,
+        "sources": 25020,
+        "sourceReads": 8054,
+        "sourceOpens": 7961,
+        "queries": 81031,
+        "returns": 263023,
+        "overflows": 0,
+        "failures": 0,
+        "buildNs": 377637800,
+        "snapshotNs": 84559000,
+        "regularOpenNs": 26666800,
+        "gatherNs": 241384100,
+        "regularNs": 215738700,
+        "virtualNs": 444203800,
+        "sourceOpenNs": 281058500,
+        "sourceReadNs": 46992600,
+        "queryNs": 664323800,
+        "primes": 17059,
+        "primedFiles": 77553
+      },
+      "timings": {
+        "build_ms": 377.6378,
+        "snapshot_ms": 84.559,
+        "regularOpen_ms": 26.6668,
+        "gather_ms": 241.3841,
+        "regular_ms": 215.7387,
+        "virtual_ms": 444.2038,
+        "sourceOpen_ms": 281.0585,
+        "sourceRead_ms": 46.9926,
+        "query_ms": 664.3238,
+        "listing_ms": 1041.9616
+      }
+    }
+  },
+  "restoration": {
+    "held": 15,
+    "restored": {
+      "test_files_absent": 22,
+      "control": {
+        "modlist.txt": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins.txt": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958",
+        "loadorder.txt": "A8562B37A25B6B341A194B8F0A43710515F1A3597CD460C1B9B3B385A8722BC2",
+        "archives.txt": "52B8DF91FB3E1F38D1EF2B6C9E93F86FECD8C4224A6F83D35671A4ACDA630EA6",
+        "skyrim.ini": "5246448D0A3569B4BD0D9ECD40F8E0C7AE8DC854F184763375249460AC64AA42",
+        "skyrimprefs.ini": "F6BC6A64C39581CA4E8FD71C3F697E8192A5FF396754C11D015637CEA2D293AC",
+        "skyrimcustom.ini": "A29A359BF7801D887AE997F267B04678BFF33436DC342E88C6A9AE9CDFF1EB1F",
+        "ModOrganizer.exe": "442B354A8F34754DA0048654C44D27F51628FEBA54CE46C3187CF58D6C43E622",
+        "SkyrimSE.exe": "C434208894F07F604B852F29B8EDC3A58C4DE63DE783373733E72B2B73F33BE9",
+        "DevBench.dll": "4C8DE5C10A481050CEB04BCB5E5F2F72536FD7CCDC7DFEE3DA596E7E6064A6E7"
+      },
+      "controls_verified": 10,
+      "rootbuilder": true,
+      "running": 0,
+      "lease_released": true,
+      "checked": "2026-12-12T22:34:54.3483395+09:00"
+    },
+    "images": 288,
+    "screenshot_bytes": 4328518727,
+    "run_counter_delta": 2
+  }
+}

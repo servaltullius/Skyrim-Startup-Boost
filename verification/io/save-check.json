@@ -1,0 +1,109 @@
+{
+  "config": {
+    "profile": "TKL - MUNG ADDON - SPS Test",
+    "trace": "4776B08219F5C3E04423C18E90CF4A9CB01BCF9AEABEC3E58D6CCC00191C6977",
+    "usvfs_hash": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+    "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+    "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+    "kid": "1EEEF028D404BC1D0DF93DEEEE2400E8F4A3EDF5E3211DD0F1144D829443CF52",
+    "crc": "absent"
+  },
+  "runs": [
+    {
+      "label": "trace5",
+      "versus_first": {
+        "absorption_effect_changes": 0,
+        "other_changed_spells": 0,
+        "nsv_variant_slots": {}
+      },
+      "count": 10539,
+      "no_absorb": 10538,
+      "raw_sha256": "cb14c15f7838bc2c2151cf86a2e6faf965d91e4014f4639aaf403f7ebe8b065c",
+      "raw_changed": {
+        "flags": 0,
+        "keywords": 0,
+        "effects": 0
+      },
+      "exceptions": [
+        "0010E38C"
+      ],
+      "effect_count": 23379,
+      "sha256": "2ab15808ae42fec90379e370ab0f56f4bda2af993319590f3565db64e118e004",
+      "changed": {
+        "flags": 0,
+        "keywords": 0,
+        "effects": 0
+      },
+      "spell_s": 8.262018,
+      "sky_s": 10.560733,
+      "cpu": {
+        "samples": 48,
+        "mean_busy": 46.3,
+        "saturated": 0
+      },
+      "menu_s": 131.68,
+      "kid_totals": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5"
+    },
+    {
+      "label": "trace9",
+      "versus_first": {
+        "absorption_effect_changes": 0,
+        "other_changed_spells": 0,
+        "nsv_variant_slots": {
+          "NSV_Aimed_CC_AbsorbBase": 4,
+          "NSV_Aimed_CC_DamageBase": 31,
+          "NSV_Aimed_FF_AbsorbBase": 9,
+          "NSV_Aimed_FF_DamageBase": 166,
+          "NSV_Self_CC_DamageBase": 5,
+          "NSV_Self_FF_AbsorbBase": 1,
+          "NSV_Self_FF_DamageBase": 15
+        }
+      },
+      "versus_previous": {
+        "changed": {
+          "flags": 0,
+          "keywords": 0,
+          "effects": 231
+        },
+        "absorption_effect_changes": 0,
+        "other_changed_spells": 0,
+        "nsv_variant_slots": {
+          "NSV_Aimed_CC_AbsorbBase": 4,
+          "NSV_Aimed_CC_DamageBase": 31,
+          "NSV_Aimed_FF_AbsorbBase": 9,
+          "NSV_Aimed_FF_DamageBase": 166,
+          "NSV_Self_CC_DamageBase": 5,
+          "NSV_Self_FF_AbsorbBase": 1,
+          "NSV_Self_FF_DamageBase": 15
+        }
+      },
+      "count": 10539,
+      "no_absorb": 10538,
+      "raw_sha256": "ce113c3763f25f11d3569dd4e7a98edbacf5d5a5bc42dde5fb1f48c9eb4b37c0",
+      "raw_changed": {
+        "flags": 0,
+        "keywords": 10537,
+        "effects": 231
+      },
+      "exceptions": [
+        "0010E38C"
+      ],
+      "effect_count": 23379,
+      "sha256": "fa538d63e13ec128bf46c885bd0b28125f08c866131c509ce1840753f49bee83",
+      "changed": {
+        "flags": 0,
+        "keywords": 0,
+        "effects": 231
+      },
+      "spell_s": 2.907078,
+      "sky_s": 5.295132,
+      "cpu": {
+        "samples": 42,
+        "mean_busy": 43.2,
+        "saturated": 0
+      },
+      "menu_s": 118.897,
+      "kid_totals": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba"
+    }
+  ]
+}

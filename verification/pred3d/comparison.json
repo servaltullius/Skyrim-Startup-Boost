@@ -1,0 +1,157 @@
+{
+  "runtime": {
+    "profile": "TKL - MUNG ADDON - SPS Test",
+    "mo2": "2.5.2",
+    "usvfs_hash": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+    "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+    "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+    "plugins_idle": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958",
+    "kid": "E7526B84193E04CAB0B73735698311A36C0851C3726C7EF6CF57E2C6AA2065CE",
+    "compass": "4449723B381FA111FA8F21BFDE4E899DCE53001308F0CC1920C55033BF0F51BA",
+    "compass_ini": "33B2CCE92AE3809175AAEA69F7345F310E4FB78E8F1808FD4A77D915778FFE74",
+    "crc": "absent"
+  },
+  "runs": [
+    {
+      "label": "audit1",
+      "trace": "C9CCDD734F34A96C55AB65F52945EDC6EE596600A5AD04FC324DEB4B7A33D180",
+      "fingerprint": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+      "main_menu": true,
+      "save_checked": false,
+      "calls": 38916,
+      "data_passes": 21,
+      "data_calls": 35532,
+      "changed": 23,
+      "skipped": 0,
+      "data_s": 2.22476,
+      "post_to_d3d_s": 8.094,
+      "mo_to_game_s": 15.993,
+      "game_to_input_s": 30.028,
+      "input_to_data_s": 31.769,
+      "data_to_menu_s": 72.686,
+      "mo_to_menu_s": 150.476
+    },
+    {
+      "label": "fast1",
+      "trace": "5F6D5ED04D922E2B930E15165FDABDDB6390CC763C12C50F2E0C1CA8A448FF62",
+      "fingerprint": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+      "main_menu": true,
+      "save_checked": false,
+      "calls": 38916,
+      "data_passes": 21,
+      "data_calls": 35532,
+      "changed": 23,
+      "skipped": 26295,
+      "data_s": 0.792222,
+      "post_to_d3d_s": 7.883,
+      "mo_to_game_s": 15.829,
+      "game_to_input_s": 29.737,
+      "input_to_data_s": 29.874,
+      "data_to_menu_s": 67.999,
+      "mo_to_menu_s": 143.439
+    },
+    {
+      "label": "fast2",
+      "trace": "5F6D5ED04D922E2B930E15165FDABDDB6390CC763C12C50F2E0C1CA8A448FF62",
+      "fingerprint": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+      "main_menu": true,
+      "save_checked": true,
+      "calls": 38916,
+      "data_passes": 21,
+      "data_calls": 35532,
+      "changed": 23,
+      "skipped": 26295,
+      "data_s": 0.687633,
+      "post_to_d3d_s": 7.292,
+      "mo_to_game_s": 16.349,
+      "game_to_input_s": 29.3,
+      "input_to_data_s": 30.394,
+      "data_to_menu_s": 71.648,
+      "mo_to_menu_s": 147.692
+    },
+    {
+      "label": "audit2",
+      "trace": "C9CCDD734F34A96C55AB65F52945EDC6EE596600A5AD04FC324DEB4B7A33D180",
+      "fingerprint": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+      "main_menu": true,
+      "save_checked": false,
+      "calls": 38916,
+      "data_passes": 21,
+      "data_calls": 35532,
+      "changed": 23,
+      "skipped": 0,
+      "data_s": 2.352108,
+      "post_to_d3d_s": 8.601,
+      "mo_to_game_s": 15.755,
+      "game_to_input_s": 30.519,
+      "input_to_data_s": 32.391,
+      "data_to_menu_s": 67.158,
+      "mo_to_menu_s": 145.824
+    }
+  ],
+  "seconds": {
+    "data_s": {
+      "control": 2.288434,
+      "fast": 0.739928,
+      "saved": 1.548506,
+      "pairs_saved": [
+        1.432538,
+        1.664475
+      ]
+    },
+    "post_to_d3d_s": {
+      "control": 8.3475,
+      "fast": 7.5875,
+      "saved": 0.76,
+      "pairs_saved": [
+        0.211,
+        1.309
+      ]
+    },
+    "mo_to_game_s": {
+      "control": 15.874,
+      "fast": 16.089,
+      "saved": -0.215,
+      "pairs_saved": [
+        0.164,
+        -0.594
+      ]
+    },
+    "game_to_input_s": {
+      "control": 30.2735,
+      "fast": 29.5185,
+      "saved": 0.755,
+      "pairs_saved": [
+        0.291,
+        1.219
+      ]
+    },
+    "input_to_data_s": {
+      "control": 32.08,
+      "fast": 30.134,
+      "saved": 1.946,
+      "pairs_saved": [
+        1.895,
+        1.997
+      ]
+    },
+    "data_to_menu_s": {
+      "control": 69.922,
+      "fast": 69.8235,
+      "saved": 0.0985,
+      "pairs_saved": [
+        4.687,
+        -4.49
+      ]
+    },
+    "mo_to_menu_s": {
+      "control": 148.15,
+      "fast": 145.5655,
+      "saved": 2.5845,
+      "pairs_saved": [
+        7.037,
+        -1.868
+      ]
+    }
+  }
+}

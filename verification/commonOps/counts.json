@@ -1,0 +1,4041 @@
+{
+ "system": {
+  "ntdll.dll": {
+   "sha256": "7506e16aad8457c41b51983d98eb7fedf58b3f9a0cf006bc4702d83637adf0e6",
+   "image_size": 2539520,
+   "mtime": 1797081324.5853753
+  },
+  "ucrtbase.dll": {
+   "sha256": "451c810612d344d6727d165bf859ac11b5519cd0b771d6adbad38abea30d06a2",
+   "image_size": 1359872,
+   "mtime": 1797081324.5832405
+  },
+  "vcruntime140.dll": {
+   "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
+   "image_size": 180224,
+   "mtime": 1779825580.0
+  },
+  "kernelbase.dll": {
+   "sha256": "fdc5194a65b53456e86d50a1d287f2f3687ba3ccda787bd6d4344cf5c479a1e5",
+   "image_size": 4222976,
+   "mtime": 1797081324.6640325
+  },
+  "kernel32.dll": {
+   "sha256": "4851a2b1b4feda8c7ed37d2fae1452bc16cfee8b302268898793f162bb39466f",
+   "image_size": 831488,
+   "mtime": 1797081322.6838758
+  },
+  "win32u.dll": {
+   "sha256": "afe2fc25fe61706bc77d41d3e77aecaa3a40f561a4281a8abed70eba3c9cd245",
+   "image_size": 159744,
+   "mtime": 1797081320.517993
+  },
+  "msvcp140.dll": {
+   "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
+   "image_size": 643072,
+   "mtime": 1779825576.0
+  },
+  "msvcrt.dll": {
+   "sha256": "e045e776fe219818f50793ceb5024cb020f3e6a04c04d97a7712e4117025e9d9",
+   "image_size": 692224,
+   "mtime": 1797081324.7115028
+  },
+  "vcruntime140_1.dll": {
+   "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
+   "image_size": 49152,
+   "mtime": 1779825580.0
+  },
+  "shlwapi.dll": {
+   "sha256": "4b067b964b15fcaacbeea09f5334081e381b2ecf9fffa585ea114eaf998e6dad",
+   "image_size": 425984,
+   "mtime": 1797081321.863089
+  }
+ },
+ "runs": {
+  "97-B6": {
+   "counts": {
+    "launcher": {
+     "files": 3590,
+     "unclassified": 3153,
+     "heap": 760,
+     "close": 402,
+     "lock": 273,
+     "wait": 41,
+     "threads": 17,
+     "compare": 8,
+     "copy": 6
+    },
+    "pre": {
+     "unclassified": 4464,
+     "threads": 1250,
+     "files": 922,
+     "heap": 552,
+     "lock": 254,
+     "close": 111,
+     "wait": 50,
+     "copy": 25,
+     "compare": 3
+    },
+    "handoff": {
+     "unclassified": 1736,
+     "wait": 475,
+     "files": 271,
+     "heap": 70,
+     "lock": 29,
+     "compare": 12,
+     "close": 6,
+     "threads": 1,
+     "copy": 1
+    },
+    "data": {
+     "unclassified": 8708,
+     "files": 1069,
+     "lock": 321,
+     "compare": 304,
+     "heap": 298,
+     "wait": 298,
+     "copy": 216,
+     "close": 79
+    },
+    "listeners": {
+     "unclassified": 9291,
+     "heap": 2006,
+     "files": 737,
+     "compare": 562,
+     "threads": 276,
+     "lock": 145,
+     "wait": 102,
+     "close": 60,
+     "copy": 10
+    }
+   },
+   "game": {
+    "unclassified": {
+     "samples": 24199,
+     "callers": {
+      "skyrimse.exe": 7644,
+      "fastersaveandstartuploading.dll": 1455,
+      "pglite.dll": 1227,
+      "usvfs_x64.dll": 1142,
+      "fastdecompressskyrim.dll": 1102,
+      "unresolved": 779,
+      "skypatcher.dll": 779,
+      "communityshaders.dll": 766,
+      "windowscodecs.dll": 577,
+      "wheeler.dll": 556,
+      "enginefixes.dll": 549,
+      "loadaccel.dll": 541,
+      "po3_keyworditemdistributor.dll": 487,
+      "skyrimchildwalk.dll": 431,
+      "po3_tweaks.dll": 356,
+      "po3_lockvariations.dll": 319
+     }
+    },
+    "lock": {
+     "samples": 749,
+     "callers": {
+      "unresolved": 231,
+      "enginefixes.dll": 230,
+      "usvfs_x64.dll": 58,
+      "fastersaveandstartuploading.dll": 46,
+      "pglite.dll": 46,
+      "po3_tweaks.dll": 19,
+      "nvwgf2umx.dll": 13,
+      "skyrimse.exe": 12,
+      "scaleformtranslationpp.dll": 10,
+      "loadaccel.dll": 10,
+      "obody.dll": 9,
+      "gameoverlayrenderer64.dll": 7,
+      "soundrecorddistributor.dll": 7,
+      "windowscodecs.dll": 6,
+      "communityshaders.dll": 6,
+      "d3d11.dll": 5
+     }
+    },
+    "heap": {
+     "samples": 2926,
+     "callers": {
+      "pglite.dll": 506,
+      "unresolved": 444,
+      "po3_floatingsubtitles.dll": 437,
+      "usvfs_x64.dll": 386,
+      "skypatcher.dll": 234,
+      "wheeler.dll": 99,
+      "modex.dll": 96,
+      "fastersaveandstartuploading.dll": 83,
+      "openanimationreplacer.dll": 72,
+      "skyrimpoe.dll": 46,
+      "po3_keyworditemdistributor.dll": 41,
+      "immersiveequipmentdisplays.dll": 39,
+      "po3_baseobjectswapper.dll": 38,
+      "nvwgf2umx.dll": 30,
+      "po3_tweaks.dll": 27,
+      "soundrecorddistributor.dll": 24
+     }
+    },
+    "threads": {
+     "samples": 1527,
+     "callers": {
+      "skyrimupscaler.dll": 806,
+      "pdperfplugin.dll": 415,
+      "shadowboxing.dll": 179,
+      "magelight.dll": 97,
+      "unresolved": 29,
+      "pglite.dll": 1
+     }
+    },
+    "copy": {
+     "samples": 252,
+     "callers": {
+      "skyrimse.exe": 221,
+      "unresolved": 10,
+      "usvfs_x64.dll": 7,
+      "d3dcompiler_47.dll": 5,
+      "obody.dll": 3,
+      "directxdatabasehelper.dll": 2,
+      "crypt32.dll": 1,
+      "bcryptprimitives.dll": 1,
+      "communityshaders.dll": 1,
+      "wheeler.dll": 1
+     }
+    },
+    "files": {
+     "samples": 2999,
+     "callers": {
+      "usvfs_x64.dll": 2325,
+      "skyrimse.exe": 213,
+      "skse64_1_6_1170.dll": 177,
+      "fastersaveandstartuploading.dll": 126,
+      "wheeler.dll": 40,
+      "windowscodecs.dll": 31,
+      "communityshaders.dll": 21,
+      "wintrust.dll": 15,
+      "dmenu.dll": 7,
+      "simpleime.dll": 6,
+      "modex.dll": 3,
+      "obody.dll": 3,
+      "formlistmanipulator.dll": 3,
+      "unresolved": 2,
+      "nvcuda64.dll": 2,
+      "acheron.dll": 2
+     }
+    },
+    "wait": {
+     "samples": 925,
+     "callers": {
+      "skyrimse.exe": 707,
+      "usvfs_x64.dll": 192,
+      "unresolved": 13,
+      "fastersaveandstartuploading.dll": 10,
+      "setupapi.dll": 2,
+      "devobj.dll": 1
+     }
+    },
+    "close": {
+     "samples": 256,
+     "callers": {
+      "usvfs_x64.dll": 256
+     }
+    },
+    "compare": {
+     "samples": 881,
+     "callers": {
+      "skyrimse.exe": 323,
+      "pglite.dll": 265,
+      "dynamicarmorvariants.dll": 176,
+      "inventoryinjector.dll": 44,
+      "behaviordatainjector.dll": 38,
+      "trails.dll": 16,
+      "ahzmorehudplugin.dll": 3,
+      "npcspellvariance.dll": 3,
+      "wheeler.dll": 3,
+      "d3dcompiler_47.dll": 2,
+      "formlistmanipulator.dll": 2,
+      "coreimpactframework.dll": 1,
+      "customskills.dll": 1,
+      "mapmarkerframework.dll": 1,
+      "obody.dll": 1,
+      "usvfs_x64.dll": 1
+     }
+    }
+   },
+   "by_phase": {
+    "launcher": {
+     "lock": {
+      "modorganizer.exe": 213,
+      "python312.dll": 20,
+      "usvfs_x64.dll": 13,
+      "unresolved": 10,
+      "qt6core.dll": 7,
+      "cfgmgr32.dll": 1
+     },
+     "heap": {
+      "qt6core.dll": 281,
+      "modorganizer.exe": 205,
+      "usvfs_x64.dll": 187,
+      "python312.dll": 25,
+      "mobase.cp312-win_amd64.pyd": 22,
+      "unresolved": 13
+     },
+     "unclassified": {
+      "qt6core.dll": 1064,
+      "python312.dll": 752,
+      "modorganizer.exe": 366,
+      "usvfs_x64.dll": 249,
+      "libcrypto-3-x64.dll": 190,
+      "unresolved": 59
+     },
+     "wait": {
+      "qt6core.dll": 18,
+      "python312.dll": 11,
+      "usvfs_x64.dll": 6,
+      "nvoglv64.dll": 2,
+      "unresolved": 1,
+      "devobj.dll": 1
+     },
+     "copy": {
+      "usvfs_x64.dll": 2,
+      "unresolved": 1,
+      "python312.dll": 1,
+      "opengl32.dll": 1,
+      "qt6core.dll": 1
+     },
+     "compare": {
+      "usvfs_x64.dll": 2,
+      "unresolved": 1,
+      "bsa_extractor.dll": 1,
+      "modorganizer.exe": 1,
+      "game_ttw.dll": 1,
+      "mobase.cp312-win_amd64.pyd": 1
+     },
+     "files": {
+      "usvfs_x64.dll": 1680,
+      "qt6core.dll": 1378,
+      "modorganizer.exe": 308,
+      "python312.dll": 202,
+      "clr.dll": 5,
+      "mscoreei.dll": 4
+     },
+     "close": {
+      "usvfs_x64.dll": 218,
+      "qt6core.dll": 121,
+      "python312.dll": 33,
+      "modorganizer.exe": 25,
+      "urlmon.dll": 3,
+      "windows.storage.dll": 1
+     },
+     "threads": {
+      "modorganizer.exe": 17
+     }
+    },
+    "pre": {
+     "unclassified": {
+      "unresolved": 779,
+      "skyrimse.exe": 448,
+      "usvfs_x64.dll": 388,
+      "po3_lockvariations.dll": 319,
+      "fastersaveandstartuploading.dll": 223,
+      "gameoverlayrenderer64.dll": 183
+     },
+     "lock": {
+      "unresolved": 231,
+      "gameoverlayrenderer64.dll": 7,
+      "usvfs_x64.dll": 4,
+      "windowscodecs.dll": 4,
+      "nvwgf2umx.dll": 2,
+      "sl.interposer.dll": 1
+     },
+     "heap": {
+      "unresolved": 443,
+      "usvfs_x64.dll": 36,
+      "nvapi64_impl.dll": 14,
+      "nvngx_dlssnr.dll": 12,
+      "nvwgf2umx.dll": 6,
+      "gameoverlayrenderer64.dll": 5
+     },
+     "threads": {
+      "skyrimupscaler.dll": 806,
+      "pdperfplugin.dll": 415,
+      "unresolved": 29
+     },
+     "copy": {
+      "unresolved": 10,
+      "skyrimse.exe": 7,
+      "usvfs_x64.dll": 2,
+      "directxdatabasehelper.dll": 2,
+      "d3dcompiler_47.dll": 2,
+      "crypt32.dll": 1
+     },
+     "files": {
+      "usvfs_x64.dll": 816,
+      "skyrimse.exe": 42,
+      "communityshaders.dll": 21,
+      "wintrust.dll": 15,
+      "windowscodecs.dll": 9,
+      "dmenu.dll": 7
+     },
+     "wait": {
+      "usvfs_x64.dll": 34,
+      "unresolved": 13,
+      "setupapi.dll": 2,
+      "devobj.dll": 1
+     },
+     "close": {
+      "usvfs_x64.dll": 111
+     },
+     "compare": {
+      "d3dcompiler_47.dll": 2,
+      "skyrimse.exe": 1
+     }
+    },
+    "handoff": {
+     "files": {
+      "skse64_1_6_1170.dll": 177,
+      "skyrimse.exe": 64,
+      "usvfs_x64.dll": 29,
+      "skyrimstartupforms.dll": 1
+     },
+     "unclassified": {
+      "skyrimse.exe": 1263,
+      "fastdecompressskyrim.dll": 247,
+      "usvfs_x64.dll": 61,
+      "communityshaders.dll": 32,
+      "enginefixes.dll": 26,
+      "d3d11.dll": 25
+     },
+     "heap": {
+      "nvwgf2umx.dll": 22,
+      "asyncshaderstartup.dll": 12,
+      "scaleformtranslationpp.dll": 11,
+      "communityshaders.dll": 8,
+      "usvfs_x64.dll": 6,
+      "immersiveequipmentdisplays.dll": 3
+     },
+     "close": {
+      "usvfs_x64.dll": 6
+     },
+     "wait": {
+      "skyrimse.exe": 441,
+      "usvfs_x64.dll": 25,
+      "fastersaveandstartuploading.dll": 9
+     },
+     "threads": {
+      "pglite.dll": 1
+     },
+     "lock": {
+      "scaleformtranslationpp.dll": 10,
+      "skyrimse.exe": 7,
+      "communityshaders.dll": 5,
+      "usvfs_x64.dll": 4,
+      "nvwgf2umx.dll": 2,
+      "fastersaveandstartuploading.dll": 1
+     },
+     "copy": {
+      "communityshaders.dll": 1
+     },
+     "compare": {
+      "skyrimse.exe": 12
+     }
+    },
+    "data": {
+     "unclassified": {
+      "skyrimse.exe": 4900,
+      "fastersaveandstartuploading.dll": 993,
+      "loadaccel.dll": 525,
+      "skyrimchildwalk.dll": 430,
+      "enginefixes.dll": 428,
+      "fastdecompressskyrim.dll": 415
+     },
+     "heap": {
+      "usvfs_x64.dll": 134,
+      "fastersaveandstartuploading.dll": 61,
+      "po3_baseobjectswapper.dll": 38,
+      "po3_tweaks.dll": 27,
+      "dynamicstringdistributor.dll": 8,
+      "enginefixes.dll": 6
+     },
+     "files": {
+      "usvfs_x64.dll": 931,
+      "fastersaveandstartuploading.dll": 126,
+      "skyrimse.exe": 11,
+      "po3_baseobjectswapper.dll": 1
+     },
+     "close": {
+      "usvfs_x64.dll": 79
+     },
+     "lock": {
+      "enginefixes.dll": 229,
+      "fastersaveandstartuploading.dll": 45,
+      "po3_tweaks.dll": 19,
+      "usvfs_x64.dll": 14,
+      "loadaccel.dll": 10,
+      "skyrimse.exe": 2
+     },
+     "wait": {
+      "skyrimse.exe": 251,
+      "usvfs_x64.dll": 46,
+      "fastersaveandstartuploading.dll": 1
+     },
+     "compare": {
+      "skyrimse.exe": 304
+     },
+     "copy": {
+      "skyrimse.exe": 214,
+      "usvfs_x64.dll": 2
+     }
+    },
+    "listeners": {
+     "heap": {
+      "pglite.dll": 505,
+      "po3_floatingsubtitles.dll": 437,
+      "skypatcher.dll": 234,
+      "usvfs_x64.dll": 210,
+      "wheeler.dll": 99,
+      "modex.dll": 96
+     },
+     "unclassified": {
+      "pglite.dll": 1221,
+      "skyrimse.exe": 1033,
+      "skypatcher.dll": 778,
+      "communityshaders.dll": 646,
+      "wheeler.dll": 555,
+      "windowscodecs.dll": 554
+     },
+     "files": {
+      "usvfs_x64.dll": 549,
+      "skyrimse.exe": 96,
+      "wheeler.dll": 39,
+      "windowscodecs.dll": 22,
+      "modex.dll": 3,
+      "obody.dll": 3
+     },
+     "compare": {
+      "pglite.dll": 265,
+      "dynamicarmorvariants.dll": 176,
+      "inventoryinjector.dll": 44,
+      "behaviordatainjector.dll": 38,
+      "trails.dll": 16,
+      "skyrimse.exe": 6
+     },
+     "wait": {
+      "usvfs_x64.dll": 87,
+      "skyrimse.exe": 15
+     },
+     "close": {
+      "usvfs_x64.dll": 60
+     },
+     "lock": {
+      "pglite.dll": 46,
+      "usvfs_x64.dll": 36,
+      "obody.dll": 9,
+      "nvwgf2umx.dll": 9,
+      "soundrecorddistributor.dll": 7,
+      "po3_keyworditemdistributor.dll": 4
+     },
+     "copy": {
+      "d3dcompiler_47.dll": 3,
+      "usvfs_x64.dll": 3,
+      "obody.dll": 3,
+      "wheeler.dll": 1
+     },
+     "threads": {
+      "shadowboxing.dll": 179,
+      "magelight.dll": 97
+     }
+    }
+   },
+   "system_files_changed_since_capture": []
+  },
+  "97-B7": {
+   "counts": {
+    "launcher": {
+     "files": 3675,
+     "unclassified": 3203,
+     "heap": 699,
+     "close": 435,
+     "lock": 285,
+     "wait": 79,
+     "threads": 14,
+     "compare": 11,
+     "copy": 10
+    },
+    "pre": {
+     "unclassified": 4609,
+     "threads": 1293,
+     "files": 838,
+     "heap": 555,
+     "lock": 251,
+     "close": 102,
+     "wait": 42,
+     "copy": 15,
+     "compare": 2
+    },
+    "handoff": {
+     "unclassified": 1782,
+     "wait": 436,
+     "files": 265,
+     "heap": 89,
+     "lock": 25,
+     "copy": 5,
+     "compare": 5,
+     "close": 3,
+     "threads": 1
+    },
+    "data": {
+     "unclassified": 8498,
+     "files": 1131,
+     "lock": 360,
+     "compare": 328,
+     "heap": 278,
+     "wait": 259,
+     "copy": 222,
+     "close": 107
+    },
+    "listeners": {
+     "unclassified": 9101,
+     "heap": 1794,
+     "files": 688,
+     "compare": 489,
+     "threads": 308,
+     "lock": 116,
+     "wait": 99,
+     "close": 72,
+     "copy": 17
+    }
+   },
+   "game": {
+    "unclassified": {
+     "samples": 23990,
+     "callers": {
+      "skyrimse.exe": 7455,
+      "fastersaveandstartuploading.dll": 1411,
+      "usvfs_x64.dll": 1170,
+      "fastdecompressskyrim.dll": 1124,
+      "pglite.dll": 1032,
+      "skypatcher.dll": 809,
+      "communityshaders.dll": 779,
+      "unresolved": 778,
+      "enginefixes.dll": 583,
+      "windowscodecs.dll": 575,
+      "wheeler.dll": 564,
+      "loadaccel.dll": 528,
+      "po3_keyworditemdistributor.dll": 460,
+      "skyrimchildwalk.dll": 438,
+      "po3_tweaks.dll": 345,
+      "po3_lockvariations.dll": 320
+     }
+    },
+    "lock": {
+     "samples": 752,
+     "callers": {
+      "enginefixes.dll": 253,
+      "unresolved": 215,
+      "fastersaveandstartuploading.dll": 60,
+      "usvfs_x64.dll": 47,
+      "pglite.dll": 24,
+      "po3_tweaks.dll": 24,
+      "nvwgf2umx.dll": 16,
+      "loadaccel.dll": 15,
+      "skyrimse.exe": 13,
+      "gameoverlayrenderer64.dll": 11,
+      "obody.dll": 7,
+      "windowscodecs.dll": 6,
+      "scaleformtranslationpp.dll": 6,
+      "nvcuda64.dll": 5,
+      "d3d11.dll": 5,
+      "immersiveequipmentdisplays.dll": 5
+     }
+    },
+    "heap": {
+     "samples": 2716,
+     "callers": {
+      "unresolved": 454,
+      "pglite.dll": 401,
+      "po3_floatingsubtitles.dll": 390,
+      "usvfs_x64.dll": 324,
+      "skypatcher.dll": 211,
+      "modex.dll": 100,
+      "fastersaveandstartuploading.dll": 83,
+      "openanimationreplacer.dll": 81,
+      "wheeler.dll": 80,
+      "skyrimpoe.dll": 53,
+      "immersiveequipmentdisplays.dll": 44,
+      "po3_keyworditemdistributor.dll": 41,
+      "po3_baseobjectswapper.dll": 36,
+      "soundrecorddistributor.dll": 36,
+      "nvwgf2umx.dll": 34,
+      "formlistmanipulator.dll": 30
+     }
+    },
+    "wait": {
+     "samples": 836,
+     "callers": {
+      "skyrimse.exe": 652,
+      "usvfs_x64.dll": 162,
+      "unresolved": 10,
+      "fastersaveandstartuploading.dll": 8,
+      "devobj.dll": 2,
+      "gameoverlayrenderer64.dll": 1,
+      "setupapi.dll": 1
+     }
+    },
+    "threads": {
+     "samples": 1602,
+     "callers": {
+      "skyrimupscaler.dll": 824,
+      "pdperfplugin.dll": 430,
+      "shadowboxing.dll": 211,
+      "magelight.dll": 97,
+      "unresolved": 39,
+      "pglite.dll": 1
+     }
+    },
+    "copy": {
+     "samples": 259,
+     "callers": {
+      "skyrimse.exe": 221,
+      "usvfs_x64.dll": 11,
+      "unresolved": 7,
+      "obody.dll": 5,
+      "d3dcompiler_47.dll": 4,
+      "communityshaders.dll": 4,
+      "windowscodecs.dll": 3,
+      "directxdatabasehelper.dll": 1,
+      "fastdecompressskyrim.dll": 1,
+      "soundrecorddistributor.dll": 1,
+      "d3d11.dll": 1
+     }
+    },
+    "files": {
+     "samples": 2922,
+     "callers": {
+      "usvfs_x64.dll": 2332,
+      "skse64_1_6_1170.dll": 173,
+      "skyrimse.exe": 150,
+      "fastersaveandstartuploading.dll": 131,
+      "wheeler.dll": 32,
+      "windowscodecs.dll": 26,
+      "communityshaders.dll": 17,
+      "wintrust.dll": 10,
+      "dmenu.dll": 8,
+      "scaleformtranslationpp.dll": 6,
+      "simpleime.dll": 4,
+      "d3dcompiler_47.dll": 4,
+      "soundrecorddistributor.dll": 3,
+      "nvcuda64.dll": 2,
+      "immersiveequipmentdisplays.dll": 2,
+      "po3_baseobjectswapper.dll": 2
+     }
+    },
+    "close": {
+     "samples": 284,
+     "callers": {
+      "usvfs_x64.dll": 284
+     }
+    },
+    "compare": {
+     "samples": 824,
+     "callers": {
+      "skyrimse.exe": 338,
+      "pglite.dll": 202,
+      "dynamicarmorvariants.dll": 175,
+      "inventoryinjector.dll": 41,
+      "behaviordatainjector.dll": 40,
+      "trails.dll": 16,
+      "wheeler.dll": 3,
+      "ahzmorehudplugin.dll": 2,
+      "npcspellvariance.dll": 2,
+      "gameoverlayrenderer64.dll": 1,
+      "calamityaffixes.dll": 1,
+      "customskills.dll": 1,
+      "experience.dll": 1,
+      "skyrimpoe.dll": 1
+     }
+    }
+   },
+   "by_phase": {
+    "launcher": {
+     "heap": {
+      "qt6core.dll": 258,
+      "modorganizer.exe": 205,
+      "usvfs_x64.dll": 166,
+      "mobase.cp312-win_amd64.pyd": 20,
+      "unresolved": 16,
+      "python312.dll": 11
+     },
+     "unclassified": {
+      "qt6core.dll": 971,
+      "python312.dll": 742,
+      "modorganizer.exe": 386,
+      "usvfs_x64.dll": 246,
+      "libcrypto-3-x64.dll": 190,
+      "nvoglv64.dll": 108
+     },
+     "files": {
+      "usvfs_x64.dll": 1755,
+      "qt6core.dll": 1358,
+      "modorganizer.exe": 296,
+      "python312.dll": 224,
+      "unresolved": 13,
+      "windows.storage.dll": 6
+     },
+     "wait": {
+      "nvoglv64.dll": 39,
+      "python312.dll": 14,
+      "qt6core.dll": 12,
+      "unresolved": 5,
+      "setupapi.dll": 4,
+      "devobj.dll": 2
+     },
+     "compare": {
+      "usvfs_x64.dll": 7,
+      "unresolved": 1,
+      "game_fallout4vr.dll": 1,
+      "mobase.cp312-win_amd64.pyd": 1,
+      "bsa_packer.dll": 1
+     },
+     "lock": {
+      "modorganizer.exe": 241,
+      "usvfs_x64.dll": 14,
+      "python312.dll": 14,
+      "qt6core.dll": 7,
+      "unresolved": 2,
+      "uibase.dll": 2
+     },
+     "close": {
+      "usvfs_x64.dll": 252,
+      "qt6core.dll": 124,
+      "modorganizer.exe": 29,
+      "python312.dll": 24,
+      "wintrust.dll": 1,
+      "uxtheme.dll": 1
+     },
+     "copy": {
+      "usvfs_x64.dll": 4,
+      "qt6core.dll": 4,
+      "python312.dll": 1,
+      "unresolved": 1
+     },
+     "threads": {
+      "modorganizer.exe": 14
+     }
+    },
+    "pre": {
+     "unclassified": {
+      "unresolved": 778,
+      "skyrimse.exe": 462,
+      "usvfs_x64.dll": 394,
+      "po3_lockvariations.dll": 320,
+      "fastersaveandstartuploading.dll": 241,
+      "gameoverlayrenderer64.dll": 195
+     },
+     "lock": {
+      "unresolved": 215,
+      "gameoverlayrenderer64.dll": 10,
+      "usvfs_x64.dll": 7,
+      "nvcuda64.dll": 5,
+      "cfgmgr32.dll": 3,
+      "nvwgf2umx.dll": 3
+     },
+     "heap": {
+      "unresolved": 453,
+      "usvfs_x64.dll": 23,
+      "nvapi64_impl.dll": 17,
+      "sksemenuframework.dll": 8,
+      "nvngx_dlssnr.dll": 7,
+      "communityshaders.dll": 7
+     },
+     "wait": {
+      "usvfs_x64.dll": 28,
+      "unresolved": 10,
+      "devobj.dll": 2,
+      "gameoverlayrenderer64.dll": 1,
+      "setupapi.dll": 1
+     },
+     "threads": {
+      "skyrimupscaler.dll": 824,
+      "pdperfplugin.dll": 430,
+      "unresolved": 39
+     },
+     "copy": {
+      "unresolved": 6,
+      "skyrimse.exe": 4,
+      "d3dcompiler_47.dll": 2,
+      "usvfs_x64.dll": 1,
+      "directxdatabasehelper.dll": 1,
+      "communityshaders.dll": 1
+     },
+     "files": {
+      "usvfs_x64.dll": 759,
+      "skyrimse.exe": 27,
+      "communityshaders.dll": 17,
+      "wintrust.dll": 10,
+      "dmenu.dll": 8,
+      "simpleime.dll": 4
+     },
+     "close": {
+      "usvfs_x64.dll": 102
+     },
+     "compare": {
+      "gameoverlayrenderer64.dll": 1,
+      "skyrimse.exe": 1
+     }
+    },
+    "handoff": {
+     "unclassified": {
+      "skyrimse.exe": 1289,
+      "fastdecompressskyrim.dll": 238,
+      "usvfs_x64.dll": 72,
+      "d3d11.dll": 39,
+      "communityshaders.dll": 30,
+      "enginefixes.dll": 23
+     },
+     "files": {
+      "skse64_1_6_1170.dll": 173,
+      "skyrimse.exe": 57,
+      "usvfs_x64.dll": 27,
+      "scaleformtranslationpp.dll": 6,
+      "skyrimstartupforms.dll": 1,
+      "spscontrols.dll": 1
+     },
+     "close": {
+      "usvfs_x64.dll": 3
+     },
+     "heap": {
+      "nvwgf2umx.dll": 26,
+      "usvfs_x64.dll": 18,
+      "asyncshaderstartup.dll": 15,
+      "scaleformtranslationpp.dll": 11,
+      "communityshaders.dll": 10,
+      "skse64_1_6_1170.dll": 4
+     },
+     "wait": {
+      "skyrimse.exe": 406,
+      "usvfs_x64.dll": 22,
+      "fastersaveandstartuploading.dll": 8
+     },
+     "threads": {
+      "pglite.dll": 1
+     },
+     "lock": {
+      "skyrimse.exe": 6,
+      "scaleformtranslationpp.dll": 6,
+      "communityshaders.dll": 3,
+      "d3d11.dll": 2,
+      "nvwgf2umx.dll": 2,
+      "usvfs_x64.dll": 2
+     },
+     "copy": {
+      "communityshaders.dll": 3,
+      "usvfs_x64.dll": 2
+     },
+     "compare": {
+      "skyrimse.exe": 5
+     }
+    },
+    "data": {
+     "copy": {
+      "skyrimse.exe": 217,
+      "usvfs_x64.dll": 4,
+      "unresolved": 1
+     },
+     "unclassified": {
+      "skyrimse.exe": 4688,
+      "fastersaveandstartuploading.dll": 930,
+      "loadaccel.dll": 511,
+      "fastdecompressskyrim.dll": 452,
+      "enginefixes.dll": 450,
+      "skyrimchildwalk.dll": 438
+     },
+     "heap": {
+      "usvfs_x64.dll": 116,
+      "fastersaveandstartuploading.dll": 62,
+      "po3_baseobjectswapper.dll": 36,
+      "po3_tweaks.dll": 28,
+      "skyrimse.exe": 7,
+      "dynamicstringdistributor.dll": 7
+     },
+     "files": {
+      "usvfs_x64.dll": 991,
+      "fastersaveandstartuploading.dll": 131,
+      "skyrimse.exe": 7,
+      "po3_baseobjectswapper.dll": 2
+     },
+     "close": {
+      "usvfs_x64.dll": 107
+     },
+     "wait": {
+      "skyrimse.exe": 233,
+      "usvfs_x64.dll": 26
+     },
+     "compare": {
+      "skyrimse.exe": 328
+     },
+     "lock": {
+      "enginefixes.dll": 253,
+      "fastersaveandstartuploading.dll": 58,
+      "po3_tweaks.dll": 23,
+      "loadaccel.dll": 15,
+      "usvfs_x64.dll": 6,
+      "skyrimse.exe": 3
+     }
+    },
+    "listeners": {
+     "unclassified": {
+      "pglite.dll": 1026,
+      "skyrimse.exe": 1016,
+      "skypatcher.dll": 809,
+      "communityshaders.dll": 656,
+      "wheeler.dll": 564,
+      "windowscodecs.dll": 550
+     },
+     "heap": {
+      "pglite.dll": 401,
+      "po3_floatingsubtitles.dll": 390,
+      "skypatcher.dll": 211,
+      "usvfs_x64.dll": 167,
+      "modex.dll": 100,
+      "openanimationreplacer.dll": 81
+     },
+     "files": {
+      "usvfs_x64.dll": 555,
+      "skyrimse.exe": 59,
+      "wheeler.dll": 32,
+      "windowscodecs.dll": 23,
+      "soundrecorddistributor.dll": 3,
+      "modex.dll": 2
+     },
+     "compare": {
+      "pglite.dll": 202,
+      "dynamicarmorvariants.dll": 175,
+      "inventoryinjector.dll": 41,
+      "behaviordatainjector.dll": 40,
+      "trails.dll": 16,
+      "skyrimse.exe": 4
+     },
+     "close": {
+      "usvfs_x64.dll": 72
+     },
+     "wait": {
+      "usvfs_x64.dll": 86,
+      "skyrimse.exe": 13
+     },
+     "lock": {
+      "usvfs_x64.dll": 32,
+      "pglite.dll": 23,
+      "nvwgf2umx.dll": 11,
+      "obody.dll": 7,
+      "immersiveequipmentdisplays.dll": 5,
+      "skyrimse.exe": 4
+     },
+     "copy": {
+      "obody.dll": 5,
+      "usvfs_x64.dll": 4,
+      "windowscodecs.dll": 3,
+      "d3dcompiler_47.dll": 2,
+      "fastdecompressskyrim.dll": 1,
+      "soundrecorddistributor.dll": 1
+     },
+     "threads": {
+      "shadowboxing.dll": 211,
+      "magelight.dll": 97
+     }
+    }
+   },
+   "system_files_changed_since_capture": []
+  },
+  "90-B6": {
+   "counts": {
+    "launcher": {
+     "files": 3407,
+     "unclassified": 3130,
+     "heap": 731,
+     "close": 428,
+     "lock": 295,
+     "wait": 59,
+     "compare": 12,
+     "threads": 12,
+     "copy": 10
+    },
+    "pre": {
+     "unclassified": 4233,
+     "threads": 1226,
+     "files": 554,
+     "heap": 538,
+     "lock": 236,
+     "close": 58,
+     "wait": 46,
+     "copy": 10,
+     "compare": 4
+    },
+    "handoff": {
+     "unclassified": 1698,
+     "wait": 441,
+     "files": 247,
+     "heap": 72,
+     "lock": 27,
+     "compare": 5,
+     "close": 2,
+     "copy": 2,
+     "threads": 1
+    },
+    "data": {
+     "unclassified": 9553,
+     "files": 1142,
+     "heap": 338,
+     "compare": 317,
+     "wait": 280,
+     "copy": 191,
+     "lock": 91,
+     "close": 77
+    },
+    "listeners": {
+     "unclassified": 9361,
+     "heap": 1880,
+     "files": 743,
+     "compare": 504,
+     "threads": 304,
+     "lock": 130,
+     "wait": 98,
+     "close": 45,
+     "copy": 12
+    }
+   },
+   "game": {
+    "unclassified": {
+     "samples": 24845,
+     "callers": {
+      "skyrimse.exe": 7614,
+      "fastersaveandstartuploading.dll": 1490,
+      "enginefixes.dll": 1331,
+      "fastdecompressskyrim.dll": 1134,
+      "usvfs_x64.dll": 1037,
+      "pglite.dll": 1007,
+      "unresolved": 819,
+      "communityshaders.dll": 812,
+      "skypatcher.dll": 809,
+      "windowscodecs.dll": 576,
+      "wheeler.dll": 542,
+      "po3_keyworditemdistributor.dll": 533,
+      "loadaccel.dll": 496,
+      "skyrimchildwalk.dll": 461,
+      "po3_tweaks.dll": 329,
+      "po3_lockvariations.dll": 308
+     }
+    },
+    "heap": {
+     "samples": 2828,
+     "callers": {
+      "po3_floatingsubtitles.dll": 462,
+      "unresolved": 444,
+      "pglite.dll": 414,
+      "usvfs_x64.dll": 312,
+      "skypatcher.dll": 187,
+      "modex.dll": 107,
+      "wheeler.dll": 100,
+      "fastersaveandstartuploading.dll": 72,
+      "enginefixes.dll": 69,
+      "openanimationreplacer.dll": 58,
+      "po3_keyworditemdistributor.dll": 54,
+      "skyrimpoe.dll": 53,
+      "po3_baseobjectswapper.dll": 38,
+      "nvwgf2umx.dll": 36,
+      "immersiveequipmentdisplays.dll": 36,
+      "formlistmanipulator.dll": 34
+     }
+    },
+    "files": {
+     "samples": 2686,
+     "callers": {
+      "usvfs_x64.dll": 2050,
+      "skyrimse.exe": 218,
+      "skse64_1_6_1170.dll": 153,
+      "fastersaveandstartuploading.dll": 128,
+      "wheeler.dll": 33,
+      "windowscodecs.dll": 28,
+      "communityshaders.dll": 15,
+      "wintrust.dll": 13,
+      "dmenu.dll": 9,
+      "immersiveequipmentdisplays.dll": 4,
+      "simpleime.dll": 4,
+      "pglite.dll": 3,
+      "nvcuda64.dll": 2,
+      "acheron.dll": 2,
+      "modex.dll": 2,
+      "skyrimpoe.dll": 2
+     }
+    },
+    "lock": {
+     "samples": 484,
+     "callers": {
+      "unresolved": 212,
+      "usvfs_x64.dll": 52,
+      "fastersaveandstartuploading.dll": 46,
+      "pglite.dll": 24,
+      "nvwgf2umx.dll": 18,
+      "po3_tweaks.dll": 18,
+      "loadaccel.dll": 14,
+      "skyrimse.exe": 13,
+      "gameoverlayrenderer64.dll": 9,
+      "communityshaders.dll": 9,
+      "scaleformtranslationpp.dll": 9,
+      "immersiveequipmentdisplays.dll": 8,
+      "windowscodecs.dll": 7,
+      "obody.dll": 7,
+      "po3_keyworditemdistributor.dll": 5,
+      "skypatcher.dll": 4
+     }
+    },
+    "copy": {
+     "samples": 215,
+     "callers": {
+      "skyrimse.exe": 195,
+      "unresolved": 5,
+      "d3dcompiler_47.dll": 4,
+      "gameoverlayrenderer64.dll": 2,
+      "crashlogger.dll": 2,
+      "obody.dll": 2,
+      "usvfs_x64.dll": 2,
+      "communityshaders.dll": 1,
+      "modex.dll": 1,
+      "wheeler.dll": 1
+     }
+    },
+    "threads": {
+     "samples": 1531,
+     "callers": {
+      "skyrimupscaler.dll": 784,
+      "pdperfplugin.dll": 413,
+      "shadowboxing.dll": 205,
+      "magelight.dll": 99,
+      "unresolved": 29,
+      "pglite.dll": 1
+     }
+    },
+    "compare": {
+     "samples": 830,
+     "callers": {
+      "skyrimse.exe": 327,
+      "pglite.dll": 215,
+      "dynamicarmorvariants.dll": 170,
+      "inventoryinjector.dll": 44,
+      "behaviordatainjector.dll": 39,
+      "trails.dll": 15,
+      "ahzmorehudplugin.dll": 3,
+      "npcspellvariance.dll": 3,
+      "unresolved": 2,
+      "soundrecorddistributor.dll": 2,
+      "wheeler.dll": 2,
+      "advapi32.dll": 1,
+      "d3dcompiler_47.dll": 1,
+      "customskills.dll": 1,
+      "experience.dll": 1,
+      "mapmarkerframework.dll": 1
+     }
+    },
+    "close": {
+     "samples": 182,
+     "callers": {
+      "usvfs_x64.dll": 180,
+      "unresolved": 1,
+      "wheeler.dll": 1
+     }
+    },
+    "wait": {
+     "samples": 865,
+     "callers": {
+      "skyrimse.exe": 676,
+      "usvfs_x64.dll": 166,
+      "unresolved": 13,
+      "fastersaveandstartuploading.dll": 7,
+      "devobj.dll": 1,
+      "setupapi.dll": 1,
+      "gameoverlayrenderer64.dll": 1
+     }
+    }
+   },
+   "by_phase": {
+    "launcher": {
+     "unclassified": {
+      "qt6core.dll": 1023,
+      "python312.dll": 799,
+      "modorganizer.exe": 325,
+      "usvfs_x64.dll": 231,
+      "libcrypto-3-x64.dll": 197,
+      "unresolved": 85
+     },
+     "lock": {
+      "modorganizer.exe": 247,
+      "usvfs_x64.dll": 16,
+      "python312.dll": 14,
+      "unresolved": 7,
+      "qt6core.dll": 4,
+      "gdi32full.dll": 1
+     },
+     "heap": {
+      "qt6core.dll": 280,
+      "modorganizer.exe": 214,
+      "usvfs_x64.dll": 161,
+      "python312.dll": 17,
+      "mobase.cp312-win_amd64.pyd": 15,
+      "unresolved": 13
+     },
+     "wait": {
+      "unresolved": 19,
+      "nvoglv64.dll": 12,
+      "python312.dll": 9,
+      "devobj.dll": 5,
+      "qt6core.dll": 5,
+      "usvfs_x64.dll": 5
+     },
+     "compare": {
+      "usvfs_x64.dll": 6,
+      "mobase.cp312-win_amd64.pyd": 4,
+      "unresolved": 1,
+      "bsa_extractor.dll": 1
+     },
+     "copy": {
+      "usvfs_x64.dll": 7,
+      "unresolved": 1,
+      "qt6core.dll": 1,
+      "opengl32.dll": 1
+     },
+     "files": {
+      "usvfs_x64.dll": 1541,
+      "qt6core.dll": 1332,
+      "modorganizer.exe": 294,
+      "python312.dll": 201,
+      "unresolved": 6,
+      "windows.storage.dll": 5
+     },
+     "close": {
+      "usvfs_x64.dll": 235,
+      "qt6core.dll": 133,
+      "modorganizer.exe": 26,
+      "python312.dll": 25,
+      "urlmon.dll": 2,
+      "oleaut32.dll": 2
+     },
+     "threads": {
+      "modorganizer.exe": 12
+     }
+    },
+    "pre": {
+     "unclassified": {
+      "unresolved": 817,
+      "skyrimse.exe": 401,
+      "po3_lockvariations.dll": 308,
+      "usvfs_x64.dll": 270,
+      "fastersaveandstartuploading.dll": 226,
+      "gameoverlayrenderer64.dll": 173
+     },
+     "heap": {
+      "unresolved": 444,
+      "usvfs_x64.dll": 18,
+      "nvapi64_impl.dll": 16,
+      "nvngx_dlssnr.dll": 9,
+      "communityshaders.dll": 8,
+      "nvwgf2umx.dll": 6
+     },
+     "files": {
+      "usvfs_x64.dll": 473,
+      "skyrimse.exe": 30,
+      "communityshaders.dll": 15,
+      "wintrust.dll": 13,
+      "dmenu.dll": 9,
+      "simpleime.dll": 4
+     },
+     "lock": {
+      "unresolved": 212,
+      "gameoverlayrenderer64.dll": 8,
+      "usvfs_x64.dll": 4,
+      "nvwgf2umx.dll": 3,
+      "fastersaveandstartuploading.dll": 2,
+      "windowscodecs.dll": 2
+     },
+     "copy": {
+      "unresolved": 5,
+      "skyrimse.exe": 2,
+      "gameoverlayrenderer64.dll": 2,
+      "d3dcompiler_47.dll": 1
+     },
+     "threads": {
+      "skyrimupscaler.dll": 784,
+      "pdperfplugin.dll": 413,
+      "unresolved": 29
+     },
+     "compare": {
+      "unresolved": 2,
+      "advapi32.dll": 1,
+      "d3dcompiler_47.dll": 1
+     },
+     "close": {
+      "usvfs_x64.dll": 57,
+      "unresolved": 1
+     },
+     "wait": {
+      "usvfs_x64.dll": 30,
+      "unresolved": 13,
+      "devobj.dll": 1,
+      "setupapi.dll": 1,
+      "gameoverlayrenderer64.dll": 1
+     }
+    },
+    "handoff": {
+     "unclassified": {
+      "skyrimse.exe": 1227,
+      "fastdecompressskyrim.dll": 244,
+      "usvfs_x64.dll": 48,
+      "d3d11.dll": 32,
+      "communityshaders.dll": 32,
+      "enginefixes.dll": 20
+     },
+     "heap": {
+      "nvwgf2umx.dll": 29,
+      "communityshaders.dll": 14,
+      "asyncshaderstartup.dll": 11,
+      "scaleformtranslationpp.dll": 8,
+      "usvfs_x64.dll": 4,
+      "d3d11.dll": 3
+     },
+     "files": {
+      "skse64_1_6_1170.dll": 153,
+      "skyrimse.exe": 62,
+      "usvfs_x64.dll": 28,
+      "pglite.dll": 2,
+      "skyrimstartupforms.dll": 1,
+      "scaleformtranslationpp.dll": 1
+     },
+     "wait": {
+      "skyrimse.exe": 420,
+      "usvfs_x64.dll": 14,
+      "fastersaveandstartuploading.dll": 7
+     },
+     "threads": {
+      "pglite.dll": 1
+     },
+     "lock": {
+      "scaleformtranslationpp.dll": 9,
+      "communityshaders.dll": 7,
+      "skyrimse.exe": 7,
+      "skyrimloadtrace.dll": 1,
+      "nvwgf2umx.dll": 1,
+      "asyncshaderstartup.dll": 1
+     },
+     "close": {
+      "usvfs_x64.dll": 2
+     },
+     "copy": {
+      "communityshaders.dll": 1,
+      "skyrimse.exe": 1
+     },
+     "compare": {
+      "skyrimse.exe": 5
+     }
+    },
+    "data": {
+     "unclassified": {
+      "skyrimse.exe": 4956,
+      "enginefixes.dll": 1208,
+      "fastersaveandstartuploading.dll": 990,
+      "loadaccel.dll": 476,
+      "skyrimchildwalk.dll": 461,
+      "fastdecompressskyrim.dll": 445
+     },
+     "files": {
+      "usvfs_x64.dll": 989,
+      "fastersaveandstartuploading.dll": 128,
+      "skyrimse.exe": 24,
+      "po3_baseobjectswapper.dll": 1
+     },
+     "heap": {
+      "usvfs_x64.dll": 111,
+      "enginefixes.dll": 69,
+      "fastersaveandstartuploading.dll": 51,
+      "po3_baseobjectswapper.dll": 38,
+      "po3_tweaks.dll": 22,
+      "skyrimse.exe": 13
+     },
+     "compare": {
+      "skyrimse.exe": 317
+     },
+     "close": {
+      "usvfs_x64.dll": 77
+     },
+     "wait": {
+      "skyrimse.exe": 244,
+      "usvfs_x64.dll": 36
+     },
+     "lock": {
+      "fastersaveandstartuploading.dll": 43,
+      "po3_tweaks.dll": 18,
+      "loadaccel.dll": 14,
+      "usvfs_x64.dll": 11,
+      "disabledreferenceintegrityfix.dll": 2,
+      "po3_papyrusextender.dll": 2
+     },
+     "copy": {
+      "skyrimse.exe": 191
+     }
+    },
+    "listeners": {
+     "heap": {
+      "po3_floatingsubtitles.dll": 462,
+      "pglite.dll": 412,
+      "skypatcher.dll": 187,
+      "usvfs_x64.dll": 179,
+      "modex.dll": 107,
+      "wheeler.dll": 100
+     },
+     "unclassified": {
+      "skyrimse.exe": 1030,
+      "pglite.dll": 1004,
+      "skypatcher.dll": 808,
+      "communityshaders.dll": 686,
+      "windowscodecs.dll": 548,
+      "wheeler.dll": 542
+     },
+     "close": {
+      "usvfs_x64.dll": 44,
+      "wheeler.dll": 1
+     },
+     "files": {
+      "usvfs_x64.dll": 560,
+      "skyrimse.exe": 102,
+      "wheeler.dll": 33,
+      "windowscodecs.dll": 25,
+      "acheron.dll": 2,
+      "immersiveequipmentdisplays.dll": 2
+     },
+     "compare": {
+      "pglite.dll": 215,
+      "dynamicarmorvariants.dll": 170,
+      "inventoryinjector.dll": 44,
+      "behaviordatainjector.dll": 39,
+      "trails.dll": 15,
+      "skyrimse.exe": 5
+     },
+     "wait": {
+      "usvfs_x64.dll": 86,
+      "skyrimse.exe": 12
+     },
+     "lock": {
+      "usvfs_x64.dll": 36,
+      "pglite.dll": 24,
+      "nvwgf2umx.dll": 14,
+      "immersiveequipmentdisplays.dll": 8,
+      "obody.dll": 7,
+      "skyrimse.exe": 5
+     },
+     "copy": {
+      "d3dcompiler_47.dll": 3,
+      "crashlogger.dll": 2,
+      "obody.dll": 2,
+      "usvfs_x64.dll": 2,
+      "modex.dll": 1,
+      "skyrimse.exe": 1
+     },
+     "threads": {
+      "shadowboxing.dll": 205,
+      "magelight.dll": 99
+     }
+    }
+   },
+   "system_files_changed_since_capture": []
+  },
+  "90-B7": {
+   "counts": {
+    "launcher": {
+     "files": 3732,
+     "unclassified": 3252,
+     "heap": 762,
+     "close": 458,
+     "lock": 284,
+     "wait": 64,
+     "threads": 16,
+     "compare": 14,
+     "copy": 9
+    },
+    "pre": {
+     "unclassified": 4579,
+     "threads": 1311,
+     "files": 886,
+     "heap": 535,
+     "lock": 250,
+     "close": 113,
+     "wait": 34,
+     "copy": 22,
+     "compare": 4
+    },
+    "handoff": {
+     "unclassified": 1775,
+     "wait": 411,
+     "files": 271,
+     "heap": 90,
+     "lock": 35,
+     "close": 8,
+     "compare": 5,
+     "copy": 3,
+     "threads": 2
+    },
+    "data": {
+     "unclassified": 9194,
+     "files": 1161,
+     "compare": 372,
+     "heap": 330,
+     "wait": 277,
+     "copy": 207,
+     "lock": 87,
+     "close": 84
+    },
+    "listeners": {
+     "unclassified": 17212,
+     "heap": 1785,
+     "files": 693,
+     "compare": 502,
+     "threads": 305,
+     "lock": 116,
+     "wait": 105,
+     "close": 51,
+     "copy": 9
+    }
+   },
+   "game": {
+    "unclassified": {
+     "samples": 32760,
+     "callers": {
+      "skypatcher.dll": 8879,
+      "skyrimse.exe": 7454,
+      "fastersaveandstartuploading.dll": 1440,
+      "enginefixes.dll": 1260,
+      "usvfs_x64.dll": 1218,
+      "fastdecompressskyrim.dll": 1118,
+      "pglite.dll": 1031,
+      "unresolved": 791,
+      "communityshaders.dll": 777,
+      "windowscodecs.dll": 575,
+      "wheeler.dll": 575,
+      "loadaccel.dll": 512,
+      "po3_keyworditemdistributor.dll": 476,
+      "skyrimchildwalk.dll": 446,
+      "po3_tweaks.dll": 346,
+      "po3_lockvariations.dll": 305
+     }
+    },
+    "lock": {
+     "samples": 488,
+     "callers": {
+      "unresolved": 215,
+      "fastersaveandstartuploading.dll": 48,
+      "usvfs_x64.dll": 39,
+      "pglite.dll": 25,
+      "po3_tweaks.dll": 20,
+      "nvwgf2umx.dll": 14,
+      "loadaccel.dll": 13,
+      "skyrimse.exe": 12,
+      "obody.dll": 10,
+      "immersiveequipmentdisplays.dll": 9,
+      "d3d11.dll": 8,
+      "communityshaders.dll": 8,
+      "gameoverlayrenderer64.dll": 7,
+      "scaleformtranslationpp.dll": 7,
+      "po3_keyworditemdistributor.dll": 6,
+      "nvcuda64.dll": 5
+     }
+    },
+    "heap": {
+     "samples": 2740,
+     "callers": {
+      "unresolved": 413,
+      "pglite.dll": 397,
+      "po3_floatingsubtitles.dll": 377,
+      "usvfs_x64.dll": 329,
+      "skypatcher.dll": 206,
+      "wheeler.dll": 106,
+      "modex.dll": 97,
+      "enginefixes.dll": 76,
+      "openanimationreplacer.dll": 75,
+      "fastersaveandstartuploading.dll": 72,
+      "skyrimpoe.dll": 47,
+      "po3_keyworditemdistributor.dll": 45,
+      "immersiveequipmentdisplays.dll": 36,
+      "communityshaders.dll": 35,
+      "po3_baseobjectswapper.dll": 34,
+      "nvwgf2umx.dll": 33
+     }
+    },
+    "threads": {
+     "samples": 1618,
+     "callers": {
+      "skyrimupscaler.dll": 854,
+      "pdperfplugin.dll": 424,
+      "shadowboxing.dll": 205,
+      "magelight.dll": 100,
+      "unresolved": 33,
+      "pglite.dll": 2
+     }
+    },
+    "files": {
+     "samples": 3011,
+     "callers": {
+      "usvfs_x64.dll": 2391,
+      "skse64_1_6_1170.dll": 178,
+      "skyrimse.exe": 146,
+      "fastersaveandstartuploading.dll": 130,
+      "windowscodecs.dll": 34,
+      "wheeler.dll": 28,
+      "communityshaders.dll": 25,
+      "wintrust.dll": 14,
+      "dmenu.dll": 9,
+      "simpleime.dll": 7,
+      "immersiveequipmentdisplays.dll": 7,
+      "unresolved": 4,
+      "scaleformtranslationpp.dll": 4,
+      "d3dcompiler_47.dll": 3,
+      "formlistmanipulator.dll": 3,
+      "soundrecorddistributor.dll": 3
+     }
+    },
+    "compare": {
+     "samples": 883,
+     "callers": {
+      "skyrimse.exe": 380,
+      "pglite.dll": 224,
+      "dynamicarmorvariants.dll": 165,
+      "behaviordatainjector.dll": 41,
+      "inventoryinjector.dll": 39,
+      "trails.dll": 15,
+      "wheeler.dll": 5,
+      "unresolved": 1,
+      "skyrimupscaler.dll": 1,
+      "crypt32.dll": 1,
+      "gameoverlayrenderer64.dll": 1,
+      "ahzmorehudplugin.dll": 1,
+      "customskills.dll": 1,
+      "dtrykeyutil.dll": 1,
+      "experience.dll": 1,
+      "obody.dll": 1
+     }
+    },
+    "copy": {
+     "samples": 241,
+     "callers": {
+      "skyrimse.exe": 217,
+      "usvfs_x64.dll": 7,
+      "unresolved": 5,
+      "d3dcompiler_47.dll": 3,
+      "gameoverlayrenderer64.dll": 2,
+      "obody.dll": 2,
+      "windowscodecs.dll": 2,
+      "d3d11.dll": 1,
+      "communityshaders.dll": 1,
+      "modex.dll": 1
+     }
+    },
+    "wait": {
+     "samples": 827,
+     "callers": {
+      "skyrimse.exe": 647,
+      "usvfs_x64.dll": 161,
+      "fastersaveandstartuploading.dll": 9,
+      "unresolved": 7,
+      "setupapi.dll": 1,
+      "gameoverlayrenderer64.dll": 1,
+      "cfgmgr32.dll": 1
+     }
+    },
+    "close": {
+     "samples": 256,
+     "callers": {
+      "usvfs_x64.dll": 254,
+      "unresolved": 2
+     }
+    }
+   },
+   "by_phase": {
+    "launcher": {
+     "unclassified": {
+      "qt6core.dll": 1008,
+      "python312.dll": 760,
+      "modorganizer.exe": 377,
+      "usvfs_x64.dll": 259,
+      "libcrypto-3-x64.dll": 195,
+      "nvoglv64.dll": 97
+     },
+     "compare": {
+      "usvfs_x64.dll": 9,
+      "unresolved": 1,
+      "mobase.cp312-win_amd64.pyd": 1,
+      "modorganizer.exe": 1,
+      "game_nehrim.dll": 1,
+      "installer_bain.dll": 1
+     },
+     "heap": {
+      "qt6core.dll": 237,
+      "modorganizer.exe": 233,
+      "usvfs_x64.dll": 208,
+      "mobase.cp312-win_amd64.pyd": 21,
+      "python312.dll": 18,
+      "unresolved": 11
+     },
+     "lock": {
+      "modorganizer.exe": 227,
+      "python312.dll": 18,
+      "usvfs_x64.dll": 13,
+      "unresolved": 9,
+      "qt6core.dll": 7,
+      "fomod_plus_installer.dll": 3
+     },
+     "files": {
+      "usvfs_x64.dll": 1942,
+      "qt6core.dll": 1253,
+      "modorganizer.exe": 298,
+      "python312.dll": 192,
+      "unresolved": 10,
+      "nvwgf2umx.dll": 8
+     },
+     "wait": {
+      "nvoglv64.dll": 43,
+      "python312.dll": 10,
+      "qt6core.dll": 6,
+      "devobj.dll": 2,
+      "unresolved": 1,
+      "setupapi.dll": 1
+     },
+     "close": {
+      "usvfs_x64.dll": 255,
+      "qt6core.dll": 140,
+      "modorganizer.exe": 34,
+      "python312.dll": 25,
+      "nvwgf2umx.dll": 1,
+      "dui70.dll": 1
+     },
+     "copy": {
+      "usvfs_x64.dll": 6,
+      "unresolved": 1,
+      "qt6core.dll": 1,
+      "mobase.cp312-win_amd64.pyd": 1
+     },
+     "threads": {
+      "modorganizer.exe": 16
+     }
+    },
+    "pre": {
+     "unclassified": {
+      "unresolved": 790,
+      "skyrimse.exe": 463,
+      "usvfs_x64.dll": 419,
+      "po3_lockvariations.dll": 305,
+      "fastersaveandstartuploading.dll": 231,
+      "gameoverlayrenderer64.dll": 183
+     },
+     "lock": {
+      "unresolved": 215,
+      "gameoverlayrenderer64.dll": 7,
+      "nvcuda64.dll": 5,
+      "d3d11.dll": 5,
+      "usvfs_x64.dll": 4,
+      "crypt32.dll": 4
+     },
+     "heap": {
+      "unresolved": 413,
+      "usvfs_x64.dll": 39,
+      "nvapi64_impl.dll": 17,
+      "nvngx_dlssnr.dll": 7,
+      "communityshaders.dll": 7,
+      "crypt32.dll": 6
+     },
+     "threads": {
+      "skyrimupscaler.dll": 854,
+      "pdperfplugin.dll": 424,
+      "unresolved": 33
+     },
+     "files": {
+      "usvfs_x64.dll": 785,
+      "skyrimse.exe": 25,
+      "communityshaders.dll": 25,
+      "wintrust.dll": 14,
+      "dmenu.dll": 9,
+      "windowscodecs.dll": 8
+     },
+     "compare": {
+      "unresolved": 1,
+      "skyrimupscaler.dll": 1,
+      "crypt32.dll": 1,
+      "gameoverlayrenderer64.dll": 1
+     },
+     "copy": {
+      "skyrimse.exe": 12,
+      "unresolved": 5,
+      "usvfs_x64.dll": 2,
+      "gameoverlayrenderer64.dll": 2,
+      "d3dcompiler_47.dll": 1
+     },
+     "wait": {
+      "usvfs_x64.dll": 24,
+      "unresolved": 7,
+      "setupapi.dll": 1,
+      "gameoverlayrenderer64.dll": 1,
+      "cfgmgr32.dll": 1
+     },
+     "close": {
+      "usvfs_x64.dll": 111,
+      "unresolved": 2
+     }
+    },
+    "handoff": {
+     "unclassified": {
+      "skyrimse.exe": 1259,
+      "fastdecompressskyrim.dll": 249,
+      "usvfs_x64.dll": 74,
+      "enginefixes.dll": 31,
+      "d3d11.dll": 29,
+      "skyrimstartupforms.dll": 19
+     },
+     "files": {
+      "skse64_1_6_1170.dll": 178,
+      "skyrimse.exe": 59,
+      "usvfs_x64.dll": 27,
+      "scaleformtranslationpp.dll": 4,
+      "skyrimstartupforms.dll": 2,
+      "immersiveequipmentdisplays.dll": 1
+     },
+     "lock": {
+      "skyrimse.exe": 9,
+      "communityshaders.dll": 7,
+      "scaleformtranslationpp.dll": 7,
+      "nvwgf2umx.dll": 3,
+      "usvfs_x64.dll": 3,
+      "asyncshaderstartup.dll": 2
+     },
+     "heap": {
+      "nvwgf2umx.dll": 26,
+      "communityshaders.dll": 20,
+      "asyncshaderstartup.dll": 13,
+      "usvfs_x64.dll": 11,
+      "scaleformtranslationpp.dll": 11,
+      "d3d11.dll": 4
+     },
+     "wait": {
+      "skyrimse.exe": 387,
+      "usvfs_x64.dll": 17,
+      "fastersaveandstartuploading.dll": 7
+     },
+     "close": {
+      "usvfs_x64.dll": 8
+     },
+     "threads": {
+      "pglite.dll": 2
+     },
+     "copy": {
+      "d3d11.dll": 1,
+      "communityshaders.dll": 1,
+      "usvfs_x64.dll": 1
+     },
+     "compare": {
+      "skyrimse.exe": 5
+     }
+    },
+    "data": {
+     "unclassified": {
+      "skyrimse.exe": 4690,
+      "enginefixes.dll": 1145,
+      "fastersaveandstartuploading.dll": 951,
+      "loadaccel.dll": 495,
+      "skyrimchildwalk.dll": 445,
+      "fastdecompressskyrim.dll": 436
+     },
+     "heap": {
+      "usvfs_x64.dll": 106,
+      "enginefixes.dll": 74,
+      "fastersaveandstartuploading.dll": 50,
+      "po3_baseobjectswapper.dll": 34,
+      "po3_tweaks.dll": 27,
+      "skyrimse.exe": 10
+     },
+     "files": {
+      "usvfs_x64.dll": 1022,
+      "fastersaveandstartuploading.dll": 129,
+      "skyrimse.exe": 8,
+      "po3_baseobjectswapper.dll": 2
+     },
+     "close": {
+      "usvfs_x64.dll": 84
+     },
+     "lock": {
+      "fastersaveandstartuploading.dll": 45,
+      "po3_tweaks.dll": 20,
+      "loadaccel.dll": 13,
+      "usvfs_x64.dll": 5,
+      "enginefixes.dll": 2,
+      "po3_baseobjectswapper.dll": 2
+     },
+     "wait": {
+      "skyrimse.exe": 250,
+      "usvfs_x64.dll": 25,
+      "fastersaveandstartuploading.dll": 2
+     },
+     "compare": {
+      "skyrimse.exe": 372
+     },
+     "copy": {
+      "skyrimse.exe": 205,
+      "usvfs_x64.dll": 2
+     }
+    },
+    "listeners": {
+     "unclassified": {
+      "skypatcher.dll": 8878,
+      "skyrimse.exe": 1042,
+      "pglite.dll": 1027,
+      "communityshaders.dll": 673,
+      "wheeler.dll": 575,
+      "windowscodecs.dll": 554
+     },
+     "heap": {
+      "pglite.dll": 397,
+      "po3_floatingsubtitles.dll": 377,
+      "skypatcher.dll": 206,
+      "usvfs_x64.dll": 173,
+      "wheeler.dll": 106,
+      "modex.dll": 97
+     },
+     "files": {
+      "usvfs_x64.dll": 557,
+      "skyrimse.exe": 54,
+      "wheeler.dll": 28,
+      "windowscodecs.dll": 26,
+      "immersiveequipmentdisplays.dll": 6,
+      "formlistmanipulator.dll": 3
+     },
+     "compare": {
+      "pglite.dll": 224,
+      "dynamicarmorvariants.dll": 165,
+      "behaviordatainjector.dll": 41,
+      "inventoryinjector.dll": 39,
+      "trails.dll": 15,
+      "wheeler.dll": 5
+     },
+     "close": {
+      "usvfs_x64.dll": 51
+     },
+     "lock": {
+      "usvfs_x64.dll": 27,
+      "pglite.dll": 25,
+      "obody.dll": 10,
+      "nvwgf2umx.dll": 9,
+      "immersiveequipmentdisplays.dll": 7,
+      "po3_keyworditemdistributor.dll": 6
+     },
+     "wait": {
+      "usvfs_x64.dll": 95,
+      "skyrimse.exe": 10
+     },
+     "copy": {
+      "d3dcompiler_47.dll": 2,
+      "obody.dll": 2,
+      "usvfs_x64.dll": 2,
+      "windowscodecs.dll": 2,
+      "modex.dll": 1
+     },
+     "threads": {
+      "shadowboxing.dll": 205,
+      "magelight.dll": 100
+     }
+    }
+   },
+   "system_files_changed_since_capture": []
+  },
+  "86-B6": {
+   "counts": {
+    "launcher": {
+     "files": 3391,
+     "unclassified": 3232,
+     "heap": 685,
+     "close": 400,
+     "lock": 284,
+     "wait": 47,
+     "threads": 16,
+     "compare": 10,
+     "copy": 7
+    },
+    "pre": {
+     "unclassified": 4801,
+     "threads": 1295,
+     "files": 878,
+     "heap": 591,
+     "lock": 250,
+     "close": 103,
+     "copy": 33,
+     "wait": 16,
+     "compare": 2
+    },
+    "handoff": {
+     "unclassified": 1767,
+     "wait": 445,
+     "files": 369,
+     "heap": 93,
+     "lock": 29,
+     "compare": 4,
+     "copy": 3,
+     "close": 2,
+     "threads": 1
+    },
+    "data": {
+     "unclassified": 9524,
+     "files": 1177,
+     "heap": 328,
+     "compare": 320,
+     "wait": 252,
+     "copy": 207,
+     "lock": 86,
+     "close": 80
+    },
+    "listeners": {
+     "unclassified": 9309,
+     "heap": 1921,
+     "files": 1352,
+     "compare": 494,
+     "threads": 376,
+     "lock": 114,
+     "close": 55,
+     "wait": 18,
+     "copy": 16
+    }
+   },
+   "game": {
+    "unclassified": {
+     "samples": 25401,
+     "callers": {
+      "skyrimse.exe": 7577,
+      "fastersaveandstartuploading.dll": 1449,
+      "enginefixes.dll": 1399,
+      "usvfs_x64.dll": 1210,
+      "fastdecompressskyrim.dll": 1078,
+      "pglite.dll": 1039,
+      "skypatcher.dll": 822,
+      "communityshaders.dll": 794,
+      "unresolved": 775,
+      "windowscodecs.dll": 576,
+      "wheeler.dll": 555,
+      "po3_keyworditemdistributor.dll": 550,
+      "loadaccel.dll": 538,
+      "skyrimchildwalk.dll": 477,
+      "po3_lockvariations.dll": 385,
+      "po3_tweaks.dll": 339
+     }
+    },
+    "compare": {
+     "samples": 820,
+     "callers": {
+      "skyrimse.exe": 329,
+      "pglite.dll": 213,
+      "dynamicarmorvariants.dll": 166,
+      "inventoryinjector.dll": 40,
+      "behaviordatainjector.dll": 39,
+      "trails.dll": 13,
+      "formlistmanipulator.dll": 3,
+      "ahzmorehudplugin.dll": 2,
+      "customskills.dll": 2,
+      "npcspellvariance.dll": 2,
+      "wheeler.dll": 2,
+      "unresolved": 1,
+      "d3dcompiler_47.dll": 1,
+      "experience.dll": 1,
+      "musictypedistributor.dll": 1,
+      "usvfs_x64.dll": 1
+     }
+    },
+    "heap": {
+     "samples": 2933,
+     "callers": {
+      "po3_floatingsubtitles.dll": 471,
+      "unresolved": 468,
+      "pglite.dll": 422,
+      "usvfs_x64.dll": 355,
+      "skypatcher.dll": 184,
+      "modex.dll": 108,
+      "fastersaveandstartuploading.dll": 90,
+      "wheeler.dll": 87,
+      "openanimationreplacer.dll": 67,
+      "po3_keyworditemdistributor.dll": 60,
+      "enginefixes.dll": 54,
+      "skyrimpoe.dll": 52,
+      "immersiveequipmentdisplays.dll": 41,
+      "nvwgf2umx.dll": 37,
+      "soundrecorddistributor.dll": 33,
+      "po3_baseobjectswapper.dll": 29
+     }
+    },
+    "lock": {
+     "samples": 479,
+     "callers": {
+      "unresolved": 221,
+      "usvfs_x64.dll": 41,
+      "fastersaveandstartuploading.dll": 40,
+      "pglite.dll": 31,
+      "nvwgf2umx.dll": 22,
+      "loadaccel.dll": 16,
+      "po3_tweaks.dll": 13,
+      "scaleformtranslationpp.dll": 12,
+      "skyrimse.exe": 10,
+      "gameoverlayrenderer64.dll": 6,
+      "enginefixes.dll": 6,
+      "immersiveequipmentdisplays.dll": 6,
+      "obody.dll": 6,
+      "soundrecorddistributor.dll": 5,
+      "communityshaders.dll": 4,
+      "dxgi.dll": 3
+     }
+    },
+    "threads": {
+     "samples": 1672,
+     "callers": {
+      "skyrimupscaler.dll": 820,
+      "pdperfplugin.dll": 443,
+      "shadowboxing.dll": 239,
+      "magelight.dll": 137,
+      "unresolved": 32,
+      "pglite.dll": 1
+     }
+    },
+    "copy": {
+     "samples": 259,
+     "callers": {
+      "skyrimse.exe": 220,
+      "unresolved": 11,
+      "usvfs_x64.dll": 8,
+      "d3dcompiler_47.dll": 6,
+      "obody.dll": 4,
+      "fastdecompressskyrim.dll": 2,
+      "wheeler.dll": 2,
+      "msasn1.dll": 1,
+      "sl.common.dll": 1,
+      "gameoverlayrenderer64.dll": 1,
+      "bcryptprimitives.dll": 1,
+      "dwrite.dll": 1,
+      "communityshaders.dll": 1
+     }
+    },
+    "files": {
+     "samples": 3776,
+     "callers": {
+      "usvfs_x64.dll": 3085,
+      "skyrimse.exe": 244,
+      "skse64_1_6_1170.dll": 169,
+      "fastersaveandstartuploading.dll": 135,
+      "windowscodecs.dll": 38,
+      "wheeler.dll": 29,
+      "wintrust.dll": 13,
+      "communityshaders.dll": 13,
+      "dmenu.dll": 9,
+      "simpleime.dll": 5,
+      "unresolved": 3,
+      "scaleformtranslationpp.dll": 3,
+      "pglite.dll": 3,
+      "nvcuda64.dll": 2,
+      "sksemenuframework.dll": 2,
+      "d3dcompiler_47.dll": 2
+     }
+    },
+    "wait": {
+     "samples": 731,
+     "callers": {
+      "skyrimse.exe": 670,
+      "usvfs_x64.dll": 45,
+      "unresolved": 11,
+      "devobj.dll": 2,
+      "gameoverlayrenderer64.dll": 1,
+      "setupapi.dll": 1,
+      "fastersaveandstartuploading.dll": 1
+     }
+    },
+    "close": {
+     "samples": 240,
+     "callers": {
+      "usvfs_x64.dll": 240
+     }
+    }
+   },
+   "by_phase": {
+    "launcher": {
+     "lock": {
+      "modorganizer.exe": 235,
+      "usvfs_x64.dll": 20,
+      "python312.dll": 14,
+      "fomod_plus_installer.dll": 3,
+      "unresolved": 2,
+      "cfgmgr32.dll": 1
+     },
+     "heap": {
+      "qt6core.dll": 245,
+      "modorganizer.exe": 202,
+      "usvfs_x64.dll": 161,
+      "python312.dll": 18,
+      "mobase.cp312-win_amd64.pyd": 18,
+      "unresolved": 17
+     },
+     "unclassified": {
+      "qt6core.dll": 1045,
+      "python312.dll": 772,
+      "modorganizer.exe": 379,
+      "usvfs_x64.dll": 244,
+      "libcrypto-3-x64.dll": 183,
+      "unresolved": 97
+     },
+     "wait": {
+      "nvoglv64.dll": 15,
+      "unresolved": 10,
+      "python312.dll": 10,
+      "qt6core.dll": 6,
+      "usvfs_x64.dll": 3,
+      "setupapi.dll": 2
+     },
+     "copy": {
+      "unresolved": 3,
+      "usvfs_x64.dll": 3,
+      "qt6core.dll": 1
+     },
+     "files": {
+      "usvfs_x64.dll": 1451,
+      "qt6core.dll": 1379,
+      "modorganizer.exe": 308,
+      "python312.dll": 227,
+      "windows.storage.dll": 4,
+      "unresolved": 4
+     },
+     "close": {
+      "usvfs_x64.dll": 201,
+      "qt6core.dll": 135,
+      "modorganizer.exe": 31,
+      "python312.dll": 28,
+      "urlmon.dll": 2,
+      "uibase.dll": 1
+     },
+     "compare": {
+      "usvfs_x64.dll": 6,
+      "mobase.cp312-win_amd64.pyd": 1,
+      "fomod_plus_scanner.dll": 1,
+      "game_fallout4vr.dll": 1,
+      "diagnose_basic.dll": 1
+     },
+     "threads": {
+      "modorganizer.exe": 16
+     }
+    },
+    "pre": {
+     "unclassified": {
+      "unresolved": 774,
+      "skyrimse.exe": 443,
+      "usvfs_x64.dll": 394,
+      "po3_lockvariations.dll": 384,
+      "gameoverlayrenderer64.dll": 235,
+      "fastersaveandstartuploading.dll": 230
+     },
+     "compare": {
+      "unresolved": 1,
+      "d3dcompiler_47.dll": 1
+     },
+     "heap": {
+      "unresolved": 468,
+      "usvfs_x64.dll": 31,
+      "nvapi64_impl.dll": 15,
+      "nvngx_dlssnr.dll": 13,
+      "gameoverlayrenderer64.dll": 10,
+      "nvwgf2umx.dll": 7
+     },
+     "lock": {
+      "unresolved": 220,
+      "usvfs_x64.dll": 8,
+      "gameoverlayrenderer64.dll": 6,
+      "dxgi.dll": 3,
+      "nvwgf2umx.dll": 3,
+      "crypt32.dll": 3
+     },
+     "threads": {
+      "skyrimupscaler.dll": 820,
+      "pdperfplugin.dll": 443,
+      "unresolved": 32
+     },
+     "copy": {
+      "skyrimse.exe": 13,
+      "unresolved": 10,
+      "usvfs_x64.dll": 3,
+      "d3dcompiler_47.dll": 2,
+      "msasn1.dll": 1,
+      "sl.common.dll": 1
+     },
+     "files": {
+      "usvfs_x64.dll": 782,
+      "skyrimse.exe": 36,
+      "wintrust.dll": 13,
+      "communityshaders.dll": 13,
+      "dmenu.dll": 9,
+      "windowscodecs.dll": 9
+     },
+     "wait": {
+      "unresolved": 11,
+      "devobj.dll": 2,
+      "usvfs_x64.dll": 1,
+      "gameoverlayrenderer64.dll": 1,
+      "setupapi.dll": 1
+     },
+     "close": {
+      "usvfs_x64.dll": 103
+     }
+    },
+    "handoff": {
+     "unclassified": {
+      "skyrimse.exe": 1226,
+      "fastdecompressskyrim.dll": 246,
+      "usvfs_x64.dll": 99,
+      "d3d11.dll": 35,
+      "enginefixes.dll": 31,
+      "communityshaders.dll": 28
+     },
+     "files": {
+      "skse64_1_6_1170.dll": 169,
+      "usvfs_x64.dll": 132,
+      "skyrimse.exe": 64,
+      "scaleformtranslationpp.dll": 3,
+      "skyrimstartupforms.dll": 1
+     },
+     "heap": {
+      "nvwgf2umx.dll": 27,
+      "communityshaders.dll": 18,
+      "asyncshaderstartup.dll": 16,
+      "usvfs_x64.dll": 13,
+      "scaleformtranslationpp.dll": 8,
+      "skse64_1_6_1170.dll": 6
+     },
+     "wait": {
+      "skyrimse.exe": 426,
+      "usvfs_x64.dll": 18,
+      "fastersaveandstartuploading.dll": 1
+     },
+     "lock": {
+      "scaleformtranslationpp.dll": 12,
+      "communityshaders.dll": 4,
+      "skyrimse.exe": 4,
+      "asyncshaderstartup.dll": 3,
+      "nvwgf2umx.dll": 3,
+      "pglite.dll": 1
+     },
+     "threads": {
+      "pglite.dll": 1
+     },
+     "copy": {
+      "communityshaders.dll": 1,
+      "fastdecompressskyrim.dll": 1,
+      "usvfs_x64.dll": 1
+     },
+     "close": {
+      "usvfs_x64.dll": 2
+     },
+     "compare": {
+      "skyrimse.exe": 4
+     }
+    },
+    "data": {
+     "copy": {
+      "skyrimse.exe": 205,
+      "unresolved": 1,
+      "usvfs_x64.dll": 1
+     },
+     "unclassified": {
+      "skyrimse.exe": 4844,
+      "enginefixes.dll": 1248,
+      "fastersaveandstartuploading.dll": 983,
+      "loadaccel.dll": 521,
+      "skyrimchildwalk.dll": 477,
+      "fastdecompressskyrim.dll": 407
+     },
+     "heap": {
+      "usvfs_x64.dll": 115,
+      "fastersaveandstartuploading.dll": 69,
+      "enginefixes.dll": 54,
+      "po3_baseobjectswapper.dll": 29,
+      "po3_tweaks.dll": 27,
+      "skyrimse.exe": 9
+     },
+     "files": {
+      "usvfs_x64.dll": 1029,
+      "fastersaveandstartuploading.dll": 135,
+      "skyrimse.exe": 11,
+      "po3_baseobjectswapper.dll": 2
+     },
+     "close": {
+      "usvfs_x64.dll": 80
+     },
+     "compare": {
+      "skyrimse.exe": 320
+     },
+     "lock": {
+      "fastersaveandstartuploading.dll": 37,
+      "loadaccel.dll": 16,
+      "po3_tweaks.dll": 13,
+      "usvfs_x64.dll": 6,
+      "enginefixes.dll": 6,
+      "po3_papyrusextender.dll": 3
+     },
+     "wait": {
+      "skyrimse.exe": 229,
+      "usvfs_x64.dll": 23
+     }
+    },
+    "listeners": {
+     "unclassified": {
+      "skyrimse.exe": 1064,
+      "pglite.dll": 1035,
+      "skypatcher.dll": 822,
+      "communityshaders.dll": 675,
+      "wheeler.dll": 555,
+      "windowscodecs.dll": 544
+     },
+     "heap": {
+      "po3_floatingsubtitles.dll": 471,
+      "pglite.dll": 422,
+      "usvfs_x64.dll": 196,
+      "skypatcher.dll": 184,
+      "modex.dll": 108,
+      "wheeler.dll": 87
+     },
+     "files": {
+      "usvfs_x64.dll": 1142,
+      "skyrimse.exe": 133,
+      "windowscodecs.dll": 29,
+      "wheeler.dll": 28,
+      "pglite.dll": 3,
+      "cbp.dll": 2
+     },
+     "compare": {
+      "pglite.dll": 213,
+      "dynamicarmorvariants.dll": 166,
+      "inventoryinjector.dll": 40,
+      "behaviordatainjector.dll": 39,
+      "trails.dll": 13,
+      "skyrimse.exe": 5
+     },
+     "lock": {
+      "pglite.dll": 30,
+      "usvfs_x64.dll": 26,
+      "nvwgf2umx.dll": 16,
+      "immersiveequipmentdisplays.dll": 6,
+      "obody.dll": 6,
+      "soundrecorddistributor.dll": 5
+     },
+     "close": {
+      "usvfs_x64.dll": 55
+     },
+     "wait": {
+      "skyrimse.exe": 15,
+      "usvfs_x64.dll": 3
+     },
+     "copy": {
+      "d3dcompiler_47.dll": 4,
+      "obody.dll": 4,
+      "usvfs_x64.dll": 3,
+      "skyrimse.exe": 2,
+      "wheeler.dll": 2,
+      "fastdecompressskyrim.dll": 1
+     },
+     "threads": {
+      "shadowboxing.dll": 239,
+      "magelight.dll": 137
+     }
+    }
+   },
+   "system_files_changed_since_capture": []
+  },
+  "86-B7": {
+   "counts": {
+    "launcher": {
+     "files": 3501,
+     "unclassified": 3166,
+     "heap": 727,
+     "close": 416,
+     "lock": 291,
+     "wait": 54,
+     "threads": 15,
+     "compare": 14,
+     "copy": 7
+    },
+    "pre": {
+     "unclassified": 4750,
+     "threads": 1328,
+     "files": 875,
+     "heap": 614,
+     "lock": 274,
+     "close": 108,
+     "copy": 25,
+     "wait": 21,
+     "compare": 3
+    },
+    "handoff": {
+     "unclassified": 1825,
+     "wait": 405,
+     "files": 366,
+     "heap": 81,
+     "lock": 35,
+     "close": 5,
+     "copy": 3,
+     "compare": 3,
+     "threads": 2
+    },
+    "data": {
+     "unclassified": 9230,
+     "files": 1260,
+     "compare": 356,
+     "heap": 345,
+     "wait": 291,
+     "copy": 216,
+     "close": 112,
+     "lock": 84
+    },
+    "listeners": {
+     "unclassified": 9203,
+     "heap": 1839,
+     "files": 1274,
+     "compare": 499,
+     "threads": 336,
+     "lock": 121,
+     "close": 48,
+     "copy": 17,
+     "wait": 15
+    }
+   },
+   "game": {
+    "unclassified": {
+     "samples": 25008,
+     "callers": {
+      "skyrimse.exe": 7459,
+      "fastersaveandstartuploading.dll": 1414,
+      "enginefixes.dll": 1320,
+      "usvfs_x64.dll": 1226,
+      "fastdecompressskyrim.dll": 1131,
+      "pglite.dll": 1040,
+      "skypatcher.dll": 843,
+      "unresolved": 837,
+      "communityshaders.dll": 793,
+      "windowscodecs.dll": 582,
+      "wheeler.dll": 554,
+      "loadaccel.dll": 494,
+      "po3_keyworditemdistributor.dll": 493,
+      "skyrimchildwalk.dll": 438,
+      "po3_tweaks.dll": 347,
+      "po3_lockvariations.dll": 319
+     }
+    },
+    "lock": {
+     "samples": 514,
+     "callers": {
+      "unresolved": 252,
+      "fastersaveandstartuploading.dll": 41,
+      "usvfs_x64.dll": 36,
+      "pglite.dll": 22,
+      "nvwgf2umx.dll": 18,
+      "loadaccel.dll": 15,
+      "skyrimse.exe": 14,
+      "po3_tweaks.dll": 14,
+      "scaleformtranslationpp.dll": 12,
+      "obody.dll": 12,
+      "gameoverlayrenderer64.dll": 11,
+      "communityshaders.dll": 8,
+      "immersiveequipmentdisplays.dll": 7,
+      "d3d11.dll": 6,
+      "po3_keyworditemdistributor.dll": 6,
+      "soundrecorddistributor.dll": 5
+     }
+    },
+    "files": {
+     "samples": 3775,
+     "callers": {
+      "usvfs_x64.dll": 3186,
+      "skyrimse.exe": 172,
+      "skse64_1_6_1170.dll": 153,
+      "fastersaveandstartuploading.dll": 121,
+      "wheeler.dll": 36,
+      "windowscodecs.dll": 30,
+      "communityshaders.dll": 18,
+      "dmenu.dll": 8,
+      "wintrust.dll": 7,
+      "simpleime.dll": 6,
+      "unresolved": 3,
+      "calamityaffixes.dll": 3,
+      "modex.dll": 3,
+      "nvwgf2umx.dll": 2,
+      "nvcuda64.dll": 2,
+      "cryptnet.dll": 2
+     }
+    },
+    "heap": {
+     "samples": 2879,
+     "callers": {
+      "unresolved": 487,
+      "pglite.dll": 413,
+      "po3_floatingsubtitles.dll": 395,
+      "usvfs_x64.dll": 346,
+      "skypatcher.dll": 182,
+      "wheeler.dll": 99,
+      "modex.dll": 97,
+      "enginefixes.dll": 87,
+      "openanimationreplacer.dll": 81,
+      "fastersaveandstartuploading.dll": 77,
+      "po3_keyworditemdistributor.dll": 50,
+      "skyrimpoe.dll": 48,
+      "immersiveequipmentdisplays.dll": 40,
+      "soundrecorddistributor.dll": 36,
+      "nvwgf2umx.dll": 30,
+      "po3_tweaks.dll": 26
+     }
+    },
+    "threads": {
+     "samples": 1666,
+     "callers": {
+      "skyrimupscaler.dll": 833,
+      "pdperfplugin.dll": 468,
+      "shadowboxing.dll": 236,
+      "magelight.dll": 100,
+      "unresolved": 27,
+      "pglite.dll": 2
+     }
+    },
+    "copy": {
+     "samples": 261,
+     "callers": {
+      "skyrimse.exe": 222,
+      "unresolved": 11,
+      "d3dcompiler_47.dll": 9,
+      "usvfs_x64.dll": 6,
+      "obody.dll": 5,
+      "windowscodecs.dll": 3,
+      "communityshaders.dll": 3,
+      "gameoverlayrenderer64.dll": 1,
+      "fastersaveandstartuploading.dll": 1
+     }
+    },
+    "wait": {
+     "samples": 732,
+     "callers": {
+      "skyrimse.exe": 672,
+      "usvfs_x64.dll": 37,
+      "unresolved": 8,
+      "devobj.dll": 7,
+      "fastersaveandstartuploading.dll": 5,
+      "setupapi.dll": 1,
+      "cfgmgr32.dll": 1,
+      "dsound.dll": 1
+     }
+    },
+    "close": {
+     "samples": 273,
+     "callers": {
+      "usvfs_x64.dll": 273
+     }
+    },
+    "compare": {
+     "samples": 861,
+     "callers": {
+      "skyrimse.exe": 360,
+      "pglite.dll": 234,
+      "dynamicarmorvariants.dll": 168,
+      "behaviordatainjector.dll": 40,
+      "inventoryinjector.dll": 37,
+      "trails.dll": 14,
+      "d3dcompiler_47.dll": 2,
+      "formlistmanipulator.dll": 2,
+      "advapi32.dll": 1,
+      "ahzmorehudplugin.dll": 1,
+      "customskills.dll": 1,
+      "usvfs_x64.dll": 1
+     }
+    }
+   },
+   "by_phase": {
+    "launcher": {
+     "unclassified": {
+      "qt6core.dll": 974,
+      "python312.dll": 794,
+      "modorganizer.exe": 362,
+      "usvfs_x64.dll": 245,
+      "libcrypto-3-x64.dll": 198,
+      "unresolved": 88
+     },
+     "wait": {
+      "nvoglv64.dll": 16,
+      "qt6core.dll": 16,
+      "python312.dll": 8,
+      "unresolved": 7,
+      "usvfs_x64.dll": 4,
+      "devobj.dll": 2
+     },
+     "heap": {
+      "qt6core.dll": 244,
+      "modorganizer.exe": 211,
+      "usvfs_x64.dll": 190,
+      "python312.dll": 19,
+      "mobase.cp312-win_amd64.pyd": 16,
+      "unresolved": 12
+     },
+     "lock": {
+      "modorganizer.exe": 236,
+      "usvfs_x64.dll": 17,
+      "python312.dll": 16,
+      "qt6core.dll": 6,
+      "uibase.dll": 5,
+      "unresolved": 4
+     },
+     "files": {
+      "usvfs_x64.dll": 1662,
+      "qt6core.dll": 1358,
+      "modorganizer.exe": 272,
+      "python312.dll": 182,
+      "urlmon.dll": 6,
+      "unresolved": 4
+     },
+     "close": {
+      "usvfs_x64.dll": 248,
+      "qt6core.dll": 102,
+      "modorganizer.exe": 34,
+      "python312.dll": 26,
+      "nvmemmapstoragex.dll": 1,
+      "d3d11.dll": 1
+     },
+     "compare": {
+      "usvfs_x64.dll": 13,
+      "mobase.cp312-win_amd64.pyd": 1
+     },
+     "copy": {
+      "usvfs_x64.dll": 3,
+      "oleaut32.dll": 1,
+      "python312.dll": 1,
+      "qt6core.dll": 1,
+      "mobase.cp312-win_amd64.pyd": 1
+     },
+     "threads": {
+      "modorganizer.exe": 15
+     }
+    },
+    "pre": {
+     "unclassified": {
+      "unresolved": 836,
+      "skyrimse.exe": 462,
+      "usvfs_x64.dll": 391,
+      "po3_lockvariations.dll": 319,
+      "fastersaveandstartuploading.dll": 268,
+      "gameoverlayrenderer64.dll": 220
+     },
+     "lock": {
+      "unresolved": 252,
+      "gameoverlayrenderer64.dll": 9,
+      "nvcuda64.dll": 3,
+      "usvfs_x64.dll": 2,
+      "communityshaders.dll": 2,
+      "cfgmgr32.dll": 1
+     },
+     "files": {
+      "usvfs_x64.dll": 786,
+      "skyrimse.exe": 28,
+      "communityshaders.dll": 18,
+      "windowscodecs.dll": 10,
+      "dmenu.dll": 8,
+      "wintrust.dll": 7
+     },
+     "heap": {
+      "unresolved": 487,
+      "usvfs_x64.dll": 38,
+      "nvapi64_impl.dll": 13,
+      "nvngx_dlssnr.dll": 12,
+      "sksemenuframework.dll": 10,
+      "nvcuda64.dll": 9
+     },
+     "threads": {
+      "skyrimupscaler.dll": 833,
+      "pdperfplugin.dll": 468,
+      "unresolved": 27
+     },
+     "copy": {
+      "unresolved": 11,
+      "skyrimse.exe": 7,
+      "d3dcompiler_47.dll": 4,
+      "usvfs_x64.dll": 1,
+      "gameoverlayrenderer64.dll": 1,
+      "windowscodecs.dll": 1
+     },
+     "wait": {
+      "unresolved": 8,
+      "devobj.dll": 7,
+      "usvfs_x64.dll": 4,
+      "setupapi.dll": 1,
+      "cfgmgr32.dll": 1
+     },
+     "close": {
+      "usvfs_x64.dll": 108
+     },
+     "compare": {
+      "d3dcompiler_47.dll": 2,
+      "advapi32.dll": 1
+     }
+    },
+    "handoff": {
+     "unclassified": {
+      "skyrimse.exe": 1307,
+      "fastdecompressskyrim.dll": 249,
+      "usvfs_x64.dll": 81,
+      "d3d11.dll": 44,
+      "communityshaders.dll": 30,
+      "enginefixes.dll": 28
+     },
+     "heap": {
+      "nvwgf2umx.dll": 24,
+      "asyncshaderstartup.dll": 16,
+      "communityshaders.dll": 12,
+      "scaleformtranslationpp.dll": 12,
+      "usvfs_x64.dll": 10,
+      "immersiveequipmentdisplays.dll": 3
+     },
+     "files": {
+      "skse64_1_6_1170.dll": 153,
+      "usvfs_x64.dll": 146,
+      "skyrimse.exe": 64,
+      "skyrimchildwalk.dll": 1,
+      "skyrimstartupforms.dll": 1,
+      "scaleformtranslationpp.dll": 1
+     },
+     "wait": {
+      "skyrimse.exe": 385,
+      "usvfs_x64.dll": 14,
+      "fastersaveandstartuploading.dll": 5,
+      "dsound.dll": 1
+     },
+     "threads": {
+      "pglite.dll": 2
+     },
+     "close": {
+      "usvfs_x64.dll": 5
+     },
+     "lock": {
+      "scaleformtranslationpp.dll": 12,
+      "skyrimse.exe": 9,
+      "communityshaders.dll": 6,
+      "nvwgf2umx.dll": 3,
+      "gameoverlayrenderer64.dll": 1,
+      "asyncshaderstartup.dll": 1
+     },
+     "copy": {
+      "communityshaders.dll": 3
+     },
+     "compare": {
+      "skyrimse.exe": 3
+     }
+    },
+    "data": {
+     "unclassified": {
+      "skyrimse.exe": 4671,
+      "enginefixes.dll": 1202,
+      "fastersaveandstartuploading.dll": 931,
+      "loadaccel.dll": 476,
+      "fastdecompressskyrim.dll": 440,
+      "skyrimchildwalk.dll": 438
+     },
+     "heap": {
+      "usvfs_x64.dll": 120,
+      "enginefixes.dll": 84,
+      "fastersaveandstartuploading.dll": 55,
+      "po3_tweaks.dll": 26,
+      "po3_baseobjectswapper.dll": 23,
+      "dynamicstringdistributor.dll": 12
+     },
+     "files": {
+      "usvfs_x64.dll": 1124,
+      "fastersaveandstartuploading.dll": 121,
+      "skyrimse.exe": 13,
+      "po3_baseobjectswapper.dll": 2
+     },
+     "wait": {
+      "skyrimse.exe": 278,
+      "usvfs_x64.dll": 13
+     },
+     "copy": {
+      "skyrimse.exe": 214,
+      "fastersaveandstartuploading.dll": 1,
+      "usvfs_x64.dll": 1
+     },
+     "close": {
+      "usvfs_x64.dll": 112
+     },
+     "lock": {
+      "fastersaveandstartuploading.dll": 39,
+      "loadaccel.dll": 15,
+      "po3_tweaks.dll": 14,
+      "usvfs_x64.dll": 6,
+      "skyrimse.exe": 2,
+      "enginefixes.dll": 2
+     },
+     "compare": {
+      "skyrimse.exe": 356
+     }
+    },
+    "listeners": {
+     "heap": {
+      "pglite.dll": 413,
+      "po3_floatingsubtitles.dll": 395,
+      "skypatcher.dll": 182,
+      "usvfs_x64.dll": 178,
+      "wheeler.dll": 99,
+      "modex.dll": 97
+     },
+     "unclassified": {
+      "pglite.dll": 1035,
+      "skyrimse.exe": 1019,
+      "skypatcher.dll": 843,
+      "communityshaders.dll": 669,
+      "windowscodecs.dll": 557,
+      "wheeler.dll": 554
+     },
+     "files": {
+      "usvfs_x64.dll": 1130,
+      "skyrimse.exe": 67,
+      "wheeler.dll": 36,
+      "windowscodecs.dll": 20,
+      "calamityaffixes.dll": 3,
+      "modex.dll": 3
+     },
+     "compare": {
+      "pglite.dll": 234,
+      "dynamicarmorvariants.dll": 168,
+      "behaviordatainjector.dll": 40,
+      "inventoryinjector.dll": 37,
+      "trails.dll": 14,
+      "formlistmanipulator.dll": 2
+     },
+     "close": {
+      "usvfs_x64.dll": 48
+     },
+     "lock": {
+      "usvfs_x64.dll": 27,
+      "pglite.dll": 22,
+      "nvwgf2umx.dll": 14,
+      "obody.dll": 12,
+      "immersiveequipmentdisplays.dll": 7,
+      "po3_keyworditemdistributor.dll": 6
+     },
+     "wait": {
+      "skyrimse.exe": 9,
+      "usvfs_x64.dll": 6
+     },
+     "copy": {
+      "d3dcompiler_47.dll": 5,
+      "obody.dll": 5,
+      "usvfs_x64.dll": 4,
+      "windowscodecs.dll": 2,
+      "skyrimse.exe": 1
+     },
+     "threads": {
+      "shadowboxing.dll": 236,
+      "magelight.dll": 100
+     }
+    }
+   },
+   "system_files_changed_since_capture": []
+  },
+  "78-B6": {
+   "counts": {
+    "launcher": {
+     "files": 3288,
+     "unclassified": 3081,
+     "heap": 736,
+     "close": 395,
+     "lock": 290,
+     "wait": 45,
+     "threads": 15,
+     "copy": 12,
+     "compare": 7
+    },
+    "pre": {
+     "unclassified": 4640,
+     "threads": 1269,
+     "files": 854,
+     "heap": 608,
+     "lock": 256,
+     "close": 96,
+     "wait": 27,
+     "copy": 16,
+     "compare": 5
+    },
+    "handoff": {
+     "unclassified": 1762,
+     "wait": 441,
+     "files": 394,
+     "heap": 78,
+     "lock": 33,
+     "compare": 7,
+     "close": 5,
+     "copy": 3,
+     "threads": 1
+    },
+    "data": {
+     "unclassified": 9297,
+     "files": 1171,
+     "heap": 341,
+     "compare": 318,
+     "wait": 263,
+     "copy": 213,
+     "lock": 99,
+     "close": 93
+    },
+    "listeners": {
+     "unclassified": 9057,
+     "heap": 2509,
+     "files": 1318,
+     "compare": 476,
+     "threads": 328,
+     "lock": 115,
+     "close": 50,
+     "wait": 16,
+     "copy": 9
+    }
+   },
+   "game": {
+    "unclassified": {
+     "samples": 24756,
+     "callers": {
+      "skyrimse.exe": 7532,
+      "fastersaveandstartuploading.dll": 1427,
+      "enginefixes.dll": 1299,
+      "usvfs_x64.dll": 1200,
+      "fastdecompressskyrim.dll": 1099,
+      "pglite.dll": 839,
+      "skypatcher.dll": 812,
+      "unresolved": 799,
+      "communityshaders.dll": 776,
+      "windowscodecs.dll": 619,
+      "wheeler.dll": 582,
+      "loadaccel.dll": 521,
+      "skyrimchildwalk.dll": 455,
+      "po3_keyworditemdistributor.dll": 443,
+      "po3_lockvariations.dll": 354,
+      "po3_tweaks.dll": 318
+     }
+    },
+    "heap": {
+     "samples": 3536,
+     "callers": {
+      "pglite.dll": 989,
+      "unresolved": 482,
+      "po3_floatingsubtitles.dll": 410,
+      "usvfs_x64.dll": 363,
+      "skypatcher.dll": 219,
+      "modex.dll": 116,
+      "enginefixes.dll": 86,
+      "openanimationreplacer.dll": 83,
+      "fastersaveandstartuploading.dll": 80,
+      "wheeler.dll": 75,
+      "skyrimpoe.dll": 45,
+      "immersiveequipmentdisplays.dll": 40,
+      "po3_keyworditemdistributor.dll": 40,
+      "nvwgf2umx.dll": 39,
+      "formlistmanipulator.dll": 33,
+      "po3_baseobjectswapper.dll": 32
+     }
+    },
+    "lock": {
+     "samples": 503,
+     "callers": {
+      "unresolved": 220,
+      "fastersaveandstartuploading.dll": 54,
+      "usvfs_x64.dll": 39,
+      "pglite.dll": 24,
+      "nvwgf2umx.dll": 20,
+      "po3_tweaks.dll": 17,
+      "communityshaders.dll": 12,
+      "loadaccel.dll": 12,
+      "immersiveequipmentdisplays.dll": 11,
+      "scaleformtranslationpp.dll": 9,
+      "obody.dll": 9,
+      "d3d11.dll": 8,
+      "skyrimse.exe": 7,
+      "gameoverlayrenderer64.dll": 6,
+      "po3_keyworditemdistributor.dll": 6,
+      "nvcuda64.dll": 5
+     }
+    },
+    "threads": {
+     "samples": 1598,
+     "callers": {
+      "skyrimupscaler.dll": 806,
+      "pdperfplugin.dll": 428,
+      "shadowboxing.dll": 228,
+      "magelight.dll": 100,
+      "unresolved": 35,
+      "pglite.dll": 1
+     }
+    },
+    "files": {
+     "samples": 3737,
+     "callers": {
+      "usvfs_x64.dll": 3098,
+      "skyrimse.exe": 194,
+      "skse64_1_6_1170.dll": 186,
+      "fastersaveandstartuploading.dll": 117,
+      "wheeler.dll": 28,
+      "windowscodecs.dll": 27,
+      "communityshaders.dll": 19,
+      "wintrust.dll": 13,
+      "dmenu.dll": 8,
+      "simpleime.dll": 5,
+      "scaleformtranslationpp.dll": 4,
+      "modex.dll": 4,
+      "skse_isl.dll": 4,
+      "unresolved": 3,
+      "formlistmanipulator.dll": 3,
+      "skyrimpoe.dll": 3
+     }
+    },
+    "compare": {
+     "samples": 806,
+     "callers": {
+      "skyrimse.exe": 328,
+      "pglite.dll": 204,
+      "dynamicarmorvariants.dll": 164,
+      "behaviordatainjector.dll": 37,
+      "inventoryinjector.dll": 36,
+      "trails.dll": 16,
+      "d3dcompiler_47.dll": 3,
+      "unresolved": 2,
+      "ahzmorehudplugin.dll": 2,
+      "calamityaffixes.dll": 2,
+      "formlistmanipulator.dll": 2,
+      "soundrecorddistributor.dll": 2,
+      "crypt32.dll": 1,
+      "lexiconskse.dll": 1,
+      "accuratepenetration.dll": 1,
+      "customskills.dll": 1
+     }
+    },
+    "copy": {
+     "samples": 241,
+     "callers": {
+      "skyrimse.exe": 217,
+      "usvfs_x64.dll": 8,
+      "unresolved": 5,
+      "d3dcompiler_47.dll": 2,
+      "obody.dll": 2,
+      "cfgmgr32.dll": 1,
+      "bcryptprimitives.dll": 1,
+      "gameoverlayrenderer64.dll": 1,
+      "d3d11.dll": 1,
+      "communityshaders.dll": 1,
+      "scaleformtranslationpp.dll": 1,
+      "modex.dll": 1
+     }
+    },
+    "close": {
+     "samples": 244,
+     "callers": {
+      "usvfs_x64.dll": 243,
+      "unresolved": 1
+     }
+    },
+    "wait": {
+     "samples": 747,
+     "callers": {
+      "skyrimse.exe": 685,
+      "usvfs_x64.dll": 42,
+      "unresolved": 10,
+      "fastersaveandstartuploading.dll": 7,
+      "setupapi.dll": 2,
+      "devobj.dll": 1
+     }
+    }
+   },
+   "by_phase": {
+    "launcher": {
+     "unclassified": {
+      "qt6core.dll": 1010,
+      "python312.dll": 730,
+      "modorganizer.exe": 343,
+      "usvfs_x64.dll": 247,
+      "libcrypto-3-x64.dll": 188,
+      "unresolved": 83
+     },
+     "heap": {
+      "qt6core.dll": 258,
+      "modorganizer.exe": 225,
+      "usvfs_x64.dll": 170,
+      "mobase.cp312-win_amd64.pyd": 21,
+      "python312.dll": 17,
+      "unresolved": 14
+     },
+     "lock": {
+      "modorganizer.exe": 229,
+      "python312.dll": 17,
+      "usvfs_x64.dll": 14,
+      "unresolved": 7,
+      "qt6core.dll": 7,
+      "uxtheme.dll": 4
+     },
+     "wait": {
+      "nvoglv64.dll": 14,
+      "python312.dll": 10,
+      "unresolved": 6,
+      "qt6core.dll": 6,
+      "devobj.dll": 3,
+      "usvfs_x64.dll": 3
+     },
+     "copy": {
+      "usvfs_x64.dll": 8,
+      "unresolved": 1,
+      "shcore.dll": 1,
+      "qt6core.dll": 1,
+      "mobase.cp312-win_amd64.pyd": 1
+     },
+     "files": {
+      "usvfs_x64.dll": 1470,
+      "qt6core.dll": 1292,
+      "modorganizer.exe": 285,
+      "python312.dll": 213,
+      "unresolved": 6,
+      "urlmon.dll": 5
+     },
+     "close": {
+      "usvfs_x64.dll": 207,
+      "qt6core.dll": 119,
+      "modorganizer.exe": 33,
+      "python312.dll": 33,
+      "windows.storage.dll": 1,
+      "combase.dll": 1
+     },
+     "compare": {
+      "usvfs_x64.dll": 6,
+      "diagnose_basic.dll": 1
+     },
+     "threads": {
+      "modorganizer.exe": 15
+     }
+    },
+    "pre": {
+     "unclassified": {
+      "unresolved": 799,
+      "skyrimse.exe": 456,
+      "usvfs_x64.dll": 399,
+      "po3_lockvariations.dll": 354,
+      "fastersaveandstartuploading.dll": 212,
+      "gameoverlayrenderer64.dll": 197
+     },
+     "heap": {
+      "unresolved": 482,
+      "usvfs_x64.dll": 32,
+      "nvngx_dlssnr.dll": 16,
+      "nvapi64_impl.dll": 13,
+      "gameoverlayrenderer64.dll": 10,
+      "communityshaders.dll": 10
+     },
+     "lock": {
+      "unresolved": 220,
+      "usvfs_x64.dll": 7,
+      "gameoverlayrenderer64.dll": 6,
+      "nvcuda64.dll": 5,
+      "nvwgf2umx.dll": 3,
+      "d3d11.dll": 3
+     },
+     "threads": {
+      "skyrimupscaler.dll": 806,
+      "pdperfplugin.dll": 428,
+      "unresolved": 35
+     },
+     "files": {
+      "usvfs_x64.dll": 753,
+      "skyrimse.exe": 42,
+      "communityshaders.dll": 19,
+      "wintrust.dll": 13,
+      "dmenu.dll": 8,
+      "windowscodecs.dll": 5
+     },
+     "compare": {
+      "unresolved": 2,
+      "d3dcompiler_47.dll": 2,
+      "crypt32.dll": 1
+     },
+     "copy": {
+      "unresolved": 5,
+      "skyrimse.exe": 5,
+      "usvfs_x64.dll": 2,
+      "cfgmgr32.dll": 1,
+      "bcryptprimitives.dll": 1,
+      "gameoverlayrenderer64.dll": 1
+     },
+     "close": {
+      "usvfs_x64.dll": 95,
+      "unresolved": 1
+     },
+     "wait": {
+      "usvfs_x64.dll": 14,
+      "unresolved": 10,
+      "setupapi.dll": 2,
+      "devobj.dll": 1
+     }
+    },
+    "handoff": {
+     "unclassified": {
+      "skyrimse.exe": 1242,
+      "fastdecompressskyrim.dll": 245,
+      "usvfs_x64.dll": 91,
+      "communityshaders.dll": 31,
+      "d3d11.dll": 30,
+      "enginefixes.dll": 29
+     },
+     "lock": {
+      "communityshaders.dll": 10,
+      "scaleformtranslationpp.dll": 9,
+      "skyrimse.exe": 4,
+      "d3d11.dll": 2,
+      "nvwgf2umx.dll": 2,
+      "usvfs_x64.dll": 2
+     },
+     "heap": {
+      "nvwgf2umx.dll": 26,
+      "communityshaders.dll": 11,
+      "usvfs_x64.dll": 11,
+      "asyncshaderstartup.dll": 10,
+      "scaleformtranslationpp.dll": 10,
+      "d3d11.dll": 4
+     },
+     "files": {
+      "skse64_1_6_1170.dll": 186,
+      "usvfs_x64.dll": 135,
+      "skyrimse.exe": 68,
+      "scaleformtranslationpp.dll": 4,
+      "skyrimstartupforms.dll": 1
+     },
+     "wait": {
+      "skyrimse.exe": 425,
+      "usvfs_x64.dll": 9,
+      "fastersaveandstartuploading.dll": 7
+     },
+     "threads": {
+      "pglite.dll": 1
+     },
+     "close": {
+      "usvfs_x64.dll": 5
+     },
+     "copy": {
+      "d3d11.dll": 1,
+      "communityshaders.dll": 1,
+      "scaleformtranslationpp.dll": 1
+     },
+     "compare": {
+      "skyrimse.exe": 7
+     }
+    },
+    "data": {
+     "unclassified": {
+      "skyrimse.exe": 4796,
+      "enginefixes.dll": 1173,
+      "fastersaveandstartuploading.dll": 959,
+      "loadaccel.dll": 501,
+      "skyrimchildwalk.dll": 454,
+      "fastdecompressskyrim.dll": 417
+     },
+     "heap": {
+      "usvfs_x64.dll": 99,
+      "enginefixes.dll": 85,
+      "fastersaveandstartuploading.dll": 58,
+      "po3_baseobjectswapper.dll": 32,
+      "po3_tweaks.dll": 28,
+      "skyrimse.exe": 9
+     },
+     "files": {
+      "usvfs_x64.dll": 1041,
+      "fastersaveandstartuploading.dll": 117,
+      "skyrimse.exe": 13
+     },
+     "close": {
+      "usvfs_x64.dll": 93
+     },
+     "compare": {
+      "skyrimse.exe": 317,
+      "lexiconskse.dll": 1
+     },
+     "lock": {
+      "fastersaveandstartuploading.dll": 52,
+      "po3_tweaks.dll": 17,
+      "loadaccel.dll": 12,
+      "usvfs_x64.dll": 7,
+      "enginefixes.dll": 4,
+      "po3_papyrusextender.dll": 2
+     },
+     "wait": {
+      "skyrimse.exe": 250,
+      "usvfs_x64.dll": 13
+     },
+     "copy": {
+      "skyrimse.exe": 212,
+      "usvfs_x64.dll": 1
+     }
+    },
+    "listeners": {
+     "unclassified": {
+      "skyrimse.exe": 1038,
+      "pglite.dll": 834,
+      "skypatcher.dll": 812,
+      "communityshaders.dll": 657,
+      "windowscodecs.dll": 592,
+      "wheeler.dll": 582
+     },
+     "heap": {
+      "pglite.dll": 988,
+      "po3_floatingsubtitles.dll": 410,
+      "usvfs_x64.dll": 221,
+      "skypatcher.dll": 219,
+      "modex.dll": 116,
+      "openanimationreplacer.dll": 83
+     },
+     "wait": {
+      "skyrimse.exe": 10,
+      "usvfs_x64.dll": 6
+     },
+     "compare": {
+      "pglite.dll": 204,
+      "dynamicarmorvariants.dll": 164,
+      "behaviordatainjector.dll": 37,
+      "inventoryinjector.dll": 36,
+      "trails.dll": 16,
+      "skyrimse.exe": 4
+     },
+     "close": {
+      "usvfs_x64.dll": 50
+     },
+     "files": {
+      "usvfs_x64.dll": 1169,
+      "skyrimse.exe": 71,
+      "wheeler.dll": 28,
+      "windowscodecs.dll": 22,
+      "modex.dll": 4,
+      "skse_isl.dll": 4
+     },
+     "lock": {
+      "pglite.dll": 24,
+      "usvfs_x64.dll": 23,
+      "nvwgf2umx.dll": 15,
+      "immersiveequipmentdisplays.dll": 9,
+      "obody.dll": 9,
+      "po3_keyworditemdistributor.dll": 6
+     },
+     "copy": {
+      "usvfs_x64.dll": 5,
+      "obody.dll": 2,
+      "d3dcompiler_47.dll": 1,
+      "modex.dll": 1
+     },
+     "threads": {
+      "shadowboxing.dll": 228,
+      "magelight.dll": 100
+     }
+    }
+   },
+   "system_files_changed_since_capture": []
+  },
+  "78-B7": {
+   "counts": {
+    "launcher": {
+     "files": 3521,
+     "unclassified": 3242,
+     "heap": 730,
+     "close": 427,
+     "lock": 260,
+     "wait": 62,
+     "compare": 20,
+     "threads": 16,
+     "copy": 9
+    },
+    "pre": {
+     "unclassified": 4273,
+     "threads": 1300,
+     "files": 561,
+     "heap": 491,
+     "lock": 235,
+     "close": 63,
+     "wait": 29,
+     "copy": 20,
+     "compare": 5
+    },
+    "handoff": {
+     "unclassified": 1727,
+     "wait": 395,
+     "files": 318,
+     "heap": 73,
+     "lock": 25,
+     "compare": 5,
+     "copy": 4,
+     "close": 2,
+     "threads": 1
+    },
+    "data": {
+     "unclassified": 9447,
+     "files": 1370,
+     "heap": 340,
+     "compare": 332,
+     "wait": 230,
+     "copy": 209,
+     "lock": 91,
+     "close": 75
+    },
+    "listeners": {
+     "unclassified": 8851,
+     "heap": 2425,
+     "files": 1291,
+     "compare": 497,
+     "threads": 284,
+     "lock": 109,
+     "close": 55,
+     "copy": 18,
+     "wait": 18
+    }
+   },
+   "game": {
+    "unclassified": {
+     "samples": 24298,
+     "callers": {
+      "skyrimse.exe": 7447,
+      "fastersaveandstartuploading.dll": 1514,
+      "enginefixes.dll": 1334,
+      "fastdecompressskyrim.dll": 1104,
+      "usvfs_x64.dll": 1042,
+      "pglite.dll": 847,
+      "skypatcher.dll": 805,
+      "communityshaders.dll": 780,
+      "unresolved": 775,
+      "windowscodecs.dll": 570,
+      "wheeler.dll": 541,
+      "loadaccel.dll": 525,
+      "po3_keyworditemdistributor.dll": 473,
+      "skyrimchildwalk.dll": 464,
+      "po3_tweaks.dll": 335,
+      "po3_lockvariations.dll": 310
+     }
+    },
+    "heap": {
+     "samples": 3329,
+     "callers": {
+      "pglite.dll": 961,
+      "po3_floatingsubtitles.dll": 420,
+      "unresolved": 417,
+      "usvfs_x64.dll": 324,
+      "skypatcher.dll": 206,
+      "wheeler.dll": 108,
+      "modex.dll": 98,
+      "openanimationreplacer.dll": 94,
+      "fastersaveandstartuploading.dll": 88,
+      "enginefixes.dll": 68,
+      "skyrimpoe.dll": 42,
+      "po3_tweaks.dll": 32,
+      "po3_keyworditemdistributor.dll": 32,
+      "soundrecorddistributor.dll": 31,
+      "immersiveequipmentdisplays.dll": 30,
+      "po3_baseobjectswapper.dll": 30
+     }
+    },
+    "lock": {
+     "samples": 460,
+     "callers": {
+      "unresolved": 211,
+      "fastersaveandstartuploading.dll": 45,
+      "usvfs_x64.dll": 34,
+      "pglite.dll": 23,
+      "loadaccel.dll": 19,
+      "nvwgf2umx.dll": 17,
+      "po3_tweaks.dll": 14,
+      "skyrimse.exe": 13,
+      "obody.dll": 12,
+      "scaleformtranslationpp.dll": 9,
+      "gameoverlayrenderer64.dll": 8,
+      "immersiveequipmentdisplays.dll": 8,
+      "po3_keyworditemdistributor.dll": 6,
+      "soundrecorddistributor.dll": 6,
+      "crypt32.dll": 4,
+      "enginefixes.dll": 4
+     }
+    },
+    "threads": {
+     "samples": 1585,
+     "callers": {
+      "skyrimupscaler.dll": 853,
+      "pdperfplugin.dll": 414,
+      "shadowboxing.dll": 191,
+      "magelight.dll": 93,
+      "unresolved": 33,
+      "pglite.dll": 1
+     }
+    },
+    "compare": {
+     "samples": 839,
+     "callers": {
+      "skyrimse.exe": 343,
+      "pglite.dll": 208,
+      "dynamicarmorvariants.dll": 174,
+      "inventoryinjector.dll": 40,
+      "behaviordatainjector.dll": 34,
+      "trails.dll": 14,
+      "wheeler.dll": 5,
+      "unresolved": 2,
+      "d3dcompiler_47.dll": 2,
+      "ahzmorehudplugin.dll": 2,
+      "calamityaffixes.dll": 2,
+      "customskills.dll": 2,
+      "formlistmanipulator.dll": 2,
+      "communityshaders.dll": 1,
+      "loki_dynamicanimationcasting.dll": 1,
+      "mapmarkerframework.dll": 1
+     }
+    },
+    "files": {
+     "samples": 3540,
+     "callers": {
+      "usvfs_x64.dll": 2948,
+      "skyrimse.exe": 146,
+      "skse64_1_6_1170.dll": 142,
+      "fastersaveandstartuploading.dll": 136,
+      "windowscodecs.dll": 41,
+      "wheeler.dll": 40,
+      "communityshaders.dll": 24,
+      "wintrust.dll": 8,
+      "dmenu.dll": 8,
+      "unresolved": 4,
+      "simpleime.dll": 4,
+      "formlistmanipulator.dll": 4,
+      "skyrimpoe.dll": 4,
+      "immersiveequipmentdisplays.dll": 3,
+      "nvcuda64.dll": 2,
+      "skyrimstartupforms.dll": 2
+     }
+    },
+    "copy": {
+     "samples": 251,
+     "callers": {
+      "skyrimse.exe": 213,
+      "unresolved": 12,
+      "usvfs_x64.dll": 9,
+      "d3dcompiler_47.dll": 6,
+      "modex.dll": 2,
+      "d3d11.dll": 1,
+      "communityshaders.dll": 1,
+      "fastdecompressskyrim.dll": 1,
+      "scaleformtranslationpp.dll": 1,
+      "disabledreferenceintegrityfix.dll": 1,
+      "crashlogger.dll": 1,
+      "obody.dll": 1,
+      "windowscodecs.dll": 1,
+      "race-compatibility-skse.dll": 1
+     }
+    },
+    "wait": {
+     "samples": 672,
+     "callers": {
+      "skyrimse.exe": 593,
+      "usvfs_x64.dll": 58,
+      "unresolved": 11,
+      "fastersaveandstartuploading.dll": 7,
+      "setupapi.dll": 2,
+      "devobj.dll": 1
+     }
+    },
+    "close": {
+     "samples": 195,
+     "callers": {
+      "usvfs_x64.dll": 195
+     }
+    }
+   },
+   "by_phase": {
+    "launcher": {
+     "copy": {
+      "usvfs_x64.dll": 5,
+      "unresolved": 2,
+      "qt6core.dll": 1,
+      "modorganizer.exe": 1
+     },
+     "unclassified": {
+      "qt6core.dll": 1036,
+      "python312.dll": 701,
+      "modorganizer.exe": 404,
+      "usvfs_x64.dll": 263,
+      "libcrypto-3-x64.dll": 184,
+      "nvoglv64.dll": 95
+     },
+     "wait": {
+      "nvoglv64.dll": 28,
+      "python312.dll": 10,
+      "unresolved": 9,
+      "devobj.dll": 5,
+      "setupapi.dll": 3,
+      "usvfs_x64.dll": 3
+     },
+     "heap": {
+      "qt6core.dll": 245,
+      "modorganizer.exe": 237,
+      "usvfs_x64.dll": 167,
+      "python312.dll": 20,
+      "unresolved": 18,
+      "mobase.cp312-win_amd64.pyd": 11
+     },
+     "files": {
+      "usvfs_x64.dll": 1732,
+      "qt6core.dll": 1280,
+      "modorganizer.exe": 286,
+      "python312.dll": 197,
+      "urlmon.dll": 6,
+      "nvwgf2umx.dll": 4
+     },
+     "lock": {
+      "modorganizer.exe": 208,
+      "usvfs_x64.dll": 14,
+      "python312.dll": 14,
+      "unresolved": 7,
+      "qt6core.dll": 7,
+      "uxtheme.dll": 2
+     },
+     "close": {
+      "usvfs_x64.dll": 234,
+      "qt6core.dll": 128,
+      "python312.dll": 33,
+      "modorganizer.exe": 27,
+      "mscoreei.dll": 2,
+      "uxtheme.dll": 1
+     },
+     "compare": {
+      "usvfs_x64.dll": 16,
+      "mobase.cp312-win_amd64.pyd": 2,
+      "game_ttw.dll": 1,
+      "bsa_packer.dll": 1
+     },
+     "threads": {
+      "modorganizer.exe": 16
+     }
+    },
+    "pre": {
+     "unclassified": {
+      "unresolved": 775,
+      "skyrimse.exe": 407,
+      "po3_lockvariations.dll": 310,
+      "usvfs_x64.dll": 288,
+      "fastersaveandstartuploading.dll": 235,
+      "gameoverlayrenderer64.dll": 178
+     },
+     "heap": {
+      "unresolved": 417,
+      "usvfs_x64.dll": 14,
+      "nvapi64_impl.dll": 13,
+      "nvngx_dlssnr.dll": 12,
+      "nvcuda64.dll": 6,
+      "sksemenuframework.dll": 4
+     },
+     "lock": {
+      "unresolved": 211,
+      "gameoverlayrenderer64.dll": 8,
+      "crypt32.dll": 4,
+      "usvfs_x64.dll": 3,
+      "nvwgf2umx.dll": 3,
+      "nvcuda64.dll": 2
+     },
+     "threads": {
+      "skyrimupscaler.dll": 853,
+      "pdperfplugin.dll": 414,
+      "unresolved": 33
+     },
+     "compare": {
+      "unresolved": 2,
+      "d3dcompiler_47.dll": 2,
+      "skyrimse.exe": 1
+     },
+     "files": {
+      "usvfs_x64.dll": 473,
+      "skyrimse.exe": 25,
+      "communityshaders.dll": 24,
+      "wintrust.dll": 8,
+      "dmenu.dll": 8,
+      "windowscodecs.dll": 7
+     },
+     "copy": {
+      "unresolved": 11,
+      "skyrimse.exe": 5,
+      "d3dcompiler_47.dll": 2,
+      "d3d11.dll": 1,
+      "usvfs_x64.dll": 1
+     },
+     "wait": {
+      "usvfs_x64.dll": 15,
+      "unresolved": 11,
+      "setupapi.dll": 2,
+      "devobj.dll": 1
+     },
+     "close": {
+      "usvfs_x64.dll": 63
+     }
+    },
+    "handoff": {
+     "files": {
+      "skse64_1_6_1170.dll": 142,
+      "usvfs_x64.dll": 119,
+      "skyrimse.exe": 54,
+      "skyrimstartupforms.dll": 2,
+      "scaleformtranslationpp.dll": 1
+     },
+     "unclassified": {
+      "skyrimse.exe": 1252,
+      "fastdecompressskyrim.dll": 229,
+      "usvfs_x64.dll": 41,
+      "d3d11.dll": 37,
+      "enginefixes.dll": 37,
+      "communityshaders.dll": 36
+     },
+     "wait": {
+      "skyrimse.exe": 382,
+      "fastersaveandstartuploading.dll": 7,
+      "usvfs_x64.dll": 6
+     },
+     "heap": {
+      "nvwgf2umx.dll": 22,
+      "communityshaders.dll": 16,
+      "usvfs_x64.dll": 10,
+      "scaleformtranslationpp.dll": 10,
+      "asyncshaderstartup.dll": 7,
+      "skse64_1_6_1170.dll": 4
+     },
+     "threads": {
+      "pglite.dll": 1
+     },
+     "close": {
+      "usvfs_x64.dll": 2
+     },
+     "lock": {
+      "scaleformtranslationpp.dll": 9,
+      "skyrimse.exe": 8,
+      "communityshaders.dll": 3,
+      "usvfs_x64.dll": 3,
+      "nvwgf2umx.dll": 2
+     },
+     "copy": {
+      "communityshaders.dll": 1,
+      "fastdecompressskyrim.dll": 1,
+      "skyrimse.exe": 1,
+      "scaleformtranslationpp.dll": 1
+     },
+     "compare": {
+      "skyrimse.exe": 5
+     }
+    },
+    "data": {
+     "copy": {
+      "skyrimse.exe": 206,
+      "unresolved": 1,
+      "usvfs_x64.dll": 1,
+      "disabledreferenceintegrityfix.dll": 1
+     },
+     "lock": {
+      "fastersaveandstartuploading.dll": 43,
+      "loadaccel.dll": 19,
+      "po3_tweaks.dll": 14,
+      "usvfs_x64.dll": 5,
+      "enginefixes.dll": 4,
+      "skyrimse.exe": 2
+     },
+     "unclassified": {
+      "skyrimse.exe": 4776,
+      "enginefixes.dll": 1218,
+      "fastersaveandstartuploading.dll": 1023,
+      "loadaccel.dll": 507,
+      "skyrimchildwalk.dll": 463,
+      "fastdecompressskyrim.dll": 441
+     },
+     "heap": {
+      "usvfs_x64.dll": 113,
+      "enginefixes.dll": 68,
+      "fastersaveandstartuploading.dll": 66,
+      "po3_tweaks.dll": 32,
+      "po3_baseobjectswapper.dll": 30,
+      "dynamicstringdistributor.dll": 11
+     },
+     "files": {
+      "usvfs_x64.dll": 1217,
+      "fastersaveandstartuploading.dll": 136,
+      "skyrimse.exe": 15,
+      "po3_baseobjectswapper.dll": 2
+     },
+     "close": {
+      "usvfs_x64.dll": 75
+     },
+     "wait": {
+      "skyrimse.exe": 200,
+      "usvfs_x64.dll": 30
+     },
+     "compare": {
+      "skyrimse.exe": 332
+     }
+    },
+    "listeners": {
+     "unclassified": {
+      "skyrimse.exe": 1012,
+      "pglite.dll": 842,
+      "skypatcher.dll": 805,
+      "communityshaders.dll": 658,
+      "windowscodecs.dll": 545,
+      "wheeler.dll": 541
+     },
+     "heap": {
+      "pglite.dll": 961,
+      "po3_floatingsubtitles.dll": 420,
+      "skypatcher.dll": 206,
+      "usvfs_x64.dll": 187,
+      "wheeler.dll": 108,
+      "modex.dll": 98
+     },
+     "files": {
+      "usvfs_x64.dll": 1139,
+      "skyrimse.exe": 52,
+      "wheeler.dll": 39,
+      "windowscodecs.dll": 34,
+      "formlistmanipulator.dll": 4,
+      "skyrimpoe.dll": 4
+     },
+     "compare": {
+      "pglite.dll": 208,
+      "dynamicarmorvariants.dll": 174,
+      "inventoryinjector.dll": 40,
+      "behaviordatainjector.dll": 34,
+      "trails.dll": 14,
+      "skyrimse.exe": 5
+     },
+     "close": {
+      "usvfs_x64.dll": 55
+     },
+     "lock": {
+      "usvfs_x64.dll": 23,
+      "pglite.dll": 23,
+      "obody.dll": 12,
+      "nvwgf2umx.dll": 12,
+      "immersiveequipmentdisplays.dll": 8,
+      "po3_keyworditemdistributor.dll": 6
+     },
+     "copy": {
+      "usvfs_x64.dll": 7,
+      "d3dcompiler_47.dll": 4,
+      "modex.dll": 2,
+      "crashlogger.dll": 1,
+      "obody.dll": 1,
+      "skyrimse.exe": 1
+     },
+     "threads": {
+      "shadowboxing.dll": 191,
+      "magelight.dll": 93
+     },
+     "wait": {
+      "skyrimse.exe": 11,
+      "usvfs_x64.dll": 7
+     }
+    }
+   },
+   "system_files_changed_since_capture": []
+  }
+ }
+}

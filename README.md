@@ -1,0 +1,230 @@
+# Skyrim 시작 시간 개선 실험
+
+**[135차 실측](verification/moactivity/RESULTS.md)은 완전 종료 후 메뉴 입력까지 평균 44.548초, 최단 44.427초입니다.** [128차 개인용 구성](verification/earlyViews/RESULTS.md)에 Root Builder의 폴더 조회 순서만 바꿔 평균 45.206초에서 0.657초 줄였습니다. 첫 두 번은 별도 검증 실행이었습니다. 10초대까지는 평균 24.548초를 넘게 더 줄여야 합니다.
+
+[툴챈 글 미리보기](dist/SkyrimStartup-135-preview.html) · [복사용 HTML](dist/SkyrimStartup-135-body.txt) · [글 제목](dist/SkyrimStartup-135-title.txt)
+
+[128차 개인용 ZIP](dist/SkyrimStartup-AE1170-Personal-128-252968E07A.zip) · [135차 별도 도구](dist/SkyrimStartup-RootFolders-135-34A54D2CC7.zip) · [설치와 복원](dist/README.md) · [작업일지](작업일지.md)
+
+## 다른 프로필을 고려한 시험 구성
+
+[145차 직접 비교](verification/portableClients/RESULTS.md)에서 원래 팩 평균 139.003초, 공통판 103.145초, KID·OAR·SkyPatcher 대상 최적화까지 더하면 64.942초였습니다. 세 모드 구성은 원본 대비 평균 74.061초(53.28%) 단축됐습니다. 같은 설치 경로에서 파일 조건을 판정할 수 있던 6개 프로필이 모두 세 모드 구성 검사에 통과했습니다. 실제 실행한 프로필은 한 개입니다.
+
+[로컬 시험용 ZIP](dist/SkyrimStartup-AE1170-Clients-145-341BF646BB.zip) · [설치·복원 안내](dist/README.md) · [새 글 미리보기](dist/SkyrimStartup-145-preview.html) · [본문 HTML](dist/SkyrimStartup-145-body.txt) · [제목](dist/SkyrimStartup-145-title.txt)
+
+## 원래 팩과 직접 비교한 기록
+
+**[126차 개인용 구성](verification/catalogOnly/RESULTS.md)은 원래 팩 평균 145.600초에서 일반 실행 평균 45.866초로 99.734초(68.50%) 줄였습니다.** 원본 두 번의 편차가 컸습니다. 둘 중 빠른 137.507초와 비교하면 평균 91.640초 단축입니다. 시험판 첫 실행은 52.244초, 세 번째부터 잰 세 번의 최단은 45.739초입니다. 126차까지의 전체 최단은 [123차](verification/resourcework/RESULTS.md)의 45.541초입니다.
+
+[작업일지](작업일지.md) · [개인 시험용 ZIP](dist/SkyrimStartup-AE1170-Personal-126-46BB45E0A7.zip) · [설치 확인](dist/README.md) · [소개 글 미리보기](dist/SkyrimStartup-126-preview.html) · [복사용 본문](dist/SkyrimStartup-126-body.txt) · [제목](dist/SkyrimStartup-126-title.txt)
+
+126차에서 MO2 설정 미리 읽기를 제외했습니다. 활성 모드 4,404개와 데이터 플러그인 4,262개를 사용했습니다. MO2와 게임을 완전히 종료한 뒤 재실행했고 Windows 파일 캐시는 유지했습니다. 10초대 목표는 미달입니다. 입력 초기화에서 데이터 알림 처리 종료까지 평균 28.379초가 걸렸습니다. [원래 모드 DLL을 유지한 공통 구성](verification/commonLayer/RESULTS.md)은 별도 비교에서 평균 35.534초를 단축했습니다.
+
+**125차에서 게임 실행 전 MO2가 비정상 종료됐습니다.** Windows가 힙 손상 오류를 기록했습니다. [사건 기록](verification/fullResourceIncident/RESULTS.md)을 확인하세요. 원인은 미확정이며, 121차 개인용 ZIP의 추가 기능인 StartupMetadata는 재검증 전까지 사용을 보류합니다. 122차 공통판에는 이 추가 기능이 없습니다. 125차 배포 파일은 만들지 않았습니다.
+
+## 앞선 121차 기록
+
+**[121차 원본 비교](verification/completeProgress/RESULTS.md)에서 평균 138.127초 → 46.290초로 91.838초(66.49%) 줄었습니다.** MO2와 게임을 완전히 종료하고 같은 바로가기로 시작했습니다. 시험판 첫 실행은 53.487초, 이번 세 번의 일반 실행 최단은 45.963초, [같은 변경의 이전 교차 시험](verification/progress/RESULTS.md) 최단은 45.907초입니다. 10초대에는 아직 도달하지 못했습니다.
+
+[작업일지](작업일지.md) · [개인용 121차 시험판](dist/SkyrimStartup-AE1170-Personal-121-F6E3837800.zip) · [설치 전 확인](dist/README.md) · [툴챈 미리보기](dist/SkyrimStartup-121-preview.html) · [복사용 본문](dist/SkyrimStartup-121-body.txt)
+
+이 PC의 한 프로필에서 일반 실행의 29.164초가 입력 초기화부터 데이터 알림 처리 종료까지 걸렸습니다. 이번 9회는 모두 정상 종료했습니다. [101차](verification/phaseCore/RESULTS.md)와 [104차 예비 시험](verification/shareddirs/INCIDENT.md)에 발생한 정체의 원인은 미확정입니다. 자동 입력과 시험 세이브로 확인했습니다. 실물 키보드·장기 플레이·다른 팩은 미검증입니다. 시험 모드와 설정은 복구했습니다.
+
+[123차 교차 비교](verification/resourcework/RESULTS.md)에서 Photo Mode와 Floating Subtitles의 리소스 처리를 바꾼 뒤 기존 통합판 평균 47.365초에서 46.007초로 줄었습니다. 최단은 45.541초입니다. 이 두 변경은 121차 ZIP에 포함되지 않았습니다.
+
+## 기존 모드 DLL을 유지하는 별도 구성
+
+[122차 공통 구성](verification/commonLayer/RESULTS.md)은 원래 팩 평균 138.187초에서 102.653초로 35.534초(25.71%) 줄였습니다. 기존 모듈 347개와 사진 복사 설정을 유지하고 가상 파일 시스템과 공용 SKSE 모듈·설정을 바꿨습니다. [공통판 ZIP](dist/SkyrimStartup-AE1170-Common-122-ED04F2C012.zip)은 121차 통합판과 함께 쓰지 마세요. 다른 모드팩과 PC에서의 효과는 확인하지 않았습니다.
+
+## 113차 기록
+
+**[113차 원본 비교](verification/catalogReady/RESULTS.md)에서 평균 138.072초 → 47.816초로 90.255초(65.37%) 줄었습니다.** MO2와 게임을 완전히 끈 뒤 시작했습니다. 첫 사용은 50.595초, 목록을 두 번 확인한 후 최단은 47.382초였습니다. 10초대 목표까지는 평균 약 27.82초를 더 줄여야 합니다.
+
+[작업일지](작업일지.md) · [개인용 113차 시험판](dist/SkyrimStartup-AE1170-Personal-113-41523D4F33.zip) · [설치 전 확인](dist/README.md) · [툴챈 미리보기](dist/SkyrimStartup-113-preview.html) · [복사용 본문](dist/SkyrimStartup-113-body.txt)
+
+이 PC의 한 프로필에서 시험한 결과입니다. [101차](verification/phaseCore/RESULTS.md)와 [104차 예비 시험](verification/shareddirs/INCIDENT.md)에서 로딩이 멈춰 각각 시험 게임을 강제 종료했습니다. 113차는 9회 모두 정상 종료했지만 두 정체의 원인과 재발 가능성은 확인하지 못했습니다. 실물 입력과 장시간 플레이, 다른 팩은 미검증입니다. 공용 모드와 설정은 복구했습니다.
+
+## 97차 기록
+
+**[97차 직접 비교](verification/referencePages/RESULTS.md)에서 원래 구성 평균 138.399초 → 일반 실행 평균 48.221초로 90.178초(65.16%) 줄었습니다.** 첫 실행은 52.718초였고, 세 번의 일반 실행은 48.312초·48.078초·48.274초였습니다. 매번 MO2와 게임을 모두 종료한 뒤 SKSE 바로가기로 실행했습니다. Windows 파일 캐시는 유지했습니다. 10초대는 아직 달성하지 못했습니다.
+
+[작업일지](작업일지.md) · [개인용 97차 시험판](dist/SkyrimStartup-AE1170-Personal-97-7C18B1DDAE.zip) · [설치 전 확인](dist/README.md) · [툴챈 미리보기](dist/SkyrimStartup-97-preview.html) · [복사용 본문](dist/SkyrimStartup-97-body.txt) · [진단 기록 재분석](verification/intervals/RESULTS.md)
+
+이 시험판은 89차 수정본과 직접 빌드한 Engine Fixes 7.0.20을 포함합니다. 폼 조회 변경은 세이브 진입 뒤에도 동작합니다. 상시 설치하지 않았고, 물리 키보드·장기 플레이·다른 모드팩은 미검증입니다. 시험 당시 프로필과 다른 프로필에도 공용 파일이 영향을 줄 수 있습니다.
+
+## 앞선 측정 기록
+
+**[95차 폼 조회 실험](verification/formPages/RESULTS.md)에서 완전 종료 후 최단 47.426초, 세 번 평균 48.030초가 나왔습니다.** 같은 DLL로 기존 표를 사용하면 49.088초였습니다. 새 표는 89차 개인용 ZIP에 포함되지 않았습니다. [96차 함수 분석](verification/nativeFunctions/RESULTS.md)과 [작업일지](작업일지.md)에 검사 조건을 정리했습니다.
+
+**[93차](verification/wholeProgram/RESULTS.md)에서 기존 89차 시험판의 최단 시간이 47.993초로 갱신됐습니다.** 같은 빌드 세 번의 평균은 48.517초였습니다. 64비트 가상 파일 시스템의 빌드 방법을 바꾼 후보는 평균 48.733초여서 제외했습니다. 원래 모드팩과 직접 비교한 결과는 아래 90차입니다.
+
+[작업일지](작업일지.md) · [90차 직접 비교](verification/referenceBranches/RESULTS.md) · [개인 시험판 주의사항](dist/README.md) · [툴챈 미리보기](dist/SkyrimStartup-90-preview.html) · [복사용 본문](dist/SkyrimStartup-90-body.txt)
+
+**90차에서 원래 모드팩 평균 137.386초가 시험판 일반 평균 48.829초로 줄었습니다.** 처음 두 번은 52.938초, 50.576초였고 일반 실행 최단은 48.705초입니다. 기존 모드팩과 비교해 88.558초, 64.46% 줄었습니다. 10초대 목표는 달성하지 못했습니다. 별도 CPU 진단 한 번은 Forms 가속이 켜지지 않아 58.334초 걸렸습니다.
+
+최초 89차 ZIP 중 끝자리가 `79149C8553`이면 사용하지 마세요. [수정본](dist/SkyrimStartup-AE1170-Personal-89-E35213FA72.zip)은 추가 기능의 USVFS 검사값을 실제 측정한 빌드와 일치시켰습니다.
+
+## 앞선 직접 비교
+
+[작업일지](작업일지.md) · [86차 전체 실측](verification/referenceCompiled/RESULTS.md) · [개인용 시험판 안내](dist/README.md) · [툴챈 미리보기](dist/SkyrimStartup-86-preview.html) · [복사용 본문](dist/SkyrimStartup-86-body.txt)
+
+**86차에서 기존 모드팩 평균 139.826초가 시험판 평균 50.209초로 줄었습니다.** 단축량은 89.618초, 64.09%입니다. 첫 실행은 53.992초입니다. 이 시점에 가장 빠른 단일 기록은 [82차의 48.722초](verification/reuseLocal/RESULTS.md)입니다. 두 실험의 차이는 합산하지 않았습니다.
+
+**[78차 실측](verification/referenceLatest/RESULTS.md)에서 완전 종료 후 평균 136.726초가 49.795초로 줄었습니다.** 첫 사용은 55.834초, 일반 실행 세 번 중 최단은 49.043초입니다. 10초대 목표에는 도달하지 못했습니다. 활성 모드 4,404개와 데이터 플러그인 4,262개를 유지하고 MO2 생성부터 로딩 종료와 입력 폴링 확인 중 늦은 시각까지 측정했습니다. Windows 파일 캐시는 유지했습니다.
+
+**69차와 그 이전의 Forms 0.1.0이 포함된 개인용 패키지는 사용을 보류하세요.** [게임이 시작 중 종료되는 문제](verification/unified/INCIDENT.md)가 확인됐습니다. 이미 적용한 시험판은 해당 버전의 복원 도구로 먼저 복원하세요.
+
+[시험판과 설치 전 주의사항](dist/README.md) · [76차 해시](verification/unified/package.json) · [후속 실험](startup/README.md) · [툴챈 미리보기](dist/SkyrimStartup-78-preview.html) · [복사용 본문](dist/SkyrimStartup-78-body.txt)
+
+[85차](verification/compilerLocal/RESULTS.md)에서 새로 빌드한 DLL 5개를 같은 세션에서 대조해 반복 시작 평균이 51.923초에서 50.708초로 줄었습니다. 앞선 78차와 별도로 진행한 비교입니다.
+
+76차 수정본에서도 실행마다 선택 기능이 켜진다는 보장은 없습니다. [80차 한 실행](verification/reusePilot/RESULTS.md)에서 Forms가 원래 조회로 돌아가 약 8초가 더 걸렸고 게임은 메뉴까지 진행했습니다. 시험판은 MO2의 다른 프로필에도 영향을 주는 공용 파일을 포함합니다. 일상용 환경에 상시 적용하지 않았습니다.
+
+[69차 비교 기록](verification/jointLoad/RESULTS.md)과 아래 이전 실험은 측정 이력으로 보관합니다.
+
+## 이전 실험
+
+**36차 원본 비교에서 MO2 실행부터 조작 준비까지 평균 135.109초에서 56.351초로 줄었습니다.** 10초대 목표는 아직 달성하지 못했습니다. 활성 모드 4,404개, 활성 플러그인 4,262개를 유지했습니다. 셰이더 캐시 생성은 58.098초였고 재부팅 후 다른 측정에서는 반복 실행이 약 64초였습니다. 해당 PC의 여러 최적화를 묶은 수치입니다.
+
+[적용 및 복원](startup/kit/README.md) · [구성 검사](verification/kit/RESULTS.md) · [원본과 교차 비교 및 세이브 확인](verification/reference/RESULTS.md)
+
+[시작 중 코어 배정과 복원](verification/placement/RESULTS.md) · [측정 근거가 된 CPU 기록](verification/launcher/RESULTS.md)
+
+60차에서 49차 조합에 시작 중 코어 배정을 추가하자 같은 빌드의 세 쌍 모두 빨라졌습니다. 평균 61.147초에서 57.685초로 줄었고 최단은 55.762초였습니다. MO2와 게임을 매번 완전히 종료하고 Windows 파일 캐시는 유지했습니다. 이 버전의 사용은 보류합니다.
+
+[동일 빌드에서 두 가속 기능을 켜고 끈 실측](verification/integrated/RESULTS.md)
+
+49차에서 두 기능을 함께 켜면 조작 준비까지 61.829초에서 61.076초가 됐습니다. 3쌍 중 2쌍에서 빨라졌습니다. 위의 36차와는 측정 시점과 시스템 부하가 다릅니다. 두 시험 결과의 단축량을 합산할 수 없습니다. 이 버전의 사용은 보류합니다.
+
+| 조사 | 결과 |
+|---|---|
+| [작은 INI에서 누락된 숫자 키 판정](verification/jointLoad/RESULTS.md) | 기존 조회 5,870건과 대조한 뒤 생략했습니다. Data INI 처리 시간은 평균 0.757초에서 0.290초로 줄었습니다. |
+| [플러그인 레코드 미리 압축 해제](verification/inflate/RESULTS.md) | 추가 메모리 약 720 MiB를 썼지만 세 쌍 중 두 쌍에서 느려져 제외했습니다. |
+| [파일 요청과 압축 해제](verification/filecost/RESULTS.md) | 데이터 로더에서 파일이 없다는 응답을 받은 209,747건에 1.62~1.64초가 걸렸습니다. 폼 레코드 압축 해제는 첫 45초 중 약 0.82초였습니다. |
+| [입력 초기화 뒤 코어 배정](verification/handoff/RESULTS.md) | 데이터 로더가 생기기 전까지 배정을 연장해도 두 쌍에서 전체 시간이 늘어 제외했습니다. |
+| [경로 규칙 병렬 판정](verification/patterns/RESULTS.md) | 93,865건의 결과를 대조한 뒤 순서대로 적용했습니다. PGLite의 처리 시간은 평균 2.859초에서 2.455초로 줄었습니다. 전체 시간 차이에는 앞 구간의 변동도 포함됩니다. |
+| [데이터 로더와 다른 스레드](verification/workload/RESULTS.md) | 알림 전체 19.432초 중 로딩 스레드 CPU 시간은 15.224초였다. 다른 스레드에서 겹쳐 실행한 작업을 확인했다. |
+| [MO2 자동 목록 검증](verification/mapper/RESULTS.md) · [사용법](startup/walkcache/ADDON.md) | 목록 두 세대가 일치할 때만 재사용했다. 시작 전 검사 포함 평균 57.252초에서 56.486초로 줄었고 최단은 55.949초였다. |
+| [SKSE 초기화 중 코어 배정](verification/earlyCore/RESULTS.md) | 60차가 적용되기 전 구간까지 배정을 확장해 56.886초에서 56.442초로 줄었습니다. |
+| [리소스 목록 재사용](verification/walkcache/RESULTS.md) | 새로 생성한 목록 220,622건의 순서를 대조했습니다. 시작 전 검사 포함 평균 57.251초에서 55.739초로 줄었습니다. 기존 캐시는 유지했고 60차 시험판에 포함하지 않았습니다. |
+| [초기화 우선순위](verification/schedule/RESULTS.md) · [로딩 화면 대기](verification/pacing/RESULTS.md) · [시작 중단과 복원](verification/pacing/INCIDENT.md) | 로딩 화면의 스레드 CPU 시간은 30.391초에서 3.089초로 줄었습니다. 전체 시작 시간은 두 실험에서 개선을 확인하지 못했습니다. |
+| [이미 읽은 디렉터리 공유](verification/stream/RESULTS.md) · [전수 대조 실패](verification/indexed/RESULTS.md) · [실제 경로 재검사](verification/checked/RESULTS.md) | 파일 접근 차이를 걸러낸 뒤 전체 시간을 비교했습니다. 59.864초에서 59.843초로 차이가 작아 제외했습니다. |
+| [파일 속성](verification/attributes/RESULTS.md) · [그래픽 초기화와 폴더 탐색](verification/graphics/RESULTS.md) | 재사용 대상이 부족하거나 시작이 오히려 늦어져 두 변경 모두 제외했습니다. |
+| [애니메이션 사전 읽기](verification/watch/RESULTS.md) · [MO2 폴더 조회](verification/catalog/RESULTS.md) | 단독 시험에서 각각 1.88초와 2.16초 단축됐습니다. [함께 사용한 결과](verification/integrated/RESULTS.md)에는 0.75초 차이가 나타났습니다. |
+| [시작 구간별 CPU 표본](verification/native/RESULTS.md) · [대기 개선](verification/wait/RESULTS.md) | 데이터 로딩 중 메인 스레드 CPU 시간이 평균 40.305초에서 2.992초로 줄었습니다. 해당 구간의 경과 시간은 평균 0.923초 줄었습니다. |
+| [파일 캐시와 키워드 차이](verification/stat/RESULTS.md) · [셰이더 재검증](verification/shaderReview/RESULTS.md) | 원본에서도 발생한 집계 변동과 재부팅 후 셰이더 차이를 조사했습니다. |
+| [폴더 병렬 조회](verification/bulk/RESULTS.md) · [경로 변환](verification/paths/RESULTS.md) · [삭제 이력](verification/tracked/RESULTS.md) | 일관된 전체 시간 단축이 없어 기본 조합에서 제외했습니다. |
+| [게임 내 폴더 순회 계측](verification/loose/RESULTS.md) | 대조 실행 도중 종료되어 빌드를 중단하고 파일을 복원했습니다. 개인 시험용 ZIP에 들어 있지 않습니다. |
+
+실제 원본과 비교한 36차를 소개하는 [툴챈용 HTML 미리보기](dist/SkyrimStartup-36-preview.html)와 [게시판 HTML 모드에 붙여넣을 본문](dist/SkyrimStartup-36-body.txt)을 준비했습니다. 외부에 게시하지 않았습니다. 개인 시험용 ZIP은 배포용 파일이 아닙니다.
+
+## 이전 실험 기록
+
+**[7차 SKSE 플러그인별 시작 시간 실측](verification/dispatch/RESULTS.md)** · [283개 수신자 전체 표](verification/dispatch/listeners.csv) · [수집과 재검증](startup/dispatch/README.md)
+
+3차 통합판으로 세 번 실행해 데이터 준비 알림의 약 68~70%가 여섯 플러그인에 집중되는 것을 확인했습니다. Wheeler와 Modex는 합계 5.24~5.51초를 사용했습니다. 다음 후보는 SVG 아이콘 변환 결과와 셀 목록의 재사용입니다. 이번 회차에서는 병목을 측정했고 새 가속 패치를 적용하지 않았습니다.
+
+**[6차 플레이어 참조 등록 실험 결과](verification/children/RESULTS.md)** · [구현과 검증 방법](startup/children/README.md)
+
+플레이어 참조 44,371건을 등록하는 시간이 평균 1.430초에서 0.449초로 줄었습니다. 3차 통합판을 공통으로 사용한 비교에서 MO2 실행부터 메뉴까지는 기준 94.44초, 시험판 94.64초였습니다. 전체 시간 단축은 확인하지 못해 원본을 복구했습니다. 다음 조사 대상으로 데이터 준비 이후 약 31초의 세부 구간과 SKSE 플러그인의 처리 순서를 기록했습니다.
+
+**[5차 데이터 로딩 실험 결과](verification/data/RESULTS.md)** · [대형 참조 검사 코드와 검증 방법](startup/data/README.md)
+
+LoadAccel의 대형 참조 검사 시간은 평균 1.215초에서 0.395초로 줄었습니다. MO2부터 메뉴까지는 3차 통합판 기준 96.19초에서 시험판 98.22초로 늘었습니다. 같은 입력 6,361건의 검색 결과는 모두 일치했지만 전체 시간 개선은 확인되지 않아 시험판은 적용하지 않았습니다.
+
+**[4차 셰이더 캐시 시험 결과](verification/shaders/RESULTS.md)** · [시험 범위와 설치 방법](startup/shaders/README.md)
+
+6회 비교에서 Community Shaders 초기화 구간은 평균 3.45초에서 0.52초로 줄었습니다. MO2부터 메뉴까지는 평균 111.00초에서 114.04초로 늘었고 중앙값은 109.57초에서 107.18초로 줄었습니다. 시스템 부하 변동이 커서 전체 시간 단축은 확인하지 못했습니다. 평소 구성은 그대로 유지했습니다.
+
+**[3차 통합 시험 결과](verification/perf/RESULTS.md)** · [통합 시험판 3 전체 ZIP](dist/Startup-Discovery-AE1170-0BE38DCB-Manual.zip) · [설치와 복구](startup/perf/README.md)
+
+OAR가 애니메이션 폴더를 찾는 작업을 게임 데이터 로딩과 겹쳐 실행했습니다. 같은 환경에서 두 번씩 비교했을 때 MO2 실행부터 메뉴까지 2차판 평균 103.78초, 3차판 평균 97.47초였습니다. OAR 초기 작업은 평균 4.51초에서 1.30초로 줄었습니다. 원래 모드팩은 복구했고 80초 목표에는 도달하지 못했습니다.
+
+**[2차 통합 시험 결과](verification/batch/RESULTS.md)** · [통합 시험판 2 전체 ZIP](dist/Startup-Batch-AE1170-D7F3F566-Manual.zip) · [설치와 원상복구](startup/batch/README.md)
+
+OAR의 애니메이션 등록과 SkyPatcher 주문 처리를 함께 개선했습니다. 첫 통합판 기능을 유지하고 같은 도구로 비교한 결과, MO2 실행부터 메뉴까지 평균 110.19초에서 99.70초로 줄었습니다. 개선판 두 번의 실측은 101.41초와 97.98초입니다. 모든 시험용 변경은 회수했습니다.
+
+**[네 가지 개선을 함께 적용한 실게임 비교](verification/joint/RESULTS.md)** · [통합 시험판 ZIP](dist/Startup-Suite-AE1170-704A3994-Manual.zip) · [설치와 원상복구](startup/joint/README.md)
+
+CNO, KID, INI 읽기, MO2의 USVFS를 함께 시험했습니다. MO2를 닫은 상태에서 메인 메뉴까지 원본 두 번의 평균은 140.89초, 통합판 두 번의 평균은 109.27초였습니다. 통합판으로 테스트 세이브와 나침반 HUD를 확인한 뒤 원본을 복원했습니다. 바깥 ZIP은 수동 설치용입니다. MO2 공통 DLL과 안쪽 모드 ZIP을 구분해 주세요.
+
+**[나침반 플러그인의 6초 대기 제거와 실게임 비교](verification/compass/RESULTS.md)** · [MO2용 시험판 ZIP](dist/CNO-2.2.0-Startup-Test-76EBF2A1-MO2.zip) · [호환 조건과 복구](startup/compass/README.md)
+
+Compass Navigation Overhaul 2.2.0의 초기 대기를 제거했습니다. 원본과 시험판을 두 번씩 실행해 플러그인 사이의 간격이 6.003초에서 약 0.002초로 줄어든 것을 확인했습니다. 전체 메뉴 도착 시간에는 시스템 부하에 따른 변동이 컸습니다.
+
+**[SkyPatcher 주문 처리 시간 단축 실험](verification/io/RESULTS.md)** · [MO2 설치용 로컬 ZIP과 호환 조건](startup/spell/README.md) · [초기 읽기와 탐리엘 분석](verification/io/IO.md)
+
+Spell Absorption Rework의 주문 설정을 정리해 SkyPatcher 주문 처리 중앙값을 8.25초에서 3.35초로 줄였습니다. MO2 시작부터 메뉴까지는 130.49초에서 129.56초로 측정됐고 비교 순서에 따라 결과가 달랐습니다. 시험판은 기존 주문 INI와 버전이 일치하는 모드팩에서만 테스트하세요.
+
+**[플러그인별 로딩 시간과 Tamriel 초기화 실측](verification/trace/RESULTS.md)** · [4,064개 파일별 시간](verification/trace/file.csv) · [월드스페이스별 시간](verification/trace/world/worlds.csv) · [계측기 소스와 사용법](startup/trace/README.md)
+
+계측 두 번의 구간 중앙값 33.33초 중 파일별 로드 호출이 8.82초, 초기화가 6.96초였습니다. 별도 진단에서 Tamriel 초기화 한 번이 3.82초를 차지했습니다. 이번 결과는 병목 측정이며 가속 효과는 확인되지 않았습니다. 테스트 프로필을 원상복구했습니다.
+
+[USVFS tkl.2와 SkyrimFastCRC 실게임 7회 측정](verification/early/RESULTS.md) · [파일 조회 실험](verification/lookup/RESULTS.md) · [tkl.2 설치와 복구](startup/lookup/README.md)
+
+같은 KID 시험판을 사용했을 때 MO2에서 게임 생성까지 중앙값은 기존 18.16초, tkl.2 15.23초였습니다. 전체 메뉴 도착은 각각 139.75초, 132.07초였고 비교 순서에 따라 결과가 엇갈렸습니다. tkl.2에 CRC를 더한 경우는 133.19초였습니다. 원본을 복구했고 상시 적용하지 않았습니다.
+
+2026-12-12에 [Faster USVFS 수정판으로 모드팩을 4회 실행한 결과](verification/mo2/RESULTS.md)를 추가했습니다. 같은 KID 시험판을 사용했을 때 MO2 시작부터 게임 생성까지 중앙값은 17.34초에서 16.20초, 메인 메뉴까지는 140.62초에서 134.04초였습니다. CPU 부하 차이로 전체 단축 폭은 불확실합니다. [대형 팩용 x64 시험판과 복구 안내](startup/mo2/README.md)를 확인하세요.
+
+2026-12-12에 측정한 [모드팩 시작 시간과 KID 시험 결과](verification/startup/RESULTS.md), [시험판 사용법과 빌드](startup/README.md)를 별도로 정리했습니다. 이 시험에는 아래 CRC 플러그인을 사용하지 않았습니다.
+
+## SkyrimFastCRC 1.0.0
+
+Skyrim AE 1.6.1170.0용 실험적 SKSE 플러그인입니다. 엔진이 해시 테이블을 조회할 때 사용하는 **8바이트 키의 CRC32 계산**을 최적화합니다. 4바이트 최적화는 실험 옵션이며 기본적으로 꺼져 있습니다. 문자열 처리, 가변 길이 버퍼, 스크립트 예산, 물리, 그래픽 설정은 그대로 유지합니다.
+
+## 설치와 해제
+
+1. **1.6.1170.0**용 SKSE와 해당 버전의 Address Library가 필요합니다. 런타임에 맞는 Microsoft Visual C++ x64 재배포 패키지도 필요합니다.
+2. MO2에서 [설치용 ZIP](dist/SkyrimFastCRC-1.0.0-AE1170-MO2-DF787A65.zip)을 설치한 후 원하는 프로필에서 활성화합니다. ZIP 안에는 `SKSE/Plugins/SkyrimFastCRC.dll` 한 파일만 있습니다. ESP, INI, 스크립트는 없습니다.
+3. SKSE로 실행하고 문서 폴더의 `My Games/Skyrim Special Edition/SKSE/SkyrimFastCRC.log`를 확인합니다. 기본 설정의 예상 출력은 `DataLoaded: entry checks, 32-bit=false, 64-bit=true`입니다. `skipped` 항목은 적용되지 않았습니다.
+4. 해제하려면 게임을 완전히 종료한 후 MO2에서 모드를 끄면 됩니다. EXE 파일과 세이브에 패치를 기록하지 않습니다.
+
+## 분석 근거
+
+설치된 실행 파일과 로컬 분석 자료에 동봉된 원본의 SHA-256이 같습니다. 분석에는 로컬에서 이미 준비된 1.6.1170.0 분석 이미지를 사용했습니다. 게임 이미지와 원본 함수의 기계어는 패키지에 포함하지 않습니다.
+
+| 키 크기 | Address Library ID | 함수 RVA | RET 포함 크기 | 정적 직접 호출 후보 |
+|---|---:|---|---:|---:|
+| 4바이트 | 68220 | `0xCC83E0` | 110 | 910 |
+| 8바이트 | 68221 | `0xCC8460` | 198 | 1,488 |
+
+두 함수는 같은 CRC 표(`0x19A2660`)를 읽습니다. `RCX`가 출력 포인터이고 `EDX` 또는 `RDX`가 키입니다. 32비트 결과를 출력 주소와 `EAX`에 남깁니다. `0x175826` 및 `0x149B3F`의 호출 뒤에는 반환된 해시와 버킷 수에서 1을 뺀 값을 AND하는 코드가 있습니다. 호출 후보 수는 .text 영역의 E8 상대 주소를 센 값으로, 게임 중 호출 빈도를 뜻하지 않습니다.
+
+원본은 시드 0과 반사 다항식 `0xEDB88320`을 사용하고 최종 비트 반전을 하지 않습니다. 각 바이트의 기여분과 뒤에 붙을 0바이트 수에 따라 미리 표를 만들어 두면, 앞의 결과를 기다리지 않고 각 위치를 독립적으로 읽을 수 있습니다. [CRC.h](src/CRC.h)는 이 성질을 이용해 8 KiB의 읽기 전용 표를 컴파일 시 생성합니다. 호출마다 할당, 잠금, 통계 기록은 없습니다. 추가 표와 분기 비용이 있어 실제 효율은 CPU와 호출 패턴에 따라 달라집니다.
+
+## 적용 조건과 검증
+
+- [Plugin.cpp](src/Plugin.cpp)에서 런타임 버전을 확인하고 SKSE의 `kPostPostLoad` 시점에 적용합니다. [Guard.h](src/Guard.h)에 저장한 RVA, 진입부, 함수 전체의 FNV-1a 값이 맞는 함수만 처리합니다. 앞서 같은 함수를 수정한 플러그인이 있으면 해당 함수를 건너뜁니다. 다른 모드가 나중에 덮어쓸 가능성은 남습니다.
+- 적용 전 원본 엔진 함수를 직접 호출해 새 계산값과 대조합니다. 첫 명령 5바이트만 바꾸고 뒤 3바이트를 보존합니다. 적용 후 같은 엔진 진입점에서 다시 비교합니다. 실패하면 자신이 쓴 진입점에 한해 원상복구를 시도합니다.
+- 시작 시 소요 시간을 비교하려면 테스트 모드에 빈 파일 `SKSE/Plugins/SkyrimFastCRC.benchmark`를 추가하고 재실행합니다. 엔진 진입점을 통해 패치 전후 각각 131,072회씩 11번 호출한 중앙값을 로그에 남깁니다. 4바이트 경로까지 시험하려면 별도 파일 `SKSE/Plugins/SkyrimFastCRC.enable32`가 필요합니다. 두 옵션은 모두 기본 ZIP에서 제외했습니다.
+- [독립 테스트 결과](verification/checks.txt)는 느린 비트 단위 기준 구현과 2,003,076건이 일치했습니다. 각 바이트의 256개 값, 경곗값, 무작위 입력, 출력 양옆의 메모리와 패치 조건을 검사했습니다.
+- [원본 기계어](verification/image.txt)와 [빌드한 DLL의 기계어](verification/dll.txt)를 Unicorn에서 각각 11,266건 실행했습니다. 두 경우 모두 독립적인 zlib 계산과 일치했고 출력 경계와 레지스터 검사를 통과했습니다. 에뮬레이션은 수학 함수와 호출 규약에 한정됩니다.
+
+## 독립 CPU 벤치마크
+
+후속 [게임 내 측정](verification/early/RESULTS.md)에서는 8바이트 독립 입력 1.71배, 의존 입력 4.04배를 기록했습니다. 테스트 세이브 로드 후에도 적용 상태를 확인했습니다. 전체 시작 시간 단축은 확인되지 않았습니다. 아래 표는 별도 실행 파일에서 얻은 초기 자료입니다.
+
+Ryzen 7 9800X3D에서 원본 알고리즘을 C++로 재현한 순차 구현과 새 구현을 비교했습니다. 한 회차에 1,048,576개 키를 처리하고, 순서를 교대해 21회 측정한 뒤 중앙값을 구했습니다. [초기 측정](verification/cpu.txt) 후 [테스트용 어셈블리](tests/Relay.asm)로 SKSE 전달 단계의 두 점프를 모사해 다시 측정했습니다. 아래는 [분기 비용을 포함한 5회 실행](verification/cpu-relay.txt)의 배율 중앙값입니다. 다른 작업이 실행 중인 PC에서 측정해 편차가 있습니다.
+
+| 입력 | 4바이트 | 8바이트 |
+|---|---:|---:|
+| 서로 독립적인 키 | 0.92배 | 2.01배 |
+| 앞 해시에 의존하는 키 | 2.73배 | 3.93배 |
+
+4바이트 독립 입력은 5회 모두 느려져 기본 적용에서 제외했습니다. 실제 SKSE 주소 배치와 게임의 키 분포는 다를 수 있습니다. 게임 전체의 FPS, 프레임 시간, 로딩 시간 개선 폭은 이 수치로 추정할 수 없습니다.
+
+## 빌드 재현
+
+Windows x64, MSVC 14.50, xmake 3.0.6, alandtse CommonLibSSE-NG v12.1.0 소스(`8ffc2b74af015f837de53cc02b0cb470a15678e4`)를 사용했습니다. Visual Studio 2026 x64 개발자 PowerShell에서 다음 명령을 실행합니다. [빌드 경로](startup/BuildRoot.ps1)는 `-BuildRoot`, 환경 변수 `SKYRIM_BUILD_ROOT`, 기존 `G:\skyrim-build` 순으로 선택합니다. 이때 지정하는 폴더는 프로젝트별 폴더의 상위 경로입니다. 네이티브 빌드와 계측 모듈은 `SkyrimStartup\native`, 레코드 조사 도구는 `SkyrimStartup\recordview144`에 저장합니다. 공용 경로가 없거나 `-LocalBuild`를 쓰면 종전의 프로젝트 내부 `build`를 사용합니다. 과거 검증용 도구에 기존 경로가 필요할 때도 이 옵션을 사용하세요. 기본 ZIP 출력은 `dist`이며 `-SkipPackage`로 빌드 검증만 할 수 있습니다. 외부 라이브러리 경로를 바꿀 때는 새 빌드 폴더를 사용하세요. [공용 경로 검증과 정리 내역](verification/cleanup/RESULTS.md)을 참고하세요.
+
+```powershell
+.\build.ps1 -CommonLibRoot 'D:\src\CommonLibSSE-NG' -Configure -Benchmark
+```
+
+`tests/verify_image.py`는 이미 분석 가능한 로컬 1.6.1170 이미지가 있을 때만 실행합니다. `pefile`이 필요하며, 에뮬레이션에는 `unicorn`도 필요합니다. `verification/verify_release.py`는 이 빌드에서 확인한 위치를 사용하므로 DLL 해시가 다르면 중단합니다.
+
+```powershell
+python tests/verify_image.py 'D:\analysis\SkyrimSE.exe' --emulate
+# 보관한 원래 릴리스 바이너리의 위치를 지정합니다.
+python verification/verify_release.py build/windows/x64/releasedbg/SkyrimFastCRC.dll
+```

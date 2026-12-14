@@ -1,0 +1,1368 @@
+{
+ "reference": "completeProgress",
+ "diagnostic": [
+  {
+   "label": "B6",
+   "pid": 37040,
+   "elapsed": 15.33014,
+   "callbacks": [
+    {
+     "plugin": "PGLite.dll",
+     "group": [
+      "PayloadInterpreter.dll",
+      "PerkEntryPointExtender.dll",
+      "PersistentFavorites.dll",
+      "PGLite.dll"
+     ],
+     "isolated": false,
+     "ms": 1968.2956,
+     "cpu": 1656.25,
+     "loader": 1652,
+     "workers": 783,
+     "last_loader": 1967.962,
+     "last_worker": 1920.236,
+     "operations": {
+      "unclassified": 146,
+      "compare": 588,
+      "heap": 40,
+      "files": 6,
+      "lock": 3
+     },
+     "longest": {
+      "ms": 47.726,
+      "begin": 1920.236,
+      "end": 1967.962
+     },
+     "threads": 7,
+     "tail": 0.334
+    },
+    {
+     "plugin": "po3_KeywordItemDistributor.dll",
+     "group": [
+      "po3_ItemEquipRestrictor.dll",
+      "po3_KeywordItemDistributor.dll"
+     ],
+     "isolated": false,
+     "ms": 1777.7654,
+     "cpu": 984.375,
+     "loader": 988,
+     "workers": 2033,
+     "last_loader": 1777.695,
+     "last_worker": 1217.847,
+     "operations": {
+      "unclassified": 1937,
+      "heap": 96
+     },
+     "longest": {
+      "ms": 5.298,
+      "begin": 431.605,
+      "end": 436.903
+     },
+     "threads": 15,
+     "tail": 0.07
+    },
+    {
+     "plugin": "wheeler.dll",
+     "group": [
+      "UnpoisonedBlocking.dll",
+      "UnsearchedCorpsesIndicator.dll",
+      "wheeler.dll"
+     ],
+     "isolated": false,
+     "ms": 1422.6898,
+     "cpu": 1359.375,
+     "loader": 1410,
+     "workers": 6,
+     "last_loader": 1421.954,
+     "last_worker": 1085.18,
+     "operations": {
+      "unclassified": 6
+     },
+     "longest": {
+      "ms": 3.946,
+      "begin": 517.976,
+      "end": 521.922
+     },
+     "threads": 1,
+     "tail": 0.736
+    },
+    {
+     "plugin": "OpenAnimationReplacer.dll",
+     "group": [
+      "OpenAnimationReplacer-DetectionPlugin.dll",
+      "OpenAnimationReplacer-IEDConditionExtensions.dll",
+      "OpenAnimationReplacer-RaySense.dll",
+      "OpenAnimationReplacer.dll"
+     ],
+     "isolated": false,
+     "ms": 1399.2269,
+     "cpu": 937.5,
+     "loader": 942,
+     "workers": 884,
+     "last_loader": 1398.505,
+     "last_worker": 1381.733,
+     "operations": {
+      "unclassified": 752,
+      "heap": 73,
+      "files": 9,
+      "wait": 6,
+      "compare": 32,
+      "lock": 10,
+      "copy": 2
+     },
+     "longest": {
+      "ms": 47.747,
+      "begin": 118.229,
+      "end": 165.976
+     },
+     "threads": 215,
+     "tail": 0.722
+    },
+    {
+     "plugin": "SexLabUtil.dll",
+     "group": [
+      "SexLabUtil.dll"
+     ],
+     "isolated": true,
+     "ms": 1159.1143,
+     "cpu": 15.625,
+     "loader": 2,
+     "workers": 3456,
+     "last_loader": 1158.881,
+     "last_worker": 1155.615,
+     "operations": {
+      "heap": 674,
+      "unclassified": 447,
+      "lock": 2311,
+      "files": 8,
+      "wait": 5,
+      "copy": 11
+     },
+     "longest": {
+      "ms": 4.24,
+      "begin": 1057.105,
+      "end": 1061.345
+     },
+     "threads": 41,
+     "tail": 0.233
+    },
+    {
+     "plugin": "SkyPatcher.dll",
+     "group": [
+      "SkyParkourNG.dll",
+      "SkyPatcher.dll"
+     ],
+     "isolated": false,
+     "ms": 1070.192,
+     "cpu": 1078.125,
+     "loader": 1067,
+     "workers": 0,
+     "last_loader": 1069.382,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 2.002,
+      "begin": 901.366,
+      "end": 903.368
+     },
+     "threads": 0,
+     "tail": 0.81
+    },
+    {
+     "plugin": "po3_FloatingSubtitles.dll",
+     "group": [
+      "po3_BaseObjectSwapper.dll",
+      "po3_CameraPersistenceFixes.dll",
+      "po3_ClassicParalysis.dll",
+      "po3_ConsolePlusPlus.dll",
+      "po3_CopyPasteInMenus.dll",
+      "po3_DualCastingFix.dll",
+      "po3_DynamicLocationPopups.dll",
+      "po3_EnhancedDeathCamera.dll",
+      "po3_EnhancedInvisibility.dll",
+      "po3_EnhancedReanimation.dll",
+      "po3_EssentialFavorites.dll",
+      "po3_FavoriteMiscItems.dll",
+      "po3_FloatingSubtitles.dll"
+     ],
+     "isolated": false,
+     "ms": 891.3857,
+     "cpu": 875.0,
+     "loader": 866,
+     "workers": 0,
+     "last_loader": 890.854,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 4.209,
+      "begin": 384.218,
+      "end": 388.427
+     },
+     "threads": 0,
+     "tail": 0.532
+    },
+    {
+     "plugin": "po3_PhotoMode.dll",
+     "group": [
+      "po3_PhotoMode.dll"
+     ],
+     "isolated": true,
+     "ms": 705.0838,
+     "cpu": 687.5,
+     "loader": 703,
+     "workers": 2,
+     "last_loader": 704.517,
+     "last_worker": 98.417,
+     "operations": {
+      "heap": 1,
+      "unclassified": 1
+     },
+     "longest": {
+      "ms": 2.002,
+      "begin": 675.515,
+      "end": 677.517
+     },
+     "threads": 1,
+     "tail": 0.567
+    },
+    {
+     "plugin": "CommunityShaders.dll",
+     "group": [
+      "CombatMusicFixNG.dll",
+      "CombatPathingRevolution.dll",
+      "CommunityShaders.dll"
+     ],
+     "isolated": false,
+     "ms": 699.4102,
+     "cpu": 703.125,
+     "loader": 699,
+     "workers": 8,
+     "last_loader": 698.53,
+     "last_worker": 491.716,
+     "operations": {
+      "unclassified": 8
+     },
+     "longest": {
+      "ms": 1.12,
+      "begin": 462.522,
+      "end": 463.642
+     },
+     "threads": 1,
+     "tail": 0.88
+    },
+    {
+     "plugin": "skee64.dll",
+     "group": [
+      "ShowPlayerInMenus.dll",
+      "ShowRaceMenu-NG.dll",
+      "SimpleDiving.dll",
+      "SimpleDualSheath.dll",
+      "SimpleIME.dll",
+      "skee64.dll"
+     ],
+     "isolated": false,
+     "ms": 653.9824,
+     "cpu": 515.625,
+     "loader": 569,
+     "workers": 0,
+     "last_loader": 653.075,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 5.144,
+      "begin": 571.486,
+      "end": 576.63
+     },
+     "threads": 0,
+     "tail": 0.907
+    },
+    {
+     "plugin": "FasterCellLookup.dll",
+     "group": [
+      "FactionRanks.dll",
+      "FasterCellLookup.dll"
+     ],
+     "isolated": false,
+     "ms": 355.964,
+     "cpu": 171.875,
+     "loader": 172,
+     "workers": 697,
+     "last_loader": 172.752,
+     "last_worker": 346.484,
+     "operations": {
+      "unclassified": 216,
+      "files": 383,
+      "heap": 90,
+      "lock": 7,
+      "copy": 1
+     },
+     "longest": {
+      "ms": 9.48,
+      "begin": 346.484,
+      "end": 355.964
+     },
+     "threads": 15,
+     "tail": 9.48
+    },
+    {
+     "plugin": "MuFacialExpressionExtended.dll",
+     "group": [
+      "ModlistUpdateChecker.dll",
+      "MuFacialExpressionExtended.dll"
+     ],
+     "isolated": false,
+     "ms": 300.54,
+     "cpu": 250.0,
+     "loader": 226,
+     "workers": 0,
+     "last_loader": 300.358,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 3.809,
+      "begin": 147.986,
+      "end": 151.795
+     },
+     "threads": 0,
+     "tail": 0.182
+    },
+    {
+     "plugin": "po3_SpellPerkItemDistributor.dll",
+     "group": [
+      "po3_SlayableOffspring.dll",
+      "po3_SpellPerkItemDistributor.dll"
+     ],
+     "isolated": false,
+     "ms": 280.8168,
+     "cpu": 281.25,
+     "loader": 281,
+     "workers": 0,
+     "last_loader": 280.35,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 1.007,
+      "begin": 54.349,
+      "end": 55.356
+     },
+     "threads": 0,
+     "tail": 0.467
+    },
+    {
+     "plugin": "DynamicArmorVariants.dll",
+     "group": [
+      "DualWieldParryingNG.dll",
+      "DynamicArmorVariants.dll"
+     ],
+     "isolated": false,
+     "ms": 242.8312,
+     "cpu": 234.375,
+     "loader": 243,
+     "workers": 0,
+     "last_loader": 242.18,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 1.018,
+      "begin": 41.151,
+      "end": 42.169
+     },
+     "threads": 0,
+     "tail": 0.651
+    },
+    {
+     "plugin": "ShadowBoxing.dll",
+     "group": [
+      "ShadowBoxing.dll"
+     ],
+     "isolated": true,
+     "ms": 239.3037,
+     "cpu": 203.125,
+     "loader": 218,
+     "workers": 0,
+     "last_loader": 238.765,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 4.058,
+      "begin": 230.689,
+      "end": 234.747
+     },
+     "threads": 0,
+     "tail": 0.539
+    },
+    {
+     "plugin": "Modex.dll",
+     "group": [
+      "MaxsuPoise.dll",
+      "MCMHelper.dll",
+      "ModelSwapper.dll",
+      "ModernStaggerLock.dll",
+      "ModernWaitMenu.dll",
+      "Modex.dll"
+     ],
+     "isolated": false,
+     "ms": 217.7622,
+     "cpu": 218.75,
+     "loader": 205,
+     "workers": 1,
+     "last_loader": 216.924,
+     "last_worker": 77.798,
+     "operations": {
+      "unclassified": 1
+     },
+     "longest": {
+      "ms": 3.122,
+      "begin": 9.328,
+      "end": 12.45
+     },
+     "threads": 1,
+     "tail": 0.838
+    },
+    {
+     "plugin": "SoundRecordDistributor.dll",
+     "group": [
+      "SmartNPCTargetSelector.dll",
+      "SmartTalk.dll",
+      "SmoothArrowTrails.dll",
+      "SmoothCam.dll",
+      "SoundRecordDistributor.dll"
+     ],
+     "isolated": false,
+     "ms": 201.4301,
+     "cpu": 203.125,
+     "loader": 200,
+     "workers": 0,
+     "last_loader": 200.432,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 1.995,
+      "begin": 91.437,
+      "end": 93.432
+     },
+     "threads": 0,
+     "tail": 0.998
+    },
+    {
+     "plugin": "RaceSwapper.dll",
+     "group": [
+      "RaceSwapper.dll"
+     ],
+     "isolated": true,
+     "ms": 188.7295,
+     "cpu": 203.125,
+     "loader": 188,
+     "workers": 0,
+     "last_loader": 187.985,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 1.554,
+      "begin": 120.385,
+      "end": 121.939
+     },
+     "threads": 0,
+     "tail": 0.744
+    },
+    {
+     "plugin": "SkyrimPoE.dll",
+     "group": [
+      "SkyrimPoE.dll"
+     ],
+     "isolated": true,
+     "ms": 133.0334,
+     "cpu": 125.0,
+     "loader": 133,
+     "workers": 0,
+     "last_loader": 132.978,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 1.054,
+      "begin": 129.957,
+      "end": 131.011
+     },
+     "threads": 0,
+     "tail": 0.055
+    },
+    {
+     "plugin": "Magelight.dll",
+     "group": [
+      "Magelight.dll"
+     ],
+     "isolated": true,
+     "ms": 116.7444,
+     "cpu": 109.375,
+     "loader": 113,
+     "workers": 3,
+     "last_loader": 116.052,
+     "last_worker": 88.246,
+     "operations": {
+      "unclassified": 3
+     },
+     "longest": {
+      "ms": 3.419,
+      "begin": 111.845,
+      "end": 115.264
+     },
+     "threads": 1,
+     "tail": 0.692
+    },
+    {
+     "plugin": "InventoryInjector.dll",
+     "group": [
+      "ImWalkinHere.dll",
+      "Inertia.dll",
+      "ingredient-priority-fix-ng.dll",
+      "InventoryInjector.dll"
+     ],
+     "isolated": false,
+     "ms": 114.7681,
+     "cpu": 93.75,
+     "loader": 114,
+     "workers": 0,
+     "last_loader": 114.099,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 2.002,
+      "begin": 71.064,
+      "end": 73.066
+     },
+     "threads": 0,
+     "tail": 0.669
+    },
+    {
+     "plugin": "CrashLogger.dll",
+     "group": [
+      "CrashFixCompendium.dll",
+      "CrashLogger.dll"
+     ],
+     "isolated": false,
+     "ms": 111.0835,
+     "cpu": 109.375,
+     "loader": 111,
+     "workers": 0,
+     "last_loader": 110.959,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 1.024,
+      "begin": 109.935,
+      "end": 110.959
+     },
+     "threads": 0,
+     "tail": 0.124
+    }
+   ]
+  },
+  {
+   "label": "B7",
+   "pid": 9648,
+   "elapsed": 14.658417,
+   "callbacks": [
+    {
+     "plugin": "PGLite.dll",
+     "group": [
+      "ParryAll.dll",
+      "PayloadInterpreter.dll",
+      "PerkEntryPointExtender.dll",
+      "PersistentFavorites.dll",
+      "PGLite.dll"
+     ],
+     "isolated": false,
+     "ms": 1951.7775,
+     "cpu": 1593.75,
+     "loader": 1640,
+     "workers": 866,
+     "last_loader": 1951.719,
+     "last_worker": 1918.678,
+     "operations": {
+      "unclassified": 163,
+      "lock": 5,
+      "compare": 650,
+      "heap": 45,
+      "files": 3
+     },
+     "longest": {
+      "ms": 33.041,
+      "begin": 1918.678,
+      "end": 1951.719
+     },
+     "threads": 7,
+     "tail": 0.058
+    },
+    {
+     "plugin": "po3_KeywordItemDistributor.dll",
+     "group": [
+      "po3_ItemEquipRestrictor.dll",
+      "po3_KeywordItemDistributor.dll"
+     ],
+     "isolated": false,
+     "ms": 1481.6698,
+     "cpu": 843.75,
+     "loader": 839,
+     "workers": 1517,
+     "last_loader": 1481.025,
+     "last_worker": 997.654,
+     "operations": {
+      "unclassified": 1435,
+      "heap": 82
+     },
+     "longest": {
+      "ms": 4.309,
+      "begin": 358.06,
+      "end": 362.369
+     },
+     "threads": 16,
+     "tail": 0.645
+    },
+    {
+     "plugin": "wheeler.dll",
+     "group": [
+      "TweenMenuOverhaul.dll",
+      "UAPNG.dll",
+      "UAPNGPotionSafety.dll",
+      "UND.dll",
+      "UnpoisonedBlocking.dll",
+      "UnsearchedCorpsesIndicator.dll",
+      "wheeler.dll"
+     ],
+     "isolated": false,
+     "ms": 1432.4506,
+     "cpu": 1390.625,
+     "loader": 1418,
+     "workers": 4,
+     "last_loader": 1432.145,
+     "last_worker": 1151.329,
+     "operations": {
+      "unclassified": 4
+     },
+     "longest": {
+      "ms": 4.748,
+      "begin": 422.415,
+      "end": 427.163
+     },
+     "threads": 1,
+     "tail": 0.306
+    },
+    {
+     "plugin": "OpenAnimationReplacer.dll",
+     "group": [
+      "OpenAnimationReplacer-DetectionPlugin.dll",
+      "OpenAnimationReplacer-IEDConditionExtensions.dll",
+      "OpenAnimationReplacer-RaySense.dll",
+      "OpenAnimationReplacer.dll"
+     ],
+     "isolated": false,
+     "ms": 1324.714,
+     "cpu": 953.125,
+     "loader": 927,
+     "workers": 905,
+     "last_loader": 1324.508,
+     "last_worker": 1197.455,
+     "operations": {
+      "heap": 83,
+      "unclassified": 768,
+      "files": 15,
+      "wait": 6,
+      "compare": 27,
+      "lock": 5,
+      "copy": 1
+     },
+     "longest": {
+      "ms": 54.232,
+      "begin": 145.918,
+      "end": 200.15
+     },
+     "threads": 216,
+     "tail": 0.206
+    },
+    {
+     "plugin": "SexLabUtil.dll",
+     "group": [
+      "SexLabUtil.dll"
+     ],
+     "isolated": true,
+     "ms": 1202.2856,
+     "cpu": 0.0,
+     "loader": 2,
+     "workers": 3553,
+     "last_loader": 1201.719,
+     "last_worker": 1197.49,
+     "operations": {
+      "unclassified": 463,
+      "lock": 2349,
+      "heap": 691,
+      "files": 8,
+      "compare": 2,
+      "wait": 28,
+      "copy": 12
+     },
+     "longest": {
+      "ms": 4.0,
+      "begin": 1099.486,
+      "end": 1103.486
+     },
+     "threads": 41,
+     "tail": 0.567
+    },
+    {
+     "plugin": "SkyPatcher.dll",
+     "group": [
+      "SkyParkourNG.dll",
+      "SkyPatcher.dll"
+     ],
+     "isolated": false,
+     "ms": 1107.4242,
+     "cpu": 1109.375,
+     "loader": 1106,
+     "workers": 0,
+     "last_loader": 1107.041,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 1.997,
+      "begin": 400.034,
+      "end": 402.031
+     },
+     "threads": 0,
+     "tail": 0.383
+    },
+    {
+     "plugin": "po3_PhotoMode.dll",
+     "group": [
+      "po3_LockVariations.dll",
+      "po3_MagicSneakAttacks.dll",
+      "po3_MenuZoom.dll",
+      "po3_NameThoseAshpiles.dll",
+      "po3_PapyrusExtender.dll",
+      "po3_PhotoMode.dll"
+     ],
+     "isolated": false,
+     "ms": 700.3394,
+     "cpu": 703.125,
+     "loader": 699,
+     "workers": 2,
+     "last_loader": 699.728,
+     "last_worker": 562.376,
+     "operations": {
+      "unclassified": 2
+     },
+     "longest": {
+      "ms": 2.002,
+      "begin": 479.702,
+      "end": 481.704
+     },
+     "threads": 1,
+     "tail": 0.611
+    },
+    {
+     "plugin": "po3_FloatingSubtitles.dll",
+     "group": [
+      "po3_EssentialFavorites.dll",
+      "po3_FavoriteMiscItems.dll",
+      "po3_FloatingSubtitles.dll"
+     ],
+     "isolated": false,
+     "ms": 678.7382,
+     "cpu": 671.875,
+     "loader": 678,
+     "workers": 0,
+     "last_loader": 677.819,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 1.467,
+      "begin": 658.736,
+      "end": 660.203
+     },
+     "threads": 0,
+     "tail": 0.919
+    },
+    {
+     "plugin": "CommunityShaders.dll",
+     "group": [
+      "CommunityShaders.dll"
+     ],
+     "isolated": true,
+     "ms": 658.5647,
+     "cpu": 640.625,
+     "loader": 659,
+     "workers": 2,
+     "last_loader": 658.422,
+     "last_worker": 590.858,
+     "operations": {
+      "unclassified": 2
+     },
+     "longest": {
+      "ms": 1.137,
+      "begin": 16.373,
+      "end": 17.51
+     },
+     "threads": 1,
+     "tail": 0.143
+    },
+    {
+     "plugin": "skee64.dll",
+     "group": [
+      "ShowPlayerInMenus.dll",
+      "ShowRaceMenu-NG.dll",
+      "SimpleDiving.dll",
+      "SimpleDualSheath.dll",
+      "SimpleIME.dll",
+      "skee64.dll"
+     ],
+     "isolated": false,
+     "ms": 537.5745,
+     "cpu": 546.875,
+     "loader": 536,
+     "workers": 1,
+     "last_loader": 537.269,
+     "last_worker": 437.829,
+     "operations": {
+      "unclassified": 1
+     },
+     "longest": {
+      "ms": 2.0,
+      "begin": 518.268,
+      "end": 520.268
+     },
+     "threads": 1,
+     "tail": 0.305
+    },
+    {
+     "plugin": "FasterCellLookup.dll",
+     "group": [
+      "FactionRanks.dll",
+      "FasterCellLookup.dll"
+     ],
+     "isolated": false,
+     "ms": 352.5251,
+     "cpu": 187.5,
+     "loader": 175,
+     "workers": 640,
+     "last_loader": 351.738,
+     "last_worker": 343.599,
+     "operations": {
+      "files": 335,
+      "unclassified": 218,
+      "heap": 80,
+      "lock": 6,
+      "copy": 1
+     },
+     "longest": {
+      "ms": 8.139,
+      "begin": 343.599,
+      "end": 351.738
+     },
+     "threads": 15,
+     "tail": 0.787
+    },
+    {
+     "plugin": "po3_SpellPerkItemDistributor.dll",
+     "group": [
+      "po3_RegionalSaveNames.dll",
+      "po3_SandboxWhenIdle.dll",
+      "po3_SavageOffspring.dll",
+      "po3_SaveUnbaker.dll",
+      "po3_SimpleActivateSKSE.dll",
+      "po3_SimpleOffenceSuppression.dll",
+      "po3_SlayableOffspring.dll",
+      "po3_SpellPerkItemDistributor.dll"
+     ],
+     "isolated": false,
+     "ms": 282.3227,
+     "cpu": 281.25,
+     "loader": 282,
+     "workers": 0,
+     "last_loader": 281.389,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 1.031,
+      "begin": 222.387,
+      "end": 223.418
+     },
+     "threads": 0,
+     "tail": 0.934
+    },
+    {
+     "plugin": "ShadowBoxing.dll",
+     "group": [
+      "ShadowBoxing.dll"
+     ],
+     "isolated": true,
+     "ms": 276.1969,
+     "cpu": 203.125,
+     "loader": 256,
+     "workers": 0,
+     "last_loader": 275.338,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 4.332,
+      "begin": 212.125,
+      "end": 216.457
+     },
+     "threads": 0,
+     "tail": 0.859
+    },
+    {
+     "plugin": "DynamicArmorVariants.dll",
+     "group": [
+      "DualWieldParryingNG.dll",
+      "DynamicArmorVariants.dll"
+     ],
+     "isolated": false,
+     "ms": 247.8243,
+     "cpu": 250.0,
+     "loader": 247,
+     "workers": 0,
+     "last_loader": 246.893,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 1.14,
+      "begin": 124.882,
+      "end": 126.022
+     },
+     "threads": 0,
+     "tail": 0.931
+    },
+    {
+     "plugin": "Modex.dll",
+     "group": [
+      "MaxsuPoise.dll",
+      "MCMHelper.dll",
+      "ModelSwapper.dll",
+      "ModernStaggerLock.dll",
+      "ModernWaitMenu.dll",
+      "Modex.dll"
+     ],
+     "isolated": false,
+     "ms": 245.7982,
+     "cpu": 234.375,
+     "loader": 236,
+     "workers": 1,
+     "last_loader": 245.365,
+     "last_worker": 39.053,
+     "operations": {
+      "unclassified": 1
+     },
+     "longest": {
+      "ms": 3.227,
+      "begin": 18.785,
+      "end": 22.012
+     },
+     "threads": 1,
+     "tail": 0.433
+    },
+    {
+     "plugin": "SoundRecordDistributor.dll",
+     "group": [
+      "SmartTalk.dll",
+      "SmoothArrowTrails.dll",
+      "SmoothCam.dll",
+      "SoundRecordDistributor.dll"
+     ],
+     "isolated": false,
+     "ms": 215.7765,
+     "cpu": 203.125,
+     "loader": 216,
+     "workers": 0,
+     "last_loader": 215.146,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 1.14,
+      "begin": 1.141,
+      "end": 2.281
+     },
+     "threads": 0,
+     "tail": 0.631
+    },
+    {
+     "plugin": "MuFacialExpressionExtended.dll",
+     "group": [
+      "MuFacialExpressionExtended.dll"
+     ],
+     "isolated": true,
+     "ms": 186.8414,
+     "cpu": 187.5,
+     "loader": 187,
+     "workers": 0,
+     "last_loader": 186.495,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 1.008,
+      "begin": 177.484,
+      "end": 178.492
+     },
+     "threads": 0,
+     "tail": 0.346
+    },
+    {
+     "plugin": "RaceSwapper.dll",
+     "group": [
+      "RaceSwapper.dll"
+     ],
+     "isolated": true,
+     "ms": 180.8082,
+     "cpu": 187.5,
+     "loader": 178,
+     "workers": 0,
+     "last_loader": 180.413,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 2.001,
+      "begin": 118.356,
+      "end": 120.357
+     },
+     "threads": 0,
+     "tail": 0.395
+    },
+    {
+     "plugin": "SkyrimPoE.dll",
+     "group": [
+      "SkyrimPoE.dll"
+     ],
+     "isolated": true,
+     "ms": 135.9269,
+     "cpu": 125.0,
+     "loader": 132,
+     "workers": 0,
+     "last_loader": 135.319,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 4.758,
+      "begin": 118.567,
+      "end": 123.325
+     },
+     "threads": 0,
+     "tail": 0.608
+    },
+    {
+     "plugin": "Magelight.dll",
+     "group": [
+      "Magelight.dll"
+     ],
+     "isolated": true,
+     "ms": 130.5394,
+     "cpu": 125.0,
+     "loader": 125,
+     "workers": 7,
+     "last_loader": 129.802,
+     "last_worker": 122.972,
+     "operations": {
+      "unclassified": 6,
+      "lock": 1
+     },
+     "longest": {
+      "ms": 4.329,
+      "begin": 124.8,
+      "end": 129.129
+     },
+     "threads": 1,
+     "tail": 0.737
+    },
+    {
+     "plugin": "InventoryInjector.dll",
+     "group": [
+      "ImWalkinHere.dll",
+      "Inertia.dll",
+      "ingredient-priority-fix-ng.dll",
+      "InventoryInjector.dll"
+     ],
+     "isolated": false,
+     "ms": 117.2335,
+     "cpu": 125.0,
+     "loader": 117,
+     "workers": 0,
+     "last_loader": 116.766,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 1.013,
+      "begin": 109.746,
+      "end": 110.759
+     },
+     "threads": 0,
+     "tail": 0.468
+    },
+    {
+     "plugin": "CrashLogger.dll",
+     "group": [
+      "CrashFixCompendium.dll",
+      "CrashLogger.dll"
+     ],
+     "isolated": false,
+     "ms": 107.7294,
+     "cpu": 109.375,
+     "loader": 107,
+     "workers": 0,
+     "last_loader": 106.766,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 1.024,
+      "begin": 105.742,
+      "end": 106.766
+     },
+     "threads": 0,
+     "tail": 0.963
+    },
+    {
+     "plugin": "ImmersiveEquipmentDisplays.dll",
+     "group": [
+      "HorsePower.dll",
+      "ImmersiveEquipmentDisplays.dll"
+     ],
+     "isolated": false,
+     "ms": 104.6328,
+     "cpu": 93.75,
+     "loader": 103,
+     "workers": 0,
+     "last_loader": 104.352,
+     "last_worker": null,
+     "operations": {},
+     "longest": {
+      "ms": 2.0,
+      "begin": 33.351,
+      "end": 35.351
+     },
+     "threads": 0,
+     "tail": 0.281
+    }
+   ]
+  }
+ ],
+ "normal": "completeProgress",
+ "wall": {
+  "labels": [
+   "B3",
+   "B4",
+   "B5"
+  ],
+  "listeners": 14.262731,
+  "callbacks": [
+   {
+    "plugin": "PGLite.dll",
+    "ms": 1936.9,
+    "cpu": 1619.792,
+    "clear": 0,
+    "shortest": 1928.8912,
+    "longest": 1942.2426
+   },
+   {
+    "plugin": "po3_KeywordItemDistributor.dll",
+    "ms": 1437.926,
+    "cpu": 822.917,
+    "clear": 0,
+    "shortest": 1410.5881,
+    "longest": 1475.9278
+   },
+   {
+    "plugin": "wheeler.dll",
+    "ms": 1388.208,
+    "cpu": 1364.583,
+    "clear": 0,
+    "shortest": 1376.7653,
+    "longest": 1408.6334
+   },
+   {
+    "plugin": "OpenAnimationReplacer.dll",
+    "ms": 1303.032,
+    "cpu": 927.083,
+    "clear": 1,
+    "shortest": 1274.5174,
+    "longest": 1327.291
+   },
+   {
+    "plugin": "SexLabUtil.dll",
+    "ms": 1123.3,
+    "cpu": 0.0,
+    "clear": 3,
+    "shortest": 1102.3398,
+    "longest": 1135.6233
+   },
+   {
+    "plugin": "SkyPatcher.dll",
+    "ms": 1062.39,
+    "cpu": 1052.083,
+    "clear": 0,
+    "shortest": 1053.8541,
+    "longest": 1073.8567
+   },
+   {
+    "plugin": "po3_PhotoMode.dll",
+    "ms": 696.824,
+    "cpu": 697.917,
+    "clear": 2,
+    "shortest": 694.5969,
+    "longest": 700.2774
+   },
+   {
+    "plugin": "CommunityShaders.dll",
+    "ms": 671.998,
+    "cpu": 671.875,
+    "clear": 0,
+    "shortest": 667.2595,
+    "longest": 680.1135
+   },
+   {
+    "plugin": "po3_FloatingSubtitles.dll",
+    "ms": 669.26,
+    "cpu": 671.875,
+    "clear": 0,
+    "shortest": 640.7068,
+    "longest": 691.3623
+   },
+   {
+    "plugin": "skee64.dll",
+    "ms": 538.562,
+    "cpu": 536.458,
+    "clear": 0,
+    "shortest": 535.7409,
+    "longest": 543.2707
+   },
+   {
+    "plugin": "FasterCellLookup.dll",
+    "ms": 339.819,
+    "cpu": 182.292,
+    "clear": 1,
+    "shortest": 335.8008,
+    "longest": 342.0674
+   },
+   {
+    "plugin": "po3_SpellPerkItemDistributor.dll",
+    "ms": 287.517,
+    "cpu": 286.458,
+    "clear": 0,
+    "shortest": 286.5691,
+    "longest": 288.6806
+   },
+   {
+    "plugin": "DynamicArmorVariants.dll",
+    "ms": 244.691,
+    "cpu": 239.583,
+    "clear": 1,
+    "shortest": 233.6012,
+    "longest": 262.4434
+   },
+   {
+    "plugin": "ShadowBoxing.dll",
+    "ms": 239.905,
+    "cpu": 213.542,
+    "clear": 3,
+    "shortest": 223.5773,
+    "longest": 271.4705
+   },
+   {
+    "plugin": "Modex.dll",
+    "ms": 214.221,
+    "cpu": 192.708,
+    "clear": 0,
+    "shortest": 212.4049,
+    "longest": 216.5581
+   },
+   {
+    "plugin": "SoundRecordDistributor.dll",
+    "ms": 199.505,
+    "cpu": 203.125,
+    "clear": 0,
+    "shortest": 198.1949,
+    "longest": 200.2027
+   },
+   {
+    "plugin": "MuFacialExpressionExtended.dll",
+    "ms": 186.247,
+    "cpu": 187.5,
+    "clear": 2,
+    "shortest": 185.128,
+    "longest": 188.222
+   },
+   {
+    "plugin": "RaceSwapper.dll",
+    "ms": 174.557,
+    "cpu": 171.875,
+    "clear": 3,
+    "shortest": 173.0152,
+    "longest": 176.4089
+   },
+   {
+    "plugin": "SkyrimPoE.dll",
+    "ms": 133.324,
+    "cpu": 130.208,
+    "clear": 3,
+    "shortest": 129.4242,
+    "longest": 138.4251
+   },
+   {
+    "plugin": "Magelight.dll",
+    "ms": 113.057,
+    "cpu": 119.792,
+    "clear": 3,
+    "shortest": 112.4619,
+    "longest": 113.7776
+   },
+   {
+    "plugin": "InventoryInjector.dll",
+    "ms": 112.796,
+    "cpu": 114.583,
+    "clear": 0,
+    "shortest": 111.0213,
+    "longest": 114.0546
+   },
+   {
+    "plugin": "CrashLogger.dll",
+    "ms": 108.052,
+    "cpu": 109.375,
+    "clear": 0,
+    "shortest": 107.4003,
+    "longest": 108.6031
+   }
+  ]
+ },
+ "system": {
+  "vcruntime140.dll": {
+   "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
+   "image_size": 180224,
+   "mtime": 1779825580.0
+  },
+  "ntdll.dll": {
+   "sha256": "7506e16aad8457c41b51983d98eb7fedf58b3f9a0cf006bc4702d83637adf0e6",
+   "image_size": 2539520,
+   "mtime": 1797081324.5853753
+  },
+  "kernelbase.dll": {
+   "sha256": "fdc5194a65b53456e86d50a1d287f2f3687ba3ccda787bd6d4344cf5c479a1e5",
+   "image_size": 4222976,
+   "mtime": 1797081324.6640325
+  },
+  "ucrtbase.dll": {
+   "sha256": "451c810612d344d6727d165bf859ac11b5519cd0b771d6adbad38abea30d06a2",
+   "image_size": 1359872,
+   "mtime": 1797081324.5832405
+  },
+  "msvcp140.dll": {
+   "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
+   "image_size": 643072,
+   "mtime": 1779825576.0
+  },
+  "kernel32.dll": {
+   "sha256": "4851a2b1b4feda8c7ed37d2fae1452bc16cfee8b302268898793f162bb39466f",
+   "image_size": 831488,
+   "mtime": 1797081322.6838758
+  },
+  "win32u.dll": {
+   "sha256": "afe2fc25fe61706bc77d41d3e77aecaa3a40f561a4281a8abed70eba3c9cd245",
+   "image_size": 159744,
+   "mtime": 1797081320.517993
+  }
+ }
+}

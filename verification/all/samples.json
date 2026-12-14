@@ -1,0 +1,463 @@
+{
+  "windows": {
+    "last_stage1": 131,
+    "first_stage2": 131,
+    "cushion_ms": 30,
+    "intervals": {
+      "Modex.dll": {
+        "epochs": [
+          75,
+          76
+        ],
+        "samples": 77,
+        "modules": {
+          "FastDecompressSkyrim.dll": 67,
+          "FasterSaveAndStartupLoading.dll": 3,
+          "SkyrimSE.exe": 3,
+          "Modex.dll": 2,
+          "VCRUNTIME140.dll": 1,
+          "ntdll.dll": 1
+        }
+      },
+      "OpenAnimationReplacer.dll": {
+        "epochs": [
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88
+        ],
+        "samples": 69,
+        "modules": {
+          "OpenAnimationReplacer.dll": 28,
+          "ntdll.dll": 16,
+          "SkyrimSE.exe": 12,
+          "ucrtbase.dll": 6,
+          "VCRUNTIME140.dll": 3,
+          "FasterSaveAndStartupLoading.dll": 2,
+          "AnimationInjector.dll": 1,
+          "usvfs_x64.dll": 1
+        }
+      },
+      "PGLite.dll": {
+        "epochs": [
+          92,
+          93,
+          94,
+          95,
+          96,
+          97
+        ],
+        "samples": 176,
+        "modules": {
+          "PGLite.dll": 61,
+          "KERNELBASE.dll": 52,
+          "ntdll.dll": 48,
+          "SkyrimSE.exe": 13,
+          "FasterSaveAndStartupLoading.dll": 2
+        }
+      },
+      "po3_KeywordItemDistributor.dll": {
+        "epochs": [
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108
+        ],
+        "samples": 159,
+        "modules": {
+          "po3_KeywordItemDistributor.dll": 138,
+          "ntdll.dll": 18,
+          "usvfs_x64.dll": 2,
+          "FormListManipulator.dll": 1
+        }
+      },
+      "SexLabUtil.dll": {
+        "epochs": [
+          114
+        ],
+        "samples": 0,
+        "modules": {}
+      },
+      "SkyPatcher.dll": {
+        "epochs": [
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129
+        ],
+        "samples": 360,
+        "modules": {
+          "SkyPatcher.dll": 351,
+          "ntdll.dll": 5,
+          "SkyrimSE.exe": 2,
+          "KERNEL32.DLL": 1,
+          "FasterSaveAndStartupLoading.dll": 1
+        }
+      },
+      "wheeler.dll": {
+        "epochs": [
+          134,
+          135,
+          136,
+          137
+        ],
+        "samples": 147,
+        "modules": {
+          "wheeler.dll": 86,
+          "VCRUNTIME140.dll": 19,
+          "win32u.dll": 17,
+          "ntdll.dll": 11,
+          "nvwgf2umx.dll": 9,
+          "ucrtbase.dll": 3,
+          "d3d11.dll": 2
+        }
+      }
+    }
+  },
+  "stages": {
+    "before_input": {
+      "total": 740,
+      "functions": [
+        {
+          "module": "ntdll.dll",
+          "rva": "0x166a30",
+          "count": 183
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x166910",
+          "count": 61
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x1665b0",
+          "count": 34
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x166a70",
+          "count": 31
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x166a90",
+          "count": 28
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x55ad0",
+          "count": 21
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x166b70",
+          "count": 21
+        },
+        {
+          "module": "KERNEL32.DLL",
+          "rva": "0xe3d0",
+          "count": 17
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x166e70",
+          "count": 16
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x1668d0",
+          "count": 13
+        },
+        {
+          "module": "win32u.dll",
+          "rva": "0x4bb0",
+          "count": 11
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x168e00",
+          "count": 10
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x166490",
+          "count": 9
+        },
+        {
+          "module": "win32u.dll",
+          "rva": "0x4c90",
+          "count": 9
+        },
+        {
+          "module": "bcryptPrimitives.dll",
+          "rva": "0x39650",
+          "count": 9
+        },
+        {
+          "module": "win32u.dll",
+          "rva": "0x60d0",
+          "count": 7
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "rva": "0xd06660",
+          "count": 6
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x27290",
+          "count": 6
+        },
+        {
+          "module": "nvapi64_impl.dll",
+          "rva": "0xaf20",
+          "count": 6
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x166790",
+          "count": 5
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "rva": "0xcc8307",
+          "count": 5
+        },
+        {
+          "module": "VCRUNTIME140.dll",
+          "rva": "0x1c440",
+          "count": 5
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x166d50",
+          "count": 5
+        },
+        {
+          "module": "nvngx_dlssnr.dll",
+          "rva": "0xa7720",
+          "count": 5
+        },
+        {
+          "module": "SKSEMenuFramework.dll",
+          "rva": "0x64a51",
+          "count": 5
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x1665f0",
+          "count": 4
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x166450",
+          "count": 4
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "rva": "0xcec790",
+          "count": 4
+        },
+        {
+          "module": "VCRUNTIME140.dll",
+          "rva": "0x1db00",
+          "count": 4
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0xd1541",
+          "count": 4
+        },
+        {
+          "module": "FasterSaveAndStartupLoading.dll",
+          "rva": "0x276c0",
+          "count": 4
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x166cf0",
+          "count": 4
+        }
+      ]
+    },
+    "loading": {
+      "total": 1202,
+      "functions": [
+        {
+          "module": "SkyrimSE.exe",
+          "rva": "0x1603b0",
+          "count": 133
+        },
+        {
+          "module": "LoadAccel.dll",
+          "rva": "0x77080",
+          "count": 93
+        },
+        {
+          "module": "EngineFixes.dll",
+          "rva": "0x73f70",
+          "count": 68
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x166e70",
+          "count": 52
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "rva": "0x1dd2f0",
+          "count": 37
+        },
+        {
+          "module": "FastDecompressSkyrim.dll",
+          "rva": "0x37260",
+          "count": 33
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "rva": "0xceca70",
+          "count": 32
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x166a50",
+          "count": 31
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "rva": "0x1c08f0",
+          "count": 29
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x166a30",
+          "count": 24
+        },
+        {
+          "module": "po3_Tweaks.dll",
+          "rva": "0x30d1e",
+          "count": 19
+        },
+        {
+          "module": "VCRUNTIME140.dll",
+          "rva": "0x1c440",
+          "count": 17
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x55ad0",
+          "count": 15
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "rva": "0xcc9140",
+          "count": 15
+        },
+        {
+          "module": "EngineFixes.dll",
+          "rva": "0x77ad0",
+          "count": 15
+        },
+        {
+          "module": "NativeEditorIDFix.dll",
+          "rva": "0x10c30",
+          "count": 13
+        },
+        {
+          "module": "FasterSaveAndStartupLoading.dll",
+          "rva": "0x44cf0",
+          "count": 12
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x168e00",
+          "count": 11
+        },
+        {
+          "module": "ucrtbase.dll",
+          "rva": "0x74870",
+          "count": 11
+        },
+        {
+          "module": "VCRUNTIME140.dll",
+          "rva": "0x1db00",
+          "count": 11
+        },
+        {
+          "module": "po3_BaseObjectSwapper.dll",
+          "rva": "0x49d90",
+          "count": 11
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x8b220",
+          "count": 10
+        },
+        {
+          "module": "EngineFixes.dll",
+          "rva": "0x3a630",
+          "count": 10
+        },
+        {
+          "module": "EngineFixes.dll",
+          "rva": "0x755b0",
+          "count": 9
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "rva": "0xdff5e0",
+          "count": 9
+        },
+        {
+          "module": "FasterSaveAndStartupLoading.dll",
+          "rva": "0x44bf0",
+          "count": 8
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x1665b0",
+          "count": 8
+        },
+        {
+          "module": "FasterSaveAndStartupLoading.dll",
+          "rva": "0x276c0",
+          "count": 8
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "rva": "0xcc8460",
+          "count": 8
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "rva": "0x4c1380",
+          "count": 8
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x1665f0",
+          "count": 7
+        },
+        {
+          "module": "ntdll.dll",
+          "rva": "0x166490",
+          "count": 7
+        }
+      ]
+    }
+  }
+}

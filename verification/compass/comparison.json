@@ -1,0 +1,572 @@
+{
+  "medians": {
+    "4449723B381FA111FA8F21BFDE4E899DCE53001308F0CC1920C55033BF0F51BA": {
+      "game_to_engine_preload": 0.6537,
+      "engine_preload_to_cs": 1.8615,
+      "cs_to_ce_done": 0.041,
+      "ce_done_to_compass": 6.002994,
+      "compass_to_skse_fcl": 0.289506,
+      "skse_fcl_to_post": 2.93,
+      "post_to_postpost": 1.544,
+      "postpost_to_d3d": 10.8945,
+      "d3d_to_original_swap": 0.4405,
+      "original_swap_to_proxy": 8.494,
+      "proxy_to_pbr": 1.079,
+      "pbr_to_init3d": 3.0665,
+      "init3d_to_input": 0.256,
+      "game_to_input": 37.553,
+      "input_to_menu": 138.003,
+      "mo_to_menu": 191.9345,
+      "mo_to_game": 16.3785
+    },
+    "76EBF2A101F58C85F14E6183AAF196F00F56DE551E25C607FE7F9AE2C6D22034": {
+      "game_to_engine_preload": 0.704881,
+      "engine_preload_to_cs": 1.9585,
+      "cs_to_ce_done": 0.0385,
+      "ce_done_to_compass": 0.00203,
+      "compass_to_skse_fcl": 0.26397,
+      "skse_fcl_to_post": 2.827,
+      "post_to_postpost": 1.4275,
+      "postpost_to_d3d": 10.179,
+      "d3d_to_original_swap": 0.418,
+      "original_swap_to_proxy": 5.599,
+      "proxy_to_pbr": 0.776,
+      "pbr_to_init3d": 3.4965,
+      "init3d_to_input": 0.2805,
+      "game_to_input": 27.9715,
+      "input_to_menu": 112.0635,
+      "mo_to_menu": 181.765,
+      "mo_to_game": 41.7305
+    }
+  },
+  "runs": [
+    {
+      "label": "original1",
+      "game": "2026-12-12T14:16:42.9690752+09:00",
+      "config": {
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "usvfs_hash": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+        "kid": "E7526B84193E04CAB0B73735698311A36C0851C3726C7EF6CF57E2C6AA2065CE",
+        "crc": "absent",
+        "trace": "absent",
+        "compass_ini": "33B2CCE92AE3809175AAEA69F7345F310E4FB78E8F1808FD4A77D915778FFE74",
+        "skse_count": 347,
+        "skse_plugins": "95fc66824a5edf3486915bce483a0458623366a6e4533806a368f9f0fa40a766"
+      },
+      "compass": "4449723B381FA111FA8F21BFDE4E899DCE53001308F0CC1920C55033BF0F51BA",
+      "seconds": {
+        "game_to_engine_preload": 0.638925,
+        "engine_preload_to_cs": 1.663,
+        "cs_to_ce_done": 0.037,
+        "ce_done_to_compass": 6.002913,
+        "compass_to_skse_fcl": 0.250087,
+        "skse_fcl_to_post": 2.527,
+        "post_to_postpost": 1.392,
+        "postpost_to_d3d": 8.186,
+        "d3d_to_original_swap": 0.381,
+        "original_swap_to_proxy": 5.267,
+        "proxy_to_pbr": 0.673,
+        "pbr_to_init3d": 3.229,
+        "init3d_to_input": 0.259,
+        "game_to_input": 30.506,
+        "input_to_menu": 112.196,
+        "mo_to_menu": 158.616,
+        "mo_to_game": 15.914
+      },
+      "system": {
+        "pre_launch": {
+          "samples": 5,
+          "mean_busy": 15.3,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 15,
+          "mean_busy": 28.9,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 61,
+          "mean_busy": 33.7,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 78,
+          "mean_busy": 71.3,
+          "saturated": 20
+        }
+      },
+      "interior": {
+        "postpost_to_d3d": {
+          "from_ms": 214.4,
+          "to_ms": 184.4,
+          "wall_s": 7.787,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 7.172,
+          "kernel_s": 4.578,
+          "reads": 43941,
+          "read_mib": 132.17,
+          "top_continuous_thread_s": 6.578,
+          "main_s": 6.578
+        },
+        "d3d_to_proxy": {
+          "from_ms": 116.2,
+          "to_ms": 119.2,
+          "wall_s": 5.413,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 5.75,
+          "kernel_s": 2.156,
+          "reads": 428,
+          "read_mib": 77.72,
+          "top_continuous_thread_s": 5.094,
+          "main_s": 5.094
+        },
+        "proxy_to_input": {
+          "from_ms": 180.6,
+          "to_ms": 75.8,
+          "wall_s": 3.905,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 4.078,
+          "kernel_s": 1.0,
+          "reads": 6540,
+          "read_mib": 112.63,
+          "top_continuous_thread_s": 3.734,
+          "main_s": 3.734
+        }
+      },
+      "hud": {
+        "Started loading HUD patches": 0,
+        "After replacing:": 0,
+        "Finished loading HUD patches": 0,
+        "QuestItemList added to HUD elements": 0,
+        "Extensions initialization finished": 0,
+        "Obtained NND API": 1,
+        "Failed to obtain NND API": 0
+      },
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 39268,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        }
+      }
+    },
+    {
+      "label": "tested1",
+      "game": "2026-12-12T14:23:20.147389+09:00",
+      "config": {
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "usvfs_hash": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+        "kid": "E7526B84193E04CAB0B73735698311A36C0851C3726C7EF6CF57E2C6AA2065CE",
+        "crc": "absent",
+        "trace": "absent",
+        "compass_ini": "33B2CCE92AE3809175AAEA69F7345F310E4FB78E8F1808FD4A77D915778FFE74",
+        "skse_count": 347,
+        "skse_plugins": "95fc66824a5edf3486915bce483a0458623366a6e4533806a368f9f0fa40a766"
+      },
+      "compass": "76EBF2A101F58C85F14E6183AAF196F00F56DE551E25C607FE7F9AE2C6D22034",
+      "seconds": {
+        "game_to_engine_preload": 0.760611,
+        "engine_preload_to_cs": 2.208,
+        "cs_to_ce_done": 0.04,
+        "ce_done_to_compass": 0.00228,
+        "compass_to_skse_fcl": 0.29472,
+        "skse_fcl_to_post": 2.908,
+        "post_to_postpost": 1.463,
+        "postpost_to_d3d": 10.119,
+        "d3d_to_original_swap": 0.417,
+        "original_swap_to_proxy": 5.546,
+        "proxy_to_pbr": 0.8,
+        "pbr_to_init3d": 3.418,
+        "init3d_to_input": 0.303,
+        "game_to_input": 28.28,
+        "input_to_menu": 112.859,
+        "mo_to_menu": 206.481,
+        "mo_to_game": 65.343
+      },
+      "system": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 99.9,
+          "saturated": 10
+        },
+        "mo_to_game": {
+          "samples": 50,
+          "mean_busy": 99.1,
+          "saturated": 48
+        },
+        "game_to_data": {
+          "samples": 62,
+          "mean_busy": 55.6,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 79,
+          "mean_busy": 59.5,
+          "saturated": 2
+        }
+      },
+      "interior": {
+        "postpost_to_d3d": {
+          "from_ms": 662.8,
+          "to_ms": 170.9,
+          "wall_s": 9.285,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 9.422,
+          "kernel_s": 5.891,
+          "reads": 43933,
+          "read_mib": 132.17,
+          "top_continuous_thread_s": 8.641,
+          "main_s": 8.641
+        },
+        "d3d_to_proxy": {
+          "from_ms": 128.7,
+          "to_ms": 14.0,
+          "wall_s": 5.82,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 5.922,
+          "kernel_s": 2.031,
+          "reads": 1566,
+          "read_mib": 77.77,
+          "top_continuous_thread_s": 5.375,
+          "main_s": 5.375
+        },
+        "proxy_to_input": {
+          "from_ms": 288.8,
+          "to_ms": 263.7,
+          "wall_s": 3.969,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 4.297,
+          "kernel_s": 0.875,
+          "reads": 6485,
+          "read_mib": 112.39,
+          "top_continuous_thread_s": 3.891,
+          "main_s": 3.891
+        }
+      },
+      "hud": {
+        "Started loading HUD patches": 0,
+        "After replacing:": 0,
+        "Finished loading HUD patches": 0,
+        "QuestItemList added to HUD elements": 0,
+        "Extensions initialization finished": 0,
+        "Obtained NND API": 1,
+        "Failed to obtain NND API": 0
+      },
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 26848,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        }
+      }
+    },
+    {
+      "label": "tested2",
+      "game": "2026-12-12T14:26:44.1398496+09:00",
+      "config": {
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "usvfs_hash": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+        "kid": "E7526B84193E04CAB0B73735698311A36C0851C3726C7EF6CF57E2C6AA2065CE",
+        "crc": "absent",
+        "trace": "absent",
+        "compass_ini": "33B2CCE92AE3809175AAEA69F7345F310E4FB78E8F1808FD4A77D915778FFE74",
+        "skse_count": 347,
+        "skse_plugins": "95fc66824a5edf3486915bce483a0458623366a6e4533806a368f9f0fa40a766"
+      },
+      "compass": "76EBF2A101F58C85F14E6183AAF196F00F56DE551E25C607FE7F9AE2C6D22034",
+      "seconds": {
+        "game_to_engine_preload": 0.649151,
+        "engine_preload_to_cs": 1.709,
+        "cs_to_ce_done": 0.037,
+        "ce_done_to_compass": 0.001779,
+        "compass_to_skse_fcl": 0.233221,
+        "skse_fcl_to_post": 2.746,
+        "post_to_postpost": 1.392,
+        "postpost_to_d3d": 10.239,
+        "d3d_to_original_swap": 0.419,
+        "original_swap_to_proxy": 5.652,
+        "proxy_to_pbr": 0.752,
+        "pbr_to_init3d": 3.575,
+        "init3d_to_input": 0.258,
+        "game_to_input": 27.663,
+        "input_to_menu": 111.268,
+        "mo_to_menu": 157.049,
+        "mo_to_game": 18.118
+      },
+      "system": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 33.6,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 18,
+          "mean_busy": 45.7,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 60,
+          "mean_busy": 45.7,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 79,
+          "mean_busy": 61.1,
+          "saturated": 2
+        }
+      },
+      "interior": {
+        "postpost_to_d3d": {
+          "from_ms": 1761.3,
+          "to_ms": 226.0,
+          "wall_s": 8.252,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 8.625,
+          "kernel_s": 5.766,
+          "reads": 36513,
+          "read_mib": 112.63,
+          "top_continuous_thread_s": 7.953,
+          "main_s": 7.953
+        },
+        "d3d_to_proxy": {
+          "from_ms": 72.7,
+          "to_ms": 199.1,
+          "wall_s": 5.799,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 6.219,
+          "kernel_s": 2.422,
+          "reads": 1568,
+          "read_mib": 77.77,
+          "top_continuous_thread_s": 5.547,
+          "main_s": 5.547
+        },
+        "proxy_to_input": {
+          "from_ms": 109.6,
+          "to_ms": 207.0,
+          "wall_s": 4.268,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 4.469,
+          "kernel_s": 1.109,
+          "reads": 6485,
+          "read_mib": 112.39,
+          "top_continuous_thread_s": 4.125,
+          "main_s": 4.125
+        }
+      },
+      "hud": {
+        "Started loading HUD patches": 1,
+        "After replacing:": 1,
+        "Finished loading HUD patches": 1,
+        "QuestItemList added to HUD elements": 1,
+        "Extensions initialization finished": 1,
+        "Obtained NND API": 1,
+        "Failed to obtain NND API": 0,
+        "snapshot": {
+          "compass": "Compass",
+          "quest_list": "QuestItemList",
+          "visible": true,
+          "xscale": 100,
+          "members_read": [
+            "SetUnits",
+            "SetMarkers",
+            "AddToHudElements"
+          ]
+        }
+      },
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 12864,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        },
+        "save": {
+          "save": "TN_autotest_base",
+          "playerLoaded": true,
+          "pid": 12864,
+          "frame": 8904,
+          "messageBoxOpen": false
+        }
+      }
+    },
+    {
+      "label": "original2",
+      "game": "2026-12-12T14:30:45.6785253+09:00",
+      "config": {
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "usvfs_hash": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+        "kid": "E7526B84193E04CAB0B73735698311A36C0851C3726C7EF6CF57E2C6AA2065CE",
+        "crc": "absent",
+        "trace": "absent",
+        "compass_ini": "33B2CCE92AE3809175AAEA69F7345F310E4FB78E8F1808FD4A77D915778FFE74",
+        "skse_count": 347,
+        "skse_plugins": "95fc66824a5edf3486915bce483a0458623366a6e4533806a368f9f0fa40a766"
+      },
+      "compass": "4449723B381FA111FA8F21BFDE4E899DCE53001308F0CC1920C55033BF0F51BA",
+      "seconds": {
+        "game_to_engine_preload": 0.668475,
+        "engine_preload_to_cs": 2.06,
+        "cs_to_ce_done": 0.045,
+        "ce_done_to_compass": 6.003075,
+        "compass_to_skse_fcl": 0.328925,
+        "skse_fcl_to_post": 3.333,
+        "post_to_postpost": 1.696,
+        "postpost_to_d3d": 13.603,
+        "d3d_to_original_swap": 0.5,
+        "original_swap_to_proxy": 11.721,
+        "proxy_to_pbr": 1.485,
+        "pbr_to_init3d": 2.904,
+        "init3d_to_input": 0.253,
+        "game_to_input": 44.6,
+        "input_to_menu": 163.81,
+        "mo_to_menu": 225.253,
+        "mo_to_game": 16.843
+      },
+      "system": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 50.0,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 17,
+          "mean_busy": 55.5,
+          "saturated": 1
+        },
+        "game_to_data": {
+          "samples": 72,
+          "mean_busy": 76.3,
+          "saturated": 36
+        },
+        "data_to_menu": {
+          "samples": 105,
+          "mean_busy": 100.0,
+          "saturated": 105
+        }
+      },
+      "interior": {
+        "postpost_to_d3d": {
+          "from_ms": 4015.3,
+          "to_ms": 97.1,
+          "wall_s": 9.491,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 9.859,
+          "kernel_s": 6.547,
+          "reads": 19588,
+          "read_mib": 108.25,
+          "top_continuous_thread_s": 9.484,
+          "main_s": 9.484
+        },
+        "d3d_to_proxy": {
+          "from_ms": 1046.5,
+          "to_ms": 55.1,
+          "wall_s": 11.119,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 7.766,
+          "kernel_s": 3.328,
+          "reads": 392,
+          "read_mib": 77.66,
+          "top_continuous_thread_s": 6.547,
+          "main_s": 6.547
+        },
+        "proxy_to_input": {
+          "from_ms": 341.7,
+          "to_ms": 198.6,
+          "wall_s": 4.102,
+          "boundary_offsets_s": [
+            0.0,
+            0.0
+          ],
+          "cpu_s": 3.875,
+          "kernel_s": 1.078,
+          "reads": 6485,
+          "read_mib": 112.39,
+          "top_continuous_thread_s": 3.5,
+          "main_s": 3.5
+        }
+      },
+      "hud": {
+        "Started loading HUD patches": 1,
+        "After replacing:": 1,
+        "Finished loading HUD patches": 1,
+        "QuestItemList added to HUD elements": 1,
+        "Extensions initialization finished": 1,
+        "Obtained NND API": 1,
+        "Failed to obtain NND API": 0,
+        "snapshot": {
+          "compass": "Compass",
+          "quest_list": "QuestItemList",
+          "visible": true,
+          "xscale": 100,
+          "members_read": [
+            "SetUnits",
+            "SetMarkers",
+            "AddToHudElements"
+          ]
+        }
+      },
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 59996,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        },
+        "save": {
+          "save": "TN_autotest_base",
+          "playerLoaded": true,
+          "pid": 59996,
+          "frame": 14115,
+          "messageBoxOpen": false
+        }
+      }
+    }
+  ]
+}

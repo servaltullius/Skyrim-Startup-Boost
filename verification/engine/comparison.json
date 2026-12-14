@@ -1,0 +1,629 @@
+{
+  "profile": "TKL - MUNG ADDON - SPS Test",
+  "usvfs": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+  "package": {
+    "FasterSaveAndStartupLoading.ini": "872870A2C2FAAC9A0184DDF24228BA031B7ECA0C4CDA2D6605FE669227ECB160",
+    "FasterSaveAndStartupLoading.dll": "57C0390ACAB4AC67811DD9E4678C4B25AEB66912BDCE56479FFF57EB69BCB767"
+  },
+  "comparison": {
+    "mo_to_game": {
+      "original_s": 15.6715,
+      "trial_s": 15.015,
+      "saved_s": 0.6565,
+      "saved_percent": 4.19,
+      "paired_savings_s": [
+        0.744,
+        0.569
+      ]
+    },
+    "game_to_input": {
+      "original_s": 29.329,
+      "trial_s": 29.2805,
+      "saved_s": 0.0485,
+      "saved_percent": 0.17,
+      "paired_savings_s": [
+        2.188,
+        -2.091
+      ]
+    },
+    "input_to_data": {
+      "original_s": 28.431,
+      "trial_s": 20.6885,
+      "saved_s": 7.7425,
+      "saved_percent": 27.23,
+      "paired_savings_s": [
+        8.47,
+        7.015
+      ]
+    },
+    "game_to_data": {
+      "original_s": 57.76,
+      "trial_s": 49.969,
+      "saved_s": 7.791,
+      "saved_percent": 13.49,
+      "paired_savings_s": [
+        10.658,
+        4.924
+      ]
+    },
+    "data_to_menu": {
+      "original_s": 65.5385,
+      "trial_s": 62.6705,
+      "saved_s": 2.868,
+      "saved_percent": 4.38,
+      "paired_savings_s": [
+        2.931,
+        2.805
+      ]
+    },
+    "game_to_menu": {
+      "original_s": 123.2985,
+      "trial_s": 112.6395,
+      "saved_s": 10.659,
+      "saved_percent": 8.64,
+      "paired_savings_s": [
+        13.589,
+        7.729
+      ]
+    },
+    "mo_to_menu": {
+      "original_s": 138.9705,
+      "trial_s": 127.6545,
+      "saved_s": 11.316,
+      "saved_percent": 8.14,
+      "paired_savings_s": [
+        14.334,
+        8.298
+      ]
+    },
+    "source_lists_engine": {
+      "original_s": 1.875,
+      "trial_s": 0.335,
+      "saved_s": 1.54,
+      "saved_percent": 82.13,
+      "paired_savings_s": [
+        1.53,
+        1.55
+      ]
+    },
+    "large_refs_engine": {
+      "original_s": 0.84,
+      "trial_s": 0.04,
+      "saved_s": 0.8,
+      "saved_percent": 95.24,
+      "paired_savings_s": [
+        0.82,
+        0.78
+      ]
+    },
+    "source_lists_total": {
+      "original_s": 1.97,
+      "trial_s": 0.425,
+      "saved_s": 1.545,
+      "saved_percent": 78.43,
+      "paired_savings_s": [
+        1.53,
+        1.56
+      ]
+    },
+    "large_refs_total": {
+      "original_s": 2.04,
+      "trial_s": 1.17,
+      "saved_s": 0.87,
+      "saved_percent": 42.65,
+      "paired_savings_s": [
+        0.91,
+        0.83
+      ]
+    }
+  },
+  "runs": [
+    {
+      "label": "A1",
+      "variant": "A",
+      "seconds": {
+        "mo_to_game": 16.262,
+        "game_to_input": 30.317,
+        "input_to_data": 28.797,
+        "game_to_data": 59.114,
+        "data_to_menu": 65.709,
+        "game_to_menu": 124.823,
+        "mo_to_menu": 141.086,
+        "menu_to_loading_closed": 0.02,
+        "kid_lookup": 2.555,
+        "kid_distribution": 21.481,
+        "sky_total": 10.030664,
+        "sky_spell_in_total": 7.696274,
+        "oar_reported_sum": 11.701,
+        "pg_main_wait": 0.651,
+        "mo_before_root": 7.346,
+        "root_build": 2.16,
+        "mappings_to_game": 6.743,
+        "source_lists_engine": 1.87,
+        "source_lists_total": 1.96,
+        "large_refs_engine": 0.86,
+        "large_refs_total": 2.07
+      },
+      "common": {
+        "skse_count": 347,
+        "skse_order_sha": "4d99d07cd332bf0913d0439b082c8ea055520ebf336452afc458214a37ce463d",
+        "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+        "kid_rows": 5786,
+        "kid_ini": 356,
+        "load_accel_calls": {
+          "source_lists": 1432963,
+          "large_refs": 153343
+        }
+      },
+      "loaded": 347,
+      "fssal": null,
+      "load_accel": {
+        "source_lists": {
+          "calls": 1432963,
+          "mismatches": 0,
+          "total_s": 1.96,
+          "engine_s": 1.87
+        },
+        "large_refs": {
+          "calls": 153343,
+          "mismatches": 0,
+          "total_s": 2.07,
+          "engine_s": 0.86
+        }
+      },
+      "kid": {
+        "sha256": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+        "order": {
+          "order_sha256": "7b32907b87fa8e9542c19883ac868a3d1008a51110595aad745883aec27b9396",
+          "ordinal": {
+            "HighHeel": 1490,
+            "OCF_FeetTypeHeels_Boots": 1489
+          },
+          "totals": {
+            "OCF_FeetTypeHeels_Boots": "83/24607",
+            "HighHeel": "503/24607"
+          }
+        },
+        "removed_vs_first": [],
+        "added_vs_first": [],
+        "previous_matches": [
+          "stock1"
+        ]
+      },
+      "timestamps": {
+        "mo": "2026-12-12T19:39:57.410092+09:00",
+        "game": "2026-12-12T19:40:13.672524+09:00",
+        "skse_fcl": "2026-12-12T19:40:22.229000+09:00",
+        "input": "2026-12-12T19:40:43.990000+09:00",
+        "data": "2026-12-12T19:41:12.787000+09:00",
+        "kid_begin": "2026-12-12T19:41:35.553000+09:00",
+        "kid_end": "2026-12-12T19:41:59.590000+09:00",
+        "sky_end": "2026-12-12T19:42:14.857000+09:00",
+        "menu": "2026-12-12T19:42:18.496000+09:00",
+        "loading_closed": "2026-12-12T19:42:18.516000+09:00"
+      },
+      "devbench": {
+        "input_ready": true,
+        "main": true,
+        "message_box": false,
+        "frame": 5630
+      },
+      "system_cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 24.9,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 16,
+          "mean_busy": 44.5,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 60,
+          "mean_busy": 36.6,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 65,
+          "mean_busy": 33.6,
+          "saturated": 0
+        }
+      }
+    },
+    {
+      "label": "B1",
+      "variant": "B",
+      "seconds": {
+        "mo_to_game": 15.518,
+        "game_to_input": 28.129,
+        "input_to_data": 20.327,
+        "game_to_data": 48.456,
+        "data_to_menu": 62.778,
+        "game_to_menu": 111.234,
+        "mo_to_menu": 126.752,
+        "menu_to_loading_closed": 0.02,
+        "kid_lookup": 2.564,
+        "kid_distribution": 20.828,
+        "sky_total": 9.949784,
+        "sky_spell_in_total": 7.668399,
+        "oar_reported_sum": 11.397,
+        "pg_main_wait": 0.6,
+        "mo_before_root": 7.325,
+        "root_build": 1.843,
+        "mappings_to_game": 6.336,
+        "source_lists_engine": 0.34,
+        "source_lists_total": 0.43,
+        "large_refs_engine": 0.04,
+        "large_refs_total": 1.16
+      },
+      "common": {
+        "skse_count": 347,
+        "skse_order_sha": "4d99d07cd332bf0913d0439b082c8ea055520ebf336452afc458214a37ce463d",
+        "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+        "kid_rows": 5786,
+        "kid_ini": 356,
+        "load_accel_calls": {
+          "source_lists": 1432963,
+          "large_refs": 153343
+        }
+      },
+      "loaded": 348,
+      "fssal": {
+        "summaries": {
+          "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 0.919 s (budget 2048 MiB)",
+          "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+          "DynamicCastCache": "on, hits ~11403264, misses 996172 (hitRate 91.97%), extVtBypass 4, checks 11239, MISMATCHES 0",
+          "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+          "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+          "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240414, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+          "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+          "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+          "BSStringPoolFast": "on, CI 4552864 (hits 3173759, misses 1379105, fb 0), CS 68121 (hits 38146, misses 29975, fb 0), seeded 65536 buckets (2754 entries), releases 129368, missWalks 1, indexed 1310726/1420736 (128.0 MiB), checks 1649, MISMATCHES 0"
+        },
+        "checks": 19170,
+        "mismatches": 0,
+        "mapped": 4290,
+        "dynamic_cast_hit_rate": 91.97,
+        "prefetch_mib": 1108.16,
+        "string_lookups": 4620985
+      },
+      "load_accel": {
+        "source_lists": {
+          "calls": 1432963,
+          "mismatches": 0,
+          "total_s": 0.43,
+          "engine_s": 0.34
+        },
+        "large_refs": {
+          "calls": 153343,
+          "mismatches": 0,
+          "total_s": 1.16,
+          "engine_s": 0.04
+        }
+      },
+      "kid": {
+        "sha256": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+        "order": {
+          "order_sha256": "f136c67c7f5d3b77d9262d71031c7be790bd52174a9d55562831dd844d871f1b",
+          "ordinal": {
+            "HighHeel": 1403,
+            "OCF_FeetTypeHeels_Boots": 1402
+          },
+          "totals": {
+            "OCF_FeetTypeHeels_Boots": "83/24607",
+            "HighHeel": "503/24607"
+          }
+        },
+        "removed_vs_first": [],
+        "added_vs_first": [],
+        "previous_matches": [
+          "stock1"
+        ]
+      },
+      "timestamps": {
+        "mo": "2026-12-12T19:42:52.927543+09:00",
+        "game": "2026-12-12T19:43:08.446020+09:00",
+        "skse_fcl": "2026-12-12T19:43:16.737000+09:00",
+        "input": "2026-12-12T19:43:36.575000+09:00",
+        "data": "2026-12-12T19:43:56.902000+09:00",
+        "kid_begin": "2026-12-12T19:44:18.049000+09:00",
+        "kid_end": "2026-12-12T19:44:41.442000+09:00",
+        "sky_end": "2026-12-12T19:44:56.178000+09:00",
+        "menu": "2026-12-12T19:44:59.680000+09:00",
+        "loading_closed": "2026-12-12T19:44:59.700000+09:00"
+      },
+      "devbench": {
+        "input_ready": true,
+        "main": true,
+        "message_box": false,
+        "frame": 4950
+      },
+      "system_cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 17.8,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 15,
+          "mean_busy": 29.3,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 49,
+          "mean_busy": 24.5,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 62,
+          "mean_busy": 32.1,
+          "saturated": 0
+        }
+      }
+    },
+    {
+      "label": "B2",
+      "variant": "B",
+      "seconds": {
+        "mo_to_game": 14.512,
+        "game_to_input": 30.432,
+        "input_to_data": 21.05,
+        "game_to_data": 51.482,
+        "data_to_menu": 62.563,
+        "game_to_menu": 114.045,
+        "mo_to_menu": 128.557,
+        "menu_to_loading_closed": 0.02,
+        "kid_lookup": 2.583,
+        "kid_distribution": 20.869,
+        "sky_total": 9.85491,
+        "sky_spell_in_total": 7.602438,
+        "oar_reported_sum": 11.341,
+        "pg_main_wait": 0.601,
+        "mo_before_root": 7.41,
+        "root_build": 1.579,
+        "mappings_to_game": 5.51,
+        "source_lists_engine": 0.33,
+        "source_lists_total": 0.42,
+        "large_refs_engine": 0.04,
+        "large_refs_total": 1.18
+      },
+      "common": {
+        "skse_count": 347,
+        "skse_order_sha": "4d99d07cd332bf0913d0439b082c8ea055520ebf336452afc458214a37ce463d",
+        "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+        "kid_rows": 5786,
+        "kid_ini": 356,
+        "load_accel_calls": {
+          "source_lists": 1432963,
+          "large_refs": 153343
+        }
+      },
+      "loaded": 348,
+      "fssal": {
+        "summaries": {
+          "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 1.041 s (budget 2048 MiB)",
+          "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+          "DynamicCastCache": "on, hits ~11403264, misses 996172 (hitRate 91.97%), extVtBypass 4, checks 11239, MISMATCHES 0",
+          "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+          "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+          "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240199, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+          "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+          "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+          "BSStringPoolFast": "on, CI 4553341 (hits 3174234, misses 1379107, fb 0), CS 68121 (hits 38149, misses 29972, fb 0), seeded 65536 buckets (2754 entries), releases 129237, missWalks 1, indexed 1310856/1420866 (128.0 MiB), checks 1649, MISMATCHES 0"
+        },
+        "checks": 19170,
+        "mismatches": 0,
+        "mapped": 4290,
+        "dynamic_cast_hit_rate": 91.97,
+        "prefetch_mib": 1108.16,
+        "string_lookups": 4621462
+      },
+      "load_accel": {
+        "source_lists": {
+          "calls": 1432963,
+          "mismatches": 0,
+          "total_s": 0.42,
+          "engine_s": 0.33
+        },
+        "large_refs": {
+          "calls": 153343,
+          "mismatches": 0,
+          "total_s": 1.18,
+          "engine_s": 0.04
+        }
+      },
+      "kid": {
+        "sha256": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba",
+        "order": {
+          "order_sha256": "946ad45946485fc0e3fe204f3f4351fcc5242dcd5aff695e25f4d7819bb01119",
+          "ordinal": {
+            "HighHeel": 1483,
+            "OCF_FeetTypeHeels_Boots": 1484
+          },
+          "totals": {
+            "HighHeel": "499/24607",
+            "OCF_FeetTypeHeels_Boots": "83/24607"
+          }
+        },
+        "removed_vs_first": [
+          [
+            "Armor",
+            "HighHeel",
+            "503/24607"
+          ]
+        ],
+        "added_vs_first": [
+          [
+            "Armor",
+            "HighHeel",
+            "499/24607"
+          ]
+        ],
+        "previous_matches": [
+          "stock2"
+        ]
+      },
+      "timestamps": {
+        "mo": "2026-12-12T19:45:28.637291+09:00",
+        "game": "2026-12-12T19:45:43.149497+09:00",
+        "skse_fcl": "2026-12-12T19:45:51.721000+09:00",
+        "input": "2026-12-12T19:46:13.581000+09:00",
+        "data": "2026-12-12T19:46:34.631000+09:00",
+        "kid_begin": "2026-12-12T19:46:55.625000+09:00",
+        "kid_end": "2026-12-12T19:47:19.078000+09:00",
+        "sky_end": "2026-12-12T19:47:33.740000+09:00",
+        "menu": "2026-12-12T19:47:37.194000+09:00",
+        "loading_closed": "2026-12-12T19:47:37.214000+09:00"
+      },
+      "devbench": {
+        "input_ready": true,
+        "main": true,
+        "message_box": false,
+        "frame": 4985
+      },
+      "system_cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 11.6,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 15,
+          "mean_busy": 27.1,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 51,
+          "mean_busy": 32.5,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 63,
+          "mean_busy": 30.3,
+          "saturated": 0
+        }
+      }
+    },
+    {
+      "label": "A2",
+      "variant": "A",
+      "seconds": {
+        "mo_to_game": 15.081,
+        "game_to_input": 28.341,
+        "input_to_data": 28.065,
+        "game_to_data": 56.406,
+        "data_to_menu": 65.368,
+        "game_to_menu": 121.774,
+        "mo_to_menu": 136.855,
+        "menu_to_loading_closed": 0.021,
+        "kid_lookup": 2.532,
+        "kid_distribution": 21.702,
+        "sky_total": 10.09849,
+        "sky_spell_in_total": 7.666215,
+        "oar_reported_sum": 11.445,
+        "pg_main_wait": 0.601,
+        "mo_before_root": 7.532,
+        "root_build": 1.564,
+        "mappings_to_game": 5.97,
+        "source_lists_engine": 1.88,
+        "source_lists_total": 1.98,
+        "large_refs_engine": 0.82,
+        "large_refs_total": 2.01
+      },
+      "common": {
+        "skse_count": 347,
+        "skse_order_sha": "4d99d07cd332bf0913d0439b082c8ea055520ebf336452afc458214a37ce463d",
+        "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+        "kid_rows": 5786,
+        "kid_ini": 356,
+        "load_accel_calls": {
+          "source_lists": 1432963,
+          "large_refs": 153343
+        }
+      },
+      "loaded": 347,
+      "fssal": null,
+      "load_accel": {
+        "source_lists": {
+          "calls": 1432963,
+          "mismatches": 0,
+          "total_s": 1.98,
+          "engine_s": 1.88
+        },
+        "large_refs": {
+          "calls": 153343,
+          "mismatches": 0,
+          "total_s": 2.01,
+          "engine_s": 0.82
+        }
+      },
+      "kid": {
+        "sha256": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+        "order": {
+          "order_sha256": "f0c262c3556e538c31819dcd2efa2f04292e4dfe1ae3c824412b0154b121cd71",
+          "ordinal": {
+            "HighHeel": 1492,
+            "OCF_FeetTypeHeels_Boots": 1491
+          },
+          "totals": {
+            "OCF_FeetTypeHeels_Boots": "83/24607",
+            "HighHeel": "503/24607"
+          }
+        },
+        "removed_vs_first": [],
+        "added_vs_first": [],
+        "previous_matches": [
+          "stock1"
+        ]
+      },
+      "timestamps": {
+        "mo": "2026-12-12T19:49:12.473288+09:00",
+        "game": "2026-12-12T19:49:27.554029+09:00",
+        "skse_fcl": "2026-12-12T19:49:36.064000+09:00",
+        "input": "2026-12-12T19:49:55.895000+09:00",
+        "data": "2026-12-12T19:50:23.960000+09:00",
+        "kid_begin": "2026-12-12T19:50:46.453000+09:00",
+        "kid_end": "2026-12-12T19:51:10.688000+09:00",
+        "sky_end": "2026-12-12T19:51:25.653000+09:00",
+        "menu": "2026-12-12T19:51:29.328000+09:00",
+        "loading_closed": "2026-12-12T19:51:29.349000+09:00"
+      },
+      "devbench": {
+        "input_ready": true,
+        "main": true,
+        "message_box": false,
+        "frame": 5662
+      },
+      "system_cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 17.6,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 15,
+          "mean_busy": 31.9,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 57,
+          "mean_busy": 25.0,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 65,
+          "mean_busy": 36.3,
+          "saturated": 0
+        }
+      }
+    }
+  ],
+  "restoration": {
+    "controls": 14,
+    "files_absent": 3,
+    "root_builder_clear": true,
+    "lease_released": true,
+    "checked": "2026-12-12T19:52:26.2441028+09:00"
+  }
+}

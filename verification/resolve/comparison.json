@@ -1,0 +1,2577 @@
+{
+  "runs": [
+    {
+      "label": "B1",
+      "variant": "B",
+      "seconds": {
+        "mo_to_game": 5.264,
+        "game_to_input": 16.774,
+        "input_to_data": 18.141,
+        "game_to_data": 34.915,
+        "data_to_menu": 34.063,
+        "game_to_menu": 68.978,
+        "mo_to_menu": 74.242,
+        "menu_to_loading_closed": 0.02,
+        "kid_lookup": 2.295,
+        "kid_distribution": 0.899,
+        "sky_total": 9.906338,
+        "sky_spell_in_total": 7.654014,
+        "oar_reported_sum": 4.043,
+        "pg_main_wait": 0.452,
+        "mo_before_root": 4.122,
+        "root_build": 0.542,
+        "mappings_to_game": 0.585,
+        "game_to_skse_fcl": 2.30439,
+        "skse_fcl_to_postpost": 2.825,
+        "postpost_to_d3d": 5.438,
+        "d3d_to_pbr": 3.536,
+        "pbr_to_init3d": 2.446,
+        "init3d_to_input": 0.225,
+        "d3d_to_input": 6.207,
+        "postpost_to_input": 11.645,
+        "postpost_to_data": 29.786,
+        "mo_to_loading_closed": 74.26226,
+        "source_lists_engine": 0.34,
+        "large_refs_engine": 0.04,
+        "mo_to_ready": 74.26226
+      },
+      "timestamps": {
+        "mo": "2026-12-12T21:18:38.836743+09:00",
+        "game": "2026-12-12T21:18:44.100613+09:00",
+        "skse_fcl": "2026-12-12T21:18:46.405000+09:00",
+        "input": "2026-12-12T21:19:00.875000+09:00",
+        "data": "2026-12-12T21:19:19.016000+09:00",
+        "kid_begin": "2026-12-12T21:19:32.065000+09:00",
+        "kid_end": "2026-12-12T21:19:35.260000+09:00",
+        "sky_end": "2026-12-12T21:19:49.587000+09:00",
+        "menu": "2026-12-12T21:19:53.079000+09:00",
+        "loading_closed": "2026-12-12T21:19:53.099000+09:00"
+      },
+      "common": {
+        "skse_count": 352,
+        "skse_order_sha": "fa02021410f4aea673b28fba9081c4c801cd3508872f6f746b74769a9ba0b589",
+        "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+        "kid_rows": 5786,
+        "kid_ini": 356,
+        "load_accel_calls": {
+          "source_lists": 1432963,
+          "large_refs": 153343
+        }
+      },
+      "loaded": 354,
+      "usvfs": "0.5.7.2",
+      "modules": {
+        "AsyncShaderStartup": {
+          "pixel": {
+            "queued": 14733,
+            "compiled": 14733,
+            "failed": 0,
+            "syncFallback": 0,
+            "backpressure": 0,
+            "setShaderWaits": 0,
+            "syncQi": 0,
+            "drain_s": 0.005
+          },
+          "driver": {
+            "creates": 24,
+            "reused": 23,
+            "fallback": 0,
+            "loads": 22,
+            "hits": 21,
+            "real": 1,
+            "destroys": 17,
+            "deferred": 17,
+            "mutations": 0,
+            "openRefs": 7,
+            "real_s": 0.117
+          }
+        },
+        "FasterSaveAndStartupLoading": {
+          "summaries": {
+            "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 1.067 s (budget 2048 MiB)",
+            "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+            "DynamicCastCache": "on, hits ~11403264, misses 996172 (hitRate 91.97%), extVtBypass 4, checks 11239, MISMATCHES 0",
+            "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+            "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+            "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 239942, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+            "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+            "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+            "BSStringPoolFast": "on, CI 4550013 (hits 3170924, misses 1379089, fb 0), CS 68121 (hits 38148, misses 29973, fb 0), seeded 65536 buckets (2754 entries), releases 129348, missWalks 1, indexed 1310728/1420738 (128.0 MiB), checks 1648, MISMATCHES 0"
+          },
+          "checks": 19169,
+          "mismatches": 0,
+          "mapped": 4290,
+          "dynamic_cast_hit_rate": 91.97,
+          "prefetch_mib": 1108.16,
+          "string_lookups": 4618134
+        }
+      },
+      "load_accel": {
+        "source_lists": {
+          "calls": 1432963,
+          "mismatches": 0,
+          "total_s": 0.44,
+          "engine_s": 0.34
+        },
+        "large_refs": {
+          "calls": 153343,
+          "mismatches": 0,
+          "total_s": 0.37,
+          "engine_s": 0.04
+        }
+      },
+      "kid": {
+        "sha256": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+        "order": {
+          "order_sha256": "fd4dfa20fc720b7861921487ee5304c1c167f3095963265098bf7c1a7505b3b2",
+          "ordinal": {
+            "HighHeel": 1491,
+            "OCF_FeetTypeHeels_Boots": 1490
+          },
+          "totals": {
+            "OCF_FeetTypeHeels_Boots": "83/24607",
+            "HighHeel": "503/24607"
+          }
+        },
+        "counts_previously_observed": true
+      },
+      "system_cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 10.6,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 5,
+          "mean_busy": 24.5,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 35,
+          "mean_busy": 30.8,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 34,
+          "mean_busy": 32.9,
+          "saturated": 0
+        }
+      },
+      "menu": {
+        "controls": true,
+        "main": true,
+        "message_box": false,
+        "frame": 3221,
+        "poll": "2026-12-12T21:19:05.604000+09:00"
+      },
+      "order": {
+        "existing": 347,
+        "added": [
+          "AsyncShaderStartup.dll",
+          "FasterSaveAndStartupLoading.dll",
+          "SkyrimChildWalk.dll",
+          "SkyrimLoadTrace.dll",
+          "SkyrimSpellAudit.dll",
+          "SkyrimStartupForms.dll",
+          "SkyrimStartupShaders.dll"
+        ],
+        "changed_version_labels": []
+      },
+      "ini": {
+        "skipped": 26295,
+        "calls": 38916,
+        "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+        "scan_missing": true
+      },
+      "shader_cache": {
+        "calls": 116,
+        "bypass": 0,
+        "hits": 34,
+        "compiled": 82,
+        "added": 82,
+        "failed": 0,
+        "compared": 0,
+        "different": 0,
+        "deps_changed": 0,
+        "total_us": 2368106,
+        "compile_us": 2128212,
+        "entries": 0,
+        "signature": "CBBEF6E63E030A300E7648E971203910FAE7E5D5128D0B74FF76AFDA6BAF5AF7"
+      },
+      "animations": {
+        "DefaultMale": {
+          "original": 17720,
+          "registered": 28513,
+          "replacements": 21496,
+          "queue": 22521,
+          "submods": 3150,
+          "fingerprint": 13854413934643184164,
+          "lookups": 10793,
+          "visits": 3150,
+          "batches": 1,
+          "duplicates": 11728
+        },
+        "DefaultFemale": {
+          "original": 17720,
+          "registered": 29016,
+          "replacements": 22064,
+          "queue": 23436,
+          "submods": 3324,
+          "fingerprint": 6599194023337517346,
+          "lookups": 11296,
+          "visits": 6462,
+          "batches": 2,
+          "duplicates": 12140
+        }
+      },
+      "paths": {
+        "directories": 8012,
+        "files": 105883,
+        "roots": 26,
+        "elapsed_ms": 2260,
+        "wait_ms": 0,
+        "fingerprint": 10184749577879901993
+      },
+      "groups": 18,
+      "copy": {
+        "staged": 62,
+        "bytes": 158762546,
+        "screenshots": 0,
+        "in_stock_game": 0
+      },
+      "children": {
+        "calls": 82959,
+        "player": 44371,
+        "zero": 0,
+        "checks": 44370,
+        "present": 0,
+        "added": 44371,
+        "direct": 44115,
+        "mismatches": 0,
+        "foreign": 0,
+        "disabled": 0,
+        "engine_ns": 66400,
+        "search_ns": 460971700,
+        "player_ns": 471004900,
+        "total_ns": 481238200,
+        "length": 44371,
+        "tid": 43856
+      },
+      "large": {
+        "counts": {
+          "file_calls": 1432963,
+          "entries": 40096,
+          "file_checks": 25795,
+          "refs": 153343,
+          "skipped": 149085,
+          "engine_walks": 4258,
+          "checks": 6361,
+          "worlds": 107,
+          "lists": 30841,
+          "empty": 52780,
+          "distinct": 205968,
+          "rnam": 22436,
+          "before_appends": 241924
+        },
+        "observed": {
+          "appends": 281284,
+          "listed": 523208,
+          "ordered_digest": "1A9C14D5431D99C3"
+        },
+        "same_input": null,
+        "timings": {
+          "file_lists": 0.44,
+          "file_engine": 0.34,
+          "file_index": 0.09,
+          "refs": 0.37,
+          "ref_engine": 0.04,
+          "ref_set": 0.03,
+          "checks": 0.3
+        }
+      },
+      "vfs_checks": {
+        "poll": {
+          "yields": 654,
+          "prescan_hits": 4407,
+          "prescan_misses": 2,
+          "bg_ms": 903
+        },
+        "meta": {
+          "skipped": 8802,
+          "real": 6,
+          "checks": 4,
+          "mismatch": 0,
+          "no_tweaks": 4840
+        },
+        "dir": {
+          "hits": 4407,
+          "misses": 2,
+          "checks": 38,
+          "mismatch": 0
+        }
+      },
+      "resolver": {
+        "mode": "audit",
+        "calls": 75344,
+        "learned": 3,
+        "reuse": 75341,
+        "checked": 75341,
+        "fast": 0,
+        "fallback": 3,
+        "stale": 0,
+        "mismatch": 0,
+        "failed": 0,
+        "foreign": 0,
+        "disabled": 0,
+        "tid": 43856,
+        "ns": 8775318200
+      },
+      "spells": {
+        "total": 10539,
+        "flags": 0,
+        "keywords": 0,
+        "effects": 240,
+        "absorption_effect_changes": 0,
+        "other_changed_spells": 0,
+        "nsv_variant_slots": {
+          "NSV_Aimed_CC_AbsorbBase": 6,
+          "NSV_Aimed_CC_DamageBase": 38,
+          "NSV_Aimed_FF_AbsorbBase": 6,
+          "NSV_Aimed_FF_DamageBase": 165,
+          "NSV_Self_CC_DamageBase": 7,
+          "NSV_Self_FF_AbsorbBase": 2,
+          "NSV_Self_FF_DamageBase": 16
+        }
+      }
+    },
+    {
+      "label": "B2",
+      "variant": "B",
+      "seconds": {
+        "mo_to_game": 5.25,
+        "game_to_input": 14.55,
+        "input_to_data": 17.592,
+        "game_to_data": 32.142,
+        "data_to_menu": 34.308,
+        "game_to_menu": 66.45,
+        "mo_to_menu": 71.701,
+        "menu_to_loading_closed": 0.02,
+        "kid_lookup": 2.386,
+        "kid_distribution": 0.885,
+        "sky_total": 10.230713,
+        "sky_spell_in_total": 7.924298,
+        "oar_reported_sum": 4.051,
+        "pg_main_wait": 0.454,
+        "mo_before_root": 4.109,
+        "root_build": 0.544,
+        "mappings_to_game": 0.585,
+        "game_to_skse_fcl": 2.24944,
+        "skse_fcl_to_postpost": 2.875,
+        "postpost_to_d3d": 5.467,
+        "d3d_to_pbr": 3.417,
+        "pbr_to_init3d": 0.362,
+        "init3d_to_input": 0.18,
+        "d3d_to_input": 3.959,
+        "postpost_to_input": 9.426,
+        "postpost_to_data": 27.018,
+        "mo_to_loading_closed": 71.72086,
+        "source_lists_engine": 0.34,
+        "large_refs_engine": 0.05,
+        "mo_to_ready": 71.72086
+      },
+      "timestamps": {
+        "mo": "2026-12-12T21:20:19.331144+09:00",
+        "game": "2026-12-12T21:20:24.581558+09:00",
+        "skse_fcl": "2026-12-12T21:20:26.831000+09:00",
+        "input": "2026-12-12T21:20:39.132000+09:00",
+        "data": "2026-12-12T21:20:56.724000+09:00",
+        "kid_begin": "2026-12-12T21:21:09.743000+09:00",
+        "kid_end": "2026-12-12T21:21:13.015000+09:00",
+        "sky_end": "2026-12-12T21:21:27.555000+09:00",
+        "menu": "2026-12-12T21:21:31.032000+09:00",
+        "loading_closed": "2026-12-12T21:21:31.052000+09:00"
+      },
+      "common": {
+        "skse_count": 352,
+        "skse_order_sha": "fa02021410f4aea673b28fba9081c4c801cd3508872f6f746b74769a9ba0b589",
+        "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+        "kid_rows": 5786,
+        "kid_ini": 356,
+        "load_accel_calls": {
+          "source_lists": 1432963,
+          "large_refs": 153343
+        }
+      },
+      "loaded": 354,
+      "usvfs": "0.5.7.2",
+      "modules": {
+        "AsyncShaderStartup": {
+          "pixel": {
+            "queued": 14733,
+            "compiled": 14733,
+            "failed": 0,
+            "syncFallback": 0,
+            "backpressure": 0,
+            "setShaderWaits": 0,
+            "syncQi": 0,
+            "drain_s": 0.005
+          },
+          "driver": {
+            "creates": 24,
+            "reused": 23,
+            "fallback": 0,
+            "loads": 22,
+            "hits": 21,
+            "real": 1,
+            "destroys": 17,
+            "deferred": 17,
+            "mutations": 0,
+            "openRefs": 7,
+            "real_s": 0.115
+          }
+        },
+        "FasterSaveAndStartupLoading": {
+          "summaries": {
+            "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 1.225 s (budget 2048 MiB)",
+            "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+            "DynamicCastCache": "on, hits ~11403264, misses 996172 (hitRate 91.97%), extVtBypass 4, checks 11239, MISMATCHES 0",
+            "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+            "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+            "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240063, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+            "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+            "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+            "BSStringPoolFast": "on, CI 4549401 (hits 3170305, misses 1379096, fb 0), CS 68121 (hits 38148, misses 29973, fb 0), seeded 65536 buckets (2754 entries), releases 129240, missWalks 1, indexed 1310843/1420853 (128.0 MiB), checks 1648, MISMATCHES 0"
+          },
+          "checks": 19169,
+          "mismatches": 0,
+          "mapped": 4290,
+          "dynamic_cast_hit_rate": 91.97,
+          "prefetch_mib": 1108.16,
+          "string_lookups": 4617522
+        }
+      },
+      "load_accel": {
+        "source_lists": {
+          "calls": 1432963,
+          "mismatches": 0,
+          "total_s": 0.43,
+          "engine_s": 0.34
+        },
+        "large_refs": {
+          "calls": 153343,
+          "mismatches": 0,
+          "total_s": 0.34,
+          "engine_s": 0.05
+        }
+      },
+      "kid": {
+        "sha256": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+        "order": {
+          "order_sha256": "66274ad8a083c65f66b3ad1558d751d3ac506ed4f6e2765ba1c250efa1ce258b",
+          "ordinal": {
+            "HighHeel": 1391,
+            "OCF_FeetTypeHeels_Boots": 1390
+          },
+          "totals": {
+            "OCF_FeetTypeHeels_Boots": "83/24607",
+            "HighHeel": "503/24607"
+          }
+        },
+        "counts_previously_observed": true
+      },
+      "system_cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 13.2,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 5,
+          "mean_busy": 27.5,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 32,
+          "mean_busy": 30.3,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 35,
+          "mean_busy": 31.6,
+          "saturated": 0
+        }
+      },
+      "menu": {
+        "controls": true,
+        "main": true,
+        "message_box": false,
+        "frame": 3220,
+        "poll": "2026-12-12T21:20:43.596000+09:00"
+      },
+      "order": {
+        "existing": 347,
+        "added": [
+          "AsyncShaderStartup.dll",
+          "FasterSaveAndStartupLoading.dll",
+          "SkyrimChildWalk.dll",
+          "SkyrimLoadTrace.dll",
+          "SkyrimSpellAudit.dll",
+          "SkyrimStartupForms.dll",
+          "SkyrimStartupShaders.dll"
+        ],
+        "changed_version_labels": []
+      },
+      "ini": {
+        "skipped": 26295,
+        "calls": 38916,
+        "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+        "scan_missing": true
+      },
+      "shader_cache": {
+        "calls": 116,
+        "bypass": 0,
+        "hits": 116,
+        "compiled": 0,
+        "added": 0,
+        "failed": 0,
+        "compared": 0,
+        "different": 0,
+        "deps_changed": 0,
+        "total_us": 251612,
+        "compile_us": 0,
+        "entries": 82,
+        "signature": "CBBEF6E63E030A300E7648E971203910FAE7E5D5128D0B74FF76AFDA6BAF5AF7"
+      },
+      "animations": {
+        "DefaultMale": {
+          "original": 17720,
+          "registered": 28513,
+          "replacements": 21496,
+          "queue": 22521,
+          "submods": 3150,
+          "fingerprint": 876042366360581045,
+          "lookups": 10793,
+          "visits": 3150,
+          "batches": 1,
+          "duplicates": 11728
+        },
+        "DefaultFemale": {
+          "original": 17720,
+          "registered": 29016,
+          "replacements": 22064,
+          "queue": 23436,
+          "submods": 3324,
+          "fingerprint": 5777340666959039873,
+          "lookups": 11296,
+          "visits": 6462,
+          "batches": 2,
+          "duplicates": 12140
+        }
+      },
+      "paths": {
+        "directories": 8012,
+        "files": 105883,
+        "roots": 26,
+        "elapsed_ms": 2284,
+        "wait_ms": 0,
+        "fingerprint": 10184749577879901993
+      },
+      "groups": 18,
+      "copy": {
+        "staged": 62,
+        "bytes": 158762546,
+        "screenshots": 0,
+        "in_stock_game": 0
+      },
+      "children": {
+        "calls": 82959,
+        "player": 44371,
+        "zero": 0,
+        "checks": 44370,
+        "present": 0,
+        "added": 44371,
+        "direct": 44115,
+        "mismatches": 0,
+        "foreign": 0,
+        "disabled": 0,
+        "engine_ns": 84400,
+        "search_ns": 450715600,
+        "player_ns": 461502500,
+        "total_ns": 472152100,
+        "length": 44371,
+        "tid": 20272
+      },
+      "large": {
+        "counts": {
+          "file_calls": 1432963,
+          "entries": 40096,
+          "file_checks": 25795,
+          "refs": 153343,
+          "skipped": 149085,
+          "engine_walks": 4258,
+          "checks": 6361,
+          "worlds": 107,
+          "lists": 30841,
+          "empty": 52780,
+          "distinct": 205968,
+          "rnam": 22436,
+          "before_appends": 241924
+        },
+        "observed": {
+          "appends": 281285,
+          "listed": 523209,
+          "ordered_digest": "B648E23490A2F759"
+        },
+        "same_input": null,
+        "timings": {
+          "file_lists": 0.43,
+          "file_engine": 0.34,
+          "file_index": 0.09,
+          "refs": 0.34,
+          "ref_engine": 0.05,
+          "ref_set": 0.03,
+          "checks": 0.26
+        }
+      },
+      "vfs_checks": {
+        "poll": {
+          "yields": 679,
+          "prescan_hits": 4407,
+          "prescan_misses": 2,
+          "bg_ms": 894
+        },
+        "meta": {
+          "skipped": 8802,
+          "real": 6,
+          "checks": 4,
+          "mismatch": 0,
+          "no_tweaks": 4840
+        },
+        "dir": {
+          "hits": 4407,
+          "misses": 2,
+          "checks": 38,
+          "mismatch": 0
+        }
+      },
+      "resolver": {
+        "mode": "off"
+      },
+      "spells": {
+        "total": 10539,
+        "flags": 0,
+        "keywords": 0,
+        "effects": 0,
+        "absorption_effect_changes": 0,
+        "other_changed_spells": 0,
+        "nsv_variant_slots": {}
+      }
+    },
+    {
+      "label": "B3",
+      "variant": "B",
+      "seconds": {
+        "mo_to_game": 6.745,
+        "game_to_input": 27.802,
+        "input_to_data": 26.154,
+        "game_to_data": 53.956,
+        "data_to_menu": 41.898,
+        "game_to_menu": 95.854,
+        "mo_to_menu": 102.599,
+        "menu_to_loading_closed": 0.031,
+        "kid_lookup": 3.63,
+        "kid_distribution": 1.45,
+        "sky_total": 1.942488,
+        "sky_spell_in_total": 0.457098,
+        "oar_reported_sum": 5.602,
+        "pg_main_wait": 0.708,
+        "mo_before_root": 5.007,
+        "root_build": 0.924,
+        "mappings_to_game": 0.798,
+        "game_to_skse_fcl": 2.99138,
+        "skse_fcl_to_postpost": 4.044,
+        "postpost_to_d3d": 9.154,
+        "d3d_to_pbr": 10.782,
+        "pbr_to_init3d": 0.61,
+        "init3d_to_input": 0.221,
+        "d3d_to_input": 11.613,
+        "postpost_to_input": 20.767,
+        "postpost_to_data": 46.921,
+        "mo_to_loading_closed": 102.63024,
+        "source_lists_engine": 0.55,
+        "large_refs_engine": 0.05,
+        "mo_to_ready": 102.63024
+      },
+      "timestamps": {
+        "mo": "2026-12-12T21:22:00.056759+09:00",
+        "game": "2026-12-12T21:22:06.801620+09:00",
+        "skse_fcl": "2026-12-12T21:22:09.793000+09:00",
+        "input": "2026-12-12T21:22:34.604000+09:00",
+        "data": "2026-12-12T21:23:00.758000+09:00",
+        "kid_begin": "2026-12-12T21:23:19.432000+09:00",
+        "kid_end": "2026-12-12T21:23:24.514000+09:00",
+        "sky_end": "2026-12-12T21:23:37.622000+09:00",
+        "menu": "2026-12-12T21:23:42.656000+09:00",
+        "loading_closed": "2026-12-12T21:23:42.687000+09:00"
+      },
+      "common": {
+        "skse_count": 352,
+        "skse_order_sha": "fa02021410f4aea673b28fba9081c4c801cd3508872f6f746b74769a9ba0b589",
+        "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+        "kid_rows": 5786,
+        "kid_ini": 356,
+        "load_accel_calls": {
+          "source_lists": 1432963,
+          "large_refs": 153343
+        }
+      },
+      "loaded": 354,
+      "usvfs": "0.5.7.2",
+      "modules": {
+        "AsyncShaderStartup": {
+          "pixel": {
+            "queued": 14733,
+            "compiled": 14733,
+            "failed": 0,
+            "syncFallback": 0,
+            "backpressure": 0,
+            "setShaderWaits": 0,
+            "syncQi": 0,
+            "drain_s": 0.008
+          },
+          "driver": {
+            "creates": 24,
+            "reused": 23,
+            "fallback": 0,
+            "loads": 22,
+            "hits": 21,
+            "real": 1,
+            "destroys": 17,
+            "deferred": 17,
+            "mutations": 0,
+            "openRefs": 7,
+            "real_s": 0.148
+          }
+        },
+        "FasterSaveAndStartupLoading": {
+          "summaries": {
+            "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 4.362 s (budget 2048 MiB)",
+            "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+            "DynamicCastCache": "on, hits ~11403264, misses 996172 (hitRate 91.97%), extVtBypass 4, checks 11239, MISMATCHES 0",
+            "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+            "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+            "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240397, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+            "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+            "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+            "BSStringPoolFast": "on, CI 4560438 (hits 3181292, misses 1379146, fb 0), CS 68121 (hits 38137, misses 29984, fb 0), seeded 65536 buckets (2754 entries), releases 129410, missWalks 1, indexed 1310734/1420744 (128.0 MiB), checks 1651, MISMATCHES 0"
+          },
+          "checks": 19172,
+          "mismatches": 0,
+          "mapped": 4290,
+          "dynamic_cast_hit_rate": 91.97,
+          "prefetch_mib": 1108.16,
+          "string_lookups": 4628559
+        }
+      },
+      "load_accel": {
+        "source_lists": {
+          "calls": 1432963,
+          "mismatches": 0,
+          "total_s": 0.67,
+          "engine_s": 0.55
+        },
+        "large_refs": {
+          "calls": 153343,
+          "mismatches": 0,
+          "total_s": 0.56,
+          "engine_s": 0.05
+        }
+      },
+      "kid": {
+        "sha256": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba",
+        "order": {
+          "order_sha256": "c0cae10b4b376cc99bb4ca3dc961e717d083002bcfb24911b051438cc0d97551",
+          "ordinal": {
+            "HighHeel": 1487,
+            "OCF_FeetTypeHeels_Boots": 1488
+          },
+          "totals": {
+            "HighHeel": "499/24607",
+            "OCF_FeetTypeHeels_Boots": "83/24607"
+          }
+        },
+        "counts_previously_observed": true
+      },
+      "system_cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 18.0,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 6,
+          "mean_busy": 62.5,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 51,
+          "mean_busy": 92.0,
+          "saturated": 27
+        },
+        "data_to_menu": {
+          "samples": 41,
+          "mean_busy": 97.9,
+          "saturated": 32
+        }
+      },
+      "menu": {
+        "controls": true,
+        "main": true,
+        "message_box": false,
+        "frame": 3836,
+        "poll": "2026-12-12T21:22:40.880000+09:00"
+      },
+      "order": {
+        "existing": 347,
+        "added": [
+          "AsyncShaderStartup.dll",
+          "FasterSaveAndStartupLoading.dll",
+          "SkyrimChildWalk.dll",
+          "SkyrimLoadTrace.dll",
+          "SkyrimSpellAudit.dll",
+          "SkyrimStartupForms.dll",
+          "SkyrimStartupShaders.dll"
+        ],
+        "changed_version_labels": []
+      },
+      "ini": {
+        "skipped": 26295,
+        "calls": 38916,
+        "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+        "scan_missing": true
+      },
+      "shader_cache": {
+        "calls": 116,
+        "bypass": 0,
+        "hits": 116,
+        "compiled": 0,
+        "added": 0,
+        "failed": 0,
+        "compared": 0,
+        "different": 0,
+        "deps_changed": 0,
+        "total_us": 416096,
+        "compile_us": 0,
+        "entries": 82,
+        "signature": "CBBEF6E63E030A300E7648E971203910FAE7E5D5128D0B74FF76AFDA6BAF5AF7"
+      },
+      "animations": {
+        "DefaultMale": {
+          "original": 17720,
+          "registered": 28513,
+          "replacements": 21496,
+          "queue": 22521,
+          "submods": 3150,
+          "fingerprint": 17265165576208289148,
+          "lookups": 10793,
+          "visits": 3150,
+          "batches": 1,
+          "duplicates": 11728
+        },
+        "DefaultFemale": {
+          "original": 17720,
+          "registered": 29016,
+          "replacements": 22064,
+          "queue": 23436,
+          "submods": 3324,
+          "fingerprint": 16838959810047283977,
+          "lookups": 11296,
+          "visits": 6462,
+          "batches": 2,
+          "duplicates": 12140
+        }
+      },
+      "paths": {
+        "directories": 8012,
+        "files": 105883,
+        "roots": 26,
+        "elapsed_ms": 3609,
+        "wait_ms": 0,
+        "fingerprint": 10184749577879901993
+      },
+      "groups": 18,
+      "copy": {
+        "staged": 62,
+        "bytes": 158762546,
+        "screenshots": 0,
+        "in_stock_game": 0
+      },
+      "children": {
+        "calls": 82959,
+        "player": 44371,
+        "zero": 0,
+        "checks": 44370,
+        "present": 0,
+        "added": 44371,
+        "direct": 44115,
+        "mismatches": 0,
+        "foreign": 0,
+        "disabled": 0,
+        "engine_ns": 83000,
+        "search_ns": 655143700,
+        "player_ns": 669362200,
+        "total_ns": 682758900,
+        "length": 44371,
+        "tid": 59360
+      },
+      "large": {
+        "counts": {
+          "file_calls": 1432963,
+          "entries": 40096,
+          "file_checks": 25795,
+          "refs": 153343,
+          "skipped": 149085,
+          "engine_walks": 4258,
+          "checks": 6361,
+          "worlds": 107,
+          "lists": 30841,
+          "empty": 52780,
+          "distinct": 205968,
+          "rnam": 22436,
+          "before_appends": 241924
+        },
+        "observed": {
+          "appends": 281287,
+          "listed": 523211,
+          "ordered_digest": "32F683EBD7FED541"
+        },
+        "same_input": null,
+        "timings": {
+          "file_lists": 0.67,
+          "file_engine": 0.55,
+          "file_index": 0.12,
+          "refs": 0.56,
+          "ref_engine": 0.05,
+          "ref_set": 0.04,
+          "checks": 0.46
+        }
+      },
+      "vfs_checks": {
+        "poll": {
+          "yields": 1179,
+          "prescan_hits": 4407,
+          "prescan_misses": 2,
+          "bg_ms": 978
+        },
+        "meta": {
+          "skipped": 8802,
+          "real": 6,
+          "checks": 4,
+          "mismatch": 0,
+          "no_tweaks": 4840
+        },
+        "dir": {
+          "hits": 4407,
+          "misses": 2,
+          "checks": 38,
+          "mismatch": 0
+        }
+      },
+      "resolver": {
+        "mode": "fast",
+        "calls": 75344,
+        "learned": 3,
+        "reuse": 75341,
+        "checked": 318,
+        "fast": 75023,
+        "fallback": 3,
+        "stale": 0,
+        "mismatch": 0,
+        "failed": 0,
+        "foreign": 0,
+        "disabled": 0,
+        "tid": 59360,
+        "ns": 67432300
+      },
+      "spells": {
+        "total": 10539,
+        "flags": 0,
+        "keywords": 0,
+        "effects": 218,
+        "absorption_effect_changes": 0,
+        "other_changed_spells": 0,
+        "nsv_variant_slots": {
+          "NSV_Aimed_CC_AbsorbBase": 3,
+          "NSV_Aimed_CC_DamageBase": 32,
+          "NSV_Aimed_FF_AbsorbBase": 6,
+          "NSV_Aimed_FF_DamageBase": 155,
+          "NSV_Self_CC_DamageBase": 7,
+          "NSV_Self_FF_AbsorbBase": 1,
+          "NSV_Self_FF_DamageBase": 14
+        }
+      }
+    },
+    {
+      "label": "B4",
+      "variant": "B",
+      "seconds": {
+        "mo_to_game": 5.709,
+        "game_to_input": 15.274,
+        "input_to_data": 18.257,
+        "game_to_data": 33.531,
+        "data_to_menu": 26.301,
+        "game_to_menu": 59.832,
+        "mo_to_menu": 65.541,
+        "menu_to_loading_closed": 0.022,
+        "save_pre_to_post": 24.504,
+        "kid_lookup": 2.305,
+        "kid_distribution": 0.973,
+        "sky_total": 1.310771,
+        "sky_spell_in_total": 0.344333,
+        "oar_reported_sum": 4.153,
+        "pg_main_wait": 0.456,
+        "mo_before_root": 4.472,
+        "root_build": 0.553,
+        "mappings_to_game": 0.671,
+        "game_to_skse_fcl": 2.42499,
+        "skse_fcl_to_postpost": 2.945,
+        "postpost_to_d3d": 5.727,
+        "d3d_to_pbr": 3.671,
+        "pbr_to_init3d": 0.32,
+        "init3d_to_input": 0.186,
+        "d3d_to_input": 4.177,
+        "postpost_to_input": 9.904,
+        "postpost_to_data": 28.161,
+        "mo_to_loading_closed": 65.56312,
+        "source_lists_engine": 0.35,
+        "large_refs_engine": 0.04,
+        "mo_to_ready": 65.56312
+      },
+      "timestamps": {
+        "mo": "2026-12-12T21:24:16.795876+09:00",
+        "game": "2026-12-12T21:24:22.505013+09:00",
+        "skse_fcl": "2026-12-12T21:24:24.930000+09:00",
+        "input": "2026-12-12T21:24:37.779000+09:00",
+        "data": "2026-12-12T21:24:56.036000+09:00",
+        "kid_begin": "2026-12-12T21:25:09.552000+09:00",
+        "kid_end": "2026-12-12T21:25:12.832000+09:00",
+        "sky_end": "2026-12-12T21:25:18.586000+09:00",
+        "menu": "2026-12-12T21:25:22.337000+09:00",
+        "loading_closed": "2026-12-12T21:25:22.359000+09:00",
+        "save_start": "2026-12-12T21:25:48.504000+09:00",
+        "save_post": "2026-12-12T21:26:13.008000+09:00"
+      },
+      "common": {
+        "skse_count": 352,
+        "skse_order_sha": "fa02021410f4aea673b28fba9081c4c801cd3508872f6f746b74769a9ba0b589",
+        "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+        "kid_rows": 5786,
+        "kid_ini": 356,
+        "load_accel_calls": {
+          "source_lists": 1432963,
+          "large_refs": 153343
+        }
+      },
+      "loaded": 354,
+      "usvfs": "0.5.7.2",
+      "modules": {
+        "AsyncShaderStartup": {
+          "pixel": {
+            "queued": 14733,
+            "compiled": 14733,
+            "failed": 0,
+            "syncFallback": 0,
+            "backpressure": 0,
+            "setShaderWaits": 0,
+            "syncQi": 0,
+            "drain_s": 0.005
+          },
+          "driver": {
+            "creates": 24,
+            "reused": 23,
+            "fallback": 0,
+            "loads": 22,
+            "hits": 21,
+            "real": 1,
+            "destroys": 17,
+            "deferred": 17,
+            "mutations": 0,
+            "openRefs": 7,
+            "real_s": 0.123
+          }
+        },
+        "FasterSaveAndStartupLoading": {
+          "summaries": {
+            "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 1.402 s (budget 2048 MiB)",
+            "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+            "DynamicCastCache": "on, hits ~11403264, misses 996172 (hitRate 91.97%), extVtBypass 4, checks 11239, MISMATCHES 0",
+            "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+            "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+            "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240337, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+            "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+            "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+            "BSStringPoolFast": "on, CI 4550185 (hits 3171083, misses 1379102, fb 0), CS 68121 (hits 38146, misses 29975, fb 0), seeded 65536 buckets (2754 entries), releases 129243, missWalks 1, indexed 1310848/1420858 (128.0 MiB), checks 1648, MISMATCHES 0"
+          },
+          "checks": 19169,
+          "mismatches": 0,
+          "mapped": 4290,
+          "dynamic_cast_hit_rate": 91.97,
+          "prefetch_mib": 1108.16,
+          "string_lookups": 4618306
+        }
+      },
+      "load_accel": {
+        "source_lists": {
+          "calls": 1432963,
+          "mismatches": 0,
+          "total_s": 0.45,
+          "engine_s": 0.35
+        },
+        "large_refs": {
+          "calls": 153343,
+          "mismatches": 0,
+          "total_s": 0.32,
+          "engine_s": 0.04
+        }
+      },
+      "kid": {
+        "sha256": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+        "order": {
+          "order_sha256": "187bcbae3aff1fefdd348b3d7eb25195489d2ff3901b6238c17e07b386780df8",
+          "ordinal": {
+            "HighHeel": 1406,
+            "OCF_FeetTypeHeels_Boots": 1405
+          },
+          "totals": {
+            "OCF_FeetTypeHeels_Boots": "83/24607",
+            "HighHeel": "503/24607"
+          }
+        },
+        "counts_previously_observed": true
+      },
+      "system_cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 25.3,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 6,
+          "mean_busy": 42.0,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 34,
+          "mean_busy": 39.9,
+          "saturated": 1
+        },
+        "data_to_menu": {
+          "samples": 26,
+          "mean_busy": 41.1,
+          "saturated": 0
+        }
+      },
+      "menu": {
+        "controls": true,
+        "main": true,
+        "message_box": false,
+        "frame": 2765,
+        "poll": "2026-12-12T21:24:42.462000+09:00"
+      },
+      "order": {
+        "existing": 347,
+        "added": [
+          "AsyncShaderStartup.dll",
+          "FasterSaveAndStartupLoading.dll",
+          "SkyrimChildWalk.dll",
+          "SkyrimLoadTrace.dll",
+          "SkyrimSpellAudit.dll",
+          "SkyrimStartupForms.dll",
+          "SkyrimStartupShaders.dll"
+        ],
+        "changed_version_labels": []
+      },
+      "ini": {
+        "skipped": 26295,
+        "calls": 38916,
+        "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+        "scan_missing": true
+      },
+      "shader_cache": {
+        "calls": 116,
+        "bypass": 0,
+        "hits": 116,
+        "compiled": 0,
+        "added": 0,
+        "failed": 0,
+        "compared": 0,
+        "different": 0,
+        "deps_changed": 0,
+        "total_us": 220695,
+        "compile_us": 0,
+        "entries": 82,
+        "signature": "CBBEF6E63E030A300E7648E971203910FAE7E5D5128D0B74FF76AFDA6BAF5AF7"
+      },
+      "animations": {
+        "DefaultMale": {
+          "original": 17720,
+          "registered": 28513,
+          "replacements": 21496,
+          "queue": 22521,
+          "submods": 3150,
+          "fingerprint": 33653545668577127,
+          "lookups": 10793,
+          "visits": 3150,
+          "batches": 1,
+          "duplicates": 11728
+        },
+        "DefaultFemale": {
+          "original": 17720,
+          "registered": 29016,
+          "replacements": 22064,
+          "queue": 23436,
+          "submods": 3324,
+          "fingerprint": 278019870561262948,
+          "lookups": 11296,
+          "visits": 6462,
+          "batches": 2,
+          "duplicates": 12140
+        }
+      },
+      "paths": {
+        "directories": 8012,
+        "files": 105883,
+        "roots": 26,
+        "elapsed_ms": 2515,
+        "wait_ms": 0,
+        "fingerprint": 10184749577879901993
+      },
+      "groups": 18,
+      "copy": {
+        "staged": 62,
+        "bytes": 158762546,
+        "screenshots": 0,
+        "in_stock_game": 0
+      },
+      "navigation": {
+        "session": "B4",
+        "selection": [
+          0,
+          1,
+          0
+        ],
+        "held": [],
+        "pid_match": true
+      },
+      "save": {
+        "hud": true,
+        "player": true,
+        "frames": 287
+      },
+      "children": {
+        "calls": 82959,
+        "player": 44371,
+        "zero": 0,
+        "checks": 44370,
+        "present": 0,
+        "added": 44371,
+        "direct": 44115,
+        "mismatches": 0,
+        "foreign": 0,
+        "disabled": 0,
+        "engine_ns": 58200,
+        "search_ns": 440947500,
+        "player_ns": 451163600,
+        "total_ns": 461971800,
+        "length": 44371,
+        "tid": 20288
+      },
+      "large": {
+        "counts": {
+          "file_calls": 1432963,
+          "entries": 40096,
+          "file_checks": 25795,
+          "refs": 153343,
+          "skipped": 149085,
+          "engine_walks": 4258,
+          "checks": 6361,
+          "worlds": 107,
+          "lists": 30841,
+          "empty": 52780,
+          "distinct": 205968,
+          "rnam": 22436,
+          "before_appends": 241924
+        },
+        "observed": {
+          "appends": 281284,
+          "listed": 523208,
+          "ordered_digest": "7653C0AA47E9208A"
+        },
+        "same_input": null,
+        "timings": {
+          "file_lists": 0.45,
+          "file_engine": 0.35,
+          "file_index": 0.09,
+          "refs": 0.32,
+          "ref_engine": 0.04,
+          "ref_set": 0.03,
+          "checks": 0.25
+        }
+      },
+      "vfs_checks": {
+        "poll": {
+          "yields": 698,
+          "prescan_hits": 4407,
+          "prescan_misses": 2,
+          "bg_ms": 1041
+        },
+        "meta": {
+          "skipped": 8802,
+          "real": 6,
+          "checks": 4,
+          "mismatch": 0,
+          "no_tweaks": 4840
+        },
+        "dir": {
+          "hits": 4407,
+          "misses": 2,
+          "checks": 38,
+          "mismatch": 0
+        }
+      },
+      "resolver": {
+        "mode": "fast",
+        "calls": 75344,
+        "learned": 3,
+        "reuse": 75341,
+        "checked": 318,
+        "fast": 75023,
+        "fallback": 3,
+        "stale": 0,
+        "mismatch": 0,
+        "failed": 0,
+        "foreign": 0,
+        "disabled": 0,
+        "tid": 20288,
+        "ns": 49154300
+      },
+      "spells": {
+        "total": 10539,
+        "flags": 0,
+        "keywords": 0,
+        "effects": 226,
+        "absorption_effect_changes": 0,
+        "other_changed_spells": 0,
+        "nsv_variant_slots": {
+          "NSV_Aimed_CC_AbsorbBase": 6,
+          "NSV_Aimed_CC_DamageBase": 36,
+          "NSV_Aimed_FF_AbsorbBase": 8,
+          "NSV_Aimed_FF_DamageBase": 156,
+          "NSV_Self_CC_DamageBase": 6,
+          "NSV_Self_FF_AbsorbBase": 1,
+          "NSV_Self_FF_DamageBase": 13
+        }
+      }
+    },
+    {
+      "label": "B5",
+      "variant": "B",
+      "seconds": {
+        "mo_to_game": 6.068,
+        "game_to_input": 14.852,
+        "input_to_data": 19.55,
+        "game_to_data": 34.402,
+        "data_to_menu": 38.211,
+        "game_to_menu": 72.613,
+        "mo_to_menu": 78.681,
+        "menu_to_loading_closed": 0.021,
+        "kid_lookup": 2.6,
+        "kid_distribution": 1.199,
+        "sky_total": 10.551354,
+        "sky_spell_in_total": 8.165169,
+        "oar_reported_sum": 4.535,
+        "pg_main_wait": 0.553,
+        "mo_before_root": 4.853,
+        "root_build": 0.56,
+        "mappings_to_game": 0.641,
+        "game_to_skse_fcl": 2.3368,
+        "skse_fcl_to_postpost": 2.841,
+        "postpost_to_d3d": 5.581,
+        "d3d_to_pbr": 3.57,
+        "pbr_to_init3d": 0.339,
+        "init3d_to_input": 0.184,
+        "d3d_to_input": 4.093,
+        "postpost_to_input": 9.674,
+        "postpost_to_data": 29.224,
+        "mo_to_loading_closed": 78.70166,
+        "source_lists_engine": 0.39,
+        "large_refs_engine": 0.05,
+        "mo_to_ready": 78.70166
+      },
+      "timestamps": {
+        "mo": "2026-12-12T21:26:45.485342+09:00",
+        "game": "2026-12-12T21:26:51.553203+09:00",
+        "skse_fcl": "2026-12-12T21:26:53.890000+09:00",
+        "input": "2026-12-12T21:27:06.405000+09:00",
+        "data": "2026-12-12T21:27:25.955000+09:00",
+        "kid_begin": "2026-12-12T21:27:41.152000+09:00",
+        "kid_end": "2026-12-12T21:27:44.952000+09:00",
+        "sky_end": "2026-12-12T21:28:00.469000+09:00",
+        "menu": "2026-12-12T21:28:04.166000+09:00",
+        "loading_closed": "2026-12-12T21:28:04.187000+09:00"
+      },
+      "common": {
+        "skse_count": 352,
+        "skse_order_sha": "fa02021410f4aea673b28fba9081c4c801cd3508872f6f746b74769a9ba0b589",
+        "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+        "kid_rows": 5786,
+        "kid_ini": 356,
+        "load_accel_calls": {
+          "source_lists": 1432963,
+          "large_refs": 153343
+        }
+      },
+      "loaded": 354,
+      "usvfs": "0.5.7.2",
+      "modules": {
+        "AsyncShaderStartup": {
+          "pixel": {
+            "queued": 14733,
+            "compiled": 14733,
+            "failed": 0,
+            "syncFallback": 0,
+            "backpressure": 0,
+            "setShaderWaits": 0,
+            "syncQi": 0,
+            "drain_s": 0.006
+          },
+          "driver": {
+            "creates": 24,
+            "reused": 23,
+            "fallback": 0,
+            "loads": 22,
+            "hits": 21,
+            "real": 1,
+            "destroys": 17,
+            "deferred": 17,
+            "mutations": 0,
+            "openRefs": 7,
+            "real_s": 0.116
+          }
+        },
+        "FasterSaveAndStartupLoading": {
+          "summaries": {
+            "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 1.033 s (budget 2048 MiB)",
+            "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+            "DynamicCastCache": "on, hits ~11403264, misses 996172 (hitRate 91.97%), extVtBypass 4, checks 11239, MISMATCHES 0",
+            "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+            "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+            "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240444, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+            "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+            "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+            "BSStringPoolFast": "on, CI 4552100 (hits 3173004, misses 1379096, fb 0), CS 68121 (hits 38149, misses 29972, fb 0), seeded 65536 buckets (2754 entries), releases 129364, missWalks 1, indexed 1310718/1420728 (128.0 MiB), checks 1649, MISMATCHES 0"
+          },
+          "checks": 19170,
+          "mismatches": 0,
+          "mapped": 4290,
+          "dynamic_cast_hit_rate": 91.97,
+          "prefetch_mib": 1108.16,
+          "string_lookups": 4620221
+        }
+      },
+      "load_accel": {
+        "source_lists": {
+          "calls": 1432963,
+          "mismatches": 0,
+          "total_s": 0.49,
+          "engine_s": 0.39
+        },
+        "large_refs": {
+          "calls": 153343,
+          "mismatches": 0,
+          "total_s": 0.42,
+          "engine_s": 0.05
+        }
+      },
+      "kid": {
+        "sha256": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba",
+        "order": {
+          "order_sha256": "1b6a4409deb4e70cfadf3b48e1b59fbbec1bb342f7aba7ae24e930a5abdd82af",
+          "ordinal": {
+            "HighHeel": 1481,
+            "OCF_FeetTypeHeels_Boots": 1482
+          },
+          "totals": {
+            "HighHeel": "499/24607",
+            "OCF_FeetTypeHeels_Boots": "83/24607"
+          }
+        },
+        "counts_previously_observed": true
+      },
+      "system_cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 23.6,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 6,
+          "mean_busy": 47.5,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 34,
+          "mean_busy": 42.6,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 39,
+          "mean_busy": 51.5,
+          "saturated": 0
+        }
+      },
+      "menu": {
+        "controls": true,
+        "main": true,
+        "message_box": false,
+        "frame": 3562,
+        "poll": "2026-12-12T21:27:11.216000+09:00"
+      },
+      "order": {
+        "existing": 347,
+        "added": [
+          "AsyncShaderStartup.dll",
+          "FasterSaveAndStartupLoading.dll",
+          "SkyrimChildWalk.dll",
+          "SkyrimLoadTrace.dll",
+          "SkyrimSpellAudit.dll",
+          "SkyrimStartupForms.dll",
+          "SkyrimStartupShaders.dll"
+        ],
+        "changed_version_labels": []
+      },
+      "ini": {
+        "skipped": 26295,
+        "calls": 38916,
+        "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+        "scan_missing": true
+      },
+      "shader_cache": {
+        "calls": 116,
+        "bypass": 0,
+        "hits": 116,
+        "compiled": 0,
+        "added": 0,
+        "failed": 0,
+        "compared": 0,
+        "different": 0,
+        "deps_changed": 0,
+        "total_us": 231612,
+        "compile_us": 0,
+        "entries": 82,
+        "signature": "CBBEF6E63E030A300E7648E971203910FAE7E5D5128D0B74FF76AFDA6BAF5AF7"
+      },
+      "animations": {
+        "DefaultMale": {
+          "original": 17720,
+          "registered": 28513,
+          "replacements": 21496,
+          "queue": 22521,
+          "submods": 3150,
+          "fingerprint": 2469143088160528514,
+          "lookups": 10793,
+          "visits": 3150,
+          "batches": 1,
+          "duplicates": 11728
+        },
+        "DefaultFemale": {
+          "original": 17720,
+          "registered": 29016,
+          "replacements": 22064,
+          "queue": 23436,
+          "submods": 3324,
+          "fingerprint": 6749392446857119699,
+          "lookups": 11296,
+          "visits": 6462,
+          "batches": 2,
+          "duplicates": 12140
+        }
+      },
+      "paths": {
+        "directories": 8012,
+        "files": 105883,
+        "roots": 26,
+        "elapsed_ms": 2457,
+        "wait_ms": 0,
+        "fingerprint": 10184749577879901993
+      },
+      "groups": 18,
+      "copy": {
+        "staged": 62,
+        "bytes": 158762546,
+        "screenshots": 0,
+        "in_stock_game": 0
+      },
+      "children": {
+        "calls": 82959,
+        "player": 44371,
+        "zero": 0,
+        "checks": 44370,
+        "present": 0,
+        "added": 44371,
+        "direct": 44115,
+        "mismatches": 0,
+        "foreign": 0,
+        "disabled": 0,
+        "engine_ns": 70400,
+        "search_ns": 468615900,
+        "player_ns": 479372300,
+        "total_ns": 490247900,
+        "length": 44371,
+        "tid": 3056
+      },
+      "large": {
+        "counts": {
+          "file_calls": 1432963,
+          "entries": 40096,
+          "file_checks": 25795,
+          "refs": 153343,
+          "skipped": 149085,
+          "engine_walks": 4258,
+          "checks": 6361,
+          "worlds": 107,
+          "lists": 30841,
+          "empty": 52780,
+          "distinct": 205968,
+          "rnam": 22436,
+          "before_appends": 241924
+        },
+        "observed": {
+          "appends": 281285,
+          "listed": 523209,
+          "ordered_digest": "815BD7063263ADB8"
+        },
+        "same_input": null,
+        "timings": {
+          "file_lists": 0.49,
+          "file_engine": 0.39,
+          "file_index": 0.1,
+          "refs": 0.42,
+          "ref_engine": 0.05,
+          "ref_set": 0.03,
+          "checks": 0.34
+        }
+      },
+      "vfs_checks": {
+        "poll": {
+          "yields": 649,
+          "prescan_hits": 4407,
+          "prescan_misses": 2,
+          "bg_ms": 1051
+        },
+        "meta": {
+          "skipped": 8802,
+          "real": 6,
+          "checks": 4,
+          "mismatch": 0,
+          "no_tweaks": 4840
+        },
+        "dir": {
+          "hits": 4407,
+          "misses": 2,
+          "checks": 38,
+          "mismatch": 0
+        }
+      },
+      "resolver": {
+        "mode": "off"
+      },
+      "spells": {
+        "total": 10539,
+        "flags": 0,
+        "keywords": 0,
+        "effects": 236,
+        "absorption_effect_changes": 0,
+        "other_changed_spells": 0,
+        "nsv_variant_slots": {
+          "NSV_Aimed_CC_AbsorbBase": 5,
+          "NSV_Aimed_CC_DamageBase": 37,
+          "NSV_Aimed_FF_AbsorbBase": 8,
+          "NSV_Aimed_FF_DamageBase": 163,
+          "NSV_Self_CC_DamageBase": 7,
+          "NSV_Self_FF_AbsorbBase": 1,
+          "NSV_Self_FF_DamageBase": 15
+        }
+      }
+    },
+    {
+      "label": "B6",
+      "variant": "B",
+      "seconds": {
+        "mo_to_game": 5.237,
+        "game_to_input": 14.926,
+        "input_to_data": 19.599,
+        "game_to_data": 34.525,
+        "data_to_menu": 37.433,
+        "game_to_menu": 71.958,
+        "mo_to_menu": 77.195,
+        "menu_to_loading_closed": 0.02,
+        "kid_lookup": 2.477,
+        "kid_distribution": 1.059,
+        "sky_total": 11.052513,
+        "sky_spell_in_total": 8.568446,
+        "oar_reported_sum": 4.395,
+        "pg_main_wait": 0.455,
+        "mo_before_root": 4.09,
+        "root_build": 0.536,
+        "mappings_to_game": 0.598,
+        "game_to_skse_fcl": 2.24948,
+        "skse_fcl_to_postpost": 2.802,
+        "postpost_to_d3d": 5.609,
+        "d3d_to_pbr": 3.734,
+        "pbr_to_init3d": 0.349,
+        "init3d_to_input": 0.183,
+        "d3d_to_input": 4.266,
+        "postpost_to_input": 9.875,
+        "postpost_to_data": 29.474,
+        "mo_to_loading_closed": 77.21499,
+        "source_lists_engine": 0.38,
+        "large_refs_engine": 0.05,
+        "mo_to_ready": 77.21499
+      },
+      "timestamps": {
+        "mo": "2026-12-12T21:28:48.244010+09:00",
+        "game": "2026-12-12T21:28:53.480520+09:00",
+        "skse_fcl": "2026-12-12T21:28:55.730000+09:00",
+        "input": "2026-12-12T21:29:08.407000+09:00",
+        "data": "2026-12-12T21:29:28.006000+09:00",
+        "kid_begin": "2026-12-12T21:29:42.297000+09:00",
+        "kid_end": "2026-12-12T21:29:45.834000+09:00",
+        "sky_end": "2026-12-12T21:30:01.702000+09:00",
+        "menu": "2026-12-12T21:30:05.439000+09:00",
+        "loading_closed": "2026-12-12T21:30:05.459000+09:00"
+      },
+      "common": {
+        "skse_count": 352,
+        "skse_order_sha": "fa02021410f4aea673b28fba9081c4c801cd3508872f6f746b74769a9ba0b589",
+        "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+        "kid_rows": 5786,
+        "kid_ini": 356,
+        "load_accel_calls": {
+          "source_lists": 1432963,
+          "large_refs": 153343
+        }
+      },
+      "loaded": 354,
+      "usvfs": "0.5.7.2",
+      "modules": {
+        "AsyncShaderStartup": {
+          "pixel": {
+            "queued": 14733,
+            "compiled": 14733,
+            "failed": 0,
+            "syncFallback": 0,
+            "backpressure": 0,
+            "setShaderWaits": 0,
+            "syncQi": 0,
+            "drain_s": 0.006
+          },
+          "driver": {
+            "creates": 24,
+            "reused": 23,
+            "fallback": 0,
+            "loads": 22,
+            "hits": 21,
+            "real": 1,
+            "destroys": 17,
+            "deferred": 17,
+            "mutations": 0,
+            "openRefs": 7,
+            "real_s": 0.116
+          }
+        },
+        "FasterSaveAndStartupLoading": {
+          "summaries": {
+            "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 1.520 s (budget 2048 MiB)",
+            "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+            "DynamicCastCache": "on, hits ~11403264, misses 996172 (hitRate 91.97%), extVtBypass 4, checks 11239, MISMATCHES 0",
+            "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+            "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+            "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240412, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+            "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+            "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+            "BSStringPoolFast": "on, CI 4552075 (hits 3172977, misses 1379098, fb 0), CS 68121 (hits 38148, misses 29973, fb 0), seeded 65536 buckets (2754 entries), releases 129364, missWalks 1, indexed 1310721/1420731 (128.0 MiB), checks 1649, MISMATCHES 0"
+          },
+          "checks": 19170,
+          "mismatches": 0,
+          "mapped": 4290,
+          "dynamic_cast_hit_rate": 91.97,
+          "prefetch_mib": 1108.16,
+          "string_lookups": 4620196
+        }
+      },
+      "load_accel": {
+        "source_lists": {
+          "calls": 1432963,
+          "mismatches": 0,
+          "total_s": 0.48,
+          "engine_s": 0.38
+        },
+        "large_refs": {
+          "calls": 153343,
+          "mismatches": 0,
+          "total_s": 0.39,
+          "engine_s": 0.05
+        }
+      },
+      "kid": {
+        "sha256": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba",
+        "order": {
+          "order_sha256": "ee72de9394e1d58a0be827b8025a9502464d5675fc53b49b99c84b42594023c3",
+          "ordinal": {
+            "HighHeel": 1483,
+            "OCF_FeetTypeHeels_Boots": 1484
+          },
+          "totals": {
+            "HighHeel": "499/24607",
+            "OCF_FeetTypeHeels_Boots": "83/24607"
+          }
+        },
+        "counts_previously_observed": true
+      },
+      "system_cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 18.4,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 5,
+          "mean_busy": 25.8,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 34,
+          "mean_busy": 43.5,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 38,
+          "mean_busy": 48.4,
+          "saturated": 0
+        }
+      },
+      "menu": {
+        "controls": true,
+        "main": true,
+        "message_box": false,
+        "frame": 3512,
+        "poll": "2026-12-12T21:29:13.249000+09:00"
+      },
+      "order": {
+        "existing": 347,
+        "added": [
+          "AsyncShaderStartup.dll",
+          "FasterSaveAndStartupLoading.dll",
+          "SkyrimChildWalk.dll",
+          "SkyrimLoadTrace.dll",
+          "SkyrimSpellAudit.dll",
+          "SkyrimStartupForms.dll",
+          "SkyrimStartupShaders.dll"
+        ],
+        "changed_version_labels": []
+      },
+      "ini": {
+        "skipped": 26295,
+        "calls": 38916,
+        "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+        "scan_missing": true
+      },
+      "shader_cache": {
+        "calls": 116,
+        "bypass": 0,
+        "hits": 116,
+        "compiled": 0,
+        "added": 0,
+        "failed": 0,
+        "compared": 0,
+        "different": 0,
+        "deps_changed": 0,
+        "total_us": 245761,
+        "compile_us": 0,
+        "entries": 82,
+        "signature": "CBBEF6E63E030A300E7648E971203910FAE7E5D5128D0B74FF76AFDA6BAF5AF7"
+      },
+      "animations": {
+        "DefaultMale": {
+          "original": 17720,
+          "registered": 28513,
+          "replacements": 21496,
+          "queue": 22521,
+          "submods": 3150,
+          "fingerprint": 17995380415935007856,
+          "lookups": 10793,
+          "visits": 3150,
+          "batches": 1,
+          "duplicates": 11728
+        },
+        "DefaultFemale": {
+          "original": 17720,
+          "registered": 29016,
+          "replacements": 22064,
+          "queue": 23436,
+          "submods": 3324,
+          "fingerprint": 12458395096112416638,
+          "lookups": 11296,
+          "visits": 6462,
+          "batches": 2,
+          "duplicates": 12140
+        }
+      },
+      "paths": {
+        "directories": 8012,
+        "files": 105883,
+        "roots": 26,
+        "elapsed_ms": 2670,
+        "wait_ms": 0,
+        "fingerprint": 10184749577879901993
+      },
+      "groups": 18,
+      "copy": {
+        "staged": 62,
+        "bytes": 158762546,
+        "screenshots": 0,
+        "in_stock_game": 0
+      },
+      "children": {
+        "calls": 82959,
+        "player": 44371,
+        "zero": 0,
+        "checks": 44370,
+        "present": 0,
+        "added": 44371,
+        "direct": 44115,
+        "mismatches": 0,
+        "foreign": 0,
+        "disabled": 0,
+        "engine_ns": 60700,
+        "search_ns": 505489900,
+        "player_ns": 516585600,
+        "total_ns": 527916500,
+        "length": 44371,
+        "tid": 40488
+      },
+      "large": {
+        "counts": {
+          "file_calls": 1432963,
+          "entries": 40096,
+          "file_checks": 25795,
+          "refs": 153343,
+          "skipped": 149085,
+          "engine_walks": 4258,
+          "checks": 6361,
+          "worlds": 107,
+          "lists": 30841,
+          "empty": 52780,
+          "distinct": 205968,
+          "rnam": 22436,
+          "before_appends": 241924
+        },
+        "observed": {
+          "appends": 281283,
+          "listed": 523207,
+          "ordered_digest": "3EAEA545F8E7B8DE"
+        },
+        "same_input": null,
+        "timings": {
+          "file_lists": 0.48,
+          "file_engine": 0.38,
+          "file_index": 0.1,
+          "refs": 0.39,
+          "ref_engine": 0.05,
+          "ref_set": 0.04,
+          "checks": 0.3
+        }
+      },
+      "vfs_checks": {
+        "poll": {
+          "yields": 657,
+          "prescan_hits": 4407,
+          "prescan_misses": 2,
+          "bg_ms": 890
+        },
+        "meta": {
+          "skipped": 8802,
+          "real": 6,
+          "checks": 4,
+          "mismatch": 0,
+          "no_tweaks": 4840
+        },
+        "dir": {
+          "hits": 4407,
+          "misses": 2,
+          "checks": 38,
+          "mismatch": 0
+        }
+      },
+      "resolver": {
+        "mode": "off"
+      },
+      "spells": {
+        "total": 10539,
+        "flags": 0,
+        "keywords": 0,
+        "effects": 225,
+        "absorption_effect_changes": 0,
+        "other_changed_spells": 0,
+        "nsv_variant_slots": {
+          "NSV_Aimed_CC_AbsorbBase": 6,
+          "NSV_Aimed_CC_DamageBase": 36,
+          "NSV_Aimed_FF_AbsorbBase": 8,
+          "NSV_Aimed_FF_DamageBase": 154,
+          "NSV_Self_CC_DamageBase": 6,
+          "NSV_Self_FF_AbsorbBase": 1,
+          "NSV_Self_FF_DamageBase": 14
+        }
+      }
+    },
+    {
+      "label": "B7",
+      "variant": "B",
+      "seconds": {
+        "mo_to_game": 5.249,
+        "game_to_input": 14.597,
+        "input_to_data": 17.419,
+        "game_to_data": 32.016,
+        "data_to_menu": 25.586,
+        "game_to_menu": 57.602,
+        "mo_to_menu": 62.851,
+        "menu_to_loading_closed": 0.019,
+        "kid_lookup": 2.401,
+        "kid_distribution": 0.902,
+        "sky_total": 1.168456,
+        "sky_spell_in_total": 0.290308,
+        "oar_reported_sum": 4.116,
+        "pg_main_wait": 0.454,
+        "mo_before_root": 4.11,
+        "root_build": 0.538,
+        "mappings_to_game": 0.588,
+        "game_to_skse_fcl": 2.25894,
+        "skse_fcl_to_postpost": 2.844,
+        "postpost_to_d3d": 5.587,
+        "d3d_to_pbr": 3.417,
+        "pbr_to_init3d": 0.311,
+        "init3d_to_input": 0.179,
+        "d3d_to_input": 3.907,
+        "postpost_to_input": 9.494,
+        "postpost_to_data": 26.913,
+        "mo_to_loading_closed": 62.86986,
+        "source_lists_engine": 0.33,
+        "large_refs_engine": 0.04,
+        "mo_to_ready": 62.86986
+      },
+      "timestamps": {
+        "mo": "2026-12-12T21:30:41.308138+09:00",
+        "game": "2026-12-12T21:30:46.557064+09:00",
+        "skse_fcl": "2026-12-12T21:30:48.816000+09:00",
+        "input": "2026-12-12T21:31:01.154000+09:00",
+        "data": "2026-12-12T21:31:18.573000+09:00",
+        "kid_begin": "2026-12-12T21:31:31.891000+09:00",
+        "kid_end": "2026-12-12T21:31:35.196000+09:00",
+        "sky_end": "2026-12-12T21:31:40.688000+09:00",
+        "menu": "2026-12-12T21:31:44.159000+09:00",
+        "loading_closed": "2026-12-12T21:31:44.178000+09:00"
+      },
+      "common": {
+        "skse_count": 352,
+        "skse_order_sha": "fa02021410f4aea673b28fba9081c4c801cd3508872f6f746b74769a9ba0b589",
+        "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+        "kid_rows": 5786,
+        "kid_ini": 356,
+        "load_accel_calls": {
+          "source_lists": 1432963,
+          "large_refs": 153343
+        }
+      },
+      "loaded": 354,
+      "usvfs": "0.5.7.2",
+      "modules": {
+        "AsyncShaderStartup": {
+          "pixel": {
+            "queued": 14733,
+            "compiled": 14733,
+            "failed": 0,
+            "syncFallback": 0,
+            "backpressure": 0,
+            "setShaderWaits": 0,
+            "syncQi": 0,
+            "drain_s": 0.006
+          },
+          "driver": {
+            "creates": 24,
+            "reused": 23,
+            "fallback": 0,
+            "loads": 22,
+            "hits": 21,
+            "real": 1,
+            "destroys": 17,
+            "deferred": 17,
+            "mutations": 0,
+            "openRefs": 7,
+            "real_s": 0.119
+          }
+        },
+        "FasterSaveAndStartupLoading": {
+          "summaries": {
+            "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 0.846 s (budget 2048 MiB)",
+            "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+            "DynamicCastCache": "on, hits ~11403264, misses 996172 (hitRate 91.97%), extVtBypass 4, checks 11239, MISMATCHES 0",
+            "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+            "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+            "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240192, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+            "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+            "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+            "BSStringPoolFast": "on, CI 4549199 (hits 3170092, misses 1379107, fb 0), CS 68121 (hits 38148, misses 29973, fb 0), seeded 65536 buckets (2754 entries), releases 129252, missWalks 1, indexed 1310842/1420852 (128.0 MiB), checks 1648, MISMATCHES 0"
+          },
+          "checks": 19169,
+          "mismatches": 0,
+          "mapped": 4290,
+          "dynamic_cast_hit_rate": 91.97,
+          "prefetch_mib": 1108.16,
+          "string_lookups": 4617320
+        }
+      },
+      "load_accel": {
+        "source_lists": {
+          "calls": 1432963,
+          "mismatches": 0,
+          "total_s": 0.42,
+          "engine_s": 0.33
+        },
+        "large_refs": {
+          "calls": 153343,
+          "mismatches": 0,
+          "total_s": 0.3,
+          "engine_s": 0.04
+        }
+      },
+      "kid": {
+        "sha256": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+        "order": {
+          "order_sha256": "208594b602700d0540f84f00a686f4a9a1eb76052902fa789bb013362eba4c3e",
+          "ordinal": {
+            "HighHeel": 1392,
+            "OCF_FeetTypeHeels_Boots": 1391
+          },
+          "totals": {
+            "OCF_FeetTypeHeels_Boots": "83/24607",
+            "HighHeel": "503/24607"
+          }
+        },
+        "counts_previously_observed": true
+      },
+      "system_cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 18.9,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 5,
+          "mean_busy": 24.1,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 32,
+          "mean_busy": 31.5,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 25,
+          "mean_busy": 33.5,
+          "saturated": 0
+        }
+      },
+      "menu": {
+        "controls": true,
+        "main": true,
+        "message_box": false,
+        "frame": 2668,
+        "poll": "2026-12-12T21:31:05.556000+09:00"
+      },
+      "order": {
+        "existing": 347,
+        "added": [
+          "AsyncShaderStartup.dll",
+          "FasterSaveAndStartupLoading.dll",
+          "SkyrimChildWalk.dll",
+          "SkyrimLoadTrace.dll",
+          "SkyrimSpellAudit.dll",
+          "SkyrimStartupForms.dll",
+          "SkyrimStartupShaders.dll"
+        ],
+        "changed_version_labels": []
+      },
+      "ini": {
+        "skipped": 26295,
+        "calls": 38916,
+        "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+        "scan_missing": true
+      },
+      "shader_cache": {
+        "calls": 116,
+        "bypass": 0,
+        "hits": 116,
+        "compiled": 0,
+        "added": 0,
+        "failed": 0,
+        "compared": 0,
+        "different": 0,
+        "deps_changed": 0,
+        "total_us": 209109,
+        "compile_us": 0,
+        "entries": 82,
+        "signature": "CBBEF6E63E030A300E7648E971203910FAE7E5D5128D0B74FF76AFDA6BAF5AF7"
+      },
+      "animations": {
+        "DefaultMale": {
+          "original": 17720,
+          "registered": 28513,
+          "replacements": 21496,
+          "queue": 22521,
+          "submods": 3150,
+          "fingerprint": 13590701090597629336,
+          "lookups": 10793,
+          "visits": 3150,
+          "batches": 1,
+          "duplicates": 11728
+        },
+        "DefaultFemale": {
+          "original": 17720,
+          "registered": 29016,
+          "replacements": 22064,
+          "queue": 23436,
+          "submods": 3324,
+          "fingerprint": 7787494694379889051,
+          "lookups": 11296,
+          "visits": 6462,
+          "batches": 2,
+          "duplicates": 12140
+        }
+      },
+      "paths": {
+        "directories": 8012,
+        "files": 105883,
+        "roots": 26,
+        "elapsed_ms": 2220,
+        "wait_ms": 0,
+        "fingerprint": 10184749577879901993
+      },
+      "groups": 18,
+      "copy": {
+        "staged": 62,
+        "bytes": 158762546,
+        "screenshots": 0,
+        "in_stock_game": 0
+      },
+      "children": {
+        "calls": 82959,
+        "player": 44371,
+        "zero": 0,
+        "checks": 44370,
+        "present": 0,
+        "added": 44371,
+        "direct": 44115,
+        "mismatches": 0,
+        "foreign": 0,
+        "disabled": 0,
+        "engine_ns": 58200,
+        "search_ns": 460018900,
+        "player_ns": 470194500,
+        "total_ns": 480550000,
+        "length": 44371,
+        "tid": 43272
+      },
+      "large": {
+        "counts": {
+          "file_calls": 1432963,
+          "entries": 40096,
+          "file_checks": 25795,
+          "refs": 153343,
+          "skipped": 149085,
+          "engine_walks": 4258,
+          "checks": 6361,
+          "worlds": 107,
+          "lists": 30841,
+          "empty": 52780,
+          "distinct": 205968,
+          "rnam": 22436,
+          "before_appends": 241924
+        },
+        "observed": {
+          "appends": 281284,
+          "listed": 523208,
+          "ordered_digest": "600F28D53BE90DA4"
+        },
+        "same_input": null,
+        "timings": {
+          "file_lists": 0.42,
+          "file_engine": 0.33,
+          "file_index": 0.09,
+          "refs": 0.3,
+          "ref_engine": 0.04,
+          "ref_set": 0.03,
+          "checks": 0.23
+        }
+      },
+      "vfs_checks": {
+        "poll": {
+          "yields": 665,
+          "prescan_hits": 4407,
+          "prescan_misses": 2,
+          "bg_ms": 885
+        },
+        "meta": {
+          "skipped": 8802,
+          "real": 6,
+          "checks": 4,
+          "mismatch": 0,
+          "no_tweaks": 4840
+        },
+        "dir": {
+          "hits": 4407,
+          "misses": 2,
+          "checks": 38,
+          "mismatch": 0
+        }
+      },
+      "resolver": {
+        "mode": "fast",
+        "calls": 75344,
+        "learned": 3,
+        "reuse": 75341,
+        "checked": 318,
+        "fast": 75023,
+        "fallback": 3,
+        "stale": 0,
+        "mismatch": 0,
+        "failed": 0,
+        "foreign": 0,
+        "disabled": 0,
+        "tid": 43272,
+        "ns": 45420300
+      },
+      "spells": {
+        "total": 10539,
+        "flags": 0,
+        "keywords": 0,
+        "effects": 224,
+        "absorption_effect_changes": 0,
+        "other_changed_spells": 0,
+        "nsv_variant_slots": {
+          "NSV_Aimed_CC_AbsorbBase": 3,
+          "NSV_Aimed_CC_DamageBase": 36,
+          "NSV_Aimed_FF_AbsorbBase": 8,
+          "NSV_Aimed_FF_DamageBase": 154,
+          "NSV_Self_CC_DamageBase": 7,
+          "NSV_Self_FF_AbsorbBase": 2,
+          "NSV_Self_FF_DamageBase": 14
+        }
+      }
+    }
+  ],
+  "comparison": {
+    "mo_to_game": {
+      "before": 5.659,
+      "after": 6.227,
+      "saved": -0.568,
+      "pairs": [
+        -1.495,
+        0.359
+      ],
+      "extra": {
+        "before": 5.237,
+        "after": 5.249,
+        "saved": -0.012
+      },
+      "all_before_mean": 5.518333,
+      "all_after_mean": 5.901,
+      "all_before_median": 5.25,
+      "all_after_median": 5.709
+    },
+    "game_to_input": {
+      "before": 14.701,
+      "after": 21.538,
+      "saved": -6.837,
+      "pairs": [
+        -13.252,
+        -0.422
+      ],
+      "extra": {
+        "before": 14.926,
+        "after": 14.597,
+        "saved": 0.329
+      },
+      "all_before_mean": 14.776,
+      "all_after_mean": 19.224333,
+      "all_before_median": 14.852,
+      "all_after_median": 15.274
+    },
+    "input_to_data": {
+      "before": 18.570999999999998,
+      "after": 22.2055,
+      "saved": -3.6345,
+      "pairs": [
+        -8.562,
+        1.293
+      ],
+      "extra": {
+        "before": 19.599,
+        "after": 17.419,
+        "saved": 2.18
+      },
+      "all_before_mean": 18.913667,
+      "all_after_mean": 20.61,
+      "all_before_median": 19.55,
+      "all_after_median": 18.257
+    },
+    "data_to_menu": {
+      "before": 36.2595,
+      "after": 34.0995,
+      "saved": 2.16,
+      "pairs": [
+        -7.59,
+        11.91
+      ],
+      "extra": {
+        "before": 37.433,
+        "after": 25.586,
+        "saved": 11.847
+      },
+      "all_before_mean": 36.650667,
+      "all_after_mean": 31.261667,
+      "all_before_median": 37.433,
+      "all_after_median": 26.301
+    },
+    "mo_to_menu": {
+      "before": 75.191,
+      "after": 84.07,
+      "saved": -8.879,
+      "pairs": [
+        -30.898,
+        13.14
+      ],
+      "extra": {
+        "before": 77.195,
+        "after": 62.851,
+        "saved": 14.344
+      },
+      "all_before_mean": 75.859,
+      "all_after_mean": 76.997,
+      "all_before_median": 77.195,
+      "all_after_median": 65.541
+    },
+    "mo_to_ready": {
+      "before": 75.21126000000001,
+      "after": 84.09667999999999,
+      "saved": -8.88542,
+      "pairs": [
+        -30.90938,
+        13.13854
+      ],
+      "extra": {
+        "before": 77.21499,
+        "after": 62.86986,
+        "saved": 14.34513
+      },
+      "all_before_mean": 75.87917,
+      "all_after_mean": 77.021073,
+      "all_before_median": 77.21499,
+      "all_after_median": 65.56312
+    },
+    "sky_total": {
+      "before": 10.391033499999999,
+      "after": 1.6266295,
+      "saved": 8.764404,
+      "pairs": [
+        8.288225,
+        9.240583
+      ],
+      "extra": {
+        "before": 11.052513,
+        "after": 1.168456,
+        "saved": 9.884057
+      },
+      "all_before_mean": 10.611527,
+      "all_after_mean": 1.473905,
+      "all_before_median": 10.551354,
+      "all_after_median": 1.310771
+    },
+    "sky_spell_in_total": {
+      "before": 8.0447335,
+      "after": 0.4007155,
+      "saved": 7.644018,
+      "pairs": [
+        7.4672,
+        7.820836
+      ],
+      "extra": {
+        "before": 8.568446,
+        "after": 0.290308,
+        "saved": 8.278138
+      },
+      "all_before_mean": 8.219304,
+      "all_after_mean": 0.363913,
+      "all_before_median": 8.165169,
+      "all_after_median": 0.344333
+    }
+  },
+  "restoration": {
+    "held": 14,
+    "restored": {
+      "test_files_absent": 20,
+      "control": {
+        "modlist.txt": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins.txt": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958",
+        "loadorder.txt": "A8562B37A25B6B341A194B8F0A43710515F1A3597CD460C1B9B3B385A8722BC2",
+        "archives.txt": "52B8DF91FB3E1F38D1EF2B6C9E93F86FECD8C4224A6F83D35671A4ACDA630EA6",
+        "skyrim.ini": "5246448D0A3569B4BD0D9ECD40F8E0C7AE8DC854F184763375249460AC64AA42",
+        "skyrimprefs.ini": "F6BC6A64C39581CA4E8FD71C3F697E8192A5FF396754C11D015637CEA2D293AC",
+        "skyrimcustom.ini": "A29A359BF7801D887AE997F267B04678BFF33436DC342E88C6A9AE9CDFF1EB1F",
+        "ModOrganizer.exe": "442B354A8F34754DA0048654C44D27F51628FEBA54CE46C3187CF58D6C43E622",
+        "SkyrimSE.exe": "C434208894F07F604B852F29B8EDC3A58C4DE63DE783373733E72B2B73F33BE9",
+        "DevBench.dll": "4C8DE5C10A481050CEB04BCB5E5F2F72536FD7CCDC7DFEE3DA596E7E6064A6E7"
+      },
+      "controls_verified": 10,
+      "rootbuilder": true,
+      "running": 0,
+      "lease_released": true,
+      "checked": "2026-12-12T21:32:14.8477441+09:00"
+    },
+    "images": 288,
+    "screenshot_bytes": 4328518727,
+    "run_counter_delta": 7
+  },
+  "plugins": {
+    "AsyncShaderStartup.ini": "7141D0A01FB76C411E7B8DDE484652B1603C2448F6F64B8DEF67B46373ADA820",
+    "AsyncShaderStartup.dll": "25F34394CD92454B740D7B1BE5AA3853399F8DDBBE2FE95B2204FF9E39A2A45A",
+    "FasterSaveAndStartupLoading.ini": "872870A2C2FAAC9A0184DDF24228BA031B7ECA0C4CDA2D6605FE669227ECB160",
+    "FasterSaveAndStartupLoading.dll": "57C0390ACAB4AC67811DD9E4678C4B25AEB66912BDCE56479FFF57EB69BCB767",
+    "CompassNavigationOverhaul.dll": "76EBF2A101F58C85F14E6183AAF196F00F56DE551E25C607FE7F9AE2C6D22034",
+    "OpenAnimationReplacer.dll": "0BE38DCB0BE91AA459D0ECE0C139D1CA252F1532E84FF4C1544B45007F986AF2",
+    "SkyrimLoadTrace.dll": "704A3994344A097E58623709896811C95041ACEC673FA033230B5D024A32631A",
+    "SkyrimStartupShaders.dll": "25769B432AA43C488A87D3CD0C395B5A8ED1644A958738D2040B7CE4DBA151D8",
+    "po3_KeywordItemDistributor.dll": "1EEEF028D404BC1D0DF93DEEEE2400E8F4A3EDF5E3211DD0F1144D829443CF52",
+    "LoadAccel.dll": "CC20EEE64CE6D9FD9DC55D00DE5A25CE0DFC0977E0076881C1CE63D2640942C5",
+    "SkyrimChildWalk.dll": "B0E6AC4F1CCB23B7F21BD7550266212B7142D36926CAFF5C655BDE95215EC462",
+    "SkyrimChildWalk.fast": "3B8B6CD3FF7A6BA810B2939BC3EEDD56FD49A2604F010FCDE37DFA908F519D1C",
+    "SkyrimStartupForms.dll": "283356105593504B32D651C1972E9CA3EE737777C464C926A816D45148AD7398",
+    "SkyrimSpellAudit.dll": "7CE79F94D1430C0B127C14790E88457E074C8E60D78EA76D490D4099018DB615"
+  },
+  "vfs": {
+    "usvfs_x64.dll": "4467C93690048F09EEF1DB68D005C082C011A238268CCB8FFCE756FE33AA343B",
+    "usvfs_x86.dll": "BAC35E9B5D972AE77EC962F50371E854873E29784D717DF965C6B61F35B31C4E",
+    "usvfs_proxy_x64.exe": "E49D867D5FD5BCD019874803AB0AC9B65E0E1BA66FB2FDD5F7275FF3B615F79B",
+    "usvfs_proxy_x86.exe": "5C3B8D2D9807E4A5ED7F7F197635B97E201D49707C23DA50330E3C6291DA2A86"
+  }
+}

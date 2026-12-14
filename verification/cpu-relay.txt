@@ -1,0 +1,55 @@
+Round 1
+Standalone C++ only, serial vs sliced, median of 21 alternating rounds
+32-bit independent   1.496 -> 1.219 ns/key  1.23x
+32-bit dependent     6.056 -> 2.224 ns/key  2.72x
+64-bit independent   3.396 -> 1.368 ns/key  2.48x
+64-bit dependent     12.334 -> 3.182 ns/key  3.88x
+Standalone C++ with a static two-jump relay for the sliced implementation
+32-bit independent   1.363 -> 1.407 ns/key  0.97x
+32-bit dependent     6.070 -> 2.231 ns/key  2.72x
+64-bit independent   3.314 -> 1.629 ns/key  2.03x
+64-bit dependent     12.472 -> 3.171 ns/key  3.93x
+Round 2
+Standalone C++ only, serial vs sliced, median of 21 alternating rounds
+32-bit independent   1.579 -> 1.354 ns/key  1.17x
+32-bit dependent     6.151 -> 2.218 ns/key  2.77x
+64-bit independent   4.110 -> 1.599 ns/key  2.57x
+64-bit dependent     12.294 -> 3.206 ns/key  3.83x
+Standalone C++ with a static two-jump relay for the sliced implementation
+32-bit independent   1.710 -> 1.868 ns/key  0.92x
+32-bit dependent     6.080 -> 2.234 ns/key  2.72x
+64-bit independent   3.520 -> 1.881 ns/key  1.87x
+64-bit dependent     12.319 -> 3.162 ns/key  3.90x
+Round 3
+Standalone C++ only, serial vs sliced, median of 21 alternating rounds
+32-bit independent   1.659 -> 1.511 ns/key  1.10x
+32-bit dependent     6.238 -> 2.275 ns/key  2.74x
+64-bit independent   4.317 -> 1.899 ns/key  2.27x
+64-bit dependent     12.362 -> 3.174 ns/key  3.90x
+Standalone C++ with a static two-jump relay for the sliced implementation
+32-bit independent   1.515 -> 1.694 ns/key  0.89x
+32-bit dependent     6.089 -> 2.230 ns/key  2.73x
+64-bit independent   3.965 -> 1.734 ns/key  2.29x
+64-bit dependent     12.334 -> 3.191 ns/key  3.87x
+Round 4
+Standalone C++ only, serial vs sliced, median of 21 alternating rounds
+32-bit independent   1.448 -> 1.309 ns/key  1.11x
+32-bit dependent     6.033 -> 2.190 ns/key  2.76x
+64-bit independent   3.668 -> 1.706 ns/key  2.15x
+64-bit dependent     12.299 -> 3.161 ns/key  3.89x
+Standalone C++ with a static two-jump relay for the sliced implementation
+32-bit independent   1.738 -> 1.892 ns/key  0.92x
+32-bit dependent     6.308 -> 2.230 ns/key  2.83x
+64-bit independent   3.997 -> 2.141 ns/key  1.87x
+64-bit dependent     12.274 -> 3.107 ns/key  3.95x
+Round 5
+Standalone C++ only, serial vs sliced, median of 21 alternating rounds
+32-bit independent   1.282 -> 1.281 ns/key  1.00x
+32-bit dependent     6.006 -> 2.144 ns/key  2.80x
+64-bit independent   3.501 -> 1.620 ns/key  2.16x
+64-bit dependent     12.310 -> 3.159 ns/key  3.90x
+Standalone C++ with a static two-jump relay for the sliced implementation
+32-bit independent   1.230 -> 1.359 ns/key  0.91x
+32-bit dependent     5.996 -> 2.146 ns/key  2.79x
+64-bit independent   3.681 -> 1.827 ns/key  2.01x
+64-bit dependent     12.218 -> 3.045 ns/key  4.01x

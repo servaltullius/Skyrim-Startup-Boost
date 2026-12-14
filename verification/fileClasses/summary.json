@@ -1,0 +1,2740 @@
+{
+ "pin": "ec4bc8fbb235fbc50f8d6f47010c1d801fa9c0435da38cce36d993dea649ce7b",
+ "restored": "2026-12-14T00:18:35.4149185+09:00",
+ "sessions": 4,
+ "totals": [
+  {
+   "main_early": {
+    "count": 17989,
+    "ms": 2108.525
+   },
+   "main_loading": {
+    "count": 17242,
+    "ms": 202.6606
+   },
+   "loader_later": {
+    "count": 4789,
+    "ms": 297.2272
+   },
+   "main_later": {
+    "count": 69,
+    "ms": 3.1499
+   },
+   "main_plugins": {
+    "count": 201055,
+    "ms": 3753.3941
+   },
+   "loader_loading": {
+    "count": 271023,
+    "ms": 4517.1755
+   }
+  },
+  {
+   "loader_loading": {
+    "count": 270582,
+    "ms": 2848.992
+   },
+   "main_plugins": {
+    "count": 193135,
+    "ms": 2786.2316
+   },
+   "loader_later": {
+    "count": 4789,
+    "ms": 206.8333
+   },
+   "main_later": {
+    "count": 69,
+    "ms": 2.7651
+   },
+   "main_loading": {
+    "count": 17235,
+    "ms": 321.3905
+   },
+   "main_early": {
+    "count": 17989,
+    "ms": 1998.3769
+   }
+  },
+  {
+   "main_plugins": {
+    "count": 73073,
+    "ms": 1283.911
+   },
+   "main_early": {
+    "count": 17989,
+    "ms": 1940.0055
+   },
+   "main_loading": {
+    "count": 17235,
+    "ms": 304.2177
+   },
+   "loader_loading": {
+    "count": 270582,
+    "ms": 3008.601
+   },
+   "loader_later": {
+    "count": 4789,
+    "ms": 223.88
+   },
+   "main_later": {
+    "count": 69,
+    "ms": 3.1675
+   }
+  },
+  {
+   "loader_loading": {
+    "count": 270582,
+    "ms": 3060.8345
+   },
+   "main_loading": {
+    "count": 17235,
+    "ms": 310.1656
+   },
+   "main_plugins": {
+    "count": 73169,
+    "ms": 1285.8951
+   },
+   "loader_later": {
+    "count": 4789,
+    "ms": 196.9707
+   },
+   "main_early": {
+    "count": 17989,
+    "ms": 1973.9534
+   },
+   "main_later": {
+    "count": 69,
+    "ms": 2.7371
+   }
+  }
+ ],
+ "ranking": [
+  {
+   "role": "main",
+   "phase": "early",
+   "operation": "Load",
+   "topic": "Library",
+   "status": "Unknown",
+   "calls": [
+    1376,
+    1376
+   ],
+   "ms": [
+    831.4589,
+    852.4102
+   ],
+   "max_ms": [
+    201.6888,
+    198.2186
+   ],
+   "names": [
+    1376,
+    1376
+   ],
+   "unique": [
+    796,
+    796
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    829.3365,
+    850.1524
+   ],
+   "mean_ms": 841.9345,
+   "repeat_ms": 2.1901
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "Create",
+   "topic": "Plugin",
+   "status": "Success",
+   "calls": [
+    12878,
+    12878
+   ],
+   "ms": [
+    657.1046,
+    687.4535
+   ],
+   "max_ms": [
+    1.8678,
+    1.1477
+   ],
+   "names": [
+    12878,
+    12878
+   ],
+   "unique": [
+    8588,
+    8588
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    436.6423,
+    450.4751
+   ],
+   "mean_ms": 672.279,
+   "repeat_ms": 228.7203
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "Directory",
+   "topic": "None",
+   "status": "Unknown",
+   "calls": [
+    8614,
+    8614
+   ],
+   "ms": [
+    631.1114,
+    635.2075
+   ],
+   "max_ms": [
+    22.3392,
+    14.5043
+   ],
+   "names": [
+    0,
+    0
+   ],
+   "unique": [
+    0,
+    0
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    0.0,
+    0.0
+   ],
+   "mean_ms": 633.1594,
+   "repeat_ms": null
+  },
+  {
+   "role": "main",
+   "phase": "early",
+   "operation": "Directory",
+   "topic": "None",
+   "status": "Unknown",
+   "calls": [
+    2704,
+    2704
+   ],
+   "ms": [
+    573.4695,
+    565.9649
+   ],
+   "max_ms": [
+    1.8048,
+    1.3974
+   ],
+   "names": [
+    0,
+    0
+   ],
+   "unique": [
+    0,
+    0
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    0.0,
+    0.0
+   ],
+   "mean_ms": 569.7172,
+   "repeat_ms": null
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "Load",
+   "topic": "Library",
+   "status": "Unknown",
+   "calls": [
+    463,
+    463
+   ],
+   "ms": [
+    334.894,
+    343.5455
+   ],
+   "max_ms": [
+    17.4436,
+    21.8194
+   ],
+   "names": [
+    463,
+    463
+   ],
+   "unique": [
+    99,
+    99
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    142.0467,
+    152.2695
+   ],
+   "mean_ms": 339.2197,
+   "repeat_ms": 192.0616
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "Create",
+   "topic": "Plugin",
+   "status": "PathMissing",
+   "calls": [
+    8580,
+    8580
+   ],
+   "ms": [
+    280.822,
+    298.0368
+   ],
+   "max_ms": [
+    3.7918,
+    1.8937
+   ],
+   "names": [
+    8580,
+    8580
+   ],
+   "unique": [
+    4290,
+    4290
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    160.2336,
+    166.78
+   ],
+   "mean_ms": 289.4294,
+   "repeat_ms": 125.9226
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "Profile",
+   "topic": "Ini",
+   "status": "Unknown",
+   "calls": [
+    7444,
+    7444
+   ],
+   "ms": [
+    286.6139,
+    278.2216
+   ],
+   "max_ms": [
+    0.4728,
+    0.6417
+   ],
+   "names": [
+    7444,
+    7444
+   ],
+   "unique": [
+    24,
+    24
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    2.8509,
+    2.6184
+   ],
+   "mean_ms": 282.4178,
+   "repeat_ms": 279.6832
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "Find",
+   "topic": "Pattern",
+   "status": "Success",
+   "calls": [
+    1451,
+    1451
+   ],
+   "ms": [
+    197.5493,
+    190.4225
+   ],
+   "max_ms": [
+    12.5921,
+    12.7398
+   ],
+   "names": [
+    1451,
+    1451
+   ],
+   "unique": [
+    1438,
+    1438
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    146.0883,
+    139.7968
+   ],
+   "mean_ms": 193.9859,
+   "repeat_ms": 51.0434
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "DirOpen",
+   "topic": "Folder",
+   "status": "Success",
+   "calls": [
+    1646,
+    1646
+   ],
+   "ms": [
+    176.4827,
+    186.83
+   ],
+   "max_ms": [
+    3.1986,
+    5.7459
+   ],
+   "names": [
+    1646,
+    1646
+   ],
+   "unique": [
+    8,
+    8
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    0.7959,
+    0.7215
+   ],
+   "mean_ms": 181.6564,
+   "repeat_ms": 180.8977
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "AttributeEx",
+   "topic": "Settings",
+   "status": "PathMissing",
+   "calls": [
+    69935,
+    69935
+   ],
+   "ms": [
+    161.6176,
+    159.8367
+   ],
+   "max_ms": [
+    0.1345,
+    0.0637
+   ],
+   "names": [
+    69935,
+    69935
+   ],
+   "unique": [
+    35862,
+    35862
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    83.641,
+    82.6819
+   ],
+   "mean_ms": 160.7271,
+   "repeat_ms": 77.5657
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "AttributeEx",
+   "topic": "Archive",
+   "status": "NameMissing",
+   "calls": [
+    26092,
+    26092
+   ],
+   "ms": [
+    163.1391,
+    155.8173
+   ],
+   "max_ms": [
+    1.8724,
+    0.1049
+   ],
+   "names": [
+    26092,
+    26092
+   ],
+   "unique": [
+    13038,
+    13038
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    88.7952,
+    85.7725
+   ],
+   "mean_ms": 159.4782,
+   "repeat_ms": 72.1943
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "Create",
+   "topic": "Archive",
+   "status": "NameMissing",
+   "calls": [
+    6577,
+    6577
+   ],
+   "ms": [
+    149.7967,
+    150.4777
+   ],
+   "max_ms": [
+    0.0901,
+    0.1327
+   ],
+   "names": [
+    6577,
+    6577
+   ],
+   "unique": [
+    6573,
+    6573
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    149.7144,
+    150.3921
+   ],
+   "mean_ms": 150.1372,
+   "repeat_ms": 0.084
+  },
+  {
+   "role": "loader",
+   "phase": "later",
+   "operation": "Create",
+   "topic": "Other",
+   "status": "Success",
+   "calls": [
+    1890,
+    1890
+   ],
+   "ms": [
+    151.7399,
+    136.7253
+   ],
+   "max_ms": [
+    0.1657,
+    0.1371
+   ],
+   "names": [
+    1890,
+    1890
+   ],
+   "unique": [
+    1890,
+    1890
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    151.7399,
+    136.7253
+   ],
+   "mean_ms": 144.2326,
+   "repeat_ms": 0.0
+  },
+  {
+   "role": "main",
+   "phase": "loading",
+   "operation": "AttributeEx",
+   "topic": "Settings",
+   "status": "PathMissing",
+   "calls": [
+    8120,
+    8120
+   ],
+   "ms": [
+    134.3131,
+    140.1582
+   ],
+   "max_ms": [
+    0.1787,
+    0.2647
+   ],
+   "names": [
+    8120,
+    8120
+   ],
+   "unique": [
+    4057,
+    4057
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    70.4543,
+    74.6245
+   ],
+   "mean_ms": 137.2356,
+   "repeat_ms": 64.6962
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "AttributeEx",
+   "topic": "Ini",
+   "status": "PathMissing",
+   "calls": [
+    51062,
+    51062
+   ],
+   "ms": [
+    132.1021,
+    135.3878
+   ],
+   "max_ms": [
+    0.0482,
+    0.0435
+   ],
+   "names": [
+    51062,
+    51062
+   ],
+   "unique": [
+    25531,
+    25531
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    66.4049,
+    67.901
+   ],
+   "mean_ms": 133.745,
+   "repeat_ms": 66.5921
+  },
+  {
+   "role": "main",
+   "phase": "loading",
+   "operation": "AttributeEx",
+   "topic": "Settings",
+   "status": "NameMissing",
+   "calls": [
+    8120,
+    8120
+   ],
+   "ms": [
+    124.7886,
+    127.7296
+   ],
+   "max_ms": [
+    38.5682,
+    39.6823
+   ],
+   "names": [
+    8120,
+    8120
+   ],
+   "unique": [
+    4057,
+    4057
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    79.8944,
+    81.659
+   ],
+   "mean_ms": 126.2591,
+   "repeat_ms": 45.4824
+  },
+  {
+   "role": "main",
+   "phase": "early",
+   "operation": "Create",
+   "topic": "Log",
+   "status": "Success",
+   "calls": [
+    804,
+    804
+   ],
+   "ms": [
+    115.0823,
+    121.4534
+   ],
+   "max_ms": [
+    2.3779,
+    2.5783
+   ],
+   "names": [
+    804,
+    804
+   ],
+   "unique": [
+    348,
+    348
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    67.3849,
+    68.0223
+   ],
+   "mean_ms": 118.2679,
+   "repeat_ms": 50.5643
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "Close",
+   "topic": "None",
+   "status": "Unknown",
+   "calls": [
+    25804,
+    25804
+   ],
+   "ms": [
+    113.0149,
+    116.0106
+   ],
+   "max_ms": [
+    0.8497,
+    0.988
+   ],
+   "names": [
+    0,
+    0
+   ],
+   "unique": [
+    0,
+    0
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    0.0,
+    0.0
+   ],
+   "mean_ms": 114.5127,
+   "repeat_ms": null
+  },
+  {
+   "role": "main",
+   "phase": "early",
+   "operation": "Find",
+   "topic": "Pattern",
+   "status": "Success",
+   "calls": [
+    498,
+    498
+   ],
+   "ms": [
+    97.7602,
+    102.873
+   ],
+   "max_ms": [
+    14.543,
+    12.6152
+   ],
+   "names": [
+    498,
+    498
+   ],
+   "unique": [
+    481,
+    481
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    61.8731,
+    68.4827
+   ],
+   "mean_ms": 100.3166,
+   "repeat_ms": 35.1387
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "AttributeEx",
+   "topic": "Plugin",
+   "status": "Success",
+   "calls": [
+    4291,
+    4291
+   ],
+   "ms": [
+    82.793,
+    83.225
+   ],
+   "max_ms": [
+    3.483,
+    1.78
+   ],
+   "names": [
+    4291,
+    4291
+   ],
+   "unique": [
+    4291,
+    4291
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    82.793,
+    83.225
+   ],
+   "mean_ms": 83.009,
+   "repeat_ms": 0.0
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "Create",
+   "topic": "Archive",
+   "status": "Success",
+   "calls": [
+    1990,
+    1990
+   ],
+   "ms": [
+    82.5441,
+    82.837
+   ],
+   "max_ms": [
+    0.2432,
+    0.3647
+   ],
+   "names": [
+    1990,
+    1990
+   ],
+   "unique": [
+    1990,
+    1990
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    82.5441,
+    82.837
+   ],
+   "mean_ms": 82.6906,
+   "repeat_ms": 0.0001
+  },
+  {
+   "role": "main",
+   "phase": "early",
+   "operation": "Profile",
+   "topic": "Ini",
+   "status": "Unknown",
+   "calls": [
+    1437,
+    1437
+   ],
+   "ms": [
+    68.6433,
+    78.1783
+   ],
+   "max_ms": [
+    0.2182,
+    0.2726
+   ],
+   "names": [
+    1437,
+    1437
+   ],
+   "unique": [
+    32,
+    32
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    2.7312,
+    2.974
+   ],
+   "mean_ms": 73.4108,
+   "repeat_ms": 70.5582
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "AttributeEx",
+   "topic": "Settings",
+   "status": "NameMissing",
+   "calls": [
+    34032,
+    34032
+   ],
+   "ms": [
+    64.6258,
+    63.1262
+   ],
+   "max_ms": [
+    0.0367,
+    0.0655
+   ],
+   "names": [
+    34032,
+    34032
+   ],
+   "unique": [
+    17008,
+    17008
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    32.4095,
+    31.6874
+   ],
+   "mean_ms": 63.876,
+   "repeat_ms": 31.8275
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "Create",
+   "topic": "Archive",
+   "status": "Success",
+   "calls": [
+    1991,
+    1991
+   ],
+   "ms": [
+    62.3517,
+    63.1149
+   ],
+   "max_ms": [
+    2.0974,
+    2.0107
+   ],
+   "names": [
+    1991,
+    1991
+   ],
+   "unique": [
+    1989,
+    1989
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    62.304,
+    63.0686
+   ],
+   "mean_ms": 62.7333,
+   "repeat_ms": 0.047
+  },
+  {
+   "role": "main",
+   "phase": "early",
+   "operation": "Find",
+   "topic": "Pattern",
+   "status": "PathMissing",
+   "calls": [
+    1,
+    1
+   ],
+   "ms": [
+    61.4745,
+    57.2871
+   ],
+   "max_ms": [
+    61.4745,
+    57.2871
+   ],
+   "names": [
+    1,
+    1
+   ],
+   "unique": [
+    1,
+    1
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    61.4745,
+    57.2871
+   ],
+   "mean_ms": 59.3808,
+   "repeat_ms": 0.0
+  },
+  {
+   "role": "main",
+   "phase": "early",
+   "operation": "Create",
+   "topic": "Ini",
+   "status": "Success",
+   "calls": [
+    990,
+    990
+   ],
+   "ms": [
+    62.7846,
+    54.2643
+   ],
+   "max_ms": [
+    6.7956,
+    4.7377
+   ],
+   "names": [
+    990,
+    990
+   ],
+   "unique": [
+    871,
+    871
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    56.2603,
+    47.5316
+   ],
+   "mean_ms": 58.5245,
+   "repeat_ms": 6.6286
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "AttributeEx",
+   "topic": "Mesh",
+   "status": "PathMissing",
+   "calls": [
+    18352,
+    18352
+   ],
+   "ms": [
+    55.7821,
+    50.5275
+   ],
+   "max_ms": [
+    0.0579,
+    0.0491
+   ],
+   "names": [
+    18352,
+    18352
+   ],
+   "unique": [
+    8360,
+    8360
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    26.574,
+    23.9413
+   ],
+   "mean_ms": 53.1548,
+   "repeat_ms": 27.8972
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "Close",
+   "topic": "None",
+   "status": "Unknown",
+   "calls": [
+    20672,
+    20768
+   ],
+   "ms": [
+    51.1565,
+    53.3738
+   ],
+   "max_ms": [
+    0.1075,
+    0.084
+   ],
+   "names": [
+    0,
+    0
+   ],
+   "unique": [
+    0,
+    0
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    0.0,
+    0.0
+   ],
+   "mean_ms": 52.2652,
+   "repeat_ms": null
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "Create",
+   "topic": "Other",
+   "status": "Success",
+   "calls": [
+    1040,
+    1040
+   ],
+   "ms": [
+    45.5782,
+    48.9085
+   ],
+   "max_ms": [
+    4.2287,
+    3.7651
+   ],
+   "names": [
+    1040,
+    1040
+   ],
+   "unique": [
+    72,
+    72
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    13.106,
+    12.6833
+   ],
+   "mean_ms": 47.2433,
+   "repeat_ms": 34.3486
+  },
+  {
+   "role": "main",
+   "phase": "early",
+   "operation": "Create",
+   "topic": "Settings",
+   "status": "Success",
+   "calls": [
+    983,
+    983
+   ],
+   "ms": [
+    38.8143,
+    44.0116
+   ],
+   "max_ms": [
+    0.1997,
+    0.2889
+   ],
+   "names": [
+    983,
+    983
+   ],
+   "unique": [
+    906,
+    906
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    34.6844,
+    39.508
+   ],
+   "mean_ms": 41.413,
+   "repeat_ms": 4.3168
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "Basic",
+   "topic": "Library",
+   "status": "Success",
+   "calls": [
+    1363,
+    1363
+   ],
+   "ms": [
+    37.9887,
+    38.9323
+   ],
+   "max_ms": [
+    0.1585,
+    0.0988
+   ],
+   "names": [
+    1363,
+    1363
+   ],
+   "unique": [
+    7,
+    7
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    0.4049,
+    0.3446
+   ],
+   "mean_ms": 38.4605,
+   "repeat_ms": 38.0858
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "Create",
+   "topic": "Settings",
+   "status": "Success",
+   "calls": [
+    817,
+    817
+   ],
+   "ms": [
+    36.0522,
+    36.2901
+   ],
+   "max_ms": [
+    0.2396,
+    0.2731
+   ],
+   "names": [
+    817,
+    817
+   ],
+   "unique": [
+    799,
+    799
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    34.5687,
+    34.8961
+   ],
+   "mean_ms": 36.1711,
+   "repeat_ms": 1.4387
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "Open",
+   "topic": "Other",
+   "status": "Success",
+   "calls": [
+    854,
+    854
+   ],
+   "ms": [
+    35.3231,
+    36.1641
+   ],
+   "max_ms": [
+    0.1575,
+    0.1413
+   ],
+   "names": [
+    854,
+    854
+   ],
+   "unique": [
+    64,
+    64
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    2.8584,
+    2.9934
+   ],
+   "mean_ms": 35.7436,
+   "repeat_ms": 32.8177
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "Create",
+   "topic": "Ini",
+   "status": "Success",
+   "calls": [
+    476,
+    476
+   ],
+   "ms": [
+    33.3136,
+    31.5835
+   ],
+   "max_ms": [
+    2.6297,
+    3.0636
+   ],
+   "names": [
+    476,
+    476
+   ],
+   "unique": [
+    372,
+    372
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    29.2113,
+    27.3592
+   ],
+   "mean_ms": 32.4485,
+   "repeat_ms": 4.1633
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "AttributeEx",
+   "topic": "Ini",
+   "status": "NameMissing",
+   "calls": [
+    4161,
+    4161
+   ],
+   "ms": [
+    31.7403,
+    28.6863
+   ],
+   "max_ms": [
+    0.0656,
+    0.0394
+   ],
+   "names": [
+    4161,
+    4161
+   ],
+   "unique": [
+    4159,
+    4159
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    31.7267,
+    28.6712
+   ],
+   "mean_ms": 30.2133,
+   "repeat_ms": 0.0144
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "AttributeEx",
+   "topic": "Other",
+   "status": "NameMissing",
+   "calls": [
+    8872,
+    8872
+   ],
+   "ms": [
+    27.0392,
+    26.4621
+   ],
+   "max_ms": [
+    0.278,
+    0.2795
+   ],
+   "names": [
+    8872,
+    8872
+   ],
+   "unique": [
+    4214,
+    4214
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    16.0417,
+    15.4734
+   ],
+   "mean_ms": 26.7507,
+   "repeat_ms": 10.9931
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "Open",
+   "topic": "Library",
+   "status": "Success",
+   "calls": [
+    1367,
+    1367
+   ],
+   "ms": [
+    25.288,
+    25.8282
+   ],
+   "max_ms": [
+    0.2054,
+    0.0883
+   ],
+   "names": [
+    1367,
+    1367
+   ],
+   "unique": [
+    9,
+    9
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    0.245,
+    0.2224
+   ],
+   "mean_ms": 25.5581,
+   "repeat_ms": 25.3244
+  },
+  {
+   "role": "main",
+   "phase": "early",
+   "operation": "Close",
+   "topic": "None",
+   "status": "Unknown",
+   "calls": [
+    6395,
+    6395
+   ],
+   "ms": [
+    24.2118,
+    26.0987
+   ],
+   "max_ms": [
+    0.3586,
+    0.2141
+   ],
+   "names": [
+    0,
+    0
+   ],
+   "unique": [
+    0,
+    0
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    0.0,
+    0.0
+   ],
+   "mean_ms": 25.1553,
+   "repeat_ms": null
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "Create",
+   "topic": "Strings",
+   "status": "Success",
+   "calls": [
+    505,
+    505
+   ],
+   "ms": [
+    24.0991,
+    25.2814
+   ],
+   "max_ms": [
+    0.37,
+    0.2549
+   ],
+   "names": [
+    505,
+    505
+   ],
+   "unique": [
+    422,
+    422
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    20.8956,
+    22.1275
+   ],
+   "mean_ms": 24.6902,
+   "repeat_ms": 3.1787
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "Create",
+   "topic": "Settings",
+   "status": "Success",
+   "calls": [
+    710,
+    710
+   ],
+   "ms": [
+    24.0136,
+    24.5733
+   ],
+   "max_ms": [
+    0.1808,
+    0.1288
+   ],
+   "names": [
+    710,
+    710
+   ],
+   "unique": [
+    701,
+    701
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    23.4782,
+    24.0465
+   ],
+   "mean_ms": 24.2934,
+   "repeat_ms": 0.531
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "AttributeEx",
+   "topic": "Other",
+   "status": "PathMissing",
+   "calls": [
+    8870,
+    8870
+   ],
+   "ms": [
+    21.1147,
+    21.0699
+   ],
+   "max_ms": [
+    0.0506,
+    0.054
+   ],
+   "names": [
+    8870,
+    8870
+   ],
+   "unique": [
+    4210,
+    4210
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    10.7065,
+    10.7035
+   ],
+   "mean_ms": 21.0923,
+   "repeat_ms": 10.3873
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "AttributeEx",
+   "topic": "Archive",
+   "status": "Success",
+   "calls": [
+    1990,
+    1990
+   ],
+   "ms": [
+    21.4263,
+    20.4512
+   ],
+   "max_ms": [
+    0.6716,
+    0.0428
+   ],
+   "names": [
+    1990,
+    1990
+   ],
+   "unique": [
+    1990,
+    1990
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    21.4263,
+    20.4512
+   ],
+   "mean_ms": 20.9387,
+   "repeat_ms": -0.0
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "DirOpen",
+   "topic": "None",
+   "status": "Success",
+   "calls": [
+    396,
+    396
+   ],
+   "ms": [
+    18.3445,
+    18.6993
+   ],
+   "max_ms": [
+    0.1507,
+    0.1196
+   ],
+   "names": [
+    0,
+    0
+   ],
+   "unique": [
+    0,
+    0
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    0.0,
+    0.0
+   ],
+   "mean_ms": 18.5219,
+   "repeat_ms": null
+  },
+  {
+   "role": "main",
+   "phase": "loading",
+   "operation": "Create",
+   "topic": "Settings",
+   "status": "Success",
+   "calls": [
+    230,
+    230
+   ],
+   "ms": [
+    17.5059,
+    18.3176
+   ],
+   "max_ms": [
+    0.2474,
+    0.1754
+   ],
+   "names": [
+    230,
+    230
+   ],
+   "unique": [
+    230,
+    230
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    17.5059,
+    18.3176
+   ],
+   "mean_ms": 17.9117,
+   "repeat_ms": -0.0
+  },
+  {
+   "role": "loader",
+   "phase": "later",
+   "operation": "Directory",
+   "topic": "None",
+   "status": "Unknown",
+   "calls": [
+    332,
+    332
+   ],
+   "ms": [
+    18.4424,
+    16.022
+   ],
+   "max_ms": [
+    0.9512,
+    0.8602
+   ],
+   "names": [
+    0,
+    0
+   ],
+   "unique": [
+    0,
+    0
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    0.0,
+    0.0
+   ],
+   "mean_ms": 17.2322,
+   "repeat_ms": null
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "Create",
+   "topic": "Image",
+   "status": "Success",
+   "calls": [
+    323,
+    323
+   ],
+   "ms": [
+    15.8247,
+    17.9642
+   ],
+   "max_ms": [
+    0.1747,
+    0.1116
+   ],
+   "names": [
+    323,
+    323
+   ],
+   "unique": [
+    176,
+    176
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    9.2428,
+    9.484
+   ],
+   "mean_ms": 16.8944,
+   "repeat_ms": 7.531
+  },
+  {
+   "role": "main",
+   "phase": "early",
+   "operation": "DirCreate",
+   "topic": "Other",
+   "status": "Other",
+   "calls": [
+    215,
+    215
+   ],
+   "ms": [
+    15.7616,
+    16.5312
+   ],
+   "max_ms": [
+    0.1628,
+    1.0194
+   ],
+   "names": [
+    215,
+    215
+   ],
+   "unique": [
+    21,
+    21
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    1.2753,
+    1.3466
+   ],
+   "mean_ms": 16.1464,
+   "repeat_ms": 14.8354
+  },
+  {
+   "role": "main",
+   "phase": "early",
+   "operation": "Create",
+   "topic": "Data",
+   "status": "Success",
+   "calls": [
+    267,
+    267
+   ],
+   "ms": [
+    15.4254,
+    16.5304
+   ],
+   "max_ms": [
+    0.1343,
+    0.1396
+   ],
+   "names": [
+    267,
+    267
+   ],
+   "unique": [
+    4,
+    4
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    0.1738,
+    0.1914
+   ],
+   "mean_ms": 15.9779,
+   "repeat_ms": 15.7953
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "Basic",
+   "topic": "Library",
+   "status": "NameMissing",
+   "calls": [
+    907,
+    907
+   ],
+   "ms": [
+    15.7769,
+    16.1128
+   ],
+   "max_ms": [
+    0.1203,
+    0.1095
+   ],
+   "names": [
+    907,
+    907
+   ],
+   "unique": [
+    3,
+    3
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    0.0911,
+    0.0482
+   ],
+   "mean_ms": 15.9448,
+   "repeat_ms": 15.8752
+  },
+  {
+   "role": "loader",
+   "phase": "later",
+   "operation": "Find",
+   "topic": "Pattern",
+   "status": "Success",
+   "calls": [
+    8,
+    8
+   ],
+   "ms": [
+    14.746,
+    13.2634
+   ],
+   "max_ms": [
+    10.8784,
+    9.7305
+   ],
+   "names": [
+    8,
+    8
+   ],
+   "unique": [
+    7,
+    7
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    14.6387,
+    13.1671
+   ],
+   "mean_ms": 14.0047,
+   "repeat_ms": 0.1018
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "Load",
+   "topic": "Library",
+   "status": "Unknown",
+   "calls": [
+    32,
+    32
+   ],
+   "ms": [
+    13.6443,
+    13.5857
+   ],
+   "max_ms": [
+    2.8156,
+    2.8486
+   ],
+   "names": [
+    32,
+    32
+   ],
+   "unique": [
+    8,
+    8
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    5.5714,
+    5.7078
+   ],
+   "mean_ms": 13.615,
+   "repeat_ms": 7.9754
+  },
+  {
+   "role": "loader",
+   "phase": "later",
+   "operation": "Close",
+   "topic": "None",
+   "status": "Unknown",
+   "calls": [
+    2115,
+    2115
+   ],
+   "ms": [
+    13.1145,
+    12.1327
+   ],
+   "max_ms": [
+    0.0565,
+    0.0542
+   ],
+   "names": [
+    0,
+    0
+   ],
+   "unique": [
+    0,
+    0
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    0.0,
+    0.0
+   ],
+   "mean_ms": 12.6236,
+   "repeat_ms": null
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "Directory",
+   "topic": "None",
+   "status": "Unknown",
+   "calls": [
+    1094,
+    1094
+   ],
+   "ms": [
+    11.4422,
+    10.9053
+   ],
+   "max_ms": [
+    0.3451,
+    0.2159
+   ],
+   "names": [
+    0,
+    0
+   ],
+   "unique": [
+    0,
+    0
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    0.0,
+    0.0
+   ],
+   "mean_ms": 11.1738,
+   "repeat_ms": null
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "Create",
+   "topic": "Mesh",
+   "status": "Success",
+   "calls": [
+    237,
+    237
+   ],
+   "ms": [
+    10.2814,
+    10.7879
+   ],
+   "max_ms": [
+    0.1598,
+    0.1768
+   ],
+   "names": [
+    237,
+    237
+   ],
+   "unique": [
+    219,
+    219
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    9.6841,
+    10.1624
+   ],
+   "mean_ms": 10.5346,
+   "repeat_ms": 0.6113
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "Load",
+   "topic": "Other",
+   "status": "Unknown",
+   "calls": [
+    20,
+    20
+   ],
+   "ms": [
+    9.4368,
+    10.7267
+   ],
+   "max_ms": [
+    1.1867,
+    1.073
+   ],
+   "names": [
+    20,
+    20
+   ],
+   "unique": [
+    6,
+    6
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    1.9996,
+    2.5561
+   ],
+   "mean_ms": 10.0817,
+   "repeat_ms": 7.8038
+  },
+  {
+   "role": "main",
+   "phase": "loading",
+   "operation": "Load",
+   "topic": "Library",
+   "status": "Unknown",
+   "calls": [
+    9,
+    9
+   ],
+   "ms": [
+    9.9042,
+    8.1548
+   ],
+   "max_ms": [
+    2.9805,
+    2.8155
+   ],
+   "names": [
+    9,
+    9
+   ],
+   "unique": [
+    4,
+    4
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    6.3558,
+    4.8506
+   ],
+   "mean_ms": 9.0295,
+   "repeat_ms": 3.4263
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "AttributeEx",
+   "topic": "Other",
+   "status": "Success",
+   "calls": [
+    948,
+    948
+   ],
+   "ms": [
+    8.6735,
+    8.9389
+   ],
+   "max_ms": [
+    0.0795,
+    0.0925
+   ],
+   "names": [
+    948,
+    948
+   ],
+   "unique": [
+    902,
+    902
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    8.4073,
+    8.676
+   ],
+   "mean_ms": 8.8062,
+   "repeat_ms": 0.2645
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "Create",
+   "topic": "Image",
+   "status": "Success",
+   "calls": [
+    189,
+    189
+   ],
+   "ms": [
+    8.1778,
+    8.9851
+   ],
+   "max_ms": [
+    0.0996,
+    0.1088
+   ],
+   "names": [
+    189,
+    189
+   ],
+   "unique": [
+    189,
+    189
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    8.1778,
+    8.9851
+   ],
+   "mean_ms": 8.5815,
+   "repeat_ms": 0.0
+  },
+  {
+   "role": "main",
+   "phase": "early",
+   "operation": "Attributes",
+   "topic": "Other",
+   "status": "Success",
+   "calls": [
+    223,
+    223
+   ],
+   "ms": [
+    7.8942,
+    8.3487
+   ],
+   "max_ms": [
+    0.0867,
+    0.1285
+   ],
+   "names": [
+    223,
+    223
+   ],
+   "unique": [
+    23,
+    23
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    0.695,
+    0.6361
+   ],
+   "mean_ms": 8.1214,
+   "repeat_ms": 7.4558
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "Attributes",
+   "topic": "Other",
+   "status": "Success",
+   "calls": [
+    238,
+    238
+   ],
+   "ms": [
+    7.9773,
+    8.2155
+   ],
+   "max_ms": [
+    0.0787,
+    0.0897
+   ],
+   "names": [
+    238,
+    238
+   ],
+   "unique": [
+    22,
+    22
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    0.8699,
+    0.9179
+   ],
+   "mean_ms": 8.0964,
+   "repeat_ms": 7.2025
+  },
+  {
+   "role": "loader",
+   "phase": "later",
+   "operation": "Create",
+   "topic": "Settings",
+   "status": "Success",
+   "calls": [
+    79,
+    79
+   ],
+   "ms": [
+    9.2882,
+    4.5756
+   ],
+   "max_ms": [
+    4.2443,
+    0.7476
+   ],
+   "names": [
+    79,
+    79
+   ],
+   "unique": [
+    45,
+    45
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    7.7871,
+    3.2834
+   ],
+   "mean_ms": 6.9319,
+   "repeat_ms": 1.3967
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "Create",
+   "topic": "Shader",
+   "status": "Success",
+   "calls": [
+    116,
+    116
+   ],
+   "ms": [
+    6.2379,
+    7.2203
+   ],
+   "max_ms": [
+    0.0959,
+    0.1779
+   ],
+   "names": [
+    116,
+    116
+   ],
+   "unique": [
+    47,
+    47
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    2.6886,
+    2.8454
+   ],
+   "mean_ms": 6.7291,
+   "repeat_ms": 3.9621
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "Create",
+   "topic": "Library",
+   "status": "Success",
+   "calls": [
+    162,
+    162
+   ],
+   "ms": [
+    6.4568,
+    6.6926
+   ],
+   "max_ms": [
+    0.205,
+    0.1522
+   ],
+   "names": [
+    162,
+    162
+   ],
+   "unique": [
+    35,
+    35
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    1.638,
+    1.5709
+   ],
+   "mean_ms": 6.5747,
+   "repeat_ms": 4.9703
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "DirCreate",
+   "topic": "Other",
+   "status": "Other",
+   "calls": [
+    70,
+    70
+   ],
+   "ms": [
+    5.7133,
+    5.9463
+   ],
+   "max_ms": [
+    0.1477,
+    0.1855
+   ],
+   "names": [
+    70,
+    70
+   ],
+   "unique": [
+    23,
+    23
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    1.7646,
+    2.0044
+   ],
+   "mean_ms": 5.8298,
+   "repeat_ms": 3.9453
+  },
+  {
+   "role": "main",
+   "phase": "early",
+   "operation": "Create",
+   "topic": "Other",
+   "status": "Success",
+   "calls": [
+    139,
+    139
+   ],
+   "ms": [
+    5.3008,
+    6.3098
+   ],
+   "max_ms": [
+    0.1385,
+    0.1418
+   ],
+   "names": [
+    139,
+    139
+   ],
+   "unique": [
+    60,
+    60
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    2.7707,
+    3.5553
+   ],
+   "mean_ms": 5.8053,
+   "repeat_ms": 2.6423
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "AttributeEx",
+   "topic": "Mesh",
+   "status": "NameMissing",
+   "calls": [
+    2224,
+    2224
+   ],
+   "ms": [
+    5.7795,
+    5.6969
+   ],
+   "max_ms": [
+    0.0524,
+    0.0526
+   ],
+   "names": [
+    2224,
+    2224
+   ],
+   "unique": [
+    1050,
+    1050
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    3.3421,
+    3.2482
+   ],
+   "mean_ms": 5.7382,
+   "repeat_ms": 2.443
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "Create",
+   "topic": "Other",
+   "status": "Success",
+   "calls": [
+    73,
+    73
+   ],
+   "ms": [
+    5.3651,
+    5.8609
+   ],
+   "max_ms": [
+    0.2933,
+    0.5555
+   ],
+   "names": [
+    73,
+    73
+   ],
+   "unique": [
+    68,
+    68
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    4.9612,
+    5.4546
+   ],
+   "mean_ms": 5.613,
+   "repeat_ms": 0.4051
+  },
+  {
+   "role": "main",
+   "phase": "loading",
+   "operation": "AttributeEx",
+   "topic": "Folder",
+   "status": "NameMissing",
+   "calls": [
+    117,
+    117
+   ],
+   "ms": [
+    6.4569,
+    4.739
+   ],
+   "max_ms": [
+    0.6027,
+    0.3411
+   ],
+   "names": [
+    117,
+    117
+   ],
+   "unique": [
+    117,
+    117
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    6.4569,
+    4.739
+   ],
+   "mean_ms": 5.5979,
+   "repeat_ms": -0.0
+  },
+  {
+   "role": "main",
+   "phase": "plugins",
+   "operation": "Load",
+   "topic": "Data",
+   "status": "Unknown",
+   "calls": [
+    2,
+    2
+   ],
+   "ms": [
+    5.6407,
+    4.9657
+   ],
+   "max_ms": [
+    5.0399,
+    4.5033
+   ],
+   "names": [
+    2,
+    2
+   ],
+   "unique": [
+    1,
+    1
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    5.0399,
+    4.5033
+   ],
+   "mean_ms": 5.3032,
+   "repeat_ms": 0.5316
+  },
+  {
+   "role": "loader",
+   "phase": "loading",
+   "operation": "Create",
+   "topic": "Animation",
+   "status": "Success",
+   "calls": [
+    114,
+    114
+   ],
+   "ms": [
+    5.1614,
+    5.0982
+   ],
+   "max_ms": [
+    0.1167,
+    0.0896
+   ],
+   "names": [
+    114,
+    114
+   ],
+   "unique": [
+    114,
+    114
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    5.1614,
+    5.0982
+   ],
+   "mean_ms": 5.1298,
+   "repeat_ms": 0.0
+  },
+  {
+   "role": "loader",
+   "phase": "later",
+   "operation": "Create",
+   "topic": "Log",
+   "status": "Success",
+   "calls": [
+    44,
+    44
+   ],
+   "ms": [
+    5.263,
+    4.129
+   ],
+   "max_ms": [
+    0.1967,
+    0.1255
+   ],
+   "names": [
+    44,
+    44
+   ],
+   "unique": [
+    2,
+    2
+   ],
+   "overflow": [
+    0,
+    0
+   ],
+   "first_ms": [
+    0.2947,
+    0.2344
+   ],
+   "mean_ms": 4.696,
+   "repeat_ms": 4.4314
+  }
+ ]
+}

@@ -1,0 +1,664 @@
+{
+  "summary": {
+    "control": {
+      "count": 2,
+      "window_s": 34.073,
+      "mo_to_menu_s": 155.7555
+    },
+    "traced": {
+      "count": 2,
+      "window_s": 33.3275,
+      "mo_to_menu_s": 142.4405,
+      "cache_writer_s": 15.77337,
+      "main_s": 0.0,
+      "other_s": 0.0,
+      "cache_writer_unattributed_s": 17.55413
+    },
+    "coverage": {
+      "implicit": 80,
+      "checked": 4182,
+      "active": 4262,
+      "observed": {
+        "trace1": 4064,
+        "trace2": 4064
+      },
+      "observed_in_all": 4064
+    }
+  },
+  "runs": [
+    {
+      "label": "control1",
+      "config": {
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "usvfs_hash": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+        "kid": "1EEEF028D404BC1D0DF93DEEEE2400E8F4A3EDF5E3211DD0F1144D829443CF52",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins_idle": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958",
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "skse": {
+          "count": 347,
+          "digest": "2587e2a408f365b2dfd5ba2882ad9bf82c4662543399215e0070d4b701641350"
+        }
+      },
+      "trace": "absent",
+      "seconds": {
+        "mo_to_game": 16.294,
+        "game_to_input": 32.23,
+        "input_to_data": 39.169,
+        "game_to_data": 71.399,
+        "data_to_menu": 68.7,
+        "game_to_menu": 140.099,
+        "mo_to_menu": 156.393,
+        "menu_to_loading_closed": 0.035,
+        "kid_lookup": 3.863,
+        "kid_distribution": 1.497,
+        "sky_total": 14.359387,
+        "sky_spell_in_total": 10.723523,
+        "oar_reported_sum": 18.026,
+        "pg_main_wait": 1.003,
+        "mo_before_root": 7.641,
+        "root_build": 2.172,
+        "mappings_to_game": 6.462
+      },
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 62700,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        }
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 4,
+          "mean_busy": 20.1,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 17,
+          "mean_busy": 44.5,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 68,
+          "mean_busy": 59.0,
+          "saturated": 14
+        },
+        "data_to_menu": {
+          "samples": 69,
+          "mean_busy": 99.8,
+          "saturated": 67
+        }
+      },
+      "window": {
+        "wall_s": 35.312,
+        "boundary_offsets_s": [
+          -0.201,
+          -0.187
+        ],
+        "cpu_s": 104.953,
+        "kernel_s": 38.484,
+        "reads": 339552,
+        "read_mib": 1100.49,
+        "top_continuous_thread_s": 25.266,
+        "main_s": 25.266
+      },
+      "begin": "2026-12-12T12:44:39.340000+09:00",
+      "end": "2026-12-12T12:45:14.652000+09:00",
+      "kid": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5"
+    },
+    {
+      "label": "trace1",
+      "config": {
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "usvfs_hash": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+        "kid": "1EEEF028D404BC1D0DF93DEEEE2400E8F4A3EDF5E3211DD0F1144D829443CF52",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins_idle": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958",
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "skse": {
+          "count": 347,
+          "digest": "2587e2a408f365b2dfd5ba2882ad9bf82c4662543399215e0070d4b701641350"
+        }
+      },
+      "trace": "12420FE72440D8FAF230C95156CA2612D449D1E278412658938BE7E139EAAAA5",
+      "seconds": {
+        "mo_to_game": 17.141,
+        "game_to_input": 33.667,
+        "input_to_data": 34.417,
+        "game_to_data": 68.084,
+        "data_to_menu": 50.717,
+        "game_to_menu": 118.801,
+        "mo_to_menu": 135.942,
+        "menu_to_loading_closed": 0.021,
+        "save_pre_to_post": 26.123,
+        "kid_lookup": 2.369,
+        "kid_distribution": 1.196,
+        "sky_total": 11.682199,
+        "sky_spell_in_total": 8.894955,
+        "oar_reported_sum": 13.084,
+        "pg_main_wait": 0.801,
+        "mo_before_root": 8.134,
+        "root_build": 2.06,
+        "mappings_to_game": 6.927
+      },
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 48592,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        },
+        "save": {
+          "save": "TN_autotest_base",
+          "playerLoaded": true,
+          "pid": 48592,
+          "frame": 7241,
+          "messageBoxOpen": false
+        }
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 51.1,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 17,
+          "mean_busy": 50.6,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 68,
+          "mean_busy": 47.9,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 50,
+          "mean_busy": 53.5,
+          "saturated": 1
+        }
+      },
+      "window": {
+        "wall_s": 31.016,
+        "boundary_offsets_s": [
+          -0.149,
+          -0.163
+        ],
+        "cpu_s": 105.188,
+        "kernel_s": 38.938,
+        "reads": 336851,
+        "read_mib": 1070.79,
+        "top_continuous_thread_s": 29.641,
+        "main_s": 29.641
+      },
+      "begin": "2026-12-12T12:50:43.103000+09:00",
+      "end": "2026-12-12T12:51:14.119000+09:00",
+      "kid": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+      "trace_data": {
+        "epoch_ns": 1797047442040006200,
+        "duration_ns": 81206382300,
+        "drift_ns": 400,
+        "registered": 120,
+        "bin_ns": 10000000,
+        "bins": 23677,
+        "threads": [
+          53324
+        ],
+        "serialize_ms": 45.933,
+        "window_ms": 31016.0,
+        "margin_ms": 2.0004,
+        "measured": {
+          "main": {
+            "calls": 0,
+            "ms": 0.0,
+            "peak_ms": 0.0
+          },
+          "cache_writer": {
+            "calls": 2257299,
+            "ms": 15014.2798,
+            "peak_ms": 3540.5755
+          },
+          "other": {
+            "calls": 0,
+            "ms": 0.0,
+            "peak_ms": 0.0
+          }
+        },
+        "ambiguous": {
+          "main": {
+            "calls": 0,
+            "ms": 0.0,
+            "peak_ms": 0.0
+          },
+          "cache_writer": {
+            "calls": 0,
+            "ms": 0.0,
+            "peak_ms": 0.0
+          },
+          "other": {
+            "calls": 0,
+            "ms": 0.0,
+            "peak_ms": 0.0
+          }
+        },
+        "outside": {
+          "main": {
+            "calls": 0,
+            "ms": 0.0,
+            "peak_ms": 0.0
+          },
+          "cache_writer": {
+            "calls": 0,
+            "ms": 0.0,
+            "peak_ms": 0.0
+          },
+          "other": {
+            "calls": 0,
+            "ms": 0.0,
+            "peak_ms": 0.0
+          }
+        },
+        "focus": "cache_writer",
+        "thread_ids": {
+          "main": 50860,
+          "cache_writer": 53324
+        },
+        "gap_bounds_ms": [
+          [
+            0.0,
+            7945.965
+          ],
+          [
+            28907.926,
+            31016.0
+          ],
+          [
+            11062.289,
+            11141.141
+          ],
+          [
+            11005.811,
+            11050.58
+          ],
+          [
+            15725.811,
+            15763.808
+          ],
+          [
+            22613.349,
+            22648.688
+          ],
+          [
+            9736.924,
+            9772.231
+          ],
+          [
+            10719.586,
+            10751.12
+          ],
+          [
+            8749.449,
+            8779.581
+          ],
+          [
+            22168.26,
+            22191.553
+          ]
+        ],
+        "gaps": [
+          {
+            "from_ms": 0.0,
+            "to_ms": 7945.965,
+            "activity": {
+              "wall_s": 7.946,
+              "boundary_offsets_s": [
+                -0.149,
+                0.102
+              ],
+              "cpu_s": 33.547,
+              "kernel_s": 12.625,
+              "reads": 165980,
+              "read_mib": 501.94,
+              "top_continuous_thread_s": 7.688,
+              "main_s": 7.688
+            }
+          },
+          {
+            "from_ms": 28907.926,
+            "to_ms": 31016.0,
+            "activity": {
+              "wall_s": 2.108,
+              "boundary_offsets_s": [
+                -0.02,
+                -0.163
+              ],
+              "cpu_s": 6.016,
+              "kernel_s": 2.406,
+              "reads": 314,
+              "read_mib": 28.78,
+              "top_continuous_thread_s": 1.938,
+              "main_s": 1.906,
+              "cache_writer_s": 1.938
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "trace2",
+      "config": {
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "usvfs_hash": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+        "kid": "1EEEF028D404BC1D0DF93DEEEE2400E8F4A3EDF5E3211DD0F1144D829443CF52",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins_idle": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958",
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "skse": {
+          "count": 347,
+          "digest": "2587e2a408f365b2dfd5ba2882ad9bf82c4662543399215e0070d4b701641350"
+        }
+      },
+      "trace": "12420FE72440D8FAF230C95156CA2612D449D1E278412658938BE7E139EAAAA5",
+      "seconds": {
+        "mo_to_game": 17.86,
+        "game_to_input": 35.321,
+        "input_to_data": 39.151,
+        "game_to_data": 74.472,
+        "data_to_menu": 56.608,
+        "game_to_menu": 131.08,
+        "mo_to_menu": 148.939,
+        "menu_to_loading_closed": 0.024,
+        "kid_lookup": 3.446,
+        "kid_distribution": 1.231,
+        "sky_total": 11.941963,
+        "sky_spell_in_total": 9.12676,
+        "oar_reported_sum": 15.232,
+        "pg_main_wait": 0.801,
+        "mo_before_root": 8.108,
+        "root_build": 2.097,
+        "mappings_to_game": 7.639
+      },
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 18368,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        }
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 68.3,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 18,
+          "mean_busy": 74.5,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 74,
+          "mean_busy": 78.0,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 56,
+          "mean_busy": 80.5,
+          "saturated": 0
+        }
+      },
+      "window": {
+        "wall_s": 35.639,
+        "boundary_offsets_s": [
+          0.026,
+          0.009
+        ],
+        "cpu_s": 100.391,
+        "kernel_s": 39.031,
+        "reads": 335954,
+        "read_mib": 1026.21,
+        "top_continuous_thread_s": 24.641,
+        "main_s": 24.641
+      },
+      "begin": "2026-12-12T12:54:11.298000+09:00",
+      "end": "2026-12-12T12:54:46.937000+09:00",
+      "kid": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+      "trace_data": {
+        "epoch_ns": 1797047650285915600,
+        "duration_ns": 91112371200,
+        "drift_ns": 500,
+        "registered": 120,
+        "bin_ns": 10000000,
+        "bins": 23905,
+        "threads": [
+          60668
+        ],
+        "serialize_ms": 54.488,
+        "window_ms": 35639.0,
+        "margin_ms": 2.0005,
+        "measured": {
+          "main": {
+            "calls": 0,
+            "ms": 0.0,
+            "peak_ms": 0.0
+          },
+          "cache_writer": {
+            "calls": 2257299,
+            "ms": 16532.4595,
+            "peak_ms": 4011.0787
+          },
+          "other": {
+            "calls": 0,
+            "ms": 0.0,
+            "peak_ms": 0.0
+          }
+        },
+        "ambiguous": {
+          "main": {
+            "calls": 0,
+            "ms": 0.0,
+            "peak_ms": 0.0
+          },
+          "cache_writer": {
+            "calls": 0,
+            "ms": 0.0,
+            "peak_ms": 0.0
+          },
+          "other": {
+            "calls": 0,
+            "ms": 0.0,
+            "peak_ms": 0.0
+          }
+        },
+        "outside": {
+          "main": {
+            "calls": 0,
+            "ms": 0.0,
+            "peak_ms": 0.0
+          },
+          "cache_writer": {
+            "calls": 0,
+            "ms": 0.0,
+            "peak_ms": 0.0
+          },
+          "other": {
+            "calls": 0,
+            "ms": 0.0,
+            "peak_ms": 0.0
+          }
+        },
+        "focus": "cache_writer",
+        "thread_ids": {
+          "main": 54632,
+          "cache_writer": 60668
+        },
+        "gap_bounds_ms": [
+          [
+            0.0,
+            9703.185
+          ],
+          [
+            32686.13,
+            35639.0
+          ],
+          [
+            13060.206,
+            13135.662
+          ],
+          [
+            11607.472,
+            11657.174
+          ],
+          [
+            25639.378,
+            25677.854
+          ],
+          [
+            13016.382,
+            13051.488
+          ],
+          [
+            12405.504,
+            12430.954
+          ],
+          [
+            25149.236,
+            25173.667
+          ],
+          [
+            12732.932,
+            12755.926
+          ],
+          [
+            11498.231,
+            11517.983
+          ]
+        ],
+        "gaps": [
+          {
+            "from_ms": 0.0,
+            "to_ms": 9703.185,
+            "activity": {
+              "wall_s": 9.703,
+              "boundary_offsets_s": [
+                0.026,
+                0.037
+              ],
+              "cpu_s": 32.5,
+              "kernel_s": 12.766,
+              "reads": 164721,
+              "read_mib": 456.54,
+              "top_continuous_thread_s": 6.547,
+              "main_s": 6.547
+            }
+          },
+          {
+            "from_ms": 32686.13,
+            "to_ms": 35639.0,
+            "activity": {
+              "wall_s": 2.953,
+              "boundary_offsets_s": [
+                -0.029,
+                0.009
+              ],
+              "cpu_s": 7.406,
+              "kernel_s": 3.359,
+              "reads": 666,
+              "read_mib": 29.57,
+              "top_continuous_thread_s": 2.844,
+              "main_s": 2.141,
+              "cache_writer_s": 2.844
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "control2",
+      "config": {
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "usvfs_hash": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+        "kid": "1EEEF028D404BC1D0DF93DEEEE2400E8F4A3EDF5E3211DD0F1144D829443CF52",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins_idle": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958",
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "skse": {
+          "count": 347,
+          "digest": "2587e2a408f365b2dfd5ba2882ad9bf82c4662543399215e0070d4b701641350"
+        }
+      },
+      "trace": "absent",
+      "seconds": {
+        "mo_to_game": 18.072,
+        "game_to_input": 41.939,
+        "input_to_data": 36.153,
+        "game_to_data": 78.092,
+        "data_to_menu": 58.954,
+        "game_to_menu": 137.046,
+        "mo_to_menu": 155.118,
+        "menu_to_loading_closed": 0.032,
+        "kid_lookup": 3.596,
+        "kid_distribution": 1.343,
+        "sky_total": 12.06468,
+        "sky_spell_in_total": 9.147007,
+        "oar_reported_sum": 15.963,
+        "pg_main_wait": 0.952,
+        "mo_before_root": 8.172,
+        "root_build": 1.913,
+        "mappings_to_game": 7.97
+      },
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 38876,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        }
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 70.3,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 18,
+          "mean_busy": 76.0,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 74,
+          "mean_busy": 87.7,
+          "saturated": 16
+        },
+        "data_to_menu": {
+          "samples": 59,
+          "mean_busy": 86.9,
+          "saturated": 1
+        }
+      },
+      "window": {
+        "wall_s": 32.834,
+        "boundary_offsets_s": [
+          -0.072,
+          -0.063
+        ],
+        "cpu_s": 93.734,
+        "kernel_s": 36.922,
+        "reads": 337938,
+        "read_mib": 1053.12,
+        "top_continuous_thread_s": 21.625,
+        "main_s": 21.625
+      },
+      "begin": "2026-12-12T12:57:24.163000+09:00",
+      "end": "2026-12-12T12:57:56.997000+09:00",
+      "kid": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba"
+    }
+  ]
+}

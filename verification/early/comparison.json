@@ -1,0 +1,1851 @@
+{
+  "medians": {
+    "original": {
+      "count": 2,
+      "game_to_preload": {
+        "wall_s": 0.7645
+      },
+      "preload_to_skse_fcl": {
+        "wall_s": 8.04
+      },
+      "skse_fcl_to_postpost": {
+        "wall_s": 3.94
+      },
+      "postpost_to_d3d": {
+        "wall_s": 9.646
+      },
+      "d3d_to_proxy": {
+        "wall_s": 6.0355,
+        "cpu_s": 6.336,
+        "kernel_s": 2.5,
+        "reads": 1588.0,
+        "read_mib": 77.82,
+        "main_s": 5.695
+      },
+      "proxy_to_pbr": {
+        "wall_s": 0.8745
+      },
+      "pbr_to_input": {
+        "wall_s": 3.605,
+        "cpu_s": 4.1015,
+        "kernel_s": 0.8125,
+        "reads": 6309.5,
+        "read_mib": 42.49,
+        "main_s": 3.5075
+      },
+      "input_to_shader_marker": {
+        "wall_s": 1.047,
+        "cpu_s": 8.4375,
+        "kernel_s": 3.4605,
+        "reads": 41497.5,
+        "read_mib": 273.455,
+        "main_s": 0.812
+      },
+      "shader_marker_to_cache": {
+        "wall_s": 31.072,
+        "cpu_s": 100.6485,
+        "kernel_s": 38.844,
+        "reads": 337280.5,
+        "read_mib": 1034.805,
+        "main_s": 27.1485
+      },
+      "cache_to_data": {
+        "wall_s": 2.441,
+        "cpu_s": 7.156,
+        "kernel_s": 2.8595,
+        "reads": 407.0,
+        "read_mib": 1.22,
+        "main_s": 2.1875,
+        "cache_writer_s": 2.195
+      },
+      "data_to_menu": {
+        "wall_s": 54.132,
+        "cpu_s": 184.1485,
+        "kernel_s": 76.7655,
+        "reads": 410285.5,
+        "read_mib": 2052.275,
+        "main_s": 50.359
+      },
+      "postpost_to_input": {
+        "wall_s": 20.161
+      },
+      "input_to_data": {
+        "wall_s": 34.56,
+        "cpu_s": 116.242,
+        "kernel_s": 45.164,
+        "reads": 379185.0,
+        "read_mib": 1309.48,
+        "main_s": 30.1485
+      },
+      "game_to_data": {
+        "wall_s": 67.4655
+      },
+      "game_to_menu": {
+        "wall_s": 121.5975
+      },
+      "input_to_cache": {
+        "wall_s": 32.119,
+        "cpu_s": 109.086,
+        "kernel_s": 42.3045,
+        "reads": 378778.0,
+        "read_mib": 1308.265,
+        "main_s": 27.961
+      },
+      "mo_to_menu": 139.7535,
+      "mo_to_game": 18.156,
+      "mappings_to_game": 7.0265
+    },
+    "lookup": {
+      "count": 2,
+      "game_to_preload": {
+        "wall_s": 0.655
+      },
+      "preload_to_skse_fcl": {
+        "wall_s": 8.077
+      },
+      "skse_fcl_to_postpost": {
+        "wall_s": 3.8825
+      },
+      "postpost_to_d3d": {
+        "wall_s": 8.8135
+      },
+      "d3d_to_proxy": {
+        "wall_s": 6.0085,
+        "cpu_s": 6.164,
+        "kernel_s": 2.172,
+        "reads": 1579.0,
+        "read_mib": 77.8,
+        "main_s": 5.5855
+      },
+      "proxy_to_pbr": {
+        "wall_s": 0.7965,
+        "cpu_s": 0.711,
+        "kernel_s": 0.6015,
+        "reads": 1334.0,
+        "read_mib": 74.7,
+        "main_s": 0.6015
+      },
+      "pbr_to_input": {
+        "wall_s": 3.412,
+        "cpu_s": 3.6715,
+        "kernel_s": 0.586,
+        "reads": 5178.5,
+        "read_mib": 37.805,
+        "main_s": 3.3515
+      },
+      "input_to_shader_marker": {
+        "wall_s": 0.939,
+        "cpu_s": 8.2575,
+        "kernel_s": 3.9375,
+        "reads": 43269.5,
+        "read_mib": 274.795,
+        "main_s": 0.789
+      },
+      "shader_marker_to_cache": {
+        "wall_s": 29.314,
+        "cpu_s": 99.711,
+        "kernel_s": 37.4295,
+        "reads": 336620.5,
+        "read_mib": 1038.195,
+        "main_s": 28.383
+      },
+      "cache_to_data": {
+        "wall_s": 2.251,
+        "cpu_s": 6.352,
+        "kernel_s": 2.6325,
+        "reads": 407.0,
+        "read_mib": 1.22,
+        "main_s": 1.9455,
+        "cache_writer_s": 2.055
+      },
+      "data_to_menu": {
+        "wall_s": 52.6915,
+        "cpu_s": 179.2735,
+        "kernel_s": 71.961,
+        "reads": 410281.5,
+        "read_mib": 2053.93,
+        "main_s": 48.2345
+      },
+      "postpost_to_input": {
+        "wall_s": 19.0305
+      },
+      "input_to_data": {
+        "wall_s": 32.504,
+        "cpu_s": 114.32,
+        "kernel_s": 44.0,
+        "reads": 380297.0,
+        "read_mib": 1314.2,
+        "main_s": 31.117
+      },
+      "game_to_data": {
+        "wall_s": 64.149
+      },
+      "game_to_menu": {
+        "wall_s": 116.8405
+      },
+      "input_to_cache": {
+        "wall_s": 30.253,
+        "cpu_s": 107.969,
+        "kernel_s": 41.367,
+        "reads": 379890.0,
+        "read_mib": 1312.98,
+        "main_s": 29.1715
+      },
+      "mo_to_menu": 132.0725,
+      "mo_to_game": 15.232,
+      "mappings_to_game": 5.385
+    },
+    "lookup_crc": {
+      "count": 2,
+      "game_to_preload": {
+        "wall_s": 0.7405
+      },
+      "preload_to_skse_fcl": {
+        "wall_s": 8.191
+      },
+      "skse_fcl_to_postpost": {
+        "wall_s": 3.8955
+      },
+      "postpost_to_d3d": {
+        "wall_s": 8.935
+      },
+      "d3d_to_proxy": {
+        "wall_s": 6.027,
+        "cpu_s": 5.9845,
+        "kernel_s": 2.2815,
+        "reads": 1586.5,
+        "read_mib": 77.815,
+        "main_s": 5.305
+      },
+      "proxy_to_pbr": {
+        "wall_s": 0.8245,
+        "cpu_s": 0.914,
+        "kernel_s": 0.664,
+        "reads": 2637.0,
+        "read_mib": 75.4,
+        "main_s": 0.797
+      },
+      "pbr_to_input": {
+        "wall_s": 3.5215,
+        "cpu_s": 3.594,
+        "kernel_s": 0.6875,
+        "reads": 4011.0,
+        "read_mib": 37.565,
+        "main_s": 3.2185
+      },
+      "input_to_shader_marker": {
+        "wall_s": 1.035,
+        "cpu_s": 9.1875,
+        "kernel_s": 4.5235,
+        "reads": 43623.5,
+        "read_mib": 274.815,
+        "main_s": 0.6485
+      },
+      "shader_marker_to_cache": {
+        "wall_s": 30.4215,
+        "cpu_s": 99.203,
+        "kernel_s": 39.25,
+        "reads": 336055.5,
+        "read_mib": 1037.65,
+        "main_s": 28.18
+      },
+      "cache_to_data": {
+        "wall_s": 2.342,
+        "cpu_s": 7.7895,
+        "kernel_s": 3.375,
+        "reads": 532.0,
+        "read_mib": 1.39,
+        "main_s": 2.3435,
+        "cache_writer_s": 2.4145
+      },
+      "data_to_menu": {
+        "wall_s": 52.1105,
+        "cpu_s": 177.742,
+        "kernel_s": 74.203,
+        "reads": 410159.5,
+        "read_mib": 2054.835,
+        "main_s": 48.4925
+      },
+      "postpost_to_input": {
+        "wall_s": 19.308
+      },
+      "input_to_data": {
+        "wall_s": 33.7985,
+        "cpu_s": 116.18,
+        "kernel_s": 47.1485,
+        "reads": 380211.0,
+        "read_mib": 1313.86,
+        "main_s": 31.172
+      },
+      "game_to_data": {
+        "wall_s": 65.9335
+      },
+      "game_to_menu": {
+        "wall_s": 118.044
+      },
+      "input_to_cache": {
+        "wall_s": 31.4565,
+        "cpu_s": 108.3905,
+        "kernel_s": 43.7735,
+        "reads": 379679.0,
+        "read_mib": 1312.47,
+        "main_s": 28.828
+      },
+      "mo_to_menu": 133.1915,
+      "mo_to_game": 15.147,
+      "mappings_to_game": 5.09
+    }
+  },
+  "keyword_control": {
+    "base1": "current",
+    "lookup1": "historical",
+    "crcbench": "historical",
+    "crc1": "current",
+    "crc2": "historical",
+    "lookup2": "current",
+    "base2": "current"
+  },
+  "trials": [
+    {
+      "label": "base1",
+      "crc": {
+        "loaded": false
+      },
+      "timing": {
+        "game_to_preload": {
+          "wall_s": 0.881
+        },
+        "preload_to_skse_fcl": {
+          "wall_s": 8.244
+        },
+        "skse_fcl_to_postpost": {
+          "wall_s": 4.299
+        },
+        "postpost_to_d3d": {
+          "wall_s": 11.083
+        },
+        "d3d_to_proxy": {
+          "wall_s": 6.699,
+          "boundary_offsets_s": [
+            -0.116,
+            -0.111
+          ],
+          "cpu_s": 6.969,
+          "kernel_s": 2.766,
+          "reads": 1585,
+          "read_mib": 77.81,
+          "top_continuous_thread_s": 6.234,
+          "main_s": 6.234
+        },
+        "proxy_to_pbr": {
+          "wall_s": 1.062,
+          "boundary_offsets_s": [
+            -0.111,
+            -0.115
+          ],
+          "cpu_s": 1.031,
+          "kernel_s": 0.828,
+          "reads": 1334,
+          "read_mib": 74.7,
+          "top_continuous_thread_s": 0.891,
+          "main_s": 0.891
+        },
+        "pbr_to_input": {
+          "wall_s": 4.141,
+          "boundary_offsets_s": [
+            -0.115,
+            -0.053
+          ],
+          "cpu_s": 4.547,
+          "kernel_s": 0.828,
+          "reads": 5206,
+          "read_mib": 37.93,
+          "top_continuous_thread_s": 3.984,
+          "main_s": 3.984
+        },
+        "input_to_shader_marker": {
+          "wall_s": 1.019,
+          "boundary_offsets_s": [
+            -0.053,
+            -0.215
+          ],
+          "cpu_s": 5.75,
+          "kernel_s": 2.062,
+          "reads": 40684,
+          "read_mib": 230.81,
+          "top_continuous_thread_s": 0.812,
+          "main_s": 0.812
+        },
+        "shader_marker_to_cache": {
+          "wall_s": 35.855,
+          "boundary_offsets_s": [
+            -0.215,
+            0.108
+          ],
+          "cpu_s": 114.016,
+          "kernel_s": 43.719,
+          "reads": 339211,
+          "read_mib": 1081.95,
+          "top_continuous_thread_s": 28.688,
+          "main_s": 28.688
+        },
+        "cache_to_data": {
+          "wall_s": 2.338,
+          "boundary_offsets_s": [
+            0.108,
+            0.109
+          ],
+          "cpu_s": 7.312,
+          "kernel_s": 2.891,
+          "reads": 446,
+          "read_mib": 1.32,
+          "top_continuous_thread_s": 2.312,
+          "main_s": 2.219,
+          "cache_writer_s": 2.312
+        },
+        "data_to_menu": {
+          "wall_s": 54.185,
+          "boundary_offsets_s": [
+            0.109,
+            0.03
+          ],
+          "cpu_s": 183.859,
+          "kernel_s": 76.078,
+          "reads": 410573,
+          "read_mib": 2054.36,
+          "top_continuous_thread_s": 50.156,
+          "main_s": 50.156
+        },
+        "postpost_to_input": {
+          "wall_s": 22.985
+        },
+        "input_to_data": {
+          "wall_s": 39.212,
+          "boundary_offsets_s": [
+            -0.053,
+            0.109
+          ],
+          "cpu_s": 127.078,
+          "kernel_s": 48.672,
+          "reads": 380341,
+          "read_mib": 1314.09,
+          "top_continuous_thread_s": 31.719,
+          "main_s": 31.719
+        },
+        "game_to_data": {
+          "wall_s": 75.621
+        },
+        "game_to_menu": {
+          "wall_s": 129.806
+        },
+        "input_to_cache": {
+          "wall_s": 36.874,
+          "boundary_offsets_s": [
+            -0.053,
+            0.108
+          ],
+          "cpu_s": 119.766,
+          "kernel_s": 45.781,
+          "reads": 379895,
+          "read_mib": 1312.77,
+          "top_continuous_thread_s": 29.5,
+          "main_s": 29.5
+        }
+      },
+      "nodes_at_game": 281167,
+      "unchanged_plugins": {
+        "count": 347,
+        "digest": "9befc580224663cd1f472683efed82616b7fa0dfe436500eb8366d241b8d930b"
+      },
+      "variant": "original",
+      "mo_to_game": 19.662,
+      "mappings_to_game": 7.76,
+      "clock": {
+        "game": "2026-12-12T12:09:40.980988+09:00",
+        "preload": "2026-12-12T12:09:41.862000+09:00",
+        "skse_fcl": "2026-12-12T12:09:50.106000+09:00",
+        "postpost": "2026-12-12T12:09:54.405000+09:00",
+        "d3d": "2026-12-12T12:10:05.488000+09:00",
+        "proxy": "2026-12-12T12:10:12.187000+09:00",
+        "pbr": "2026-12-12T12:10:13.249000+09:00",
+        "input": "2026-12-12T12:10:17.390000+09:00",
+        "shader_marker": "2026-12-12T12:10:18.409000+09:00",
+        "cache": "2026-12-12T12:10:54.264000+09:00",
+        "data": "2026-12-12T12:10:56.602000+09:00",
+        "menu": "2026-12-12T12:11:50.787000+09:00"
+      },
+      "plugin_timings": {
+        "mods": {
+          "parse": 5.153,
+          "total": 5.319
+        },
+        "DefaultMale": {
+          "filtered": 11728,
+          "parse": 2.542,
+          "update": 1.215,
+          "total": 3.759
+        },
+        "DefaultFemale": {
+          "filtered": 12140,
+          "parse": 3.207,
+          "update": 2.353,
+          "total": 5.561
+        }
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 68.8,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 19,
+          "mean_busy": 77.1,
+          "saturated": 1
+        },
+        "game_to_data": {
+          "samples": 76,
+          "mean_busy": 79.9,
+          "saturated": 11
+        },
+        "data_to_menu": {
+          "samples": 54,
+          "mean_busy": 68.2,
+          "saturated": 1
+        }
+      },
+      "kid": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+      "menu": {
+        "main": true,
+        "pid": 61640,
+        "keyboardReady": true,
+        "messageBoxOpen": false
+      },
+      "starting_mo_to_menu": 149.468,
+      "save_s": 26.797
+    },
+    {
+      "label": "lookup1",
+      "crc": {
+        "loaded": false
+      },
+      "timing": {
+        "game_to_preload": {
+          "wall_s": 0.663
+        },
+        "preload_to_skse_fcl": {
+          "wall_s": 8.107
+        },
+        "skse_fcl_to_postpost": {
+          "wall_s": 4.076
+        },
+        "postpost_to_d3d": {
+          "wall_s": 8.876
+        },
+        "d3d_to_proxy": {
+          "wall_s": 5.801,
+          "boundary_offsets_s": [
+            0.016,
+            0.057
+          ],
+          "cpu_s": 6.172,
+          "kernel_s": 2.203,
+          "reads": 1587,
+          "read_mib": 77.83,
+          "top_continuous_thread_s": 5.562,
+          "main_s": 5.562
+        },
+        "proxy_to_pbr": {
+          "wall_s": 0.766,
+          "boundary_offsets_s": [
+            0.057,
+            -0.069
+          ],
+          "cpu_s": 0.734,
+          "kernel_s": 0.578,
+          "reads": 1334,
+          "read_mib": 74.7,
+          "top_continuous_thread_s": 0.609,
+          "main_s": 0.609
+        },
+        "pbr_to_input": {
+          "wall_s": 3.507,
+          "boundary_offsets_s": [
+            -0.069,
+            -0.011
+          ],
+          "cpu_s": 3.734,
+          "kernel_s": 0.453,
+          "reads": 5206,
+          "read_mib": 37.93,
+          "top_continuous_thread_s": 3.422,
+          "main_s": 3.422
+        },
+        "input_to_shader_marker": {
+          "wall_s": 0.94,
+          "boundary_offsets_s": [
+            -0.011,
+            -0.102
+          ],
+          "cpu_s": 6.562,
+          "kernel_s": 3.453,
+          "reads": 41966,
+          "read_mib": 224.12,
+          "top_continuous_thread_s": 0.766,
+          "main_s": 0.766
+        },
+        "shader_marker_to_cache": {
+          "wall_s": 29.593,
+          "boundary_offsets_s": [
+            -0.102,
+            0.008
+          ],
+          "cpu_s": 102.578,
+          "kernel_s": 37.359,
+          "reads": 337888,
+          "read_mib": 1088.76,
+          "top_continuous_thread_s": 28.797,
+          "main_s": 28.797
+        },
+        "cache_to_data": {
+          "wall_s": 2.277,
+          "boundary_offsets_s": [
+            0.008,
+            0.017
+          ],
+          "cpu_s": 7.188,
+          "kernel_s": 2.906,
+          "reads": 446,
+          "read_mib": 1.32,
+          "top_continuous_thread_s": 2.266,
+          "main_s": 2.266,
+          "cache_writer_s": 2.172
+        },
+        "data_to_menu": {
+          "wall_s": 50.478,
+          "boundary_offsets_s": [
+            0.017,
+            -0.046
+          ],
+          "cpu_s": 175.625,
+          "kernel_s": 68.734,
+          "reads": 410216,
+          "read_mib": 2051.0,
+          "top_continuous_thread_s": 48.328,
+          "main_s": 48.328
+        },
+        "postpost_to_input": {
+          "wall_s": 18.95
+        },
+        "input_to_data": {
+          "wall_s": 32.81,
+          "boundary_offsets_s": [
+            -0.011,
+            0.017
+          ],
+          "cpu_s": 116.328,
+          "kernel_s": 43.719,
+          "reads": 380300,
+          "read_mib": 1314.19,
+          "top_continuous_thread_s": 31.828,
+          "main_s": 31.828
+        },
+        "game_to_data": {
+          "wall_s": 64.606
+        },
+        "game_to_menu": {
+          "wall_s": 115.084
+        },
+        "input_to_cache": {
+          "wall_s": 30.533,
+          "boundary_offsets_s": [
+            -0.011,
+            0.008
+          ],
+          "cpu_s": 109.141,
+          "kernel_s": 40.812,
+          "reads": 379854,
+          "read_mib": 1312.87,
+          "top_continuous_thread_s": 29.562,
+          "main_s": 29.562
+        }
+      },
+      "nodes_at_game": 281167,
+      "unchanged_plugins": {
+        "count": 347,
+        "digest": "9befc580224663cd1f472683efed82616b7fa0dfe436500eb8366d241b8d930b"
+      },
+      "variant": "lookup",
+      "mo_to_game": 16.041,
+      "mappings_to_game": 5.821,
+      "clock": {
+        "game": "2026-12-12T12:13:58.577180+09:00",
+        "preload": "2026-12-12T12:13:59.240000+09:00",
+        "skse_fcl": "2026-12-12T12:14:07.347000+09:00",
+        "postpost": "2026-12-12T12:14:11.423000+09:00",
+        "d3d": "2026-12-12T12:14:20.299000+09:00",
+        "proxy": "2026-12-12T12:14:26.100000+09:00",
+        "pbr": "2026-12-12T12:14:26.866000+09:00",
+        "input": "2026-12-12T12:14:30.373000+09:00",
+        "shader_marker": "2026-12-12T12:14:31.313000+09:00",
+        "cache": "2026-12-12T12:15:00.906000+09:00",
+        "data": "2026-12-12T12:15:03.183000+09:00",
+        "menu": "2026-12-12T12:15:53.661000+09:00"
+      },
+      "plugin_timings": {
+        "mods": {
+          "parse": 4.877,
+          "total": 5.099
+        },
+        "DefaultMale": {
+          "filtered": 11728,
+          "parse": 2.839,
+          "update": 1.059,
+          "total": 3.899
+        },
+        "DefaultFemale": {
+          "filtered": 12140,
+          "parse": 3.052,
+          "update": 2.294,
+          "total": 5.347
+        }
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 45.4,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 16,
+          "mean_busy": 53.8,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 65,
+          "mean_busy": 51.4,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 50,
+          "mean_busy": 55.9,
+          "saturated": 1
+        }
+      },
+      "kid": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba",
+      "menu": {
+        "main": true,
+        "pid": 61788,
+        "keyboardReady": true,
+        "messageBoxOpen": false
+      },
+      "starting_mo_to_menu": 131.125,
+      "save_s": null
+    },
+    {
+      "label": "crcbench",
+      "crc": {
+        "loaded": true,
+        "data_checked": true,
+        "save_checked": true,
+        "independent": {
+          "original_ns": 3.077,
+          "trial_ns": 1.796,
+          "speedup": 1.71
+        },
+        "dependent": {
+          "original_ns": 14.202,
+          "trial_ns": 3.513,
+          "speedup": 4.04
+        }
+      },
+      "timing": {
+        "game_to_preload": {
+          "wall_s": 0.672
+        },
+        "preload_to_skse_fcl": {
+          "wall_s": 8.237
+        },
+        "skse_fcl_to_postpost": {
+          "wall_s": 3.45
+        },
+        "postpost_to_d3d": {
+          "wall_s": 8.07
+        },
+        "d3d_to_proxy": {
+          "wall_s": 5.707,
+          "boundary_offsets_s": [
+            0.049,
+            -0.038
+          ],
+          "cpu_s": 5.906,
+          "kernel_s": 2.234,
+          "reads": 1570,
+          "read_mib": 77.77,
+          "top_continuous_thread_s": 5.25,
+          "main_s": 5.25
+        },
+        "proxy_to_pbr": {
+          "wall_s": 0.714
+        },
+        "pbr_to_input": {
+          "wall_s": 3.028,
+          "boundary_offsets_s": [
+            -0.106,
+            0.149
+          ],
+          "cpu_s": 3.766,
+          "kernel_s": 0.609,
+          "reads": 11044,
+          "read_mib": 61.32,
+          "top_continuous_thread_s": 3.094,
+          "main_s": 3.094
+        },
+        "input_to_shader_marker": {
+          "wall_s": 1.033,
+          "boundary_offsets_s": [
+            0.149,
+            -0.172
+          ],
+          "cpu_s": 6.594,
+          "kernel_s": 2.938,
+          "reads": 36058,
+          "read_mib": 239.56,
+          "top_continuous_thread_s": 0.5,
+          "main_s": 0.5
+        },
+        "shader_marker_to_cache": {
+          "wall_s": 27.837,
+          "boundary_offsets_s": [
+            -0.172,
+            -0.117
+          ],
+          "cpu_s": 93.969,
+          "kernel_s": 37.078,
+          "reads": 337793,
+          "read_mib": 1049.8,
+          "top_continuous_thread_s": 26.953,
+          "main_s": 26.953
+        },
+        "cache_to_data": {
+          "wall_s": 2.002,
+          "boundary_offsets_s": [
+            -0.117,
+            -0.164
+          ],
+          "cpu_s": 6.156,
+          "kernel_s": 2.75,
+          "reads": 549,
+          "read_mib": 1.27,
+          "top_continuous_thread_s": 1.953,
+          "main_s": 1.953,
+          "cache_writer_s": 1.922
+        },
+        "data_to_menu": {
+          "wall_s": 48.373,
+          "boundary_offsets_s": [
+            -0.164,
+            0.01
+          ],
+          "cpu_s": 168.562,
+          "kernel_s": 70.156,
+          "reads": 410318,
+          "read_mib": 2054.05,
+          "top_continuous_thread_s": 46.422,
+          "main_s": 46.422
+        },
+        "postpost_to_input": {
+          "wall_s": 17.519
+        },
+        "input_to_data": {
+          "wall_s": 30.872,
+          "boundary_offsets_s": [
+            0.149,
+            -0.164
+          ],
+          "cpu_s": 106.719,
+          "kernel_s": 42.766,
+          "reads": 374400,
+          "read_mib": 1290.63,
+          "top_continuous_thread_s": 29.406,
+          "main_s": 29.406
+        },
+        "game_to_data": {
+          "wall_s": 60.75
+        },
+        "game_to_menu": {
+          "wall_s": 109.123
+        },
+        "input_to_cache": {
+          "wall_s": 28.87,
+          "boundary_offsets_s": [
+            0.149,
+            -0.117
+          ],
+          "cpu_s": 100.562,
+          "kernel_s": 40.016,
+          "reads": 373851,
+          "read_mib": 1289.36,
+          "top_continuous_thread_s": 27.453,
+          "main_s": 27.453
+        }
+      },
+      "nodes_at_game": 281169,
+      "unchanged_plugins": {
+        "count": 347,
+        "digest": "9befc580224663cd1f472683efed82616b7fa0dfe436500eb8366d241b8d930b"
+      },
+      "variant": "lookup_crc",
+      "mo_to_game": 15.596,
+      "mappings_to_game": 5.142,
+      "clock": {
+        "game": "2026-12-12T12:16:54.885837+09:00",
+        "preload": "2026-12-12T12:16:55.558000+09:00",
+        "skse_fcl": "2026-12-12T12:17:03.795000+09:00",
+        "postpost": "2026-12-12T12:17:07.245000+09:00",
+        "d3d": "2026-12-12T12:17:15.315000+09:00",
+        "proxy": "2026-12-12T12:17:21.022000+09:00",
+        "pbr": "2026-12-12T12:17:21.736000+09:00",
+        "input": "2026-12-12T12:17:24.764000+09:00",
+        "shader_marker": "2026-12-12T12:17:25.797000+09:00",
+        "cache": "2026-12-12T12:17:53.634000+09:00",
+        "data": "2026-12-12T12:17:55.636000+09:00",
+        "menu": "2026-12-12T12:18:44.009000+09:00"
+      },
+      "plugin_timings": {
+        "mods": {
+          "parse": 4.627,
+          "total": 4.834
+        },
+        "DefaultMale": {
+          "filtered": 11728,
+          "parse": 2.547,
+          "update": 0.93,
+          "total": 3.478
+        },
+        "DefaultFemale": {
+          "filtered": 12140,
+          "parse": 2.536,
+          "update": 2.123,
+          "total": 4.66
+        }
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 28.5,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 16,
+          "mean_busy": 51.0,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 60,
+          "mean_busy": 46.5,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 49,
+          "mean_busy": 50.2,
+          "saturated": 1
+        }
+      },
+      "kid": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba",
+      "menu": {
+        "main": true,
+        "pid": 33040,
+        "keyboardReady": true,
+        "messageBoxOpen": false
+      },
+      "starting_mo_to_menu": 124.719,
+      "save_s": 21.215
+    },
+    {
+      "label": "crc1",
+      "crc": {
+        "loaded": true,
+        "data_checked": true
+      },
+      "timing": {
+        "game_to_preload": {
+          "wall_s": 0.821
+        },
+        "preload_to_skse_fcl": {
+          "wall_s": 8.462
+        },
+        "skse_fcl_to_postpost": {
+          "wall_s": 4.026
+        },
+        "postpost_to_d3d": {
+          "wall_s": 9.167
+        },
+        "d3d_to_proxy": {
+          "wall_s": 6.25,
+          "boundary_offsets_s": [
+            -0.062,
+            -0.032
+          ],
+          "cpu_s": 6.469,
+          "kernel_s": 2.438,
+          "reads": 1587,
+          "read_mib": 77.82,
+          "top_continuous_thread_s": 5.672,
+          "main_s": 5.672
+        },
+        "proxy_to_pbr": {
+          "wall_s": 0.882,
+          "boundary_offsets_s": [
+            -0.032,
+            0.103
+          ],
+          "cpu_s": 1.078,
+          "kernel_s": 0.797,
+          "reads": 3331,
+          "read_mib": 75.98,
+          "top_continuous_thread_s": 0.969,
+          "main_s": 0.969
+        },
+        "pbr_to_input": {
+          "wall_s": 3.64,
+          "boundary_offsets_s": [
+            0.103,
+            0.056
+          ],
+          "cpu_s": 3.75,
+          "kernel_s": 0.844,
+          "reads": 3426,
+          "read_mib": 37.32,
+          "top_continuous_thread_s": 3.281,
+          "main_s": 3.281
+        },
+        "input_to_shader_marker": {
+          "wall_s": 0.98,
+          "boundary_offsets_s": [
+            0.056,
+            -0.037
+          ],
+          "cpu_s": 8.469,
+          "kernel_s": 4.078,
+          "reads": 43043,
+          "read_mib": 266.87,
+          "top_continuous_thread_s": 0.688,
+          "main_s": 0.688
+        },
+        "shader_marker_to_cache": {
+          "wall_s": 31.867,
+          "boundary_offsets_s": [
+            -0.037,
+            0.01
+          ],
+          "cpu_s": 104.812,
+          "kernel_s": 41.438,
+          "reads": 336605,
+          "read_mib": 1045.3,
+          "top_continuous_thread_s": 29.922,
+          "main_s": 29.922
+        },
+        "cache_to_data": {
+          "wall_s": 2.132,
+          "boundary_offsets_s": [
+            0.01,
+            0.162
+          ],
+          "cpu_s": 7.141,
+          "kernel_s": 3.188,
+          "reads": 446,
+          "read_mib": 1.32,
+          "top_continuous_thread_s": 2.234,
+          "main_s": 2.234,
+          "cache_writer_s": 2.188
+        },
+        "data_to_menu": {
+          "wall_s": 52.124,
+          "boundary_offsets_s": [
+            0.162,
+            -0.009
+          ],
+          "cpu_s": 178.375,
+          "kernel_s": 74.484,
+          "reads": 410221,
+          "read_mib": 2053.79,
+          "top_continuous_thread_s": 48.344,
+          "main_s": 48.344
+        },
+        "postpost_to_input": {
+          "wall_s": 19.939
+        },
+        "input_to_data": {
+          "wall_s": 34.979,
+          "boundary_offsets_s": [
+            0.056,
+            0.162
+          ],
+          "cpu_s": 120.422,
+          "kernel_s": 48.703,
+          "reads": 380094,
+          "read_mib": 1313.5,
+          "top_continuous_thread_s": 32.844,
+          "main_s": 32.844
+        },
+        "game_to_data": {
+          "wall_s": 68.227
+        },
+        "game_to_menu": {
+          "wall_s": 120.351
+        },
+        "input_to_cache": {
+          "wall_s": 32.847,
+          "boundary_offsets_s": [
+            0.056,
+            0.01
+          ],
+          "cpu_s": 113.281,
+          "kernel_s": 45.516,
+          "reads": 379648,
+          "read_mib": 1312.18,
+          "top_continuous_thread_s": 30.609,
+          "main_s": 30.609
+        }
+      },
+      "nodes_at_game": 281168,
+      "unchanged_plugins": {
+        "count": 347,
+        "digest": "9befc580224663cd1f472683efed82616b7fa0dfe436500eb8366d241b8d930b"
+      },
+      "variant": "lookup_crc",
+      "mo_to_game": 15.122,
+      "mappings_to_game": 5.152,
+      "clock": {
+        "game": "2026-12-12T12:20:17.244548+09:00",
+        "preload": "2026-12-12T12:20:18.066000+09:00",
+        "skse_fcl": "2026-12-12T12:20:26.528000+09:00",
+        "postpost": "2026-12-12T12:20:30.554000+09:00",
+        "d3d": "2026-12-12T12:20:39.721000+09:00",
+        "proxy": "2026-12-12T12:20:45.971000+09:00",
+        "pbr": "2026-12-12T12:20:46.853000+09:00",
+        "input": "2026-12-12T12:20:50.493000+09:00",
+        "shader_marker": "2026-12-12T12:20:51.473000+09:00",
+        "cache": "2026-12-12T12:21:23.340000+09:00",
+        "data": "2026-12-12T12:21:25.472000+09:00",
+        "menu": "2026-12-12T12:22:17.596000+09:00"
+      },
+      "plugin_timings": {
+        "mods": {
+          "parse": 4.575,
+          "total": 4.811
+        },
+        "DefaultMale": {
+          "filtered": 11728,
+          "parse": 2.866,
+          "update": 1.104,
+          "total": 3.972
+        },
+        "DefaultFemale": {
+          "filtered": 12140,
+          "parse": 2.962,
+          "update": 2.382,
+          "total": 5.345
+        }
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 41.0,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 15,
+          "mean_busy": 48.4,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 68,
+          "mean_busy": 56.9,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 52,
+          "mean_busy": 58.5,
+          "saturated": 1
+        }
+      },
+      "kid": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+      "menu": {
+        "main": true,
+        "pid": 46660,
+        "keyboardReady": true,
+        "messageBoxOpen": false
+      },
+      "starting_mo_to_menu": 135.474,
+      "save_s": null
+    },
+    {
+      "label": "crc2",
+      "crc": {
+        "loaded": true,
+        "data_checked": true
+      },
+      "timing": {
+        "game_to_preload": {
+          "wall_s": 0.66
+        },
+        "preload_to_skse_fcl": {
+          "wall_s": 7.92
+        },
+        "skse_fcl_to_postpost": {
+          "wall_s": 3.765
+        },
+        "postpost_to_d3d": {
+          "wall_s": 8.703
+        },
+        "d3d_to_proxy": {
+          "wall_s": 5.804,
+          "boundary_offsets_s": [
+            -0.025,
+            0.075
+          ],
+          "cpu_s": 5.5,
+          "kernel_s": 2.125,
+          "reads": 1586,
+          "read_mib": 77.81,
+          "top_continuous_thread_s": 4.938,
+          "main_s": 4.938
+        },
+        "proxy_to_pbr": {
+          "wall_s": 0.767,
+          "boundary_offsets_s": [
+            0.075,
+            -0.03
+          ],
+          "cpu_s": 0.75,
+          "kernel_s": 0.531,
+          "reads": 1943,
+          "read_mib": 74.82,
+          "top_continuous_thread_s": 0.625,
+          "main_s": 0.625
+        },
+        "pbr_to_input": {
+          "wall_s": 3.403,
+          "boundary_offsets_s": [
+            -0.03,
+            -0.113
+          ],
+          "cpu_s": 3.438,
+          "kernel_s": 0.531,
+          "reads": 4596,
+          "read_mib": 37.81,
+          "top_continuous_thread_s": 3.156,
+          "main_s": 3.156
+        },
+        "input_to_shader_marker": {
+          "wall_s": 1.09,
+          "boundary_offsets_s": [
+            -0.113,
+            -0.035
+          ],
+          "cpu_s": 9.906,
+          "kernel_s": 4.969,
+          "reads": 44204,
+          "read_mib": 282.76,
+          "top_continuous_thread_s": 0.609,
+          "main_s": 0.609
+        },
+        "shader_marker_to_cache": {
+          "wall_s": 28.976,
+          "boundary_offsets_s": [
+            -0.035,
+            -0.138
+          ],
+          "cpu_s": 93.594,
+          "kernel_s": 37.062,
+          "reads": 335506,
+          "read_mib": 1030.0,
+          "top_continuous_thread_s": 26.438,
+          "main_s": 26.438
+        },
+        "cache_to_data": {
+          "wall_s": 2.552,
+          "boundary_offsets_s": [
+            -0.138,
+            0.014
+          ],
+          "cpu_s": 8.438,
+          "kernel_s": 3.562,
+          "reads": 618,
+          "read_mib": 1.46,
+          "top_continuous_thread_s": 2.641,
+          "main_s": 2.453,
+          "cache_writer_s": 2.641
+        },
+        "data_to_menu": {
+          "wall_s": 52.097,
+          "boundary_offsets_s": [
+            0.014,
+            0.083
+          ],
+          "cpu_s": 177.109,
+          "kernel_s": 73.922,
+          "reads": 410098,
+          "read_mib": 2055.88,
+          "top_continuous_thread_s": 48.641,
+          "main_s": 48.641
+        },
+        "postpost_to_input": {
+          "wall_s": 18.677
+        },
+        "input_to_data": {
+          "wall_s": 32.618,
+          "boundary_offsets_s": [
+            -0.113,
+            0.014
+          ],
+          "cpu_s": 111.938,
+          "kernel_s": 45.594,
+          "reads": 380328,
+          "read_mib": 1314.22,
+          "top_continuous_thread_s": 29.5,
+          "main_s": 29.5
+        },
+        "game_to_data": {
+          "wall_s": 63.64
+        },
+        "game_to_menu": {
+          "wall_s": 115.737
+        },
+        "input_to_cache": {
+          "wall_s": 30.066,
+          "boundary_offsets_s": [
+            -0.113,
+            -0.138
+          ],
+          "cpu_s": 103.5,
+          "kernel_s": 42.031,
+          "reads": 379710,
+          "read_mib": 1312.76,
+          "top_continuous_thread_s": 27.047,
+          "main_s": 27.047
+        }
+      },
+      "nodes_at_game": 281168,
+      "unchanged_plugins": {
+        "count": 347,
+        "digest": "9befc580224663cd1f472683efed82616b7fa0dfe436500eb8366d241b8d930b"
+      },
+      "variant": "lookup_crc",
+      "mo_to_game": 15.172,
+      "mappings_to_game": 5.028,
+      "clock": {
+        "game": "2026-12-12T12:23:01.564987+09:00",
+        "preload": "2026-12-12T12:23:02.225000+09:00",
+        "skse_fcl": "2026-12-12T12:23:10.145000+09:00",
+        "postpost": "2026-12-12T12:23:13.910000+09:00",
+        "d3d": "2026-12-12T12:23:22.613000+09:00",
+        "proxy": "2026-12-12T12:23:28.417000+09:00",
+        "pbr": "2026-12-12T12:23:29.184000+09:00",
+        "input": "2026-12-12T12:23:32.587000+09:00",
+        "shader_marker": "2026-12-12T12:23:33.677000+09:00",
+        "cache": "2026-12-12T12:24:02.653000+09:00",
+        "data": "2026-12-12T12:24:05.205000+09:00",
+        "menu": "2026-12-12T12:24:57.302000+09:00"
+      },
+      "plugin_timings": {
+        "mods": {
+          "parse": 4.994,
+          "total": 5.203
+        },
+        "DefaultMale": {
+          "filtered": 11728,
+          "parse": 2.515,
+          "update": 1.143,
+          "total": 3.66
+        },
+        "DefaultFemale": {
+          "filtered": 12140,
+          "parse": 2.729,
+          "update": 2.222,
+          "total": 4.952
+        }
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 48.5,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 15,
+          "mean_busy": 60.4,
+          "saturated": 1
+        },
+        "game_to_data": {
+          "samples": 64,
+          "mean_busy": 54.7,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 52,
+          "mean_busy": 62.8,
+          "saturated": 1
+        }
+      },
+      "kid": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba",
+      "menu": {
+        "main": true,
+        "pid": 40904,
+        "keyboardReady": true,
+        "messageBoxOpen": false
+      },
+      "starting_mo_to_menu": 130.909,
+      "save_s": null
+    },
+    {
+      "label": "lookup2",
+      "crc": {
+        "loaded": false
+      },
+      "timing": {
+        "game_to_preload": {
+          "wall_s": 0.647
+        },
+        "preload_to_skse_fcl": {
+          "wall_s": 8.047
+        },
+        "skse_fcl_to_postpost": {
+          "wall_s": 3.689
+        },
+        "postpost_to_d3d": {
+          "wall_s": 8.751
+        },
+        "d3d_to_proxy": {
+          "wall_s": 6.216,
+          "boundary_offsets_s": [
+            0.01,
+            0.034
+          ],
+          "cpu_s": 6.156,
+          "kernel_s": 2.141,
+          "reads": 1571,
+          "read_mib": 77.77,
+          "top_continuous_thread_s": 5.609,
+          "main_s": 5.609
+        },
+        "proxy_to_pbr": {
+          "wall_s": 0.827,
+          "boundary_offsets_s": [
+            0.034,
+            -0.143
+          ],
+          "cpu_s": 0.688,
+          "kernel_s": 0.625,
+          "reads": 1334,
+          "read_mib": 74.7,
+          "top_continuous_thread_s": 0.594,
+          "main_s": 0.594
+        },
+        "pbr_to_input": {
+          "wall_s": 3.317,
+          "boundary_offsets_s": [
+            -0.143,
+            -0.14
+          ],
+          "cpu_s": 3.609,
+          "kernel_s": 0.719,
+          "reads": 5151,
+          "read_mib": 37.68,
+          "top_continuous_thread_s": 3.281,
+          "main_s": 3.281
+        },
+        "input_to_shader_marker": {
+          "wall_s": 0.938,
+          "boundary_offsets_s": [
+            -0.14,
+            0.068
+          ],
+          "cpu_s": 9.953,
+          "kernel_s": 4.422,
+          "reads": 44573,
+          "read_mib": 325.47,
+          "top_continuous_thread_s": 0.812,
+          "main_s": 0.812
+        },
+        "shader_marker_to_cache": {
+          "wall_s": 29.035,
+          "boundary_offsets_s": [
+            0.068,
+            0.118
+          ],
+          "cpu_s": 96.844,
+          "kernel_s": 37.5,
+          "reads": 335353,
+          "read_mib": 987.63,
+          "top_continuous_thread_s": 27.969,
+          "main_s": 27.969
+        },
+        "cache_to_data": {
+          "wall_s": 2.225,
+          "boundary_offsets_s": [
+            0.118,
+            -0.139
+          ],
+          "cpu_s": 5.516,
+          "kernel_s": 2.359,
+          "reads": 368,
+          "read_mib": 1.12,
+          "top_continuous_thread_s": 1.938,
+          "main_s": 1.625,
+          "cache_writer_s": 1.938
+        },
+        "data_to_menu": {
+          "wall_s": 54.905,
+          "boundary_offsets_s": [
+            -0.139,
+            0.108
+          ],
+          "cpu_s": 182.922,
+          "kernel_s": 75.188,
+          "reads": 410347,
+          "read_mib": 2056.86,
+          "top_continuous_thread_s": 48.141,
+          "main_s": 48.141
+        },
+        "postpost_to_input": {
+          "wall_s": 19.111
+        },
+        "input_to_data": {
+          "wall_s": 32.198,
+          "boundary_offsets_s": [
+            -0.14,
+            -0.139
+          ],
+          "cpu_s": 112.312,
+          "kernel_s": 44.281,
+          "reads": 380294,
+          "read_mib": 1314.21,
+          "top_continuous_thread_s": 30.406,
+          "main_s": 30.406
+        },
+        "game_to_data": {
+          "wall_s": 63.692
+        },
+        "game_to_menu": {
+          "wall_s": 118.597
+        },
+        "input_to_cache": {
+          "wall_s": 29.973,
+          "boundary_offsets_s": [
+            -0.14,
+            0.118
+          ],
+          "cpu_s": 106.797,
+          "kernel_s": 41.922,
+          "reads": 379926,
+          "read_mib": 1313.09,
+          "top_continuous_thread_s": 28.781,
+          "main_s": 28.781
+        }
+      },
+      "nodes_at_game": 281167,
+      "unchanged_plugins": {
+        "count": 347,
+        "digest": "9befc580224663cd1f472683efed82616b7fa0dfe436500eb8366d241b8d930b"
+      },
+      "variant": "lookup",
+      "mo_to_game": 14.423,
+      "mappings_to_game": 4.949,
+      "clock": {
+        "game": "2026-12-12T12:26:03.846109+09:00",
+        "preload": "2026-12-12T12:26:04.493000+09:00",
+        "skse_fcl": "2026-12-12T12:26:12.540000+09:00",
+        "postpost": "2026-12-12T12:26:16.229000+09:00",
+        "d3d": "2026-12-12T12:26:24.980000+09:00",
+        "proxy": "2026-12-12T12:26:31.196000+09:00",
+        "pbr": "2026-12-12T12:26:32.023000+09:00",
+        "input": "2026-12-12T12:26:35.340000+09:00",
+        "shader_marker": "2026-12-12T12:26:36.278000+09:00",
+        "cache": "2026-12-12T12:27:05.313000+09:00",
+        "data": "2026-12-12T12:27:07.538000+09:00",
+        "menu": "2026-12-12T12:28:02.443000+09:00"
+      },
+      "plugin_timings": {
+        "mods": {
+          "parse": 5.324,
+          "total": 5.516
+        },
+        "DefaultMale": {
+          "filtered": 11728,
+          "parse": 2.724,
+          "update": 1.098,
+          "total": 3.823
+        },
+        "DefaultFemale": {
+          "filtered": 12140,
+          "parse": 3.302,
+          "update": 2.498,
+          "total": 5.801
+        }
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 38.4,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 14,
+          "mean_busy": 52.9,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 64,
+          "mean_busy": 58.0,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 55,
+          "mean_busy": 70.3,
+          "saturated": 1
+        }
+      },
+      "kid": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+      "menu": {
+        "main": true,
+        "pid": 61292,
+        "keyboardReady": true,
+        "messageBoxOpen": false
+      },
+      "starting_mo_to_menu": 133.02,
+      "save_s": null
+    },
+    {
+      "label": "base2",
+      "crc": {
+        "loaded": false
+      },
+      "timing": {
+        "game_to_preload": {
+          "wall_s": 0.648
+        },
+        "preload_to_skse_fcl": {
+          "wall_s": 7.836
+        },
+        "skse_fcl_to_postpost": {
+          "wall_s": 3.581
+        },
+        "postpost_to_d3d": {
+          "wall_s": 8.209,
+          "boundary_offsets_s": [
+            0.083,
+            -0.108
+          ],
+          "cpu_s": 7.312,
+          "kernel_s": 5.469,
+          "reads": 43967,
+          "read_mib": 132.17,
+          "top_continuous_thread_s": 6.688,
+          "main_s": 6.688
+        },
+        "d3d_to_proxy": {
+          "wall_s": 5.372,
+          "boundary_offsets_s": [
+            -0.108,
+            -0.012
+          ],
+          "cpu_s": 5.703,
+          "kernel_s": 2.234,
+          "reads": 1591,
+          "read_mib": 77.83,
+          "top_continuous_thread_s": 5.156,
+          "main_s": 5.156
+        },
+        "proxy_to_pbr": {
+          "wall_s": 0.687
+        },
+        "pbr_to_input": {
+          "wall_s": 3.069,
+          "boundary_offsets_s": [
+            -0.062,
+            0.081
+          ],
+          "cpu_s": 3.656,
+          "kernel_s": 0.797,
+          "reads": 7413,
+          "read_mib": 47.05,
+          "top_continuous_thread_s": 3.031,
+          "main_s": 3.031
+        },
+        "input_to_shader_marker": {
+          "wall_s": 1.075,
+          "boundary_offsets_s": [
+            0.081,
+            0.202
+          ],
+          "cpu_s": 11.125,
+          "kernel_s": 4.859,
+          "reads": 42311,
+          "read_mib": 316.1,
+          "top_continuous_thread_s": 0.812,
+          "main_s": 0.812
+        },
+        "shader_marker_to_cache": {
+          "wall_s": 26.289,
+          "boundary_offsets_s": [
+            0.202,
+            0.115
+          ],
+          "cpu_s": 87.281,
+          "kernel_s": 33.969,
+          "reads": 335350,
+          "read_mib": 987.66,
+          "top_continuous_thread_s": 25.609,
+          "main_s": 25.609
+        },
+        "cache_to_data": {
+          "wall_s": 2.544,
+          "boundary_offsets_s": [
+            0.115,
+            -0.134
+          ],
+          "cpu_s": 7.0,
+          "kernel_s": 2.828,
+          "reads": 368,
+          "read_mib": 1.12,
+          "top_continuous_thread_s": 2.219,
+          "main_s": 2.156,
+          "cache_writer_s": 2.078
+        },
+        "data_to_menu": {
+          "wall_s": 54.079,
+          "boundary_offsets_s": [
+            -0.134,
+            -0.133
+          ],
+          "cpu_s": 184.438,
+          "kernel_s": 77.453,
+          "reads": 409998,
+          "read_mib": 2050.19,
+          "top_continuous_thread_s": 50.562,
+          "main_s": 50.562,
+          "cache_writer_s": 46.812
+        },
+        "postpost_to_input": {
+          "wall_s": 17.337,
+          "boundary_offsets_s": [
+            0.083,
+            0.081
+          ],
+          "cpu_s": 17.391,
+          "kernel_s": 9.078,
+          "reads": 54305,
+          "read_mib": 331.76,
+          "top_continuous_thread_s": 15.5,
+          "main_s": 15.5
+        },
+        "input_to_data": {
+          "wall_s": 29.908,
+          "boundary_offsets_s": [
+            0.081,
+            -0.134
+          ],
+          "cpu_s": 105.406,
+          "kernel_s": 41.656,
+          "reads": 378029,
+          "read_mib": 1304.87,
+          "top_continuous_thread_s": 28.578,
+          "main_s": 28.578
+        },
+        "game_to_data": {
+          "wall_s": 59.31
+        },
+        "game_to_menu": {
+          "wall_s": 113.389
+        },
+        "input_to_cache": {
+          "wall_s": 27.364,
+          "boundary_offsets_s": [
+            0.081,
+            0.115
+          ],
+          "cpu_s": 98.406,
+          "kernel_s": 38.828,
+          "reads": 377661,
+          "read_mib": 1303.76,
+          "top_continuous_thread_s": 26.422,
+          "main_s": 26.422
+        }
+      },
+      "nodes_at_game": 281167,
+      "unchanged_plugins": {
+        "count": 347,
+        "digest": "9befc580224663cd1f472683efed82616b7fa0dfe436500eb8366d241b8d930b"
+      },
+      "variant": "original",
+      "mo_to_game": 16.65,
+      "mappings_to_game": 6.293,
+      "clock": {
+        "game": "2026-12-12T12:28:59.296174+09:00",
+        "preload": "2026-12-12T12:28:59.944000+09:00",
+        "skse_fcl": "2026-12-12T12:29:07.780000+09:00",
+        "postpost": "2026-12-12T12:29:11.361000+09:00",
+        "d3d": "2026-12-12T12:29:19.570000+09:00",
+        "proxy": "2026-12-12T12:29:24.942000+09:00",
+        "pbr": "2026-12-12T12:29:25.629000+09:00",
+        "input": "2026-12-12T12:29:28.698000+09:00",
+        "shader_marker": "2026-12-12T12:29:29.773000+09:00",
+        "cache": "2026-12-12T12:29:56.062000+09:00",
+        "data": "2026-12-12T12:29:58.606000+09:00",
+        "menu": "2026-12-12T12:30:52.685000+09:00"
+      },
+      "plugin_timings": {
+        "mods": {
+          "parse": 5.209,
+          "total": 5.401
+        },
+        "DefaultMale": {
+          "filtered": 11728,
+          "parse": 2.756,
+          "update": 1.121,
+          "total": 3.877
+        },
+        "DefaultFemale": {
+          "filtered": 12140,
+          "parse": 2.831,
+          "update": 2.206,
+          "total": 5.039
+        }
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 39.1,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 16,
+          "mean_busy": 54.8,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 60,
+          "mean_busy": 44.6,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 54,
+          "mean_busy": 74.4,
+          "saturated": 0
+        }
+      },
+      "kid": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+      "menu": {
+        "main": true,
+        "pid": 11412,
+        "keyboardReady": true,
+        "messageBoxOpen": false
+      },
+      "starting_mo_to_menu": 130.039,
+      "save_s": null
+    }
+  ]
+}

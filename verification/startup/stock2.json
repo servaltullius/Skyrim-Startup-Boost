@@ -1,0 +1,99 @@
+{
+  "session": {
+    "label": "stock2",
+    "mo": "2026-12-12T11:02:36.7513631+09:00",
+    "game": "2026-12-12T11:02:55.3690359+09:00",
+    "mo_pid": 62320,
+    "game_pid": 57568,
+    "profile": "TKL - MUNG ADDON - SPS Test",
+    "mo2": "2.5.2",
+    "usvfs": "0.5.7.2-pr99-alpha.9",
+    "modlist": "21354A7FB585300CEF1B19489908BA47C2A0C6947743996D8C8EC6780859C581",
+    "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+    "kid": "E7526B84193E04CAB0B73735698311A36C0851C3726C7EF6CF57E2C6AA2065CE",
+    "plugins_idle": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958"
+  },
+  "timestamps": {
+    "mo": "2026-12-12T11:02:36.751363+09:00",
+    "game": "2026-12-12T11:02:55.369035+09:00",
+    "skse_fcl": "2026-12-12T11:03:04.701000+09:00",
+    "input": "2026-12-12T11:03:29.544000+09:00",
+    "data": "2026-12-12T11:04:07.269000+09:00",
+    "kid_begin": "2026-12-12T11:04:38.279000+09:00",
+    "kid_end": "2026-12-12T11:05:11.485000+09:00",
+    "sky_end": "2026-12-12T11:05:33.941000+09:00",
+    "menu": "2026-12-12T11:05:39.243000+09:00",
+    "loading_closed": "2026-12-12T11:05:39.277000+09:00"
+  },
+  "seconds": {
+    "mo_to_game": 18.618,
+    "game_to_input": 34.175,
+    "input_to_data": 37.725,
+    "game_to_data": 71.9,
+    "data_to_menu": 91.974,
+    "game_to_menu": 163.874,
+    "mo_to_menu": 182.492,
+    "menu_to_loading_closed": 0.034,
+    "kid_lookup": 3.464,
+    "kid_distribution": 29.741,
+    "sky_total": 13.500874,
+    "sky_spell_in_total": 10.019173,
+    "oar_reported_sum": 16.117,
+    "pg_main_wait": 1.102,
+    "mo_before_root": 8.069,
+    "root_build": 2.536,
+    "mappings_to_game": 7.99
+  },
+  "kid_mode": "stock",
+  "kid_ini": 356,
+  "kid_rows": 5786,
+  "kid_totals_sha256": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba",
+  "groups": {},
+  "usvfs_tree": {
+    "reported_nodes": 562327,
+    "max_bytes": 268435456,
+    "growth_steps": 6,
+    "unique_nodes_including_root": 281164
+  },
+  "devbench": {
+    "menu": {
+      "main": true,
+      "pid": 57568,
+      "keyboardReady": false,
+      "messageBoxOpen": false
+    }
+  },
+  "system_cpu": {
+    "pre_launch": {
+      "samples": 10,
+      "mean_busy": 84.6,
+      "saturated": 0
+    },
+    "mo_to_game": {
+      "samples": 19,
+      "mean_busy": 89.2,
+      "saturated": 0
+    },
+    "game_to_data": {
+      "samples": 72,
+      "mean_busy": 87.0,
+      "saturated": 1
+    },
+    "data_to_menu": {
+      "samples": 90,
+      "mean_busy": 91.0,
+      "saturated": 29
+    }
+  },
+  "kid_order": {
+    "order_sha256": "f444c27a7f17f7baeb16067ec2bd77baf88b4df53ecc78ca73f83e14f2f15bf5",
+    "ordinal": {
+      "HighHeel": 1484,
+      "OCF_FeetTypeHeels_Boots": 1485
+    },
+    "totals": {
+      "HighHeel": "499/24607",
+      "OCF_FeetTypeHeels_Boots": "83/24607"
+    }
+  }
+}

@@ -1,0 +1,3804 @@
+{
+ "modules": {
+  "enginefixes.dll": {
+   "bytes_in_image": 3375104,
+   "dll_sha256": "9576e6c1235ab2e06e599ad0cfd109fdc545e5789dcf4fc560726e403d220ef0",
+   "pdb_signature_verified": true
+  },
+  "po3_floatingsubtitles.dll": {
+   "bytes_in_image": 2654208,
+   "dll_sha256": "7c767e3e580b37e9e7a37d32807f402bcdd8a002cf9ccaf031784fe74b0c9f2b",
+   "pdb_signature_verified": true
+  },
+  "po3_lockvariations.dll": {
+   "bytes_in_image": 1241088,
+   "dll_sha256": "26e56706ced567177937e5c8c95391224b2a653be84194af9102abb078a1db4a",
+   "pdb_signature_verified": true
+  },
+  "po3_tweaks.dll": {
+   "bytes_in_image": 1073152,
+   "dll_sha256": "1aff9914d9685c16f7dce11882186ca5dd15402c37159bc45ce1584ab3475e70",
+   "pdb_signature_verified": true
+  },
+  "po3_baseobjectswapper.dll": {
+   "bytes_in_image": 1343488,
+   "dll_sha256": "998218f12588641858af160c42e12455d9064a1b5adfa924a8d8245a37991029",
+   "pdb_signature_verified": true
+  },
+  "wheeler.dll": {
+   "bytes_in_image": 2023424,
+   "dll_sha256": "84c335ca9dc56e10354cc9d005dc7e547f4315eb0600b0ca7f19c36fbfe0923d",
+   "pdb_signature_verified": true
+  },
+  "communityshaders.dll": {
+   "bytes_in_image": 15831040,
+   "dll_sha256": "dd62e5f6e18e1749b684d1d6babf79b047e5616e80b7e70470e57ac47fcf24c2",
+   "pdb_signature_verified": true
+  },
+  "dynamictranslationframeworkse.dll": {
+   "bytes_in_image": 2531328,
+   "dll_sha256": "bae3fbaf05dfe796df12d30a972f7314add28f60dc97673911ec30c25bfeeef9",
+   "pdb_signature_verified": true
+  },
+  "sexlabutil.dll": {
+   "bytes_in_image": 2596864,
+   "dll_sha256": "95f3a0ae2fbfa9ba14f0c90a370f5c40b17840393af17305009eaf3c30987291",
+   "pdb_signature_verified": true
+  },
+  "po3_photomode.dll": {
+   "bytes_in_image": 4026368,
+   "dll_sha256": "a3599e46d8b7321075d795ba881d265cd543ffc515c3b041f4b6e90f3a63d024",
+   "pdb_signature_verified": true
+  },
+  "skypatcher.dll": {
+   "bytes_in_image": 2347008,
+   "dll_sha256": "8a1cd86768551f7f353c1f53e84f8c7d1c3ee5e33c2fad8487b0f2b2c4ba8ae6",
+   "pdb_signature_verified": true
+  },
+  "soundrecorddistributor.dll": {
+   "bytes_in_image": 942080,
+   "dll_sha256": "9583543dc79a1b2d7812e636fd8c7f946d5748a66797610830799ee011e5bb63",
+   "pdb_signature_verified": true
+  },
+  "po3_spellperkitemdistributor.dll": {
+   "bytes_in_image": 1880064,
+   "dll_sha256": "f237c834e40e7e8555f2e1ae0a72ee8a00028ed6ff5832d72b4ad5fcd890ef8a",
+   "pdb_signature_verified": true
+  }
+ },
+ "runs": {
+  "97-B6": {
+   "communityshaders.dll": {
+    "data": {
+     "other": {
+      "inclusive": 94,
+      "classified_here": 44,
+      "leaf": 36,
+      "resolved": 90,
+      "callee": {
+       "communityshaders.dll": 44,
+       "graphics": 17,
+       "win32u.dll": 13,
+       "skyrimse.exe": 7,
+       "skyrimupscaler.dll": 4,
+       "sprintcancelssneak.dll": 2,
+       "swiftpotion-ng.dll": 1,
+       "sksemenuframework.dll": 1,
+       "devbench.dll": 1,
+       "truedirectionalmovement.dll": 1
+      },
+      "nearest_function": {
+       "globals::ID3D11DeviceContext_Map::thunk": 14,
+       "ImGui_ImplWin32_NewFrame": 11,
+       "BSInputDeviceManager_PollInputDevices::thunk": 9,
+       "OverlayRenderer::RenderOverlay": 5,
+       "unresolved": 4,
+       "Hooks::BSShader_BeginTechnique::thunk": 4,
+       "Hooks::BSGraphics_SetDirtyStates::thunk": 3,
+       "ImGui_ImplDX11_SetupRenderState": 3,
+       "REL::Module::get": 2,
+       "Hooks::BSLightingShader_SetupMaterial::thunk": 2
+      },
+      "classified_function": {
+       "OverlayRenderer::RenderOverlay": 5,
+       "unresolved": 4,
+       "REL::Module::get": 2,
+       "SIE::ShaderCache::GetVertexShader": 2,
+       "`std::__p2286::_Fmt_write<>'::`2'::<>::operator": 2,
+       "ImGui::EndFrame": 2,
+       "ImGui::UpdateKeyboardInputs": 2,
+       "IDXGISwapChain_Present::thunk": 2,
+       "CalcWindowAutoFitSize": 1,
+       "std::__d2fixed_buffered_n<>": 1
+      },
+      "leaf_function": {
+       "unresolved": 3,
+       "REL::Module::get": 2,
+       "`std::__p2286::_Fmt_write<>'::`2'::<>::operator": 2,
+       "ImGui::EndFrame": 2,
+       "ImGui::UpdateKeyboardInputs": 2,
+       "OverlayRenderer::RenderOverlay": 2,
+       "IDXGISwapChain_Present::thunk": 2,
+       "CalcWindowAutoFitSize": 1,
+       "std::__d2fixed_buffered_n<>": 1,
+       "`anonymous namespace'::__std_find_trivial_impl<>": 1
+      }
+     },
+     "primary": {
+      "inclusive": 2,
+      "classified_here": 2,
+      "leaf": 1,
+      "resolved": 2,
+      "callee": {
+       "communityshaders.dll": 2
+      },
+      "nearest_function": {
+       "TESForm_SetFormEditorID::thunk": 1,
+       "operator new": 1
+      },
+      "classified_function": {
+       "TESForm_SetFormEditorID::thunk": 1,
+       "operator new": 1
+      },
+      "leaf_function": {
+       "TESForm_SetFormEditorID::thunk": 1
+      }
+     }
+    },
+    "init": {
+     "other": {
+      "inclusive": 2,
+      "classified_here": 2,
+      "leaf": 0,
+      "resolved": 2,
+      "callee": {
+       "communityshaders.dll": 2
+      },
+      "nearest_function": {
+       "std::condition_variable_any::wait<>": 1,
+       "BS::thread_pool::worker": 1
+      },
+      "classified_function": {
+       "std::condition_variable_any::wait<>": 1,
+       "BS::thread_pool::worker": 1
+      },
+      "leaf_function": {}
+     },
+     "primary": {
+      "inclusive": 2510,
+      "classified_here": 114,
+      "leaf": 73,
+      "resolved": 2510,
+      "callee": {
+       "skyrimupscaler.dll": 757,
+       "pdperfplugin.dll": 467,
+       "graphics": 232,
+       "bcryptprimitives.dll": 145,
+       "nvmemmapstoragex.dll": 136,
+       "win32u.dll": 129,
+       "nvapi64_impl.dll": 123,
+       "communityshaders.dll": 114,
+       "nvngx_dlssnr.dll": 81,
+       "gameoverlayrenderer64.dll": 69
+      },
+      "nearest_function": {
+       "hk_D3D11CreateDeviceAndSwapChain": 2179,
+       "Util::CompileShader": 166,
+       "stbtt__run_charstring": 12,
+       "stbtt__rasterize_sorted_edges": 10,
+       "ImGui_ImplDX11_CreateDeviceObjects": 10,
+       "std::basic_filebuf<>::uflow": 9,
+       "DirectX::LoadFromWICFile": 9,
+       "Texture2D::Texture2D": 8,
+       "stbtt__fill_active_edges_new": 7,
+       "BSShaderRenderTargets_Create::thunk": 6
+      },
+      "classified_function": {
+       "stbtt__run_charstring": 12,
+       "stbtt__rasterize_sorted_edges": 10,
+       "std::basic_filebuf<>::uflow": 9,
+       "stbtt__fill_active_edges_new": 7,
+       "std::basic_filebuf<>::open": 6,
+       "std::basic_filebuf<>::xsgetn": 6,
+       "stbtt__h_prefilter": 6,
+       "ImFontAtlas::GetTexDataAsRGBA32": 4,
+       "spdlog::details::file_helper::flush": 3,
+       "ImFileLoadToMemory": 3
+      },
+      "leaf_function": {
+       "stbtt__run_charstring": 12,
+       "stbtt__rasterize_sorted_edges": 10,
+       "stbtt__fill_active_edges_new": 7,
+       "stbtt__h_prefilter": 6,
+       "ImFontAtlas::GetTexDataAsRGBA32": 4,
+       "stbtt__sort_edges_quicksort": 3,
+       "stbtt__handle_clipped_edge": 3,
+       "stbtt__tesselate_cubic": 3,
+       "stbi__parse_huffman_block": 3,
+       "stbtt_FindGlyphIndex": 2
+      }
+     }
+    },
+    "listeners": {
+     "other": {
+      "inclusive": 120,
+      "classified_here": 43,
+      "leaf": 35,
+      "resolved": 113,
+      "callee": {
+       "communityshaders.dll": 43,
+       "graphics": 17,
+       "skyrimse.exe": 14,
+       "win32u.dll": 10,
+       "skyrimupscaler.dll": 5,
+       "dialoguemovementenabler.dll": 4,
+       "sprintcancelssneak.dll": 3,
+       "mcmhelper.dll": 3,
+       "sksemenuframework.dll": 3,
+       "prismaui.dll": 3
+      },
+      "nearest_function": {
+       "BSInputDeviceManager_PollInputDevices::thunk": 35,
+       "globals::ID3D11DeviceContext_Map::thunk": 17,
+       "ImGui_ImplWin32_NewFrame": 9,
+       "unresolved": 7,
+       "Hooks::BSShader_BeginTechnique::thunk": 7,
+       "Hooks::BSGraphics_SetDirtyStates::thunk": 6,
+       "operator new": 4,
+       "ImGui::UpdateKeyboardInputs": 4,
+       "ImFont::RenderText": 3,
+       "ImGui_ImplDX11_RenderDrawData": 2
+      },
+      "classified_function": {
+       "unresolved": 7,
+       "operator new": 4,
+       "ImGui::UpdateKeyboardInputs": 4,
+       "ImFont::RenderText": 3,
+       "`std::__p2286::_Fmt_write<>'::`2'::<>::operator": 1,
+       "ImGui::End": 1,
+       "ImDrawList::_ResetForNewFrame": 1,
+       "fmt::v12::basic_format_arg<>::visit<>": 1,
+       "REL::Module::get": 1,
+       "fmt::v12::detail::do_format_decimal<>": 1
+      },
+      "leaf_function": {
+       "unresolved": 5,
+       "ImGui::UpdateKeyboardInputs": 4,
+       "ImFont::RenderText": 3,
+       "`std::__p2286::_Fmt_write<>'::`2'::<>::operator": 1,
+       "ImGui::End": 1,
+       "ImDrawList::_ResetForNewFrame": 1,
+       "fmt::v12::basic_format_arg<>::visit<>": 1,
+       "REL::Module::get": 1,
+       "fmt::v12::detail::do_format_decimal<>": 1,
+       "IDXGISwapChain_Present::thunk": 1
+      }
+     },
+     "primary": {
+      "inclusive": 649,
+      "classified_here": 647,
+      "leaf": 644,
+      "resolved": 646,
+      "callee": {
+       "communityshaders.dll": 647,
+       "skyrimse.exe": 2
+      },
+      "nearest_function": {
+       "Widget::CacheFormData": 640,
+       "unresolved": 3,
+       "__std_fs_convert_narrow_to_wide": 2,
+       "operator new": 1,
+       "WeatherWidget::Cloud::Cloud": 1,
+       "std::__p2286::_Format_to_it<>": 1,
+       "std::basic_string<>::_Construct<>": 1
+      },
+      "classified_function": {
+       "Widget::CacheFormData": 640,
+       "__std_fs_convert_narrow_to_wide": 2,
+       "unresolved": 1,
+       "operator new": 1,
+       "WeatherWidget::Cloud::Cloud": 1,
+       "std::__p2286::_Format_to_it<>": 1,
+       "std::basic_string<>::_Construct<>": 1
+      },
+      "leaf_function": {
+       "Widget::CacheFormData": 640,
+       "WeatherWidget::Cloud::Cloud": 1,
+       "__std_fs_convert_narrow_to_wide": 1,
+       "std::__p2286::_Format_to_it<>": 1,
+       "std::basic_string<>::_Construct<>": 1
+      }
+     }
+    },
+    "setup": {
+     "other": {
+      "inclusive": 868,
+      "classified_here": 217,
+      "leaf": 100,
+      "resolved": 868,
+      "callee": {
+       "graphics": 610,
+       "communityshaders.dll": 217,
+       "asyncshaderstartup.dll": 37,
+       "win32u.dll": 4
+      },
+      "nearest_function": {
+       "SIE::SShaderCache::CreatePixelShader": 302,
+       "SIE::SShaderCache::CompileShader": 129,
+       "winrt::com_ptr<>::unconditional_release_ref": 94,
+       "SIE::ShaderCache::MakeAndAddVertexShader": 59,
+       "SIE::ShaderCache::MakeAndAddPixelShader": 42,
+       "SIE::ShaderCache::AddCompletedShader": 38,
+       "SIE::SShaderCache::CreateVertexShader": 31,
+       "operator new": 26,
+       "SIE::CompilationSet::Complete": 23,
+       "SIE::CompilationSet::WaitTake": 16
+      },
+      "classified_function": {
+       "SIE::ShaderCache::AddCompletedShader": 38,
+       "operator new": 26,
+       "SIE::CompilationSet::Complete": 23,
+       "SIE::CompilationSet::WaitTake": 16,
+       "std::condition_variable_any::wait<>": 12,
+       "std::_Sort_unchecked<>": 7,
+       "std::basic_string<>::append": 5,
+       "std::_Hash<>::_Find_last<>": 5,
+       "SIE::SShaderCache::GetVariableIndex": 5,
+       "SIE::ShaderCache::MakeAndAddPixelShader": 5
+      },
+      "leaf_function": {
+       "SIE::ShaderCache::AddCompletedShader": 28,
+       "std::_Sort_unchecked<>": 7,
+       "std::_Hash<>::_Find_last<>": 5,
+       "stbi__parse_huffman_block": 4,
+       "std::basic_string<>::reserve": 3,
+       "std::operator==<>": 3,
+       "SIE::SShaderCache::GetVariableIndex": 3,
+       "SIE::SShaderCache::MergeDefinesString": 3,
+       "ColorGrading::DisableInMainLoadingMenu": 2,
+       "std::_Parse_format_string<>": 2
+      }
+     },
+     "primary": {
+      "inclusive": 200,
+      "classified_here": 46,
+      "leaf": 26,
+      "resolved": 199,
+      "callee": {
+       "skyrimse.exe": 72,
+       "graphics": 62,
+       "communityshaders.dll": 46,
+       "asyncshaderstartup.dll": 19,
+       "win32u.dll": 1
+      },
+      "nearest_function": {
+       "BSShader_LoadShaders::thunk": 153,
+       "SIE::SShaderCache::MergeDefinesString": 7,
+       "operator new": 6,
+       "std::_Sort_unchecked<>": 6,
+       "SIE::CompilationSet::Add": 5,
+       "std::basic_string<>::append": 4,
+       "SIE::ShaderCache::GetPixelShader": 3,
+       "SIE::SShaderCache::GetLightingShaderDefines": 2,
+       "std::_Guess_median_unchecked<>": 1,
+       "std::basic_string<>::_Construct<>": 1
+      },
+      "classified_function": {
+       "SIE::SShaderCache::MergeDefinesString": 7,
+       "operator new": 6,
+       "std::_Sort_unchecked<>": 6,
+       "SIE::CompilationSet::Add": 5,
+       "std::basic_string<>::append": 4,
+       "SIE::ShaderCache::GetPixelShader": 3,
+       "SIE::SShaderCache::GetLightingShaderDefines": 2,
+       "std::_Guess_median_unchecked<>": 1,
+       "std::basic_string<>::_Construct<>": 1,
+       "ColorGrading::DisableInMainLoadingMenu": 1
+      },
+      "leaf_function": {
+       "SIE::SShaderCache::MergeDefinesString": 7,
+       "std::_Sort_unchecked<>": 5,
+       "std::basic_string<>::append": 3,
+       "SIE::SShaderCache::GetLightingShaderDefines": 2,
+       "std::_Guess_median_unchecked<>": 1,
+       "ColorGrading::DisableInMainLoadingMenu": 1,
+       "unresolved": 1,
+       "SIE::SShaderCache::GetShaderDefines": 1,
+       "SIE::ShaderCache::UpdateShaderModifiedTime": 1,
+       "SIE::SShaderCache::GetShaderString": 1
+      }
+     }
+    }
+   },
+   "dynamictranslationframeworkse.dll": {
+    "listeners": {
+     "other": {
+      "inclusive": 2,
+      "classified_here": 2,
+      "leaf": 1,
+      "resolved": 2,
+      "callee": {
+       "dynamictranslationframeworkse.dll": 2
+      },
+      "nearest_function": {
+       "Hooks::Translate_Hook": 1,
+       "DllMain": 1
+      },
+      "classified_function": {
+       "Hooks::Translate_Hook": 1,
+       "DllMain": 1
+      },
+      "leaf_function": {
+       "DllMain": 1
+      }
+     }
+    },
+    "setup": {
+     "other": {
+      "inclusive": 1,
+      "classified_here": 1,
+      "leaf": 1,
+      "resolved": 1,
+      "callee": {
+       "dynamictranslationframeworkse.dll": 1
+      },
+      "nearest_function": {
+       "__acrt_getptd_noexit": 1
+      },
+      "classified_function": {
+       "__acrt_getptd_noexit": 1
+      },
+      "leaf_function": {
+       "__acrt_getptd_noexit": 1
+      }
+     }
+    }
+   },
+   "enginefixes.dll": {
+    "data": {
+     "other": {
+      "inclusive": 141,
+      "classified_here": 102,
+      "leaf": 87,
+      "resolved": 141,
+      "callee": {
+       "enginefixes.dll": 102,
+       "skyrimse.exe": 19,
+       "decompression": 9,
+       "graphics": 7,
+       "win32u.dll": 4
+      },
+      "nearest_function": {
+       "Fixes::TextureLoadCrash::detail::BSShaderResourceManager_LoadTexture": 38,
+       "rml::internal::internalPoolMalloc": 27,
+       "Patches::FormCaching::detail::TESForm_GetFormByNumericId": 23,
+       "memset_repstos": 18,
+       "rml::internal::Backend::splitBlock": 6,
+       "rml::internal::Block::freeOwnObject": 4,
+       "rml::internal::getIndex": 4,
+       "startup::formpages::plugin::cache": 3,
+       "scalable_malloc": 3,
+       "Memory::ScrapHeap::detail::Allocate": 3
+      },
+      "classified_function": {
+       "rml::internal::internalPoolMalloc": 27,
+       "Patches::FormCaching::detail::TESForm_GetFormByNumericId": 23,
+       "memset_repstos": 18,
+       "rml::internal::Backend::splitBlock": 6,
+       "rml::internal::Block::freeOwnObject": 4,
+       "rml::internal::getIndex": 4,
+       "startup::formpages::plugin::cache": 3,
+       "scalable_malloc": 3,
+       "Memory::ScrapHeap::detail::Allocate": 3,
+       "scalable_aligned_free": 2
+      },
+      "leaf_function": {
+       "rml::internal::internalPoolMalloc": 23,
+       "memset_repstos": 18,
+       "Patches::FormCaching::detail::TESForm_GetFormByNumericId": 13,
+       "rml::internal::Backend::splitBlock": 6,
+       "rml::internal::Block::freeOwnObject": 4,
+       "rml::internal::getIndex": 4,
+       "startup::formpages::plugin::cache": 3,
+       "scalable_malloc": 3,
+       "Memory::ScrapHeap::detail::Allocate": 3,
+       "scalable_aligned_free": 2
+      }
+     },
+     "primary": {
+      "inclusive": 807,
+      "classified_here": 663,
+      "leaf": 406,
+      "resolved": 807,
+      "callee": {
+       "enginefixes.dll": 663,
+       "skyrimse.exe": 142,
+       "graphics": 1,
+       "fastersaveandstartuploading.dll": 1
+      },
+      "nearest_function": {
+       "Patches::FormCaching::detail::TESForm_GetFormByNumericId": 328,
+       "RE::TESForm::LookupByID": 162,
+       "rml::internal::internalPoolMalloc": 63,
+       "rml::internal::Backend::splitBlock": 41,
+       "Patches::FormCaching::detail::FormScatterTable_SetAt": 35,
+       "Patches::TreeLodReferenceCaching::detail::RemoveCachedForm": 20,
+       "rml::internal::Backend::coalescAndPutList": 18,
+       "scalable_aligned_free": 18,
+       "rml::internal::freeSmallObject": 18,
+       "Fixes::BGSKeywordFormLoadCrash::detail::BGSKeywordForm_Load": 10
+      },
+      "classified_function": {
+       "Patches::FormCaching::detail::TESForm_GetFormByNumericId": 328,
+       "rml::internal::internalPoolMalloc": 63,
+       "rml::internal::Backend::splitBlock": 41,
+       "Patches::FormCaching::detail::FormScatterTable_SetAt": 35,
+       "RE::TESForm::LookupByID": 32,
+       "Patches::TreeLodReferenceCaching::detail::RemoveCachedForm": 20,
+       "rml::internal::Backend::coalescAndPutList": 18,
+       "scalable_aligned_free": 18,
+       "rml::internal::freeSmallObject": 18,
+       "rml::internal::Block::freeOwnObject": 8
+      },
+      "leaf_function": {
+       "Patches::FormCaching::detail::TESForm_GetFormByNumericId": 136,
+       "rml::internal::internalPoolMalloc": 58,
+       "rml::internal::Backend::splitBlock": 41,
+       "RE::TESForm::LookupByID": 32,
+       "Patches::TreeLodReferenceCaching::detail::RemoveCachedForm": 20,
+       "scalable_aligned_free": 18,
+       "rml::internal::freeSmallObject": 14,
+       "rml::internal::Block::freeOwnObject": 8,
+       "Memory::Allocator::TBBAllocator::Allocate": 6,
+       "scalable_malloc": 5
+      }
+     }
+    },
+    "init": {
+     "other": {
+      "inclusive": 3,
+      "classified_here": 3,
+      "leaf": 3,
+      "resolved": 3,
+      "callee": {
+       "enginefixes.dll": 3
+      },
+      "nearest_function": {
+       "rml::internal::getIndex": 2,
+       "rml::internal::internalPoolMalloc": 1
+      },
+      "classified_function": {
+       "rml::internal::getIndex": 2,
+       "rml::internal::internalPoolMalloc": 1
+      },
+      "leaf_function": {
+       "rml::internal::getIndex": 2,
+       "rml::internal::internalPoolMalloc": 1
+      }
+     },
+     "primary": {
+      "inclusive": 40,
+      "classified_here": 40,
+      "leaf": 39,
+      "resolved": 39,
+      "callee": {
+       "enginefixes.dll": 40
+      },
+      "nearest_function": {
+       "rml::internal::internalPoolMalloc": 12,
+       "rml::internal::Backend::splitBlock": 11,
+       "std::_Sort_unchecked<>": 4,
+       "Memory::Allocator::TBBAllocator::Allocate": 4,
+       "unresolved": 1,
+       "rml::internal::BitMaskMin<>::getMinTrue": 1,
+       "rml::internal::MemoryPool::getFromLLOCache": 1,
+       "rml::internal::Backend::startUseBlock": 1,
+       "Memory::MemoryManager::detail::Allocate": 1,
+       "rml::internal::Backend::doCoalesc": 1
+      },
+      "classified_function": {
+       "rml::internal::internalPoolMalloc": 12,
+       "rml::internal::Backend::splitBlock": 11,
+       "std::_Sort_unchecked<>": 4,
+       "Memory::Allocator::TBBAllocator::Allocate": 4,
+       "unresolved": 1,
+       "rml::internal::BitMaskMin<>::getMinTrue": 1,
+       "rml::internal::MemoryPool::getFromLLOCache": 1,
+       "rml::internal::Backend::startUseBlock": 1,
+       "Memory::MemoryManager::detail::Allocate": 1,
+       "rml::internal::Backend::doCoalesc": 1
+      },
+      "leaf_function": {
+       "rml::internal::Backend::splitBlock": 11,
+       "rml::internal::internalPoolMalloc": 11,
+       "std::_Sort_unchecked<>": 4,
+       "Memory::Allocator::TBBAllocator::Allocate": 4,
+       "unresolved": 1,
+       "rml::internal::BitMaskMin<>::getMinTrue": 1,
+       "rml::internal::MemoryPool::getFromLLOCache": 1,
+       "rml::internal::Backend::startUseBlock": 1,
+       "Memory::MemoryManager::detail::Allocate": 1,
+       "rml::internal::Backend::doCoalesc": 1
+      }
+     }
+    },
+    "listeners": {
+     "other": {
+      "inclusive": 99,
+      "classified_here": 87,
+      "leaf": 83,
+      "resolved": 99,
+      "callee": {
+       "enginefixes.dll": 87,
+       "skyrimse.exe": 5,
+       "graphics": 4,
+       "decompression": 2,
+       "win32u.dll": 1
+      },
+      "nearest_function": {
+       "rml::internal::Backend::splitBlock": 31,
+       "rml::internal::MemoryPool::getFromLLOCache": 12,
+       "Fixes::TextureLoadCrash::detail::BSShaderResourceManager_LoadTexture": 10,
+       "rml::internal::internalPoolMalloc": 8,
+       "rml::internal::Backend::coalescAndPutList": 5,
+       "rml::internal::LargeObjectCache::get": 5,
+       "scalable_aligned_free": 4,
+       "rml::internal::freeSmallObject": 4,
+       "rml::internal::Block::freeOwnObject": 2,
+       "rml::internal::setBackRef": 2
+      },
+      "classified_function": {
+       "rml::internal::Backend::splitBlock": 31,
+       "rml::internal::MemoryPool::getFromLLOCache": 12,
+       "rml::internal::internalPoolMalloc": 8,
+       "rml::internal::Backend::coalescAndPutList": 5,
+       "rml::internal::LargeObjectCache::get": 5,
+       "scalable_aligned_free": 4,
+       "rml::internal::freeSmallObject": 4,
+       "rml::internal::Block::freeOwnObject": 2,
+       "rml::internal::setBackRef": 2,
+       "rml::internal::Backend::IndexedBins::getFromBin": 2
+      },
+      "leaf_function": {
+       "rml::internal::Backend::splitBlock": 31,
+       "rml::internal::MemoryPool::getFromLLOCache": 12,
+       "rml::internal::internalPoolMalloc": 7,
+       "rml::internal::LargeObjectCache::get": 5,
+       "scalable_aligned_free": 4,
+       "rml::internal::freeSmallObject": 4,
+       "rml::internal::Backend::coalescAndPutList": 3,
+       "rml::internal::Block::freeOwnObject": 2,
+       "rml::internal::setBackRef": 2,
+       "rml::internal::Backend::IndexedBins::getFromBin": 2
+      }
+     },
+     "primary": {
+      "inclusive": 93,
+      "classified_here": 56,
+      "leaf": 44,
+      "resolved": 93,
+      "callee": {
+       "enginefixes.dll": 56,
+       "skyrimse.exe": 15,
+       "decompression": 13,
+       "graphics": 8,
+       "win32u.dll": 1
+      },
+      "nearest_function": {
+       "Fixes::TextureLoadCrash::detail::BSShaderResourceManager_LoadTexture": 34,
+       "memset_repstos": 24,
+       "rml::internal::Backend::coalescAndPutList": 9,
+       "rml::internal::internalPoolMalloc": 7,
+       "rml::internal::Backend::splitBlock": 4,
+       "Fixes::CellInit::detail::ExtraDataList::GetLocation": 3,
+       "startup::formpages::Index<>::snapshot": 1,
+       "rml::internal::MemoryPool::putToLLOCache": 1,
+       "rml::internal::Backend::doCoalesc": 1,
+       "Memory::HavokMemorySystem::detail::hkMemoryAllocator::BlockAlloc": 1
+      },
+      "classified_function": {
+       "memset_repstos": 24,
+       "rml::internal::Backend::coalescAndPutList": 9,
+       "rml::internal::internalPoolMalloc": 7,
+       "rml::internal::Backend::splitBlock": 4,
+       "startup::formpages::Index<>::snapshot": 1,
+       "rml::internal::MemoryPool::putToLLOCache": 1,
+       "rml::internal::Backend::doCoalesc": 1,
+       "Memory::HavokMemorySystem::detail::hkMemoryAllocator::BlockAlloc": 1,
+       "rml::internal::Backend::IndexedBins::lockRemoveBlock": 1,
+       "rml::internal::Backend::startUseBlock": 1
+      },
+      "leaf_function": {
+       "memset_repstos": 24,
+       "rml::internal::internalPoolMalloc": 5,
+       "rml::internal::Backend::splitBlock": 4,
+       "rml::internal::MemoryPool::putToLLOCache": 1,
+       "rml::internal::Backend::doCoalesc": 1,
+       "Memory::HavokMemorySystem::detail::hkMemoryAllocator::BlockAlloc": 1,
+       "rml::internal::Backend::IndexedBins::lockRemoveBlock": 1,
+       "rml::internal::Backend::startUseBlock": 1,
+       "scalable_malloc": 1,
+       "Memory::MemoryManager::detail::Allocate": 1
+      }
+     }
+    },
+    "setup": {
+     "other": {
+      "inclusive": 15,
+      "classified_here": 15,
+      "leaf": 15,
+      "resolved": 15,
+      "callee": {
+       "enginefixes.dll": 15
+      },
+      "nearest_function": {
+       "memset_repstos": 7,
+       "rml::internal::internalPoolMalloc": 3,
+       "rml::internal::Backend::splitBlock": 2,
+       "rml::internal::freeSmallObject": 1,
+       "rml::internal::Block::freeOwnObject": 1,
+       "rml::internal::getIndex": 1
+      },
+      "classified_function": {
+       "memset_repstos": 7,
+       "rml::internal::internalPoolMalloc": 3,
+       "rml::internal::Backend::splitBlock": 2,
+       "rml::internal::freeSmallObject": 1,
+       "rml::internal::Block::freeOwnObject": 1,
+       "rml::internal::getIndex": 1
+      },
+      "leaf_function": {
+       "memset_repstos": 7,
+       "rml::internal::internalPoolMalloc": 3,
+       "rml::internal::Backend::splitBlock": 2,
+       "rml::internal::freeSmallObject": 1,
+       "rml::internal::Block::freeOwnObject": 1,
+       "rml::internal::getIndex": 1
+      }
+     },
+     "primary": {
+      "inclusive": 34,
+      "classified_here": 26,
+      "leaf": 26,
+      "resolved": 34,
+      "callee": {
+       "enginefixes.dll": 26,
+       "skyrimse.exe": 4,
+       "decompression": 2,
+       "graphics": 2
+      },
+      "nearest_function": {
+       "rml::internal::Backend::splitBlock": 13,
+       "Fixes::TextureLoadCrash::detail::BSShaderResourceManager_LoadTexture": 8,
+       "rml::internal::Backend::doCoalesc": 5,
+       "Memory::HavokMemorySystem::detail::hkMemoryAllocator::BlockFree": 1,
+       "rml::internal::MemoryPool::getFromLLOCache": 1,
+       "rml::internal::MemoryPool::getEmptyBlock": 1,
+       "rml::internal::Backend::coalescAndPutList": 1,
+       "rml::internal::Backend::IndexedBins::getFromBin": 1,
+       "Memory::ScaleformAllocator::detail::CustomAllocator::Alloc": 1,
+       "rml::internal::BackRefIdx::newBackRef": 1
+      },
+      "classified_function": {
+       "rml::internal::Backend::splitBlock": 13,
+       "rml::internal::Backend::doCoalesc": 5,
+       "Memory::HavokMemorySystem::detail::hkMemoryAllocator::BlockFree": 1,
+       "rml::internal::MemoryPool::getFromLLOCache": 1,
+       "rml::internal::MemoryPool::getEmptyBlock": 1,
+       "rml::internal::Backend::coalescAndPutList": 1,
+       "rml::internal::Backend::IndexedBins::getFromBin": 1,
+       "Memory::ScaleformAllocator::detail::CustomAllocator::Alloc": 1,
+       "rml::internal::BackRefIdx::newBackRef": 1,
+       "rml::internal::internalPoolMalloc": 1
+      },
+      "leaf_function": {
+       "rml::internal::Backend::splitBlock": 13,
+       "rml::internal::Backend::doCoalesc": 5,
+       "Memory::HavokMemorySystem::detail::hkMemoryAllocator::BlockFree": 1,
+       "rml::internal::MemoryPool::getFromLLOCache": 1,
+       "rml::internal::MemoryPool::getEmptyBlock": 1,
+       "rml::internal::Backend::coalescAndPutList": 1,
+       "rml::internal::Backend::IndexedBins::getFromBin": 1,
+       "Memory::ScaleformAllocator::detail::CustomAllocator::Alloc": 1,
+       "rml::internal::BackRefIdx::newBackRef": 1,
+       "rml::internal::internalPoolMalloc": 1
+      }
+     }
+    }
+   },
+   "po3_baseobjectswapper.dll": {
+    "data": {
+     "primary": {
+      "inclusive": 271,
+      "classified_here": 224,
+      "leaf": 172,
+      "resolved": 265,
+      "callee": {
+       "po3_baseobjectswapper.dll": 224,
+       "skyrimse.exe": 46,
+       "fastersaveandstartuploading.dll": 1
+      },
+      "nearest_function": {
+       "util::GetFormID": 92,
+       "FormSwap::Manager::GetSwapData": 39,
+       "RE::TESForm::LookupByID": 26,
+       "_malloc_base": 20,
+       "_free_base": 19,
+       "ConditionalInput::IsValid": 18,
+       "`FormSwap::Manager::GetSwapData'::`2'::<>::operator": 12,
+       "BaseObjectSwapper::detail::swap_base": 10,
+       "unresolved": 6,
+       "FormSwap::Manager::GetSwapFormConditional": 5
+      },
+      "classified_function": {
+       "util::GetFormID": 92,
+       "FormSwap::Manager::GetSwapData": 39,
+       "_malloc_base": 20,
+       "_free_base": 19,
+       "`FormSwap::Manager::GetSwapData'::`2'::<>::operator": 12,
+       "BaseObjectSwapper::detail::swap_base": 7,
+       "unresolved": 6,
+       "FormSwap::Manager::GetSwapFormConditional": 5,
+       "_write_nolock": 4,
+       "_LocaleUpdate::_LocaleUpdate": 3
+      },
+      "leaf_function": {
+       "util::GetFormID": 92,
+       "FormSwap::Manager::GetSwapData": 39,
+       "`FormSwap::Manager::GetSwapData'::`2'::<>::operator": 12,
+       "unresolved": 6,
+       "FormSwap::Manager::GetSwapFormConditional": 5,
+       "_LocaleUpdate::_LocaleUpdate": 3,
+       "srell::regex_internal::regex_object<>::run_automaton<>": 2,
+       "ConditionalInput::IsValid": 2,
+       "CSimpleIniTempl<>::AddEntry": 1,
+       "clib_util::string::split": 1
+      }
+     }
+    },
+    "init": {
+     "primary": {
+      "inclusive": 1,
+      "classified_here": 1,
+      "leaf": 1,
+      "resolved": 1,
+      "callee": {
+       "po3_baseobjectswapper.dll": 1
+      },
+      "nearest_function": {
+       "srell::regex_internal::re_compiler<>::compile_core": 1
+      },
+      "classified_function": {
+       "srell::regex_internal::re_compiler<>::compile_core": 1
+      },
+      "leaf_function": {
+       "srell::regex_internal::re_compiler<>::compile_core": 1
+      }
+     }
+    }
+   },
+   "po3_floatingsubtitles.dll": {
+    "init": {
+     "primary": {
+      "inclusive": 93,
+      "classified_here": 1,
+      "leaf": 1,
+      "resolved": 93,
+      "callee": {
+       "skyrimupscaler.dll": 75,
+       "dmenu.dll": 7,
+       "gameoverlayrenderer64.dll": 5,
+       "immersiveequipmentdisplays.dll": 3,
+       "graphics": 2,
+       "po3_floatingsubtitles.dll": 1
+      },
+      "nearest_function": {
+       "ImGui::Renderer::CreateD3DAndSwapChain::thunk": 92,
+       "srell::regex_internal::simple_array<>::push_back": 1
+      },
+      "classified_function": {
+       "srell::regex_internal::simple_array<>::push_back": 1
+      },
+      "leaf_function": {
+       "srell::regex_internal::simple_array<>::push_back": 1
+      }
+     }
+    },
+    "listeners": {
+     "primary": {
+      "inclusive": 717,
+      "classified_here": 707,
+      "leaf": 269,
+      "resolved": 717,
+      "callee": {
+       "po3_floatingsubtitles.dll": 707,
+       "skyrimse.exe": 10
+      },
+      "nearest_function": {
+       "_malloc_base": 286,
+       "_free_base": 152,
+       "`LocalizedSubtitles::MergeDuplicateSubtitles'::`2'::<>::operator": 78,
+       "LocalizedSubtitles::ReadILStringFiles": 56,
+       "boost::unordered::detail::foa::table_core<>::~table_core<>": 52,
+       "boost::unordered::detail::foa::table_core<>::unchecked_emplace_with_rehash<>": 35,
+       "memcpy": 14,
+       "LocalizedSubtitles::MergeDuplicateSubtitles": 9,
+       "boost::unordered::detail::foa::table_core<>::nosize_unchecked_emplace_at<>": 6,
+       "boost::hash_value<>": 5
+      },
+      "classified_function": {
+       "_malloc_base": 286,
+       "_free_base": 152,
+       "`LocalizedSubtitles::MergeDuplicateSubtitles'::`2'::<>::operator": 78,
+       "boost::unordered::detail::foa::table_core<>::~table_core<>": 52,
+       "LocalizedSubtitles::ReadILStringFiles": 46,
+       "boost::unordered::detail::foa::table_core<>::unchecked_emplace_with_rehash<>": 35,
+       "memcpy": 14,
+       "LocalizedSubtitles::MergeDuplicateSubtitles": 9,
+       "boost::unordered::detail::foa::table_core<>::nosize_unchecked_emplace_at<>": 6,
+       "boost::hash_value<>": 5
+      },
+      "leaf_function": {
+       "`LocalizedSubtitles::MergeDuplicateSubtitles'::`2'::<>::operator": 78,
+       "boost::unordered::detail::foa::table_core<>::~table_core<>": 52,
+       "LocalizedSubtitles::ReadILStringFiles": 46,
+       "boost::unordered::detail::foa::table_core<>::unchecked_emplace_with_rehash<>": 35,
+       "memcpy": 14,
+       "LocalizedSubtitles::MergeDuplicateSubtitles": 9,
+       "boost::unordered::detail::foa::table_core<>::nosize_unchecked_emplace_at<>": 6,
+       "boost::hash_value<>": 5,
+       "memset_repstos": 4,
+       "std::basic_string<>::basic_string<>": 4
+      }
+     }
+    }
+   },
+   "po3_lockvariations.dll": {
+    "init": {
+     "primary": {
+      "inclusive": 319,
+      "classified_here": 319,
+      "leaf": 319,
+      "resolved": 319,
+      "callee": {
+       "po3_lockvariations.dll": 319
+      },
+      "nearest_function": {
+       "srell::regex_internal::re_compiler<>::optimise": 206,
+       "srell::regex_internal::range_pairs::load_from_bitset<>": 110,
+       "std::_Init_locks::_Init_locks": 1,
+       "memset": 1,
+       "srell::regex_internal::regex_object<>::run_automaton<>": 1
+      },
+      "classified_function": {
+       "srell::regex_internal::re_compiler<>::optimise": 206,
+       "srell::regex_internal::range_pairs::load_from_bitset<>": 110,
+       "std::_Init_locks::_Init_locks": 1,
+       "memset": 1,
+       "srell::regex_internal::regex_object<>::run_automaton<>": 1
+      },
+      "leaf_function": {
+       "srell::regex_internal::re_compiler<>::optimise": 206,
+       "srell::regex_internal::range_pairs::load_from_bitset<>": 110,
+       "std::_Init_locks::_Init_locks": 1,
+       "memset": 1,
+       "srell::regex_internal::regex_object<>::run_automaton<>": 1
+      }
+     }
+    },
+    "listeners": {
+     "other": {
+      "inclusive": 1,
+      "classified_here": 1,
+      "leaf": 0,
+      "resolved": 1,
+      "callee": {
+       "po3_lockvariations.dll": 1
+      },
+      "nearest_function": {
+       "_calloc_base": 1
+      },
+      "classified_function": {
+       "_calloc_base": 1
+      },
+      "leaf_function": {}
+     }
+    }
+   },
+   "po3_photomode.dll": {
+    "data": {
+     "other": {
+      "inclusive": 26,
+      "classified_here": 2,
+      "leaf": 2,
+      "resolved": 26,
+      "callee": {
+       "maxsudetectionmeter.dll": 13,
+       "dmenu.dll": 10,
+       "po3_photomode.dll": 2,
+       "graphics": 1
+      },
+      "nearest_function": {
+       "ImGui::Renderer::StopTimer::thunk": 24,
+       "Input::Manager::ProcessEvent": 1,
+       "_malloc_base": 1
+      },
+      "classified_function": {
+       "Input::Manager::ProcessEvent": 1,
+       "_malloc_base": 1
+      },
+      "leaf_function": {
+       "Input::Manager::ProcessEvent": 1,
+       "_malloc_base": 1
+      }
+     },
+     "primary": {
+      "inclusive": 3,
+      "classified_here": 2,
+      "leaf": 0,
+      "resolved": 3,
+      "callee": {
+       "po3_photomode.dll": 2,
+       "skyrimse.exe": 1
+      },
+      "nearest_function": {
+       "_malloc_base": 2,
+       "PhotoMode::SetFormEditorID::thunk": 1
+      },
+      "classified_function": {
+       "_malloc_base": 2
+      },
+      "leaf_function": {}
+     }
+    },
+    "init": {
+     "primary": {
+      "inclusive": 23,
+      "classified_here": 0,
+      "leaf": 0,
+      "resolved": 23,
+      "callee": {
+       "graphics": 19,
+       "win32u.dll": 3,
+       "gameoverlayrenderer64.dll": 1
+      },
+      "nearest_function": {
+       "DirectX::LoadFromWICFile": 17,
+       "DirectX::CreateTextureEx": 5,
+       "ImGui_ImplWin32_InitEx": 1
+      },
+      "classified_function": {},
+      "leaf_function": {}
+     }
+    },
+    "listeners": {
+     "other": {
+      "inclusive": 58,
+      "classified_here": 0,
+      "leaf": 0,
+      "resolved": 58,
+      "callee": {
+       "dmenu.dll": 15,
+       "openanimationreplacer.dll": 14,
+       "maxsudetectionmeter.dll": 10,
+       "immersiveequipmentdisplays.dll": 10,
+       "graphics": 9
+      },
+      "nearest_function": {
+       "ImGui::Renderer::StopTimer::thunk": 58
+      },
+      "classified_function": {},
+      "leaf_function": {}
+     },
+     "primary": {
+      "inclusive": 689,
+      "classified_here": 61,
+      "leaf": 61,
+      "resolved": 689,
+      "callee": {
+       "graphics": 621,
+       "po3_photomode.dll": 61,
+       "win32u.dll": 7
+      },
+      "nearest_function": {
+       "DirectX::LoadFromWICFile": 578,
+       "memset_repstos": 53,
+       "DirectX::CreateTextureEx": 50,
+       "srell::regex_internal::range_pairs::load_from_bitset<>": 4,
+       "srell::regex_internal::re_compiler<>::create_firstchar_class": 4
+      },
+      "classified_function": {
+       "memset_repstos": 53,
+       "srell::regex_internal::range_pairs::load_from_bitset<>": 4,
+       "srell::regex_internal::re_compiler<>::create_firstchar_class": 4
+      },
+      "leaf_function": {
+       "memset_repstos": 53,
+       "srell::regex_internal::range_pairs::load_from_bitset<>": 4,
+       "srell::regex_internal::re_compiler<>::create_firstchar_class": 4
+      }
+     }
+    },
+    "setup": {
+     "other": {
+      "inclusive": 117,
+      "classified_here": 1,
+      "leaf": 0,
+      "resolved": 117,
+      "callee": {
+       "dmenu.dll": 102,
+       "graphics": 10,
+       "win32u.dll": 2,
+       "maxsudetectionmeter.dll": 2,
+       "po3_photomode.dll": 1
+      },
+      "nearest_function": {
+       "ImGui::Renderer::StopTimer::thunk": 116,
+       "__vcrt_FlsSetValue": 1
+      },
+      "classified_function": {
+       "__vcrt_FlsSetValue": 1
+      },
+      "leaf_function": {}
+     }
+    }
+   },
+   "po3_spellperkitemdistributor.dll": {
+    "data": {
+     "primary": {
+      "inclusive": 23,
+      "classified_here": 2,
+      "leaf": 1,
+      "resolved": 23,
+      "callee": {
+       "skyrimse.exe": 20,
+       "po3_spellperkitemdistributor.dll": 2,
+       "fastersaveandstartuploading.dll": 1
+      },
+      "nearest_function": {
+       "Outfits::InitItemImpl::thunk": 21,
+       "std::_Hash<>::_Forced_rehash": 1,
+       "_malloc_base": 1
+      },
+      "classified_function": {
+       "std::_Hash<>::_Forced_rehash": 1,
+       "_malloc_base": 1
+      },
+      "leaf_function": {
+       "std::_Hash<>::_Forced_rehash": 1
+      }
+     }
+    },
+    "init": {
+     "primary": {
+      "inclusive": 7,
+      "classified_here": 7,
+      "leaf": 7,
+      "resolved": 7,
+      "callee": {
+       "po3_spellperkitemdistributor.dll": 7
+      },
+      "nearest_function": {
+       "std::filesystem::path::compare": 1,
+       "std::_Uninitialized_backout_al<>::~_Uninitialized_backout_al<>": 1,
+       "std::basic_string<>::_Reallocate_grow_by<>": 1,
+       "CSimpleIniTempl<>::LoadFile": 1,
+       "__crt_strtox::parse_integer<>": 1,
+       "__security_check_cookie": 1,
+       "Parse<>": 1
+      },
+      "classified_function": {
+       "std::filesystem::path::compare": 1,
+       "std::_Uninitialized_backout_al<>::~_Uninitialized_backout_al<>": 1,
+       "std::basic_string<>::_Reallocate_grow_by<>": 1,
+       "CSimpleIniTempl<>::LoadFile": 1,
+       "__crt_strtox::parse_integer<>": 1,
+       "__security_check_cookie": 1,
+       "Parse<>": 1
+      },
+      "leaf_function": {
+       "std::filesystem::path::compare": 1,
+       "std::_Uninitialized_backout_al<>::~_Uninitialized_backout_al<>": 1,
+       "std::basic_string<>::_Reallocate_grow_by<>": 1,
+       "CSimpleIniTempl<>::LoadFile": 1,
+       "__crt_strtox::parse_integer<>": 1,
+       "__security_check_cookie": 1,
+       "Parse<>": 1
+      }
+     }
+    },
+    "listeners": {
+     "other": {
+      "inclusive": 1,
+      "classified_here": 1,
+      "leaf": 1,
+      "resolved": 1,
+      "callee": {
+       "po3_spellperkitemdistributor.dll": 1
+      },
+      "nearest_function": {
+       "__dyn_tls_dtor": 1
+      },
+      "classified_function": {
+       "__dyn_tls_dtor": 1
+      },
+      "leaf_function": {
+       "__dyn_tls_dtor": 1
+      }
+     },
+     "primary": {
+      "inclusive": 276,
+      "classified_here": 263,
+      "leaf": 254,
+      "resolved": 276,
+      "callee": {
+       "po3_spellperkitemdistributor.dll": 263,
+       "crashlogger.dll": 9,
+       "fastersaveandstartuploading.dll": 2,
+       "skyrimse.exe": 1,
+       "skyrimdiag.dll": 1
+      },
+      "nearest_function": {
+       "`Forms::detail::get_form_or_mod<>'::`2'::<>::operator": 126,
+       "std::_Func_impl_no_alloc<>::_Do_call": 73,
+       "toupper": 49,
+       "_CxxThrowException": 10,
+       "_strnicmp": 3,
+       "_free_base": 3,
+       "_write_nolock": 3,
+       "RE::TESForm::LookupByEditorID": 2,
+       "common_lseek_nolock<>": 2,
+       "RE::TESForm::LookupByID": 1
+      },
+      "classified_function": {
+       "`Forms::detail::get_form_or_mod<>'::`2'::<>::operator": 126,
+       "std::_Func_impl_no_alloc<>::_Do_call": 73,
+       "toupper": 49,
+       "_strnicmp": 3,
+       "_free_base": 3,
+       "_write_nolock": 3,
+       "common_lseek_nolock<>": 2,
+       "ankerl::unordered_dense::v4_8_1::detail::table<>::clear_and_fill_buckets_from_values": 1,
+       "DependencyResolver<>::resolve": 1,
+       "__vcrt_getptd_noexit": 1
+      },
+      "leaf_function": {
+       "`Forms::detail::get_form_or_mod<>'::`2'::<>::operator": 126,
+       "std::_Func_impl_no_alloc<>::_Do_call": 73,
+       "toupper": 49,
+       "_strnicmp": 3,
+       "ankerl::unordered_dense::v4_8_1::detail::table<>::clear_and_fill_buckets_from_values": 1,
+       "DependencyResolver<>::resolve": 1,
+       "__vcrt_getptd_noexit": 1
+      }
+     }
+    }
+   },
+   "po3_tweaks.dll": {
+    "data": {
+     "primary": {
+      "inclusive": 626,
+      "classified_here": 389,
+      "leaf": 343,
+      "resolved": 626,
+      "callee": {
+       "po3_tweaks.dll": 389,
+       "fastersaveandstartuploading.dll": 151,
+       "skyrimse.exe": 86
+      },
+      "nearest_function": {
+       "Fixes::CacheFormEditorIDs::SetFormEditorID::thunk": 239,
+       "RE::BSTScatterTable<>::do_insert<>": 239,
+       "RE::BSTScatterTable<>::get_entry_for": 34,
+       "_malloc_base": 27,
+       "_Mtx_unlock": 19,
+       "ankerl::unordered_dense::v4_5_0::detail::table<>::do_place_element<>": 14,
+       "RE::BSTScatterTable<>::reserve": 13,
+       "std::vector<>::_Emplace_reallocate<>": 7,
+       "RE::BSTScatterTable<>::entry_type::operator=": 7,
+       "RE::BSTScatterTable<>::entry_type::emplace<>": 6
+      },
+      "classified_function": {
+       "RE::BSTScatterTable<>::do_insert<>": 239,
+       "RE::BSTScatterTable<>::get_entry_for": 34,
+       "_malloc_base": 27,
+       "_Mtx_unlock": 19,
+       "ankerl::unordered_dense::v4_5_0::detail::table<>::do_place_element<>": 14,
+       "RE::BSTScatterTable<>::reserve": 11,
+       "std::vector<>::_Emplace_reallocate<>": 7,
+       "RE::BSTScatterTable<>::entry_type::operator=": 6,
+       "RE::BSTScatterTable<>::entry_type::emplace<>": 6,
+       "Cache::EditorID::CacheEditorID": 6
+      },
+      "leaf_function": {
+       "RE::BSTScatterTable<>::do_insert<>": 239,
+       "RE::BSTScatterTable<>::get_entry_for": 34,
+       "ankerl::unordered_dense::v4_5_0::detail::table<>::do_place_element<>": 14,
+       "RE::BSTScatterTable<>::reserve": 11,
+       "std::vector<>::_Emplace_reallocate<>": 7,
+       "RE::BSTScatterTable<>::entry_type::operator=": 6,
+       "RE::BSTScatterTable<>::entry_type::emplace<>": 6,
+       "Cache::EditorID::CacheEditorID": 6,
+       "Fixes::CacheFormEditorIDs::SetFormEditorID::thunk": 5,
+       "ankerl::unordered_dense::v4_5_0::detail::table<>::clear_and_fill_buckets_from_values": 4
+      }
+     }
+    },
+    "listeners": {
+     "other": {
+      "inclusive": 6,
+      "classified_here": 6,
+      "leaf": 6,
+      "resolved": 6,
+      "callee": {
+       "po3_tweaks.dll": 6
+      },
+      "nearest_function": {
+       "Cache::EditorID::GetEditorID": 3,
+       "GetFormEditorID": 2,
+       "__security_check_cookie": 1
+      },
+      "classified_function": {
+       "Cache::EditorID::GetEditorID": 3,
+       "GetFormEditorID": 2,
+       "__security_check_cookie": 1
+      },
+      "leaf_function": {
+       "Cache::EditorID::GetEditorID": 3,
+       "GetFormEditorID": 2,
+       "__security_check_cookie": 1
+      }
+     },
+     "primary": {
+      "inclusive": 736,
+      "classified_here": 13,
+      "leaf": 13,
+      "resolved": 736,
+      "callee": {
+       "skyrimse.exe": 332,
+       "openanimationreplacer.dll": 219,
+       "fastersaveandstartuploading.dll": 104,
+       "behaviordatainjector.dll": 51,
+       "po3_tweaks.dll": 13,
+       "animationinjector.dll": 11,
+       "muskeletoneditor.dll": 3,
+       "win32u.dll": 2,
+       "crashlogger.dll": 1
+      },
+      "nearest_function": {
+       "Fixes::ReapplyNoDeathDispelSpells::Load3D::thunk": 713,
+       "Fixes::MagicItemFindKeywordFunctorCrash::MatchCondition::thunk": 14,
+       "Cache::EditorID::GetEditorID": 6,
+       "GetFormEditorID": 2,
+       "Fixes::FlagSpellsAsNoAbsorb::Install": 1
+      },
+      "classified_function": {
+       "Cache::EditorID::GetEditorID": 6,
+       "Fixes::MagicItemFindKeywordFunctorCrash::MatchCondition::thunk": 4,
+       "GetFormEditorID": 2,
+       "Fixes::FlagSpellsAsNoAbsorb::Install": 1
+      },
+      "leaf_function": {
+       "Cache::EditorID::GetEditorID": 6,
+       "Fixes::MagicItemFindKeywordFunctorCrash::MatchCondition::thunk": 4,
+       "GetFormEditorID": 2,
+       "Fixes::FlagSpellsAsNoAbsorb::Install": 1
+      }
+     }
+    }
+   },
+   "sexlabutil.dll": {
+    "init": {
+     "primary": {
+      "inclusive": 1,
+      "classified_here": 1,
+      "leaf": 1,
+      "resolved": 0,
+      "callee": {
+       "sexlabutil.dll": 1
+      },
+      "nearest_function": {
+       "unresolved": 1
+      },
+      "classified_function": {
+       "unresolved": 1
+      },
+      "leaf_function": {
+       "unresolved": 1
+      }
+     }
+    },
+    "listeners": {
+     "other": {
+      "inclusive": 3384,
+      "classified_here": 3309,
+      "leaf": 264,
+      "resolved": 3361,
+      "callee": {
+       "sexlabutil.dll": 3309,
+       "fastersaveandstartuploading.dll": 65,
+       "skyrimse.exe": 10
+      },
+      "nearest_function": {
+       "``Registry::Library::InitializeScenes'::`8'::<>::operator": 2446,
+       "operator new": 359,
+       "Registry::ActorFragment::MakeFragmentHash": 201,
+       "Decode::Read<>": 63,
+       "std::_Sort_unchecked<>": 53,
+       "YAML::detail::node::equals<>": 46,
+       "`anonymous namespace'::_Finding::_Find_impl<>": 35,
+       "std::_Hash<>::_Try_emplace<>": 31,
+       "unresolved": 23,
+       "std::vector<>::_Emplace_reallocate<>": 13
+      },
+      "classified_function": {
+       "``Registry::Library::InitializeScenes'::`8'::<>::operator": 2446,
+       "operator new": 359,
+       "Registry::ActorFragment::MakeFragmentHash": 201,
+       "std::_Sort_unchecked<>": 53,
+       "YAML::detail::node::equals<>": 46,
+       "`anonymous namespace'::_Finding::_Find_impl<>": 35,
+       "std::_Hash<>::_Try_emplace<>": 31,
+       "unresolved": 23,
+       "Decode::Read<>": 13,
+       "std::vector<>::_Emplace_reallocate<>": 13
+      },
+      "leaf_function": {
+       "YAML::detail::node::equals<>": 46,
+       "std::_Sort_unchecked<>": 45,
+       "`anonymous namespace'::_Finding::_Find_impl<>": 35,
+       "std::_Hash<>::_Try_emplace<>": 31,
+       "Registry::ActorFragment::MakeFragmentHash": 22,
+       "unresolved": 15,
+       "``Registry::Library::InitializeScenes'::`8'::<>::operator": 15,
+       "YAML::detail::node_data::get<>": 13,
+       "Registry::TagData::AddTag": 10,
+       "std::_Hash<>::_Forced_rehash": 9
+      }
+     },
+     "primary": {
+      "inclusive": 1,
+      "classified_here": 1,
+      "leaf": 0,
+      "resolved": 1,
+      "callee": {
+       "sexlabutil.dll": 1
+      },
+      "nearest_function": {
+       "RE::TESDataHandler::LookupFormID": 1
+      },
+      "classified_function": {
+       "RE::TESDataHandler::LookupFormID": 1
+      },
+      "leaf_function": {}
+     }
+    }
+   },
+   "skypatcher.dll": {
+    "data": {
+     "primary": {
+      "inclusive": 4,
+      "classified_here": 0,
+      "leaf": 0,
+      "resolved": 4,
+      "callee": {
+       "skyrimse.exe": 4
+      },
+      "nearest_function": {
+       "RACE::LoadRaceDataHook::Hook_InitItemImpl": 4
+      },
+      "classified_function": {},
+      "leaf_function": {}
+     }
+    },
+    "init": {
+     "other": {
+      "inclusive": 1,
+      "classified_here": 1,
+      "leaf": 0,
+      "resolved": 1,
+      "callee": {
+       "skypatcher.dll": 1
+      },
+      "nearest_function": {
+       "_calloc_base": 1
+      },
+      "classified_function": {
+       "_calloc_base": 1
+      },
+      "leaf_function": {}
+     },
+     "primary": {
+      "inclusive": 1,
+      "classified_here": 1,
+      "leaf": 1,
+      "resolved": 1,
+      "callee": {
+       "skypatcher.dll": 1
+      },
+      "nearest_function": {
+       "memset": 1
+      },
+      "classified_function": {
+       "memset": 1
+      },
+      "leaf_function": {
+       "memset": 1
+      }
+     }
+    },
+    "listeners": {
+     "other": {
+      "inclusive": 3,
+      "classified_here": 3,
+      "leaf": 1,
+      "resolved": 3,
+      "callee": {
+       "skypatcher.dll": 3
+      },
+      "nearest_function": {
+       "__crt_seh_guarded_call<>::operator": 1,
+       "__scrt_dllmain_crt_thread_attach": 1,
+       "_calloc_base": 1
+      },
+      "classified_function": {
+       "__crt_seh_guarded_call<>::operator": 1,
+       "__scrt_dllmain_crt_thread_attach": 1,
+       "_calloc_base": 1
+      },
+      "leaf_function": {
+       "__scrt_dllmain_crt_thread_attach": 1
+      }
+     },
+     "primary": {
+      "inclusive": 1052,
+      "classified_here": 1015,
+      "leaf": 757,
+      "resolved": 1052,
+      "callee": {
+       "skypatcher.dll": 1015,
+       "skyrimse.exe": 32,
+       "fastersaveandstartuploading.dll": 2,
+       "skyrimstartupforms.dll": 2,
+       "comprehensiveattackratepatch.dll": 1
+      },
+      "nearest_function": {
+       "GetFormFromIdentifier": 448,
+       "_free_base": 127,
+       "_malloc_base": 107,
+       "REL::ID::address": 73,
+       "RE::TESForm::LookupByID": 52,
+       "__ascii_strnicmp": 44,
+       "std::operator==<>": 39,
+       "ARMOR::process_patch_instructions_armor": 32,
+       "__acrt_getptd_noexit": 28,
+       "__crt_strtox::parse_integer<>": 18
+      },
+      "classified_function": {
+       "GetFormFromIdentifier": 445,
+       "_free_base": 127,
+       "_malloc_base": 107,
+       "REL::ID::address": 73,
+       "RE::TESForm::LookupByID": 52,
+       "__ascii_strnicmp": 44,
+       "std::operator==<>": 39,
+       "__acrt_getptd_noexit": 28,
+       "__crt_strtox::parse_integer<>": 18,
+       "ARMOR::process_patch_instructions_armor": 7
+      },
+      "leaf_function": {
+       "GetFormFromIdentifier": 445,
+       "REL::ID::address": 73,
+       "RE::TESForm::LookupByID": 52,
+       "__ascii_strnicmp": 44,
+       "std::operator==<>": 39,
+       "__crt_strtox::parse_integer<>": 18,
+       "__acrt_getptd_noexit": 8,
+       "ARMOR::process_patch_instructions_armor": 7,
+       "std::basic_string<>::basic_string<>": 6,
+       "memcpy": 6
+      }
+     }
+    },
+    "setup": {
+     "other": {
+      "inclusive": 2,
+      "classified_here": 2,
+      "leaf": 1,
+      "resolved": 2,
+      "callee": {
+       "skypatcher.dll": 2
+      },
+      "nearest_function": {
+       "__acrt_getptd_noexit": 1,
+       "__vcrt_getptd_noexit": 1
+      },
+      "classified_function": {
+       "__acrt_getptd_noexit": 1,
+       "__vcrt_getptd_noexit": 1
+      },
+      "leaf_function": {
+       "__vcrt_getptd_noexit": 1
+      }
+     }
+    }
+   },
+   "soundrecorddistributor.dll": {
+    "listeners": {
+     "primary": {
+      "inclusive": 165,
+      "classified_here": 162,
+      "leaf": 53,
+      "resolved": 156,
+      "callee": {
+       "soundrecorddistributor.dll": 162,
+       "fastersaveandstartuploading.dll": 2,
+       "skyrimse.exe": 1
+      },
+      "nearest_function": {
+       "DataStorage::IsModLoaded": 44,
+       "spdlog::details::file_helper::flush": 24,
+       "YAML::RegEx::MatchUnchecked<>": 19,
+       "operator new": 13,
+       "unresolved": 9,
+       "__std_fs_convert_wide_to_narrow": 6,
+       "YAML::detail::node::`scalar deleting destructor'": 3,
+       "YAML::NodeBuilder::Pop": 3,
+       "YAML::convert<>::decode": 3,
+       "tojson::detail::parse_scalar": 3
+      },
+      "classified_function": {
+       "DataStorage::IsModLoaded": 44,
+       "spdlog::details::file_helper::flush": 24,
+       "YAML::RegEx::MatchUnchecked<>": 19,
+       "operator new": 13,
+       "unresolved": 8,
+       "__std_fs_convert_wide_to_narrow": 6,
+       "YAML::detail::node::`scalar deleting destructor'": 3,
+       "YAML::NodeBuilder::Pop": 3,
+       "YAML::convert<>::decode": 3,
+       "tojson::detail::parse_scalar": 3
+      },
+      "leaf_function": {
+       "YAML::RegEx::MatchUnchecked<>": 19,
+       "DataStorage::IsModLoaded": 5,
+       "__std_fs_convert_wide_to_narrow": 3,
+       "YAML::NodeBuilder::Pop": 3,
+       "unresolved": 3,
+       "std::filesystem::_Find_root_name_end": 2,
+       "YAML::Scanner::ScanToNextToken": 2,
+       "DataStorage::ScanConfigDirectory": 1,
+       "std::basic_string<>::_Reallocate_grow_by<>": 1,
+       "std::pair<>::~pair<>": 1
+      }
+     }
+    }
+   },
+   "wheeler.dll": {
+    "data": {
+     "other": {
+      "inclusive": 19,
+      "classified_here": 17,
+      "leaf": 17,
+      "resolved": 19,
+      "callee": {
+       "wheeler.dll": 17,
+       "streamlinedinteractions.dll": 1,
+       "graphics": 1
+      },
+      "nearest_function": {
+       "ImGui::NewFrame": 2,
+       "ImGui::Begin": 2,
+       "RenderManager::DXGIPresentHook::thunk": 1,
+       "ImGui::UpdateKeyboardInputs": 1,
+       "ImGui_ImplDX11_SetupRenderState": 1,
+       "ImGui::NavUpdateWindowing": 1,
+       "ImGui_ImplWin32_UpdateGamepads": 1,
+       "ImGui::FindHoveredWindowEx": 1,
+       "REL::IDDatabase::id2offset": 1,
+       "ImGui::UpdateWindowManualResize": 1
+      },
+      "classified_function": {
+       "ImGui::NewFrame": 2,
+       "ImGui::Begin": 2,
+       "ImGui::UpdateKeyboardInputs": 1,
+       "ImGui::NavUpdateWindowing": 1,
+       "ImGui_ImplWin32_UpdateGamepads": 1,
+       "ImGui::FindHoveredWindowEx": 1,
+       "REL::IDDatabase::id2offset": 1,
+       "ImGui::UpdateWindowManualResize": 1,
+       "ImDrawList::AddConvexPolyFilled": 1,
+       "ImFont::CalcTextSizeA": 1
+      },
+      "leaf_function": {
+       "ImGui::NewFrame": 2,
+       "ImGui::Begin": 2,
+       "ImGui::UpdateKeyboardInputs": 1,
+       "ImGui::NavUpdateWindowing": 1,
+       "ImGui_ImplWin32_UpdateGamepads": 1,
+       "ImGui::FindHoveredWindowEx": 1,
+       "REL::IDDatabase::id2offset": 1,
+       "ImGui::UpdateWindowManualResize": 1,
+       "ImDrawList::AddConvexPolyFilled": 1,
+       "ImFont::CalcTextSizeA": 1
+      }
+     }
+    },
+    "init": {
+     "primary": {
+      "inclusive": 154,
+      "classified_here": 2,
+      "leaf": 1,
+      "resolved": 154,
+      "callee": {
+       "sksemenuframework.dll": 132,
+       "graphics": 10,
+       "simpleime.dll": 7,
+       "win32u.dll": 2,
+       "wheeler.dll": 2,
+       "skyprompt.dll": 1
+      },
+      "nearest_function": {
+       "RenderManager::D3DInitHook::thunk": 153,
+       "REL::IDDatabase::id2offset": 1
+      },
+      "classified_function": {
+       "REL::IDDatabase::id2offset": 1,
+       "RenderManager::D3DInitHook::thunk": 1
+      },
+      "leaf_function": {
+       "REL::IDDatabase::id2offset": 1
+      }
+     }
+    },
+    "listeners": {
+     "other": {
+      "inclusive": 21,
+      "classified_here": 19,
+      "leaf": 17,
+      "resolved": 20,
+      "callee": {
+       "wheeler.dll": 19,
+       "graphics": 2
+      },
+      "nearest_function": {
+       "ImGui::NavUpdateCreateMoveRequest": 2,
+       "ImGui_ImplDX11_SetupRenderState": 2,
+       "ImGui::ColorConvertFloat4ToU32": 2,
+       "ImGui::UpdateKeyRoutingTable": 1,
+       "ImDrawList::_OnChangedClipRect": 1,
+       "ImGui_ImplWin32_UpdateGamepads": 1,
+       "unresolved": 1,
+       "ImDrawList::AddPolyline": 1,
+       "ImGui::NavUpdateWindowing": 1,
+       "AddWindowToSortBuffer": 1
+      },
+      "classified_function": {
+       "ImGui::NavUpdateCreateMoveRequest": 2,
+       "ImGui::ColorConvertFloat4ToU32": 2,
+       "ImGui::UpdateKeyRoutingTable": 1,
+       "ImDrawList::_OnChangedClipRect": 1,
+       "ImGui_ImplWin32_UpdateGamepads": 1,
+       "unresolved": 1,
+       "ImDrawList::AddPolyline": 1,
+       "ImGui::NavUpdateWindowing": 1,
+       "AddWindowToSortBuffer": 1,
+       "ImGui::Begin": 1
+      },
+      "leaf_function": {
+       "ImGui::NavUpdateCreateMoveRequest": 2,
+       "ImGui::ColorConvertFloat4ToU32": 2,
+       "ImGui::UpdateKeyRoutingTable": 1,
+       "ImGui_ImplWin32_UpdateGamepads": 1,
+       "unresolved": 1,
+       "ImDrawList::AddPolyline": 1,
+       "ImGui::NavUpdateWindowing": 1,
+       "AddWindowToSortBuffer": 1,
+       "ImGui::Begin": 1,
+       "REL::IDDatabase::id2offset": 1
+      }
+     },
+     "primary": {
+      "inclusive": 1286,
+      "classified_here": 698,
+      "leaf": 265,
+      "resolved": 1279,
+      "callee": {
+       "wheeler.dll": 698,
+       "skyrimstartuppixels.dll": 288,
+       "win32u.dll": 155,
+       "graphics": 145
+      },
+      "nearest_function": {
+       "Texture::load_texture_from_file": 461,
+       "nsvgRasterize": 404,
+       "nsvg__rasterizeSortedEdges": 162,
+       "nsvg__fillActiveEdges": 77,
+       "nsvg__fillScanline": 32,
+       "nsvg__atof": 27,
+       "nsvg__flattenCubicBez": 22,
+       "nsvg__unpremultiplyAlpha": 20,
+       "nsvg__cmpEdge": 17,
+       "unresolved": 7
+      },
+      "classified_function": {
+       "nsvgRasterize": 213,
+       "Texture::load_texture_from_file": 161,
+       "nsvg__fillActiveEdges": 77,
+       "nsvg__rasterizeSortedEdges": 65,
+       "nsvg__fillScanline": 32,
+       "nsvg__atof": 27,
+       "nsvg__flattenCubicBez": 22,
+       "nsvg__unpremultiplyAlpha": 20,
+       "nsvg__cmpEdge": 17,
+       "unresolved": 7
+      },
+      "leaf_function": {
+       "nsvg__fillActiveEdges": 77,
+       "nsvg__rasterizeSortedEdges": 58,
+       "nsvg__fillScanline": 32,
+       "nsvg__flattenCubicBez": 22,
+       "nsvg__unpremultiplyAlpha": 20,
+       "nsvg__cmpEdge": 17,
+       "unresolved": 7,
+       "nsvg__addActive": 6,
+       "nsvg__parsePath": 4,
+       "nsvg__addPathPoint": 3
+      }
+     }
+    },
+    "setup": {
+     "other": {
+      "inclusive": 45,
+      "classified_here": 40,
+      "leaf": 35,
+      "resolved": 45,
+      "callee": {
+       "wheeler.dll": 40,
+       "graphics": 4,
+       "win32u.dll": 1
+      },
+      "nearest_function": {
+       "gray_set_cell": 7,
+       "ImGui_ImplDX11_CreateDeviceObjects": 5,
+       "gray_render_line": 5,
+       "ImGui::MemAlloc": 3,
+       "af_latin_hints_compute_segments": 3,
+       "af_cjk_hints_link_segments": 3,
+       "ImFontAtlas::GetTexDataAsRGBA32": 3,
+       "af_glyph_hints_reload": 2,
+       "af_glyph_hints_align_strong_points": 2,
+       "af_cjk_hints_compute_edges": 2
+      },
+      "classified_function": {
+       "gray_set_cell": 7,
+       "gray_render_line": 5,
+       "ImGui::MemAlloc": 3,
+       "af_latin_hints_compute_segments": 3,
+       "af_cjk_hints_link_segments": 3,
+       "ImFontAtlas::GetTexDataAsRGBA32": 3,
+       "af_glyph_hints_reload": 2,
+       "af_glyph_hints_align_strong_points": 2,
+       "af_cjk_hints_compute_edges": 2,
+       "FT_Outline_Decompose": 2
+      },
+      "leaf_function": {
+       "gray_set_cell": 7,
+       "gray_render_line": 5,
+       "af_latin_hints_compute_segments": 3,
+       "af_cjk_hints_link_segments": 3,
+       "ImFontAtlas::GetTexDataAsRGBA32": 3,
+       "af_glyph_hints_reload": 2,
+       "af_glyph_hints_align_strong_points": 2,
+       "af_cjk_hints_compute_edges": 2,
+       "FT_Outline_Decompose": 2,
+       "gray_render_conic": 2
+      }
+     }
+    }
+   }
+  },
+  "97-B7": {
+   "communityshaders.dll": {
+    "data": {
+     "other": {
+      "inclusive": 92,
+      "classified_here": 33,
+      "leaf": 26,
+      "resolved": 91,
+      "callee": {
+       "communityshaders.dll": 33,
+       "win32u.dll": 19,
+       "graphics": 16,
+       "skyrimse.exe": 13,
+       "skyrimupscaler.dll": 3,
+       "dialoguemovementenabler.dll": 2,
+       "po3_copypasteinmenus.dll": 1,
+       "truedirectionalmovement.dll": 1,
+       "sprintcancelssneak.dll": 1,
+       "mcmhelper.dll": 1
+      },
+      "nearest_function": {
+       "globals::ID3D11DeviceContext_Map::thunk": 21,
+       "ImGui_ImplWin32_NewFrame": 11,
+       "BSInputDeviceManager_PollInputDevices::thunk": 9,
+       "Hooks::BSGraphics_SetDirtyStates::thunk": 5,
+       "OverlayRenderer::RenderOverlay": 4,
+       "BSLightingShader_SetupGeometry::thunk": 4,
+       "Hooks::BSShader_BeginTechnique::thunk": 4,
+       "ImGui::EndFrame": 2,
+       "Menu::ProcessInputEventQueue": 2,
+       "ImGui_ImplDX11_RenderDrawData": 2
+      },
+      "classified_function": {
+       "OverlayRenderer::RenderOverlay": 4,
+       "ImGui::EndFrame": 2,
+       "Menu::ProcessInputEventQueue": 2,
+       "ThemeManager::SetupImGuiStyle": 1,
+       "RE::detail::GenerateCRC32": 1,
+       "ImVector<>::resize": 1,
+       "__empty_global_delete": 1,
+       "ImGui::UpdateKeyRoutingTable": 1,
+       "ImGui::ButtonBehavior": 1,
+       "__chkstk": 1
+      },
+      "leaf_function": {
+       "ImGui::EndFrame": 2,
+       "ThemeManager::SetupImGuiStyle": 1,
+       "RE::detail::GenerateCRC32": 1,
+       "ImVector<>::resize": 1,
+       "__empty_global_delete": 1,
+       "ImGui::UpdateKeyRoutingTable": 1,
+       "ImGui::ButtonBehavior": 1,
+       "__chkstk": 1,
+       "ImGui::IsMouseHoveringRect": 1,
+       "ImGui::UpdateDebugToolItemPicker": 1
+      }
+     },
+     "primary": {
+      "inclusive": 4,
+      "classified_here": 4,
+      "leaf": 2,
+      "resolved": 4,
+      "callee": {
+       "communityshaders.dll": 4
+      },
+      "nearest_function": {
+       "operator new": 2,
+       "std::_Hash<>::_Try_emplace<>": 2
+      },
+      "classified_function": {
+       "operator new": 2,
+       "std::_Hash<>::_Try_emplace<>": 2
+      },
+      "leaf_function": {
+       "std::_Hash<>::_Try_emplace<>": 2
+      }
+     }
+    },
+    "init": {
+     "primary": {
+      "inclusive": 2503,
+      "classified_here": 117,
+      "leaf": 69,
+      "resolved": 2503,
+      "callee": {
+       "skyrimupscaler.dll": 715,
+       "pdperfplugin.dll": 491,
+       "graphics": 224,
+       "bcryptprimitives.dll": 162,
+       "nvmemmapstoragex.dll": 135,
+       "win32u.dll": 127,
+       "nvapi64_impl.dll": 124,
+       "communityshaders.dll": 117,
+       "nvngx_dlssnr.dll": 79,
+       "gameoverlayrenderer64.dll": 60
+      },
+      "nearest_function": {
+       "hk_D3D11CreateDeviceAndSwapChain": 2177,
+       "Util::CompileShader": 160,
+       "stbtt__run_charstring": 13,
+       "stbtt__rasterize_sorted_edges": 11,
+       "DirectX::LoadFromWICFile": 10,
+       "stbtt__fill_active_edges_new": 10,
+       "ImGui_ImplDX11_CreateDeviceObjects": 10,
+       "std::basic_filebuf<>::xsgetn": 9,
+       "BSShaderRenderTargets_Create::thunk": 6,
+       "stbtt__h_prefilter": 6
+      },
+      "classified_function": {
+       "stbtt__run_charstring": 13,
+       "stbtt__rasterize_sorted_edges": 11,
+       "stbtt__fill_active_edges_new": 10,
+       "std::basic_filebuf<>::xsgetn": 9,
+       "stbtt__h_prefilter": 6,
+       "spdlog::details::file_helper::flush": 5,
+       "std::basic_filebuf<>::open": 5,
+       "ImFileLoadToMemory": 5,
+       "std::basic_filebuf<>::uflow": 4,
+       "stbtt__cff_int": 4
+      },
+      "leaf_function": {
+       "stbtt__run_charstring": 13,
+       "stbtt__fill_active_edges_new": 10,
+       "stbtt__rasterize_sorted_edges": 9,
+       "stbtt__h_prefilter": 6,
+       "stbtt__cff_int": 4,
+       "ImFontAtlas::GetTexDataAsRGBA32": 4,
+       "stbtt__rasterize": 3,
+       "stbtt__tesselate_cubic": 3,
+       "stbtt_FindGlyphIndex": 2,
+       "stbtt__csctx_rccurve_to": 2
+      }
+     }
+    },
+    "listeners": {
+     "other": {
+      "inclusive": 103,
+      "classified_here": 46,
+      "leaf": 35,
+      "resolved": 97,
+      "callee": {
+       "communityshaders.dll": 46,
+       "graphics": 14,
+       "skyrimse.exe": 13,
+       "win32u.dll": 9,
+       "dialoguemovementenabler.dll": 4,
+       "bettergrabbing.dll": 3,
+       "immersiveequipmentdisplays.dll": 2,
+       "prismaui.dll": 2,
+       "fastersaveandstartuploading.dll": 1,
+       "calamityaffixes.dll": 1
+      },
+      "nearest_function": {
+       "BSInputDeviceManager_PollInputDevices::thunk": 21,
+       "globals::ID3D11DeviceContext_Map::thunk": 12,
+       "ImGui_ImplWin32_NewFrame": 8,
+       "unresolved": 6,
+       "Hooks::BSGraphics_SetDirtyStates::thunk": 6,
+       "Hooks::BSShader_BeginTechnique::thunk": 5,
+       "OverlayRenderer::RenderOverlay": 4,
+       "ImGui::Begin": 4,
+       "RE::detail::BSFixedString<>::BSFixedString<><>": 2,
+       "ImGui::ColorConvertFloat4ToU32": 2
+      },
+      "classified_function": {
+       "unresolved": 6,
+       "OverlayRenderer::RenderOverlay": 4,
+       "ImGui::Begin": 4,
+       "ImGui::ColorConvertFloat4ToU32": 2,
+       "ConstantBuffer::Update": 2,
+       "std::basic_format_arg<>::_Visit<>": 2,
+       "ImDrawList::PathRect": 2,
+       "globals::ID3D11DeviceContext_Map::thunk": 2,
+       "globals::ID3D11DeviceContext_Unmap::thunk": 2,
+       "ImGui::UpdateHoveredWindowAndCaptureFlags": 2
+      },
+      "leaf_function": {
+       "ImGui::Begin": 4,
+       "unresolved": 3,
+       "ImGui::ColorConvertFloat4ToU32": 2,
+       "std::basic_format_arg<>::_Visit<>": 2,
+       "ImDrawList::PathRect": 2,
+       "globals::ID3D11DeviceContext_Map::thunk": 2,
+       "globals::ID3D11DeviceContext_Unmap::thunk": 2,
+       "ImGui::UpdateHoveredWindowAndCaptureFlags": 2,
+       "ImDrawList::AddConvexPolyFilled": 1,
+       "PostProcessing::Reset": 1
+      }
+     },
+     "primary": {
+      "inclusive": 659,
+      "classified_here": 658,
+      "leaf": 653,
+      "resolved": 658,
+      "callee": {
+       "communityshaders.dll": 658,
+       "skyrimse.exe": 1
+      },
+      "nearest_function": {
+       "Widget::CacheFormData": 650,
+       "operator new": 3,
+       "std::_Tree<>::find": 1,
+       "std::_Tree_val<>::_Insert_node": 1,
+       "__std_fs_code_page": 1,
+       "unresolved": 1,
+       "std::basic_string<>::_Reallocate_grow_by<>": 1,
+       "std::__p2286::_Format_handler<>::_On_replacement_field": 1
+      },
+      "classified_function": {
+       "Widget::CacheFormData": 650,
+       "operator new": 3,
+       "std::_Tree<>::find": 1,
+       "std::_Tree_val<>::_Insert_node": 1,
+       "__std_fs_code_page": 1,
+       "std::basic_string<>::_Reallocate_grow_by<>": 1,
+       "std::__p2286::_Format_handler<>::_On_replacement_field": 1
+      },
+      "leaf_function": {
+       "Widget::CacheFormData": 650,
+       "std::_Tree_val<>::_Insert_node": 1,
+       "std::basic_string<>::_Reallocate_grow_by<>": 1,
+       "std::__p2286::_Format_handler<>::_On_replacement_field": 1
+      }
+     }
+    },
+    "setup": {
+     "other": {
+      "inclusive": 1003,
+      "classified_here": 238,
+      "leaf": 86,
+      "resolved": 1003,
+      "callee": {
+       "graphics": 711,
+       "communityshaders.dll": 238,
+       "asyncshaderstartup.dll": 51,
+       "win32u.dll": 3
+      },
+      "nearest_function": {
+       "SIE::SShaderCache::CreatePixelShader": 347,
+       "SIE::SShaderCache::CompileShader": 182,
+       "winrt::com_ptr<>::unconditional_release_ref": 88,
+       "SIE::ShaderCache::MakeAndAddVertexShader": 63,
+       "SIE::ShaderCache::MakeAndAddPixelShader": 55,
+       "SIE::SShaderCache::CreateVertexShader": 37,
+       "operator new": 35,
+       "SIE::CompilationSet::Complete": 34,
+       "SIE::ShaderCache::AddCompletedShader": 32,
+       "SIE::CompilationSet::WaitTake": 27
+      },
+      "classified_function": {
+       "operator new": 35,
+       "SIE::CompilationSet::Complete": 34,
+       "SIE::ShaderCache::AddCompletedShader": 32,
+       "SIE::CompilationSet::WaitTake": 27,
+       "std::condition_variable_any::wait<>": 18,
+       "std::basic_string<>::append": 9,
+       "std::_Hash<>::_Find_last<>": 7,
+       "SIE::SShaderCache::GetVariableIndex": 5,
+       "SIE::ShaderCache::ProcessCompilationSet": 5,
+       "std::operator==<>": 5
+      },
+      "leaf_function": {
+       "SIE::ShaderCache::AddCompletedShader": 22,
+       "std::_Hash<>::_Find_last<>": 7,
+       "std::basic_string<>::append": 5,
+       "std::operator==<>": 5,
+       "SIE::SShaderCache::GetVariableIndex": 4,
+       "SIE::SShaderCache::MergeDefinesString": 3,
+       "SIE::SShaderCache::GetShaderDefines": 2,
+       "SIE::ShaderCache::ManageCompilationSet": 2,
+       "SIE::SShaderCache::GetEffectShaderDefines": 2,
+       "std::__p2286::_Widen_and_copy<>": 2
+      }
+     },
+     "primary": {
+      "inclusive": 215,
+      "classified_here": 46,
+      "leaf": 26,
+      "resolved": 215,
+      "callee": {
+       "graphics": 82,
+       "skyrimse.exe": 62,
+       "communityshaders.dll": 46,
+       "asyncshaderstartup.dll": 25
+      },
+      "nearest_function": {
+       "BSShader_LoadShaders::thunk": 170,
+       "std::_Hash<>::_Find_last<>": 10,
+       "operator new": 9,
+       "SIE::SShaderCache::MergeDefinesString": 6,
+       "std::_Sort_unchecked<>": 4,
+       "SIE::CompilationSet::Add": 3,
+       "std::basic_string<>::append": 3,
+       "SIE::ShaderCache::GetCompletedShader": 2,
+       "SIE::ShaderCache::GetPixelShader": 2,
+       "SIE::SShaderCache::GetShaderString": 2
+      },
+      "classified_function": {
+       "std::_Hash<>::_Find_last<>": 10,
+       "operator new": 9,
+       "SIE::SShaderCache::MergeDefinesString": 6,
+       "std::_Sort_unchecked<>": 4,
+       "SIE::CompilationSet::Add": 3,
+       "std::basic_string<>::append": 3,
+       "SIE::ShaderCache::GetCompletedShader": 2,
+       "SIE::ShaderCache::GetPixelShader": 2,
+       "SIE::SShaderCache::GetShaderString": 2,
+       "Feature::GetFeatureList": 2
+      },
+      "leaf_function": {
+       "std::_Hash<>::_Find_last<>": 10,
+       "SIE::SShaderCache::MergeDefinesString": 6,
+       "std::_Sort_unchecked<>": 3,
+       "Feature::GetFeatureList": 2,
+       "SIE::SShaderCache::GetShaderString": 1,
+       "SIE::ShaderCache::GetCompletedShader": 1,
+       "BSShader_LoadShaders::thunk": 1,
+       "ankerl::unordered_dense::v4_8_1::detail::wyhash::hash": 1,
+       "Feature::GetSettingsSearchEntries": 1
+      }
+     }
+    }
+   },
+   "dynamictranslationframeworkse.dll": {
+    "init": {
+     "other": {
+      "inclusive": 1,
+      "classified_here": 1,
+      "leaf": 1,
+      "resolved": 1,
+      "callee": {
+       "dynamictranslationframeworkse.dll": 1
+      },
+      "nearest_function": {
+       "__acrt_FlsGetValue2": 1
+      },
+      "classified_function": {
+       "__acrt_FlsGetValue2": 1
+      },
+      "leaf_function": {
+       "__acrt_FlsGetValue2": 1
+      }
+     }
+    },
+    "listeners": {
+     "other": {
+      "inclusive": 1,
+      "classified_here": 1,
+      "leaf": 0,
+      "resolved": 1,
+      "callee": {
+       "dynamictranslationframeworkse.dll": 1
+      },
+      "nearest_function": {
+       "_calloc_base": 1
+      },
+      "classified_function": {
+       "_calloc_base": 1
+      },
+      "leaf_function": {}
+     },
+     "primary": {
+      "inclusive": 1,
+      "classified_here": 1,
+      "leaf": 1,
+      "resolved": 1,
+      "callee": {
+       "dynamictranslationframeworkse.dll": 1
+      },
+      "nearest_function": {
+       "REL::IDDatabase::id2offset": 1
+      },
+      "classified_function": {
+       "REL::IDDatabase::id2offset": 1
+      },
+      "leaf_function": {
+       "REL::IDDatabase::id2offset": 1
+      }
+     }
+    },
+    "setup": {
+     "other": {
+      "inclusive": 1,
+      "classified_here": 1,
+      "leaf": 1,
+      "resolved": 1,
+      "callee": {
+       "dynamictranslationframeworkse.dll": 1
+      },
+      "nearest_function": {
+       "__acrt_getptd_noexit": 1
+      },
+      "classified_function": {
+       "__acrt_getptd_noexit": 1
+      },
+      "leaf_function": {
+       "__acrt_getptd_noexit": 1
+      }
+     }
+    }
+   },
+   "enginefixes.dll": {
+    "data": {
+     "other": {
+      "inclusive": 140,
+      "classified_here": 99,
+      "leaf": 80,
+      "resolved": 140,
+      "callee": {
+       "enginefixes.dll": 99,
+       "skyrimse.exe": 18,
+       "decompression": 12,
+       "graphics": 10,
+       "win32u.dll": 1
+      },
+      "nearest_function": {
+       "Fixes::TextureLoadCrash::detail::BSShaderResourceManager_LoadTexture": 38,
+       "rml::internal::internalPoolMalloc": 26,
+       "Patches::FormCaching::detail::TESForm_GetFormByNumericId": 22,
+       "memset_repstos": 16,
+       "rml::internal::Backend::splitBlock": 7,
+       "Fixes::BSLightingShaderForceAlphaTest::detail::BSBatchRenderer_SetupAndDrawPass": 4,
+       "scalable_aligned_free": 4,
+       "rml::internal::MemoryPool::getEmptyBlock": 3,
+       "memset": 3,
+       "REL::ID::address": 2
+      },
+      "classified_function": {
+       "rml::internal::internalPoolMalloc": 26,
+       "Patches::FormCaching::detail::TESForm_GetFormByNumericId": 22,
+       "memset_repstos": 16,
+       "rml::internal::Backend::splitBlock": 7,
+       "scalable_aligned_free": 4,
+       "rml::internal::MemoryPool::getEmptyBlock": 3,
+       "memset": 3,
+       "REL::ID::address": 2,
+       "Memory::MemoryManager::detail::Allocate": 2,
+       "rml::internal::freeSmallObject": 2
+      },
+      "leaf_function": {
+       "rml::internal::internalPoolMalloc": 22,
+       "memset_repstos": 16,
+       "Patches::FormCaching::detail::TESForm_GetFormByNumericId": 8,
+       "rml::internal::Backend::splitBlock": 7,
+       "rml::internal::MemoryPool::getEmptyBlock": 3,
+       "scalable_aligned_free": 3,
+       "memset": 3,
+       "REL::ID::address": 2,
+       "Memory::MemoryManager::detail::Allocate": 2,
+       "rml::internal::freeSmallObject": 2
+      }
+     },
+     "primary": {
+      "inclusive": 826,
+      "classified_here": 709,
+      "leaf": 419,
+      "resolved": 826,
+      "callee": {
+       "enginefixes.dll": 709,
+       "skyrimse.exe": 114,
+       "fastersaveandstartuploading.dll": 2,
+       "loadaccel.dll": 1
+      },
+      "nearest_function": {
+       "Patches::FormCaching::detail::TESForm_GetFormByNumericId": 346,
+       "RE::TESForm::LookupByID": 138,
+       "rml::internal::internalPoolMalloc": 70,
+       "Patches::FormCaching::detail::FormScatterTable_SetAt": 52,
+       "rml::internal::Backend::splitBlock": 44,
+       "Patches::TreeLodReferenceCaching::detail::RemoveCachedForm": 29,
+       "scalable_aligned_free": 23,
+       "rml::internal::Backend::coalescAndPutList": 21,
+       "rml::internal::freeSmallObject": 13,
+       "rml::internal::Block::freeOwnObject": 10
+      },
+      "classified_function": {
+       "Patches::FormCaching::detail::TESForm_GetFormByNumericId": 346,
+       "rml::internal::internalPoolMalloc": 70,
+       "Patches::FormCaching::detail::FormScatterTable_SetAt": 52,
+       "rml::internal::Backend::splitBlock": 44,
+       "RE::TESForm::LookupByID": 32,
+       "Patches::TreeLodReferenceCaching::detail::RemoveCachedForm": 29,
+       "scalable_aligned_free": 23,
+       "rml::internal::Backend::coalescAndPutList": 21,
+       "rml::internal::freeSmallObject": 13,
+       "rml::internal::Block::freeOwnObject": 10
+      },
+      "leaf_function": {
+       "Patches::FormCaching::detail::TESForm_GetFormByNumericId": 148,
+       "rml::internal::internalPoolMalloc": 58,
+       "rml::internal::Backend::splitBlock": 44,
+       "RE::TESForm::LookupByID": 32,
+       "Patches::TreeLodReferenceCaching::detail::RemoveCachedForm": 29,
+       "scalable_aligned_free": 23,
+       "rml::internal::Block::freeOwnObject": 10,
+       "rml::internal::freeSmallObject": 10,
+       "rml::internal::MemoryPool::getFromLLOCache": 8,
+       "Memory::MemoryManager::detail::Allocate": 7
+      }
+     }
+    },
+    "init": {
+     "other": {
+      "inclusive": 7,
+      "classified_here": 7,
+      "leaf": 7,
+      "resolved": 7,
+      "callee": {
+       "enginefixes.dll": 7
+      },
+      "nearest_function": {
+       "rml::internal::Backend::splitBlock": 3,
+       "scalable_malloc": 1,
+       "rml::internal::Backend::startUseBlock": 1,
+       "rml::internal::internalPoolMalloc": 1,
+       "rml::internal::Backend::coalescAndPutList": 1
+      },
+      "classified_function": {
+       "rml::internal::Backend::splitBlock": 3,
+       "scalable_malloc": 1,
+       "rml::internal::Backend::startUseBlock": 1,
+       "rml::internal::internalPoolMalloc": 1,
+       "rml::internal::Backend::coalescAndPutList": 1
+      },
+      "leaf_function": {
+       "rml::internal::Backend::splitBlock": 3,
+       "scalable_malloc": 1,
+       "rml::internal::Backend::startUseBlock": 1,
+       "rml::internal::internalPoolMalloc": 1,
+       "rml::internal::Backend::coalescAndPutList": 1
+      }
+     },
+     "primary": {
+      "inclusive": 43,
+      "classified_here": 43,
+      "leaf": 33,
+      "resolved": 42,
+      "callee": {
+       "enginefixes.dll": 43
+      },
+      "nearest_function": {
+       "rml::internal::internalPoolMalloc": 14,
+       "rml::internal::Backend::splitBlock": 8,
+       "rml::internal::Backend::addNewRegion": 3,
+       "rml::internal::MemoryPool::getFromLLOCache": 3,
+       "std::_Sort_unchecked<>": 2,
+       "rml::internal::Backend::coalescAndPutList": 2,
+       "fread_s": 1,
+       "REL::IDDatabase::unpack_file": 1,
+       "unresolved": 1,
+       "Xbyak::Reg8::Reg8": 1
+      },
+      "classified_function": {
+       "rml::internal::internalPoolMalloc": 14,
+       "rml::internal::Backend::splitBlock": 8,
+       "rml::internal::Backend::addNewRegion": 3,
+       "rml::internal::MemoryPool::getFromLLOCache": 3,
+       "std::_Sort_unchecked<>": 2,
+       "rml::internal::Backend::coalescAndPutList": 2,
+       "fread_s": 1,
+       "REL::IDDatabase::unpack_file": 1,
+       "unresolved": 1,
+       "Xbyak::Reg8::Reg8": 1
+      },
+      "leaf_function": {
+       "rml::internal::internalPoolMalloc": 8,
+       "rml::internal::Backend::splitBlock": 8,
+       "rml::internal::MemoryPool::getFromLLOCache": 3,
+       "std::_Sort_unchecked<>": 2,
+       "rml::internal::Backend::coalescAndPutList": 2,
+       "fread_s": 1,
+       "REL::IDDatabase::unpack_file": 1,
+       "unresolved": 1,
+       "Xbyak::Reg8::Reg8": 1,
+       "rml::internal::BackRefIdx::newBackRef": 1
+      }
+     }
+    },
+    "listeners": {
+     "other": {
+      "inclusive": 68,
+      "classified_here": 57,
+      "leaf": 52,
+      "resolved": 68,
+      "callee": {
+       "enginefixes.dll": 57,
+       "graphics": 6,
+       "skyrimse.exe": 4,
+       "win32u.dll": 1
+      },
+      "nearest_function": {
+       "rml::internal::Backend::splitBlock": 23,
+       "Fixes::TextureLoadCrash::detail::BSShaderResourceManager_LoadTexture": 7,
+       "rml::internal::internalPoolMalloc": 7,
+       "rml::internal::MemoryPool::getFromLLOCache": 4,
+       "Fixes::BSLightingShaderForceAlphaTest::detail::BSBatchRenderer_SetupAndDrawPass": 4,
+       "rml::internal::freeSmallObject": 4,
+       "rml::internal::Backend::addNewRegion": 3,
+       "rml::internal::Backend::doCoalesc": 2,
+       "rml::internal::setBackRef": 2,
+       "Memory::MemoryManager::detail::Allocate": 1
+      },
+      "classified_function": {
+       "rml::internal::Backend::splitBlock": 23,
+       "rml::internal::internalPoolMalloc": 7,
+       "rml::internal::MemoryPool::getFromLLOCache": 4,
+       "rml::internal::freeSmallObject": 4,
+       "rml::internal::Backend::addNewRegion": 3,
+       "rml::internal::Backend::doCoalesc": 2,
+       "rml::internal::setBackRef": 2,
+       "Memory::MemoryManager::detail::Allocate": 1,
+       "__security_check_cookie": 1,
+       "scalable_malloc": 1
+      },
+      "leaf_function": {
+       "rml::internal::Backend::splitBlock": 23,
+       "rml::internal::internalPoolMalloc": 6,
+       "rml::internal::MemoryPool::getFromLLOCache": 4,
+       "rml::internal::freeSmallObject": 4,
+       "rml::internal::Backend::doCoalesc": 2,
+       "rml::internal::setBackRef": 2,
+       "Memory::MemoryManager::detail::Allocate": 1,
+       "__security_check_cookie": 1,
+       "scalable_malloc": 1,
+       "rml::internal::BackRefIdx::newBackRef": 1
+      }
+     },
+     "primary": {
+      "inclusive": 106,
+      "classified_here": 68,
+      "leaf": 52,
+      "resolved": 106,
+      "callee": {
+       "enginefixes.dll": 68,
+       "skyrimse.exe": 17,
+       "decompression": 13,
+       "graphics": 6,
+       "win32u.dll": 2
+      },
+      "nearest_function": {
+       "memset_repstos": 39,
+       "Fixes::TextureLoadCrash::detail::BSShaderResourceManager_LoadTexture": 34,
+       "rml::internal::Backend::coalescAndPutList": 13,
+       "rml::internal::Backend::splitBlock": 5,
+       "Fixes::CellInit::detail::ExtraDataList::GetLocation": 3,
+       "scalable_aligned_free": 2,
+       "rml::internal::internalPoolMalloc": 2,
+       "rml::internal::MemoryPool::getEmptyBlock": 1,
+       "rml::internal::getIndex": 1,
+       "Memory::MemoryManager::detail::Allocate": 1
+      },
+      "classified_function": {
+       "memset_repstos": 39,
+       "rml::internal::Backend::coalescAndPutList": 13,
+       "rml::internal::Backend::splitBlock": 5,
+       "scalable_aligned_free": 2,
+       "rml::internal::internalPoolMalloc": 2,
+       "rml::internal::MemoryPool::getEmptyBlock": 1,
+       "rml::internal::getIndex": 1,
+       "Memory::MemoryManager::detail::Allocate": 1,
+       "rml::internal::Backend::genericGetBlock": 1,
+       "rml::internal::LargeObjectCacheImpl<>::regularCleanup": 1
+      },
+      "leaf_function": {
+       "memset_repstos": 39,
+       "rml::internal::Backend::splitBlock": 5,
+       "scalable_aligned_free": 2,
+       "rml::internal::MemoryPool::getEmptyBlock": 1,
+       "rml::internal::getIndex": 1,
+       "Memory::MemoryManager::detail::Allocate": 1,
+       "rml::internal::Backend::genericGetBlock": 1,
+       "rml::internal::internalPoolMalloc": 1,
+       "rml::internal::LargeObjectCacheImpl<>::regularCleanup": 1
+      }
+     }
+    },
+    "setup": {
+     "other": {
+      "inclusive": 20,
+      "classified_here": 20,
+      "leaf": 17,
+      "resolved": 20,
+      "callee": {
+       "enginefixes.dll": 20
+      },
+      "nearest_function": {
+       "rml::internal::internalPoolMalloc": 8,
+       "memset_repstos": 4,
+       "memset": 3,
+       "Memory::Allocator::TBBAllocator::Allocate": 2,
+       "_calloc_base": 1,
+       "Memory::Allocator::TBBAllocator::AllocateAligned": 1,
+       "rml::internal::Backend::splitBlock": 1
+      },
+      "classified_function": {
+       "rml::internal::internalPoolMalloc": 8,
+       "memset_repstos": 4,
+       "memset": 3,
+       "Memory::Allocator::TBBAllocator::Allocate": 2,
+       "_calloc_base": 1,
+       "Memory::Allocator::TBBAllocator::AllocateAligned": 1,
+       "rml::internal::Backend::splitBlock": 1
+      },
+      "leaf_function": {
+       "rml::internal::internalPoolMalloc": 6,
+       "memset_repstos": 4,
+       "memset": 3,
+       "Memory::Allocator::TBBAllocator::Allocate": 2,
+       "Memory::Allocator::TBBAllocator::AllocateAligned": 1,
+       "rml::internal::Backend::splitBlock": 1
+      }
+     },
+     "primary": {
+      "inclusive": 33,
+      "classified_here": 23,
+      "leaf": 22,
+      "resolved": 33,
+      "callee": {
+       "enginefixes.dll": 23,
+       "skyrimse.exe": 3,
+       "decompression": 3,
+       "graphics": 2,
+       "win32u.dll": 2
+      },
+      "nearest_function": {
+       "rml::internal::Backend::splitBlock": 11,
+       "Fixes::TextureLoadCrash::detail::BSShaderResourceManager_LoadTexture": 10,
+       "rml::internal::MemoryPool::getFromLLOCache": 3,
+       "rml::internal::Backend::IndexedBins::getFromBin": 2,
+       "rml::internal::freeSmallObject": 2,
+       "rml::internal::LargeObjectCacheImpl<>::CacheBin::ExecuteOperation": 1,
+       "rml::internal::ExtMemoryPool::mallocLargeObject": 1,
+       "Memory::ScaleformAllocator::detail::CustomAllocator::Alloc": 1,
+       "rml::internal::Backend::doCoalesc": 1,
+       "rml::internal::internalPoolMalloc": 1
+      },
+      "classified_function": {
+       "rml::internal::Backend::splitBlock": 11,
+       "rml::internal::MemoryPool::getFromLLOCache": 3,
+       "rml::internal::Backend::IndexedBins::getFromBin": 2,
+       "rml::internal::freeSmallObject": 2,
+       "rml::internal::LargeObjectCacheImpl<>::CacheBin::ExecuteOperation": 1,
+       "rml::internal::ExtMemoryPool::mallocLargeObject": 1,
+       "Memory::ScaleformAllocator::detail::CustomAllocator::Alloc": 1,
+       "rml::internal::Backend::doCoalesc": 1,
+       "rml::internal::internalPoolMalloc": 1
+      },
+      "leaf_function": {
+       "rml::internal::Backend::splitBlock": 11,
+       "rml::internal::MemoryPool::getFromLLOCache": 3,
+       "rml::internal::Backend::IndexedBins::getFromBin": 2,
+       "rml::internal::freeSmallObject": 2,
+       "rml::internal::LargeObjectCacheImpl<>::CacheBin::ExecuteOperation": 1,
+       "rml::internal::ExtMemoryPool::mallocLargeObject": 1,
+       "Memory::ScaleformAllocator::detail::CustomAllocator::Alloc": 1,
+       "rml::internal::Backend::doCoalesc": 1
+      }
+     }
+    }
+   },
+   "po3_baseobjectswapper.dll": {
+    "data": {
+     "primary": {
+      "inclusive": 281,
+      "classified_here": 234,
+      "leaf": 185,
+      "resolved": 277,
+      "callee": {
+       "po3_baseobjectswapper.dll": 234,
+       "skyrimse.exe": 47
+      },
+      "nearest_function": {
+       "util::GetFormID": 89,
+       "FormSwap::Manager::GetSwapData": 46,
+       "RE::TESForm::LookupByID": 31,
+       "ConditionalInput::IsValid": 22,
+       "_free_base": 20,
+       "_malloc_base": 16,
+       "`FormSwap::Manager::GetSwapData'::`2'::<>::operator": 12,
+       "FormSwap::Manager::GetSwapFormConditional": 6,
+       "BaseObjectSwapper::detail::swap_base": 5,
+       "unresolved": 4
+      },
+      "classified_function": {
+       "util::GetFormID": 89,
+       "FormSwap::Manager::GetSwapData": 46,
+       "_free_base": 20,
+       "_malloc_base": 16,
+       "`FormSwap::Manager::GetSwapData'::`2'::<>::operator": 12,
+       "FormSwap::Manager::GetSwapFormConditional": 6,
+       "BaseObjectSwapper::detail::swap_base": 5,
+       "unresolved": 4,
+       "ConditionalInput::IsValid": 4,
+       "_write_nolock": 3
+      },
+      "leaf_function": {
+       "util::GetFormID": 89,
+       "FormSwap::Manager::GetSwapData": 46,
+       "`FormSwap::Manager::GetSwapData'::`2'::<>::operator": 12,
+       "FormSwap::Manager::GetSwapFormConditional": 6,
+       "unresolved": 4,
+       "ConditionalInput::IsValid": 4,
+       "RE::TESForm::LookupByID": 3,
+       "srell::regex_token_iterator<>::operator++": 2,
+       "BaseObjectSwapper::detail::swap_base": 2,
+       "memcpy": 1
+      }
+     }
+    },
+    "listeners": {
+     "other": {
+      "inclusive": 2,
+      "classified_here": 2,
+      "leaf": 1,
+      "resolved": 2,
+      "callee": {
+       "po3_baseobjectswapper.dll": 2
+      },
+      "nearest_function": {
+       "_calloc_base": 1,
+       "_free_base": 1
+      },
+      "classified_function": {
+       "_calloc_base": 1,
+       "_free_base": 1
+      },
+      "leaf_function": {
+       "_free_base": 1
+      }
+     }
+    }
+   },
+   "po3_floatingsubtitles.dll": {
+    "init": {
+     "primary": {
+      "inclusive": 153,
+      "classified_here": 2,
+      "leaf": 1,
+      "resolved": 153,
+      "callee": {
+       "skyrimupscaler.dll": 135,
+       "dmenu.dll": 8,
+       "immersiveequipmentdisplays.dll": 4,
+       "gameoverlayrenderer64.dll": 2,
+       "po3_floatingsubtitles.dll": 2,
+       "ssedisplaytweaks.dll": 1,
+       "graphics": 1
+      },
+      "nearest_function": {
+       "ImGui::Renderer::CreateD3DAndSwapChain::thunk": 151,
+       "spdlog::logger::sink_it_": 1,
+       "_read_nolock": 1
+      },
+      "classified_function": {
+       "spdlog::logger::sink_it_": 1,
+       "_read_nolock": 1
+      },
+      "leaf_function": {
+       "spdlog::logger::sink_it_": 1
+      }
+     }
+    },
+    "listeners": {
+     "primary": {
+      "inclusive": 666,
+      "classified_here": 654,
+      "leaf": 263,
+      "resolved": 666,
+      "callee": {
+       "po3_floatingsubtitles.dll": 654,
+       "skyrimse.exe": 12
+      },
+      "nearest_function": {
+       "_malloc_base": 237,
+       "_free_base": 154,
+       "`LocalizedSubtitles::MergeDuplicateSubtitles'::`2'::<>::operator": 73,
+       "LocalizedSubtitles::ReadILStringFiles": 59,
+       "boost::unordered::detail::foa::table_core<>::~table_core<>": 56,
+       "boost::unordered::detail::foa::table_core<>::unchecked_emplace_with_rehash<>": 36,
+       "boost::hash_value<>": 12,
+       "memcpy": 6,
+       "LocalizedSubtitles::MergeDuplicateSubtitles": 6,
+       "boost::unordered::detail::foa::table_core<>::nosize_unchecked_emplace_at<>": 5
+      },
+      "classified_function": {
+       "_malloc_base": 237,
+       "_free_base": 154,
+       "`LocalizedSubtitles::MergeDuplicateSubtitles'::`2'::<>::operator": 73,
+       "boost::unordered::detail::foa::table_core<>::~table_core<>": 56,
+       "LocalizedSubtitles::ReadILStringFiles": 47,
+       "boost::unordered::detail::foa::table_core<>::unchecked_emplace_with_rehash<>": 36,
+       "boost::hash_value<>": 12,
+       "memcpy": 6,
+       "LocalizedSubtitles::MergeDuplicateSubtitles": 6,
+       "boost::unordered::detail::foa::table_core<>::nosize_unchecked_emplace_at<>": 5
+      },
+      "leaf_function": {
+       "`LocalizedSubtitles::MergeDuplicateSubtitles'::`2'::<>::operator": 73,
+       "boost::unordered::detail::foa::table_core<>::~table_core<>": 56,
+       "LocalizedSubtitles::ReadILStringFiles": 47,
+       "boost::unordered::detail::foa::table_core<>::unchecked_emplace_with_rehash<>": 36,
+       "boost::hash_value<>": 12,
+       "memcpy": 6,
+       "LocalizedSubtitles::MergeDuplicateSubtitles": 6,
+       "boost::unordered::detail::foa::table_core<>::nosize_unchecked_emplace_at<>": 5,
+       "boost::unordered::detail::foa::table_core<>::unchecked_emplace_at<>": 3,
+       "std::basic_string<>::_Reallocate_for<>": 3
+      }
+     }
+    }
+   },
+   "po3_lockvariations.dll": {
+    "data": {
+     "other": {
+      "inclusive": 2,
+      "classified_here": 2,
+      "leaf": 2,
+      "resolved": 2,
+      "callee": {
+       "po3_lockvariations.dll": 2
+      },
+      "nearest_function": {
+       "_DllMainCRTStartup": 1,
+       "__acrt_lock": 1
+      },
+      "classified_function": {
+       "_DllMainCRTStartup": 1,
+       "__acrt_lock": 1
+      },
+      "leaf_function": {
+       "_DllMainCRTStartup": 1,
+       "__acrt_lock": 1
+      }
+     }
+    },
+    "init": {
+     "other": {
+      "inclusive": 1,
+      "classified_here": 1,
+      "leaf": 1,
+      "resolved": 1,
+      "callee": {
+       "po3_lockvariations.dll": 1
+      },
+      "nearest_function": {
+       "_calloc_base": 1
+      },
+      "classified_function": {
+       "_calloc_base": 1
+      },
+      "leaf_function": {
+       "_calloc_base": 1
+      }
+     },
+     "primary": {
+      "inclusive": 320,
+      "classified_here": 320,
+      "leaf": 320,
+      "resolved": 320,
+      "callee": {
+       "po3_lockvariations.dll": 320
+      },
+      "nearest_function": {
+       "srell::regex_internal::re_compiler<>::optimise": 205,
+       "srell::regex_internal::range_pairs::load_from_bitset<>": 112,
+       "std::filesystem::_Dir_enum_impl::_Refresh": 1,
+       "srell::regex_internal::range_pairs::negation": 1,
+       "srell::regex_internal::re_character_class::register_newclass": 1
+      },
+      "classified_function": {
+       "srell::regex_internal::re_compiler<>::optimise": 205,
+       "srell::regex_internal::range_pairs::load_from_bitset<>": 112,
+       "std::filesystem::_Dir_enum_impl::_Refresh": 1,
+       "srell::regex_internal::range_pairs::negation": 1,
+       "srell::regex_internal::re_character_class::register_newclass": 1
+      },
+      "leaf_function": {
+       "srell::regex_internal::re_compiler<>::optimise": 205,
+       "srell::regex_internal::range_pairs::load_from_bitset<>": 112,
+       "std::filesystem::_Dir_enum_impl::_Refresh": 1,
+       "srell::regex_internal::range_pairs::negation": 1,
+       "srell::regex_internal::re_character_class::register_newclass": 1
+      }
+     }
+    }
+   },
+   "po3_photomode.dll": {
+    "data": {
+     "other": {
+      "inclusive": 24,
+      "classified_here": 1,
+      "leaf": 1,
+      "resolved": 24,
+      "callee": {
+       "maxsudetectionmeter.dll": 13,
+       "dmenu.dll": 6,
+       "graphics": 3,
+       "po3_photomode.dll": 1,
+       "openanimationreplacer.dll": 1
+      },
+      "nearest_function": {
+       "ImGui::Renderer::StopTimer::thunk": 23,
+       "__acrt_release_locale_ref": 1
+      },
+      "classified_function": {
+       "__acrt_release_locale_ref": 1
+      },
+      "leaf_function": {
+       "__acrt_release_locale_ref": 1
+      }
+     },
+     "primary": {
+      "inclusive": 2,
+      "classified_here": 2,
+      "leaf": 1,
+      "resolved": 2,
+      "callee": {
+       "po3_photomode.dll": 2
+      },
+      "nearest_function": {
+       "_malloc_base": 1,
+       "boost::unordered::detail::foa::table_core<>::nosize_transfer_element": 1
+      },
+      "classified_function": {
+       "_malloc_base": 1,
+       "boost::unordered::detail::foa::table_core<>::nosize_transfer_element": 1
+      },
+      "leaf_function": {
+       "boost::unordered::detail::foa::table_core<>::nosize_transfer_element": 1
+      }
+     }
+    },
+    "init": {
+     "primary": {
+      "inclusive": 19,
+      "classified_here": 0,
+      "leaf": 0,
+      "resolved": 19,
+      "callee": {
+       "graphics": 18,
+       "win32u.dll": 1
+      },
+      "nearest_function": {
+       "DirectX::LoadFromWICFile": 12,
+       "DirectX::CreateTextureEx": 7
+      },
+      "classified_function": {},
+      "leaf_function": {}
+     }
+    },
+    "listeners": {
+     "other": {
+      "inclusive": 67,
+      "classified_here": 2,
+      "leaf": 2,
+      "resolved": 67,
+      "callee": {
+       "dmenu.dll": 16,
+       "maxsudetectionmeter.dll": 14,
+       "graphics": 12,
+       "immersiveequipmentdisplays.dll": 11,
+       "openanimationreplacer.dll": 10,
+       "po3_photomode.dll": 2,
+       "win32u.dll": 1,
+       "skyrimupscaler.dll": 1
+      },
+      "nearest_function": {
+       "ImGui::Renderer::StopTimer::thunk": 66,
+       "std::codecvt_base::do_encoding": 1
+      },
+      "classified_function": {
+       "ImGui::Renderer::StopTimer::thunk": 1,
+       "std::codecvt_base::do_encoding": 1
+      },
+      "leaf_function": {
+       "ImGui::Renderer::StopTimer::thunk": 1,
+       "std::codecvt_base::do_encoding": 1
+      }
+     },
+     "primary": {
+      "inclusive": 696,
+      "classified_here": 68,
+      "leaf": 66,
+      "resolved": 696,
+      "callee": {
+       "graphics": 624,
+       "po3_photomode.dll": 68,
+       "win32u.dll": 4
+      },
+      "nearest_function": {
+       "DirectX::LoadFromWICFile": 577,
+       "memset_repstos": 57,
+       "DirectX::CreateTextureEx": 50,
+       "srell::regex_internal::re_compiler<>::create_firstchar_class": 5,
+       "srell::regex_internal::range_pairs::load_from_bitset<>": 3,
+       "std::use_facet<>": 1,
+       "spdlog::sinks::basic_file_sink<>::sink_it_": 1,
+       "_malloc_base": 1,
+       "ImGui::Texture::Load": 1
+      },
+      "classified_function": {
+       "memset_repstos": 57,
+       "srell::regex_internal::re_compiler<>::create_firstchar_class": 5,
+       "srell::regex_internal::range_pairs::load_from_bitset<>": 3,
+       "std::use_facet<>": 1,
+       "spdlog::sinks::basic_file_sink<>::sink_it_": 1,
+       "_malloc_base": 1
+      },
+      "leaf_function": {
+       "memset_repstos": 57,
+       "srell::regex_internal::re_compiler<>::create_firstchar_class": 5,
+       "srell::regex_internal::range_pairs::load_from_bitset<>": 3,
+       "spdlog::sinks::basic_file_sink<>::sink_it_": 1
+      }
+     }
+    },
+    "setup": {
+     "other": {
+      "inclusive": 117,
+      "classified_here": 0,
+      "leaf": 0,
+      "resolved": 117,
+      "callee": {
+       "dmenu.dll": 98,
+       "graphics": 14,
+       "win32u.dll": 2,
+       "cfgmgr32.dll": 1,
+       "devobj.dll": 1,
+       "maxsudetectionmeter.dll": 1
+      },
+      "nearest_function": {
+       "ImGui::Renderer::StopTimer::thunk": 117
+      },
+      "classified_function": {},
+      "leaf_function": {}
+     }
+    }
+   },
+   "po3_spellperkitemdistributor.dll": {
+    "data": {
+     "primary": {
+      "inclusive": 20,
+      "classified_here": 1,
+      "leaf": 0,
+      "resolved": 20,
+      "callee": {
+       "skyrimse.exe": 19,
+       "po3_spellperkitemdistributor.dll": 1
+      },
+      "nearest_function": {
+       "Outfits::InitItemImpl::thunk": 19,
+       "_malloc_base": 1
+      },
+      "classified_function": {
+       "_malloc_base": 1
+      },
+      "leaf_function": {}
+     }
+    },
+    "init": {
+     "other": {
+      "inclusive": 1,
+      "classified_here": 1,
+      "leaf": 1,
+      "resolved": 1,
+      "callee": {
+       "po3_spellperkitemdistributor.dll": 1
+      },
+      "nearest_function": {
+       "__dyn_tls_dtor": 1
+      },
+      "classified_function": {
+       "__dyn_tls_dtor": 1
+      },
+      "leaf_function": {
+       "__dyn_tls_dtor": 1
+      }
+     },
+     "primary": {
+      "inclusive": 7,
+      "classified_here": 7,
+      "leaf": 7,
+      "resolved": 7,
+      "callee": {
+       "po3_spellperkitemdistributor.dll": 7
+      },
+      "nearest_function": {
+       "std::filesystem::_Dir_enum_impl::_Refresh": 1,
+       "srell::regex_replace<>": 1,
+       "srell::regex_internal::regex_object<>::run_automaton<>": 1,
+       "srell::regex_internal::regex_object<>::search<>": 1,
+       "CSimpleIniTempl<>::FindEntry": 1,
+       "std::basic_string<>::_Construct<>": 1,
+       "Parse<>": 1
+      },
+      "classified_function": {
+       "std::filesystem::_Dir_enum_impl::_Refresh": 1,
+       "srell::regex_replace<>": 1,
+       "srell::regex_internal::regex_object<>::run_automaton<>": 1,
+       "srell::regex_internal::regex_object<>::search<>": 1,
+       "CSimpleIniTempl<>::FindEntry": 1,
+       "std::basic_string<>::_Construct<>": 1,
+       "Parse<>": 1
+      },
+      "leaf_function": {
+       "std::filesystem::_Dir_enum_impl::_Refresh": 1,
+       "srell::regex_replace<>": 1,
+       "srell::regex_internal::regex_object<>::run_automaton<>": 1,
+       "srell::regex_internal::regex_object<>::search<>": 1,
+       "CSimpleIniTempl<>::FindEntry": 1,
+       "std::basic_string<>::_Construct<>": 1,
+       "Parse<>": 1
+      }
+     }
+    },
+    "listeners": {
+     "other": {
+      "inclusive": 3,
+      "classified_here": 3,
+      "leaf": 2,
+      "resolved": 3,
+      "callee": {
+       "po3_spellperkitemdistributor.dll": 3
+      },
+      "nearest_function": {
+       "__vcrt_getptd_noexit": 1,
+       "internal_get_ptd_head_slow": 1,
+       "__scrt_dllmain_crt_thread_detach": 1
+      },
+      "classified_function": {
+       "__vcrt_getptd_noexit": 1,
+       "internal_get_ptd_head_slow": 1,
+       "__scrt_dllmain_crt_thread_detach": 1
+      },
+      "leaf_function": {
+       "internal_get_ptd_head_slow": 1,
+       "__scrt_dllmain_crt_thread_detach": 1
+      }
+     },
+     "primary": {
+      "inclusive": 277,
+      "classified_here": 272,
+      "leaf": 259,
+      "resolved": 277,
+      "callee": {
+       "po3_spellperkitemdistributor.dll": 272,
+       "skyrimdiag.dll": 2,
+       "crashlogger.dll": 2,
+       "fastersaveandstartuploading.dll": 1
+      },
+      "nearest_function": {
+       "`Forms::detail::get_form_or_mod<>'::`2'::<>::operator": 131,
+       "std::_Func_impl_no_alloc<>::_Do_call": 77,
+       "toupper": 44,
+       "_CxxThrowException": 6,
+       "_write_nolock": 4,
+       "_malloc_base": 3,
+       "common_lseek_nolock<>": 2,
+       "_strnicmp": 2,
+       "std::vector<>::vector<>": 1,
+       "BuildCatchObjectHelperInternal<>": 1
+      },
+      "classified_function": {
+       "`Forms::detail::get_form_or_mod<>'::`2'::<>::operator": 131,
+       "std::_Func_impl_no_alloc<>::_Do_call": 77,
+       "toupper": 44,
+       "_write_nolock": 4,
+       "_malloc_base": 3,
+       "_CxxThrowException": 2,
+       "common_lseek_nolock<>": 2,
+       "_strnicmp": 2,
+       "std::vector<>::vector<>": 1,
+       "BuildCatchObjectHelperInternal<>": 1
+      },
+      "leaf_function": {
+       "`Forms::detail::get_form_or_mod<>'::`2'::<>::operator": 131,
+       "std::_Func_impl_no_alloc<>::_Do_call": 77,
+       "toupper": 44,
+       "_strnicmp": 2,
+       "std::vector<>::vector<>": 1,
+       "BuildCatchObjectHelperInternal<>": 1,
+       "Filters<>::~Filters<>": 1,
+       "ankerl::unordered_dense::v4_8_1::detail::table<>::do_place_element<>": 1,
+       "fmt::v12::basic_format_arg<>::visit<>": 1
+      }
+     }
+    }
+   },
+   "po3_tweaks.dll": {
+    "data": {
+     "primary": {
+      "inclusive": 600,
+      "classified_here": 383,
+      "leaf": 331,
+      "resolved": 600,
+      "callee": {
+       "po3_tweaks.dll": 383,
+       "fastersaveandstartuploading.dll": 150,
+       "skyrimse.exe": 67
+      },
+      "nearest_function": {
+       "RE::BSTScatterTable<>::do_insert<>": 241,
+       "Fixes::CacheFormEditorIDs::SetFormEditorID::thunk": 217,
+       "RE::BSTScatterTable<>::get_entry_for": 32,
+       "_malloc_base": 28,
+       "_Mtx_unlock": 19,
+       "ankerl::unordered_dense::v4_5_0::detail::table<>::do_place_element<>": 13,
+       "RE::BSTScatterTable<>::reserve": 10,
+       "RE::BSTScatterTable<>::entry_type::emplace<>": 10,
+       "Cache::EditorID::CacheEditorID": 7,
+       "mtx_do_lock": 6
+      },
+      "classified_function": {
+       "RE::BSTScatterTable<>::do_insert<>": 241,
+       "RE::BSTScatterTable<>::get_entry_for": 32,
+       "_malloc_base": 28,
+       "_Mtx_unlock": 19,
+       "ankerl::unordered_dense::v4_5_0::detail::table<>::do_place_element<>": 13,
+       "RE::BSTScatterTable<>::entry_type::emplace<>": 10,
+       "RE::BSTScatterTable<>::reserve": 8,
+       "Cache::EditorID::CacheEditorID": 7,
+       "mtx_do_lock": 6,
+       "ankerl::unordered_dense::v4_5_0::detail::table<>::clear_and_fill_buckets_from_values": 4
+      },
+      "leaf_function": {
+       "RE::BSTScatterTable<>::do_insert<>": 241,
+       "RE::BSTScatterTable<>::get_entry_for": 32,
+       "ankerl::unordered_dense::v4_5_0::detail::table<>::do_place_element<>": 13,
+       "RE::BSTScatterTable<>::entry_type::emplace<>": 10,
+       "RE::BSTScatterTable<>::reserve": 8,
+       "Cache::EditorID::CacheEditorID": 7,
+       "ankerl::unordered_dense::v4_5_0::detail::table<>::clear_and_fill_buckets_from_values": 4,
+       "std::vector<>::_Emplace_reallocate<>": 4,
+       "RE::BSTScatterTable<>::entry_type::operator=": 3,
+       "Fixes::CacheFormEditorIDs::SetFormEditorID::thunk": 2
+      }
+     }
+    },
+    "init": {
+     "other": {
+      "inclusive": 1,
+      "classified_here": 1,
+      "leaf": 1,
+      "resolved": 1,
+      "callee": {
+       "po3_tweaks.dll": 1
+      },
+      "nearest_function": {
+       "replace_current_thread_locale_nolock": 1
+      },
+      "classified_function": {
+       "replace_current_thread_locale_nolock": 1
+      },
+      "leaf_function": {
+       "replace_current_thread_locale_nolock": 1
+      }
+     }
+    },
+    "listeners": {
+     "other": {
+      "inclusive": 9,
+      "classified_here": 9,
+      "leaf": 8,
+      "resolved": 9,
+      "callee": {
+       "po3_tweaks.dll": 9
+      },
+      "nearest_function": {
+       "Cache::EditorID::GetEditorID": 4,
+       "GetFormEditorID": 2,
+       "_calloc_base": 1,
+       "try_get_function": 1,
+       "construct_ptd_array": 1
+      },
+      "classified_function": {
+       "Cache::EditorID::GetEditorID": 4,
+       "GetFormEditorID": 2,
+       "_calloc_base": 1,
+       "try_get_function": 1,
+       "construct_ptd_array": 1
+      },
+      "leaf_function": {
+       "Cache::EditorID::GetEditorID": 4,
+       "GetFormEditorID": 2,
+       "try_get_function": 1,
+       "construct_ptd_array": 1
+      }
+     },
+     "primary": {
+      "inclusive": 753,
+      "classified_here": 14,
+      "leaf": 13,
+      "resolved": 753,
+      "callee": {
+       "skyrimse.exe": 346,
+       "openanimationreplacer.dll": 225,
+       "fastersaveandstartuploading.dll": 101,
+       "behaviordatainjector.dll": 50,
+       "po3_tweaks.dll": 14,
+       "animationinjector.dll": 9,
+       "crashlogger.dll": 2,
+       "muskeletoneditor.dll": 2,
+       "win32u.dll": 2,
+       "graphics": 1
+      },
+      "nearest_function": {
+       "Fixes::ReapplyNoDeathDispelSpells::Load3D::thunk": 735,
+       "Cache::EditorID::GetEditorID": 10,
+       "Fixes::MagicItemFindKeywordFunctorCrash::MatchCondition::thunk": 7,
+       "MessageHandler": 1
+      },
+      "classified_function": {
+       "Cache::EditorID::GetEditorID": 10,
+       "Fixes::MagicItemFindKeywordFunctorCrash::MatchCondition::thunk": 3,
+       "MessageHandler": 1
+      },
+      "leaf_function": {
+       "Cache::EditorID::GetEditorID": 10,
+       "Fixes::MagicItemFindKeywordFunctorCrash::MatchCondition::thunk": 3
+      }
+     }
+    }
+   },
+   "sexlabutil.dll": {
+    "data": {
+     "other": {
+      "inclusive": 1,
+      "classified_here": 1,
+      "leaf": 1,
+      "resolved": 1,
+      "callee": {
+       "sexlabutil.dll": 1
+      },
+      "nearest_function": {
+       "dllmain_dispatch": 1
+      },
+      "classified_function": {
+       "dllmain_dispatch": 1
+      },
+      "leaf_function": {
+       "dllmain_dispatch": 1
+      }
+     }
+    },
+    "init": {
+     "primary": {
+      "inclusive": 1,
+      "classified_here": 1,
+      "leaf": 1,
+      "resolved": 1,
+      "callee": {
+       "sexlabutil.dll": 1
+      },
+      "nearest_function": {
+       "CSimpleIniTempl<>::GetLongValue": 1
+      },
+      "classified_function": {
+       "CSimpleIniTempl<>::GetLongValue": 1
+      },
+      "leaf_function": {
+       "CSimpleIniTempl<>::GetLongValue": 1
+      }
+     }
+    },
+    "listeners": {
+     "other": {
+      "inclusive": 3465,
+      "classified_here": 3412,
+      "leaf": 298,
+      "resolved": 3433,
+      "callee": {
+       "sexlabutil.dll": 3412,
+       "fastersaveandstartuploading.dll": 41,
+       "skyrimse.exe": 12
+      },
+      "nearest_function": {
+       "``Registry::Library::InitializeScenes'::`8'::<>::operator": 2505,
+       "operator new": 375,
+       "Registry::ActorFragment::MakeFragmentHash": 206,
+       "std::_Sort_unchecked<>": 59,
+       "YAML::detail::node::equals<>": 55,
+       "Decode::Read<>": 45,
+       "std::_Hash<>::_Try_emplace<>": 37,
+       "`anonymous namespace'::_Finding::_Find_impl<>": 36,
+       "unresolved": 32,
+       "std::vector<>::_Emplace_reallocate<>": 23
+      },
+      "classified_function": {
+       "``Registry::Library::InitializeScenes'::`8'::<>::operator": 2505,
+       "operator new": 375,
+       "Registry::ActorFragment::MakeFragmentHash": 206,
+       "std::_Sort_unchecked<>": 59,
+       "YAML::detail::node::equals<>": 55,
+       "std::_Hash<>::_Try_emplace<>": 37,
+       "`anonymous namespace'::_Finding::_Find_impl<>": 36,
+       "unresolved": 32,
+       "std::vector<>::_Emplace_reallocate<>": 23,
+       "YAML::detail::node_data::get<>": 11
+      },
+      "leaf_function": {
+       "YAML::detail::node::equals<>": 55,
+       "std::_Sort_unchecked<>": 51,
+       "std::_Hash<>::_Try_emplace<>": 37,
+       "`anonymous namespace'::_Finding::_Find_impl<>": 36,
+       "unresolved": 22,
+       "Registry::ActorFragment::MakeFragmentHash": 21,
+       "``Registry::Library::InitializeScenes'::`8'::<>::operator": 21,
+       "YAML::detail::node_data::get<>": 11,
+       "std::_Hash<>::_Forced_rehash": 6,
+       "std::vector<>::_Emplace_reallocate<>": 5
+      }
+     },
+     "primary": {
+      "inclusive": 1,
+      "classified_here": 1,
+      "leaf": 0,
+      "resolved": 0,
+      "callee": {
+       "sexlabutil.dll": 1
+      },
+      "nearest_function": {
+       "unresolved": 1
+      },
+      "classified_function": {
+       "unresolved": 1
+      },
+      "leaf_function": {}
+     }
+    },
+    "setup": {
+     "other": {
+      "inclusive": 1,
+      "classified_here": 0,
+      "leaf": 0,
+      "resolved": 1,
+      "callee": {
+       "skyrimse.exe": 1
+      },
+      "nearest_function": {
+       "Papyrus::SexLabRegistry::Register": 1
+      },
+      "classified_function": {},
+      "leaf_function": {}
+     }
+    }
+   },
+   "skypatcher.dll": {
+    "data": {
+     "primary": {
+      "inclusive": 8,
+      "classified_here": 0,
+      "leaf": 0,
+      "resolved": 8,
+      "callee": {
+       "skyrimse.exe": 8
+      },
+      "nearest_function": {
+       "RACE::LoadRaceDataHook::Hook_InitItemImpl": 8
+      },
+      "classified_function": {},
+      "leaf_function": {}
+     }
+    },
+    "listeners": {
+     "other": {
+      "inclusive": 1,
+      "classified_here": 1,
+      "leaf": 1,
+      "resolved": 1,
+      "callee": {
+       "skypatcher.dll": 1
+      },
+      "nearest_function": {
+       "__acrt_add_locale_ref": 1
+      },
+      "classified_function": {
+       "__acrt_add_locale_ref": 1
+      },
+      "leaf_function": {
+       "__acrt_add_locale_ref": 1
+      }
+     },
+     "primary": {
+      "inclusive": 1064,
+      "classified_here": 1023,
+      "leaf": 789,
+      "resolved": 1064,
+      "callee": {
+       "skypatcher.dll": 1023,
+       "skyrimse.exe": 34,
+       "skyrimstartupforms.dll": 4,
+       "fastersaveandstartuploading.dll": 3
+      },
+      "nearest_function": {
+       "GetFormFromIdentifier": 482,
+       "_free_base": 127,
+       "_malloc_base": 86,
+       "REL::ID::address": 65,
+       "RE::TESForm::LookupByID": 42,
+       "std::operator==<>": 40,
+       "ARMOR::process_patch_instructions_armor": 37,
+       "__ascii_strnicmp": 33,
+       "__crt_strtox::parse_integer<>": 24,
+       "__acrt_getptd_noexit": 23
+      },
+      "classified_function": {
+       "GetFormFromIdentifier": 477,
+       "_free_base": 127,
+       "_malloc_base": 86,
+       "REL::ID::address": 65,
+       "RE::TESForm::LookupByID": 42,
+       "std::operator==<>": 40,
+       "__ascii_strnicmp": 33,
+       "__crt_strtox::parse_integer<>": 24,
+       "__acrt_getptd_noexit": 23,
+       "std::basic_string<>::basic_string<>": 9
+      },
+      "leaf_function": {
+       "GetFormFromIdentifier": 477,
+       "REL::ID::address": 65,
+       "RE::TESForm::LookupByID": 42,
+       "std::operator==<>": 40,
+       "__ascii_strnicmp": 33,
+       "__crt_strtox::parse_integer<>": 24,
+       "std::basic_string<>::basic_string<>": 9,
+       "ARMOR::process_patch_instructions_armor": 7,
+       "MGEF::process_patch_instructions": 6,
+       "std::basic_string<>::operator=": 6
+      }
+     }
+    }
+   },
+   "soundrecorddistributor.dll": {
+    "listeners": {
+     "primary": {
+      "inclusive": 163,
+      "classified_here": 162,
+      "leaf": 45,
+      "resolved": 154,
+      "callee": {
+       "soundrecorddistributor.dll": 162,
+       "fastersaveandstartuploading.dll": 1
+      },
+      "nearest_function": {
+       "DataStorage::IsModLoaded": 37,
+       "operator new": 24,
+       "YAML::RegEx::MatchUnchecked<>": 22,
+       "spdlog::details::file_helper::flush": 21,
+       "unresolved": 9,
+       "DataStorage::MatchPluginConfigs": 4,
+       "__std_fs_convert_wide_to_narrow": 4,
+       "std::basic_string<>::_Tidy_deallocate": 3,
+       "FormUtil::GetFormFromIdentifier": 3,
+       "std::filesystem::_Find_root_name_end": 2
+      },
+      "classified_function": {
+       "DataStorage::IsModLoaded": 37,
+       "operator new": 24,
+       "YAML::RegEx::MatchUnchecked<>": 22,
+       "spdlog::details::file_helper::flush": 21,
+       "unresolved": 9,
+       "DataStorage::MatchPluginConfigs": 4,
+       "__std_fs_convert_wide_to_narrow": 4,
+       "std::basic_string<>::_Tidy_deallocate": 3,
+       "FormUtil::GetFormFromIdentifier": 3,
+       "std::filesystem::_Find_root_name_end": 2
+      },
+      "leaf_function": {
+       "YAML::RegEx::MatchUnchecked<>": 22,
+       "unresolved": 4,
+       "std::filesystem::_Find_root_name_end": 2,
+       "__std_fs_convert_wide_to_narrow": 2,
+       "DataStorage::IsModLoaded": 2,
+       "YAML::detail::node::`scalar deleting destructor'": 2,
+       "YAML::Stream::peek": 1,
+       "YAML::Scanner::empty": 1,
+       "YAML::detail::iterator_base<>::operator*": 1,
+       "YAML::NodeBuilder::Pop": 1
+      }
+     }
+    }
+   },
+   "wheeler.dll": {
+    "data": {
+     "other": {
+      "inclusive": 17,
+      "classified_here": 14,
+      "leaf": 12,
+      "resolved": 17,
+      "callee": {
+       "wheeler.dll": 14,
+       "streamlinedinteractions.dll": 2,
+       "graphics": 1
+      },
+      "nearest_function": {
+       "ImGui::UpdateKeyboardInputs": 3,
+       "ImGui::RenderWindowTitleBarContents": 3,
+       "RenderManager::DXGIPresentHook::thunk": 2,
+       "ImGui::NavUpdate": 1,
+       "ImGui::NavUpdateWindowing": 1,
+       "ImGui::Begin": 1,
+       "ImGui_ImplDX11_RenderDrawData": 1,
+       "TimeFloatInterpolatorManager::Update": 1,
+       "ImGui::NewFrame": 1,
+       "ImGui::Render": 1
+      },
+      "classified_function": {
+       "ImGui::UpdateKeyboardInputs": 3,
+       "ImGui::RenderWindowTitleBarContents": 3,
+       "ImGui::NavUpdate": 1,
+       "ImGui::NavUpdateWindowing": 1,
+       "ImGui::Begin": 1,
+       "TimeFloatInterpolatorManager::Update": 1,
+       "ImGui::NewFrame": 1,
+       "ImGui::Render": 1,
+       "ImDrawList::_ResetForNewFrame": 1,
+       "Wheeler::Update": 1
+      },
+      "leaf_function": {
+       "ImGui::UpdateKeyboardInputs": 3,
+       "ImGui::RenderWindowTitleBarContents": 3,
+       "ImGui::NavUpdate": 1,
+       "ImGui::NavUpdateWindowing": 1,
+       "ImGui::Begin": 1,
+       "ImGui::NewFrame": 1,
+       "ImGui::Render": 1,
+       "ImDrawList::_ResetForNewFrame": 1
+      }
+     }
+    },
+    "init": {
+     "primary": {
+      "inclusive": 166,
+      "classified_here": 1,
+      "leaf": 0,
+      "resolved": 166,
+      "callee": {
+       "sksemenuframework.dll": 144,
+       "graphics": 12,
+       "simpleime.dll": 7,
+       "win32u.dll": 2,
+       "wheeler.dll": 1
+      },
+      "nearest_function": {
+       "RenderManager::D3DInitHook::thunk": 165,
+       "spdlog::details::file_helper::flush": 1
+      },
+      "classified_function": {
+       "spdlog::details::file_helper::flush": 1
+      },
+      "leaf_function": {}
+     }
+    },
+    "listeners": {
+     "other": {
+      "inclusive": 15,
+      "classified_here": 14,
+      "leaf": 13,
+      "resolved": 15,
+      "callee": {
+       "wheeler.dll": 14,
+       "graphics": 1
+      },
+      "nearest_function": {
+       "ImGui::Begin": 1,
+       "ImGui::NewFrame": 1,
+       "ImGui::IsMouseHoveringRect": 1,
+       "Wheeler::Update": 1,
+       "CalcWindowAutoFitSize": 1,
+       "ImVector<>::resize": 1,
+       "ImGui::ButtonBehavior": 1,
+       "ImDrawList::_ResetForNewFrame": 1,
+       "ImGuiMenuColumns::Update": 1,
+       "ImGui_ImplDX11_RenderDrawData": 1
+      },
+      "classified_function": {
+       "ImGui::Begin": 1,
+       "ImGui::NewFrame": 1,
+       "ImGui::IsMouseHoveringRect": 1,
+       "Wheeler::Update": 1,
+       "CalcWindowAutoFitSize": 1,
+       "ImVector<>::resize": 1,
+       "ImGui::ButtonBehavior": 1,
+       "ImDrawList::_ResetForNewFrame": 1,
+       "ImGuiMenuColumns::Update": 1,
+       "ImGui_ImplDX11_RenderDrawData": 1
+      },
+      "leaf_function": {
+       "ImGui::Begin": 1,
+       "ImGui::NewFrame": 1,
+       "ImGui::IsMouseHoveringRect": 1,
+       "CalcWindowAutoFitSize": 1,
+       "ImVector<>::resize": 1,
+       "ImGui::ButtonBehavior": 1,
+       "ImDrawList::_ResetForNewFrame": 1,
+       "ImGuiMenuColumns::Update": 1,
+       "ImGui_ImplDX11_RenderDrawData": 1,
+       "ImGui_ImplDX11_NewFrame": 1
+      }
+     },
+     "primary": {
+      "inclusive": 1255,
+      "classified_here": 680,
+      "leaf": 283,
+      "resolved": 1244,
+      "callee": {
+       "wheeler.dll": 680,
+       "skyrimstartuppixels.dll": 269,
+       "graphics": 160,
+       "win32u.dll": 143,
+       "hitchhunter.dll": 1,
+       "skyrimupscaler.dll": 1,
+       "diskcacheenabler.dll": 1
+      },
+      "nearest_function": {
+       "Texture::load_texture_from_file": 422,
+       "nsvgRasterize": 398,
+       "nsvg__rasterizeSortedEdges": 147,
+       "nsvg__fillActiveEdges": 91,
+       "nsvg__atof": 34,
+       "nsvg__flattenCubicBez": 26,
+       "nsvg__fillScanline": 24,
+       "nsvg__unpremultiplyAlpha": 18,
+       "nsvg__cmpEdge": 18,
+       "unresolved": 11
+      },
+      "classified_function": {
+       "nsvgRasterize": 216,
+       "Texture::load_texture_from_file": 116,
+       "nsvg__fillActiveEdges": 91,
+       "nsvg__rasterizeSortedEdges": 60,
+       "nsvg__atof": 34,
+       "nsvg__flattenCubicBez": 26,
+       "nsvg__fillScanline": 24,
+       "nsvg__unpremultiplyAlpha": 18,
+       "nsvg__cmpEdge": 18,
+       "unresolved": 11
+      },
+      "leaf_function": {
+       "nsvg__fillActiveEdges": 91,
+       "nsvg__rasterizeSortedEdges": 58,
+       "nsvg__flattenCubicBez": 26,
+       "nsvg__fillScanline": 24,
+       "nsvg__unpremultiplyAlpha": 18,
+       "nsvg__cmpEdge": 18,
+       "unresolved": 10,
+       "nsvg__addActive": 6,
+       "nsvg__parsePath": 5,
+       "nsvgParse": 3
+      }
+     }
+    },
+    "setup": {
+     "other": {
+      "inclusive": 46,
+      "classified_here": 42,
+      "leaf": 40,
+      "resolved": 46,
+      "callee": {
+       "wheeler.dll": 42,
+       "graphics": 4
+      },
+      "nearest_function": {
+       "af_latin_hints_compute_segments": 5,
+       "gray_render_line": 5,
+       "ImGui_ImplDX11_CreateDeviceObjects": 4,
+       "gray_set_cell": 4,
+       "af_cjk_hints_link_segments": 3,
+       "af_glyph_hints_reload": 3,
+       "ImFontAtlas::GetTexDataAsRGBA32": 3,
+       "gray_sweep": 2,
+       "af_glyph_hints_align_weak_points": 2,
+       "tt_cmap4_char_map_binary": 2
+      },
+      "classified_function": {
+       "af_latin_hints_compute_segments": 5,
+       "gray_render_line": 5,
+       "gray_set_cell": 4,
+       "af_cjk_hints_link_segments": 3,
+       "af_glyph_hints_reload": 3,
+       "ImFontAtlas::GetTexDataAsRGBA32": 3,
+       "gray_sweep": 2,
+       "af_glyph_hints_align_weak_points": 2,
+       "tt_cmap4_char_map_binary": 2,
+       "TT_Load_Simple_Glyph": 1
+      },
+      "leaf_function": {
+       "af_latin_hints_compute_segments": 5,
+       "gray_render_line": 5,
+       "gray_set_cell": 4,
+       "af_cjk_hints_link_segments": 3,
+       "af_glyph_hints_reload": 3,
+       "ImFontAtlas::GetTexDataAsRGBA32": 3,
+       "gray_sweep": 2,
+       "af_glyph_hints_align_weak_points": 2,
+       "tt_cmap4_char_map_binary": 2,
+       "TT_Load_Simple_Glyph": 1
+      }
+     }
+    }
+   }
+  }
+ }
+}

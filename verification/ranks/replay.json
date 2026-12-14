@@ -1,0 +1,70 @@
+{
+  "queries": 449292,
+  "found": 367603,
+  "parent_directory": 449292,
+  "checked": 898585,
+  "different": 0,
+  "components": 7985874,
+  "candidates": 4061711,
+  "verified_positions": 2967997,
+  "verified_absent": 10068,
+  "readers": 8,
+  "results": {
+    "ordered": {
+      "timings_ms": {
+        "original": [
+          175.957,
+          175.429,
+          178.866,
+          173.853
+        ],
+        "retained": [
+          172.546,
+          165.873,
+          162.964,
+          162.364
+        ],
+        "borrowed_offline_only": [
+          155.863,
+          152.844,
+          152.336,
+          146.762
+        ]
+      },
+      "median_ms": {
+        "original": 175.693,
+        "retained": 164.4185,
+        "borrowed_offline_only": 152.59
+      }
+    },
+    "shuffled": {
+      "timings_ms": {
+        "original": [
+          453.718,
+          452.416,
+          478.479,
+          467.144
+        ],
+        "retained": [
+          412.947,
+          435.07,
+          456.646,
+          437.761
+        ],
+        "borrowed_offline_only": [
+          414.444,
+          441.696,
+          420.12,
+          445.09
+        ]
+      },
+      "median_ms": {
+        "original": 460.431,
+        "retained": 436.4155,
+        "borrowed_offline_only": 430.908
+      }
+    }
+  },
+  "program": "7b0ab8749d71c5f06ffd9a7e5ccb283b44973834e389f34a1c01f4a760406eca",
+  "manifest": "bd5e146ed92cfd1a0408fc69336e76adecfdf6ce4f61c89bbcdf0bd45b89ce98"
+}

@@ -1,0 +1,3092 @@
+{
+ "run": {
+  "label": "B2",
+  "variant": "B",
+  "seconds": {
+   "mo_to_game": 6.098,
+   "game_to_input": 18.49,
+   "input_to_data": 20.246,
+   "game_to_data": 38.736,
+   "data_to_menu": 22.436,
+   "game_to_menu": 61.172,
+   "mo_to_menu": 67.271,
+   "menu_to_loading_closed": 0.021,
+   "kid_lookup": 0.655,
+   "kid_distribution": 1.043,
+   "sky_total": 1.327861,
+   "sky_spell_in_total": 0.333753,
+   "oar_reported_sum": 3.074,
+   "pg_main_wait": 0.453,
+   "mo_before_root": 4.715,
+   "root_build": 0.638,
+   "mappings_to_game": 0.73,
+   "game_to_skse_fcl": 2.58045,
+   "skse_fcl_to_postpost": 3.24,
+   "postpost_to_d3d": 5.303,
+   "d3d_to_pbr": 4.011,
+   "pbr_to_init3d": 3.122,
+   "init3d_to_input": 0.234,
+   "d3d_to_input": 7.367,
+   "postpost_to_input": 12.67,
+   "postpost_to_data": 32.916,
+   "mo_to_loading_closed": 67.29175,
+   "source_lists_engine": 0.39,
+   "large_refs_engine": 0.05,
+   "mo_to_ready": 67.29175
+  },
+  "timestamps": {
+   "mo": "2026-12-13T01:21:31.429245+09:00",
+   "game": "2026-12-13T01:21:37.527547+09:00",
+   "skse_fcl": "2026-12-13T01:21:40.108000+09:00",
+   "input": "2026-12-13T01:21:56.018000+09:00",
+   "data": "2026-12-13T01:22:16.264000+09:00",
+   "kid_begin": "2026-12-13T01:22:28.255000+09:00",
+   "kid_end": "2026-12-13T01:22:29.954000+09:00",
+   "sky_end": "2026-12-13T01:22:36.362000+09:00",
+   "menu": "2026-12-13T01:22:38.700000+09:00",
+   "loading_closed": "2026-12-13T01:22:38.721000+09:00"
+  },
+  "common": {
+   "skse_count": 352,
+   "skse_order_sha": "d30693d33772127a9650c17a7de15896e4b1e82e663afa46533cf4f017036666",
+   "fcl": "1264/1264, generated=0, cache-hits=1889, OFST-intact=89, plugin-OFST-replaced=90, empty-worlds=435, no-bounds=7, identity-failed=0, verify-mismatch=9, scan-failed=0",
+   "kid_rows": 5786,
+   "kid_ini": 356,
+   "load_accel_calls": {
+    "source_lists": 1432963,
+    "large_refs": 153343
+   }
+  },
+  "loaded": 354,
+  "usvfs": "0.5.7.2",
+  "modules": {
+   "AsyncShaderStartup": {
+    "pixel": {
+     "queued": 14733,
+     "compiled": 14733,
+     "failed": 0,
+     "syncFallback": 0,
+     "backpressure": 0,
+     "setShaderWaits": 0,
+     "syncQi": 0,
+     "drain_s": 0.005
+    },
+    "driver": {
+     "creates": 24,
+     "reused": 23,
+     "fallback": 0,
+     "loads": 22,
+     "hits": 21,
+     "real": 1,
+     "destroys": 17,
+     "deferred": 17,
+     "mutations": 0,
+     "openRefs": 7,
+     "real_s": 0.135
+    }
+   },
+   "FasterSaveAndStartupLoading": {
+    "summaries": {
+     "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 1.391 s (budget 2048 MiB)",
+     "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+     "DynamicCastCache": "on, hits ~12369920, misses 28320 (hitRate 99.77%), extVtBypass 4, checks 12205, MISMATCHES 0",
+     "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+     "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0",
+     "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 239980, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+     "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+     "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+     "BSStringPoolFast": "on, CI 4552498 (hits 3173403, misses 1379095, fb 0), CS 68121 (hits 38146, misses 29975, fb 0), seeded 65536 buckets (2754 entries), releases 129222, missWalks 1, indexed 1310862/1420872 (128.0 MiB), checks 1649, MISMATCHES 0"
+    },
+    "checks": 20136,
+    "mismatches": 0,
+    "mapped": 4290,
+    "dynamic_cast_hit_rate": 99.77,
+    "prefetch_mib": 1108.16,
+    "string_lookups": 4620619
+   }
+  },
+  "load_accel": {
+   "source_lists": {
+    "calls": 1432963,
+    "mismatches": 0,
+    "total_s": 0.49,
+    "engine_s": 0.39
+   },
+   "large_refs": {
+    "calls": 153343,
+    "mismatches": 0,
+    "total_s": 0.38,
+    "engine_s": 0.05
+   }
+  },
+  "kid": {
+   "sha256": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+   "order": {
+    "order_sha256": "a672c519950cf248dddc7f3f3d820cab662fb8d68cef46e4d47977597758363f",
+    "ordinal": {
+     "HighHeel": 1405,
+     "OCF_FeetTypeHeels_Boots": 1404
+    },
+    "totals": {
+     "OCF_FeetTypeHeels_Boots": "83/24607",
+     "HighHeel": "503/24607"
+    }
+   },
+   "counts_previously_observed": true
+  },
+  "system_cpu": {
+   "pre_launch": {
+    "samples": 20,
+    "mean_busy": 24.8,
+    "saturated": 0
+   },
+   "mo_to_game": {
+    "samples": 12,
+    "mean_busy": 40.8,
+    "saturated": 0
+   },
+   "game_to_data": {
+    "samples": 77,
+    "mean_busy": 41.8,
+    "saturated": 2
+   },
+   "data_to_menu": {
+    "samples": 44,
+    "mean_busy": 45.0,
+    "saturated": 0
+   }
+  },
+  "menu": {
+   "controls": true,
+   "main": true,
+   "message_box": false,
+   "frame": 2453,
+   "poll": "2026-12-13T01:22:01.151000+09:00"
+  },
+  "order": {
+   "existing": 347,
+   "added": [
+    "AsyncShaderStartup.dll",
+    "FasterSaveAndStartupLoading.dll",
+    "SkyrimChildWalk.dll",
+    "SkyrimLoadTrace.dll",
+    "SkyrimStartupForms.dll",
+    "SkyrimStartupPixels.dll",
+    "SkyrimStartupShaders.dll"
+   ],
+   "changed_version_labels": []
+  },
+  "ini": {
+   "skipped": 26295,
+   "calls": 38916,
+   "signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+   "scan_missing": false
+  },
+  "shader_cache": {
+   "calls": 116,
+   "bypass": 0,
+   "hits": 0,
+   "compiled": 116,
+   "added": 0,
+   "failed": 0,
+   "compared": 116,
+   "different": 0,
+   "deps_changed": 0,
+   "total_us": 3044184,
+   "compile_us": 2762537,
+   "entries": 82,
+   "signature": "4041C69BF5904E5FECBF9D304EAED7D3378D75913A88CED2E29DA3AA2327BDE1"
+  },
+  "animations": {
+   "DefaultMale": {
+    "original": 17720,
+    "registered": 28513,
+    "replacements": 21496,
+    "queue": 22521,
+    "submods": 3150,
+    "fingerprint": 969079351675913819,
+    "lookups": 10793,
+    "visits": 3150,
+    "batches": 1,
+    "duplicates": 11728
+   },
+   "DefaultFemale": {
+    "original": 17720,
+    "registered": 29016,
+    "replacements": 22064,
+    "queue": 23436,
+    "submods": 3324,
+    "fingerprint": 13077252335132950810,
+    "lookups": 11296,
+    "visits": 6462,
+    "batches": 2,
+    "duplicates": 12140
+   }
+  },
+  "paths": {
+   "directories": 8012,
+   "files": 105883,
+   "roots": 26,
+   "elapsed_ms": 2856,
+   "wait_ms": 0,
+   "fingerprint": 10184749577879901993
+  },
+  "groups": 18,
+  "copy": {
+   "staged": 62,
+   "bytes": 158762546,
+   "screenshots": 0,
+   "in_stock_game": 0
+  },
+  "children": {
+   "calls": 82959,
+   "player": 44371,
+   "zero": 0,
+   "checks": 44370,
+   "present": 0,
+   "added": 44371,
+   "direct": 44115,
+   "mismatches": 0,
+   "foreign": 0,
+   "disabled": 0,
+   "engine_ns": 69900,
+   "search_ns": 525698500,
+   "player_ns": 539134000,
+   "total_ns": 551291600,
+   "length": 44371,
+   "tid": 36028
+  },
+  "large": {
+   "counts": {
+    "file_calls": 1432963,
+    "entries": 40096,
+    "file_checks": 25795,
+    "refs": 153343,
+    "skipped": 149085,
+    "engine_walks": 4258,
+    "checks": 6361,
+    "worlds": 107,
+    "lists": 30841,
+    "empty": 52780,
+    "distinct": 205968,
+    "rnam": 22436,
+    "before_appends": 241924
+   },
+   "observed": {
+    "appends": 281285,
+    "listed": 523209,
+    "ordered_digest": "C4007B14017F32C9"
+   },
+   "same_input": null,
+   "timings": {
+    "file_lists": 0.49,
+    "file_engine": 0.39,
+    "file_index": 0.1,
+    "refs": 0.38,
+    "ref_engine": 0.05,
+    "ref_set": 0.04,
+    "checks": 0.3
+   }
+  },
+  "vfs_checks": {
+   "poll": {
+    "yields": 673,
+    "prescan_hits": 4407,
+    "prescan_misses": 2,
+    "bg_ms": 1118
+   },
+   "meta": {
+    "skipped": 8802,
+    "real": 6,
+    "checks": 4,
+    "mismatch": 0,
+    "no_tweaks": 4840
+   },
+   "dir": {
+    "hits": 4407,
+    "misses": 2,
+    "checks": 38,
+    "mismatch": 0
+   }
+  },
+  "resolver": {
+   "mode": "fast",
+   "calls": 75344,
+   "learned": 3,
+   "reuse": 75341,
+   "checked": 318,
+   "fast": 75023,
+   "fallback": 3,
+   "stale": 0,
+   "mismatch": 0,
+   "failed": 0,
+   "foreign": 0,
+   "disabled": 0,
+   "tid": 36028,
+   "ns": 49634900
+  },
+  "pixels": {
+   "mode": "fast",
+   "image": {
+    "calls": 1890,
+    "pixels": 495516176,
+    "compared": 30,
+    "fast": 1860,
+    "failed": 0,
+    "mismatch": 0,
+    "skip": 0,
+    "ns": 188555900
+   },
+   "line": {
+    "calls": 1127863,
+    "pixels": 184756099,
+    "compared": 2125,
+    "fast": 1125738,
+    "failed": 0,
+    "mismatch": 0,
+    "skip": 0,
+    "ns": 68933100
+   }
+  },
+  "records": {
+   "scan": {
+    "fast": 1,
+    "opened": 4262,
+    "used": 4195,
+    "checked": 67,
+    "errors": 0,
+    "compared": 17780,
+    "matches": 17780,
+    "records": 195011,
+    "named": 34144,
+    "sequence": "32be0fd05110d8d8",
+    "map": "b25e6e49f86cb43f"
+   },
+   "stats": {
+    "ok": 4262,
+    "absent": 0,
+    "stream": 0,
+    "size": 0,
+    "changed": 0,
+    "mapping": 0,
+    "parse": 0,
+    "layout": 0,
+    "zero": 4262,
+    "header": 0,
+    "other": 0,
+    "objects": 3218734,
+    "compressed": 126257,
+    "bytes": 168787911,
+    "index_us": 22606,
+    "apply_us": 25112,
+    "vanilla_us": 477292,
+    "elapsed_us": 534138
+   },
+   "background": {
+    "observed": 4290,
+    "indexed": 4290,
+    "skipped": 0,
+    "bytes": 975475013,
+    "cells": 195011,
+    "ms": 2050
+   },
+   "detail": {
+    "expected": 195011,
+    "old": 0,
+    "mismatch_old": 0,
+    "ids": 0,
+    "presence": 0,
+    "text": 0,
+    "extra": 0,
+    "fewer": 0,
+    "more": 0,
+    "lead": 0,
+    "shifted": 0
+   },
+   "results": [
+    9809,
+    1926,
+    134529,
+    2520,
+    27
+   ]
+  },
+  "ties": {
+   "cumulative": {
+    "fast": 1,
+    "ties": 762,
+    "fixed": 762,
+    "cycles": 0,
+    "fallback": 0,
+    "predicted": 2439162,
+    "executed": 18345,
+    "positions": 44314,
+    "audited": 346,
+    "mismatches": 0
+   },
+   "update_ms": [
+    13,
+    19
+   ],
+   "both_ms": 32,
+   "stages": [
+    {
+     "fast": 1,
+     "ties": 254,
+     "fixed": 254,
+     "cycles": 0,
+     "fallback": 0,
+     "predicted": 799338,
+     "executed": 3909,
+     "positions": 14591,
+     "audited": 102,
+     "mismatches": 0
+    },
+    {
+     "fast": 1,
+     "ties": 762,
+     "fixed": 762,
+     "cycles": 0,
+     "fallback": 0,
+     "predicted": 2439162,
+     "executed": 18345,
+     "positions": 44314,
+     "audited": 346,
+     "mismatches": 0
+    }
+   ]
+  },
+  "late_projects": 0,
+  "queries": {
+   "fast": 1,
+   "keyword": {
+    "fast": 1,
+    "calls": 40341,
+    "checked": 631,
+    "used": 39710,
+    "errors": 0
+   },
+   "dependency": {
+    "fast": 1,
+    "calls": 25764,
+    "checked": 403,
+    "used": 25361,
+    "errors": 0
+   },
+   "regex": {
+    "fast": 1,
+    "calls": 367,
+    "checked": 6,
+    "used": 361,
+    "errors": 0
+   },
+   "stats": {
+    "capacity": 308308965,
+    "tried": 7120073,
+    "rebuild": 1,
+    "visits": 403781,
+    "memo": 170700
+   }
+  }
+ },
+ "dispatch": {
+  "label": "B2",
+  "count": 288,
+  "elapsed": 24.4271121,
+  "cpu_s": 17.359375,
+  "rows": [
+   {
+    "plugin": "_SplashScreen.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0998,
+    "same_read": true,
+    "utc_ns": 1797092534224538000
+   },
+   {
+    "plugin": "aaaa_TypeMode.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0998,
+    "same_read": true,
+    "utc_ns": 1797092534224538000
+   },
+   {
+    "plugin": "AccuratePenetration.dll",
+    "observed_ms": 52.547,
+    "cpu_ms": 46.875,
+    "min_ms": 51.471,
+    "max_ms": 53.6468,
+    "same_read": false,
+    "utc_ns": 1797092534224538000
+   },
+   {
+    "plugin": "Acheron.dll",
+    "observed_ms": 6.0497,
+    "cpu_ms": 0.0,
+    "min_ms": 4.9916,
+    "max_ms": 7.1257,
+    "same_read": false,
+    "utc_ns": 1797092534277085000
+   },
+   {
+    "plugin": "ActorValueGenerator.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0581,
+    "same_read": true,
+    "utc_ns": 1797092534283134700
+   },
+   {
+    "plugin": "AHZmoreHUDInventory.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0581,
+    "same_read": true,
+    "utc_ns": 1797092534283134700
+   },
+   {
+    "plugin": "AHZmoreHUDPlugin.dll",
+    "observed_ms": 7.4505,
+    "cpu_ms": 15.625,
+    "min_ms": 6.3488,
+    "max_ms": 8.5086,
+    "same_read": false,
+    "utc_ns": 1797092534283134700
+   },
+   {
+    "plugin": "AlchemyPlus.dll",
+    "observed_ms": 1.1179,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0138,
+    "max_ms": 2.2196,
+    "same_read": false,
+    "utc_ns": 1797092534290585200
+   },
+   {
+    "plugin": "AlphaBloodBlendingBug-Fix-NG.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1041,
+    "same_read": true,
+    "utc_ns": 1797092534291703100
+   },
+   {
+    "plugin": "AltTabFix.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1041,
+    "same_read": true,
+    "utc_ns": 1797092534291703100
+   },
+   {
+    "plugin": "AnimationInjector.dll",
+    "observed_ms": 1.0594,
+    "cpu_ms": 0.0,
+    "min_ms": 0.01,
+    "max_ms": 2.1635,
+    "same_read": false,
+    "utc_ns": 1797092534291703100
+   },
+   {
+    "plugin": "AnimationLedgeBlockNG.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0494,
+    "same_read": true,
+    "utc_ns": 1797092534292762500
+   },
+   {
+    "plugin": "AsyncShaderStartup.dll",
+    "observed_ms": 5.2479,
+    "cpu_ms": 0.0,
+    "min_ms": 4.3252,
+    "max_ms": 6.2973,
+    "same_read": false,
+    "utc_ns": 1797092534292762500
+   },
+   {
+    "plugin": "AttackAnimationFlingFixNG.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.9227,
+    "same_read": true,
+    "utc_ns": 1797092534298010400
+   },
+   {
+    "plugin": "AutoPhysicsReset.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.9227,
+    "same_read": true,
+    "utc_ns": 1797092534298010400
+   },
+   {
+    "plugin": "AutoSneakBugFix.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.9227,
+    "same_read": true,
+    "utc_ns": 1797092534298010400
+   },
+   {
+    "plugin": "BakaWorldMapFOV.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.9227,
+    "same_read": true,
+    "utc_ns": 1797092534298010400
+   },
+   {
+    "plugin": "BakaWorldMapSpeed.dll",
+    "observed_ms": 2.1089,
+    "cpu_ms": 0.0,
+    "min_ms": 0.9875,
+    "max_ms": 3.0316,
+    "same_read": false,
+    "utc_ns": 1797092534298010400
+   },
+   {
+    "plugin": "BeamWalking.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1214,
+    "same_read": true,
+    "utc_ns": 1797092534300119300
+   },
+   {
+    "plugin": "BehaviorDataInjector.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1214,
+    "same_read": true,
+    "utc_ns": 1797092534300119300
+   },
+   {
+    "plugin": "BerserkerFrenzyInput.dll",
+    "observed_ms": 12.8052,
+    "cpu_ms": 0.0,
+    "min_ms": 11.7473,
+    "max_ms": 13.9266,
+    "same_read": false,
+    "utc_ns": 1797092534300119300
+   },
+   {
+    "plugin": "BetterAltTab.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0579,
+    "same_read": true,
+    "utc_ns": 1797092534312924500
+   },
+   {
+    "plugin": "BetterGrabbing.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0579,
+    "same_read": true,
+    "utc_ns": 1797092534312924500
+   },
+   {
+    "plugin": "BetterThirdPersonSelection.dll",
+    "observed_ms": 3.201,
+    "cpu_ms": 0.0,
+    "min_ms": 2.1229,
+    "max_ms": 4.2589,
+    "same_read": false,
+    "utc_ns": 1797092534312924500
+   },
+   {
+    "plugin": "BlockCancelFix.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0781,
+    "same_read": true,
+    "utc_ns": 1797092534316125500
+   },
+   {
+    "plugin": "CalamityAffixes.dll",
+    "observed_ms": 39.3261,
+    "cpu_ms": 46.875,
+    "min_ms": 38.0726,
+    "max_ms": 40.4042,
+    "same_read": false,
+    "utc_ns": 1797092534316125500
+   },
+   {
+    "plugin": "CameraShake.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.2535,
+    "same_read": true,
+    "utc_ns": 1797092534355451600
+   },
+   {
+    "plugin": "CastingBar.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.2535,
+    "same_read": true,
+    "utc_ns": 1797092534355451600
+   },
+   {
+    "plugin": "cbp.dll",
+    "observed_ms": 108.1356,
+    "cpu_ms": 109.375,
+    "min_ms": 107.0138,
+    "max_ms": 109.3891,
+    "same_read": false,
+    "utc_ns": 1797092534355451600
+   },
+   {
+    "plugin": "CharacterSheet.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1218,
+    "same_read": true,
+    "utc_ns": 1797092534463587200
+   },
+   {
+    "plugin": "ClassicSprintingRedone.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1218,
+    "same_read": true,
+    "utc_ns": 1797092534463587200
+   },
+   {
+    "plugin": "ColdBreathNG.dll",
+    "observed_ms": 0.9517,
+    "cpu_ms": 0.0,
+    "min_ms": 0.1133,
+    "max_ms": 2.0735,
+    "same_read": false,
+    "utc_ns": 1797092534463587200
+   },
+   {
+    "plugin": "CombatMusicFixNG.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.8384,
+    "same_read": true,
+    "utc_ns": 1797092534464538900
+   },
+   {
+    "plugin": "CombatPathingRevolution.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.8384,
+    "same_read": true,
+    "utc_ns": 1797092534464538900
+   },
+   {
+    "plugin": "CommunityShaders.dll",
+    "observed_ms": 810.6922,
+    "cpu_ms": 812.5,
+    "min_ms": 809.6539,
+    "max_ms": 811.5306,
+    "same_read": false,
+    "utc_ns": 1797092534464538900
+   },
+   {
+    "plugin": "CompareEquipmentNG.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0383,
+    "same_read": true,
+    "utc_ns": 1797092535275231100
+   },
+   {
+    "plugin": "CompassNavigationOverhaul.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0383,
+    "same_read": true,
+    "utc_ns": 1797092535275231100
+   },
+   {
+    "plugin": "ComprehensiveAttackRatePatch.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0383,
+    "same_read": true,
+    "utc_ns": 1797092535275231100
+   },
+   {
+    "plugin": "ConsiderateFollowers.dll",
+    "observed_ms": 1.0906,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0226,
+    "max_ms": 2.1289,
+    "same_read": false,
+    "utc_ns": 1797092535275231100
+   },
+   {
+    "plugin": "ConsoleUtilSSE.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.068,
+    "same_read": true,
+    "utc_ns": 1797092535276321700
+   },
+   {
+    "plugin": "ContainerDistributionFramework.dll",
+    "observed_ms": 43.3059,
+    "cpu_ms": 46.875,
+    "min_ms": 42.2632,
+    "max_ms": 44.3739,
+    "same_read": false,
+    "utc_ns": 1797092535276321700
+   },
+   {
+    "plugin": "ContainerItemDistributor.dll",
+    "observed_ms": 138.6545,
+    "cpu_ms": 125.0,
+    "min_ms": 137.6054,
+    "max_ms": 139.6972,
+    "same_read": false,
+    "utc_ns": 1797092535319627600
+   },
+   {
+    "plugin": "CoreImpactFramework.dll",
+    "observed_ms": 35.4366,
+    "cpu_ms": 46.875,
+    "min_ms": 34.3732,
+    "max_ms": 36.4857,
+    "same_read": false,
+    "utc_ns": 1797092535458282100
+   },
+   {
+    "plugin": "CraftingCategories.dll",
+    "observed_ms": 108.1242,
+    "cpu_ms": 109.375,
+    "min_ms": 107.1132,
+    "max_ms": 109.1876,
+    "same_read": false,
+    "utc_ns": 1797092535493718700
+   },
+   {
+    "plugin": "CrashFixCompendium.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.011,
+    "same_read": true,
+    "utc_ns": 1797092535601842900
+   },
+   {
+    "plugin": "CrashLogger.dll",
+    "observed_ms": 128.1034,
+    "cpu_ms": 125.0,
+    "min_ms": 126.8872,
+    "max_ms": 129.1144,
+    "same_read": false,
+    "utc_ns": 1797092535601842900
+   },
+   {
+    "plugin": "CrashTester.dll",
+    "observed_ms": 3.1221,
+    "cpu_ms": 0.0,
+    "min_ms": 2.0731,
+    "max_ms": 4.3383,
+    "same_read": false,
+    "utc_ns": 1797092535729946300
+   },
+   {
+    "plugin": "CRDW.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.049,
+    "same_read": true,
+    "utc_ns": 1797092535733068400
+   },
+   {
+    "plugin": "CrosshairRefEventsFix.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.049,
+    "same_read": true,
+    "utc_ns": 1797092535733068400
+   },
+   {
+    "plugin": "CustomSkills.dll",
+    "observed_ms": 2.1745,
+    "cpu_ms": 0.0,
+    "min_ms": 1.0515,
+    "max_ms": 3.2235,
+    "same_read": false,
+    "utc_ns": 1797092535733068400
+   },
+   {
+    "plugin": "CustomSkillsToolkit.dll",
+    "observed_ms": 3.1558,
+    "cpu_ms": 0.0,
+    "min_ms": 2.1092,
+    "max_ms": 4.2788,
+    "same_read": false,
+    "utc_ns": 1797092535735242900
+   },
+   {
+    "plugin": "DeathDropOverhaul.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0466,
+    "same_read": true,
+    "utc_ns": 1797092535738398700
+   },
+   {
+    "plugin": "DeathIdleFix.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0466,
+    "same_read": true,
+    "utc_ns": 1797092535738398700
+   },
+   {
+    "plugin": "DescriptionFramework.dll",
+    "observed_ms": 146.1327,
+    "cpu_ms": 156.25,
+    "min_ms": 145.0598,
+    "max_ms": 147.1793,
+    "same_read": false,
+    "utc_ns": 1797092535738398700
+   },
+   {
+    "plugin": "destroy-orphan-hazards.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0729,
+    "same_read": true,
+    "utc_ns": 1797092535884531400
+   },
+   {
+    "plugin": "devbench.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0729,
+    "same_read": true,
+    "utc_ns": 1797092535884531400
+   },
+   {
+    "plugin": "DisabledReferenceIntegrityFix.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0729,
+    "same_read": true,
+    "utc_ns": 1797092535884531400
+   },
+   {
+    "plugin": "DismemberingFramework.dll",
+    "observed_ms": 1.1736,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0217,
+    "max_ms": 2.2465,
+    "same_read": false,
+    "utc_ns": 1797092535884531400
+   },
+   {
+    "plugin": "DKAF.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1519,
+    "same_read": true,
+    "utc_ns": 1797092535885705000
+   },
+   {
+    "plugin": "dmenu.dll",
+    "observed_ms": 1.0803,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0176,
+    "max_ms": 2.2322,
+    "same_read": false,
+    "utc_ns": 1797092535885705000
+   },
+   {
+    "plugin": "DoroCollision.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0627,
+    "same_read": true,
+    "utc_ns": 1797092535886785300
+   },
+   {
+    "plugin": "DragonbornsBestiary.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0627,
+    "same_read": true,
+    "utc_ns": 1797092535886785300
+   },
+   {
+    "plugin": "DragonWar.dll",
+    "observed_ms": 1.0569,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0133,
+    "max_ms": 2.1196,
+    "same_read": false,
+    "utc_ns": 1797092535886785300
+   },
+   {
+    "plugin": "DtryKeyUtil.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0436,
+    "same_read": true,
+    "utc_ns": 1797092535887842200
+   },
+   {
+    "plugin": "DualWieldParryingNG.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0436,
+    "same_read": true,
+    "utc_ns": 1797092535887842200
+   },
+   {
+    "plugin": "DynamicArmorVariants.dll",
+    "observed_ms": 346.1619,
+    "cpu_ms": 343.75,
+    "min_ms": 345.1002,
+    "max_ms": 347.2055,
+    "same_read": false,
+    "utc_ns": 1797092535887842200
+   },
+   {
+    "plugin": "DynamicBloodpoolFramework.dll",
+    "observed_ms": 1.1481,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0252,
+    "max_ms": 2.2098,
+    "same_read": false,
+    "utc_ns": 1797092536234004100
+   },
+   {
+    "plugin": "DynamicInventoryIconInjector.dll",
+    "observed_ms": 1.0965,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0115,
+    "max_ms": 2.2194,
+    "same_read": false,
+    "utc_ns": 1797092536235152200
+   },
+   {
+    "plugin": "DynamicMagicModificationFramework.dll",
+    "observed_ms": 1.0556,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0094,
+    "max_ms": 2.1406,
+    "same_read": false,
+    "utc_ns": 1797092536236248700
+   },
+   {
+    "plugin": "DynamicPricing.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0462,
+    "same_read": true,
+    "utc_ns": 1797092536237304300
+   },
+   {
+    "plugin": "DynamicStringDistributor.dll",
+    "observed_ms": 1.0654,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0079,
+    "max_ms": 2.1116,
+    "same_read": false,
+    "utc_ns": 1797092536237304300
+   },
+   {
+    "plugin": "DynamicTooltipsSE.dll",
+    "observed_ms": 1.0863,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0092,
+    "max_ms": 2.1438,
+    "same_read": false,
+    "utc_ns": 1797092536238369700
+   },
+   {
+    "plugin": "DynamicTranslationFrameworkSE.dll",
+    "observed_ms": 1.1139,
+    "cpu_ms": 15.625,
+    "min_ms": 0.009,
+    "max_ms": 2.191,
+    "same_read": false,
+    "utc_ns": 1797092536239456000
+   },
+   {
+    "plugin": "DynDOLOD.DLL",
+    "observed_ms": 6.5143,
+    "cpu_ms": 0.0,
+    "min_ms": 5.3468,
+    "max_ms": 7.6192,
+    "same_read": false,
+    "utc_ns": 1797092536240569900
+   },
+   {
+    "plugin": "EnchantmentArtExtender.dll",
+    "observed_ms": 2.9482,
+    "cpu_ms": 0.0,
+    "min_ms": 1.8839,
+    "max_ms": 4.1157,
+    "same_read": false,
+    "utc_ns": 1797092536247084200
+   },
+   {
+    "plugin": "EncounterZoneInformer.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0643,
+    "same_read": true,
+    "utc_ns": 1797092536250032400
+   },
+   {
+    "plugin": "EnemiesRespectEncounterZones.dll",
+    "observed_ms": 1.0957,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0152,
+    "max_ms": 2.16,
+    "same_read": false,
+    "utc_ns": 1797092536250032400
+   },
+   {
+    "plugin": "EngineFixes.dll",
+    "observed_ms": 1.0618,
+    "cpu_ms": 0.0,
+    "min_ms": 0.011,
+    "max_ms": 2.1423,
+    "same_read": false,
+    "utc_ns": 1797092536251128100
+   },
+   {
+    "plugin": "EquipEnchantmentFix.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0508,
+    "same_read": true,
+    "utc_ns": 1797092536252189900
+   },
+   {
+    "plugin": "Experience.dll",
+    "observed_ms": 11.8082,
+    "cpu_ms": 15.625,
+    "min_ms": 9.668,
+    "max_ms": 12.859,
+    "same_read": false,
+    "utc_ns": 1797092536252189900
+   },
+   {
+    "plugin": "FactionRanks.dll",
+    "observed_ms": 1.1145,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0029,
+    "max_ms": 3.2547,
+    "same_read": false,
+    "utc_ns": 1797092536263998100
+   },
+   {
+    "plugin": "FasterCellLookup.dll",
+    "observed_ms": 1053.692,
+    "cpu_ms": 218.75,
+    "min_ms": 1052.6731,
+    "max_ms": 1054.8036,
+    "same_read": false,
+    "utc_ns": 1797092536265112600
+   },
+   {
+    "plugin": "FasterSaveAndStartupLoading.dll",
+    "observed_ms": 24.7891,
+    "cpu_ms": 15.625,
+    "min_ms": 23.7234,
+    "max_ms": 25.808,
+    "same_read": false,
+    "utc_ns": 1797092537318804600
+   },
+   {
+    "plugin": "FasterShadows.dll",
+    "observed_ms": 1.0094,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0259,
+    "max_ms": 2.0751,
+    "same_read": false,
+    "utc_ns": 1797092537343593700
+   },
+   {
+    "plugin": "FavoritesMenuEffectsDescription.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.9835,
+    "same_read": true,
+    "utc_ns": 1797092537344603100
+   },
+   {
+    "plugin": "FixToggleWalkRun.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.9835,
+    "same_read": true,
+    "utc_ns": 1797092537344603100
+   },
+   {
+    "plugin": "FlatMapMarkersSSE.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.9835,
+    "same_read": true,
+    "utc_ns": 1797092537344603100
+   },
+   {
+    "plugin": "FollowerEquipControl.dll",
+    "observed_ms": 2.0798,
+    "cpu_ms": 0.0,
+    "min_ms": 0.9879,
+    "max_ms": 3.0633,
+    "same_read": false,
+    "utc_ns": 1797092537344603100
+   },
+   {
+    "plugin": "FollowerScaling.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0919,
+    "same_read": true,
+    "utc_ns": 1797092537346682900
+   },
+   {
+    "plugin": "FormListManipulator.dll",
+    "observed_ms": 0.9767,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0095,
+    "max_ms": 2.0686,
+    "same_read": false,
+    "utc_ns": 1797092537346682900
+   },
+   {
+    "plugin": "FortifyAttributeRefillFix.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.9672,
+    "same_read": true,
+    "utc_ns": 1797092537347659600
+   },
+   {
+    "plugin": "Fuz Ro D'oh.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.9672,
+    "same_read": true,
+    "utc_ns": 1797092537347659600
+   },
+   {
+    "plugin": "GlowBeGoneSKSE.dll",
+    "observed_ms": 2.0038,
+    "cpu_ms": 0.0,
+    "min_ms": 0.9802,
+    "max_ms": 2.971,
+    "same_read": false,
+    "utc_ns": 1797092537347659600
+   },
+   {
+    "plugin": "GrassCacheHelperNG.dll",
+    "observed_ms": 4.2197,
+    "cpu_ms": 15.625,
+    "min_ms": 3.1648,
+    "max_ms": 5.2433,
+    "same_read": false,
+    "utc_ns": 1797092537349663400
+   },
+   {
+    "plugin": "hdtsmp64.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0549,
+    "same_read": true,
+    "utc_ns": 1797092537353883100
+   },
+   {
+    "plugin": "HitchHunter.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0549,
+    "same_read": true,
+    "utc_ns": 1797092537353883100
+   },
+   {
+    "plugin": "HorsePoseCorrection.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0549,
+    "same_read": true,
+    "utc_ns": 1797092537353883100
+   },
+   {
+    "plugin": "HorsePower.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0549,
+    "same_read": true,
+    "utc_ns": 1797092537353883100
+   },
+   {
+    "plugin": "ImmersiveEquipmentDisplays.dll",
+    "observed_ms": 116.5398,
+    "cpu_ms": 109.375,
+    "min_ms": 115.4449,
+    "max_ms": 117.5947,
+    "same_read": false,
+    "utc_ns": 1797092537353883100
+   },
+   {
+    "plugin": "ImWalkinHere.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0949,
+    "same_read": true,
+    "utc_ns": 1797092537470422900
+   },
+   {
+    "plugin": "Inertia.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0949,
+    "same_read": true,
+    "utc_ns": 1797092537470422900
+   },
+   {
+    "plugin": "ingredient-priority-fix-ng.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0949,
+    "same_read": true,
+    "utc_ns": 1797092537470422900
+   },
+   {
+    "plugin": "InventoryInjector.dll",
+    "observed_ms": 194.0873,
+    "cpu_ms": 203.125,
+    "min_ms": 193.0662,
+    "max_ms": 195.1822,
+    "same_read": false,
+    "utc_ns": 1797092537470422900
+   },
+   {
+    "plugin": "ItemStackingTweaks.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0211,
+    "same_read": true,
+    "utc_ns": 1797092537664510200
+   },
+   {
+    "plugin": "IWantWidgetsNative.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0211,
+    "same_read": true,
+    "utc_ns": 1797092537664510200
+   },
+   {
+    "plugin": "JContainers64.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0211,
+    "same_read": true,
+    "utc_ns": 1797092537664510200
+   },
+   {
+    "plugin": "Journeyman.dll",
+    "observed_ms": 0.984,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0208,
+    "max_ms": 2.0051,
+    "same_read": false,
+    "utc_ns": 1797092537664510200
+   },
+   {
+    "plugin": "LeveledListCrashPrevention.dll",
+    "observed_ms": 0.014,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.9772,
+    "same_read": false,
+    "utc_ns": 1797092537665494200
+   },
+   {
+    "plugin": "LexiconSKSE.dll",
+    "observed_ms": 2.0989,
+    "cpu_ms": 0.0,
+    "min_ms": 1.0519,
+    "max_ms": 2.1266,
+    "same_read": false,
+    "utc_ns": 1797092537665508200
+   },
+   {
+    "plugin": "LoadAccel.dll",
+    "observed_ms": 24.3794,
+    "cpu_ms": 15.625,
+    "min_ms": 23.303,
+    "max_ms": 25.4264,
+    "same_read": false,
+    "utc_ns": 1797092537667607100
+   },
+   {
+    "plugin": "LoadingMenuOverhaul.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0764,
+    "same_read": true,
+    "utc_ns": 1797092537691986500
+   },
+   {
+    "plugin": "LocalMapIcons.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0764,
+    "same_read": true,
+    "utc_ns": 1797092537691986500
+   },
+   {
+    "plugin": "LocalMapUpgrade.dll",
+    "observed_ms": 101.3485,
+    "cpu_ms": 109.375,
+    "min_ms": 100.2841,
+    "max_ms": 102.4249,
+    "same_read": false,
+    "utc_ns": 1797092537691986500
+   },
+   {
+    "plugin": "LocationalEncounterZones.dll",
+    "observed_ms": 12.9459,
+    "cpu_ms": 15.625,
+    "min_ms": 11.8156,
+    "max_ms": 14.0103,
+    "same_read": false,
+    "utc_ns": 1797092537793335000
+   },
+   {
+    "plugin": "LockBashing.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1303,
+    "same_read": true,
+    "utc_ns": 1797092537806280900
+   },
+   {
+    "plugin": "LockpickRevealBar.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1303,
+    "same_read": true,
+    "utc_ns": 1797092537806280900
+   },
+   {
+    "plugin": "loki_DynamicAnimationCasting.dll",
+    "observed_ms": 19.8789,
+    "cpu_ms": 15.625,
+    "min_ms": 18.8106,
+    "max_ms": 21.0092,
+    "same_read": false,
+    "utc_ns": 1797092537806280900
+   },
+   {
+    "plugin": "Magelight.dll",
+    "observed_ms": 133.7356,
+    "cpu_ms": 125.0,
+    "min_ms": 132.6314,
+    "max_ms": 134.8039,
+    "same_read": false,
+    "utc_ns": 1797092537826159800
+   },
+   {
+    "plugin": "MapMarkerFramework.dll",
+    "observed_ms": 105.4455,
+    "cpu_ms": 93.75,
+    "min_ms": 104.4396,
+    "max_ms": 106.5497,
+    "same_read": false,
+    "utc_ns": 1797092537959895400
+   },
+   {
+    "plugin": "MaxsuAIProcessFix.dll",
+    "observed_ms": 1.2433,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0234,
+    "max_ms": 2.2492,
+    "same_read": false,
+    "utc_ns": 1797092538065340900
+   },
+   {
+    "plugin": "MaxsuCombatEscape.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.2199,
+    "same_read": true,
+    "utc_ns": 1797092538066584200
+   },
+   {
+    "plugin": "MaxsuDetectionMeter.dll",
+    "observed_ms": 1.1542,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0089,
+    "max_ms": 2.3741,
+    "same_read": false,
+    "utc_ns": 1797092538066584200
+   },
+   {
+    "plugin": "MaxsuPoise.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1453,
+    "same_read": true,
+    "utc_ns": 1797092538067738400
+   },
+   {
+    "plugin": "MCMHelper.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1453,
+    "same_read": true,
+    "utc_ns": 1797092538067738400
+   },
+   {
+    "plugin": "ModelSwapper.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1453,
+    "same_read": true,
+    "utc_ns": 1797092538067738400
+   },
+   {
+    "plugin": "ModernStaggerLock.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1453,
+    "same_read": true,
+    "utc_ns": 1797092538067738400
+   },
+   {
+    "plugin": "ModernWaitMenu.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1453,
+    "same_read": true,
+    "utc_ns": 1797092538067738400
+   },
+   {
+    "plugin": "Modex.dll",
+    "observed_ms": 730.6432,
+    "cpu_ms": 734.375,
+    "min_ms": 729.6007,
+    "max_ms": 731.7885,
+    "same_read": false,
+    "utc_ns": 1797092538067738400
+   },
+   {
+    "plugin": "ModlistUpdateChecker.dll",
+    "observed_ms": 1.0968,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0291,
+    "max_ms": 2.1393,
+    "same_read": false,
+    "utc_ns": 1797092538798381600
+   },
+   {
+    "plugin": "MuFacialExpressionExtended.dll",
+    "observed_ms": 325.636,
+    "cpu_ms": 296.875,
+    "min_ms": 324.5196,
+    "max_ms": 326.7037,
+    "same_read": false,
+    "utc_ns": 1797092538799478400
+   },
+   {
+    "plugin": "MuImpactFramework.dll",
+    "observed_ms": 1.0819,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0259,
+    "max_ms": 2.1983,
+    "same_read": false,
+    "utc_ns": 1797092539125114400
+   },
+   {
+    "plugin": "MuJointFix.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.056,
+    "same_read": true,
+    "utc_ns": 1797092539126196300
+   },
+   {
+    "plugin": "MultithreadedPhysicsNG.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.056,
+    "same_read": true,
+    "utc_ns": 1797092539126196300
+   },
+   {
+    "plugin": "MusicTypeDistributor.dll",
+    "observed_ms": 163.2666,
+    "cpu_ms": 171.875,
+    "min_ms": 162.0447,
+    "max_ms": 164.3226,
+    "same_read": false,
+    "utc_ns": 1797092539126196300
+   },
+   {
+    "plugin": "MuSkeletonEditor.dll",
+    "observed_ms": 21.1267,
+    "cpu_ms": 15.625,
+    "min_ms": 20.023,
+    "max_ms": 22.3486,
+    "same_read": false,
+    "utc_ns": 1797092539289462900
+   },
+   {
+    "plugin": "NextGenDecapitations.dll",
+    "observed_ms": 1.0994,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0267,
+    "max_ms": 2.2031,
+    "same_read": false,
+    "utc_ns": 1797092539310589600
+   },
+   {
+    "plugin": "NoAutoEquipBehaviour.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0727,
+    "same_read": true,
+    "utc_ns": 1797092539311689000
+   },
+   {
+    "plugin": "NoCrimeTeleportRE.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0727,
+    "same_read": true,
+    "utc_ns": 1797092539311689000
+   },
+   {
+    "plugin": "NoFurnitureCamera.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0727,
+    "same_read": true,
+    "utc_ns": 1797092539311689000
+   },
+   {
+    "plugin": "NPCsNamesDistributor.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0727,
+    "same_read": true,
+    "utc_ns": 1797092539311689000
+   },
+   {
+    "plugin": "NPCSoulGemRecharge.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0727,
+    "same_read": true,
+    "utc_ns": 1797092539311689000
+   },
+   {
+    "plugin": "NPCSpellVariance.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0727,
+    "same_read": true,
+    "utc_ns": 1797092539311689000
+   },
+   {
+    "plugin": "OBody.dll",
+    "observed_ms": 101.0394,
+    "cpu_ms": 93.75,
+    "min_ms": 99.9395,
+    "max_ms": 102.1121,
+    "same_read": false,
+    "utc_ns": 1797092539311689000
+   },
+   {
+    "plugin": "OpenAnimationReplacer-DetectionPlugin.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0999,
+    "same_read": true,
+    "utc_ns": 1797092539412728400
+   },
+   {
+    "plugin": "OpenAnimationReplacer-IEDConditionExtensions.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0999,
+    "same_read": true,
+    "utc_ns": 1797092539412728400
+   },
+   {
+    "plugin": "OpenAnimationReplacer-RaySense.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0999,
+    "same_read": true,
+    "utc_ns": 1797092539412728400
+   },
+   {
+    "plugin": "OpenAnimationReplacer.dll",
+    "observed_ms": 3804.5328,
+    "cpu_ms": 1062.5,
+    "min_ms": 3803.4833,
+    "max_ms": 3805.6327,
+    "same_read": false,
+    "utc_ns": 1797092539412728400
+   },
+   {
+    "plugin": "OSLAroused.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0495,
+    "same_read": true,
+    "utc_ns": 1797092543217261200
+   },
+   {
+    "plugin": "OverlayFix.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0495,
+    "same_read": true,
+    "utc_ns": 1797092543217261200
+   },
+   {
+    "plugin": "OverlayFpsHelper.dll",
+    "observed_ms": 1.0425,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0284,
+    "max_ms": 2.092,
+    "same_read": false,
+    "utc_ns": 1797092543217261200
+   },
+   {
+    "plugin": "oxygenMeter2.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0141,
+    "same_read": true,
+    "utc_ns": 1797092543218303700
+   },
+   {
+    "plugin": "PapyrusCatchUp.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0141,
+    "same_read": true,
+    "utc_ns": 1797092543218303700
+   },
+   {
+    "plugin": "PapyrusIniManipulator.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0141,
+    "same_read": true,
+    "utc_ns": 1797092543218303700
+   },
+   {
+    "plugin": "PapyrusTweaks.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0141,
+    "same_read": true,
+    "utc_ns": 1797092543218303700
+   },
+   {
+    "plugin": "PapyrusUtilTFC.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0141,
+    "same_read": true,
+    "utc_ns": 1797092543218303700
+   },
+   {
+    "plugin": "Paraglider.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0141,
+    "same_read": true,
+    "utc_ns": 1797092543218303700
+   },
+   {
+    "plugin": "paragon-perks.dll",
+    "observed_ms": 1.0979,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0174,
+    "max_ms": 2.112,
+    "same_read": false,
+    "utc_ns": 1797092543218303700
+   },
+   {
+    "plugin": "ParryAll.dll",
+    "observed_ms": 1.0944,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0127,
+    "max_ms": 2.1749,
+    "same_read": false,
+    "utc_ns": 1797092543219401600
+   },
+   {
+    "plugin": "PayloadInterpreter.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0817,
+    "same_read": true,
+    "utc_ns": 1797092543220496000
+   },
+   {
+    "plugin": "PerkEntryPointExtender.dll",
+    "observed_ms": 1.1139,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0135,
+    "max_ms": 2.1956,
+    "same_read": false,
+    "utc_ns": 1797092543220496000
+   },
+   {
+    "plugin": "PersistentFavorites.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1004,
+    "same_read": true,
+    "utc_ns": 1797092543221609900
+   },
+   {
+    "plugin": "PGLite.dll",
+    "observed_ms": 3971.8247,
+    "cpu_ms": 3312.5,
+    "min_ms": 3970.7649,
+    "max_ms": 3972.9251,
+    "same_read": false,
+    "utc_ns": 1797092543221609900
+   },
+   {
+    "plugin": "PickpocketCriminals.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0598,
+    "same_read": true,
+    "utc_ns": 1797092547193434600
+   },
+   {
+    "plugin": "PlayerNameRandomizer.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0598,
+    "same_read": true,
+    "utc_ns": 1797092547193434600
+   },
+   {
+    "plugin": "po3_AlchemyXPFix.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0598,
+    "same_read": true,
+    "utc_ns": 1797092547193434600
+   },
+   {
+    "plugin": "po3_AnimObjectSwapper.dll",
+    "observed_ms": 150.9576,
+    "cpu_ms": 156.25,
+    "min_ms": 149.8737,
+    "max_ms": 152.0174,
+    "same_read": false,
+    "utc_ns": 1797092547193434600
+   },
+   {
+    "plugin": "po3_BaseObjectSwapper.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0839,
+    "same_read": true,
+    "utc_ns": 1797092547344392200
+   },
+   {
+    "plugin": "po3_CameraPersistenceFixes.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0839,
+    "same_read": true,
+    "utc_ns": 1797092547344392200
+   },
+   {
+    "plugin": "po3_ClassicParalysis.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0839,
+    "same_read": true,
+    "utc_ns": 1797092547344392200
+   },
+   {
+    "plugin": "po3_ConsolePlusPlus.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0839,
+    "same_read": true,
+    "utc_ns": 1797092547344392200
+   },
+   {
+    "plugin": "po3_CopyPasteInMenus.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0839,
+    "same_read": true,
+    "utc_ns": 1797092547344392200
+   },
+   {
+    "plugin": "po3_DualCastingFix.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0839,
+    "same_read": true,
+    "utc_ns": 1797092547344392200
+   },
+   {
+    "plugin": "po3_DynamicLocationPopups.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0839,
+    "same_read": true,
+    "utc_ns": 1797092547344392200
+   },
+   {
+    "plugin": "po3_EnhancedDeathCamera.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0839,
+    "same_read": true,
+    "utc_ns": 1797092547344392200
+   },
+   {
+    "plugin": "po3_EnhancedInvisibility.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0839,
+    "same_read": true,
+    "utc_ns": 1797092547344392200
+   },
+   {
+    "plugin": "po3_EnhancedReanimation.dll",
+    "observed_ms": 1.1303,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0212,
+    "max_ms": 2.2142,
+    "same_read": false,
+    "utc_ns": 1797092547344392200
+   },
+   {
+    "plugin": "po3_EssentialFavorites.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1091,
+    "same_read": true,
+    "utc_ns": 1797092547345522500
+   },
+   {
+    "plugin": "po3_FavoriteMiscItems.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1091,
+    "same_read": true,
+    "utc_ns": 1797092547345522500
+   },
+   {
+    "plugin": "po3_FloatingSubtitles.dll",
+    "observed_ms": 910.5993,
+    "cpu_ms": 859.375,
+    "min_ms": 909.5224,
+    "max_ms": 911.7084,
+    "same_read": false,
+    "utc_ns": 1797092547345522500
+   },
+   {
+    "plugin": "po3_ItemEquipRestrictor.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0769,
+    "same_read": true,
+    "utc_ns": 1797092548256121800
+   },
+   {
+    "plugin": "po3_KeywordItemDistributor.dll",
+    "observed_ms": 2359.5848,
+    "cpu_ms": 1437.5,
+    "min_ms": 2358.4969,
+    "max_ms": 2360.6617,
+    "same_read": false,
+    "utc_ns": 1797092548256121800
+   },
+   {
+    "plugin": "po3_LightPlacer.dll",
+    "observed_ms": 14.7452,
+    "cpu_ms": 0.0,
+    "min_ms": 13.4604,
+    "max_ms": 15.8331,
+    "same_read": false,
+    "utc_ns": 1797092550615706600
+   },
+   {
+    "plugin": "po3_LockVariations.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.2848,
+    "same_read": true,
+    "utc_ns": 1797092550630451800
+   },
+   {
+    "plugin": "po3_MagicSneakAttacks.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.2848,
+    "same_read": true,
+    "utc_ns": 1797092550630451800
+   },
+   {
+    "plugin": "po3_MenuZoom.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.2848,
+    "same_read": true,
+    "utc_ns": 1797092550630451800
+   },
+   {
+    "plugin": "po3_NameThoseAshpiles.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.2848,
+    "same_read": true,
+    "utc_ns": 1797092550630451800
+   },
+   {
+    "plugin": "po3_PapyrusExtender.dll",
+    "observed_ms": 1.0879,
+    "cpu_ms": 15.625,
+    "min_ms": 0.0178,
+    "max_ms": 2.3727,
+    "same_read": false,
+    "utc_ns": 1797092550630451800
+   },
+   {
+    "plugin": "po3_PhotoMode.dll",
+    "observed_ms": 843.1598,
+    "cpu_ms": 812.5,
+    "min_ms": 842.0803,
+    "max_ms": 844.2299,
+    "same_read": false,
+    "utc_ns": 1797092550631539700
+   },
+   {
+    "plugin": "po3_RegionalSaveNames.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0795,
+    "same_read": true,
+    "utc_ns": 1797092551474699500
+   },
+   {
+    "plugin": "po3_SandboxWhenIdle.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0795,
+    "same_read": true,
+    "utc_ns": 1797092551474699500
+   },
+   {
+    "plugin": "po3_SavageOffspring.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0795,
+    "same_read": true,
+    "utc_ns": 1797092551474699500
+   },
+   {
+    "plugin": "po3_SaveUnbaker.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0795,
+    "same_read": true,
+    "utc_ns": 1797092551474699500
+   },
+   {
+    "plugin": "po3_SimpleActivateSKSE.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0795,
+    "same_read": true,
+    "utc_ns": 1797092551474699500
+   },
+   {
+    "plugin": "po3_SimpleOffenceSuppression.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0795,
+    "same_read": true,
+    "utc_ns": 1797092551474699500
+   },
+   {
+    "plugin": "po3_SlayableOffspring.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0795,
+    "same_read": true,
+    "utc_ns": 1797092551474699500
+   },
+   {
+    "plugin": "po3_SpellPerkItemDistributor.dll",
+    "observed_ms": 389.5113,
+    "cpu_ms": 359.375,
+    "min_ms": 388.5065,
+    "max_ms": 390.5908,
+    "same_read": false,
+    "utc_ns": 1797092551474699500
+   },
+   {
+    "plugin": "po3_Tweaks.dll",
+    "observed_ms": 1.1746,
+    "cpu_ms": 15.625,
+    "min_ms": 0.0284,
+    "max_ms": 2.1794,
+    "same_read": false,
+    "utc_ns": 1797092551864210800
+   },
+   {
+    "plugin": "Precision.dll",
+    "observed_ms": 5.3939,
+    "cpu_ms": 0.0,
+    "min_ms": 4.2113,
+    "max_ms": 6.5401,
+    "same_read": false,
+    "utc_ns": 1797092551865385400
+   },
+   {
+    "plugin": "PrismaUI.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1826,
+    "same_read": true,
+    "utc_ns": 1797092551870779300
+   },
+   {
+    "plugin": "ProjectBroHesThere.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1826,
+    "same_read": true,
+    "utc_ns": 1797092551870779300
+   },
+   {
+    "plugin": "ProjectGapClose.dll",
+    "observed_ms": 1.2228,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0136,
+    "max_ms": 2.4054,
+    "same_read": false,
+    "utc_ns": 1797092551870779300
+   },
+   {
+    "plugin": "QuestJournalOverhaul.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.2092,
+    "same_read": true,
+    "utc_ns": 1797092551872002100
+   },
+   {
+    "plugin": "QuickItemTransfer.dll",
+    "observed_ms": 11.5952,
+    "cpu_ms": 0.0,
+    "min_ms": 10.542,
+    "max_ms": 12.8044,
+    "same_read": false,
+    "utc_ns": 1797092551872002100
+   },
+   {
+    "plugin": "QuickLootIE.dll",
+    "observed_ms": 9.4386,
+    "cpu_ms": 0.0,
+    "min_ms": 8.3864,
+    "max_ms": 10.4918,
+    "same_read": false,
+    "utc_ns": 1797092551883597300
+   },
+   {
+    "plugin": "race-compatibility-skse.dll",
+    "observed_ms": 1.0602,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0098,
+    "max_ms": 2.1124,
+    "same_read": false,
+    "utc_ns": 1797092551893035900
+   },
+   {
+    "plugin": "race-compatibility.dll",
+    "observed_ms": 1.1266,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0093,
+    "max_ms": 2.177,
+    "same_read": false,
+    "utc_ns": 1797092551894096100
+   },
+   {
+    "plugin": "RaceSwapper.dll",
+    "observed_ms": 273.9771,
+    "cpu_ms": 265.625,
+    "min_ms": 272.9958,
+    "max_ms": 275.0944,
+    "same_read": false,
+    "utc_ns": 1797092551895222700
+   },
+   {
+    "plugin": "ReadingIsBad.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.9813,
+    "same_read": true,
+    "utc_ns": 1797092552169199800
+   },
+   {
+    "plugin": "ReadItNow.dll",
+    "observed_ms": 1.0214,
+    "cpu_ms": 0.0,
+    "min_ms": 0.01,
+    "max_ms": 2.0027,
+    "same_read": false,
+    "utc_ns": 1797092552169199800
+   },
+   {
+    "plugin": "Recipes.dll",
+    "observed_ms": 13.6487,
+    "cpu_ms": 15.625,
+    "min_ms": 12.59,
+    "max_ms": 14.6601,
+    "same_read": false,
+    "utc_ns": 1797092552170221200
+   },
+   {
+    "plugin": "RememberLockpickAngle.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0587,
+    "same_read": true,
+    "utc_ns": 1797092552183869900
+   },
+   {
+    "plugin": "RemoveAllItemsFix.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0587,
+    "same_read": true,
+    "utc_ns": 1797092552183869900
+   },
+   {
+    "plugin": "RicochetFramework.dll",
+    "observed_ms": 1.1335,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0235,
+    "max_ms": 2.1922,
+    "same_read": false,
+    "utc_ns": 1797092552183869900
+   },
+   {
+    "plugin": "RoguesGallery.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.11,
+    "same_read": true,
+    "utc_ns": 1797092552185003400
+   },
+   {
+    "plugin": "samrim.dll",
+    "observed_ms": 16.7628,
+    "cpu_ms": 15.625,
+    "min_ms": 15.6914,
+    "max_ms": 17.8728,
+    "same_read": false,
+    "utc_ns": 1797092552185003400
+   },
+   {
+    "plugin": "SanguineSymphony.dll",
+    "observed_ms": 1.0516,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0096,
+    "max_ms": 2.123,
+    "same_read": false,
+    "utc_ns": 1797092552201766200
+   },
+   {
+    "plugin": "SavingOnHorse.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.042,
+    "same_read": true,
+    "utc_ns": 1797092552202817800
+   },
+   {
+    "plugin": "ScaleformTranslationPP.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.042,
+    "same_read": true,
+    "utc_ns": 1797092552202817800
+   },
+   {
+    "plugin": "SCAR.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.042,
+    "same_read": true,
+    "utc_ns": 1797092552202817800
+   },
+   {
+    "plugin": "ScrambledBugs.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.042,
+    "same_read": true,
+    "utc_ns": 1797092552202817800
+   },
+   {
+    "plugin": "ScriptLatencyFixNG.dll",
+    "observed_ms": 1.0619,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0083,
+    "max_ms": 2.1039,
+    "same_read": false,
+    "utc_ns": 1797092552202817800
+   },
+   {
+    "plugin": "SeamlessFastTravel.dll",
+    "observed_ms": 4.3688,
+    "cpu_ms": 0.0,
+    "min_ms": 3.2819,
+    "max_ms": 5.4224,
+    "same_read": false,
+    "utc_ns": 1797092552203879700
+   },
+   {
+    "plugin": "SexLabUtil.dll",
+    "observed_ms": 1331.637,
+    "cpu_ms": 0.0,
+    "min_ms": 1330.5174,
+    "max_ms": 1332.7239,
+    "same_read": false,
+    "utc_ns": 1797092552208248500
+   },
+   {
+    "plugin": "ShadowBoxing.dll",
+    "observed_ms": 290.1067,
+    "cpu_ms": 281.25,
+    "min_ms": 289.1238,
+    "max_ms": 291.2263,
+    "same_read": false,
+    "utc_ns": 1797092553539885500
+   },
+   {
+    "plugin": "ShowPlayerInMenus.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.9829,
+    "same_read": true,
+    "utc_ns": 1797092553829992200
+   },
+   {
+    "plugin": "ShowRaceMenu-NG.dll",
+    "observed_ms": 0.0349,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0178,
+    "same_read": false,
+    "utc_ns": 1797092553829992200
+   },
+   {
+    "plugin": "SimpleDiving.dll",
+    "observed_ms": 1.1579,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0023,
+    "max_ms": 1.2105,
+    "same_read": false,
+    "utc_ns": 1797092553830027100
+   },
+   {
+    "plugin": "SimpleDualSheath.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1556,
+    "same_read": true,
+    "utc_ns": 1797092553831185000
+   },
+   {
+    "plugin": "SimpleIME.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1556,
+    "same_read": true,
+    "utc_ns": 1797092553831185000
+   },
+   {
+    "plugin": "skee64.dll",
+    "observed_ms": 1170.9753,
+    "cpu_ms": 968.75,
+    "min_ms": 1169.9144,
+    "max_ms": 1172.1309,
+    "same_read": false,
+    "utc_ns": 1797092553831185000
+   },
+   {
+    "plugin": "SKEEcosaveLoadCrashFix.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0609,
+    "same_read": true,
+    "utc_ns": 1797092555002160300
+   },
+   {
+    "plugin": "SkeeHeadPartLookupFix.dll",
+    "observed_ms": 5.4133,
+    "cpu_ms": 15.625,
+    "min_ms": 4.3464,
+    "max_ms": 6.4742,
+    "same_read": false,
+    "utc_ns": 1797092555002160300
+   },
+   {
+    "plugin": "SkeletonAutoPatch.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0669,
+    "same_read": true,
+    "utc_ns": 1797092555007573600
+   },
+   {
+    "plugin": "skse-auto-heels.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0669,
+    "same_read": true,
+    "utc_ns": 1797092555007573600
+   },
+   {
+    "plugin": "SKSE_ISL.dll",
+    "observed_ms": 26.4958,
+    "cpu_ms": 0.0,
+    "min_ms": 25.4467,
+    "max_ms": 27.5627,
+    "same_read": false,
+    "utc_ns": 1797092555007573600
+   },
+   {
+    "plugin": "SkyParkourNG.dll",
+    "observed_ms": 1.0679,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0236,
+    "max_ms": 2.117,
+    "same_read": false,
+    "utc_ns": 1797092555034069400
+   },
+   {
+    "plugin": "SkyPatcher.dll",
+    "observed_ms": 1327.8535,
+    "cpu_ms": 1296.875,
+    "min_ms": 1326.8275,
+    "max_ms": 1328.8978,
+    "same_read": false,
+    "utc_ns": 1797092555035137300
+   },
+   {
+    "plugin": "SkyPrompt.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.026,
+    "same_read": true,
+    "utc_ns": 1797092556362990800
+   },
+   {
+    "plugin": "skyrim-freeze-fix.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.026,
+    "same_read": true,
+    "utc_ns": 1797092556362990800
+   },
+   {
+    "plugin": "SkyrimChildWalk.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.026,
+    "same_read": true,
+    "utc_ns": 1797092556362990800
+   },
+   {
+    "plugin": "SkyrimDiag.dll",
+    "observed_ms": 0.0339,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0599,
+    "same_read": false,
+    "utc_ns": 1797092556362990800
+   },
+   {
+    "plugin": "SkyrimLoadTrace.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.0658,
+    "same_read": true,
+    "utc_ns": 1797092556363024700
+   },
+   {
+    "plugin": "SkyrimPartySheet.dll",
+    "observed_ms": 4.1024,
+    "cpu_ms": 15.625,
+    "min_ms": 3.0577,
+    "max_ms": 4.1682,
+    "same_read": false,
+    "utc_ns": 1797092556363024700
+   },
+   {
+    "plugin": "SkyrimPoE.dll",
+    "observed_ms": 183.7668,
+    "cpu_ms": 140.625,
+    "min_ms": 182.773,
+    "max_ms": 184.8115,
+    "same_read": false,
+    "utc_ns": 1797092556367127100
+   },
+   {
+    "plugin": "SkyrimStartupForms.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.9938,
+    "same_read": true,
+    "utc_ns": 1797092556550893900
+   },
+   {
+    "plugin": "SkyrimStartupPixels.dll",
+    "observed_ms": 8.3457,
+    "cpu_ms": 15.625,
+    "min_ms": 7.3331,
+    "max_ms": 9.3395,
+    "same_read": false,
+    "utc_ns": 1797092556550893900
+   },
+   {
+    "plugin": "SkyrimStartupShaders.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0126,
+    "same_read": true,
+    "utc_ns": 1797092556559239600
+   },
+   {
+    "plugin": "SkyrimUncapper.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0126,
+    "same_read": true,
+    "utc_ns": 1797092556559239600
+   },
+   {
+    "plugin": "SkyrimUpscaler.dll",
+    "observed_ms": 1.2673,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0193,
+    "max_ms": 2.2799,
+    "same_read": false,
+    "utc_ns": 1797092556559239600
+   },
+   {
+    "plugin": "SmartNPCTargetSelector.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.248,
+    "same_read": true,
+    "utc_ns": 1797092556560506900
+   },
+   {
+    "plugin": "SmartTalk.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.248,
+    "same_read": true,
+    "utc_ns": 1797092556560506900
+   },
+   {
+    "plugin": "SmoothArrowTrails.dll",
+    "observed_ms": 1.113,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0103,
+    "max_ms": 2.361,
+    "same_read": false,
+    "utc_ns": 1797092556560506900
+   },
+   {
+    "plugin": "SmoothCam.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1027,
+    "same_read": true,
+    "utc_ns": 1797092556561619900
+   },
+   {
+    "plugin": "SoundRecordDistributor.dll",
+    "observed_ms": 356.394,
+    "cpu_ms": 343.75,
+    "min_ms": 355.3273,
+    "max_ms": 357.4967,
+    "same_read": false,
+    "utc_ns": 1797092556561619900
+   },
+   {
+    "plugin": "SpellAbsorptionRework.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0667,
+    "same_read": true,
+    "utc_ns": 1797092556918013900
+   },
+   {
+    "plugin": "SprintCancelsSneak.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0667,
+    "same_read": true,
+    "utc_ns": 1797092556918013900
+   },
+   {
+    "plugin": "SPSControls.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0667,
+    "same_read": true,
+    "utc_ns": 1797092556918013900
+   },
+   {
+    "plugin": "SSEDisplayTweaks.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0667,
+    "same_read": true,
+    "utc_ns": 1797092556918013900
+   },
+   {
+    "plugin": "StancesNG.dll",
+    "observed_ms": 0.9815,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0238,
+    "max_ms": 2.0482,
+    "same_read": false,
+    "utc_ns": 1797092556918013900
+   },
+   {
+    "plugin": "StatusIndicatorFramework.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.9577,
+    "same_read": true,
+    "utc_ns": 1797092556918995400
+   },
+   {
+    "plugin": "STB_NSLIC.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.9577,
+    "same_read": true,
+    "utc_ns": 1797092556918995400
+   },
+   {
+    "plugin": "StepUpOntoSKSE.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.9577,
+    "same_read": true,
+    "utc_ns": 1797092556918995400
+   },
+   {
+    "plugin": "StormLightning.dll",
+    "observed_ms": 1.0264,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0105,
+    "max_ms": 1.9841,
+    "same_read": false,
+    "utc_ns": 1797092556918995400
+   },
+   {
+    "plugin": "StreamlinedInteractions.dll",
+    "observed_ms": 1.3913,
+    "cpu_ms": 0.0,
+    "min_ms": 0.8135,
+    "max_ms": 2.4072,
+    "same_read": false,
+    "utc_ns": 1797092556920021800
+   },
+   {
+    "plugin": "StuckUnderwater.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.5778,
+    "same_read": true,
+    "utc_ns": 1797092556921413100
+   },
+   {
+    "plugin": "SurvivalControlPanel.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.5778,
+    "same_read": true,
+    "utc_ns": 1797092556921413100
+   },
+   {
+    "plugin": "SurvivalModeImproved.dll",
+    "observed_ms": 2.1219,
+    "cpu_ms": 0.0,
+    "min_ms": 1.0616,
+    "max_ms": 2.6997,
+    "same_read": false,
+    "utc_ns": 1797092556921413100
+   },
+   {
+    "plugin": "SwiftPotion-NG.dll",
+    "observed_ms": 1.076,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0103,
+    "max_ms": 2.1363,
+    "same_read": false,
+    "utc_ns": 1797092556923535000
+   },
+   {
+    "plugin": "tesfankeepup.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0657,
+    "same_read": true,
+    "utc_ns": 1797092556924611000
+   },
+   {
+    "plugin": "TextureDownscaler.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0657,
+    "same_read": true,
+    "utc_ns": 1797092556924611000
+   },
+   {
+    "plugin": "TheNewGentleman.dll",
+    "observed_ms": 44.4963,
+    "cpu_ms": 15.625,
+    "min_ms": 43.483,
+    "max_ms": 45.562,
+    "same_read": false,
+    "utc_ns": 1797092556924611000
+   },
+   {
+    "plugin": "TISC.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0133,
+    "same_read": true,
+    "utc_ns": 1797092556969107300
+   },
+   {
+    "plugin": "TK_Dodge_RE.dll",
+    "observed_ms": 1.0285,
+    "cpu_ms": 0.0,
+    "min_ms": 0.025,
+    "max_ms": 2.0418,
+    "same_read": false,
+    "utc_ns": 1797092556969107300
+   },
+   {
+    "plugin": "TrueDirectionalMovement.dll",
+    "observed_ms": 3.2921,
+    "cpu_ms": 0.0,
+    "min_ms": 2.1884,
+    "max_ms": 4.2956,
+    "same_read": false,
+    "utc_ns": 1797092556970135800
+   },
+   {
+    "plugin": "TrueHUD.dll",
+    "observed_ms": 4.276,
+    "cpu_ms": 15.625,
+    "min_ms": 3.2227,
+    "max_ms": 5.3797,
+    "same_read": false,
+    "utc_ns": 1797092556973427900
+   },
+   {
+    "plugin": "TulliusNovelist.dll",
+    "observed_ms": 13.928,
+    "cpu_ms": 15.625,
+    "min_ms": 12.7989,
+    "max_ms": 14.9813,
+    "same_read": false,
+    "utc_ns": 1797092556977703900
+   },
+   {
+    "plugin": "TulliusNovelistAutoTest.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.1291,
+    "same_read": true,
+    "utc_ns": 1797092556991631900
+   },
+   {
+    "plugin": "TulliusWidgets.dll",
+    "observed_ms": 2.1045,
+    "cpu_ms": 0.0,
+    "min_ms": 1.0412,
+    "max_ms": 3.2336,
+    "same_read": false,
+    "utc_ns": 1797092556991631900
+   },
+   {
+    "plugin": "TweenMenuOverhaul.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0633,
+    "same_read": true,
+    "utc_ns": 1797092556993736400
+   },
+   {
+    "plugin": "UAPNG.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0633,
+    "same_read": true,
+    "utc_ns": 1797092556993736400
+   },
+   {
+    "plugin": "UAPNGPotionSafety.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0633,
+    "same_read": true,
+    "utc_ns": 1797092556993736400
+   },
+   {
+    "plugin": "UND.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0633,
+    "same_read": true,
+    "utc_ns": 1797092556993736400
+   },
+   {
+    "plugin": "UnpoisonedBlocking.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0633,
+    "same_read": true,
+    "utc_ns": 1797092556993736400
+   },
+   {
+    "plugin": "UnsearchedCorpsesIndicator.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0633,
+    "same_read": true,
+    "utc_ns": 1797092556993736400
+   },
+   {
+    "plugin": "wheeler.dll",
+    "observed_ms": 1656.7883,
+    "cpu_ms": 1640.625,
+    "min_ms": 1655.7179,
+    "max_ms": 1657.8516,
+    "same_read": false,
+    "utc_ns": 1797092556993736400
+   },
+   {
+    "plugin": "WhichKey-NG.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0704,
+    "same_read": true,
+    "utc_ns": 1797092558650524700
+   },
+   {
+    "plugin": "ZladeAndBlunt.dll",
+    "observed_ms": 0.0,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 1.0704,
+    "same_read": true,
+    "utc_ns": 1797092558650524700
+   },
+   {
+    "plugin": "zzzz_TypeMode.dll",
+    "observed_ms": 1.1254,
+    "cpu_ms": 0.0,
+    "min_ms": 0.0237,
+    "max_ms": 2.1958,
+    "same_read": false,
+    "utc_ns": 1797092558650524700
+   }
+  ]
+ }
+}

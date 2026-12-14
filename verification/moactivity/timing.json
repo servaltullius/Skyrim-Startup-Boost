@@ -1,0 +1,108 @@
+{
+ "images": {
+  "modorganizer.exe": {
+   "bytes_in_image": 5046272,
+   "dll_sha256": "442b354a8f34754da0048654c44d27f51628feba54ce46c3187cf58d6c43e622",
+   "pdb_signature_verified": true
+  },
+  "uibase.dll": {
+   "bytes_in_image": 1089536,
+   "dll_sha256": "e2b468c7115dcb14a234a469551d8fdd68063d4901b132d7608c1c2a07867503",
+   "pdb_signature_verified": true
+  }
+ },
+ "image_span_match": true,
+ "trace_sha256_recorded": false,
+ "runs": {
+  "B6": {
+   "samples": 6056,
+   "busiest": 3444,
+   "exclusive_top": {
+    "ModInfoRegular::isEmpty": 643,
+    "ModInfoRegular::readMeta": 641,
+    "other": 443,
+    "boost::signals2::detail::slot_call_iterator_t<>::dereference": 263,
+    "MOBase::VersionInfo::parse": 247,
+    "ModInfoRegular::ModInfoRegular": 165,
+    "std::basic_ifstream<>::open": 150,
+    "spawn::spawn": 96,
+    "PluginContainer::initPlugin": 89,
+    "GameFeatures::CombinedModDataChecker::dataLooksValid": 77,
+    "PluginList::refresh": 65,
+    "OrganizerCore::fileMapping": 60,
+    "PluginList::priority": 59,
+    "UsvfsConnector::updateMapping": 44,
+    "PluginContainer::loadProxied": 41,
+    "std::basic_filebuf<>::xsgetn": 41
+   },
+   "empty": 643,
+   "via": {
+    "python_before_run": 448,
+    "python_mapping": 195
+   },
+   "bins_100ms": {
+    "python_before_run": {
+     "41": 63,
+     "42": 72,
+     "43": 73,
+     "44": 29,
+     "45": 42,
+     "46": 72,
+     "47": 58,
+     "48": 39
+    },
+    "python_mapping": {
+     "51": 39,
+     "52": 89,
+     "53": 67
+    }
+   }
+  },
+  "B7": {
+   "samples": 8300,
+   "busiest": 3809,
+   "exclusive_top": {
+    "ModInfoRegular::isEmpty": 726,
+    "ModInfoRegular::readMeta": 661,
+    "boost::signals2::detail::slot_call_iterator_t<>::dereference": 267,
+    "other": 252,
+    "MOBase::VersionInfo::parse": 240,
+    "PluginContainer::initPlugin": 168,
+    "ModInfoRegular::ModInfoRegular": 160,
+    "PluginContainer::loadProxied": 145,
+    "std::basic_ifstream<>::open": 145,
+    "MOApplication::MOApplication": 104,
+    "spawn::spawn": 81,
+    "GameFeatures::CombinedModDataChecker::dataLooksValid": 74,
+    "OrganizerCore::fileMapping": 71,
+    "PluginList::refresh": 66,
+    "PluginList::priority": 64,
+    "PluginContainer::loadQtPlugin": 55
+   },
+   "empty": 726,
+   "via": {
+    "python_before_run": 526,
+    "python_mapping": 200
+   },
+   "bins_100ms": {
+    "python_before_run": {
+     "40": 37,
+     "41": 66,
+     "42": 72,
+     "43": 73,
+     "44": 38,
+     "45": 37,
+     "46": 67,
+     "47": 66,
+     "48": 70
+    },
+    "python_mapping": {
+     "51": 2,
+     "52": 89,
+     "53": 95,
+     "54": 14
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1352 @@
+{
+ "pid": 26760,
+ "main": 38460,
+ "loader": 23064,
+ "operations": 917158,
+ "sampled": 14331,
+ "elapsed": 50.322013,
+ "final_aggregation_ms": 29.66,
+ "boundary_s": [
+  0.0,
+  1.705247,
+  12.556177,
+  48.317575,
+  50.322013
+ ],
+ "roles": {
+  "other": {
+   "phase_s": {
+    "2": 408.307877,
+    "1": 0.147617,
+    "0": 0.028448,
+    "3": 0.010646
+   },
+   "api_s": {
+    "WinAttributes": 207.898916,
+    "FindFirst": 83.714861,
+    "Create": 67.869439,
+    "Listing": 48.895891,
+    "LoadModule": 0.083117,
+    "Attributes": 0.014788,
+    "Open": 0.008834,
+    "FullPath": 0.003907,
+    "DirOpen": 0.003105,
+    "DirCreate": 0.001707,
+    "Info": 2.6e-05
+   },
+   "count": {
+    "Create": 73027,
+    "WinAttributes": 221460,
+    "LoadModule": 116,
+    "Open": 398,
+    "Attributes": 523,
+    "DirOpen": 39,
+    "DirCreate": 25,
+    "Listing": 135190,
+    "FindFirst": 55127,
+    "FullPath": 3649,
+    "Info": 3
+   },
+   "total_s": 408.49459,
+   "by_half_second": {
+    "0": {
+     "Create": 0.000165,
+     "LoadModule": 3.6e-05
+    },
+    "1": {
+     "Create": 0.009295,
+     "WinAttributes": 0.002941
+    },
+    "2": {
+     "Create": 0.016012
+    },
+    "6": {
+     "Create": 0.001039,
+     "WinAttributes": 0.000345
+    },
+    "13": {
+     "Create": 0.006352,
+     "LoadModule": 0.005542,
+     "Attributes": 0.000926,
+     "Open": 0.000351,
+     "WinAttributes": 7.3e-05
+    },
+    "14": {
+     "LoadModule": 0.013795,
+     "Attributes": 0.002248,
+     "Open": 0.001571,
+     "WinAttributes": 0.001175,
+     "Create": 0.001122,
+     "Listing": 0.000311,
+     "DirCreate": 0.000247,
+     "DirOpen": 0.000144,
+     "Info": 2.6e-05
+    },
+    "15": {
+     "LoadModule": 0.013698,
+     "Attributes": 0.001799,
+     "Open": 0.001011,
+     "WinAttributes": 0.000603,
+     "Create": 0.000469,
+     "DirCreate": 0.000225,
+     "Listing": 0.000139,
+     "DirOpen": 6.6e-05
+    },
+    "16": {
+     "Create": 0.00128,
+     "WinAttributes": 0.000248,
+     "FullPath": 2e-06
+    },
+    "17": {
+     "Create": 0.000116,
+     "Open": 0.000113
+    },
+    "18": {
+     "LoadModule": 0.003266
+    },
+    "19": {
+     "LoadModule": 0.002697,
+     "Attributes": 0.000669,
+     "Open": 0.000387
+    },
+    "25": {
+     "Create": 1.630231,
+     "Listing": 0.35203,
+     "FindFirst": 0.28163,
+     "WinAttributes": 0.224059,
+     "LoadModule": 0.014804,
+     "Attributes": 0.002977,
+     "Open": 0.001813,
+     "DirCreate": 0.000539,
+     "FullPath": 5e-06
+    },
+    "26": {
+     "FindFirst": 4.329593,
+     "Create": 1.146159,
+     "WinAttributes": 0.651737,
+     "Listing": 0.378728,
+     "LoadModule": 0.002317,
+     "Open": 0.00073,
+     "Attributes": 0.000658
+    },
+    "27": {
+     "FindFirst": 6.178057,
+     "WinAttributes": 1.482588,
+     "Listing": 0.388992,
+     "Create": 0.367161
+    },
+    "28": {
+     "FindFirst": 1.313545,
+     "WinAttributes": 0.69111,
+     "Listing": 0.293075,
+     "Create": 0.113806
+    },
+    "29": {
+     "FindFirst": 0.258949,
+     "Listing": 0.211051,
+     "Create": 0.158957,
+     "LoadModule": 0.000908,
+     "WinAttributes": 0.00075,
+     "DirCreate": 0.000407,
+     "Attributes": 0.000203,
+     "Open": 0.00013,
+     "DirOpen": 5.4e-05,
+     "FullPath": 1e-05
+    },
+    "30": {
+     "WinAttributes": 0.042178,
+     "FindFirst": 0.0307,
+     "Listing": 0.023826,
+     "Create": 0.012856,
+     "LoadModule": 0.005459,
+     "Attributes": 0.000917,
+     "Open": 0.000515,
+     "DirCreate": 0.000202,
+     "FullPath": 4.5e-05
+    },
+    "31": {
+     "Create": 0.043226,
+     "WinAttributes": 0.019726,
+     "LoadModule": 0.006025,
+     "Attributes": 0.001595,
+     "Open": 0.000772,
+     "FullPath": 6e-06
+    },
+    "32": {
+     "Create": 0.034651,
+     "WinAttributes": 0.015093
+    },
+    "33": {
+     "Create": 0.049843,
+     "WinAttributes": 0.016379
+    },
+    "34": {
+     "Create": 0.010434,
+     "WinAttributes": 0.004641,
+     "LoadModule": 0.000501,
+     "Attributes": 0.000107,
+     "Open": 5.4e-05
+    },
+    "35": {
+     "Create": 0.000442
+    },
+    "36": {
+     "Create": 0.002716
+    },
+    "37": {
+     "Create": 0.00678,
+     "WinAttributes": 0.000619
+    },
+    "38": {
+     "Create": 0.183255,
+     "WinAttributes": 7.6e-05
+    },
+    "39": {
+     "Create": 0.019633,
+     "WinAttributes": 0.000437
+    },
+    "40": {
+     "Create": 0.00694,
+     "WinAttributes": 0.000103
+    },
+    "41": {
+     "Create": 0.000759
+    },
+    "42": {
+     "Create": 0.001615
+    },
+    "43": {
+     "Create": 0.006442,
+     "WinAttributes": 0.00048
+    },
+    "44": {
+     "Create": 0.008188,
+     "WinAttributes": 0.000158
+    },
+    "45": {
+     "Create": 0.003482,
+     "WinAttributes": 0.000183
+    },
+    "46": {
+     "Create": 0.009418,
+     "WinAttributes": 0.000587
+    },
+    "47": {
+     "Create": 0.008763,
+     "WinAttributes": 0.000142
+    },
+    "48": {
+     "Create": 0.000382,
+     "WinAttributes": 0.00024
+    },
+    "49": {
+     "Create": 0.001721
+    },
+    "50": {
+     "Create": 0.000524
+    },
+    "51": {
+     "LoadModule": 0.002374,
+     "Create": 0.000921,
+     "Attributes": 0.000672,
+     "Open": 0.000345,
+     "WinAttributes": 7.3e-05
+    },
+    "52": {
+     "Create": 0.000273
+    },
+    "53": {
+     "Create": 0.000298
+    },
+    "54": {
+     "Create": 0.000281
+    },
+    "55": {
+     "Create": 0.000279
+    },
+    "56": {
+     "Create": 0.000266
+    },
+    "57": {
+     "LoadModule": 0.004862,
+     "Create": 0.004467,
+     "DirOpen": 0.002031,
+     "Listing": 0.001638,
+     "Attributes": 0.000291,
+     "WinAttributes": 0.000244,
+     "FindFirst": 0.000144,
+     "Open": 0.000142,
+     "DirCreate": 8.7e-05,
+     "FullPath": 1.1e-05
+    },
+    "58": {
+     "Create": 0.00029
+    },
+    "59": {
+     "Create": 0.000423
+    },
+    "60": {
+     "Create": 0.00317,
+     "Listing": 0.001603,
+     "FindFirst": 0.000859,
+     "LoadModule": 0.00061,
+     "Attributes": 0.000198,
+     "Open": 0.000104,
+     "WinAttributes": 9.7e-05
+    },
+    "61": {
+     "WinAttributes": 0.451018,
+     "Create": 0.378105,
+     "FullPath": 0.001921,
+     "FindFirst": 0.000216,
+     "Attributes": 0.0002,
+     "Open": 0.000191,
+     "Listing": 9.1e-05
+    },
+    "62": {
+     "WinAttributes": 0.451991,
+     "Create": 0.360977,
+     "FullPath": 0.001865
+    },
+    "63": {
+     "Create": 0.000634,
+     "FindFirst": 0.000129,
+     "Listing": 6.2e-05,
+     "FullPath": 1e-05
+    },
+    "64": {
+     "Create": 0.000508
+    },
+    "65": {
+     "Create": 0.000283
+    },
+    "66": {
+     "Create": 0.000276,
+     "DirOpen": 0.000115
+    },
+    "67": {
+     "WinAttributes": 8.90597,
+     "Create": 3.499838,
+     "FindFirst": 2.321874,
+     "Listing": 1.514231,
+     "FullPath": 1.1e-05
+    },
+    "68": {
+     "WinAttributes": 16.916104,
+     "Create": 5.501377,
+     "FindFirst": 5.123145,
+     "Listing": 3.390814
+    },
+    "69": {
+     "WinAttributes": 38.869367,
+     "FindFirst": 12.246658,
+     "Create": 11.829369,
+     "Listing": 8.087658
+    },
+    "70": {
+     "WinAttributes": 56.346639,
+     "FindFirst": 19.60396,
+     "Create": 17.37463,
+     "Listing": 13.033258
+    },
+    "71": {
+     "WinAttributes": 74.231771,
+     "FindFirst": 25.97482,
+     "Create": 21.728568,
+     "Listing": 15.33282
+    },
+    "72": {
+     "WinAttributes": 8.307721,
+     "FindFirst": 6.046266,
+     "Listing": 5.879941,
+     "Create": 2.598255
+    },
+    "73": {
+     "Create": 0.072119,
+     "FullPath": 1.1e-05
+    },
+    "74": {
+     "Create": 0.122781
+    },
+    "75": {
+     "Create": 0.117531
+    },
+    "76": {
+     "Create": 0.116961
+    },
+    "77": {
+     "Create": 0.121412
+    },
+    "78": {
+     "Create": 0.121602
+    },
+    "79": {
+     "Create": 0.024651
+    },
+    "80": {
+     "WinAttributes": 0.260694,
+     "Create": 0.001157,
+     "FindFirst": 0.000169,
+     "Listing": 7.8e-05,
+     "FullPath": 1e-05
+    },
+    "81": {
+     "Create": 0.000271
+    },
+    "82": {
+     "Create": 0.000308
+    },
+    "83": {
+     "LoadModule": 0.00115,
+     "Create": 0.000379,
+     "Attributes": 0.000368,
+     "Open": 0.000162
+    },
+    "84": {
+     "Create": 0.000289
+    },
+    "85": {
+     "Create": 0.000264
+    },
+    "86": {
+     "Create": 0.000298
+    },
+    "87": {
+     "Create": 0.000272
+    },
+    "88": {
+     "LoadModule": 0.000965,
+     "Create": 0.000696,
+     "Attributes": 0.000189,
+     "Open": 0.000119,
+     "WinAttributes": 0.000109
+    },
+    "89": {
+     "Create": 0.012709,
+     "Listing": 0.004059,
+     "FindFirst": 0.003769,
+     "WinAttributes": 0.000303
+    },
+    "90": {
+     "Create": 0.000311
+    },
+    "91": {
+     "Create": 0.002837,
+     "FindFirst": 0.000379,
+     "Listing": 0.000146,
+     "WinAttributes": 5.9e-05
+    },
+    "92": {
+     "Create": 0.000339
+    },
+    "93": {
+     "Create": 0.000323
+    },
+    "94": {
+     "Create": 0.000325
+    },
+    "95": {
+     "Create": 0.000283
+    },
+    "96": {
+     "Create": 0.000342,
+     "WinAttributes": 6.4e-05
+    },
+    "97": {
+     "LoadModule": 0.004109,
+     "Create": 0.002024,
+     "Listing": 0.001341,
+     "Attributes": 0.000771,
+     "DirOpen": 0.000695,
+     "Open": 0.000325,
+     "WinAttributes": 2.3e-05
+    },
+    "98": {
+     "Create": 0.000308
+    },
+    "99": {
+     "Create": 0.000327
+    },
+    "100": {
+     "Create": 0.0006
+    }
+   },
+   "sampled": {
+    "unknown": 6391.7663
+   },
+   "sites": {
+    "WinAttributes unknown 0": {
+     "n": 3424,
+     "sampled_ms": 3187.733
+    },
+    "FindFirst unknown 0": {
+     "n": 852,
+     "sampled_ms": 1381.9714
+    },
+    "Create unknown 0": {
+     "n": 1140,
+     "sampled_ms": 1046.0873
+    },
+    "Listing unknown 0": {
+     "n": 2167,
+     "sampled_ms": 774.0537
+    },
+    "LoadModule unknown 0": {
+     "n": 2,
+     "sampled_ms": 1.4152
+    },
+    "Attributes unknown 0": {
+     "n": 11,
+     "sampled_ms": 0.3109
+    },
+    "Open unknown 0": {
+     "n": 8,
+     "sampled_ms": 0.1425
+    },
+    "FullPath unknown 0": {
+     "n": 54,
+     "sampled_ms": 0.0523
+    }
+   }
+  },
+  "main": {
+   "phase_s": {
+    "1": 3.325015,
+    "0": 0.672246,
+    "2": 0.166823,
+    "3": 0.002344
+   },
+   "api_s": {
+    "Listing": 1.607689,
+    "DirOpen": 0.732091,
+    "Profile": 0.518374,
+    "LoadModule": 0.442775,
+    "WinAttributes": 0.343583,
+    "Create": 0.333302,
+    "FindFirst": 0.062088,
+    "Open": 0.061732,
+    "Attributes": 0.053956,
+    "DirCreate": 0.009541,
+    "FullPath": 0.000731,
+    "Info": 0.000566
+   },
+   "count": {
+    "DirOpen": 19782,
+    "Open": 2416,
+    "DirCreate": 116,
+    "Create": 6968,
+    "Info": 55,
+    "Attributes": 2336,
+    "Listing": 83885,
+    "WinAttributes": 49926,
+    "FindFirst": 107,
+    "FullPath": 427,
+    "LoadModule": 731,
+    "Profile": 13372
+   },
+   "total_s": 4.16643,
+   "by_half_second": {
+    "0": {
+     "LoadModule": 0.077176,
+     "Create": 0.016266,
+     "WinAttributes": 0.001602,
+     "DirCreate": 0.001368,
+     "FindFirst": 0.00101,
+     "Listing": 0.000326,
+     "Info": 0.000191,
+     "Attributes": 0.000108,
+     "DirOpen": 5.6e-05,
+     "Open": 4.2e-05,
+     "FullPath": 3e-06
+    },
+    "1": {
+     "Listing": 0.21212,
+     "Create": 0.041221,
+     "FindFirst": 0.024262,
+     "LoadModule": 0.021114,
+     "DirCreate": 0.001911,
+     "WinAttributes": 0.001724,
+     "Profile": 0.000154,
+     "Info": 9.7e-05,
+     "DirOpen": 2.2e-05,
+     "FullPath": 2e-06
+    },
+    "2": {
+     "Listing": 0.180192,
+     "FindFirst": 0.021727,
+     "Create": 0.013866,
+     "LoadModule": 0.00315,
+     "WinAttributes": 0.000286,
+     "FullPath": 2e-06
+    },
+    "3": {
+     "Listing": 0.036162,
+     "LoadModule": 0.014758,
+     "FindFirst": 0.00882,
+     "Profile": 0.003495,
+     "Create": 0.003137,
+     "WinAttributes": 0.000959,
+     "DirCreate": 0.000265,
+     "Open": 1.7e-05
+    },
+    "5": {
+     "Profile": 0.178626,
+     "WinAttributes": 0.000814,
+     "Create": 0.000287
+    },
+    "6": {
+     "Profile": 0.336099,
+     "WinAttributes": 0.023977,
+     "Create": 0.006433
+    },
+    "7": {
+     "WinAttributes": 0.153345,
+     "Create": 0.074886,
+     "Listing": 0.020251,
+     "DirOpen": 0.008301
+    },
+    "8": {
+     "Listing": 0.233019,
+     "DirOpen": 0.164849,
+     "WinAttributes": 3.1e-05
+    },
+    "9": {
+     "Listing": 0.195104,
+     "DirOpen": 0.182053
+    },
+    "10": {
+     "Listing": 0.264959,
+     "DirOpen": 0.13207
+    },
+    "11": {
+     "Listing": 0.251834,
+     "DirOpen": 0.153693,
+     "WinAttributes": 4.8e-05
+    },
+    "12": {
+     "Listing": 0.19361,
+     "DirOpen": 0.072869,
+     "LoadModule": 0.027674,
+     "Attributes": 0.002982,
+     "Open": 0.00136,
+     "WinAttributes": 0.001256,
+     "Create": 0.001139
+    },
+    "13": {
+     "LoadModule": 0.038056,
+     "Attributes": 0.005804,
+     "Create": 0.005719,
+     "WinAttributes": 0.002959,
+     "Open": 0.002782,
+     "Listing": 0.000761,
+     "DirCreate": 0.000237,
+     "DirOpen": 0.000195,
+     "FullPath": 1.1e-05
+    },
+    "14": {
+     "LoadModule": 0.074849,
+     "Open": 0.013844,
+     "Attributes": 0.012134,
+     "Create": 0.010564,
+     "DirOpen": 0.003844,
+     "DirCreate": 0.002418,
+     "WinAttributes": 0.002243,
+     "Listing": 0.001465,
+     "FindFirst": 0.000163,
+     "FullPath": 1e-05
+    },
+    "15": {
+     "LoadModule": 0.074498,
+     "Open": 0.014439,
+     "Attributes": 0.010053,
+     "WinAttributes": 0.00646,
+     "DirOpen": 0.004617,
+     "Create": 0.003953,
+     "Listing": 0.00237,
+     "DirCreate": 0.001008,
+     "Info": 0.000156,
+     "FullPath": 1e-06
+    },
+    "16": {
+     "LoadModule": 0.047435,
+     "Open": 0.022341,
+     "Attributes": 0.010113,
+     "DirOpen": 0.008291,
+     "WinAttributes": 0.006909,
+     "Create": 0.004953,
+     "Listing": 0.003513,
+     "DirCreate": 0.001019,
+     "Info": 0.000122,
+     "FullPath": 2e-06
+    },
+    "17": {
+     "LoadModule": 0.034411,
+     "Attributes": 0.006252,
+     "Open": 0.004051,
+     "WinAttributes": 0.001643,
+     "Create": 0.001525,
+     "DirCreate": 0.000374,
+     "Listing": 0.00029,
+     "DirOpen": 0.000135
+    },
+    "18": {
+     "LoadModule": 0.014266,
+     "Attributes": 0.002768,
+     "Open": 0.001398,
+     "Create": 0.000608,
+     "WinAttributes": 0.000161
+    },
+    "19": {
+     "Create": 0.042916,
+     "LoadModule": 0.003907,
+     "Listing": 0.002348,
+     "FindFirst": 0.001903,
+     "Attributes": 0.000942,
+     "WinAttributes": 0.000528,
+     "Open": 0.000478,
+     "FullPath": 4.5e-05
+    },
+    "20": {
+     "Create": 0.013743,
+     "FindFirst": 0.001802,
+     "WinAttributes": 0.000646,
+     "Listing": 0.000373,
+     "FullPath": 0.000102
+    },
+    "21": {
+     "Create": 0.013873,
+     "WinAttributes": 0.000247,
+     "FullPath": 7.6e-05
+    },
+    "22": {
+     "Create": 0.014113,
+     "LoadModule": 0.002357,
+     "WinAttributes": 0.000322,
+     "Attributes": 0.000289,
+     "Open": 0.000138,
+     "FullPath": 0.000111
+    },
+    "23": {
+     "Create": 0.027352,
+     "WinAttributes": 0.000687,
+     "FullPath": 0.000232
+    },
+    "24": {
+     "Create": 0.015227,
+     "LoadModule": 0.001906,
+     "Attributes": 0.001175,
+     "DirOpen": 0.000938,
+     "WinAttributes": 0.000689,
+     "Listing": 0.000595,
+     "Open": 0.000239,
+     "FullPath": 0.00013,
+     "DirCreate": 0.000105
+    },
+    "25": {
+     "Create": 0.004188,
+     "WinAttributes": 0.001532,
+     "LoadModule": 0.001447,
+     "FindFirst": 0.000865,
+     "DirCreate": 0.000748,
+     "Listing": 0.000631,
+     "Attributes": 0.000471,
+     "Open": 0.000183,
+     "DirOpen": 0.000122,
+     "FullPath": 3e-06
+    },
+    "26": {
+     "WinAttributes": 0.006887,
+     "LoadModule": 0.001651,
+     "Create": 0.000887,
+     "Attributes": 0.000384,
+     "Open": 0.000166
+    },
+    "27": {
+     "Create": 0.000211
+    },
+    "28": {
+     "WinAttributes": 0.004913,
+     "Create": 0.00274
+    },
+    "29": {
+     "WinAttributes": 0.122689,
+     "Create": 0.012673,
+     "Listing": 0.007033,
+     "LoadModule": 0.003622,
+     "FindFirst": 0.001536,
+     "Attributes": 0.000385,
+     "Open": 0.000205,
+     "FullPath": 1e-06
+    },
+    "100": {
+     "Create": 0.000823,
+     "Listing": 0.000731,
+     "LoadModule": 0.000497,
+     "Attributes": 9.5e-05,
+     "DirCreate": 8.8e-05,
+     "Open": 4.7e-05,
+     "DirOpen": 3.7e-05,
+     "WinAttributes": 2.4e-05
+    }
+   },
+   "sampled": {
+    "unknown": 72.244
+   },
+   "sites": {
+    "Listing unknown 0": {
+     "n": 1314,
+     "sampled_ms": 22.1839
+    },
+    "LoadModule unknown 0": {
+     "n": 6,
+     "sampled_ms": 16.8571
+    },
+    "DirOpen unknown 0": {
+     "n": 310,
+     "sampled_ms": 11.0178
+    },
+    "Profile unknown 0": {
+     "n": 211,
+     "sampled_ms": 8.2041
+    },
+    "Create unknown 0": {
+     "n": 144,
+     "sampled_ms": 6.7294
+    },
+    "WinAttributes unknown 0": {
+     "n": 741,
+     "sampled_ms": 5.3716
+    },
+    "Open unknown 0": {
+     "n": 38,
+     "sampled_ms": 0.9325
+    },
+    "Attributes unknown 0": {
+     "n": 37,
+     "sampled_ms": 0.8767
+    },
+    "FindFirst unknown 0": {
+     "n": 1,
+     "sampled_ms": 0.0537
+    },
+    "Info unknown 0": {
+     "n": 1,
+     "sampled_ms": 0.0112
+    },
+    "FullPath unknown 0": {
+     "n": 5,
+     "sampled_ms": 0.006
+    }
+   }
+  },
+  "load": {
+   "phase_s": {
+    "2": 4.121339,
+    "3": 0.318367
+   },
+   "api_s": {
+    "Listing": 1.450448,
+    "Create": 1.317171,
+    "WinAttributes": 1.282833,
+    "FindFirst": 0.298611,
+    "DirOpen": 0.043599,
+    "LoadModule": 0.021107,
+    "Attributes": 0.00809,
+    "Open": 0.007382,
+    "DirCreate": 0.005681,
+    "Profile": 0.004678,
+    "FullPath": 0.000107
+   },
+   "count": {
+    "DirOpen": 1649,
+    "Create": 34646,
+    "Listing": 8947,
+    "WinAttributes": 199979,
+    "FindFirst": 1466,
+    "DirCreate": 31,
+    "Open": 153,
+    "Attributes": 363,
+    "FullPath": 111,
+    "LoadModule": 49,
+    "Profile": 86
+   },
+   "total_s": 4.43971,
+   "by_half_second": {
+    "30": {
+     "Listing": 0.01429,
+     "DirOpen": 0.000211,
+     "Create": 0.000167,
+     "WinAttributes": 9e-06
+    },
+    "31": {
+     "Create": 0.163325,
+     "Listing": 0.050658,
+     "WinAttributes": 0.01118
+    },
+    "32": {
+     "Create": 0.256833,
+     "Listing": 0.062535,
+     "WinAttributes": 0.015821
+    },
+    "33": {
+     "Create": 0.202055,
+     "Listing": 0.169963,
+     "WinAttributes": 0.007514,
+     "DirOpen": 6.2e-05
+    },
+    "34": {
+     "Create": 0.104022,
+     "Listing": 0.045277,
+     "DirOpen": 0.032373,
+     "WinAttributes": 0.001588
+    },
+    "35": {
+     "Listing": 0.013343,
+     "DirOpen": 0.009466,
+     "Create": 0.000423
+    },
+    "36": {
+     "Create": 0.002428,
+     "WinAttributes": 0.000147
+    },
+    "37": {
+     "Create": 0.016992,
+     "WinAttributes": 0.005577
+    },
+    "38": {
+     "WinAttributes": 0.001311,
+     "Create": 0.000593
+    },
+    "39": {
+     "WinAttributes": 0.010515,
+     "Create": 0.000691
+    },
+    "40": {
+     "WinAttributes": 0.016382,
+     "Create": 9.3e-05
+    },
+    "41": {
+     "WinAttributes": 0.009749
+    },
+    "42": {
+     "WinAttributes": 0.012927,
+     "Create": 0.000309
+    },
+    "43": {
+     "WinAttributes": 0.011105,
+     "Create": 0.000608
+    },
+    "44": {
+     "WinAttributes": 0.010619,
+     "Create": 0.000858
+    },
+    "45": {
+     "WinAttributes": 0.003886,
+     "Create": 0.000159
+    },
+    "46": {
+     "WinAttributes": 0.013069,
+     "Create": 0.000575
+    },
+    "47": {
+     "WinAttributes": 0.01404,
+     "Create": 0.000258
+    },
+    "48": {
+     "WinAttributes": 0.011804
+    },
+    "49": {
+     "WinAttributes": 0.002418,
+     "Create": 0.000156
+    },
+    "50": {
+     "WinAttributes": 6.8e-05
+    },
+    "51": {
+     "Listing": 0.106828,
+     "FindFirst": 0.014818,
+     "Create": 0.01265
+    },
+    "52": {
+     "Create": 0.000459
+    },
+    "53": {
+     "WinAttributes": 0.002385,
+     "Create": 0.000961
+    },
+    "54": {
+     "Create": 0.000971,
+     "WinAttributes": 7.2e-05
+    },
+    "55": {
+     "Create": 0.002267,
+     "WinAttributes": 7.2e-05
+    },
+    "56": {
+     "Create": 0.131848,
+     "Listing": 0.116538,
+     "DirCreate": 0.004608,
+     "DirOpen": 0.000131,
+     "WinAttributes": 1.8e-05
+    },
+    "57": {
+     "Create": 0.109417,
+     "Listing": 0.037883,
+     "FindFirst": 0.00579,
+     "Open": 0.003599,
+     "LoadModule": 0.002047,
+     "WinAttributes": 0.000731,
+     "DirCreate": 0.00064,
+     "Attributes": 0.000561,
+     "DirOpen": 6.6e-05,
+     "FullPath": 4e-06
+    },
+    "58": {
+     "Listing": 0.039496,
+     "WinAttributes": 0.013331,
+     "FindFirst": 0.002328,
+     "Create": 0.002265,
+     "FullPath": 3e-06
+    },
+    "59": {
+     "Listing": 0.102554,
+     "FindFirst": 0.010869,
+     "WinAttributes": 0.010449,
+     "Create": 0.005291
+    },
+    "60": {
+     "WinAttributes": 0.157973,
+     "Listing": 0.098352,
+     "FindFirst": 0.011566,
+     "Create": 0.006287,
+     "LoadModule": 0.001646,
+     "Attributes": 0.000395,
+     "Open": 0.000186
+    },
+    "61": {
+     "FindFirst": 0.11939,
+     "Listing": 0.076724,
+     "WinAttributes": 0.021982,
+     "Create": 0.002024,
+     "LoadModule": 0.000608,
+     "Attributes": 0.000246,
+     "Open": 9e-05,
+     "FullPath": 1e-06
+    },
+    "63": {
+     "WinAttributes": 0.054743,
+     "Create": 0.01071,
+     "LoadModule": 0.002918,
+     "Listing": 0.00128,
+     "FindFirst": 0.001269,
+     "Profile": 0.000189,
+     "Attributes": 9.4e-05,
+     "Open": 5.8e-05
+    },
+    "64": {
+     "WinAttributes": 0.121974,
+     "Create": 0.013642,
+     "LoadModule": 0.005506,
+     "FindFirst": 0.002157,
+     "Listing": 0.001989,
+     "Attributes": 0.00155,
+     "Open": 0.000777,
+     "Profile": 0.000672,
+     "FullPath": 4.4e-05
+    },
+    "65": {
+     "Create": 0.000176,
+     "WinAttributes": 4.9e-05,
+     "FullPath": 2e-06
+    },
+    "66": {
+     "Listing": 0.050447,
+     "FindFirst": 0.012984,
+     "Create": 0.002063,
+     "WinAttributes": 0.00014
+    },
+    "67": {
+     "Listing": 0.122635,
+     "WinAttributes": 0.109291,
+     "FindFirst": 0.070416,
+     "Create": 0.011068,
+     "LoadModule": 0.000742,
+     "Attributes": 0.000194,
+     "Open": 0.000117,
+     "FullPath": 1e-06
+    },
+    "72": {
+     "Create": 0.007018,
+     "WinAttributes": 0.005666
+    },
+    "73": {
+     "WinAttributes": 0.004341,
+     "Create": 0.001254
+    },
+    "74": {
+     "Create": 0.00154,
+     "DirCreate": 0.000245,
+     "WinAttributes": 0.000156
+    },
+    "79": {
+     "WinAttributes": 0.078095
+    },
+    "80": {
+     "FindFirst": 0.012472,
+     "Create": 0.004664,
+     "Open": 0.001456,
+     "Listing": 0.001033,
+     "DirOpen": 0.000994,
+     "WinAttributes": 6.1e-05
+    },
+    "81": {
+     "Listing": 0.106786,
+     "Create": 0.017041,
+     "WinAttributes": 0.004772
+    },
+    "82": {
+     "Create": 0.000235,
+     "WinAttributes": 2.6e-05
+    },
+    "83": {
+     "WinAttributes": 4.3e-05
+    },
+    "85": {
+     "Listing": 0.114457,
+     "FindFirst": 0.011365,
+     "Create": 0.007652,
+     "WinAttributes": 0.000127
+    },
+    "86": {
+     "Create": 0.004121,
+     "FindFirst": 0.000707,
+     "Listing": 0.000385,
+     "WinAttributes": 0.000195
+    },
+    "87": {
+     "Create": 0.002001
+    },
+    "88": {
+     "WinAttributes": 0.034234,
+     "Create": 0.001505,
+     "Listing": 0.001346,
+     "FindFirst": 0.00101,
+     "LoadModule": 0.000498,
+     "DirCreate": 0.000188,
+     "Attributes": 0.000118,
+     "Open": 5.8e-05
+    },
+    "89": {
+     "WinAttributes": 0.009136,
+     "Create": 0.003023,
+     "LoadModule": 0.000876,
+     "FindFirst": 0.000594,
+     "Profile": 0.000287,
+     "Attributes": 0.000255,
+     "Listing": 0.00018,
+     "Open": 0.000143
+    },
+    "91": {
+     "Create": 0.000252,
+     "Profile": 0.000117
+    },
+    "92": {
+     "WinAttributes": 0.297734,
+     "Create": 0.005516,
+     "LoadModule": 0.001615,
+     "Attributes": 0.000485,
+     "Listing": 0.0003,
+     "DirOpen": 0.000295,
+     "Open": 0.00022
+    },
+    "93": {
+     "WinAttributes": 0.193081,
+     "Create": 0.006688,
+     "Listing": 0.000868,
+     "FindFirst": 0.000538
+    },
+    "94": {
+     "Create": 0.003887,
+     "FindFirst": 0.00123,
+     "Listing": 0.000714,
+     "Profile": 0.000545,
+     "FullPath": 1e-05
+    },
+    "95": {
+     "FindFirst": 0.001014,
+     "LoadModule": 0.000964,
+     "Profile": 0.000896,
+     "Create": 0.000659,
+     "Listing": 0.000461,
+     "Attributes": 0.000266,
+     "Open": 0.000128,
+     "FullPath": 1.3e-05
+    },
+    "96": {
+     "Listing": 0.10799,
+     "FindFirst": 0.013973,
+     "Create": 0.004333,
+     "LoadModule": 0.002161,
+     "Profile": 0.001973,
+     "Attributes": 0.000783,
+     "Open": 0.000304,
+     "WinAttributes": 0.00023,
+     "FullPath": 3e-05
+    },
+    "97": {
+     "Create": 0.047429,
+     "FindFirst": 0.004005,
+     "Attributes": 0.003144,
+     "Listing": 0.002627,
+     "WinAttributes": 0.001947,
+     "LoadModule": 0.001526,
+     "Open": 0.000245
+    },
+    "98": {
+     "Create": 0.055594,
+     "Listing": 0.001133
+    },
+    "99": {
+     "Create": 0.050675,
+     "Listing": 0.000923
+    },
+    "100": {
+     "Create": 0.029436,
+     "Listing": 0.000455,
+     "FindFirst": 0.000116,
+     "WinAttributes": 4.8e-05
+    }
+   },
+   "sampled": {
+    "unknown": 63.6458
+   },
+   "sites": {
+    "Create unknown 0": {
+     "n": 550,
+     "sampled_ms": 21.0051
+    },
+    "WinAttributes unknown 0": {
+     "n": 3124,
+     "sampled_ms": 20.222
+    },
+    "Listing unknown 0": {
+     "n": 155,
+     "sampled_ms": 20.0504
+    },
+    "FindFirst unknown 0": {
+     "n": 23,
+     "sampled_ms": 2.1315
+    },
+    "Attributes unknown 0": {
+     "n": 6,
+     "sampled_ms": 0.1306
+    },
+    "Open unknown 0": {
+     "n": 4,
+     "sampled_ms": 0.0691
+    },
+    "DirCreate unknown 0": {
+     "n": 1,
+     "sampled_ms": 0.0356
+    },
+    "FullPath unknown 0": {
+     "n": 1,
+     "sampled_ms": 0.0009
+    },
+    "Profile unknown 0": {
+     "n": 1,
+     "sampled_ms": 0.0006
+    }
+   }
+  }
+ },
+ "busy_by_slot": {
+  "0": 1,
+  "1": 1,
+  "2": 1,
+  "6": 2,
+  "13": 5,
+  "14": 5,
+  "15": 2,
+  "16": 1,
+  "17": 1,
+  "18": 1,
+  "19": 1,
+  "25": 23,
+  "26": 36,
+  "27": 20,
+  "28": 19,
+  "29": 6,
+  "30": 8,
+  "31": 4,
+  "32": 2,
+  "33": 2,
+  "34": 3,
+  "35": 2,
+  "36": 5,
+  "37": 2,
+  "38": 16,
+  "39": 2,
+  "40": 2,
+  "41": 2,
+  "42": 2,
+  "43": 2,
+  "44": 2,
+  "45": 2,
+  "46": 2,
+  "47": 2,
+  "48": 2,
+  "49": 2,
+  "50": 2,
+  "51": 3,
+  "52": 1,
+  "53": 1,
+  "54": 1,
+  "55": 1,
+  "56": 1,
+  "57": 7,
+  "58": 1,
+  "59": 1,
+  "60": 3,
+  "61": 18,
+  "62": 16,
+  "63": 2,
+  "64": 1,
+  "65": 1,
+  "66": 2,
+  "67": 113,
+  "68": 278,
+  "69": 184,
+  "70": 239,
+  "71": 306,
+  "72": 275,
+  "73": 3,
+  "74": 2,
+  "75": 2,
+  "76": 2,
+  "77": 2,
+  "78": 2,
+  "79": 2,
+  "80": 3,
+  "81": 1,
+  "82": 1,
+  "83": 3,
+  "84": 1,
+  "85": 1,
+  "86": 1,
+  "87": 1,
+  "88": 3,
+  "89": 32,
+  "90": 1,
+  "91": 2,
+  "92": 1,
+  "93": 1,
+  "94": 1,
+  "95": 1,
+  "96": 1,
+  "97": 7,
+  "98": 1,
+  "99": 1,
+  "100": 2
+ }
+}

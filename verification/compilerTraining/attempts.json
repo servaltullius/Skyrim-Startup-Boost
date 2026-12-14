@@ -1,0 +1,83 @@
+[
+  {
+    "id": "recordCompilerTrial",
+    "mo": 22872,
+    "game": {
+      "pid": 42196,
+      "started": "2026-12-13T11:59:09.2865726+09:00"
+    },
+    "training": {
+      "FasterSaveAndStartupLoading.dll": "FEABD8A44ECFC2D651D782FB9E43AA0EA1310403CE4946D9801ED8AF2705520B",
+      "PGLite.dll": "AB413904E40534B5DE1F0BEFC9BCAA50D8F1F35D3056CBDA9C927078145AC66E",
+      "po3_KeywordItemDistributor.dll": "C48BCB71F1AFD0AADDDEFBC0B4657756BBEA7FCCFA52BF7C052AFE2632F094E4",
+      "OpenAnimationReplacer.dll": "B0157FE62CC9A4CD551D3E81804707724F6A7EEE335FFEDB530CAD748EB68A2D",
+      "Modex.dll": "084002A51A8380AFD22C22F40450A62A253645ED190593B5E40B5C6E99C35A6C"
+    },
+    "helper": "DC73C271C61815CC0BB79B79954A234327EC4CF7331D63F9416A5F4097174970",
+    "recovery": {
+      "test_files_absent": 59,
+      "controls_verified": 23,
+      "rootbuilder": true,
+      "running": 0,
+      "lease_released": true,
+      "checked": "2026-12-13T12:02:13.0637003+09:00"
+    },
+    "mo2_counter": 1,
+    "screens": {
+      "files": 288,
+      "bytes": 4328518727,
+      "sha256": "d848e3ac90d7426d2cad8a493849c73ccf3878b782956b34c8736ec4e25c8f2f"
+    },
+    "accepted": false,
+    "result": "PG1032",
+    "menu": "2026-12-13T12:00:34.606000+09:00"
+  },
+  {
+    "id": "menuCompilerTrial",
+    "mo": 39792,
+    "game": {
+      "pid": 44432,
+      "started": "2026-12-13T12:06:44.3783685+09:00"
+    },
+    "training": {
+      "FasterSaveAndStartupLoading.dll": "F424413CEA4B4A8E15B0C35F5EBC90C9FD0D90972DD37D3DF626F34E0F7BCCB7",
+      "PGLite.dll": "7B9B7FE87D4F1FB5D08ACB1CEA95580E9EB75E16E424CA09A18C790C17B97BF4",
+      "po3_KeywordItemDistributor.dll": "1FB405882F98092712FE29F75C7AC8D1CEB9D64761E9A45139A953B6BB52DCF5",
+      "OpenAnimationReplacer.dll": "1A7417ABE0E75F10B8790464F25C4479283BEA61C3A258B83E2ED1CEA7B01300",
+      "Modex.dll": "9FA6E21D7B52B8518C6DD4CF5812226207741A7A6088BB2EE27EB5F440069618"
+    },
+    "helper": "D4D79ADB5766FD870623FBCE7E808D09E8E5C5D831D57F1B2EA2A4CC4E839E04",
+    "recovery": {
+      "test_files_absent": 59,
+      "controls_verified": 23,
+      "rootbuilder": true,
+      "running": 0,
+      "lease_released": true,
+      "checked": "2026-12-13T12:18:44.9072883+09:00"
+    },
+    "mo2_counter": 1,
+    "screens": {
+      "files": 288,
+      "bytes": 4328518727,
+      "sha256": "d848e3ac90d7426d2cad8a493849c73ccf3878b782956b34c8736ec4e25c8f2f"
+    },
+    "accepted": false,
+    "result": "stopped",
+    "status": {
+      "purpose": "PGO EXACT heavy training only",
+      "pid": 44432,
+      "mo": 39792,
+      "start": "2026-12-13T12:06:44.3783685+09:00",
+      "lastHealthFrame": 21934,
+      "menu": "Loading Menu",
+      "controls": [
+        "qqq requested",
+        "CloseMainWindow true, still active after 15 seconds"
+      ],
+      "time": "2026-12-13T12:15:54.6496054+09:00"
+    },
+    "reason": "high CPU with EXACT",
+    "exit": -1,
+    "log_count": 32
+  }
+]

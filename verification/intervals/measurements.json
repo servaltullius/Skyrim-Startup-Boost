@@ -1,0 +1,1373 @@
+{
+ "86-B6": {
+  "threshold_ms": 50.0,
+  "selected": 36311,
+  "other": 86991,
+  "gaps": [
+   {
+    "begin_s": 6.270347,
+    "ms": 1144.907,
+    "stage": "init",
+    "observed": null,
+    "before": "VFS",
+    "after": "VFS",
+    "other": 2042,
+    "threads": 4,
+    "groups": {
+     "VFS": 1866,
+     "ntdll.dll": 95,
+     "skyrimdiag.dll": 63,
+     "vcruntime140.dll": 6,
+     "kernelbase.dll": 6,
+     "ucrtbase.dll": 4
+    }
+   },
+   {
+    "begin_s": 41.741616,
+    "ms": 1136.716,
+    "stage": "callbacks",
+    "observed": "SexLabUtil.dll",
+    "before": "skse64_1_6_1170.dll",
+    "after": "sexlabutil.dll",
+    "other": 4727,
+    "threads": 54,
+    "groups": {
+     "sexlabutil.dll": 3352,
+     "ssedisplaytweaks.dll": 1004,
+     "skyrimdiag.dll": 63,
+     "graphics": 51,
+     "ntdll.dll": 49,
+     "fastersaveandstartuploading.dll": 44
+    }
+   },
+   {
+    "begin_s": 31.104231,
+    "ms": 805.14,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "VFS",
+    "after": "fastersaveandstartuploading.dll",
+    "other": 1672,
+    "threads": 27,
+    "groups": {
+     "fastercelllookup.dll": 670,
+     "VFS": 553,
+     "ssedisplaytweaks.dll": 198,
+     "pdperfplugin.dll": 50,
+     "skyrimdiag.dll": 42,
+     "graphics": 29
+    }
+   },
+   {
+    "begin_s": 39.33984,
+    "ms": 676.336,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "po3_keyworditemdistributor.dll",
+    "after": "VFS",
+    "other": 2552,
+    "threads": 25,
+    "groups": {
+     "po3_keyworditemdistributor.dll": 1343,
+     "ssedisplaytweaks.dll": 603,
+     "skyrimse.exe": 389,
+     "skyrimdiag.dll": 57,
+     "ntdll.dll": 24,
+     "win32u.dll": 22
+    }
+   },
+   {
+    "begin_s": 37.241155,
+    "ms": 557.433,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "pglite.dll",
+    "after": "playernamerandomizer.dll",
+    "other": 1710,
+    "threads": 12,
+    "groups": {
+     "VFS": 487,
+     "ssedisplaytweaks.dll": 486,
+     "skyrimse.exe": 420,
+     "pglite.dll": 152,
+     "skyrimdiag.dll": 63,
+     "graphics": 32
+    }
+   },
+   {
+    "begin_s": 33.78522,
+    "ms": 223.425,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "openanimationreplacer.dll",
+    "after": "openanimationreplacer.dll",
+    "other": 257,
+    "threads": 126,
+    "groups": {
+     "VFS": 80,
+     "ntdll.dll": 54,
+     "ssedisplaytweaks.dll": 32,
+     "graphics": 14,
+     "openanimationreplacer.dll": 9,
+     "win32u.dll": 7
+    }
+   },
+   {
+    "begin_s": 13.058478,
+    "ms": 159.97,
+    "stage": "setup",
+    "observed": null,
+    "before": "skse64_1_6_1170.dll",
+    "after": "shadowscenenodecrashfix.dll",
+    "other": 634,
+    "threads": 18,
+    "groups": {
+     "VFS": 199,
+     "modex.dll": 135,
+     "pglite.dll": 125,
+     "fastersaveandstartuploading.dll": 115,
+     "ntdll.dll": 16,
+     "win32u.dll": 11
+    }
+   },
+   {
+    "begin_s": 5.681632,
+    "ms": 154.998,
+    "stage": "init",
+    "observed": null,
+    "before": "vcruntime140.dll",
+    "after": "ntdll.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 0.117013,
+    "ms": 143.841,
+    "stage": "init",
+    "observed": null,
+    "before": "ntdll.dll",
+    "after": "steamclient64.dll",
+    "other": 2,
+    "threads": 2,
+    "groups": {
+     "ntdll.dll": 2
+    }
+   },
+   {
+    "begin_s": 0.270541,
+    "ms": 103.5,
+    "stage": "init",
+    "observed": null,
+    "before": "VFS",
+    "after": "steamclient64.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 7.765357,
+    "ms": 100.034,
+    "stage": "init",
+    "observed": null,
+    "before": "fastersaveandstartuploading.dll",
+    "after": "skyrimse.exe",
+    "other": 344,
+    "threads": 15,
+    "groups": {
+     "VFS": 248,
+     "skyrimse.exe": 75,
+     "ntdll.dll": 12,
+     "enginefixes.dll": 3,
+     "fastersaveandstartuploading.dll": 2,
+     "shadowscenenodecrashfix.dll": 1
+    }
+   },
+   {
+    "begin_s": 34.084369,
+    "ms": 92.325,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "openanimationreplacer.dll",
+    "after": "openanimationreplacer.dll",
+    "other": 788,
+    "threads": 171,
+    "groups": {
+     "openanimationreplacer.dll": 428,
+     "VFS": 253,
+     "ntdll.dll": 44,
+     "ssedisplaytweaks.dll": 30,
+     "graphics": 6,
+     "d3d12core.dll": 2
+    }
+   },
+   {
+    "begin_s": 0.428831,
+    "ms": 91.983,
+    "stage": "init",
+    "observed": null,
+    "before": "ntdll.dll",
+    "after": "ucrtbase.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 0.856614,
+    "ms": 79.121,
+    "stage": "init",
+    "observed": null,
+    "before": "kernel32.dll",
+    "after": "kernel32.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 20.879701,
+    "ms": 66.777,
+    "stage": "loader",
+    "observed": null,
+    "before": "skyrimse.exe",
+    "after": "skyrimse.exe",
+    "other": 132,
+    "threads": 4,
+    "groups": {
+     "ssedisplaytweaks.dll": 60,
+     "skyrimse.exe": 52,
+     "fastersaveandstartuploading.dll": 7,
+     "VFS": 5,
+     "graphics": 4,
+     "win32u.dll": 3
+    }
+   },
+   {
+    "begin_s": 12.924481,
+    "ms": 61.258,
+    "stage": "init",
+    "observed": null,
+    "before": "devobj.dll",
+    "after": "hid.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 4.400972,
+    "ms": 54.096,
+    "stage": "init",
+    "observed": null,
+    "before": "kernel32.dll",
+    "after": "kernel32.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 0.376402,
+    "ms": 52.429,
+    "stage": "init",
+    "observed": null,
+    "before": "tier0_s64.dll",
+    "after": "ntdll.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 4.111531,
+    "ms": 52.268,
+    "stage": "init",
+    "observed": null,
+    "before": "kernel32.dll",
+    "after": "kernel32.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   }
+  ]
+ },
+ "86-B7": {
+  "threshold_ms": 50.0,
+  "selected": 35969,
+  "other": 85507,
+  "gaps": [
+   {
+    "begin_s": 40.762316,
+    "ms": 1184.692,
+    "stage": "callbacks",
+    "observed": "SexLabUtil.dll",
+    "before": "enginefixes.dll",
+    "after": "sexlabutil.dll",
+    "other": 4648,
+    "threads": 52,
+    "groups": {
+     "sexlabutil.dll": 3318,
+     "ssedisplaytweaks.dll": 936,
+     "skyrimdiag.dll": 59,
+     "ntdll.dll": 50,
+     "fastersaveandstartuploading.dll": 49,
+     "graphics": 42
+    }
+   },
+   {
+    "begin_s": 6.181314,
+    "ms": 1085.598,
+    "stage": "init",
+    "observed": null,
+    "before": "tier0_s64.dll",
+    "after": "VFS",
+    "other": 1760,
+    "threads": 5,
+    "groups": {
+     "VFS": 1585,
+     "ntdll.dll": 81,
+     "skyrimdiag.dll": 61,
+     "ucrtbase.dll": 10,
+     "vcruntime140.dll": 8,
+     "kernelbase.dll": 7
+    }
+   },
+   {
+    "begin_s": 30.716208,
+    "ms": 830.035,
+    "stage": "callbacks",
+    "observed": "FasterCellLookup.dll",
+    "before": "fastercelllookup.dll",
+    "after": "fastersaveandstartuploading.dll",
+    "other": 1735,
+    "threads": 27,
+    "groups": {
+     "fastercelllookup.dll": 678,
+     "VFS": 580,
+     "ssedisplaytweaks.dll": 238,
+     "pdperfplugin.dll": 49,
+     "skyrimdiag.dll": 48,
+     "graphics": 27
+    }
+   },
+   {
+    "begin_s": 38.356617,
+    "ms": 665.138,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "po3_keyworditemdistributor.dll",
+    "after": "po3_keyworditemdistributor.dll",
+    "other": 2435,
+    "threads": 29,
+    "groups": {
+     "po3_keyworditemdistributor.dll": 1281,
+     "ssedisplaytweaks.dll": 576,
+     "skyrimse.exe": 364,
+     "skyrimdiag.dll": 64,
+     "graphics": 43,
+     "ntdll.dll": 18
+    }
+   },
+   {
+    "begin_s": 36.588109,
+    "ms": 455.693,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "pglite.dll",
+    "after": "playernamerandomizer.dll",
+    "other": 1402,
+    "threads": 11,
+    "groups": {
+     "VFS": 409,
+     "ssedisplaytweaks.dll": 407,
+     "skyrimse.exe": 344,
+     "pglite.dll": 119,
+     "skyrimdiag.dll": 63,
+     "graphics": 22
+    }
+   },
+   {
+    "begin_s": 12.867426,
+    "ms": 163.306,
+    "stage": "setup",
+    "observed": null,
+    "before": "skse64_1_6_1170.dll",
+    "after": "skyrimse.exe",
+    "other": 676,
+    "threads": 21,
+    "groups": {
+     "VFS": 207,
+     "modex.dll": 142,
+     "fastersaveandstartuploading.dll": 129,
+     "pglite.dll": 126,
+     "ntdll.dll": 14,
+     "mmdevapi.dll": 12
+    }
+   },
+   {
+    "begin_s": 5.496305,
+    "ms": 154.547,
+    "stage": "init",
+    "observed": null,
+    "before": "sexlabutil.dll",
+    "after": "ntdll.dll",
+    "other": 63,
+    "threads": 1,
+    "groups": {
+     "bcryptprimitives.dll": 60,
+     "ntdll.dll": 2,
+     "VFS": 1
+    }
+   },
+   {
+    "begin_s": 0.366746,
+    "ms": 137.859,
+    "stage": "init",
+    "observed": null,
+    "before": "steamclient64.dll",
+    "after": "ntdll.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 0.122484,
+    "ms": 130.098,
+    "stage": "init",
+    "observed": null,
+    "before": "ntdll.dll",
+    "after": "ntdll.dll",
+    "other": 4,
+    "threads": 4,
+    "groups": {
+     "VFS": 2,
+     "kernelbase.dll": 1,
+     "ntdll.dll": 1
+    }
+   },
+   {
+    "begin_s": 33.560478,
+    "ms": 126.54,
+    "stage": "callbacks",
+    "observed": "OpenAnimationReplacer.dll",
+    "before": "skyrimse.exe",
+    "after": "openanimationreplacer.dll",
+    "other": 1012,
+    "threads": 254,
+    "groups": {
+     "openanimationreplacer.dll": 499,
+     "VFS": 381,
+     "ntdll.dll": 53,
+     "ssedisplaytweaks.dll": 21,
+     "graphics": 9,
+     "win32u.dll": 5
+    }
+   },
+   {
+    "begin_s": 33.306638,
+    "ms": 112.992,
+    "stage": "callbacks",
+    "observed": "OpenAnimationReplacer.dll",
+    "before": "openanimationreplacer.dll",
+    "after": "openanimationreplacer.dll",
+    "other": 202,
+    "threads": 114,
+    "groups": {
+     "VFS": 75,
+     "ntdll.dll": 52,
+     "openanimationreplacer.dll": 19,
+     "ssedisplaytweaks.dll": 14,
+     "graphics": 5,
+     "tier0_s64.dll": 4
+    }
+   },
+   {
+    "begin_s": 0.742884,
+    "ms": 105.677,
+    "stage": "init",
+    "observed": null,
+    "before": "kernel32.dll",
+    "after": "kernel32.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 4.021918,
+    "ms": 105.495,
+    "stage": "init",
+    "observed": null,
+    "before": "kernel32.dll",
+    "after": "kernel32.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 0.263634,
+    "ms": 100.109,
+    "stage": "init",
+    "observed": null,
+    "before": "tier0_s64.dll",
+    "after": "steamclient64.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 7.650839,
+    "ms": 80.191,
+    "stage": "init",
+    "observed": null,
+    "before": "fastersaveandstartuploading.dll",
+    "after": "skyrimse.exe",
+    "other": 288,
+    "threads": 15,
+    "groups": {
+     "VFS": 194,
+     "skyrimse.exe": 67,
+     "ntdll.dll": 16,
+     "fastersaveandstartuploading.dll": 4,
+     "enginefixes.dll": 2,
+     "crashfixcompendium.dll": 1
+    }
+   },
+   {
+    "begin_s": 4.127413,
+    "ms": 73.106,
+    "stage": "init",
+    "observed": null,
+    "before": "kernel32.dll",
+    "after": "kernel32.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 12.729273,
+    "ms": 62.918,
+    "stage": "init",
+    "observed": null,
+    "before": "hid.dll",
+    "after": "cfgmgr32.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 0.859565,
+    "ms": 54.84,
+    "stage": "init",
+    "observed": null,
+    "before": "kernel32.dll",
+    "after": "vcruntime140.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 20.724117,
+    "ms": 52.167,
+    "stage": "loader",
+    "observed": null,
+    "before": "skyrimse.exe",
+    "after": "skyrimse.exe",
+    "other": 99,
+    "threads": 3,
+    "groups": {
+     "ssedisplaytweaks.dll": 46,
+     "skyrimse.exe": 42,
+     "fastersaveandstartuploading.dll": 6,
+     "graphics": 2,
+     "enginefixes.dll": 1,
+     "nvcuda64.dll": 1
+    }
+   }
+  ]
+ },
+ "90-B6": {
+  "threshold_ms": 50.0,
+  "selected": 34466,
+  "other": 84049,
+  "gaps": [
+   {
+    "begin_s": 38.872463,
+    "ms": 1192.049,
+    "stage": "callbacks",
+    "observed": "SexLabUtil.dll",
+    "before": "skyrimse.exe",
+    "after": "sexlabutil.dll",
+    "other": 4888,
+    "threads": 53,
+    "groups": {
+     "sexlabutil.dll": 3525,
+     "ssedisplaytweaks.dll": 926,
+     "skyrimdiag.dll": 125,
+     "ntdll.dll": 52,
+     "graphics": 52,
+     "fastersaveandstartuploading.dll": 40
+    }
+   },
+   {
+    "begin_s": 28.749753,
+    "ms": 819.229,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "fastercelllookup.dll",
+    "after": "fastersaveandstartuploading.dll",
+    "other": 1704,
+    "threads": 29,
+    "groups": {
+     "fastercelllookup.dll": 675,
+     "VFS": 567,
+     "ssedisplaytweaks.dll": 219,
+     "skyrimdiag.dll": 49,
+     "pdperfplugin.dll": 40,
+     "graphics": 30
+    }
+   },
+   {
+    "begin_s": 36.358209,
+    "ms": 722.016,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "po3_keyworditemdistributor.dll",
+    "after": "po3_keyworditemdistributor.dll",
+    "other": 2599,
+    "threads": 29,
+    "groups": {
+     "po3_keyworditemdistributor.dll": 1346,
+     "ssedisplaytweaks.dll": 668,
+     "skyrimse.exe": 347,
+     "skyrimdiag.dll": 65,
+     "graphics": 45,
+     "ntdll.dll": 28
+    }
+   },
+   {
+    "begin_s": 5.721475,
+    "ms": 704.628,
+    "stage": "init",
+    "observed": null,
+    "before": "ntdll.dll",
+    "after": "VFS",
+    "other": 240,
+    "threads": 5,
+    "groups": {
+     "VFS": 126,
+     "ntdll.dll": 91,
+     "kernel32.dll": 8,
+     "vcruntime140.dll": 7,
+     "ucrtbase.dll": 5,
+     "kernelbase.dll": 2
+    }
+   },
+   {
+    "begin_s": 34.555922,
+    "ms": 305.225,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "pglite.dll",
+    "after": "VFS",
+    "other": 949,
+    "threads": 12,
+    "groups": {
+     "ssedisplaytweaks.dll": 258,
+     "skyrimse.exe": 240,
+     "VFS": 224,
+     "pglite.dll": 108,
+     "skyrimdiag.dll": 65,
+     "graphics": 12
+    }
+   },
+   {
+    "begin_s": 5.419222,
+    "ms": 302.253,
+    "stage": "init",
+    "observed": null,
+    "before": "tier0_s64.dll",
+    "after": "ntdll.dll",
+    "other": 158,
+    "threads": 2,
+    "groups": {
+     "VFS": 82,
+     "ntdll.dll": 59,
+     "kernel32.dll": 8,
+     "kernelbase.dll": 4,
+     "vcruntime140.dll": 3,
+     "ucrtbase.dll": 2
+    }
+   },
+   {
+    "begin_s": 11.307723,
+    "ms": 165.536,
+    "stage": "setup",
+    "observed": null,
+    "before": "VFS",
+    "after": "skyrimse.exe",
+    "other": 638,
+    "threads": 17,
+    "groups": {
+     "VFS": 199,
+     "pglite.dll": 136,
+     "modex.dll": 133,
+     "fastersaveandstartuploading.dll": 107,
+     "win32u.dll": 10,
+     "mmdevapi.dll": 10
+    }
+   },
+   {
+    "begin_s": 0.119751,
+    "ms": 146.302,
+    "stage": "init",
+    "observed": null,
+    "before": "skyrimse.exe",
+    "after": "ntdll.dll",
+    "other": 8,
+    "threads": 3,
+    "groups": {
+     "ntdll.dll": 3,
+     "kernelbase.dll": 2,
+     "VFS": 1,
+     "kernel32.dll": 1,
+     "x3daudio1_7.dll": 1
+    }
+   },
+   {
+    "begin_s": 0.369211,
+    "ms": 133.972,
+    "stage": "init",
+    "observed": null,
+    "before": "steamclient64.dll",
+    "after": "ntdll.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 31.541323,
+    "ms": 103.865,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "openanimationreplacer.dll",
+    "after": "openanimationreplacer.dll",
+    "other": 880,
+    "threads": 211,
+    "groups": {
+     "openanimationreplacer.dll": 459,
+     "VFS": 294,
+     "ntdll.dll": 41,
+     "ssedisplaytweaks.dll": 16,
+     "skyrimse.exe": 8,
+     "graphics": 7
+    }
+   },
+   {
+    "begin_s": 31.343282,
+    "ms": 97.016,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "openanimationreplacer.dll",
+    "after": "openanimationreplacer.dll",
+    "other": 235,
+    "threads": 99,
+    "groups": {
+     "ntdll.dll": 65,
+     "skyrimdiag.dll": 53,
+     "VFS": 48,
+     "graphics": 12,
+     "ssedisplaytweaks.dll": 10,
+     "openanimationreplacer.dll": 10
+    }
+   },
+   {
+    "begin_s": 0.276446,
+    "ms": 89.756,
+    "stage": "init",
+    "observed": null,
+    "before": "ntdll.dll",
+    "after": "ucrtbase.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 6.673138,
+    "ms": 86.254,
+    "stage": "init",
+    "observed": null,
+    "before": "fastersaveandstartuploading.dll",
+    "after": "VFS",
+    "other": 294,
+    "threads": 13,
+    "groups": {
+     "VFS": 196,
+     "skyrimse.exe": 59,
+     "skyrimdiag.dll": 19,
+     "ntdll.dll": 7,
+     "fastersaveandstartuploading.dll": 4,
+     "vcruntime140.dll": 2
+    }
+   },
+   {
+    "begin_s": 31.475378,
+    "ms": 64.936,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "openanimationreplacer.dll",
+    "after": "openanimationreplacer.dll",
+    "other": 414,
+    "threads": 88,
+    "groups": {
+     "VFS": 166,
+     "openanimationreplacer.dll": 163,
+     "ntdll.dll": 30,
+     "ssedisplaytweaks.dll": 16,
+     "skyrimse.exe": 4,
+     "sksemenuframework.dll": 2
+    }
+   },
+   {
+    "begin_s": 11.18593,
+    "ms": 62.661,
+    "stage": "init",
+    "observed": null,
+    "before": "cfgmgr32.dll",
+    "after": "setupapi.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 0.060182,
+    "ms": 52.559,
+    "stage": "init",
+    "observed": null,
+    "before": "ntdll.dll",
+    "after": "skyrimse.exe",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 0.793692,
+    "ms": 51.34,
+    "stage": "init",
+    "observed": null,
+    "before": "kernel32.dll",
+    "after": "kernel32.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   }
+  ]
+ },
+ "97-B6": {
+  "threshold_ms": 50.0,
+  "selected": 34714,
+  "other": 85076,
+  "gaps": [
+   {
+    "begin_s": 39.580378,
+    "ms": 1141.946,
+    "stage": "callbacks",
+    "observed": "SexLabUtil.dll",
+    "before": "seamlessfasttravel.dll",
+    "after": "sexlabutil.dll",
+    "other": 4666,
+    "threads": 51,
+    "groups": {
+     "sexlabutil.dll": 3309,
+     "ssedisplaytweaks.dll": 995,
+     "fastersaveandstartuploading.dll": 65,
+     "skyrimdiag.dll": 60,
+     "ntdll.dll": 55,
+     "graphics": 45
+    }
+   },
+   {
+    "begin_s": 29.348278,
+    "ms": 810.955,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "VFS",
+    "after": "fastersaveandstartuploading.dll",
+    "other": 1703,
+    "threads": 30,
+    "groups": {
+     "fastercelllookup.dll": 667,
+     "VFS": 603,
+     "ssedisplaytweaks.dll": 243,
+     "graphics": 31,
+     "pdperfplugin.dll": 30,
+     "win32u.dll": 29
+    }
+   },
+   {
+    "begin_s": 5.72277,
+    "ms": 640.925,
+    "stage": "init",
+    "observed": null,
+    "before": "gameoverlayrenderer64.dll",
+    "after": "tier0_s64.dll",
+    "other": 287,
+    "threads": 4,
+    "groups": {
+     "VFS": 136,
+     "ntdll.dll": 117,
+     "ucrtbase.dll": 12,
+     "kernel32.dll": 11,
+     "vcruntime140.dll": 8,
+     "kernelbase.dll": 1
+    }
+   },
+   {
+    "begin_s": 37.275181,
+    "ms": 600.567,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "po3_keyworditemdistributor.dll",
+    "after": "VFS",
+    "other": 2254,
+    "threads": 29,
+    "groups": {
+     "po3_keyworditemdistributor.dll": 1153,
+     "ssedisplaytweaks.dll": 549,
+     "skyrimse.exe": 369,
+     "skyrimdiag.dll": 44,
+     "ntdll.dll": 25,
+     "graphics": 25
+    }
+   },
+   {
+    "begin_s": 6.363695,
+    "ms": 403.362,
+    "stage": "init",
+    "observed": null,
+    "before": "tier0_s64.dll",
+    "after": "VFS",
+    "other": 380,
+    "threads": 3,
+    "groups": {
+     "VFS": 311,
+     "ntdll.dll": 55,
+     "ucrtbase.dll": 7,
+     "kernel32.dll": 3,
+     "kernelbase.dll": 2,
+     "vcruntime140.dll": 2
+    }
+   },
+   {
+    "begin_s": 35.536917,
+    "ms": 355.853,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "pglite.dll",
+    "after": "skse64_1_6_1170.dll",
+    "other": 1110,
+    "threads": 12,
+    "groups": {
+     "skyrimse.exe": 305,
+     "ssedisplaytweaks.dll": 302,
+     "VFS": 239,
+     "pglite.dll": 133,
+     "skyrimdiag.dll": 71,
+     "graphics": 18
+    }
+   },
+   {
+    "begin_s": 12.285461,
+    "ms": 169.344,
+    "stage": "setup",
+    "observed": null,
+    "before": "VFS",
+    "after": "skyrimse.exe",
+    "other": 714,
+    "threads": 23,
+    "groups": {
+     "VFS": 201,
+     "modex.dll": 144,
+     "pglite.dll": 126,
+     "fastersaveandstartuploading.dll": 123,
+     "skyrimdiag.dll": 38,
+     "ntdll.dll": 19
+    }
+   },
+   {
+    "begin_s": 0.116769,
+    "ms": 141.923,
+    "stage": "init",
+    "observed": null,
+    "before": "skyrimse.exe",
+    "after": "ntdll.dll",
+    "other": 6,
+    "threads": 5,
+    "groups": {
+     "VFS": 3,
+     "ntdll.dll": 3
+    }
+   },
+   {
+    "begin_s": 0.369911,
+    "ms": 139.622,
+    "stage": "init",
+    "observed": null,
+    "before": "steamclient64.dll",
+    "after": "ntdll.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 32.148741,
+    "ms": 113.21,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "openanimationreplacer.dll",
+    "after": "openanimationreplacer.dll",
+    "other": 971,
+    "threads": 233,
+    "groups": {
+     "openanimationreplacer.dll": 534,
+     "VFS": 316,
+     "ntdll.dll": 43,
+     "ssedisplaytweaks.dll": 27,
+     "skyrimse.exe": 7,
+     "graphics": 5
+    }
+   },
+   {
+    "begin_s": 7.147974,
+    "ms": 110.672,
+    "stage": "init",
+    "observed": null,
+    "before": "fastersaveandstartuploading.dll",
+    "after": "VFS",
+    "other": 348,
+    "threads": 17,
+    "groups": {
+     "VFS": 241,
+     "skyrimse.exe": 76,
+     "ntdll.dll": 15,
+     "fastersaveandstartuploading.dll": 5,
+     "tier0_s64.dll": 3,
+     "enginefixes.dll": 3
+    }
+   },
+   {
+    "begin_s": 31.94961,
+    "ms": 109.948,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "openanimationreplacer.dll",
+    "after": "openanimationreplacer.dll",
+    "other": 201,
+    "threads": 120,
+    "groups": {
+     "ntdll.dll": 73,
+     "VFS": 57,
+     "ssedisplaytweaks.dll": 13,
+     "openanimationreplacer.dll": 7,
+     "graphics": 5,
+     "pdperfplugin.dll": 4
+    }
+   },
+   {
+    "begin_s": 5.188186,
+    "ms": 106.994,
+    "stage": "init",
+    "observed": null,
+    "before": "VFS",
+    "after": "kernelbase.dll",
+    "other": 84,
+    "threads": 1,
+    "groups": {
+     "bcryptprimitives.dll": 83,
+     "magicutil.dll": 1
+    }
+   },
+   {
+    "begin_s": 0.268008,
+    "ms": 100.912,
+    "stage": "init",
+    "observed": null,
+    "before": "tier0_s64.dll",
+    "after": "steamclient64.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 12.150825,
+    "ms": 62.105,
+    "stage": "init",
+    "observed": null,
+    "before": "VFS",
+    "after": "VFS",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   }
+  ]
+ },
+ "97-B7": {
+  "threshold_ms": 50.0,
+  "selected": 34185,
+  "other": 84088,
+  "gaps": [
+   {
+    "begin_s": 38.677786,
+    "ms": 1190.798,
+    "stage": "callbacks",
+    "observed": "SexLabUtil.dll",
+    "before": "skyrimse.exe",
+    "after": "VFS",
+    "other": 4885,
+    "threads": 52,
+    "groups": {
+     "sexlabutil.dll": 3412,
+     "ssedisplaytweaks.dll": 1054,
+     "skyrimdiag.dll": 95,
+     "graphics": 65,
+     "ntdll.dll": 45,
+     "fastersaveandstartuploading.dll": 42
+    }
+   },
+   {
+    "begin_s": 5.556125,
+    "ms": 1048.267,
+    "stage": "init",
+    "observed": null,
+    "before": "ntdll.dll",
+    "after": "skyrimloadtrace.dll",
+    "other": 410,
+    "threads": 5,
+    "groups": {
+     "VFS": 201,
+     "ntdll.dll": 172,
+     "kernel32.dll": 15,
+     "vcruntime140.dll": 10,
+     "ucrtbase.dll": 7,
+     "kernelbase.dll": 3
+    }
+   },
+   {
+    "begin_s": 29.305916,
+    "ms": 625.685,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "VFS",
+    "after": "fastersaveandstartuploading.dll",
+    "other": 307,
+    "threads": 12,
+    "groups": {
+     "ssedisplaytweaks.dll": 217,
+     "graphics": 25,
+     "cfgmgr32.dll": 12,
+     "skyrimdiag.dll": 10,
+     "win32u.dll": 7,
+     "skyrimupscaler.dll": 4
+    }
+   },
+   {
+    "begin_s": 36.352991,
+    "ms": 599.829,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "po3_keyworditemdistributor.dll",
+    "after": "po3_keyworditemdistributor.dll",
+    "other": 2256,
+    "threads": 29,
+    "groups": {
+     "po3_keyworditemdistributor.dll": 1172,
+     "ssedisplaytweaks.dll": 553,
+     "skyrimse.exe": 359,
+     "skyrimdiag.dll": 61,
+     "ntdll.dll": 23,
+     "graphics": 23
+    }
+   },
+   {
+    "begin_s": 34.775499,
+    "ms": 303.976,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "pglite.dll",
+    "after": "VFS",
+    "other": 888,
+    "threads": 9,
+    "groups": {
+     "ssedisplaytweaks.dll": 266,
+     "skyrimse.exe": 244,
+     "VFS": 197,
+     "pglite.dll": 123,
+     "graphics": 16,
+     "cfgmgr32.dll": 6
+    }
+   },
+   {
+    "begin_s": 29.110924,
+    "ms": 194.992,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "VFS",
+    "after": "VFS",
+    "other": 1463,
+    "threads": 21,
+    "groups": {
+     "fastercelllookup.dll": 685,
+     "VFS": 585,
+     "skyrimdiag.dll": 43,
+     "ssedisplaytweaks.dll": 38,
+     "pdperfplugin.dll": 30,
+     "ntdll.dll": 18
+    }
+   },
+   {
+    "begin_s": 12.121856,
+    "ms": 172.213,
+    "stage": "setup",
+    "observed": null,
+    "before": "spscontrols.dll",
+    "after": "enginefixes.dll",
+    "other": 766,
+    "threads": 20,
+    "groups": {
+     "VFS": 223,
+     "modex.dll": 140,
+     "pglite.dll": 129,
+     "fastersaveandstartuploading.dll": 128,
+     "skyrimdiag.dll": 70,
+     "ntdll.dll": 14
+    }
+   },
+   {
+    "begin_s": 31.812677,
+    "ms": 136.055,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "openanimationreplacer.dll",
+    "after": "openanimationreplacer.dll",
+    "other": 1094,
+    "threads": 236,
+    "groups": {
+     "openanimationreplacer.dll": 583,
+     "VFS": 373,
+     "ntdll.dll": 54,
+     "ssedisplaytweaks.dll": 31,
+     "graphics": 6,
+     "cfgmgr32.dll": 5
+    }
+   },
+   {
+    "begin_s": 0.348516,
+    "ms": 135.042,
+    "stage": "init",
+    "observed": null,
+    "before": "steamclient64.dll",
+    "after": "VFS",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 0.111829,
+    "ms": 132.49,
+    "stage": "init",
+    "observed": null,
+    "before": "skyrimse.exe",
+    "after": "ntdll.dll",
+    "other": 5,
+    "threads": 2,
+    "groups": {
+     "VFS": 3,
+     "kernelbase.dll": 1,
+     "windows.storage.dll": 1
+    }
+   },
+   {
+    "begin_s": 31.627616,
+    "ms": 108.207,
+    "stage": "callbacks",
+    "observed": "same_read",
+    "before": "openanimationreplacer.dll",
+    "after": "openanimationreplacer.dll",
+    "other": 198,
+    "threads": 119,
+    "groups": {
+     "ntdll.dll": 69,
+     "VFS": 57,
+     "openanimationreplacer.dll": 16,
+     "ssedisplaytweaks.dll": 10,
+     "graphics": 6,
+     "win32u.dll": 2
+    }
+   },
+   {
+    "begin_s": 6.995158,
+    "ms": 97.964,
+    "stage": "init",
+    "observed": null,
+    "before": "skyrimse.exe",
+    "after": "skyrimse.exe",
+    "other": 338,
+    "threads": 18,
+    "groups": {
+     "VFS": 220,
+     "skyrimse.exe": 83,
+     "ntdll.dll": 19,
+     "enginefixes.dll": 7,
+     "moreinformativeconsole.dll": 1,
+     "po3_animobjectswapper.dll": 1
+    }
+   },
+   {
+    "begin_s": 0.253191,
+    "ms": 93.322,
+    "stage": "init",
+    "observed": null,
+    "before": "tier0_s64.dll",
+    "after": "steamclient64.dll",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 0.486561,
+    "ms": 67.077,
+    "stage": "init",
+    "observed": null,
+    "before": "ntdll.dll",
+    "after": "VFS",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   },
+   {
+    "begin_s": 19.798708,
+    "ms": 66.442,
+    "stage": "loader",
+    "observed": null,
+    "before": "skyrimse.exe",
+    "after": "skyrimse.exe",
+    "other": 133,
+    "threads": 5,
+    "groups": {
+     "ssedisplaytweaks.dll": 61,
+     "skyrimse.exe": 47,
+     "fastersaveandstartuploading.dll": 11,
+     "VFS": 7,
+     "win32u.dll": 2,
+     "skyrimupscaler.dll": 1
+    }
+   },
+   {
+    "begin_s": 11.987795,
+    "ms": 63.548,
+    "stage": "init",
+    "observed": null,
+    "before": "gameoverlayrenderer64.dll",
+    "after": "VFS",
+    "other": 0,
+    "threads": 0,
+    "groups": {}
+   }
+  ]
+ }
+}

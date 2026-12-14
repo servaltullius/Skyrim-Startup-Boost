@@ -1,0 +1,77 @@
+#include "PCH.h"
+#include "../startup/combo/OptionalStorage.h"
+#include <cstdio>
+#include <future>
+
+namespace {
+using startup::bridge::acceptable;
+using startup::bridge::block;
+using Address = std::uintptr_t;
+constexpr std::uint32_t sites[] = {16,128,700};
+constexpr Address base=0x200000000ull;
+constexpr Address reach=0x7fffffffull;
+static_assert(acceptable(base,sites,base+4096,0,block));
+static_assert(!acceptable(base,sites,base+4096,1,block));
+static_assert(!acceptable(base,sites,base+4096,0,block-1));
+static_assert(!acceptable(base,sites,0,0,block));
+static_assert(!acceptable(0,sites,base+4096,0,block));
+static_assert(!acceptable(base,{},base+4096,0,block));
+static_assert(!acceptable(~Address{0}-4,sites,~Address{0}-1024,0,block));
+static_assert(!acceptable(base,sites,~Address{0}-12,0,block));
+static_assert(acceptable(base,sites,base+16+5+reach-(block-1),0,block));
+static_assert(!acceptable(base,sites,base+16+5+reach-(block-2),0,block));
+static_assert(acceptable(base,sites,base+700+5-reach,0,block));
+static_assert(!acceptable(base,sites,base+700+4-reach,0,block));
+constexpr Address one[]={base+712};
+constexpr Address many[]={base+88,base+300,base+1400};
+constexpr Address tooDistant[]={base+88,base+300,base+1000+reach};
+constexpr Address bad[]={base+88,0,base+1400};
+static_assert(startup::bridge::localRange(base,sites,one));
+static_assert(startup::bridge::localRange(base,sites,many));
+static_assert(!startup::bridge::localRange(base,sites,{}));
+static_assert(!startup::bridge::localRange(base,sites,std::span(many).first(2)));
+static_assert(!startup::bridge::localRange(base,sites,tooDistant));
+static_assert(!startup::bridge::localRange(base,sites,bad));
+static_assert(!startup::bridge::localRange(~Address{0}-2,sites,one));
+static_assert(!startup::bridge::localRange(0,sites,many));
+constexpr Address lower[]={base+705-reach}, upper[]={base+21+reach};
+constexpr Address below[]={base+704-reach}, above[]={base+22+reach};
+static_assert(startup::bridge::localRange(base,sites,lower));
+static_assert(startup::bridge::localRange(base,sites,upper));
+static_assert(!startup::bridge::localRange(base,sites,below));
+static_assert(!startup::bridge::localRange(base,sites,above));
+bool exercise() {
+    SKSE::Trampoline lib("Local startup tests");
+    if (startup::bridge::reserve(lib,0)) return false;
+    // The separately generated test object returns a null allocation. Do not
+    // link this test with the production object or run it inside the game.
+    for (int i=0;i<1200;++i) {
+        if (startup::bridge::reserve(lib,base) || !lib.empty() || lib.free_size()) return false;
+        using startup::bridge::LocalRoute;
+        using startup::bridge::supportsLocalRoute;
+        {
+            LocalRoute first(lib,base,sites,many);
+            LocalRoute second(lib,base,sites,one);
+            if(!supportsLocalRoute(first) || supportsLocalRoute(second))return false;
+            for(std::size_t j=0;j<3;++j)
+                if(!LocalRoute::matches(&lib,base+sites[j],many[j]) ||
+                    LocalRoute::matches(&lib,base+sites[j]+1,many[j]) ||
+                    LocalRoute::matches(&lib,base+sites[j],many[(j+1)%3]) ||
+                    LocalRoute::matches(nullptr,base+sites[j],many[j]))return false;
+        }
+        if(LocalRoute::matches(&lib,base+sites[0],many[0]))return false;
+        LocalRoute failed(lib,base,sites,tooDistant);
+        if(supportsLocalRoute(failed))return false;
+        LocalRoute shared(lib,base,sites,one);
+        if(!supportsLocalRoute(shared) || !LocalRoute::matches(&lib,base+sites[2],one[0]))return false;
+    }
+    return true;
+}
+}
+int main() {
+    std::future<bool> jobs[4];
+    for (auto& j:jobs) j=std::async(std::launch::async,exercise);
+    for (auto& j:jobs) if(!j.get())return 1;
+    std::puts("Optional SKSE storage: 4800 allocation failures returned without terminating, 4800 route and scope checks passed");
+    return 0;
+}

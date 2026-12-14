@@ -1,0 +1,30 @@
+search_test.cpp
+checked 1058624 (guard page, mutations, sparse maps), AVX512F=1
+original 0.3746 s
+selected 0.2035 s
+selected 0.2127 s
+original 0.3770 s
+largeref_test.cpp
+random runs against the reference model
+  count                            calls 16209, engine walks skipped 0, list elements visited: reference 24913285, behind the core 24913285
+  shadow                           calls 16209, engine walks skipped 0, list elements visited: reference 24913285, behind the core 24913285
+  replace, every skip checked      calls 16209, engine walks skipped 8134, list elements visited: reference 24913285, behind the core 13799915
+  replace, 16 first then 1 in 64   calls 16209, engine walks skipped 8134, list elements visited: reference 24913285, behind the core 13799915
+  replace, nothing checked         calls 16209, engine walks skipped 8134, list elements visited: reference 24913285, behind the core 13799915
+fault injection
+  scale: 300000 calls in 1.01 s: 15000 passed to the model's walk (0.94 s, 63 us each), 285000 skipped (251 ns each), set built in 0.011 s
+600104 checks, 0 failures
+TEST PASSED
+filelist_test.cpp
+random runs against the reference model
+  count                            table 4677, calls 19957, engine calls 19957, entries visited: reference 15383770, behind the core 15383770
+  shadow                           table 4677, calls 19957, engine calls 19957, entries visited: reference 15383770, behind the core 15383770
+  replace, every answer compared   table 4677, calls 19957, engine calls 19957, entries visited: reference 15383770, behind the core 15383770
+  replace, 16 first then 1 in 64   table 4677, calls 19957, engine calls 6861, entries visited: reference 15383770, behind the core 11424396
+  replace, nothing compared        table 4677, calls 19957, engine calls 6638, entries visited: reference 15383770, behind the core 11344938
+fault injection
+  threads: 4 x 20000 calls, table 4593, calls that waited for the lock 8577
+  scale: table 37697, 465048 calls in 0.97 s, of which 0.91 s inside the model's linear search for 37697 misses;
+         the index itself: 133 ns per call
+1568906 checks, 0 failures
+TEST PASSED

@@ -1,0 +1,152 @@
+[
+  {
+    "label": "trace1",
+    "begin": "2026-12-12T12:50:43.103000+09:00",
+    "first": "2026-12-12T12:50:51.048965+09:00",
+    "pre_s": 7.945965,
+    "burst": {
+      "samples": 25,
+      "max_spacing_ms": 479.005,
+      "sampled_reads": 165980,
+      "sampled_bytes": 526317271,
+      "start_s": 0.920037,
+      "stop_s": 1.906302,
+      "burst_s": 0.986265,
+      "burst_reads": 150427,
+      "burst_bytes": 17367426,
+      "mean_bytes_per_call": 115.45
+    },
+    "after_90pct_bytes": {
+      "seconds": 4.68837,
+      "process_reads": 6133,
+      "process_bytes": 33560043,
+      "last_sample_lead_s": 0.226261,
+      "worker": {
+        "samples": 14,
+        "elapsed_s": 4.462109,
+        "cpu_s": 4.21875,
+        "cpu_pct": 94.55,
+        "discarded_left_s": 0.0,
+        "discarded_right_s": 0.226261,
+        "process_reads": 6133,
+        "process_bytes": 33560043
+      }
+    },
+    "longest_world": {
+      "form_id": null,
+      "duration_ms": 3540.5755,
+      "begin": "2026-12-12T12:51:05.763088+09:00",
+      "end": "2026-12-12T12:51:09.303664+09:00",
+      "interior": {
+        "samples": 10,
+        "elapsed_s": 3.005503,
+        "cpu_s": 2.921875,
+        "cpu_pct": 97.22,
+        "discarded_left_s": 0.279595,
+        "discarded_right_s": 0.255478,
+        "process_reads": 203,
+        "process_bytes": 845087
+      }
+    }
+  },
+  {
+    "label": "trace2",
+    "begin": "2026-12-12T12:54:11.298000+09:00",
+    "first": "2026-12-12T12:54:21.001185+09:00",
+    "pre_s": 9.703185,
+    "burst": {
+      "samples": 29,
+      "max_spacing_ms": 550.893,
+      "sampled_reads": 164721,
+      "sampled_bytes": 478714981,
+      "start_s": 1.369412,
+      "stop_s": 2.023241,
+      "burst_s": 0.653829,
+      "burst_reads": 148722,
+      "burst_bytes": 1885855,
+      "mean_bytes_per_call": 12.68
+    },
+    "after_90pct_bytes": {
+      "seconds": 5.98415,
+      "process_reads": 5911,
+      "process_bytes": 33155302,
+      "last_sample_lead_s": 0.301863,
+      "worker": {
+        "samples": 17,
+        "elapsed_s": 5.682284,
+        "cpu_s": 5.375,
+        "cpu_pct": 94.59,
+        "discarded_left_s": 0.0,
+        "discarded_right_s": 0.301863,
+        "process_reads": 5911,
+        "process_bytes": 33155302
+      }
+    },
+    "longest_world": {
+      "form_id": null,
+      "duration_ms": 4011.0787,
+      "begin": "2026-12-12T12:54:36.987603+09:00",
+      "end": "2026-12-12T12:54:40.998682+09:00",
+      "interior": {
+        "samples": 12,
+        "elapsed_s": 3.770399,
+        "cpu_s": 3.59375,
+        "cpu_pct": 95.31,
+        "discarded_left_s": 0.226503,
+        "discarded_right_s": 0.014177,
+        "process_reads": 291,
+        "process_bytes": 1295131
+      }
+    }
+  },
+  {
+    "label": "trace3",
+    "begin": "2026-12-12T13:00:40.743000+09:00",
+    "first": "2026-12-12T13:00:51.175103+09:00",
+    "pre_s": 10.432103,
+    "burst": {
+      "samples": 30,
+      "max_spacing_ms": 469.587,
+      "sampled_reads": 164778,
+      "sampled_bytes": 475579555,
+      "start_s": 1.427251,
+      "stop_s": 2.44676,
+      "burst_s": 1.019509,
+      "burst_reads": 149767,
+      "burst_bytes": 7762390,
+      "mean_bytes_per_call": 51.83
+    },
+    "after_90pct_bytes": {
+      "seconds": 6.22487,
+      "process_reads": 5708,
+      "process_bytes": 29077108,
+      "last_sample_lead_s": 0.066362,
+      "worker": {
+        "samples": 18,
+        "elapsed_s": 6.158507,
+        "cpu_s": 5.890625,
+        "cpu_pct": 95.65,
+        "discarded_left_s": 0.0,
+        "discarded_right_s": 0.066362,
+        "process_reads": 5708,
+        "process_bytes": 29077108
+      }
+    },
+    "longest_world": {
+      "form_id": "0000003C",
+      "duration_ms": 3817.1559,
+      "begin": "2026-12-12T13:01:07.253481+09:00",
+      "end": "2026-12-12T13:01:11.070637+09:00",
+      "interior": {
+        "samples": 11,
+        "elapsed_s": 3.444913,
+        "cpu_s": 3.28125,
+        "cpu_pct": 95.25,
+        "discarded_left_s": 0.169203,
+        "discarded_right_s": 0.20304,
+        "process_reads": 321,
+        "process_bytes": 1554193
+      }
+    }
+  }
+]

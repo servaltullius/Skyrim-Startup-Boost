@@ -1,0 +1,113 @@
+{
+ "runs": [
+  {
+   "label": "B1",
+   "pid": 48928,
+   "kind": "check",
+   "intervals": {
+    "launcher": 6.559156,
+    "game_input": 17.234812,
+    "before_listeners": 16.141172,
+    "listeners": 21.05767,
+    "remaining": 0.23216,
+    "ready": 61.22497
+   },
+   "mapping": 0.8850799000065308,
+   "diagnostic_mode": "check",
+   "diagnostic_shared": true,
+   "observed": 0.07688779999443796
+  },
+  {
+   "label": "B2",
+   "pid": 41912,
+   "kind": "check",
+   "intervals": {
+    "launcher": 6.377399,
+    "game_input": 13.068007,
+    "before_listeners": 15.08205,
+    "listeners": 13.884237,
+    "remaining": 0.212718,
+    "ready": 48.62441
+   },
+   "mapping": 0.8614907000010135,
+   "diagnostic_mode": "check",
+   "diagnostic_shared": false,
+   "observed": 0.07506110001122579
+  },
+  {
+   "label": "B3",
+   "pid": 18136,
+   "kind": "direct",
+   "intervals": {
+    "launcher": 5.69213,
+    "game_input": 11.348339,
+    "before_listeners": 14.649725,
+    "listeners": 13.289193,
+    "remaining": 0.205083,
+    "ready": 45.18447
+   },
+   "mapping": 0.3083808999945177,
+   "diagnostic_mode": "use",
+   "diagnostic_shared": false,
+   "observed": 0.6685989999969024
+  },
+  {
+   "label": "B4",
+   "pid": 45184,
+   "kind": "try",
+   "intervals": {
+    "launcher": 5.089034,
+    "game_input": 11.251979,
+    "before_listeners": 15.284928,
+    "listeners": 13.315336,
+    "remaining": 0.208733,
+    "ready": 45.15001
+   },
+   "mapping": 0.32563790000858717,
+   "diagnostic_mode": "use",
+   "diagnostic_shared": false,
+   "observed": 0.07635640000808053
+  },
+  {
+   "label": "B5",
+   "pid": 38292,
+   "kind": "try",
+   "intervals": {
+    "launcher": 5.067378,
+    "game_input": 11.173347,
+    "before_listeners": 14.823706,
+    "listeners": 13.384564,
+    "remaining": 0.216735,
+    "ready": 44.66573
+   },
+   "mapping": 0.3219055999943521,
+   "diagnostic_mode": "use",
+   "diagnostic_shared": false,
+   "observed": 0.0744847000023583
+  },
+  {
+   "label": "B6",
+   "pid": 48928,
+   "kind": "direct",
+   "intervals": {
+    "launcher": 6.377815,
+    "game_input": 11.318083,
+    "before_listeners": 14.675262,
+    "listeners": 13.290406,
+    "remaining": 0.202334,
+    "ready": 45.8639
+   },
+   "mapping": 0.8948815000039758,
+   "diagnostic_mode": "check",
+   "diagnostic_shared": true,
+   "observed": 0.7105679999949643
+  }
+ ],
+ "paired_effect": null,
+ "reason": "diagnostic PID reuse",
+ "restored": 30,
+ "absent": 79,
+ "incidents": [],
+ "participant_restored": true,
+ "unlocked": true
+}

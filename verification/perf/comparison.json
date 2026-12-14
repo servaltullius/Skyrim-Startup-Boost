@@ -1,0 +1,834 @@
+{
+  "seconds": {
+    "mo_to_game": {
+      "batch": 14.281,
+      "discovery": 14.3595,
+      "saved": -0.0785,
+      "pairs": [
+        0.011,
+        -0.168
+      ]
+    },
+    "game_to_input": {
+      "batch": 22.7695,
+      "discovery": 22.172,
+      "saved": 0.5975,
+      "pairs": [
+        0.973,
+        0.222
+      ]
+    },
+    "input_to_data": {
+      "batch": 30.227,
+      "discovery": 30.107,
+      "saved": 0.12,
+      "pairs": [
+        1.558,
+        -1.318
+      ]
+    },
+    "game_to_data": {
+      "batch": 52.9965,
+      "discovery": 52.279,
+      "saved": 0.7175,
+      "pairs": [
+        2.531,
+        -1.096
+      ]
+    },
+    "data_to_menu": {
+      "batch": 36.5045,
+      "discovery": 30.8345,
+      "saved": 5.67,
+      "pairs": [
+        4.882,
+        6.458
+      ]
+    },
+    "game_to_menu": {
+      "batch": 89.501,
+      "discovery": 83.1135,
+      "saved": 6.3875,
+      "pairs": [
+        7.413,
+        5.362
+      ]
+    },
+    "mo_to_menu": {
+      "batch": 103.782,
+      "discovery": 97.473,
+      "saved": 6.309,
+      "pairs": [
+        7.424,
+        5.194
+      ]
+    },
+    "menu_to_loading_closed": {
+      "batch": 0.022,
+      "discovery": 0.0195,
+      "saved": 0.0025,
+      "pairs": [
+        0.002,
+        0.003
+      ]
+    },
+    "kid_lookup": {
+      "batch": 2.833,
+      "discovery": 2.483,
+      "saved": 0.35,
+      "pairs": [
+        0.184,
+        0.516
+      ]
+    },
+    "kid_distribution": {
+      "batch": 1.098,
+      "discovery": 0.962,
+      "saved": 0.136,
+      "pairs": [
+        -0.123,
+        0.395
+      ]
+    },
+    "sky_total": {
+      "batch": 5.15717,
+      "discovery": 4.904258,
+      "saved": 0.252911,
+      "pairs": [
+        0.239287,
+        0.266535
+      ]
+    },
+    "sky_spell_in_total": {
+      "batch": 2.804447,
+      "discovery": 2.653489,
+      "saved": 0.150958,
+      "pairs": [
+        0.122011,
+        0.179904
+      ]
+    },
+    "oar_reported_sum": {
+      "batch": 6.1285,
+      "discovery": 2.846,
+      "saved": 3.2825,
+      "pairs": [
+        3.433,
+        3.132
+      ]
+    },
+    "pg_main_wait": {
+      "batch": 0.702,
+      "discovery": 0.6505,
+      "saved": 0.0515,
+      "pairs": [
+        0.103,
+        0.0
+      ]
+    },
+    "mo_before_root": {
+      "batch": 8.0105,
+      "discovery": 8.3455,
+      "saved": -0.335,
+      "pairs": [
+        -0.461,
+        -0.209
+      ]
+    },
+    "root_build": {
+      "batch": 1.6495,
+      "discovery": 1.6605,
+      "saved": -0.011,
+      "pairs": [
+        -0.044,
+        0.022
+      ]
+    },
+    "mappings_to_game": {
+      "batch": 4.607,
+      "discovery": 4.3415,
+      "saved": 0.2655,
+      "pairs": [
+        0.514,
+        0.017
+      ]
+    },
+    "oar_and_spell": {
+      "batch": 8.932946,
+      "discovery": 5.499489,
+      "saved": 3.433457,
+      "pairs": [
+        3.555011,
+        3.311904
+      ]
+    },
+    "oar_parse": {
+      "batch": 4.3515,
+      "discovery": 0.053,
+      "saved": 4.2985,
+      "pairs": [
+        4.567,
+        4.03
+      ]
+    },
+    "oar_initial": {
+      "batch": 4.5125,
+      "discovery": 1.3,
+      "saved": 3.2125,
+      "pairs": [
+        3.461,
+        2.964
+      ]
+    }
+  },
+  "kid_diff": [
+    {
+      "group": "Armor",
+      "keyword": "HighHeel",
+      "values": [
+        [
+          "503/24607"
+        ],
+        [
+          "499/24607"
+        ],
+        [
+          "503/24607"
+        ],
+        [
+          "499/24607"
+        ]
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "session": {
+        "trace": "704A3994344A097E58623709896811C95041ACEC673FA033230B5D024A32631A",
+        "crc": "absent",
+        "crc_benchmark": false,
+        "label": "base1",
+        "mo": "2026-12-12T16:23:51.5000384+09:00",
+        "game": "2026-12-12T16:24:05.6968083+09:00",
+        "mo_pid": 13172,
+        "game_pid": 28260,
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "usvfs": "0.5.7.2-pr99-alpha.9-tkl.2-scan3",
+        "usvfs_hash": "25763E0F0898FA660F961FCA98E7D01D2A369143F4CF24B8BC2E7B662EB2DBB7",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins_bytes": 148225,
+        "loadorder_bytes": 146152,
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "kid": "1EEEF028D404BC1D0DF93DEEEE2400E8F4A3EDF5E3211DD0F1144D829443CF52",
+        "compass": "76EBF2A101F58C85F14E6183AAF196F00F56DE551E25C607FE7F9AE2C6D22034",
+        "compass_ini": "33B2CCE92AE3809175AAEA69F7345F310E4FB78E8F1808FD4A77D915778FFE74",
+        "prof": "absent",
+        "oar": "D7F3F5663C5E86CCE229473CE2A3F72057C0750641EBBDA298A696484F749BBE",
+        "oar_ini": "45DAC05DF471BEF6027AB86DD6AC12917D5006136E4AC7E6CDEFE2BF47D710F1",
+        "reference": false,
+        "audit": "7CE79F94D1430C0B127C14790E88457E074C8E60D78EA76D490D4099018DB615",
+        "sar": "7702418CE0F9BF7728DFBEDA64127ABAE9C9C3D2A980156FFCEF1893CBD8A515",
+        "sky_dll": "8A1CD86768551F7F353C1F53E84F8C7D1C3EE5E33C2FAD8487B0F2B2C4BA8AE6",
+        "plugins_idle": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958"
+      },
+      "seconds": {
+        "mo_to_game": 14.197,
+        "game_to_input": 22.904,
+        "input_to_data": 30.435,
+        "game_to_data": 53.339,
+        "data_to_menu": 35.113,
+        "game_to_menu": 88.452,
+        "mo_to_menu": 102.649,
+        "menu_to_loading_closed": 0.022,
+        "kid_lookup": 2.534,
+        "kid_distribution": 0.874,
+        "sky_total": 5.066818,
+        "sky_spell_in_total": 2.747372,
+        "oar_reported_sum": 6.271,
+        "pg_main_wait": 0.703,
+        "mo_before_root": 7.857,
+        "root_build": 1.645,
+        "mappings_to_game": 4.681,
+        "oar_and_spell": 9.018372,
+        "oar_parse": 4.619,
+        "oar_initial": 4.77
+      },
+      "animations": {
+        "DefaultMale": {
+          "original": 17720,
+          "registered": 28513,
+          "replacements": 21496,
+          "queue": 22521,
+          "submods": 3150,
+          "fingerprint": 12049176224209776515,
+          "lookups": 10793,
+          "visits": 3150,
+          "batches": 1,
+          "duplicates": 11728
+        },
+        "DefaultFemale": {
+          "original": 17720,
+          "registered": 29016,
+          "replacements": 22064,
+          "queue": 23436,
+          "submods": 3324,
+          "fingerprint": 7711126938353217794,
+          "lookups": 11296,
+          "visits": 6462,
+          "batches": 2,
+          "duplicates": 12140
+        }
+      },
+      "existing_oar_errors": 2,
+      "skse": "16731A887D2BF8DCE910F068EC2AF956BB225C4BAFD01DAD7352C9AC5E252AFC",
+      "spells": 10539,
+      "no_absorb": 10538,
+      "ini_signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+      "scanned": 19289,
+      "hud": {
+        "Started loading HUD patches": 0,
+        "After replacing:": 0,
+        "Finished loading HUD patches": 0,
+        "QuestItemList added to HUD elements": 0,
+        "Extensions initialization finished": 0,
+        "Obtained NND API": 1,
+        "Failed to obtain NND API": 0
+      },
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 28260,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        }
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 48.0,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 14,
+          "mean_busy": 44.3,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 53,
+          "mean_busy": 41.1,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 35,
+          "mean_busy": 40.5,
+          "saturated": 0
+        }
+      },
+      "kid_totals": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+      "kid_rows": 5786,
+      "changed": {
+        "flags": 0,
+        "keywords": 0,
+        "effects": 0
+      },
+      "impact": {
+        "absorption_effect_changes": 0,
+        "other_changed_spells": 0,
+        "nsv_variant_slots": {}
+      }
+    },
+    {
+      "session": {
+        "trace": "704A3994344A097E58623709896811C95041ACEC673FA033230B5D024A32631A",
+        "crc": "absent",
+        "crc_benchmark": false,
+        "label": "fast1",
+        "mo": "2026-12-12T16:25:59.1099853+09:00",
+        "game": "2026-12-12T16:26:13.2962337+09:00",
+        "mo_pid": 46716,
+        "game_pid": 10052,
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "usvfs": "0.5.7.2-pr99-alpha.9-tkl.2-scan3",
+        "usvfs_hash": "25763E0F0898FA660F961FCA98E7D01D2A369143F4CF24B8BC2E7B662EB2DBB7",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins_bytes": 148225,
+        "loadorder_bytes": 146152,
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "kid": "1EEEF028D404BC1D0DF93DEEEE2400E8F4A3EDF5E3211DD0F1144D829443CF52",
+        "compass": "76EBF2A101F58C85F14E6183AAF196F00F56DE551E25C607FE7F9AE2C6D22034",
+        "compass_ini": "33B2CCE92AE3809175AAEA69F7345F310E4FB78E8F1808FD4A77D915778FFE74",
+        "prof": "absent",
+        "oar": "0BE38DCB0BE91AA459D0ECE0C139D1CA252F1532E84FF4C1544B45007F986AF2",
+        "oar_ini": "45DAC05DF471BEF6027AB86DD6AC12917D5006136E4AC7E6CDEFE2BF47D710F1",
+        "reference": false,
+        "audit": "7CE79F94D1430C0B127C14790E88457E074C8E60D78EA76D490D4099018DB615",
+        "sar": "7702418CE0F9BF7728DFBEDA64127ABAE9C9C3D2A980156FFCEF1893CBD8A515",
+        "sky_dll": "8A1CD86768551F7F353C1F53E84F8C7D1C3EE5E33C2FAD8487B0F2B2C4BA8AE6",
+        "plugins_idle": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958"
+      },
+      "seconds": {
+        "mo_to_game": 14.186,
+        "game_to_input": 21.931,
+        "input_to_data": 28.877,
+        "game_to_data": 50.808,
+        "data_to_menu": 30.231,
+        "game_to_menu": 81.039,
+        "mo_to_menu": 95.225,
+        "menu_to_loading_closed": 0.02,
+        "kid_lookup": 2.35,
+        "kid_distribution": 0.997,
+        "sky_total": 4.827531,
+        "sky_spell_in_total": 2.625361,
+        "oar_reported_sum": 2.838,
+        "pg_main_wait": 0.6,
+        "mo_before_root": 8.318,
+        "root_build": 1.689,
+        "mappings_to_game": 4.167,
+        "oar_and_spell": 5.463361,
+        "oar_parse": 0.052,
+        "oar_initial": 1.309
+      },
+      "animations": {
+        "DefaultMale": {
+          "original": 17720,
+          "registered": 28513,
+          "replacements": 21496,
+          "queue": 22521,
+          "submods": 3150,
+          "fingerprint": 1624648425643889893,
+          "lookups": 10793,
+          "visits": 3150,
+          "batches": 1,
+          "duplicates": 11728
+        },
+        "DefaultFemale": {
+          "original": 17720,
+          "registered": 29016,
+          "replacements": 22064,
+          "queue": 23436,
+          "submods": 3324,
+          "fingerprint": 14017509435288035059,
+          "lookups": 11296,
+          "visits": 6462,
+          "batches": 2,
+          "duplicates": 12140
+        }
+      },
+      "existing_oar_errors": 2,
+      "skse": "16731A887D2BF8DCE910F068EC2AF956BB225C4BAFD01DAD7352C9AC5E252AFC",
+      "spells": 10539,
+      "no_absorb": 10538,
+      "ini_signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+      "scanned": 19289,
+      "hud": {
+        "Started loading HUD patches": 0,
+        "After replacing:": 0,
+        "Finished loading HUD patches": 0,
+        "QuestItemList added to HUD elements": 0,
+        "Extensions initialization finished": 0,
+        "Obtained NND API": 1,
+        "Failed to obtain NND API": 0
+      },
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 10052,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        }
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 15.7,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 15,
+          "mean_busy": 23.8,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 50,
+          "mean_busy": 30.8,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 31,
+          "mean_busy": 33.1,
+          "saturated": 0
+        }
+      },
+      "kid_totals": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba",
+      "kid_rows": 5786,
+      "discovery": {
+        "directories": 8012,
+        "files": 105883,
+        "roots": 26,
+        "elapsed_ms": 1794,
+        "wait_ms": 0,
+        "fingerprint": 10184749577879901993
+      },
+      "changed": {
+        "flags": 0,
+        "keywords": 0,
+        "effects": 237
+      },
+      "impact": {
+        "absorption_effect_changes": 0,
+        "other_changed_spells": 0,
+        "nsv_variant_slots": {
+          "NSV_Aimed_CC_AbsorbBase": 6,
+          "NSV_Aimed_CC_DamageBase": 32,
+          "NSV_Aimed_FF_AbsorbBase": 8,
+          "NSV_Aimed_FF_DamageBase": 168,
+          "NSV_Self_CC_DamageBase": 5,
+          "NSV_Self_FF_AbsorbBase": 1,
+          "NSV_Self_FF_DamageBase": 17
+        }
+      }
+    },
+    {
+      "session": {
+        "trace": "704A3994344A097E58623709896811C95041ACEC673FA033230B5D024A32631A",
+        "crc": "absent",
+        "crc_benchmark": false,
+        "label": "fast2",
+        "mo": "2026-12-12T16:28:23.3261873+09:00",
+        "game": "2026-12-12T16:28:37.8589756+09:00",
+        "mo_pid": 20328,
+        "game_pid": 57832,
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "usvfs": "0.5.7.2-pr99-alpha.9-tkl.2-scan3",
+        "usvfs_hash": "25763E0F0898FA660F961FCA98E7D01D2A369143F4CF24B8BC2E7B662EB2DBB7",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins_bytes": 148225,
+        "loadorder_bytes": 146152,
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "kid": "1EEEF028D404BC1D0DF93DEEEE2400E8F4A3EDF5E3211DD0F1144D829443CF52",
+        "compass": "76EBF2A101F58C85F14E6183AAF196F00F56DE551E25C607FE7F9AE2C6D22034",
+        "compass_ini": "33B2CCE92AE3809175AAEA69F7345F310E4FB78E8F1808FD4A77D915778FFE74",
+        "prof": "absent",
+        "oar": "0BE38DCB0BE91AA459D0ECE0C139D1CA252F1532E84FF4C1544B45007F986AF2",
+        "oar_ini": "45DAC05DF471BEF6027AB86DD6AC12917D5006136E4AC7E6CDEFE2BF47D710F1",
+        "reference": false,
+        "audit": "7CE79F94D1430C0B127C14790E88457E074C8E60D78EA76D490D4099018DB615",
+        "sar": "7702418CE0F9BF7728DFBEDA64127ABAE9C9C3D2A980156FFCEF1893CBD8A515",
+        "sky_dll": "8A1CD86768551F7F353C1F53E84F8C7D1C3EE5E33C2FAD8487B0F2B2C4BA8AE6",
+        "plugins_idle": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958"
+      },
+      "seconds": {
+        "mo_to_game": 14.533,
+        "game_to_input": 22.413,
+        "input_to_data": 31.337,
+        "game_to_data": 53.75,
+        "data_to_menu": 31.438,
+        "game_to_menu": 85.188,
+        "mo_to_menu": 99.721,
+        "menu_to_loading_closed": 0.019,
+        "save_pre_to_post": 23.841,
+        "kid_lookup": 2.616,
+        "kid_distribution": 0.927,
+        "sky_total": 4.980986,
+        "sky_spell_in_total": 2.681617,
+        "oar_reported_sum": 2.854,
+        "pg_main_wait": 0.701,
+        "mo_before_root": 8.373,
+        "root_build": 1.632,
+        "mappings_to_game": 4.516,
+        "oar_and_spell": 5.535617,
+        "oar_parse": 0.054,
+        "oar_initial": 1.291
+      },
+      "animations": {
+        "DefaultMale": {
+          "original": 17720,
+          "registered": 28513,
+          "replacements": 21496,
+          "queue": 22521,
+          "submods": 3150,
+          "fingerprint": 18323933367333895860,
+          "lookups": 10793,
+          "visits": 3150,
+          "batches": 1,
+          "duplicates": 11728
+        },
+        "DefaultFemale": {
+          "original": 17720,
+          "registered": 29016,
+          "replacements": 22064,
+          "queue": 23436,
+          "submods": 3324,
+          "fingerprint": 5630081120333129934,
+          "lookups": 11296,
+          "visits": 6462,
+          "batches": 2,
+          "duplicates": 12140
+        }
+      },
+      "existing_oar_errors": 2,
+      "skse": "16731A887D2BF8DCE910F068EC2AF956BB225C4BAFD01DAD7352C9AC5E252AFC",
+      "spells": 10539,
+      "no_absorb": 10538,
+      "ini_signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+      "scanned": 19289,
+      "hud": {
+        "Started loading HUD patches": 1,
+        "After replacing:": 1,
+        "Finished loading HUD patches": 1,
+        "QuestItemList added to HUD elements": 1,
+        "Extensions initialization finished": 1,
+        "Obtained NND API": 1,
+        "Failed to obtain NND API": 0,
+        "snapshot": {
+          "compass": "Compass",
+          "quest_list": "QuestItemList",
+          "visible": true,
+          "xscale": 100,
+          "members_read": [
+            "SetUnits",
+            "SetMarkers",
+            "AddToHudElements"
+          ]
+        }
+      },
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 57832,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        },
+        "save": {
+          "save": "TN_autotest_base",
+          "playerLoaded": true,
+          "pid": 57832,
+          "frame": 9113,
+          "messageBoxOpen": false
+        }
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 13.6,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 14,
+          "mean_busy": 32.4,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 54,
+          "mean_busy": 38.9,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 31,
+          "mean_busy": 38.1,
+          "saturated": 0
+        }
+      },
+      "kid_totals": "76b3acbe6a435fbfd6562814da1cbc792a960f77c675c1a8a012b6a54e8b0ac5",
+      "kid_rows": 5786,
+      "discovery": {
+        "directories": 8012,
+        "files": 105883,
+        "roots": 26,
+        "elapsed_ms": 1791,
+        "wait_ms": 0,
+        "fingerprint": 10184749577879901993
+      },
+      "changed": {
+        "flags": 0,
+        "keywords": 0,
+        "effects": 239
+      },
+      "impact": {
+        "absorption_effect_changes": 0,
+        "other_changed_spells": 0,
+        "nsv_variant_slots": {
+          "NSV_Aimed_CC_AbsorbBase": 7,
+          "NSV_Aimed_CC_DamageBase": 35,
+          "NSV_Aimed_FF_AbsorbBase": 7,
+          "NSV_Aimed_FF_DamageBase": 165,
+          "NSV_Self_CC_DamageBase": 7,
+          "NSV_Self_FF_AbsorbBase": 2,
+          "NSV_Self_FF_DamageBase": 16
+        }
+      }
+    },
+    {
+      "session": {
+        "trace": "704A3994344A097E58623709896811C95041ACEC673FA033230B5D024A32631A",
+        "crc": "absent",
+        "crc_benchmark": false,
+        "label": "base2",
+        "mo": "2026-12-12T16:32:44.7943499+09:00",
+        "game": "2026-12-12T16:32:59.1588557+09:00",
+        "mo_pid": 52768,
+        "game_pid": 20116,
+        "profile": "TKL - MUNG ADDON - SPS Test",
+        "mo2": "2.5.2",
+        "usvfs": "0.5.7.2-pr99-alpha.9-tkl.2-scan3",
+        "usvfs_hash": "25763E0F0898FA660F961FCA98E7D01D2A369143F4CF24B8BC2E7B662EB2DBB7",
+        "modlist": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+        "plugins_bytes": 148225,
+        "loadorder_bytes": 146152,
+        "plugins": "BB15636F36FDF36E1B44FB3FB79565131BEE6C5018B9E99F36356326FA10852C",
+        "kid": "1EEEF028D404BC1D0DF93DEEEE2400E8F4A3EDF5E3211DD0F1144D829443CF52",
+        "compass": "76EBF2A101F58C85F14E6183AAF196F00F56DE551E25C607FE7F9AE2C6D22034",
+        "compass_ini": "33B2CCE92AE3809175AAEA69F7345F310E4FB78E8F1808FD4A77D915778FFE74",
+        "prof": "absent",
+        "oar": "D7F3F5663C5E86CCE229473CE2A3F72057C0750641EBBDA298A696484F749BBE",
+        "oar_ini": "45DAC05DF471BEF6027AB86DD6AC12917D5006136E4AC7E6CDEFE2BF47D710F1",
+        "reference": false,
+        "audit": "7CE79F94D1430C0B127C14790E88457E074C8E60D78EA76D490D4099018DB615",
+        "sar": "7702418CE0F9BF7728DFBEDA64127ABAE9C9C3D2A980156FFCEF1893CBD8A515",
+        "sky_dll": "8A1CD86768551F7F353C1F53E84F8C7D1C3EE5E33C2FAD8487B0F2B2C4BA8AE6",
+        "plugins_idle": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958"
+      },
+      "seconds": {
+        "mo_to_game": 14.365,
+        "game_to_input": 22.635,
+        "input_to_data": 30.019,
+        "game_to_data": 52.654,
+        "data_to_menu": 37.896,
+        "game_to_menu": 90.55,
+        "mo_to_menu": 104.915,
+        "menu_to_loading_closed": 0.022,
+        "kid_lookup": 3.132,
+        "kid_distribution": 1.322,
+        "sky_total": 5.247521,
+        "sky_spell_in_total": 2.861521,
+        "oar_reported_sum": 5.986,
+        "pg_main_wait": 0.701,
+        "mo_before_root": 8.164,
+        "root_build": 1.654,
+        "mappings_to_game": 4.533,
+        "oar_and_spell": 8.847521,
+        "oar_parse": 4.084,
+        "oar_initial": 4.255
+      },
+      "animations": {
+        "DefaultMale": {
+          "original": 17720,
+          "registered": 28513,
+          "replacements": 21496,
+          "queue": 22521,
+          "submods": 3150,
+          "fingerprint": 11968221435706796717,
+          "lookups": 10793,
+          "visits": 3150,
+          "batches": 1,
+          "duplicates": 11728
+        },
+        "DefaultFemale": {
+          "original": 17720,
+          "registered": 29016,
+          "replacements": 22064,
+          "queue": 23436,
+          "submods": 3324,
+          "fingerprint": 3382905442565064044,
+          "lookups": 11296,
+          "visits": 6462,
+          "batches": 2,
+          "duplicates": 12140
+        }
+      },
+      "existing_oar_errors": 2,
+      "skse": "16731A887D2BF8DCE910F068EC2AF956BB225C4BAFD01DAD7352C9AC5E252AFC",
+      "spells": 10539,
+      "no_absorb": 10538,
+      "ini_signature": "ea081d907db9d53dc3ea94f8bedbc17e396ac4b21fc85cdb0b396596780c4861",
+      "scanned": 19289,
+      "hud": {
+        "Started loading HUD patches": 0,
+        "After replacing:": 0,
+        "Finished loading HUD patches": 0,
+        "QuestItemList added to HUD elements": 0,
+        "Extensions initialization finished": 0,
+        "Obtained NND API": 1,
+        "Failed to obtain NND API": 0
+      },
+      "devbench": {
+        "menu": {
+          "main": true,
+          "pid": 20116,
+          "keyboardReady": false,
+          "messageBoxOpen": false
+        }
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 13.9,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 14,
+          "mean_busy": 26.3,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 53,
+          "mean_busy": 34.9,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 37,
+          "mean_busy": 49.0,
+          "saturated": 0
+        }
+      },
+      "kid_totals": "9ef6e65f71a061c32ac9792767d50d742cc895d28ac5bc7bd00a88c9b33e4dba",
+      "kid_rows": 5786,
+      "changed": {
+        "flags": 0,
+        "keywords": 0,
+        "effects": 244
+      },
+      "impact": {
+        "absorption_effect_changes": 0,
+        "other_changed_spells": 0,
+        "nsv_variant_slots": {
+          "NSV_Aimed_CC_AbsorbBase": 6,
+          "NSV_Aimed_CC_DamageBase": 39,
+          "NSV_Aimed_FF_AbsorbBase": 7,
+          "NSV_Aimed_FF_DamageBase": 166,
+          "NSV_Self_CC_DamageBase": 7,
+          "NSV_Self_FF_AbsorbBase": 2,
+          "NSV_Self_FF_DamageBase": 17
+        }
+      }
+    }
+  ],
+  "shadow": {
+    "directories": 8012,
+    "files": 105883,
+    "roots": 26,
+    "elapsed_ms": 1970,
+    "wait_ms": 0,
+    "fingerprint": 10184749577879901993,
+    "original_ms": 3968,
+    "mismatches": 0
+  },
+  "shadow_dll": "BB0DDD43D7BFCE1FC37A451808E4147A8EDC8375AB033F13DA15B42853ECAF4D",
+  "project_fingerprints": {
+    "DefaultMale": [
+      12049176224209776515,
+      1624648425643889893,
+      18323933367333895860,
+      11968221435706796717
+    ],
+    "DefaultFemale": [
+      7711126938353217794,
+      14017509435288035059,
+      5630081120333129934,
+      3382905442565064044
+    ]
+  }
+}

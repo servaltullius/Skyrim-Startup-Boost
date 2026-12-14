@@ -1,0 +1,153 @@
+{
+  "process_samples": 18430,
+  "mapped": 17763,
+  "loader_thread": 10336,
+  "libraries": {
+    "wheeler.dll": "84C335CA9DC56E10354CC9D005DC7E547F4315EB0600B0CA7F19C36FBFE0923D",
+    "wheeler.pdb": "460287942EA168A028885A3475B7863CCA83CD101FE66D4E26181E1BF5F228A9",
+    "modex.dll": "F8DC4AF473B89131EECBDBE1FF19E33149B22FF73FCBB035FE5BBCE0DD4BD712",
+    "modex.pdb": "79FB4E8CD37BE4000BFFDBD412739C1731BE27BB5A49320E31163FF3EC02AB67",
+    "po3_photomode.dll": "A3599E46D8B7321075D795BA881D265CD543FFC515C3B041F4B6E90F3A63D024",
+    "po3_photomode.pdb": "D18B12BF4E65BAC2D7AFCD4D0B3265AFD790BF090C707B935CC37E3A7C790987",
+    "po3_floatingsubtitles.dll": "7C767E3E580B37E9E7A37D32807F402BCDD8A002CF9CCAF031784FE74B0C9F2B",
+    "po3_floatingsubtitles.pdb": "DC3698831BF325AD3D2E1029C42ED130439FA60C5D7544C0D619BE6F6F3171D9"
+  },
+  "modules": {
+    "wheeler.dll": {
+      "total": 166,
+      "nanosvg": 166,
+      "symbols": [
+        [
+          "nsvg__unpremultiplyAlpha",
+          102
+        ],
+        [
+          "nsvg__scanlineSolid",
+          41
+        ],
+        [
+          "nsvg__fillActiveEdges",
+          9
+        ],
+        [
+          "nsvg__rasterizeSortedEdges",
+          6
+        ],
+        [
+          "nsvg__fillScanline",
+          2
+        ],
+        [
+          "nsvg__flattenCubicBez",
+          2
+        ],
+        [
+          "nsvg__addActive",
+          1
+        ],
+        [
+          "nsvg__atof",
+          1
+        ],
+        [
+          "nsvgParse",
+          1
+        ],
+        [
+          "nsvgRasterize",
+          1
+        ]
+      ]
+    },
+    "Modex.dll": {
+      "total": 8,
+      "nanosvg": 0,
+      "symbols": [
+        [
+          "std::_Hash<class std::_Uset_traits<unsigned int, class std::_Uhash_compare<unsigned int, struct std::hash<unsigned int>, struct std::equal_to<unsigned int>>, class std::allocator<unsigned int>, 0>>::_Forced_rehash(unsigned __int64)",
+          3
+        ],
+        [
+          "std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>::_Construct<1, char const *>(char const *const, unsigned __int64)",
+          1
+        ],
+        [
+          "std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &)",
+          1
+        ],
+        [
+          "Modex::GraphicManager::LoadImagesFromFilepath(class std::filesystem::path const &, class std::map<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct Modex::GraphicManager::Image, struct std::less<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, class std::allocator<struct std::pair<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const, struct Modex::GraphicManager::Image>>> &)",
+          1
+        ],
+        [
+          "std::_Hash<class std::_Umap_traits<unsigned int, struct Modex::Data::CellRecord, class std::_Uhash_compare<unsigned int, struct std::hash<unsigned int>, struct std::equal_to<unsigned int>>, class std::allocator<struct std::pair<unsigned int const, struct Modex::Data::CellRecord>>, 0>>::_Try_emplace<unsigned int const &, struct Modex::Data::CellRecord>(unsigned int const &, struct Modex::Data::CellRecord &&)",
+          1
+        ],
+        [
+          "Modex::po3_GetEditorID(unsigned int)",
+          1
+        ]
+      ]
+    },
+    "po3_PhotoMode.dll": {
+      "total": 3,
+      "nanosvg": 0,
+      "symbols": [
+        [
+          "memset_repstos",
+          2
+        ],
+        [
+          "std::basic_filebuf<wchar_t, struct std::char_traits<wchar_t>>::uflow(void)",
+          1
+        ]
+      ]
+    },
+    "po3_FloatingSubtitles.dll": {
+      "total": 32,
+      "nanosvg": 0,
+      "symbols": [
+        [
+          "`LocalizedSubtitles::MergeDuplicateSubtitles'::`2'::<lambda_1>::operator()",
+          8
+        ],
+        [
+          "boost::unordered::detail::foa::table_core<struct boost::unordered::detail::foa::flat_set_types<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, struct boost::unordered::detail::foa::group15<struct boost::unordered::detail::foa::plain_integral>, struct boost::unordered::detail::foa::table_arrays, struct boost::unordered::detail::foa::plain_size_control, struct boost::hash<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, struct std::equal_to<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, class std::allocator<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>::~table_core<struct boost::unordered::detail::foa::flat_set_types<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, struct boost::unordered::detail::foa::group15<struct boost::unordered::detail::foa::plain_integral>, struct boost::unordered::detail::foa::table_arrays, struct boost::unordered::detail::foa::plain_size_control, struct boost::hash<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, struct std::equal_to<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, class std::allocator<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>(void)",
+          7
+        ],
+        [
+          "memmove",
+          6
+        ],
+        [
+          "boost::unordered::detail::foa::table_core<struct boost::unordered::detail::foa::flat_set_types<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, struct boost::unordered::detail::foa::group15<struct boost::unordered::detail::foa::plain_integral>, struct boost::unordered::detail::foa::table_arrays, struct boost::unordered::detail::foa::plain_size_control, struct boost::hash<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, struct std::equal_to<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, class std::allocator<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>::unchecked_emplace_with_rehash<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> &>(unsigned __int64, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> &)",
+          3
+        ],
+        [
+          "LocalizedSubtitles::ReadILStringFiles(class boost::unordered::unordered_flat_map<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class boost::unordered::unordered_flat_set<unsigned __int64, struct boost::hash<unsigned __int64>, struct std::equal_to<unsigned __int64>, class std::allocator<unsigned __int64>>, struct boost::hash<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, struct std::equal_to<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, class std::allocator<struct std::pair<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const, class boost::unordered::unordered_flat_set<unsigned __int64, struct boost::hash<unsigned __int64>, struct std::equal_to<unsigned __int64>, class std::allocator<unsigned __int64>>>>> &, class boost::unordered::unordered_flat_map<unsigned __int64, class boost::unordered::unordered_flat_map<enum Language, class boost::unordered::unordered_flat_set<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct boost::hash<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, struct std::equal_to<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, class std::allocator<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>, struct boost::hash<enum Language>, struct std::equal_to<enum Language>, class std::allocator<struct std::pair<enum Language const, class boost::unordered::unordered_flat_set<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct boost::hash<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, struct std::equal_to<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, class std::allocator<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>>>>, struct boost::hash<unsigned __int64>, struct std::equal_to<unsigned __int64>, class std::allocator<struct std::pair<unsigned __int64 const, class boost::unordered::unordered_flat_map<enum Language, class boost::unordered::unordered_flat_set<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct boost::hash<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, struct std::equal_to<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, class std::allocator<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>, struct boost::hash<enum Language>, struct std::equal_to<enum Language>, class std::allocator<struct std::pair<enum Language const, class boost::unordered::unordered_flat_set<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct boost::hash<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, struct std::equal_to<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, class std::allocator<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>>>>>>> &) const",
+          2
+        ],
+        [
+          "boost::unordered::detail::foa::table_core<struct boost::unordered::detail::foa::flat_map_types<unsigned __int64, class boost::unordered::unordered_flat_map<enum Language, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct boost::hash<enum Language>, struct std::equal_to<enum Language>, class std::allocator<struct std::pair<enum Language const, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>>>, struct boost::unordered::detail::foa::group15<struct boost::unordered::detail::foa::plain_integral>, struct boost::unordered::detail::foa::table_arrays, struct boost::unordered::detail::foa::plain_size_control, struct boost::hash<unsigned __int64>, struct std::equal_to<unsigned __int64>, class std::allocator<struct std::pair<unsigned __int64 const, class boost::unordered::unordered_flat_map<enum Language, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct boost::hash<enum Language>, struct std::equal_to<enum Language>, class std::allocator<struct std::pair<enum Language const, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>>>>>::nosize_unchecked_emplace_at<struct std::pair<unsigned __int64 &&, class boost::unordered::unordered_flat_map<enum Language, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct boost::hash<enum Language>, struct std::equal_to<enum Language>, class std::allocator<struct std::pair<enum Language const, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>> &&>>(struct boost::unordered::detail::foa::table_arrays<struct std::pair<unsigned __int64 const, class boost::unordered::unordered_flat_map<enum Language, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct boost::hash<enum Language>, struct std::equal_to<enum Language>, class std::allocator<struct std::pair<enum Language const, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>>>, struct boost::unordered::detail::foa::group15<struct boost::unordered::detail::foa::plain_integral>, struct boost::unordered::detail::foa::pow2_size_policy, class std::allocator<struct std::pair<unsigned __int64 const, class boost::unordered::unordered_flat_map<enum Language, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct boost::hash<enum Language>, struct std::equal_to<enum Language>, class std::allocator<struct std::pair<enum Language const, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>>>>> const &, unsigned __int64, unsigned __int64, struct std::pair<unsigned __int64 &&, class boost::unordered::unordered_flat_map<enum Language, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct boost::hash<enum Language>, struct std::equal_to<enum Language>, class std::allocator<struct std::pair<enum Language const, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>> &&> &&)",
+          2
+        ],
+        [
+          "`LocalizedSubtitles::MergeDuplicateSubtitles'::`2'::<lambda_2>::operator()",
+          1
+        ],
+        [
+          "boost::unordered::detail::foa::table_core<struct boost::unordered::detail::foa::flat_map_types<enum Language, class boost::unordered::unordered_flat_set<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct boost::hash<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, struct std::equal_to<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, class std::allocator<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>>, struct boost::unordered::detail::foa::group15<struct boost::unordered::detail::foa::plain_integral>, struct boost::unordered::detail::foa::table_arrays, struct boost::unordered::detail::foa::plain_size_control, struct boost::hash<enum Language>, struct std::equal_to<enum Language>, class std::allocator<struct std::pair<enum Language const, class boost::unordered::unordered_flat_set<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct boost::hash<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, struct std::equal_to<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, class std::allocator<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>>>>::unchecked_emplace_with_rehash<struct boost::unordered::detail::foa::try_emplace_args_t, enum Language const &>(unsigned __int64, struct boost::unordered::detail::foa::try_emplace_args_t &&, enum Language const &)",
+          1
+        ],
+        [
+          "boost::unordered::detail::foa::table_core<struct boost::unordered::detail::foa::flat_map_types<enum Language, class boost::unordered::unordered_flat_set<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct boost::hash<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, struct std::equal_to<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, class std::allocator<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>>, struct boost::unordered::detail::foa::group15<struct boost::unordered::detail::foa::plain_integral>, struct boost::unordered::detail::foa::table_arrays, struct boost::unordered::detail::foa::plain_size_control, struct boost::hash<enum Language>, struct std::equal_to<enum Language>, class std::allocator<struct std::pair<enum Language const, class boost::unordered::unordered_flat_set<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct boost::hash<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, struct std::equal_to<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, class std::allocator<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>>>>::~table_core<struct boost::unordered::detail::foa::flat_map_types<enum Language, class boost::unordered::unordered_flat_set<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct boost::hash<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, struct std::equal_to<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, class std::allocator<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>>, struct boost::unordered::detail::foa::group15<struct boost::unordered::detail::foa::plain_integral>, struct boost::unordered::detail::foa::table_arrays, struct boost::unordered::detail::foa::plain_size_control, struct boost::hash<enum Language>, struct std::equal_to<enum Language>, class std::allocator<struct std::pair<enum Language const, class boost::unordered::unordered_flat_set<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct boost::hash<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, struct std::equal_to<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, class std::allocator<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>>>>(void)",
+          1
+        ],
+        [
+          "boost::hash_value<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &)",
+          1
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,469 @@
+{
+  "trials": [
+    {
+      "label": "stock1",
+      "variant": "stock",
+      "initial_MiB": 4,
+      "growth": 6,
+      "game_attach_nodes": 281165,
+      "seconds": {
+        "mo_to_game": 18.311,
+        "game_to_input": 37.416,
+        "input_to_data": 32.369,
+        "game_to_data": 69.785,
+        "data_to_menu": 49.195,
+        "game_to_menu": 118.98,
+        "mo_to_menu": 137.292,
+        "menu_to_loading_closed": 0.025,
+        "save_pre_to_post": 20.39,
+        "kid_lookup": 2.554,
+        "kid_distribution": 0.976,
+        "sky_total": 10.679377,
+        "sky_spell_in_total": 8.264517,
+        "oar_reported_sum": 12.918,
+        "pg_main_wait": 0.752,
+        "mo_before_root": 8.613,
+        "root_build": 2.108,
+        "mappings_to_game": 7.575
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 56.7,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 19,
+          "mean_busy": 55.6,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 68,
+          "mean_busy": 63.5,
+          "saturated": 2
+        },
+        "data_to_menu": {
+          "samples": 49,
+          "mean_busy": 52.8,
+          "saturated": 0
+        }
+      },
+      "root_interval": {
+        "inside_read_MiB": 7412.8,
+        "outside_read_MiB": 8238.6,
+        "inside_cpu_s": 8.469,
+        "outside_cpu_s": 8.969,
+        "outer_duration_s": 2.289
+      },
+      "mo_at_game": {
+        "sample_lag": 0.042,
+        "cpu": 26.562,
+        "kernel": 13.672,
+        "read_count": 75957,
+        "read_MiB": 8344.17,
+        "peak_sampled_rss_MiB": 876.49,
+        "captured": 73
+      },
+      "game_at_menu": {
+        "sample_lag": 0.04,
+        "cpu": 316.469,
+        "kernel": 131.203,
+        "read_count": 851801,
+        "read_MiB": 4230.88,
+        "peak_sampled_rss_MiB": 10726.0,
+        "captured": 401
+      }
+    },
+    {
+      "label": "tkl1",
+      "variant": "tkl",
+      "initial_MiB": 256,
+      "growth": 0,
+      "game_attach_nodes": 281165,
+      "seconds": {
+        "mo_to_game": 15.639,
+        "game_to_input": 30.745,
+        "input_to_data": 34.549,
+        "game_to_data": 65.294,
+        "data_to_menu": 51.43,
+        "game_to_menu": 116.724,
+        "mo_to_menu": 132.363,
+        "menu_to_loading_closed": 0.021,
+        "save_pre_to_post": 22.217,
+        "kid_lookup": 2.682,
+        "kid_distribution": 1.039,
+        "sky_total": 10.950115,
+        "sky_spell_in_total": 8.409858,
+        "oar_reported_sum": 13.721,
+        "pg_main_wait": 0.902,
+        "mo_before_root": 8.639,
+        "root_build": 1.974,
+        "mappings_to_game": 5.013
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 33.9,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 16,
+          "mean_busy": 40.5,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 65,
+          "mean_busy": 53.0,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 51,
+          "mean_busy": 57.4,
+          "saturated": 1
+        }
+      },
+      "root_interval": {
+        "inside_read_MiB": 7984.6,
+        "outside_read_MiB": 8241.6,
+        "inside_cpu_s": 8.781,
+        "outside_cpu_s": 9.172,
+        "outer_duration_s": 2.264
+      },
+      "mo_at_game": {
+        "sample_lag": 0.142,
+        "cpu": 23.547,
+        "kernel": 12.703,
+        "read_count": 75876,
+        "read_MiB": 8344.15,
+        "peak_sampled_rss_MiB": 811.12,
+        "captured": 62
+      },
+      "game_at_menu": {
+        "sample_lag": 0.007,
+        "cpu": 322.797,
+        "kernel": 132.5,
+        "read_count": 851332,
+        "read_MiB": 4232.5,
+        "peak_sampled_rss_MiB": 10726.04,
+        "captured": 414
+      }
+    },
+    {
+      "label": "tkl2",
+      "variant": "tkl",
+      "initial_MiB": 256,
+      "growth": 0,
+      "game_attach_nodes": 281165,
+      "seconds": {
+        "mo_to_game": 16.767,
+        "game_to_input": 32.769,
+        "input_to_data": 33.117,
+        "game_to_data": 65.886,
+        "data_to_menu": 53.063,
+        "game_to_menu": 118.949,
+        "mo_to_menu": 135.716,
+        "menu_to_loading_closed": 0.028,
+        "kid_lookup": 3.074,
+        "kid_distribution": 1.124,
+        "sky_total": 11.801338,
+        "sky_spell_in_total": 8.96405,
+        "oar_reported_sum": 13.945,
+        "pg_main_wait": 0.801,
+        "mo_before_root": 8.885,
+        "root_build": 1.972,
+        "mappings_to_game": 5.896
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 32.8,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 17,
+          "mean_busy": 63.7,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 65,
+          "mean_busy": 51.2,
+          "saturated": 1
+        },
+        "data_to_menu": {
+          "samples": 53,
+          "mean_busy": 59.8,
+          "saturated": 0
+        }
+      },
+      "root_interval": {
+        "inside_read_MiB": 8186.2,
+        "outside_read_MiB": 8238.8,
+        "inside_cpu_s": 8.188,
+        "outside_cpu_s": 8.562,
+        "outer_duration_s": 2.262
+      },
+      "mo_at_game": {
+        "sample_lag": 0.249,
+        "cpu": 24.453,
+        "kernel": 12.938,
+        "read_count": 75874,
+        "read_MiB": 8344.15,
+        "peak_sampled_rss_MiB": 817.79,
+        "captured": 66
+      },
+      "game_at_menu": {
+        "sample_lag": 0.236,
+        "cpu": 323.516,
+        "kernel": 131.344,
+        "read_count": 851692,
+        "read_MiB": 4230.5,
+        "peak_sampled_rss_MiB": 10736.61,
+        "captured": 423
+      }
+    },
+    {
+      "label": "stock2",
+      "variant": "stock",
+      "initial_MiB": 4,
+      "growth": 6,
+      "game_attach_nodes": 281165,
+      "seconds": {
+        "mo_to_game": 16.362,
+        "game_to_input": 31.251,
+        "input_to_data": 32.64,
+        "game_to_data": 63.891,
+        "data_to_menu": 63.695,
+        "game_to_menu": 127.586,
+        "mo_to_menu": 143.948,
+        "menu_to_loading_closed": 0.034,
+        "kid_lookup": 3.789,
+        "kid_distribution": 1.464,
+        "sky_total": 13.543875,
+        "sky_spell_in_total": 10.120799,
+        "oar_reported_sum": 15.679,
+        "pg_main_wait": 1.003,
+        "mo_before_root": 8.406,
+        "root_build": 1.741,
+        "mappings_to_game": 6.196
+      },
+      "cpu": {
+        "pre_launch": {
+          "samples": 10,
+          "mean_busy": 42.8,
+          "saturated": 0
+        },
+        "mo_to_game": {
+          "samples": 16,
+          "mean_busy": 47.8,
+          "saturated": 0
+        },
+        "game_to_data": {
+          "samples": 64,
+          "mean_busy": 50.2,
+          "saturated": 0
+        },
+        "data_to_menu": {
+          "samples": 60,
+          "mean_busy": 92.6,
+          "saturated": 40
+        }
+      },
+      "root_interval": {
+        "inside_read_MiB": 7884.7,
+        "outside_read_MiB": 8238.3,
+        "inside_cpu_s": 8.562,
+        "outside_cpu_s": 9.094,
+        "outer_duration_s": 2.009
+      },
+      "mo_at_game": {
+        "sample_lag": 0.075,
+        "cpu": 23.562,
+        "kernel": 12.219,
+        "read_count": 75750,
+        "read_MiB": 8344.13,
+        "peak_sampled_rss_MiB": 890.22,
+        "captured": 65
+      },
+      "game_at_menu": {
+        "sample_lag": 0.016,
+        "cpu": 307.328,
+        "kernel": 120.641,
+        "read_count": 851256,
+        "read_MiB": 4232.47,
+        "peak_sampled_rss_MiB": 10719.67,
+        "captured": 441
+      }
+    }
+  ],
+  "comparison": {
+    "mo_before_root": {
+      "stock": [
+        8.613,
+        8.406
+      ],
+      "tkl": [
+        8.639,
+        8.885
+      ],
+      "median_stock": 8.5095,
+      "median_tkl": 8.762,
+      "delta": 0.2525
+    },
+    "root_build": {
+      "stock": [
+        2.108,
+        1.741
+      ],
+      "tkl": [
+        1.974,
+        1.972
+      ],
+      "median_stock": 1.9245,
+      "median_tkl": 1.973,
+      "delta": 0.0485
+    },
+    "mappings_to_game": {
+      "stock": [
+        7.575,
+        6.196
+      ],
+      "tkl": [
+        5.013,
+        5.896
+      ],
+      "median_stock": 6.8855,
+      "median_tkl": 5.4545,
+      "delta": -1.431
+    },
+    "mo_to_game": {
+      "stock": [
+        18.311,
+        16.362
+      ],
+      "tkl": [
+        15.639,
+        16.767
+      ],
+      "median_stock": 17.3365,
+      "median_tkl": 16.203,
+      "delta": -1.1335
+    },
+    "game_to_input": {
+      "stock": [
+        37.416,
+        31.251
+      ],
+      "tkl": [
+        30.745,
+        32.769
+      ],
+      "median_stock": 34.3335,
+      "median_tkl": 31.757,
+      "delta": -2.5765
+    },
+    "input_to_data": {
+      "stock": [
+        32.369,
+        32.64
+      ],
+      "tkl": [
+        34.549,
+        33.117
+      ],
+      "median_stock": 32.5045,
+      "median_tkl": 33.833,
+      "delta": 1.3285
+    },
+    "game_to_data": {
+      "stock": [
+        69.785,
+        63.891
+      ],
+      "tkl": [
+        65.294,
+        65.886
+      ],
+      "median_stock": 66.838,
+      "median_tkl": 65.59,
+      "delta": -1.248
+    },
+    "data_to_menu": {
+      "stock": [
+        49.195,
+        63.695
+      ],
+      "tkl": [
+        51.43,
+        53.063
+      ],
+      "median_stock": 56.445,
+      "median_tkl": 52.2465,
+      "delta": -4.1985
+    },
+    "kid_distribution": {
+      "stock": [
+        0.976,
+        1.464
+      ],
+      "tkl": [
+        1.039,
+        1.124
+      ],
+      "median_stock": 1.22,
+      "median_tkl": 1.0815,
+      "delta": -0.1385
+    },
+    "game_to_menu": {
+      "stock": [
+        118.98,
+        127.586
+      ],
+      "tkl": [
+        116.724,
+        118.949
+      ],
+      "median_stock": 123.283,
+      "median_tkl": 117.8365,
+      "delta": -5.4465
+    },
+    "mo_to_menu": {
+      "stock": [
+        137.292,
+        143.948
+      ],
+      "tkl": [
+        132.363,
+        135.716
+      ],
+      "median_stock": 140.62,
+      "median_tkl": 134.0395,
+      "delta": -6.5805
+    },
+    "mo_at_game_cpu": {
+      "stock": [
+        26.562,
+        23.562
+      ],
+      "tkl": [
+        23.547,
+        24.453
+      ],
+      "median_stock": 25.062,
+      "median_tkl": 24.0,
+      "delta": -1.062
+    },
+    "game_at_menu_cpu": {
+      "stock": [
+        316.469,
+        307.328
+      ],
+      "tkl": [
+        322.797,
+        323.516
+      ],
+      "median_stock": 311.8985,
+      "median_tkl": 323.1565,
+      "delta": 11.258
+    }
+  }
+}

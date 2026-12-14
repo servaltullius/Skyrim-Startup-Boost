@@ -1,0 +1,194 @@
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -11,10 +11,15 @@
+ #include "MergeMapperPluginAPI.h"
+ #include "TrueHUDAPI.h"
+ 
++namespace Parsing { void BeginDiscovery(); }
++
+ void MessageHandler(SKSE::MessagingInterface::Message* a_msg)
+ {
+ 	switch (a_msg->type) {
+-	case SKSE::MessagingInterface::kDataLoaded:
++	case SKSE::MessagingInterface::kInputLoaded:
++        Parsing::BeginDiscovery();
++        break;
++    case SKSE::MessagingInterface::kDataLoaded:
+ 		OpenAnimationReplacer::GetSingleton().OnDataLoaded();
+ 		break;
+ 	case SKSE::MessagingInterface::kPostLoad:
+--- a/src/Parsing.cpp
++++ b/src/Parsing.cpp
+@@ -1,6 +1,9 @@
+ #include "Parsing.h"
+ 
+ #include <future>
++#include <mutex>
++#include <chrono>
++#include "StartupBatch.h"
+ #include <mmio/mmio.hpp>
+ #include <rapidjson/document.h>
+ #include <rapidjson/filereadstream.h>
+@@ -609,6 +612,111 @@
+ 		return p.get_future();
+ 	}
+ 
++// Included inside namespace Parsing. No game, form or animation work on this worker.
++namespace Discovery
++{
++    namespace fs = std::filesystem;
++    using Clock = std::chrono::steady_clock;
++    inline auto elapsed(Clock::time_point start)
++    {
++        return std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - start).count();
++    }
++
++    struct Snapshot {
++        fs::path base;
++        std::vector<fs::directory_entry> roots;
++        size_t files{}, dirs{};
++        int64_t ms{};
++    };
++
++    inline Snapshot scan(const fs::directory_entry& start)
++    {
++        const auto begin = Clock::now();
++        Snapshot s{};
++        s.base = fs::absolute(start.path());
++        for (fs::recursive_directory_iterator it(start), end; it != end; ++it) {
++            const auto& item = *it;
++            // Windows directory_entry already carries the directory attributes.
++            // For symlinks, use the same target query as the original.
++            if (!item.is_directory()) {
++                ++s.files;
++                continue;
++            }
++            ++s.dirs;
++            if (!IsPathValid(item.path())) {
++                it.disable_recursion_pending();
++                continue;
++            }
++            const auto stem = item.path().stem().string();
++            if (Utils::CompareStringsIgnoreCase(stem, "openanimationreplacer"sv) ||
++                Utils::CompareStringsIgnoreCase(stem, "dynamicanimationreplacer"sv)) {
++                s.roots.push_back(item);
++                it.disable_recursion_pending();
++            }
++        }
++        if (s.base != fs::absolute(start.path())) throw std::runtime_error("changed current directory");
++        s.ms = elapsed(begin);
++        return s;
++    }
++
++    struct Pending {
++        std::mutex mutex;
++        std::future<Snapshot> task;
++        bool started{};
++    };
++
++    // Process lifetime. Avoid joining a worker under the Windows loader lock
++    // if the game exits before DataLoaded. get() releases its state normally.
++    inline Pending& pending()
++    {
++        static auto* work = new Pending;
++        return *work;
++    }
++
++    inline std::optional<Snapshot> consume(const fs::directory_entry& start)
++    {
++        std::future<Snapshot> task;
++        {
++            auto& work = pending();
++            std::scoped_lock lock(work.mutex);
++            work.started = true;
++            task = std::move(work.task);
++        }
++        if (!task.valid()) return {};
++        try {
++            const auto begin = Clock::now();
++            auto s = task.get();
++            if (s.base != fs::absolute(start.path()) || s.roots.empty()) return {};
++            uint64_t fingerprint = 14695981039346656037ULL;
++            for (const auto& e : s.roots) {
++                if (!Utils::IsDirectory(e)) return {};
++                for (auto c : e.path().native()) fingerprint = (fingerprint ^ static_cast<uint16_t>(c)) * 1099511628211ULL;
++                fingerprint *= 1099511628211ULL;
++            }
++            logger::info("OARD1 {} {} {} {} {} {}", s.dirs, s.files, s.roots.size(), s.ms, elapsed(begin), fingerprint);
++            return s;
++        } catch (...) {
++            return {};
++        }
++    }
++}
++
++void BeginDiscovery()
++{
++    try {
++        auto& work = Discovery::pending();
++        std::scoped_lock lock(work.mutex);
++        if (work.started || StartupBatch::reference()) return;
++        work.started = true;
++        work.task = std::async(std::launch::async, [] {
++            return Discovery::scan(std::filesystem::directory_entry("data\\meshes\\"));
++        });
++    } catch (...) {
++        logger::warn("OAR discovery unavailable, retaining original traversal");
++    }
++}
++
++
+ 	void ParseDirectory(const std::filesystem::directory_entry& a_directory, ParseResults& a_outParseResults)
+ 	{
+ 		if (!Utils::Exists(a_directory)) {
+@@ -621,13 +729,7 @@
+ 
+ 		std::vector<std::future<void>> futures;
+ 
+-		for (std::filesystem::recursive_directory_iterator i(a_directory), end; i != end; ++i) {
+-			auto entry = *i;
+-			if (!Utils::IsDirectory(entry)) {
+-				continue;
+-			}
+-
+-			if (IsPathValid(entry.path())) {
++        const auto parseRoot = [&](const std::filesystem::directory_entry& entry) {
+ 				std::string stemString = entry.path().stem().string();
+ 				if (Utils::CompareStringsIgnoreCase(stemString, oarFolderName)) {
+ 					// we're in an OAR folder
+@@ -648,7 +750,7 @@
+ 							}
+ 						}
+ 					}
+-					i.disable_recursion_pending();
++					return true;
+ 				} else if (Utils::CompareStringsIgnoreCase(stemString, legacyFolderName)) {
+ 					// we're in the DAR folder
+ 					for (const auto& subEntry : std::filesystem::directory_iterator(entry)) {
+@@ -673,12 +775,20 @@
+ 							}
+ 						}
+ 					}
+-					i.disable_recursion_pending();
+-				}
+-			} else {
+-				i.disable_recursion_pending();
+-			}
+-		}
++					return true;
++				}
++            return false;
++        };
++        if (const auto ready = Discovery::consume(a_directory)) {
++            for (const auto& entry : ready->roots) parseRoot(entry);
++        } else {
++            logger::info("OARDfallback");
++            for (std::filesystem::recursive_directory_iterator i(a_directory), end; i != end; ++i) {
++                auto entry = *i;
++                if (!Utils::IsDirectory(entry)) continue;
++                if (!IsPathValid(entry.path()) || parseRoot(entry)) i.disable_recursion_pending();
++            }
++        }
+ 
+ 		if (Settings::bAsyncParsing) {
+ 			for (auto& future : futures) {

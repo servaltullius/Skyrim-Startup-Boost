@@ -1,0 +1,425 @@
+{
+ "verified": {
+  "usvfs_x64.dll": {
+   "bytes_in_image": 1839104,
+   "dll_sha256": "d05f3310a4d25332b00f45106c4ac6e82ee161970e4fbf3590e88a56980c016b",
+   "pdb_signature_verified": true
+  },
+  "fastersaveandstartuploading.dll": {
+   "bytes_in_image": 1191936,
+   "dll_sha256": "dc4a17c6bf7247ee77a41deefa0dd7800bc15222221e0d049d466887cea2d9cd",
+   "pdb_signature_verified": true
+  },
+  "pglite.dll": {
+   "bytes_in_image": 4415488,
+   "dll_sha256": "ed80e849474c576571e6baeda20b07e96dbfdcce959b4557a6da14d2d5a6d844",
+   "pdb_signature_verified": true
+  },
+  "modex.dll": {
+   "bytes_in_image": 2662400,
+   "dll_sha256": "247b12a39a0abe7ef7615767498dc5cfb7757cb5729aca26342c661441f950c9",
+   "pdb_signature_verified": true
+  },
+  "po3_keyworditemdistributor.dll": {
+   "bytes_in_image": 1507328,
+   "dll_sha256": "414f96e39fb3125c0253fed2d028a5b1c078db2be0fb6a0df14dbf15ca14d8f2",
+   "pdb_signature_verified": true
+  },
+  "openanimationreplacer.dll": {
+   "bytes_in_image": 2740224,
+   "dll_sha256": "3935b6603a17e1fadc33fae125720b77bdf175c3ee97c1e7d0beba10b0780478",
+   "pdb_signature_verified": true
+  }
+ },
+ "runs": {
+  "B6": {
+   "fastersaveandstartuploading.dll": {
+    "samples": 83,
+    "stages": {
+     "data": 61,
+     "listeners": 22
+    },
+    "sites": {
+     "plo::largeref::LargeRefIndexCore::Append": 25,
+     "plo::largeref::LargeRefIndexCore::WorldIndex::~WorldIndex": 15,
+     "plo::largeref::LargeRefIndexCore::IndexOneMap": 11,
+     "plo::modlist::ModListIndexCore::LowerAscii": 8,
+     "plo::modlist::ModListIndexCore::SyncListLocked": 6,
+     "plo::largeref::OnDataLoaded": 4,
+     "plo::pfm::`anonymous namespace'::h_fopen_s": 2,
+     "plo::modlist::ModListIndexCore::LookupModByName": 2,
+     "plo::sourcelist::OnDataLoaded": 2,
+     "plo::pfm::MappedStreamTable::ResolveOrMapByHandle": 1,
+     "plo::pfm::MappedStreamTable::TrackOpenCommon": 1,
+     "plo::pfm::MappedStreamTable::TryFread": 1,
+     "plo::modlist::ModListIndexCore::AddFiles": 1,
+     "plo::modlist::`anonymous namespace'::QueryMasterStatWin32": 1,
+     "plo::modlist::ModListIndexCore::CheckMastersChanged": 1,
+     "`plo::largeref::LargeRefIndexCore::RemoveFormID'::`2'::<>::operator": 1,
+     "plo::modlist::ModListIndexCore::Teardown": 1
+    },
+    "vector_growth_samples": 0,
+    "growth_sites": {}
+   },
+   "modex.dll": {
+    "samples": 96,
+    "stages": {
+     "listeners": 96
+    },
+    "sites": {
+     "Modex::Data::CacheItems<>": 18,
+     "Modex::Data::CacheCells": 13,
+     "Modex::Data::CacheStaticObjects<>": 11,
+     "Modex::po3_GetEditorID": 8,
+     "Modex::Data::GenerateCellList": 8,
+     "Modex::BaseObject::~BaseObject": 6,
+     "Modex::BaseObject::`scalar deleting destructor'": 5,
+     "Modex::TESFormWrapper::ValidateName": 4,
+     "Modex::TESFormWrapper::WGetEditorID": 4,
+     "Modex::Data::CacheNPCs<>": 4,
+     "Modex::BaseObject::BaseObject": 3,
+     "Modex::TESFormWrapper::WGetName": 2,
+     "Modex::Data::GenerateNPCFactionList": 2,
+     "Modex::TESFormWrapper::ValidateFilename": 2,
+     "Modex::TESFormWrapper::WGetPluginName": 2,
+     "nlohmann::json_abi_v3_12_0::detail::json_sax_dom_parser<>::number_unsigned": 1,
+     "ImGui::MemAlloc": 1,
+     "Modex::GraphicManager::GetD3D11Texture": 1,
+     "Modex::Data::Run": 1
+    },
+    "vector_growth_samples": 27,
+    "growth_sites": {
+     "Modex::Data::CacheItems<>": 13,
+     "Modex::Data::CacheStaticObjects<>": 7,
+     "Modex::BaseObject::`scalar deleting destructor'": 4,
+     "Modex::Data::CacheNPCs<>": 2,
+     "nlohmann::json_abi_v3_12_0::detail::json_sax_dom_parser<>::number_unsigned": 1
+    }
+   },
+   "openanimationreplacer.dll": {
+    "samples": 72,
+    "stages": {
+     "listeners": 72
+    },
+    "sites": {
+     "SubMod::SetAnimationFiles": 18,
+     "SubMod::AddReplacementAnimation": 18,
+     "OpenAnimationReplacer::CreateReplacementAnimations": 13,
+     "StartupBatch::Names::find<>": 9,
+     "ReplacerProjectData::TryAddAnimationToAnimationBundleNames": 6,
+     "AnimationReplacements::AddReplacementAnimation": 2,
+     "Concurrency::details::_Task_impl_base::_ScheduleTask": 1,
+     "Parsing::StripReplacerPath": 1,
+     "OpenAnimationReplacer::CreateReplacerMods": 1,
+     "StateDataContainer<>::StateDataContainer<>": 1,
+     "Parsing::ConvertVariantsPath": 1,
+     "ReplacementAnimationFile::Variant::Variant": 1
+    },
+    "vector_growth_samples": 2,
+    "growth_sites": {
+     "AnimationReplacements::AddReplacementAnimation": 2
+    }
+   },
+   "pglite.dll": {
+    "samples": 506,
+    "stages": {
+     "handoff": 1,
+     "listeners": 505
+    },
+    "sites": {
+     "PGLite::RecordUse::RecordUse": 105,
+     "PGLite::Plan::build": 80,
+     "PGLite::Uses::build": 37,
+     "MO2DataFolder::File::~File": 31,
+     "PGPlugin::MeshUseAttributes::MeshUseAttributes": 30,
+     "PGLite::Family::Member::Member": 26,
+     "`PGLite::Plan::build'::`2'::<>::operator": 25,
+     "PGLite::Runtime::registerStream": 21,
+     "nlohmann::json_abi_v3_12_0::basic_json<>::basic_json<>": 18,
+     "PGLite::Plan::addTargets": 18,
+     "nlohmann::json_abi_v3_12_0::basic_json<>::json_value::destroy": 17,
+     "PGLite::RecordSnapshot::capture": 17,
+     "PGNIFUtil::isFacegenMesh": 17,
+     "PGLite::Runtime::resolveSource": 10,
+     "PGLite::Runtime::registerPlanStreams": 10,
+     "PGLite::LightPlacerBridge::update": 8,
+     "PGLite::Uses::normalizedModelPath": 7,
+     "nlohmann::json_abi_v3_12_0::detail::parser<>::sax_parse_internal<>": 5,
+     "StringUtil::`anonymous namespace'::wideToMultiByte": 5,
+     "nlohmann::json_abi_v3_12_0::detail::json_sax_dom_parser<>::handle_value<>": 3
+    },
+    "vector_growth_samples": 217,
+    "growth_sites": {
+     "PGLite::RecordUse::RecordUse": 102,
+     "PGPlugin::MeshUseAttributes::MeshUseAttributes": 29,
+     "PGLite::Uses::build": 25,
+     "PGLite::Family::Member::Member": 25,
+     "PGLite::Plan::build": 24,
+     "MO2DataFolder::File::~File": 6,
+     "PGLite::LightPlacerBridge::update": 4,
+     "PGLite::RecordSnapshot::capture": 1,
+     "PGLite::Family::Member::~Member": 1
+    }
+   },
+   "po3_keyworditemdistributor.dll": {
+    "samples": 41,
+    "stages": {
+     "listeners": 41
+    },
+    "sites": {
+     "Filters<>::Filters<>": 5,
+     "Filters<>::~Filters<>": 5,
+     "Keyword::Dependencies::ResolveKeywords<>": 4,
+     "Keyword::Distributable<>::LookupForms": 3,
+     "fmt::v12::vformat": 3,
+     "ankerl::unordered_dense::v4_8_1::detail::table<>::emplace<>": 3,
+     "DependencyResolver<>::AddIsolated": 2,
+     "`Keyword::detail::formID_to_form'::`9'::<>::operator": 2,
+     "operator<<>": 2,
+     "RE::BGSKeywordForm::AddKeywords": 2,
+     "Startup::Candidates::ordered<>": 2,
+     "DependencyResolver<>::Node::addDependency": 1,
+     "DependencyResolver<>::~DependencyResolver<>": 1,
+     "Forms::LogFormLookup": 1,
+     "INI::Data::~Data": 1,
+     "ankerl::unordered_dense::v4_8_1::detail::table<>::allocate_buckets_from_shift": 1,
+     "Startup::Index::start": 1,
+     "Startup::Index::~Index": 1,
+     "tsl::detail_ordered_hash::ordered_hash<>::insert_impl<>": 1
+    },
+    "vector_growth_samples": 3,
+    "growth_sites": {
+     "`Keyword::detail::formID_to_form'::`9'::<>::operator": 2,
+     "ankerl::unordered_dense::v4_8_1::detail::table<>::emplace<>": 1
+    }
+   },
+   "usvfs_x64.dll": {
+    "samples": 386,
+    "stages": {
+     "early": 36,
+     "handoff": 6,
+     "data": 134,
+     "listeners": 210
+    },
+    "sites": {
+     "VirtualEntryReader::VirtualEntryReader": 49,
+     "usvfs::hook_GetFileAttributesExW": 33,
+     "VirtualEntryReader::~VirtualEntryReader": 22,
+     "usvfs::shared::string_cast_impl<>::cast": 19,
+     "gatherVirtualEntries": 18,
+     "boost::filesystem::detail::path_algorithms::filename_v3": 15,
+     "usvfs::fastCanonicalizePathW": 14,
+     "SourceDirectory::query": 14,
+     "ntdll_mess_NtCreateFile": 13,
+     "SourceDirectory::take": 13,
+     "usvfs::log::CallLogger::CallLogger": 12,
+     "snapshotTreeDirectory": 12,
+     "usvfs::RerouteW::create": 11,
+     "SourceDirectory::~SourceDirectory": 11,
+     "usvfs::UnicodeString::operator=": 10,
+     "startup::view::Scan::visit": 10,
+     "usvfs::hook_GetFileAttributesExA": 9,
+     "DirectoryScan::DirectoryScan": 9,
+     "usvfs::UnicodeString::appendPath": 8,
+     "CreateUnicodeString": 8
+    },
+    "vector_growth_samples": 1,
+    "growth_sites": {
+     "usvfs::MappedSourceRootFilter::collectSourceDirs": 1
+    }
+   }
+  },
+  "B7": {
+   "fastersaveandstartuploading.dll": {
+    "samples": 83,
+    "stages": {
+     "data": 62,
+     "listeners": 21
+    },
+    "sites": {
+     "plo::largeref::LargeRefIndexCore::Append": 17,
+     "plo::largeref::LargeRefIndexCore::WorldIndex::~WorldIndex": 15,
+     "plo::largeref::LargeRefIndexCore::IndexOneMap": 13,
+     "plo::modlist::ModListIndexCore::LowerAscii": 9,
+     "plo::pfm::MappedStreamTable::TryFread": 8,
+     "plo::modlist::ModListIndexCore::SyncListLocked": 4,
+     "plo::modlist::ModListIndexCore::LookupModByName": 3,
+     "plo::modlist::ModListIndexCore::ResolveMasters": 3,
+     "plo::sourcelist::SourceListIndexCore::InternAppend": 3,
+     "plo::sourcelist::OnDataLoaded": 3,
+     "plo::largeref::OnDataLoaded": 3,
+     "plo::pfm::`anonymous namespace'::h_fopen_s": 2
+    },
+    "vector_growth_samples": 0,
+    "growth_sites": {}
+   },
+   "modex.dll": {
+    "samples": 100,
+    "stages": {
+     "listeners": 100
+    },
+    "sites": {
+     "Modex::Data::CacheCells": 15,
+     "Modex::po3_GetEditorID": 10,
+     "Modex::Data::CacheItems<>": 10,
+     "Modex::BaseObject::`scalar deleting destructor'": 9,
+     "Modex::Data::CacheStaticObjects<>": 8,
+     "Modex::Data::GenerateCellList": 7,
+     "Modex::TESFormWrapper::WGetName": 6,
+     "Modex::BaseObject::~BaseObject": 5,
+     "Modex::Data::CacheNPCs<>": 5,
+     "Modex::Data::CacheNPCRefIds": 4,
+     "Modex::BaseObject::BaseObject": 4,
+     "Modex::TESFormWrapper::WGetEditorID": 3,
+     "Modex::TESFormWrapper::WGetPluginName": 3,
+     "Modex::TESFormWrapper::ValidateFilename": 2,
+     "Modex::TESFormWrapper::ValidateName": 2,
+     "Modex::StoreActorReference": 2,
+     "stbi_zlib_decode_malloc_guesssize_headerflag": 1,
+     "Modex::Data::GenerateNPCFactionList": 1,
+     "startup::records::indexFile": 1,
+     "startup::records::key": 1
+    },
+    "vector_growth_samples": 28,
+    "growth_sites": {
+     "Modex::BaseObject::`scalar deleting destructor'": 9,
+     "Modex::Data::CacheItems<>": 8,
+     "Modex::Data::CacheStaticObjects<>": 6,
+     "Modex::Data::CacheNPCs<>": 3,
+     "Modex::Data::CacheNPCRefIds": 2
+    }
+   },
+   "openanimationreplacer.dll": {
+    "samples": 81,
+    "stages": {
+     "listeners": 81
+    },
+    "sites": {
+     "OpenAnimationReplacer::CreateReplacementAnimations": 21,
+     "SubMod::AddReplacementAnimation": 16,
+     "SubMod::SetAnimationFiles": 13,
+     "StartupBatch::Names::find<>": 10,
+     "Parsing::StripReplacerPath": 5,
+     "ReplacerProjectData::TryAddAnimationToAnimationBundleNames": 5,
+     "Parsing::ConvertVariantsPath": 3,
+     "ReplacerMod::AddSubMod": 2,
+     "AnimationReplacements::AddReplacementAnimation": 2,
+     "`Parsing::ParseDirectory'::`2'::<>::operator": 1,
+     "ReplacementAnimationFile::`scalar deleting destructor'": 1,
+     "Parsing::SubModParseResult::~SubModParseResult": 1,
+     "SubMod::LoadParseResult": 1
+    },
+    "vector_growth_samples": 4,
+    "growth_sites": {
+     "ReplacerMod::AddSubMod": 2,
+     "AnimationReplacements::AddReplacementAnimation": 2
+    }
+   },
+   "pglite.dll": {
+    "samples": 401,
+    "stages": {
+     "listeners": 401
+    },
+    "sites": {
+     "PGLite::RecordUse::RecordUse": 73,
+     "PGLite::Plan::build": 46,
+     "PGLite::Uses::build": 34,
+     "PGLite::Family::Member::Member": 29,
+     "MO2DataFolder::File::~File": 23,
+     "`PGLite::Plan::build'::`2'::<>::operator": 21,
+     "PGNIFUtil::isFacegenMesh": 20,
+     "PGPlugin::MeshUseAttributes::MeshUseAttributes": 19,
+     "nlohmann::json_abi_v3_12_0::basic_json<>::basic_json<>": 17,
+     "nlohmann::json_abi_v3_12_0::basic_json<>::json_value::destroy": 17,
+     "PGLite::Plan::addTargets": 17,
+     "PGLite::RecordSnapshot::capture": 14,
+     "PGLite::Runtime::resolveSource": 11,
+     "PGLite::Runtime::registerStream": 11,
+     "nlohmann::json_abi_v3_12_0::detail::parser<>::sax_parse_internal<>": 6,
+     "PGLite::Runtime::registerPlanStreams": 6,
+     "PGLite::LightPlacerBridge::update": 6,
+     "PGLite::Uses::normalizedModelPath": 5,
+     "StringUtil::toLowerASCIIFast": 5,
+     "nlohmann::json_abi_v3_12_0::detail::json_sax_dom_parser<>::handle_value<>": 3
+    },
+    "vector_growth_samples": 159,
+    "growth_sites": {
+     "PGLite::RecordUse::RecordUse": 67,
+     "PGLite::Family::Member::Member": 27,
+     "PGLite::Uses::build": 19,
+     "PGPlugin::MeshUseAttributes::MeshUseAttributes": 18,
+     "PGLite::Plan::build": 12,
+     "MO2DataFolder::File::~File": 6,
+     "PGLite::LightPlacerBridge::update": 3,
+     "nlohmann::json_abi_v3_12_0::basic_json<>::create<>": 2,
+     "PGLite::RecordSnapshot::capture": 2,
+     "PGMeshPermutationTracker::FormKey::FormKey": 2
+    }
+   },
+   "po3_keyworditemdistributor.dll": {
+    "samples": 41,
+    "stages": {
+     "listeners": 41
+    },
+    "sites": {
+     "Filters<>::Filters<>": 8,
+     "Filters<>::~Filters<>": 4,
+     "Startup::Candidates::ordered<>": 4,
+     "Keyword::Distributable<>::LookupForms": 3,
+     "`Keyword::detail::formID_to_form'::`9'::<>::operator": 3,
+     "ankerl::unordered_dense::v4_8_1::detail::table<>::allocate_buckets_from_shift": 3,
+     "RE::BGSKeywordForm::AddKeywords": 3,
+     "Startup::run<>": 2,
+     "tsl::detail_ordered_hash::ordered_hash<>::insert_impl<>": 2,
+     "startup::rules::Reach<>::visit<>": 1,
+     "Keyword::Dependencies::ResolveKeywords<>": 1,
+     "describe<>": 1,
+     "INI::Data::~Data": 1,
+     "Forms::LogFormLookup": 1,
+     "Startup::Index::index": 1,
+     "Startup::Index::start": 1,
+     "clib_util::editorID::get_editorID": 1,
+     "Filter::Data::~Data": 1
+    },
+    "vector_growth_samples": 4,
+    "growth_sites": {
+     "`Keyword::detail::formID_to_form'::`9'::<>::operator": 3,
+     "Startup::Index::index": 1
+    }
+   },
+   "usvfs_x64.dll": {
+    "samples": 324,
+    "stages": {
+     "early": 23,
+     "handoff": 18,
+     "data": 116,
+     "listeners": 167
+    },
+    "sites": {
+     "VirtualEntryReader::VirtualEntryReader": 40,
+     "usvfs::hook_GetFileAttributesExW": 32,
+     "usvfs::shared::string_cast_impl<>::cast": 22,
+     "gatherVirtualEntries": 22,
+     "VirtualEntryReader::~VirtualEntryReader": 18,
+     "SourceDirectory::take": 17,
+     "usvfs::fastCanonicalizePathW": 16,
+     "SourceDirectory::query": 11,
+     "ntdll_mess_NtCreateFile": 10,
+     "SourceDirectory::~SourceDirectory": 9,
+     "boost::filesystem::detail::path_algorithms::filename_v3": 9,
+     "snapshotTreeDirectory": 8,
+     "usvfs::RerouteW::create": 8,
+     "usvfs::UnicodeString::appendPath": 7,
+     "usvfs::UnicodeString::UnicodeString": 7,
+     "applyReroute": 7,
+     "SourceDirectory::SourceDirectory": 7,
+     "usvfs::hook_GetFileAttributesExA": 6,
+     "CreateUnicodeString": 6,
+     "HandleRegistry<>::insertUnless<>": 6
+    },
+    "vector_growth_samples": 0,
+    "growth_sites": {}
+   }
+  }
+ }
+}

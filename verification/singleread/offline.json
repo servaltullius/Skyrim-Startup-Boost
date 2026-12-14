@@ -1,0 +1,41 @@
+{
+  "program": "d1207a7e4b8cd8c9ef7a2b5f6be4d3fc0be0d64c54f7e3979a32c3762c6a4ab9",
+  "lines": [
+    "mode 0 cap 0 compared 0 spilled 0 size 0",
+    "mode 1 cap 0 compared 36585 spilled 473416 size 0",
+    "mode 1 cap 2048 compared 36733 spilled 473268 size 2048",
+    "mode 1 cap 4096 compared 40252 spilled 469749 size 4096",
+    "mode 1 cap 33554432 compared 358098 spilled 151903 size 33554432",
+    "concurrent mode 1 cap 4096 total 1671680 mismatches 0",
+    "concurrent mode 1 cap 201326592 total 1671680 mismatches 0",
+    "mode 2 cap 0 compared 0 spilled 473416 size 0",
+    "mode 2 cap 2048 compared 0 spilled 473268 size 2048",
+    "mode 2 cap 4096 compared 0 spilled 469749 size 4096",
+    "mode 2 cap 33554432 compared 0 spilled 151903 size 33554432",
+    "concurrent mode 2 cap 4096 total 1671680 mismatches 0",
+    "concurrent mode 2 cap 201326592 total 1671680 mismatches 0",
+    "synthetic 0 0.015803 0.081202 0 8588752040",
+    "synthetic 1 0.016046 0.058179 4194304 8588752040",
+    "synthetic 1 0.016315 0.077895 4194304 8588752040",
+    "synthetic 0 0.016728 0.086013 0 8588752040",
+    "synthetic 0 0.016927 0.095039 0 8588752040",
+    "synthetic 1 0.017275 0.074471 4194304 8588752040",
+    "handoff 480001 21643 0"
+  ],
+  "off": {
+    "read": [
+      0.081202,
+      0.086013,
+      0.095039
+    ],
+    "mean": 0.087418
+  },
+  "enabled": {
+    "read": [
+      0.058179,
+      0.077895,
+      0.074471
+    ],
+    "mean": 0.07018166666666667
+  }
+}
