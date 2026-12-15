@@ -1,0 +1,924 @@
+{
+  "runs": {
+    "Gen1": {
+      "menu": 83.515,
+      "load": null,
+      "cpu": 15,
+      "game_menu": 68.178,
+      "dll_sha256": "FC82EC498DB1EFB33B8982A6512BBECBAE1B965F685E5914FDB7AD0A39FA506B",
+      "ini_sha256": "82207B658340817802F0CC28F82B0B2C816FA6E9E2EB24AC04945101FB933D63",
+      "effects": null,
+      "kid_rows": 5786,
+      "kid_removed": 0,
+      "kid_added": 0,
+      "oar_counts": {
+        "projects": 2,
+        "duplicates": 2,
+        "flags": 1268,
+        "warnings": 102,
+        "errors": 2
+      },
+      "world_diff": null,
+      "oar_diffs": null,
+      "phases": {
+        "mo_to_game": 15.338,
+        "game_to_input": 17.044036,
+        "input_to_data": 24.56,
+        "data_to_ready": 26.572964
+      },
+      "spans": {
+        "game_device": 11.189036,
+        "device_proxy": 4.815,
+        "proxy_init3d": 0.767,
+        "init3d_input": 0.273,
+        "input_sources": 6.539,
+        "sources_refs": 10.729,
+        "refs_data": 7.292,
+        "shader_markers": 0.771,
+        "dispatch": 27.093251
+      },
+      "loader_s": {
+        "input_sources": 6.539,
+        "sources_refs": 10.729,
+        "large_refs": 2.5,
+        "refs_dispatch": 2.808334,
+        "dispatch_fcl": 1.983666
+      },
+      "extra": {
+        "modex_ms": 2194,
+        "modex_counts": [
+          9809,
+          1926,
+          134529
+        ],
+        "pg_hold_ms": 656,
+        "pg_ms": {
+          "total": 2974,
+          "offline": 284,
+          "uses": 580,
+          "plan": 1351,
+          "streams": 594,
+          "records": 96,
+          "lights": 52,
+          "facegen": 14
+        }
+      },
+      "source_digest": 9095302068080396876,
+      "effects_added": null,
+      "effects_removed": null,
+      "shader": {
+        "input_queued": 0,
+        "compiled_before_drain": 0,
+        "queued": 0,
+        "compiled": 0,
+        "failed": 0,
+        "sync": 0,
+        "backpressure": 0,
+        "waits": 0,
+        "syncQi": 0,
+        "replay": 0,
+        "enqueueNs": 0,
+        "drainNs": 0
+      },
+      "d3d_cache": {
+        "hits": 118,
+        "native": 0,
+        "total_us": 267552
+      },
+      "kid_reference": 1,
+      "bg_launch": 0.38,
+      "bg_ready": 0.29,
+      "launcher": {
+        "startup": 0.467705,
+        "game_plugin": 1.038,
+        "before_root": 5.835,
+        "root_build": 1.589,
+        "after_root": 6.407964
+      },
+      "postpost_device": 5.951,
+      "mapper_s": 0.619883
+    },
+    "Gen2": {
+      "menu": 86.598,
+      "load": null,
+      "cpu": 21,
+      "game_menu": 70.658,
+      "dll_sha256": "FC82EC498DB1EFB33B8982A6512BBECBAE1B965F685E5914FDB7AD0A39FA506B",
+      "ini_sha256": "82207B658340817802F0CC28F82B0B2C816FA6E9E2EB24AC04945101FB933D63",
+      "effects": null,
+      "kid_rows": 5786,
+      "kid_removed": 1,
+      "kid_added": 1,
+      "oar_counts": {
+        "projects": 2,
+        "duplicates": 2,
+        "flags": 1268,
+        "warnings": 102,
+        "errors": 2
+      },
+      "world_diff": null,
+      "oar_diffs": null,
+      "phases": {
+        "mo_to_game": 15.94,
+        "game_to_input": 18.604401,
+        "input_to_data": 25.163,
+        "data_to_ready": 26.890599
+      },
+      "spans": {
+        "game_device": 12.597401,
+        "device_proxy": 4.778,
+        "proxy_init3d": 0.94,
+        "init3d_input": 0.289,
+        "input_sources": 7.218,
+        "sources_refs": 10.543,
+        "refs_data": 7.402,
+        "shader_markers": 0.931,
+        "dispatch": 27.418685
+      },
+      "loader_s": {
+        "input_sources": 7.218,
+        "sources_refs": 10.543,
+        "large_refs": 2.5,
+        "refs_dispatch": 2.892086,
+        "dispatch_fcl": 2.009914
+      },
+      "extra": {
+        "modex_ms": 2199,
+        "modex_counts": [
+          9809,
+          1926,
+          134529
+        ],
+        "pg_hold_ms": 658,
+        "pg_ms": {
+          "total": 2983,
+          "offline": 304,
+          "uses": 549,
+          "plan": 1381,
+          "streams": 590,
+          "records": 95,
+          "lights": 47,
+          "facegen": 14
+        }
+      },
+      "source_digest": 9095302068080396876,
+      "effects_added": null,
+      "effects_removed": null,
+      "shader": {
+        "input_queued": 0,
+        "compiled_before_drain": 0,
+        "queued": 0,
+        "compiled": 0,
+        "failed": 0,
+        "sync": 0,
+        "backpressure": 0,
+        "waits": 0,
+        "syncQi": 0,
+        "replay": 0,
+        "enqueueNs": 0,
+        "drainNs": 0
+      },
+      "d3d_cache": {
+        "hits": 118,
+        "native": 0,
+        "total_us": 263357
+      },
+      "kid_reference": 2,
+      "bg_launch": 1.37,
+      "bg_ready": 1.68,
+      "launcher": {
+        "startup": 0.466668,
+        "game_plugin": 1.069,
+        "before_root": 5.767,
+        "root_build": 1.43,
+        "after_root": 7.207599
+      },
+      "postpost_device": 7.035,
+      "mapper_s": 0.608525
+    },
+    "Off1": {
+      "menu": 80.839,
+      "load": 23.439,
+      "cpu": 8,
+      "game_menu": 66.459,
+      "dll_sha256": "FC82EC498DB1EFB33B8982A6512BBECBAE1B965F685E5914FDB7AD0A39FA506B",
+      "ini_sha256": "82207B658340817802F0CC28F82B0B2C816FA6E9E2EB24AC04945101FB933D63",
+      "effects": 377,
+      "kid_rows": 5786,
+      "kid_removed": 0,
+      "kid_added": 0,
+      "oar_counts": {
+        "projects": 17,
+        "duplicates": 9,
+        "flags": 1434,
+        "warnings": 102,
+        "errors": 2
+      },
+      "world_diff": [],
+      "oar_diffs": {},
+      "phases": {
+        "mo_to_game": 14.38,
+        "game_to_input": 16.604738,
+        "input_to_data": 23.761,
+        "data_to_ready": 26.093262
+      },
+      "spans": {
+        "game_device": 10.951738,
+        "device_proxy": 4.648,
+        "proxy_init3d": 0.735,
+        "init3d_input": 0.27,
+        "input_sources": 6.276,
+        "sources_refs": 10.233,
+        "refs_data": 7.252,
+        "shader_markers": 0.724,
+        "dispatch": 26.852482
+      },
+      "loader_s": {
+        "input_sources": 6.276,
+        "sources_refs": 10.233,
+        "large_refs": 2.5,
+        "refs_dispatch": 2.736543,
+        "dispatch_fcl": 2.015457
+      },
+      "extra": {
+        "modex_ms": 2172,
+        "modex_counts": [
+          9809,
+          1926,
+          134529
+        ],
+        "pg_hold_ms": 604,
+        "pg_ms": {
+          "total": 2901,
+          "offline": 294,
+          "uses": 532,
+          "plan": 1337,
+          "streams": 575,
+          "records": 97,
+          "lights": 48,
+          "facegen": 15
+        }
+      },
+      "source_digest": 9095302068080396876,
+      "effects_added": 0,
+      "effects_removed": 0,
+      "shader": {
+        "input_queued": 0,
+        "compiled_before_drain": 0,
+        "queued": 0,
+        "compiled": 0,
+        "failed": 0,
+        "sync": 0,
+        "backpressure": 0,
+        "waits": 0,
+        "syncQi": 0,
+        "replay": 0,
+        "enqueueNs": 0,
+        "drainNs": 0
+      },
+      "d3d_cache": {
+        "hits": 118,
+        "native": 0,
+        "total_us": 219547
+      },
+      "kid_reference": 1,
+      "bg_launch": 0.6,
+      "bg_ready": 0.37,
+      "launcher": {
+        "startup": 0.452808,
+        "game_plugin": 0.997,
+        "before_root": 5.854,
+        "root_build": 1.51,
+        "after_root": 5.566262
+      },
+      "postpost_device": 5.992
+    },
+    "On1": {
+      "menu": 78.935,
+      "load": 23.281,
+      "cpu": 12,
+      "game_menu": 63.978,
+      "dll_sha256": "FC82EC498DB1EFB33B8982A6512BBECBAE1B965F685E5914FDB7AD0A39FA506B",
+      "ini_sha256": "82207B658340817802F0CC28F82B0B2C816FA6E9E2EB24AC04945101FB933D63",
+      "effects": 377,
+      "kid_rows": 5786,
+      "kid_removed": 0,
+      "kid_added": 0,
+      "oar_counts": {
+        "projects": 17,
+        "duplicates": 9,
+        "flags": 1434,
+        "warnings": 102,
+        "errors": 2
+      },
+      "world_diff": [],
+      "oar_diffs": {},
+      "phases": {
+        "mo_to_game": 14.957,
+        "game_to_input": 13.534959,
+        "input_to_data": 24.073,
+        "data_to_ready": 26.370041
+      },
+      "spans": {
+        "game_device": 7.755959,
+        "device_proxy": 4.774,
+        "proxy_init3d": 0.758,
+        "init3d_input": 0.247,
+        "input_sources": 6.304,
+        "sources_refs": 10.419,
+        "refs_data": 7.35,
+        "shader_markers": 0.722,
+        "dispatch": 26.745547
+      },
+      "loader_s": {
+        "input_sources": 6.304,
+        "sources_refs": 10.419,
+        "large_refs": 2.5,
+        "refs_dispatch": 2.812725,
+        "dispatch_fcl": 2.037275
+      },
+      "extra": {
+        "modex_ms": 2174,
+        "modex_counts": [
+          9809,
+          1926,
+          134529
+        ],
+        "pg_hold_ms": 605,
+        "pg_ms": {
+          "total": 2872,
+          "offline": 287,
+          "uses": 531,
+          "plan": 1325,
+          "streams": 572,
+          "records": 95,
+          "lights": 46,
+          "facegen": 15
+        }
+      },
+      "source_digest": 9095302068080396876,
+      "effects_added": 0,
+      "effects_removed": 0,
+      "shader": {
+        "input_queued": 0,
+        "compiled_before_drain": 0,
+        "queued": 0,
+        "compiled": 0,
+        "failed": 0,
+        "sync": 0,
+        "backpressure": 0,
+        "waits": 0,
+        "syncQi": 0,
+        "replay": 0,
+        "enqueueNs": 0,
+        "drainNs": 0
+      },
+      "d3d_cache": {
+        "hits": 118,
+        "native": 0,
+        "total_us": 230571
+      },
+      "kid_reference": 1,
+      "bg_launch": 0.29,
+      "bg_ready": 0.27,
+      "launcher": {
+        "startup": 0.48581,
+        "game_plugin": 1.003,
+        "before_root": 5.835,
+        "root_build": 1.546,
+        "after_root": 6.087041
+      },
+      "postpost_device": 2.93,
+      "mapper_s": 0.60552
+    },
+    "On2": {
+      "menu": 77.692,
+      "load": 23.107,
+      "cpu": 18,
+      "game_menu": 62.92,
+      "dll_sha256": "FC82EC498DB1EFB33B8982A6512BBECBAE1B965F685E5914FDB7AD0A39FA506B",
+      "ini_sha256": "82207B658340817802F0CC28F82B0B2C816FA6E9E2EB24AC04945101FB933D63",
+      "effects": 378,
+      "kid_rows": 5786,
+      "kid_removed": 0,
+      "kid_added": 0,
+      "oar_counts": {
+        "projects": 17,
+        "duplicates": 9,
+        "flags": 1434,
+        "warnings": 102,
+        "errors": 2
+      },
+      "world_diff": [],
+      "oar_diffs": {},
+      "phases": {
+        "mo_to_game": 14.771,
+        "game_to_input": 13.433862,
+        "input_to_data": 23.56,
+        "data_to_ready": 25.927138
+      },
+      "spans": {
+        "game_device": 7.794862,
+        "device_proxy": 4.638,
+        "proxy_init3d": 0.715,
+        "init3d_input": 0.286,
+        "input_sources": 6.229,
+        "sources_refs": 10.207,
+        "refs_data": 7.124,
+        "shader_markers": 0.823,
+        "dispatch": 26.432037
+      },
+      "loader_s": {
+        "input_sources": 6.229,
+        "sources_refs": 10.207,
+        "large_refs": 2.4,
+        "refs_dispatch": 2.774816,
+        "dispatch_fcl": 1.949184
+      },
+      "extra": {
+        "modex_ms": 2165,
+        "modex_counts": [
+          9809,
+          1926,
+          134529
+        ],
+        "pg_hold_ms": 603,
+        "pg_ms": {
+          "total": 2854,
+          "offline": 285,
+          "uses": 526,
+          "plan": 1323,
+          "streams": 567,
+          "records": 91,
+          "lights": 45,
+          "facegen": 14
+        }
+      },
+      "source_digest": 9095302068080396876,
+      "effects_added": 1,
+      "effects_removed": 0,
+      "shader": {
+        "input_queued": 0,
+        "compiled_before_drain": 0,
+        "queued": 0,
+        "compiled": 0,
+        "failed": 0,
+        "sync": 0,
+        "backpressure": 0,
+        "waits": 0,
+        "syncQi": 0,
+        "replay": 0,
+        "enqueueNs": 0,
+        "drainNs": 0
+      },
+      "d3d_cache": {
+        "hits": 118,
+        "native": 0,
+        "total_us": 230255
+      },
+      "kid_reference": 1,
+      "bg_launch": 0.24,
+      "bg_ready": 0.3,
+      "launcher": {
+        "startup": 0.460025,
+        "game_plugin": 1.002,
+        "before_root": 5.851,
+        "root_build": 1.44,
+        "after_root": 6.018138
+      },
+      "postpost_device": 2.995,
+      "mapper_s": 0.60211
+    },
+    "Off2": {
+      "menu": 80.669,
+      "load": 23.492,
+      "cpu": 26,
+      "game_menu": 65.908,
+      "dll_sha256": "FC82EC498DB1EFB33B8982A6512BBECBAE1B965F685E5914FDB7AD0A39FA506B",
+      "ini_sha256": "82207B658340817802F0CC28F82B0B2C816FA6E9E2EB24AC04945101FB933D63",
+      "effects": 377,
+      "kid_rows": 5786,
+      "kid_removed": 1,
+      "kid_added": 1,
+      "oar_counts": {
+        "projects": 17,
+        "duplicates": 9,
+        "flags": 1434,
+        "warnings": 102,
+        "errors": 2
+      },
+      "world_diff": [],
+      "oar_diffs": {},
+      "phases": {
+        "mo_to_game": 14.76,
+        "game_to_input": 16.151191,
+        "input_to_data": 23.832,
+        "data_to_ready": 25.925809
+      },
+      "spans": {
+        "game_device": 10.495191,
+        "device_proxy": 4.663,
+        "proxy_init3d": 0.723,
+        "init3d_input": 0.27,
+        "input_sources": 6.374,
+        "sources_refs": 10.293,
+        "refs_data": 7.165,
+        "shader_markers": 0.904,
+        "dispatch": 26.342671
+      },
+      "loader_s": {
+        "input_sources": 6.374,
+        "sources_refs": 10.293,
+        "large_refs": 2.5,
+        "refs_dispatch": 2.727615,
+        "dispatch_fcl": 1.937385
+      },
+      "extra": {
+        "modex_ms": 2174,
+        "modex_counts": [
+          9809,
+          1926,
+          134529
+        ],
+        "pg_hold_ms": 604,
+        "pg_ms": {
+          "total": 2864,
+          "offline": 285,
+          "uses": 525,
+          "plan": 1329,
+          "streams": 567,
+          "records": 94,
+          "lights": 46,
+          "facegen": 15
+        }
+      },
+      "source_digest": 9095302068080396876,
+      "effects_added": 0,
+      "effects_removed": 0,
+      "shader": {
+        "input_queued": 0,
+        "compiled_before_drain": 0,
+        "queued": 0,
+        "compiled": 0,
+        "failed": 0,
+        "sync": 0,
+        "backpressure": 0,
+        "waits": 0,
+        "syncQi": 0,
+        "replay": 0,
+        "enqueueNs": 0,
+        "drainNs": 0
+      },
+      "d3d_cache": {
+        "hits": 118,
+        "native": 0,
+        "total_us": 233012
+      },
+      "kid_reference": 2,
+      "bg_launch": 0.52,
+      "bg_ready": 0.27,
+      "launcher": {
+        "startup": 0.432382,
+        "game_plugin": 0.984,
+        "before_root": 5.843,
+        "root_build": 1.949,
+        "after_root": 5.551809
+      },
+      "postpost_device": 5.71
+    },
+    "Ref1": {
+      "menu": 80.72,
+      "load": 23.117,
+      "cpu": 5,
+      "game_menu": 66.536,
+      "dll_sha256": "A98EC6B7359623A6BFAE4D7B92D9EBBE4BA00D17DFB37FB0E9A960A9F8F61B2E",
+      "ini_sha256": "A124ACC85F9AB99CA41423BD0AFD1B49B2571FD6BC33B2B978EA710186A821FD",
+      "effects": 378,
+      "kid_rows": 5786,
+      "kid_removed": 1,
+      "kid_added": 1,
+      "oar_counts": {
+        "projects": 17,
+        "duplicates": 9,
+        "flags": 1434,
+        "warnings": 102,
+        "errors": 2
+      },
+      "world_diff": [],
+      "oar_diffs": {},
+      "phases": {
+        "mo_to_game": 14.184,
+        "game_to_input": 16.543086,
+        "input_to_data": 24.012,
+        "data_to_ready": 25.980914
+      },
+      "spans": {
+        "game_device": 10.808086,
+        "device_proxy": 4.725,
+        "proxy_init3d": 0.744,
+        "init3d_input": 0.266,
+        "input_sources": 6.249,
+        "sources_refs": 10.488,
+        "refs_data": 7.275,
+        "shader_markers": 0.767,
+        "dispatch": 26.659629
+      },
+      "loader_s": {
+        "input_sources": 6.249,
+        "sources_refs": 10.488,
+        "large_refs": 2.5,
+        "refs_dispatch": 2.801984,
+        "dispatch_fcl": 1.973017
+      },
+      "extra": {
+        "modex_ms": 2171,
+        "modex_counts": [
+          9809,
+          1926,
+          134529
+        ],
+        "pg_hold_ms": 606,
+        "pg_ms": {
+          "total": 2858,
+          "offline": 282,
+          "uses": 524,
+          "plan": 1321,
+          "streams": 567,
+          "records": 98,
+          "lights": 49,
+          "facegen": 15
+        }
+      },
+      "source_digest": 9095302068080396876,
+      "effects_added": 1,
+      "effects_removed": 0,
+      "shader": {
+        "input_queued": 0,
+        "compiled_before_drain": 0,
+        "queued": 0,
+        "compiled": 0,
+        "failed": 0,
+        "sync": 0,
+        "backpressure": 0,
+        "waits": 0,
+        "syncQi": 0,
+        "replay": 0,
+        "enqueueNs": 0,
+        "drainNs": 0
+      },
+      "d3d_cache": {
+        "hits": 118,
+        "native": 0,
+        "total_us": 223184
+      },
+      "kid_reference": 2,
+      "bg_launch": 0.6,
+      "bg_ready": 0.34,
+      "walk": {
+        "ahead": 0,
+        "installed": 1,
+        "restored": 1,
+        "failed": 0,
+        "ready": 0,
+        "live": 297698,
+        "files": 220622,
+        "opens": 19271,
+        "ends": 19271,
+        "wait_us": 6367379,
+        "live_us": 3404220,
+        "api_us": 2663054,
+        "prepared": 0,
+        "items": 0,
+        "worker_us": 0,
+        "lead_us": 0,
+        "changed": 0,
+        "names": 0,
+        "sizes": 0,
+        "attrs": 0,
+        "errors": 0,
+        "equal": false
+      },
+      "launcher": {
+        "startup": 0.434581,
+        "game_plugin": 0.98,
+        "before_root": 5.855,
+        "root_build": 1.444,
+        "after_root": 5.470914
+      },
+      "postpost_device": 5.854
+    },
+    "Audit1": {
+      "menu": 80.784,
+      "load": 23.122,
+      "cpu": 3,
+      "game_menu": 66.666,
+      "dll_sha256": "A98EC6B7359623A6BFAE4D7B92D9EBBE4BA00D17DFB37FB0E9A960A9F8F61B2E",
+      "ini_sha256": "A4C909191C66D69CFC5DCAF326E80D66445EE6EE988D290A4E2EF3BC5899AAB4",
+      "effects": 377,
+      "kid_rows": 5786,
+      "kid_removed": 1,
+      "kid_added": 1,
+      "oar_counts": {
+        "projects": 17,
+        "duplicates": 9,
+        "flags": 1434,
+        "warnings": 102,
+        "errors": 2
+      },
+      "world_diff": [],
+      "oar_diffs": {},
+      "phases": {
+        "mo_to_game": 14.118,
+        "game_to_input": 17.185249,
+        "input_to_data": 23.729,
+        "data_to_ready": 25.751751
+      },
+      "spans": {
+        "game_device": 11.470249,
+        "device_proxy": 4.694,
+        "proxy_init3d": 0.758,
+        "init3d_input": 0.263,
+        "input_sources": 6.309,
+        "sources_refs": 10.212,
+        "refs_data": 7.208,
+        "shader_markers": 0.912,
+        "dispatch": 26.526296
+      },
+      "loader_s": {
+        "input_sources": 6.309,
+        "sources_refs": 10.212,
+        "large_refs": 2.4,
+        "refs_dispatch": 2.806795,
+        "dispatch_fcl": 2.001205
+      },
+      "extra": {
+        "modex_ms": 2172,
+        "modex_counts": [
+          9809,
+          1926,
+          134529
+        ],
+        "pg_hold_ms": 604,
+        "pg_ms": {
+          "total": 2849,
+          "offline": 283,
+          "uses": 527,
+          "plan": 1326,
+          "streams": 558,
+          "records": 92,
+          "lights": 45,
+          "facegen": 15
+        }
+      },
+      "source_digest": 9095302068080396876,
+      "effects_added": 0,
+      "effects_removed": 0,
+      "shader": {
+        "input_queued": 0,
+        "compiled_before_drain": 0,
+        "queued": 0,
+        "compiled": 0,
+        "failed": 0,
+        "sync": 0,
+        "backpressure": 0,
+        "waits": 0,
+        "syncQi": 0,
+        "replay": 0,
+        "enqueueNs": 0,
+        "drainNs": 0
+      },
+      "d3d_cache": {
+        "hits": 118,
+        "native": 0,
+        "total_us": 251889
+      },
+      "kid_reference": 2,
+      "bg_launch": 0.6,
+      "bg_ready": 0.27,
+      "walk": {
+        "ahead": 1,
+        "installed": 1,
+        "restored": 1,
+        "failed": 0,
+        "ready": 1,
+        "live": 297698,
+        "files": 220622,
+        "opens": 19271,
+        "ends": 19271,
+        "wait_us": 6977819,
+        "live_us": 3475740,
+        "api_us": 2718684,
+        "prepared": 297698,
+        "items": 220622,
+        "worker_us": 3697934,
+        "lead_us": 3279849,
+        "changed": 0,
+        "names": 0,
+        "sizes": 0,
+        "attrs": 0,
+        "errors": 0,
+        "equal": true
+      },
+      "launcher": {
+        "startup": 0.440812,
+        "game_plugin": 0.985,
+        "before_root": 5.707,
+        "root_build": 1.457,
+        "after_root": 5.527751
+      },
+      "postpost_device": 5.872
+    }
+  },
+  "lists": {
+    "data_grass_.cache": {
+      "items": 10548,
+      "sequence": "82fcbefcac1992559f23c7980dad780f72fd358babbca861f65d0e65b88c4dfb"
+    },
+    "data_interface_.cache": {
+      "items": 5095,
+      "sequence": "0744b216ee0a58215efbd079af4d9679afd63f340e6254e9c47ba6236e39e02a"
+    },
+    "data_meshes_.cache": {
+      "items": 144099,
+      "sequence": "60824e9b611fd7d5591310f2061bd15bc9c4763695b1c256e7ffcb8645e135ae"
+    },
+    "data_music_.cache": {
+      "items": 583,
+      "sequence": "01295be0ac566dd1374c812f7ecfaf7f51a643a8361f8bbee4a5005fb2411f3a"
+    },
+    "data_scripts_.cache": {
+      "items": 4243,
+      "sequence": "05e5ef6603a9eeb640887bea3be91d8f1dd249d33a28688faaa5160a8691f4fc"
+    },
+    "data_sound_.cache": {
+      "items": 34763,
+      "sequence": "e5eec6ec64799c22b785376fd8fc814ac5f9ed92c0fb5ffb19fc2c5d6f9a49ed"
+    },
+    "data_strings_.cache": {
+      "items": 771,
+      "sequence": "a57153b6678b183b9cc87163e99a783ae3105acb94350b222e5c60b3646a74d8"
+    },
+    "data_textures_.cache": {
+      "items": 20520,
+      "sequence": "902d61011a495bc85ba968f7c6213326666c9c965e7603036871ccf96be82982"
+    }
+  },
+  "comparison": {
+    "pairs": [
+      {
+        "order": [
+          "Off1",
+          "On1"
+        ],
+        "off_minus_on_s": {
+          "mo_game": -0.577,
+          "game_device": 3.195779,
+          "device_input": -0.126,
+          "input_data": -0.312,
+          "data_ready": -0.276779,
+          "game_input": 3.069779,
+          "menu": 1.904,
+          "load": 0.158
+        }
+      },
+      {
+        "order": [
+          "On2",
+          "Off2"
+        ],
+        "off_minus_on_s": {
+          "mo_game": -0.011,
+          "game_device": 2.700329,
+          "device_input": 0.017,
+          "input_data": 0.272,
+          "data_ready": -0.001329,
+          "game_input": 2.717329,
+          "menu": 2.977,
+          "load": 0.385
+        }
+      }
+    ],
+    "mean_s": {
+      "Off": {
+        "mo_game": 14.57,
+        "game_device": 10.723465,
+        "device_input": 5.6545,
+        "input_data": 23.7965,
+        "data_ready": 26.009535,
+        "game_input": 16.377965,
+        "menu": 80.754,
+        "load": 23.4655
+      },
+      "On": {
+        "mo_game": 14.864,
+        "game_device": 7.77541,
+        "device_input": 5.709,
+        "input_data": 23.8165,
+        "data_ready": 26.148589,
+        "game_input": 13.48441,
+        "menu": 78.3135,
+        "load": 23.194
+      }
+    }
+  }
+}
