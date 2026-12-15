@@ -683,7 +683,7 @@ class Documents(unittest.TestCase):
         text = suite.readme().decode()
         config = (suite.SUITE / 'SuiteConfig.h').read_text(encoding='utf-8')
         names = config.split('moduleNames[]', 1)[1].split('};', 1)[0]
-        defaults = re.sub(r'#ifdef STARTUP_(?:OAR|CAST)_TRIAL.*?#endif', '', names, flags=re.S)
+        defaults = re.sub(r'#ifdef STARTUP_(?:OAR|CAST|FILE)_TRIAL.*?#endif', '', names, flags=re.S)
         modules = re.findall(r'"(\w+)"', defaults)
         self.assertEqual(len(modules), 12)
         legacy = re.findall(r'L"([\w.]+\.dll)"', (suite.SUITE / 'SuiteModules.h').read_text(encoding='utf-8'))

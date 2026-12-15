@@ -46,6 +46,9 @@ namespace {
 #ifdef STARTUP_CAST_TRIAL
         "DynamicCastCache",
 #endif
+#ifdef STARTUP_FILE_TRIAL
+        "PluginFiles",
+#endif
     };
     static_assert(std::size(sections) == moduleCount);
 
@@ -68,6 +71,12 @@ namespace {
         const auto shipped = readConfig(ini);
         CHECK(shipped.status == ReadStatus::ok && !shipped.invalidValues);
         checkDefaults(shipped.config);
+#ifdef STARTUP_FILE_TRIAL
+        CHECK(!shipped.config.mappedReads);
+        CHECK(!parseConfig("[General]\nMappedReads=1").config.mappedReads);
+        CHECK(parseConfig("[PluginFiles]\nMappedReads=1").config.mappedReads);
+        CHECK(!parseConfig("[PluginFiles]\nMappedReads=invalid").config.mappedReads);
+#endif
         const auto values = parseConfig(
             "\xEF\xBB\xBF ; comment\r\n# more\r\n[ cHiLdWaLk ] # section\r\n"
             " Enabled = oFF ; disabled\nAUDIT = YeS\r[FoNTCache]\nAudit = TrUe#comment\n"

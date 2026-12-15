@@ -55,15 +55,17 @@ param(
     [switch]$TestStartupSuite,
     [switch]$OarTrial,
     [switch]$CastTrial,
+    [switch]$FileTrial,
     [string]$PrebuiltLibDir
 )
 $ErrorActionPreference = 'Stop'
 if ($OarTrial -and (!$ActiveStartupSuite -or !$BuildRoot)) { throw 'Use OarTrial with ActiveStartupSuite and a separate build root.' }
+if ($FileTrial -and (!$OarTrial -or $CastTrial)) { throw 'FileTrial requires OarTrial without CastTrial.' }
 if ($CastTrial -and !$OarTrial) { throw 'Use CastTrial with OarTrial and a separate build root.' }
 if ($TestStartupSuite -and !$ActiveStartupSuite) { throw 'Use TestStartupSuite with ActiveStartupSuite.' }
 if ($ActiveStartupSuite) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial') {
             throw 'Select the integrated startup suite only.'
         }
     }
@@ -382,6 +384,7 @@ try {
     $compile += $sdkFlags.Include
     if ($OarTrial) { $compile += '/DSTARTUP_OAR_TRIAL=1' }
     if ($CastTrial) { $compile += '/DSTARTUP_CAST_TRIAL=1' }
+    if ($FileTrial) { $compile += '/DSTARTUP_FILE_TRIAL=1' }
     if ($StartupD3DCache -or $ActiveToolhelpFast -or $ActiveStartupSuite) {
         $mh=Find-StartupHeader 'MinHook.h'
         $mhSrc=Join-Path $mh.Directory.Parent.FullName 'src'
@@ -423,6 +426,20 @@ try {
                 if ($LASTEXITCODE) { throw 'Cast table test link failed' }
                 & "$out\CastTable.exe"
                 if ($LASTEXITCODE) { throw 'Cast table tests failed' }
+            }
+            if ($FileTrial) {
+                cl.exe @testFlags /W4 /WX "/Fo$out\PluginFiles.obj" tests\PluginFiles.cpp
+                if ($LASTEXITCODE) { throw 'Plugin file test compilation failed' }
+                link.exe /nologo /machine:x64 "/out:$out\PluginFiles.exe" "$out\PluginFiles.obj" @($sdkFlags.Library)
+                if ($LASTEXITCODE) { throw 'Plugin file test link failed' }
+                & "$out\PluginFiles.exe"
+                if ($LASTEXITCODE) { throw 'Plugin file tests failed' }
+                cl.exe @testFlags /W4 /WX /D_CRT_SECURE_NO_WARNINGS "/Fo$out\PluginFileStreams.obj" tests\PluginFileStreams.cpp
+                if ($LASTEXITCODE) { throw 'Plugin stream test compilation failed' }
+                link.exe /nologo /machine:x64 "/out:$out\PluginFileStreams.exe" "$out\PluginFileStreams.obj" @($sdkFlags.Library)
+                if ($LASTEXITCODE) { throw 'Plugin stream test link failed' }
+                & "$out\PluginFileStreams.exe"
+                if ($LASTEXITCODE) { throw 'Plugin stream tests failed' }
             }
         }
         if ($TestD3DCache) {
@@ -478,6 +495,7 @@ try {
                  '.\startup\kid\SuiteKid.cpp','.\startup\compass\SuiteCompass.cpp')
         if ($OarTrial) { $suiteSources += '.\startup\oar\SuiteOar.cpp' }
         if ($CastTrial) { $suiteSources += '.\startup\cast\SuiteCast.cpp' }
+        if ($FileTrial) { $suiteSources += '.\startup\pluginfiles\SuiteFiles.cpp' }
         foreach ($file in $suiteSources) {
             $unit = [IO.Path]::GetFileNameWithoutExtension($file)
             $obj = "$base.$unit.obj"
@@ -536,6 +554,7 @@ try {
         Copy-Item -LiteralPath '.\startup\suite\ActiveStartupSuite.ini' -Destination "$base.ini"
         if ($OarTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[OarProjects]`r`nEnabled=1`r`nAudit=0" }
         if ($CastTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[DynamicCastCache]`r`nEnabled=1`r`nAudit=0" }
+        if ($FileTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[PluginFiles]`r`nEnabled=1`r`nAudit=0" }
     }
     Get-FileHash -LiteralPath "$base.dll"
 } finally {

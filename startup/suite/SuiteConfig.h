@@ -17,6 +17,9 @@ namespace startup::suite {
 #ifdef STARTUP_CAST_TRIAL
         DynamicCastCache,
 #endif
+#ifdef STARTUP_FILE_TRIAL
+        PluginFiles,
+#endif
         Count
     };
     inline constexpr std::string_view moduleNames[]{
@@ -27,6 +30,9 @@ namespace startup::suite {
 #endif
 #ifdef STARTUP_CAST_TRIAL
         "DynamicCastCache",
+#endif
+#ifdef STARTUP_FILE_TRIAL
+        "PluginFiles",
 #endif
     };
     inline constexpr auto moduleCount = std::size(moduleNames);
@@ -40,6 +46,9 @@ namespace startup::suite {
         bool enabled{true};
         bool extended{true};
         std::array<Options, moduleCount> modules{};
+#ifdef STARTUP_FILE_TRIAL
+        bool mappedReads{};
+#endif
 
         bool allows(Module id) const noexcept {
             return enabled && modules[static_cast<std::size_t>(id)].enabled;
@@ -111,6 +120,10 @@ namespace startup::suite {
                 if (equalKey(key, "Audit")) field = &cfg.modules[section].audit;
                 if (section == static_cast<std::size_t>(Module::IniCache) && equalKey(key, "Extended"))
                     field = &cfg.extended;
+#ifdef STARTUP_FILE_TRIAL
+                if (section == static_cast<std::size_t>(Module::PluginFiles) && equalKey(key, "MappedReads"))
+                    field = &cfg.mappedReads;
+#endif
             }
             if (!field) continue;
             // A malformed duplicate must not undo an earlier explicit opt-out.

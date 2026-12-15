@@ -10,7 +10,9 @@ namespace startup::suite {
     namespace {
         constexpr char name[] = "ActiveStartupSuite";
         constexpr auto runtime = SKSE::RUNTIME_SSE_1_6_1170;
-#ifdef STARTUP_CAST_TRIAL
+#ifdef STARTUP_FILE_TRIAL
+        constexpr REL::Version version{1, 2, 0, 4};
+#elif defined(STARTUP_CAST_TRIAL)
         constexpr REL::Version version{1, 2, 0, 2};
 #elif defined(STARTUP_OAR_TRIAL)
         constexpr REL::Version version{1, 2, 0, 1};
@@ -111,8 +113,14 @@ namespace startup::suite {
                 }
                 start(Module::FontCache, FontCache::onPostPostLoad);
                 start(Module::VMSync, VMSync::onPostPostLoad);
+#ifdef STARTUP_FILE_TRIAL
+                if (config.allows(Module::PluginFiles)) invokeModule(Module::PluginFiles, PluginFiles::start);
+#endif
                 break;
             case Bus::kInputLoaded:
+#ifdef STARTUP_FILE_TRIAL
+                if (config.allows(Module::PluginFiles)) invokeModule(Module::PluginFiles, PluginFiles::input);
+#endif
                 run(Module::ActiveStartup, ActiveStartup::onInputLoaded);
                 if (config.allows(Module::Placement)) {
                     canStart(Module::Placement); // Always release an existing main-thread placement.
@@ -133,6 +141,9 @@ namespace startup::suite {
 #endif
                 break;
             case Bus::kDataLoaded: {
+#ifdef STARTUP_FILE_TRIAL
+                if (config.allows(Module::PluginFiles)) invokeModule(Module::PluginFiles, PluginFiles::finish);
+#endif
 #ifdef STARTUP_CAST_TRIAL
                 if (config.allows(Module::DynamicCastCache))
                     invokeModule(Module::DynamicCastCache, DynamicCastCache::finish);

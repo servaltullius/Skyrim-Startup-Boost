@@ -88,6 +88,9 @@ namespace startup::suite {
 #ifdef STARTUP_CAST_TRIAL
     namespace DynamicCastCache { void start(); void finish(); }
 #endif
+#ifdef STARTUP_FILE_TRIAL
+    namespace PluginFiles { void start(); void input(); void finish(); }
+#endif
     using Message = SKSE::MessagingInterface::Message;
     namespace ActiveStartup {
         void onLoad();
