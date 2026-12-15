@@ -91,8 +91,14 @@ namespace startup::suite {
 #endif
 #endif
         std::array<Options, moduleCount> modules{};
+#ifdef STARTUP_COMBO_TRIAL
+        bool verifyEnd{};
+#endif
 #ifdef STARTUP_OAR_FCL_TRIAL
         Config() noexcept {
+#ifdef STARTUP_KID_TRIAL
+            modules[static_cast<std::size_t>(Module::KidQueries)].enabled = false;
+#endif
             modules[static_cast<std::size_t>(Module::FclCompletion)].enabled = false;
             modules[static_cast<std::size_t>(Module::OarBatch)].enabled = false;
         }
@@ -103,7 +109,7 @@ namespace startup::suite {
 #ifdef STARTUP_ROOT_TRIAL
         Config() noexcept { modules[static_cast<std::size_t>(Module::RootTrial)].enabled = false; }
 #endif
-#ifdef STARTUP_QUERY_TRIAL
+#if defined(STARTUP_QUERY_TRIAL) && !defined(STARTUP_OAR_FCL_TRIAL)
         // Existing, missing and unreadable INIs must keep KID's original queries.
         Config() noexcept { modules[static_cast<std::size_t>(Module::KidQueries)].enabled = false; }
 #endif
@@ -179,6 +185,10 @@ namespace startup::suite {
             if (section < moduleCount) {
                 if (equalKey(key, "Enabled")) field = &cfg.modules[section].enabled;
                 if (equalKey(key, "Audit")) field = &cfg.modules[section].audit;
+#ifdef STARTUP_COMBO_TRIAL
+                if (section == static_cast<std::size_t>(Module::OarBatch) && equalKey(key, "VerifyEnd"))
+                    field = &cfg.verifyEnd;
+#endif
 #ifdef STARTUP_BETA1
                 if (section == static_cast<std::size_t>(Module::OarProjects)) {
 #ifdef STARTUP_PHASE3

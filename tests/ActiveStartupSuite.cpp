@@ -245,8 +245,12 @@ namespace {
             CHECK(fs::create_directory(paths.plugins));
         }
         ~Scratch() {
+#ifdef STARTUP_COMBO_TRIAL
+            std::printf("RECYCLE %s\n",root.filename().string().c_str());
+#else
             std::error_code error;
             for (const auto& file : {ini, fallback, localDll, otherDll, paths.plugins, root}) fs::remove(file, error);
+#endif
         }
         static void write(const fs::path& path, std::string_view bytes) {
             std::ofstream output(path, std::ios::binary);

@@ -1,6 +1,7 @@
 ; In the 19 fingerprinted KID loops RSI is the current std::string.
-; The frame is aligned and contains the home area for memchr/memcmp and
-; AddDependency. No volatile register or flags live across either boundary.
+; Entered by JMP with aligned RSP, not CALL. Supply the native loop PC
+; as the unwind return address, then reserve 32 home bytes + 8 alignment.
+; Discard both on normal exit and JMP (no synthetic RET on a shadow stack).
 ; Keep all nonvolatiles except RBX (the original first iterator).
 option casemap:none
 extern KidSelect:proc
@@ -10,15 +11,29 @@ extern KidAdvance:qword
 
 loopStub macro n
 .code
-select&n proc
+select&n proc frame
+    push qword ptr [KidResume + 8*n]
+    sub rsp, 28h
+    .allocstack 28h
+    .endprolog
     mov rcx, rsi
     call KidSelect
     mov rbx, rax
+    add rsp, 30h
     jmp qword ptr [KidResume + 8*n]
 select&n endp
-observe&n proc
+observe&n proc frame
+    ; KidAdvance is a trampoline. Unwind to the original increment site.
+    mov r11, qword ptr [KidResume + 8*n]
+    lea r11, [r11 + 10dh - 7]
+    push r11
+    sub rsp, 28h
+    .allocstack 28h
+    .endprolog
     mov rcx, rbx
     call KidObserve
+    nop ; keep the return PC outside the tail jump epilogue
+    add rsp, 30h
     jmp qword ptr [KidAdvance + 8*n]
 observe&n endp
 .const

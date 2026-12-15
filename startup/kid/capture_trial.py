@@ -53,12 +53,18 @@ def measure(text, pid, enabled, audit):
             and 'OAR_DONE disable=0' in lines, 'Source lists or OAR changed')
     require(cache['hits'] == cache['compile']+cache['compile2'] == 118 and
             not any(cache[k] for k in ('native','bypass','failed','ioErrors','outstanding')), 'Cold shader cache')
+    return kid_metrics(text, lines, one, index, enabled, audit,
+                       trampoline=data['trampoline'], cache_hits=cache['hits'])
+
+
+def kid_metrics(text, lines, one, index, enabled, audit, **shared):
     require(f'KID_INDEX installed=true audit={str(bool(audit)).lower()}' in lines and
             index['items'] == 91436 and index['total'] == 271716103 and
             not any(index[k] for k in ('missed','fallback','disable')), 'KID index incomplete or divergent')
     mode = 'audit' if audit else 'fast' if enabled else 'control'
     query = queries(text, mode)
-    result = dict(mode=mode, index=index, query=query, trampoline=data['trampoline'], cache_hits=cache['hits'])
+    # Preserve the legacy live.json key order before the optional counters.
+    result = dict(mode=mode, index=index, query=query, **shared)
     if not enabled:
         require(not audit and not re.search(r'KID_(TRIAL|SEARCH|LOCK|KIND)', text), 'Hook in control')
         return result
@@ -115,14 +121,17 @@ def summarize(folder):
     require(groups(log(folder, 'OpenAnimationReplacer')) == groups(log(refs[0], 'OpenAnimationReplacer')),
             'OAR drift')
 
+    return dict(result, logs=hashes, kid_matches=matches, kid_rows=dist.total(), listeners=len(order),
+                **kid_times(text),
+                listener_s=round(listener['observed_ms']/1000, 6),
+                listener_bounds_ms=[listener['min_ms'], listener['max_ms']])
+
+
+def kid_times(text):
     def seconds(tag):
         us, = re.findall(tag+r' took (\d+)μs', text)
         return int(us)/1e6
-
-    return dict(result, logs=hashes, kid_matches=matches, kid_rows=dist.total(), listeners=len(order),
-                lookup_s=seconds('Form lookup'), distribution_s=seconds('Distribution'),
-                listener_s=round(listener['observed_ms']/1000, 6),
-                listener_bounds_ms=[listener['min_ms'], listener['max_ms']])
+    return dict(lookup_s=seconds('Form lookup'), distribution_s=seconds('Distribution'))
 
 
 def encode(result):

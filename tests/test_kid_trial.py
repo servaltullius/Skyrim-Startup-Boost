@@ -31,6 +31,11 @@ def log(enabled=True, audit=True):
 
 
 class KidTrialTests(unittest.TestCase):
+    def test_legacy_archive_field_order(self):
+        result = measure(log(), 1, 1, 1)
+        self.assertEqual(list(result), ['mode', 'index', 'query', 'trampoline', 'cache_hits',
+                                        'extra', 'kinds', 'lock'])
+
     def test_modes(self):
         for enabled, audit, mode in [(0, 0, 'control'), (1, 1, 'audit'), (1, 0, 'fast')]:
             self.assertEqual(measure(log(enabled, bool(audit)), 1, enabled, audit)['mode'], mode)

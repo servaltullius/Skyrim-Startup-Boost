@@ -64,4 +64,23 @@ namespace startup::suite::OarProjects {
         }
         bool ready() const { return stable>=2; }
     };
+
+#ifdef STARTUP_COMBO_TRIAL
+    struct EndCheck {
+        std::size_t lists{}, rows{}, ties{}, orderDiff{}, flagDiff{}, invalid{};
+        template<class Snapshot, class Refresh>
+        void verify(Snapshot snapshot, Refresh refresh) {
+            Order before, after;
+            if (!snapshot(before)) { ++invalid; return; }
+            refresh();
+            if (!snapshot(after)) { ++invalid; return; }
+            ++lists;
+            rows+=before.after.size();
+            for (std::size_t i=1;i<before.after.size();++i)
+                ties+=before.after[i-1].priority==before.after[i].priority;
+            orderDiff+=before.after!=after.after;
+            flagDiff+=before.flags!=after.flags;
+        }
+    };
+#endif
 }

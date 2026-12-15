@@ -84,8 +84,8 @@ def verified_run(folder, live, references, current, fields):
                 deployment_absent=final['deployment_absent'])
 
 
-def paired(runs, fields=FIELDS):
-    require(list(runs) == list(MODES), 'Expected audit and ABBA')
+def paired(runs, fields=FIELDS, *, validation='Audit'):
+    require(list(runs) == [validation,'A1','B1','B2','A2'], 'Expected validation and ABBA')
     rows = list(runs.values())
     require(all(datetime.fromisoformat(a['end']) < datetime.fromisoformat(b['start'])
                 for a, b in zip(rows, rows[1:])), 'Overlapping or reordered launches')

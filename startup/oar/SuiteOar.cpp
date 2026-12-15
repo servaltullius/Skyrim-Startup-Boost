@@ -139,6 +139,39 @@ namespace startup::suite::OarProjects {
             }
             catch(const std::bad_alloc&) { s->failed=true; }
         }
+#ifdef STARTUP_COMBO_TRIAL
+        void verifyEnd(Scope& scope) {
+            const auto begin=Clock::now();
+            EndCheck check;
+            for (const auto& [list,history]:scope.orders) {
+                if (!history.ready()) { ++check.invalid; continue; }
+                auto snapshot=[&](Order& out) {
+                    Read guard(list);
+                    auto first=field<void**>(list,0x28);
+                    auto last=field<void**>(list,0x30);
+                    if (!first || last<=first || last-first>UINT16_MAX) return false;
+                    out.flags=unsigned(field<bool>(list,0x41))+2u*field<bool>(list,0x42);
+                    out.after.reserve(last-first);
+                    for (auto i=first;i!=last;++i) {
+                        auto* sub=field<void*>(*i,0x108);
+                        out.after.push_back({*i,field<std::int32_t>(sub,0xd8),
+                                             field<bool>(sub,0x162),field<bool>(sub,0x170)});
+                    }
+                    return true;
+                };
+                // The fingerprinted refresh reads only the list argument.
+                // Drop the read guard before native refresh takes its own locks.
+                try { check.verify(snapshot,[&]{ refresh(nullptr,list); }); }
+                catch (const std::bad_alloc&) { ++check.invalid; break; }
+            }
+            if (check.orderDiff || check.flagDiff || check.invalid || check.lists!=scope.orders.size()) {
+                scope.failed=true;
+                enabled=false;
+            }
+            SKSE::log::info("OAR_END lists={} rows={} ties={} order_diff={} flag_diff={} invalid={} ns={}",
+                check.lists,check.rows,check.ties,check.orderDiff,check.flagDiff,check.invalid,elapsed(begin));
+        }
+#endif
         void create(void* self,const char* path,void* strings,void* db) {
             if(!initial || !strings || current ||
                reinterpret_cast<Address>(_ReturnAddress())-image!=0x1454bc)
@@ -157,6 +190,9 @@ namespace startup::suite::OarProjects {
             struct Clear { ~Clear(){current=nullptr;} } clear;
             build(self,path,strings,db);
             current=nullptr;
+#ifdef STARTUP_COMBO_TRIAL
+            if (batch && batch->skipped && !batchAudit && settings().verifyEnd) verifyEnd(scope);
+#endif
 #ifdef STARTUP_OAR_FCL_TRIAL
             if (batch) SKSE::log::info("OAR_BATCH projects={} submods={} visits={} skipped={} bypassed={} proven={} different={}",
                 batch->projects.size(),batch->submods,batch->visits,batch->skipped,batch->bypassed,batch->proven,batch->different);

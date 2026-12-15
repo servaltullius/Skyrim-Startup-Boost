@@ -5,29 +5,38 @@ from pathlib import Path
 import sys
 
 from startup.kid.compare_trial import MODES, paired, verified_run
-from startup.oar.capture_oarfcl import DLL, INI, KID, OAR_SHA, encode, replay
+from startup.oar.capture_oarfcl import DLL, INI, KID, ORIGINAL, OAR_SHA, encode, replay
 from startup.suite.compare_trials import distribution, load, log, require
 from startup.dispatch.analyze import intervals
 from startup.kid.capture_trial import archive
 
 FIELDS = ('fcl_s','oar_s','first_s','second_s','third_s','adding_s','updates_s','menu_s','load_s')
+COMBO_FIELDS = ('lookup_s','distribution_s','kid_s','combined_s') + FIELDS
+COMBO_MODES = dict(Verify='verify', A1='control', B1='fast', B2='fast', A2='control', Verify2='verify')
 
 
-def study(folder, name):
+def study(folder, name, *, combo=False):
     p = folder/'B1'
-    live = replay(p)
-    require(live['mode'] == MODES[name], 'Unexpected mode')
-    run = verified_run(folder, live, live['kid_matches'], distribution(log(p,KID)), FIELDS[:-2])
+    live = replay(p, combo=combo)
+    fields, modes = (COMBO_FIELDS, COMBO_MODES) if combo else (FIELDS, MODES)
+    require(live['mode'] == modes[name], 'Unexpected mode')
+    run = verified_run(folder, live, live['kid_matches'], distribution(log(p,KID)), fields[:-2])
     # Separate nonoverlapping dispatch boundaries from the menu total.
     # The post-ready CPU sample describes context only, never an exclusion rule.
     session = load(p/'session.json')
     skse, _ = archive(p, datetime.fromisoformat(session['game']).timestamp(), ('skse64',))
     rows = intervals(skse, load(p/'arrival.json'), session['game_pid'])
     dispatch = sum(r['observed_ms'] for r in rows)/1000
-    run['other_listeners_s'] = round(dispatch-live['fcl_s']-live['oar_s'], 6)
+    selected = live['combined_s'] if combo else live['fcl_s']+live['oar_s']
+    run['other_listeners_s'] = round(dispatch-selected, 6)
     run['outside_dispatch_s'] = round(run['menu_s']-dispatch, 6)
     run['background_cores'] = {key:load(p/f'bgload-{key}.json')['background_cores']
                                for key in ('launch','ready')}
+    if combo:
+        samples = load(p/'bgload-history.json')['samples']
+        require(samples[-1] == load(p/'bgload-launch.json') and
+                all(s['seconds'] >= 3 for s in samples), 'Missing CPU sample')
+        run['background_cores']['preflight'] = [s['background_cores'] for s in samples]
     world = run['world']
     require(sorted(world['actor_delta']) == world['changed_values'], 'Missing actor diagnostics')
     if 'registration' in live:
@@ -52,18 +61,34 @@ def check_content(ref, live):
     return same
 
 
-def compare(root):
-    runs = {name: study(root/('suiteOarFcl19'+name), name) for name in MODES}
-    ref = runs['Audit']['live']
+def combo_pairs(runs, fields):
+    # Keep the additional world probe in the report even when either probe fails.
+    require(list(runs) == list(COMBO_MODES), 'Expected Verify, ABBA and Verify2')
+    first, last = runs['Verify'], runs['Verify2']
+    require(datetime.fromisoformat(runs['A2']['end']) < datetime.fromisoformat(last['start'])
+            and all(first[k] == last[k] for k in ('dll','ini','snapshot','caches')), 'Different Verify2 baseline')
+    return paired({k:v for k,v in runs.items() if k!='Verify2'}, fields, validation='Verify')
+
+
+def compare(root, *, combo=False):
+    prefix, modes, fields = ('suiteCombo20', COMBO_MODES, COMBO_FIELDS) if combo else ('suiteOarFcl19', MODES, FIELDS)
+    runs = {name: study(root/(prefix+name), name, combo=combo) for name in modes}
+    validation = next(iter(modes))
+    ref = runs[validation]['live']
     for row in runs.values():
-        row['same_sequence_as_audit'] = check_content(ref, row['live'])
-    return dict(version='1.2.1.3', original=dict(oar=OAR_SHA,fcl=DLL,ini=INI),
-                runs=runs, paired=paired(runs, FIELDS+('other_listeners_s','outside_dispatch_s')),
+        row['same_sequence_as_'+validation.lower()] = check_content(ref, row['live'])
+    original = dict(oar=OAR_SHA,fcl=DLL,ini=INI)
+    if combo:
+        original['kid'] = ORIGINAL
+    fields += ('other_listeners_s','outside_dispatch_s')
+    return dict(version='1.2.1.4' if combo else '1.2.1.3', original=original,
+                runs=runs, paired=combo_pairs(runs, fields) if combo else paired(runs, fields),
                 failed_world_checks=[name for name,r in runs.items() if r['world']['world_diff']])
 
 
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('root', type=Path)
+    cli.add_argument('--combo', action='store_true', help='VerifyEnd and ABBA for ComboTrial 1.2.1.4')
     args = cli.parse_args()
-    sys.stdout.buffer.write(encode(compare(args.root)))
+    sys.stdout.buffer.write(encode(compare(args.root, combo=args.combo)))
