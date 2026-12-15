@@ -210,6 +210,42 @@ def shader_stats(text, enabled):
     return dict(input_queued=start['queued'], compiled_before_drain=before['compiled'], **final)
 
 
+def trial_summary(folder, row, pin, *, menu_only=False):
+    validate_trial(row, False)
+    require(not row['warnings'] and row['form_cache'], 'Suite warnings')
+    text = log(folder, 'ActiveStartupSuite')
+    pixels(text, 'fast', menu_only=menu_only)
+    discovery(row['oar_modules'], 'fast')
+    stage = load_accel(log(folder, 'LoadAccel'), menu_only)['kDataLoaded']
+    source = module(text, 'fast', stage)
+    require(source['digest'] == pin['source']['digest'], 'Source lists changed')
+    if not menu_only:
+        require(row['world_diff'] == [] and row['oar_diffs'] == {}, 'First load changed')
+    spans, listeners = timing(folder)
+    ticks = loader_intervals(folder, listeners)
+    intervals = {key: round(b-a, 6) for key, a, b in zip(
+        ('input_sources', 'sources_refs', 'large_refs', 'refs_dispatch', 'dispatch_fcl'),
+        ticks[:-1], ticks[1:], strict=True)}
+    summary = {k: row[k] for k in
+        ('menu', 'load', 'cpu', 'game_menu', 'dll_sha256', 'ini_sha256', 'effects', 'kid_rows',
+         'kid_removed', 'kid_added', 'oar_counts', 'world_diff', 'oar_diffs')}
+    summary.update(phases=phases(folder, row), spans=spans, loader_s=intervals,
+                   extra=plugin_details(folder), source_digest=source['digest'],
+                   effects_added=row.get('effects_added'), effects_removed=row.get('effects_removed'))
+    require(abs(sum(intervals.values())-summary['phases']['input_to_data']) < .00001,
+            'Input interval mismatch')
+    return summary, listeners
+
+
+def shader_summary(text, enabled, summary):
+    summary['shader'] = shader_stats(text, enabled)
+    d3d, = counters(re.findall(r'\] (D3DEND1 .+)', text), 'D3DEND1')
+    require(d3d['hits'] == d3d['compile'] + d3d['compile2'] > 0 and
+            not any(d3d[k] for k in ('native', 'bypass', 'failed', 'ioErrors', 'outstanding')),
+            'Compile cache changed')
+    summary['d3d_cache'] = dict(hits=d3d['hits'], native=d3d['native'], total_us=d3d['totalUs'])
+
+
 def study(root, traces, binary, library):
     from startup.stacks.families import Functions, checksum, GAME_SHA, LIB_SHA, decode, table
     require(checksum(binary) == GAME_SHA and checksum(library) == LIB_SHA, 'Unsupported game or library')
@@ -227,33 +263,11 @@ def study(root, traces, binary, library):
     result = {}
     for folder, row in zip(groups, recordings.values(), strict=True):
         name = folder.parent.name
-        validate_trial(row, False)
-        require(not row['warnings'] and row['form_cache'], 'Suite warnings')
-        text = log(folder, 'ActiveStartupSuite')
-        menu_only = folder in profiles
-        pixels(text, 'fast', menu_only=menu_only)
-        discovery(row['oar_modules'], 'fast')
-        stage = load_accel(log(folder, 'LoadAccel'), menu_only)['kDataLoaded']
-        source = module(text, 'fast', stage)
-        require(source['digest'] == pin['source']['digest'], 'Source lists changed')
-        if not menu_only:
-            require(row['world_diff'] == [] and row['oar_diffs'] == {}, 'First load changed')
-        spans, listeners = timing(folder)
+        summary, listeners = trial_summary(folder, row, pin, menu_only=folder in profiles)
+        result[name] = summary
         sequence = [e['plugin'] for e in listeners]
         order = order or sequence
         require(sequence == order, 'Delivery order changed')
-        ticks = loader_intervals(folder, listeners)
-        intervals = {key: round(b-a, 6) for key, a, b in zip(
-            ('input_sources', 'sources_refs', 'large_refs', 'refs_dispatch', 'dispatch_fcl'),
-            ticks[:-1], ticks[1:], strict=True)}
-        summary = result[name] = {k: row[k] for k in
-            ('menu', 'load', 'cpu', 'game_menu', 'dll_sha256', 'ini_sha256', 'effects', 'kid_rows',
-             'kid_removed', 'kid_added', 'oar_counts', 'world_diff', 'oar_diffs')}
-        summary.update(phases=phases(folder, row), spans=spans, loader_s=intervals,
-                       extra=plugin_details(folder), source_digest=source['digest'],
-                       effects_added=row.get('effects_added'), effects_removed=row.get('effects_removed'))
-        require(abs(sum(intervals.values())-summary['phases']['input_to_data']) < .00001,
-                'Input interval mismatch')
         if folder in refs:
             require(all(row[k] == pin[k] for k in ('dll_sha256', 'ini_sha256')), 'Different reference build')
             summary['delivery'] = delivery(folder, row, listeners)
@@ -263,12 +277,7 @@ def study(root, traces, binary, library):
         dll = dll or row['dll_sha256']
         require(row['dll_sha256'] == dll and (folder.parent/'staging/ActiveStartupSuite.ini').read_bytes()
                 == expected, 'Changed diagnostic build or settings')
-        summary['shader'] = shader_stats(text, enabled)
-        d3d, = counters(re.findall(r'\] (D3DEND1 .+)', text), 'D3DEND1')
-        require(d3d['hits'] == d3d['compile'] + d3d['compile2'] > 0 and
-                not any(d3d[k] for k in ('native', 'bypass', 'failed', 'ioErrors', 'outstanding')),
-                'Compile cache changed')
-        summary['d3d_cache'] = dict(hits=d3d['hits'], native=d3d['native'], total_us=d3d['totalUs'])
+        shader_summary(log(folder, 'ActiveStartupSuite'), enabled, summary)
         if enabled:
             reference = reference or summary['shader']['compiled']
             require(reference == summary['shader']['compiled'], 'Different shader counts')
