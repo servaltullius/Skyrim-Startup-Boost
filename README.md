@@ -12,6 +12,10 @@
 
 [로컬 시험용 ZIP](dist/SkyrimStartup-AE1170-Clients-145-341BF646BB.zip) · [설치·복원 안내](dist/README.md) · [새 글 미리보기](dist/SkyrimStartup-145-preview.html) · [본문 HTML](dist/SkyrimStartup-145-body.txt) · [제목](dist/SkyrimStartup-145-title.txt)
 
+[공통 셰이더 캐시 편입 검증](verification/shaderCache/RESULTS.md)에서 145차 31파일 위에 `StartupD3DCache.dll`(보완 빌드 `B404E273…`)을 교대 4쌍(8회) 재측정한 결과 `PBR→Init3D` 평균 2.808초 → 0.344초(−2.465초, 4/4 단축), `게임→입력` 평균 22.787초 → 20.838초(−1.949초, 4/4 단축), 전체 평균 67.580초 → 66.289초(−1.291초 · 중앙값 67.509초 → 65.833초, −1.676초, 3/4 단축)를 확인했습니다. 빈 캐시 최초 생성(84건 저장·불일치 0)과 2회차 재사용(118/118 적중) 실증 후 `core` 계층에 편입한 32파일 구성(공통 24 + 세 모드 8)의 격리 복원 리허설과 실환경 읽기 전용 검사를 통과했습니다.
+
+[32파일 로컬 시험용 ZIP](dist/SkyrimStartup-AE1170-Clients-D3D-CF99C43D87.zip) · [검증 기록](verification/shaderCache/RESULTS.md) · [격리 리허설](verification/shaderCache/rehearsal.json) · [읽기 전용 검사](verification/shaderCache/check.json)
+
 ## 원래 팩과 직접 비교한 기록
 
 **[126차 개인용 구성](verification/catalogOnly/RESULTS.md)은 원래 팩 평균 145.600초에서 일반 실행 평균 45.866초로 99.734초(68.50%) 줄였습니다.** 원본 두 번의 편차가 컸습니다. 둘 중 빠른 137.507초와 비교하면 평균 91.640초 단축입니다. 시험판 첫 실행은 52.244초, 세 번째부터 잰 세 번의 최단은 45.739초입니다. 126차까지의 전체 최단은 [123차](verification/resourcework/RESULTS.md)의 45.541초입니다.

@@ -1,0 +1,264 @@
+{
+  "vmsync": {
+    "source": "vmsyncTrial",
+    "runs": [
+      {
+        "tag": "V1",
+        "mo_to_ready_sec": 50.74,
+        "submitted": 59187,
+        "completed": 59187,
+        "sync_quest": 5503,
+        "waits": 2,
+        "d3d_cache": {
+          "hits": 118,
+          "loaded": 84,
+          "written": 0,
+          "ioErrors": 0
+        },
+        "font_cache": {
+          "loadedFonts": 22,
+          "fontsHit": 22,
+          "fontsMiss": 0,
+          "writtenFonts": 0,
+          "ioErrors": 0
+        },
+        "passed": true
+      },
+      {
+        "tag": "V2",
+        "mo_to_ready_sec": 52.885,
+        "submitted": 59187,
+        "completed": 59187,
+        "sync_quest": 5503,
+        "waits": 5,
+        "d3d_cache": {
+          "hits": 118,
+          "loaded": 84,
+          "written": 0,
+          "ioErrors": 0
+        },
+        "font_cache": {
+          "loadedFonts": 22,
+          "fontsHit": 22,
+          "fontsMiss": 0,
+          "writtenFonts": 0,
+          "ioErrors": 0
+        },
+        "passed": true
+      },
+      {
+        "tag": "V3",
+        "mo_to_ready_sec": 52.0,
+        "submitted": 59187,
+        "completed": 59187,
+        "sync_quest": 5503,
+        "waits": 2,
+        "d3d_cache": {
+          "hits": 118,
+          "loaded": 84,
+          "written": 0,
+          "ioErrors": 0
+        },
+        "font_cache": {
+          "loadedFonts": 22,
+          "fontsHit": 22,
+          "fontsMiss": 0,
+          "writtenFonts": 0,
+          "ioErrors": 0
+        },
+        "passed": true
+      },
+      {
+        "tag": "V4",
+        "mo_to_ready_sec": 51.472,
+        "submitted": 59187,
+        "completed": 59187,
+        "sync_quest": 5503,
+        "waits": 4,
+        "d3d_cache": {
+          "hits": 118,
+          "loaded": 84,
+          "written": 0,
+          "ioErrors": 0
+        },
+        "font_cache": {
+          "loadedFonts": 22,
+          "fontsHit": 22,
+          "fontsMiss": 0,
+          "writtenFonts": 0,
+          "ioErrors": 0
+        },
+        "passed": true
+      },
+      {
+        "tag": "V5",
+        "mo_to_ready_sec": 50.926,
+        "submitted": 59187,
+        "completed": 59187,
+        "sync_quest": 5503,
+        "waits": 2,
+        "d3d_cache": {
+          "hits": 118,
+          "loaded": 84,
+          "written": 0,
+          "ioErrors": 0
+        },
+        "font_cache": {
+          "loadedFonts": 22,
+          "fontsHit": 22,
+          "fontsMiss": 0,
+          "writtenFonts": 0,
+          "ioErrors": 0
+        },
+        "passed": true
+      },
+      {
+        "tag": "V6",
+        "mo_to_ready_sec": 50.624,
+        "submitted": 59187,
+        "completed": 59187,
+        "sync_quest": 5503,
+        "waits": 2,
+        "d3d_cache": {
+          "hits": 118,
+          "loaded": 84,
+          "written": 0,
+          "ioErrors": 0
+        },
+        "font_cache": {
+          "loadedFonts": 22,
+          "fontsHit": 22,
+          "fontsMiss": 0,
+          "writtenFonts": 0,
+          "ioErrors": 0
+        },
+        "passed": true
+      },
+      {
+        "tag": "V7",
+        "mo_to_ready_sec": 49.957,
+        "submitted": 59187,
+        "completed": 59187,
+        "sync_quest": 5503,
+        "waits": 2,
+        "d3d_cache": {
+          "hits": 118,
+          "loaded": 84,
+          "written": 0,
+          "ioErrors": 0
+        },
+        "font_cache": {
+          "loadedFonts": 22,
+          "fontsHit": 22,
+          "fontsMiss": 0,
+          "writtenFonts": 0,
+          "ioErrors": 0
+        },
+        "passed": true
+      },
+      {
+        "tag": "V8",
+        "mo_to_ready_sec": 50.064,
+        "submitted": 59187,
+        "completed": 59187,
+        "sync_quest": 5503,
+        "waits": 3,
+        "d3d_cache": {
+          "hits": 118,
+          "loaded": 84,
+          "written": 0,
+          "ioErrors": 0
+        },
+        "font_cache": {
+          "loadedFonts": 22,
+          "fontsHit": 22,
+          "fontsMiss": 0,
+          "writtenFonts": 0,
+          "ioErrors": 0
+        },
+        "passed": true
+      }
+    ],
+    "passed": 8,
+    "median": 50.833,
+    "mean": 51.0835,
+    "min": 49.957,
+    "max": 52.885
+  },
+  "bgvm_ab_baseline": {
+    "source": "bgvmAbTrial",
+    "S": {
+      "runs": {
+        "S1": 55.415,
+        "S2": 57.144,
+        "S3": 56.188
+      },
+      "median": 56.188,
+      "mean": 56.249,
+      "min": 55.415,
+      "max": 57.144
+    },
+    "A": {
+      "runs": {
+        "A1": 53.996,
+        "A2": 52.952,
+        "A3": 52.402
+      },
+      "median": 52.952,
+      "mean": 53.116667,
+      "min": 52.402,
+      "max": 53.996
+    },
+    "s_minus_a_mean": 3.132333
+  },
+  "save_integrity": {
+    "stock_source": "integrityTrial/A1",
+    "stock_sec": 175.774,
+    "beta1_source": "vmsyncTrial/V1",
+    "beta1_sec": 50.74,
+    "comparison": "vmsyncTrial/integrity_A1_vs_V1.json",
+    "passed": true,
+    "ess_checks": 11,
+    "skse_plugins": 43,
+    "skse_exact": 40,
+    "reload_checked": true,
+    "active_effects": {
+      "before": {
+        "A1": 377,
+        "V1": 378,
+        "only_in_V1": [
+          "Armor XP Cooldown"
+        ],
+        "duration_sec": 30.0
+      },
+      "after": {
+        "A1": 377,
+        "V1": 378,
+        "only_in_V1": [
+          "Armor XP Cooldown"
+        ],
+        "duration_sec": 30.0
+      }
+    },
+    "mcm_count": 109,
+    "mcm_raw_equal": false,
+    "mcm_casefold_equal": true,
+    "only_in_A1": [
+      "fadeTattoos_mcm"
+    ],
+    "only_in_V1": [
+      "fadetattoos_mcm"
+    ]
+  },
+  "fastfind_audit": {
+    "source": "wave3bTrial/B1/pair.json",
+    "mode": 1,
+    "checked": 258569,
+    "different": 0,
+    "openDifferent": 0
+  },
+  "companion": {
+    "archive": "SkyrimStartup-RootFolders-135-34A54D2CC7.zip",
+    "sha256": "34A54D2CC7D38267811206AF8BD91186B7347B27ABD845D4561FCFDE1885BF49"
+  }
+}

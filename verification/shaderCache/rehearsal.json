@@ -1,0 +1,39 @@
+{
+  "archive": "SkyrimStartup-AE1170-Clients-D3D-CF99C43D87.zip",
+  "sha256": "CF99C43D872EE3001C809945F9CE8456E76C7B9D199C90959E1207CDC3BC953B",
+  "runs": [
+    {
+      "mode": "clients",
+      "count": 32,
+      "verified": true,
+      "restored": true
+    },
+    {
+      "mode": "core",
+      "count": 24,
+      "verified": true,
+      "restored": true
+    },
+    {
+      "mode": "vfs",
+      "count": 4,
+      "verified": true,
+      "restored": true
+    }
+  ],
+  "prerequisites": 12,
+  "original_files": 15,
+  "conflict_rejected": [
+    "ActiveStartup.dll",
+    "StartupD3DCache.dll"
+  ],
+  "missing_and_mismatch_rejected": [
+    "OpenAnimationReplacer.dll",
+    "SkyPatcher.dll",
+    "po3_KeywordItemDistributor.dll"
+  ],
+  "orphan_switch_rejected": true,
+  "ini_unchanged": true,
+  "live_install": false,
+  "launched_game": false
+}

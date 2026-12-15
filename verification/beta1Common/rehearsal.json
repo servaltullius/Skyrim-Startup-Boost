@@ -1,0 +1,74 @@
+{
+  "archive": "SkyrimStartup-AE1170-Beta1-Common-1EF9A84B10.zip",
+  "sha256": "1EF9A84B1099117F66D681B57CDC05D803A5894319F7E6D2CE9974F720DD5370",
+  "runs": [
+    {
+      "mode": "beta1",
+      "fastfind": true,
+      "count": 42,
+      "verified": true,
+      "restored": true
+    },
+    {
+      "mode": "clients",
+      "fastfind": true,
+      "count": 37,
+      "verified": true,
+      "restored": true
+    },
+    {
+      "mode": "core",
+      "fastfind": true,
+      "count": 29,
+      "verified": true,
+      "restored": true
+    },
+    {
+      "mode": "vfs",
+      "fastfind": true,
+      "count": 4,
+      "verified": true,
+      "restored": true
+    },
+    {
+      "mode": "clients",
+      "fastfind": false,
+      "count": 36,
+      "verified": true,
+      "restored": true
+    }
+  ],
+  "original_files": 24,
+  "prerequisites": 20,
+  "ini_unchanged": true,
+  "live_install": false,
+  "launched_game": false,
+  "conflict_rejected": [
+    "ActiveStartup.dll",
+    "StartupD3DCache.dll",
+    "StartupFontCache.dll",
+    "ActiveToolhelpFast.dll",
+    "StartupVMSync.dll",
+    "SkyrimStartupFastFind.audit",
+    "StartupFontCache.audit"
+  ],
+  "missing_and_mismatch_rejected": [
+    "CompassNavigationOverhaul.dll",
+    "EngineFixes.dll",
+    "EngineFixes_preload.txt",
+    "FasterCellLookup.dll",
+    "FasterCellLookup.ini",
+    "LoadAccel.dll",
+    "LoadAccel.ini",
+    "OpenAnimationReplacer.dll",
+    "SkyPatcher.dll",
+    "po3_KeywordItemDistributor.dll"
+  ],
+  "orphan_switch_rejected": true,
+  "leftover_replacement_rejected": true,
+  "original_accepted": true,
+  "beta1_loader_rejected": [
+    "d3dx9_42.dll"
+  ],
+  "form_caching_warning": true
+}
