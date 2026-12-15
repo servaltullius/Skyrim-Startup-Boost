@@ -40,6 +40,10 @@ namespace walk_study {
         trace.api += now-begin;
         try { trace.record(path, valid(result) ? out : nullptr, error); }
         catch (...) { trace.failed = true; }
+#ifdef STARTUP_OVERLAP_STUDY
+        if (!path && !result && trace.opens == trace.ends)
+            startup::suite::OverlapStudy::rootEnd();
+#endif
         SetLastError(error);
         return result;
     }

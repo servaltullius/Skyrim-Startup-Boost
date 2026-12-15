@@ -3,6 +3,12 @@
 #include "../suite/SuiteMinHook.h"
 #include "../combo/MatchModule.h"
 #include "MissFilter.h"
+#ifdef STARTUP_OVERLAP_STUDY
+#include "../walkcache/OverlapStudy.h"
+#endif
+#ifdef STARTUP_LOADER_STUDY
+#include "../vmsync/LoaderStudy.h"
+#endif
 #include <intrin.h>
 #include <atomic>
 #include <chrono>
@@ -65,7 +71,15 @@ namespace startup::suite::SourceLists {
             std::lock_guard lock(gate);
             if (!active.load()) return native(list, file);
             HMODULE caller{};
-            if (!owner) owner = GetCurrentThreadId();
+            if (!owner) {
+                owner = GetCurrentThreadId();
+#ifdef STARTUP_OVERLAP_STUDY
+                OverlapStudy::source();
+#endif
+#ifdef STARTUP_LOADER_STUDY
+                LoaderStudy::begin();
+#endif
+            }
             if (busy || owner != GetCurrentThreadId() || !list || !file ||
                 !GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
                                     reinterpret_cast<LPCWSTR>(_ReturnAddress()), &caller) || caller != provider ||

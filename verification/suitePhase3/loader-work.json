@@ -1,0 +1,810 @@
+{
+  "runs": {
+    "Keys1": {
+      "menu": 83.607,
+      "load": 24.226,
+      "cpu": 12,
+      "game_menu": 68.049,
+      "dll_sha256": "9B96B7F2608B5761AFF7294F0733E9D76A4DF6EF7D5C44965FC6BB472C12339D",
+      "ini_sha256": "B3EC70B9110F67A0E2B8279D98963DD8EC37713FED820901D0CDD1908CC409D3",
+      "effects": 377,
+      "kid_rows": 5786,
+      "kid_removed": 1,
+      "kid_added": 1,
+      "oar_counts": {
+        "projects": 17,
+        "duplicates": 9,
+        "flags": 1434,
+        "warnings": 102,
+        "errors": 2
+      },
+      "world_diff": [],
+      "oar_diffs": {},
+      "phases": {
+        "mo_to_game": 15.558,
+        "game_to_input": 16.779392,
+        "input_to_data": 24.368,
+        "data_to_ready": 26.901608
+      },
+      "spans": {
+        "game_device": 11.111392,
+        "device_proxy": 4.651,
+        "proxy_init3d": 0.776,
+        "init3d_input": 0.241,
+        "input_sources": 6.356,
+        "sources_refs": 10.762,
+        "refs_data": 7.25,
+        "shader_markers": 0.867,
+        "dispatch": 27.188103
+      },
+      "loader_s": {
+        "input_sources": 6.356,
+        "sources_refs": 10.762,
+        "large_refs": 2.5,
+        "refs_dispatch": 2.77824,
+        "dispatch_fcl": 1.97176
+      },
+      "extra": {
+        "modex_ms": 2178,
+        "modex_counts": [
+          9809,
+          1926,
+          134529
+        ],
+        "pg_hold_ms": 605,
+        "pg_ms": {
+          "total": 2936,
+          "offline": 293,
+          "uses": 544,
+          "plan": 1339,
+          "streams": 593,
+          "records": 101,
+          "lights": 47,
+          "facegen": 14
+        }
+      },
+      "source_digest": 9095302068080396876,
+      "effects_added": 0,
+      "effects_removed": 0,
+      "loader": {
+        "vm": {
+          "armed": 1,
+          "pendingTasks": 0,
+          "submitted": 59187,
+          "completedRun": 59187,
+          "completedDtor": 0,
+          "addFailed": 0,
+          "syncQuest": 5503,
+          "syncFallback": 0,
+          "nullTasks": 0,
+          "waits": 1,
+          "timeouts": 0,
+          "unexpectedQuestPending": 0
+        },
+        "detail": {
+          "disable": 0,
+          "span_us": 15582404,
+          "probe_us": 0,
+          "quest": 4529,
+          "quest_us": 1075776,
+          "clear": 217448,
+          "clear_us": 984158,
+          "prepare": 217448,
+          "prepare_us": 6976,
+          "admission": 5961,
+          "admission_us": 110102,
+          "nested_us": 0
+        },
+        "lookups": null,
+        "runtime_hashes": {
+          "69201": "0691780A11EDD8638DFA905804210958A6D87E6F23E77A2FAE86818BB251AFC3",
+          "69175": "6F34319737B88DA534FAF0B598EBBDBCE25BA288DA77B464A30BF3FE843A945A"
+        }
+      },
+      "kid_reference": 2,
+      "listeners": 282,
+      "bg_launch": 0.42,
+      "bg_ready": 0.36
+    },
+    "Clock": {
+      "menu": 82.785,
+      "load": 23.776,
+      "cpu": 26,
+      "game_menu": 67.911,
+      "dll_sha256": "9B96B7F2608B5761AFF7294F0733E9D76A4DF6EF7D5C44965FC6BB472C12339D",
+      "ini_sha256": "6A38163C503714915C64631DA46398AF0D7BFA0DFFABC70D7C32BFEC8D16A395",
+      "effects": 377,
+      "kid_rows": 5786,
+      "kid_removed": 1,
+      "kid_added": 1,
+      "oar_counts": {
+        "projects": 17,
+        "duplicates": 9,
+        "flags": 1434,
+        "warnings": 102,
+        "errors": 2
+      },
+      "world_diff": [],
+      "oar_diffs": {},
+      "phases": {
+        "mo_to_game": 14.873,
+        "game_to_input": 16.927511,
+        "input_to_data": 24.435,
+        "data_to_ready": 26.549489
+      },
+      "spans": {
+        "game_device": 11.324511,
+        "device_proxy": 4.557,
+        "proxy_init3d": 0.801,
+        "init3d_input": 0.245,
+        "input_sources": 6.483,
+        "sources_refs": 10.666,
+        "refs_data": 7.286,
+        "shader_markers": 0.892,
+        "dispatch": 27.193452
+      },
+      "loader_s": {
+        "input_sources": 6.483,
+        "sources_refs": 10.666,
+        "large_refs": 2.5,
+        "refs_dispatch": 2.790353,
+        "dispatch_fcl": 1.995647
+      },
+      "extra": {
+        "modex_ms": 2195,
+        "modex_counts": [
+          9809,
+          1926,
+          134529
+        ],
+        "pg_hold_ms": 606,
+        "pg_ms": {
+          "total": 2890,
+          "offline": 288,
+          "uses": 529,
+          "plan": 1337,
+          "streams": 577,
+          "records": 96,
+          "lights": 47,
+          "facegen": 15
+        }
+      },
+      "source_digest": 9095302068080396876,
+      "effects_added": 0,
+      "effects_removed": 0,
+      "loader": {
+        "vm": {
+          "armed": 1,
+          "pendingTasks": 0,
+          "submitted": 59187,
+          "completedRun": 59187,
+          "completedDtor": 0,
+          "addFailed": 0,
+          "syncQuest": 5503,
+          "syncFallback": 0,
+          "nullTasks": 0,
+          "waits": 1,
+          "timeouts": 0,
+          "unexpectedQuestPending": 0
+        },
+        "detail": {
+          "disable": 0,
+          "span_us": 15494038,
+          "probe_us": 0,
+          "quest": 4529,
+          "quest_us": 1004924,
+          "clear": 217448,
+          "clear_us": 964138,
+          "prepare": 217448,
+          "prepare_us": 6601,
+          "admission": 5961,
+          "admission_us": 104641,
+          "nested_us": 0
+        },
+        "lookups": null,
+        "runtime_hashes": {
+          "69201": "0691780A11EDD8638DFA905804210958A6D87E6F23E77A2FAE86818BB251AFC3",
+          "69175": "6F34319737B88DA534FAF0B598EBBDBCE25BA288DA77B464A30BF3FE843A945A"
+        }
+      },
+      "kid_reference": 2,
+      "listeners": 282,
+      "bg_launch": 0.37,
+      "bg_ready": 0.37
+    },
+    "Keys2": {
+      "menu": 83.469,
+      "load": null,
+      "cpu": 22,
+      "game_menu": 68.613,
+      "dll_sha256": "2E23AF5C46DBE02DB3EC0EC61C63033C584506A746EEA70FE043BA57099A686A",
+      "ini_sha256": "B3EC70B9110F67A0E2B8279D98963DD8EC37713FED820901D0CDD1908CC409D3",
+      "effects": null,
+      "kid_rows": 5786,
+      "kid_removed": 1,
+      "kid_added": 1,
+      "oar_counts": {
+        "projects": 2,
+        "duplicates": 2,
+        "flags": 1268,
+        "warnings": 102,
+        "errors": 2
+      },
+      "world_diff": null,
+      "oar_diffs": null,
+      "phases": {
+        "mo_to_game": 14.855,
+        "game_to_input": 16.971233,
+        "input_to_data": 24.594,
+        "data_to_ready": 27.048767
+      },
+      "spans": {
+        "game_device": 11.031233,
+        "device_proxy": 4.87,
+        "proxy_init3d": 0.779,
+        "init3d_input": 0.291,
+        "input_sources": 6.264,
+        "sources_refs": 11.051,
+        "refs_data": 7.279,
+        "shader_markers": 0.791,
+        "dispatch": 27.376415
+      },
+      "loader_s": {
+        "input_sources": 6.264,
+        "sources_refs": 11.051,
+        "large_refs": 2.4,
+        "refs_dispatch": 2.844526,
+        "dispatch_fcl": 2.034474
+      },
+      "extra": {
+        "modex_ms": 2224,
+        "modex_counts": [
+          9809,
+          1926,
+          134529
+        ],
+        "pg_hold_ms": 604,
+        "pg_ms": {
+          "total": 3008,
+          "offline": 296,
+          "uses": 553,
+          "plan": 1381,
+          "streams": 618,
+          "records": 95,
+          "lights": 48,
+          "facegen": 15
+        }
+      },
+      "source_digest": 9095302068080396876,
+      "effects_added": null,
+      "effects_removed": null,
+      "listeners_s": {
+        "Modex.dll": 2.263483,
+        "OpenAnimationReplacer.dll": 3.509702,
+        "PGLite.dll": 3.613781,
+        "po3_KeywordItemDistributor.dll": 4.725975
+      },
+      "menu_without_measured_work_s": 65.513218,
+      "loader": {
+        "vm": {
+          "armed": 1,
+          "pendingTasks": 0,
+          "submitted": 59187,
+          "completedRun": 59187,
+          "completedDtor": 0,
+          "addFailed": 0,
+          "syncQuest": 5503,
+          "syncFallback": 0,
+          "nullTasks": 0,
+          "waits": 1,
+          "timeouts": 0,
+          "unexpectedQuestPending": 0
+        },
+        "detail": {
+          "disable": 0,
+          "span_us": 15813202,
+          "probe_us": 283076,
+          "quest": 4529,
+          "quest_us": 1087050,
+          "clear": 217448,
+          "clear_us": 952365,
+          "prepare": 217448,
+          "prepare_us": 6631,
+          "admission": 5961,
+          "admission_us": 110635,
+          "nested_us": 239142
+        },
+        "lookups": {
+          "ci": {
+            "calls": 2495296,
+            "native_us": 1535483,
+            "excluded": 82501,
+            "repeat": 1590609,
+            "repeat_us": 291241,
+            "changed": 13943,
+            "changed_us": 12120
+          },
+          "cs": {
+            "calls": 276833,
+            "native_us": 389819,
+            "excluded": 10773,
+            "repeat": 89620,
+            "repeat_us": 37267,
+            "changed": 8070,
+            "changed_us": 12972
+          }
+        },
+        "strings_us": 1925302,
+        "vm_us": 2156681,
+        "nonoverlap_us": 3842841,
+        "repeated_us": 328508,
+        "remaining_us": 11970361
+      },
+      "kid_reference": 2,
+      "listeners": 282,
+      "bg_launch": 0.74,
+      "bg_ready": 1.41
+    },
+    "Clock2": {
+      "menu": 83.937,
+      "load": 24.375,
+      "cpu": 13,
+      "game_menu": 69.315,
+      "dll_sha256": "2E23AF5C46DBE02DB3EC0EC61C63033C584506A746EEA70FE043BA57099A686A",
+      "ini_sha256": "6A38163C503714915C64631DA46398AF0D7BFA0DFFABC70D7C32BFEC8D16A395",
+      "effects": 377,
+      "kid_rows": 5786,
+      "kid_removed": 1,
+      "kid_added": 1,
+      "oar_counts": {
+        "projects": 17,
+        "duplicates": 9,
+        "flags": 1434,
+        "warnings": 102,
+        "errors": 2
+      },
+      "world_diff": [],
+      "oar_diffs": {},
+      "phases": {
+        "mo_to_game": 14.621,
+        "game_to_input": 16.9981,
+        "input_to_data": 24.718,
+        "data_to_ready": 27.5999
+      },
+      "spans": {
+        "game_device": 11.2301,
+        "device_proxy": 4.703,
+        "proxy_init3d": 0.792,
+        "init3d_input": 0.273,
+        "input_sources": 6.138,
+        "sources_refs": 10.941,
+        "refs_data": 7.639,
+        "shader_markers": 0.817,
+        "dispatch": 27.797904
+      },
+      "loader_s": {
+        "input_sources": 6.138,
+        "sources_refs": 10.941,
+        "large_refs": 2.6,
+        "refs_dispatch": 2.896741,
+        "dispatch_fcl": 2.142259
+      },
+      "extra": {
+        "modex_ms": 2220,
+        "modex_counts": [
+          9809,
+          1926,
+          134529
+        ],
+        "pg_hold_ms": 706,
+        "pg_ms": {
+          "total": 3004,
+          "offline": 314,
+          "uses": 556,
+          "plan": 1359,
+          "streams": 605,
+          "records": 103,
+          "lights": 49,
+          "facegen": 16
+        }
+      },
+      "source_digest": 9095302068080396876,
+      "effects_added": 0,
+      "effects_removed": 0,
+      "listeners_s": {
+        "Modex.dll": 2.25971,
+        "OpenAnimationReplacer.dll": 3.638955,
+        "PGLite.dll": 3.712687,
+        "po3_KeywordItemDistributor.dll": 4.765834
+      },
+      "menu_without_measured_work_s": 65.766461,
+      "loader": {
+        "vm": {
+          "armed": 1,
+          "pendingTasks": 0,
+          "submitted": 59187,
+          "completedRun": 59187,
+          "completedDtor": 0,
+          "addFailed": 0,
+          "syncQuest": 5503,
+          "syncFallback": 0,
+          "nullTasks": 0,
+          "waits": 1,
+          "timeouts": 0,
+          "unexpectedQuestPending": 0
+        },
+        "detail": {
+          "disable": 0,
+          "span_us": 15971557,
+          "probe_us": 104988,
+          "quest": 4529,
+          "quest_us": 977764,
+          "clear": 217448,
+          "clear_us": 910151,
+          "prepare": 217448,
+          "prepare_us": 6771,
+          "admission": 5961,
+          "admission_us": 109538,
+          "nested_us": 248086
+        },
+        "lookups": {
+          "ci": {
+            "calls": 2495224,
+            "native_us": 1619835,
+            "excluded": 0,
+            "repeat": 0,
+            "repeat_us": 0,
+            "changed": 0,
+            "changed_us": 0
+          },
+          "cs": {
+            "calls": 276833,
+            "native_us": 417380,
+            "excluded": 0,
+            "repeat": 0,
+            "repeat_us": 0,
+            "changed": 0,
+            "changed_us": 0
+          }
+        },
+        "strings_us": 2037215,
+        "vm_us": 2004224,
+        "nonoverlap_us": 3793353,
+        "repeated_us": 0,
+        "remaining_us": 12178204
+      },
+      "kid_reference": 2,
+      "listeners": 282,
+      "bg_launch": 0.68,
+      "bg_ready": 0.7
+    },
+    "Keys3": {
+      "menu": 85.057,
+      "load": 23.727,
+      "cpu": 12,
+      "game_menu": 69.887,
+      "dll_sha256": "2E23AF5C46DBE02DB3EC0EC61C63033C584506A746EEA70FE043BA57099A686A",
+      "ini_sha256": "B3EC70B9110F67A0E2B8279D98963DD8EC37713FED820901D0CDD1908CC409D3",
+      "effects": 377,
+      "kid_rows": 5786,
+      "kid_removed": 0,
+      "kid_added": 0,
+      "oar_counts": {
+        "projects": 17,
+        "duplicates": 9,
+        "flags": 1434,
+        "warnings": 102,
+        "errors": 2
+      },
+      "world_diff": [],
+      "oar_diffs": {},
+      "phases": {
+        "mo_to_game": 15.17,
+        "game_to_input": 16.962912,
+        "input_to_data": 25.443,
+        "data_to_ready": 27.481088
+      },
+      "spans": {
+        "game_device": 11.189912,
+        "device_proxy": 4.696,
+        "proxy_init3d": 0.802,
+        "init3d_input": 0.275,
+        "input_sources": 6.773,
+        "sources_refs": 11.31,
+        "refs_data": 7.36,
+        "shader_markers": 0.801,
+        "dispatch": 27.797962
+      },
+      "loader_s": {
+        "input_sources": 6.773,
+        "sources_refs": 11.31,
+        "large_refs": 2.5,
+        "refs_dispatch": 2.868454,
+        "dispatch_fcl": 1.991546
+      },
+      "extra": {
+        "modex_ms": 2198,
+        "modex_counts": [
+          9809,
+          1926,
+          134529
+        ],
+        "pg_hold_ms": 706,
+        "pg_ms": {
+          "total": 3045,
+          "offline": 287,
+          "uses": 557,
+          "plan": 1410,
+          "streams": 618,
+          "records": 104,
+          "lights": 50,
+          "facegen": 15
+        }
+      },
+      "source_digest": 9095302068080396876,
+      "effects_added": 0,
+      "effects_removed": 0,
+      "listeners_s": {
+        "Modex.dll": 2.236392,
+        "OpenAnimationReplacer.dll": 3.611601,
+        "PGLite.dll": 3.753371,
+        "po3_KeywordItemDistributor.dll": 4.765787
+      },
+      "menu_without_measured_work_s": 66.651865,
+      "loader": {
+        "vm": {
+          "armed": 1,
+          "pendingTasks": 0,
+          "submitted": 59187,
+          "completedRun": 59187,
+          "completedDtor": 0,
+          "addFailed": 0,
+          "syncQuest": 5503,
+          "syncFallback": 0,
+          "nullTasks": 0,
+          "waits": 1,
+          "timeouts": 0,
+          "unexpectedQuestPending": 0
+        },
+        "detail": {
+          "disable": 0,
+          "span_us": 16157451,
+          "probe_us": 289486,
+          "quest": 4529,
+          "quest_us": 1189684,
+          "clear": 217448,
+          "clear_us": 992870,
+          "prepare": 217448,
+          "prepare_us": 7126,
+          "admission": 5961,
+          "admission_us": 109414,
+          "nested_us": 254066
+        },
+        "lookups": {
+          "ci": {
+            "calls": 2495299,
+            "native_us": 1588667,
+            "excluded": 82468,
+            "repeat": 1590615,
+            "repeat_us": 304761,
+            "changed": 13975,
+            "changed_us": 12772
+          },
+          "cs": {
+            "calls": 276833,
+            "native_us": 404289,
+            "excluded": 10773,
+            "repeat": 89661,
+            "repeat_us": 38716,
+            "changed": 8029,
+            "changed_us": 13694
+          }
+        },
+        "strings_us": 1992956,
+        "vm_us": 2299094,
+        "nonoverlap_us": 4037984,
+        "repeated_us": 343477,
+        "remaining_us": 12119467
+      },
+      "kid_reference": 1,
+      "listeners": 282,
+      "bg_launch": 0.42,
+      "bg_ready": 0.84
+    }
+  },
+  "cpu_samples": {
+    "suitePSProfileOff": {
+      "decompression": {
+        "total": 1928,
+        "by_stage": {
+          "sources_refs": 456,
+          "Modex.dll": 1458,
+          "OpenAnimationReplacer.dll": 13,
+          "QuickLootIE.dll": 1
+        }
+      },
+      "VFS": {
+        "total": 6216,
+        "by_stage": {
+          "input_sources": 2036,
+          "sources_refs": 465,
+          "large_refs": 8,
+          "refs_dispatch": 398,
+          "AccuratePenetration.dll": 2,
+          "Acheron.dll": 4,
+          "ActiveStartupSuite.dll": 9,
+          "AHZmoreHUDPlugin.dll": 5,
+          "BetterThirdPersonSelection.dll": 3,
+          "CalamityAffixes.dll": 5,
+          "cbp.dll": 69,
+          "CommunityShaders.dll": 22,
+          "ContainerDistributionFramework.dll": 4,
+          "ContainerItemDistributor.dll": 89,
+          "CoreImpactFramework.dll": 6,
+          "CraftingCategories.dll": 167,
+          "CrashTester.dll": 2,
+          "CustomSkills.dll": 2,
+          "DescriptionFramework.dll": 100,
+          "DynamicArmorVariants.dll": 172,
+          "DynamicTranslationFrameworkSE.dll": 2,
+          "EnchantmentArtExtender.dll": 1,
+          "Experience.dll": 1,
+          "FasterCellLookup.dll": 178,
+          "GrassCacheHelperNG.dll": 2,
+          "HorsePoseCorrection.dll": 1,
+          "ImmersiveEquipmentDisplays.dll": 14,
+          "InventoryInjector.dll": 185,
+          "LocalMapUpgrade.dll": 1,
+          "LocationalEncounterZones.dll": 3,
+          "loki_DynamicAnimationCasting.dll": 4,
+          "Magelight.dll": 8,
+          "MapMarkerFramework.dll": 155,
+          "MaxsuAIProcessFix.dll": 1,
+          "Modex.dll": 71,
+          "MuFacialExpressionExtended.dll": 6,
+          "MusicTypeDistributor.dll": 111,
+          "MuSkeletonEditor.dll": 1,
+          "OBody.dll": 31,
+          "OpenAnimationReplacer-RaySense.dll": 1,
+          "OpenAnimationReplacer.dll": 188,
+          "PGLite.dll": 147,
+          "PlayerNameRandomizer.dll": 1,
+          "po3_AnimObjectSwapper.dll": 102,
+          "po3_FloatingSubtitles.dll": 24,
+          "po3_KeywordItemDistributor.dll": 159,
+          "po3_LightPlacer.dll": 7,
+          "po3_PapyrusExtender.dll": 1,
+          "po3_PhotoMode.dll": 9,
+          "po3_SpellPerkItemDistributor.dll": 4,
+          "Precision.dll": 1,
+          "QuickItemTransfer.dll": 1,
+          "QuickLootIE.dll": 2,
+          "race-compatibility-skse.dll": 1,
+          "race-compatibility.dll": 2,
+          "RaceSwapper.dll": 64,
+          "ReadItNow.dll": 1,
+          "RicochetFramework.dll": 1,
+          "samrim.dll": 4,
+          "SeamlessFastTravel.dll": 1,
+          "SexLabUtil.dll": 1,
+          "ShadowBoxing.dll": 12,
+          "skee64.dll": 787,
+          "SKSE_ISL.dll": 5,
+          "SkyParkourNG.dll": 1,
+          "SkyPatcher.dll": 16,
+          "SkyrimPoE.dll": 2,
+          "SoundRecordDistributor.dll": 121,
+          "SurvivalModeImproved.dll": 1,
+          "SwiftPotion-NG.dll": 1,
+          "TheNewGentleman.dll": 9,
+          "TrueDirectionalMovement.dll": 1,
+          "TrueHUD.dll": 2,
+          "TulliusNovelist.dll": 6,
+          "TulliusNovelistAutoTest.dll": 1,
+          "wheeler.dll": 185
+        }
+      },
+      "allocation": {
+        "total": 0,
+        "by_stage": {}
+      },
+      "all": 42390
+    },
+    "suitePSProfileOn": {
+      "decompression": {
+        "total": 1932,
+        "by_stage": {
+          "sources_refs": 425,
+          "Modex.dll": 1490,
+          "OpenAnimationReplacer.dll": 16,
+          "QuickLootIE.dll": 1
+        }
+      },
+      "VFS": {
+        "total": 6250,
+        "by_stage": {
+          "input_sources": 2011,
+          "sources_refs": 431,
+          "large_refs": 5,
+          "refs_dispatch": 415,
+          "AccuratePenetration.dll": 4,
+          "Acheron.dll": 3,
+          "ActiveStartupSuite.dll": 9,
+          "AHZmoreHUDPlugin.dll": 5,
+          "AnimationInjector.dll": 1,
+          "CalamityAffixes.dll": 4,
+          "cbp.dll": 73,
+          "CombatPathingRevolution.dll": 1,
+          "CommunityShaders.dll": 20,
+          "ComprehensiveAttackRatePatch.dll": 1,
+          "ContainerDistributionFramework.dll": 1,
+          "ContainerItemDistributor.dll": 91,
+          "CoreImpactFramework.dll": 4,
+          "CraftingCategories.dll": 170,
+          "CrashLogger.dll": 2,
+          "CrashTester.dll": 1,
+          "DeathDropOverhaul.dll": 1,
+          "DescriptionFramework.dll": 94,
+          "DynamicArmorVariants.dll": 176,
+          "DynamicInventoryIconInjector.dll": 1,
+          "DynamicTranslationFrameworkSE.dll": 1,
+          "Experience.dll": 1,
+          "FactionRanks.dll": 1,
+          "FasterCellLookup.dll": 157,
+          "GrassCacheHelperNG.dll": 4,
+          "ImmersiveEquipmentDisplays.dll": 7,
+          "InventoryInjector.dll": 180,
+          "LocalMapUpgrade.dll": 2,
+          "LocationalEncounterZones.dll": 6,
+          "loki_DynamicAnimationCasting.dll": 4,
+          "Magelight.dll": 15,
+          "MapMarkerFramework.dll": 157,
+          "MaxsuAIProcessFix.dll": 1,
+          "MaxsuDetectionMeter.dll": 1,
+          "Modex.dll": 80,
+          "MuFacialExpressionExtended.dll": 3,
+          "MusicTypeDistributor.dll": 105,
+          "OBody.dll": 21,
+          "OpenAnimationReplacer.dll": 181,
+          "paragon-perks.dll": 1,
+          "PGLite.dll": 183,
+          "po3_AnimObjectSwapper.dll": 111,
+          "po3_EnhancedReanimation.dll": 1,
+          "po3_FloatingSubtitles.dll": 36,
+          "po3_KeywordItemDistributor.dll": 190,
+          "po3_LightPlacer.dll": 5,
+          "po3_PhotoMode.dll": 15,
+          "po3_SpellPerkItemDistributor.dll": 5,
+          "QuickItemTransfer.dll": 1,
+          "QuickLootIE.dll": 1,
+          "race-compatibility.dll": 1,
+          "RaceSwapper.dll": 98,
+          "RicochetFramework.dll": 1,
+          "samrim.dll": 5,
+          "ScriptLatencyFixNG.dll": 1,
+          "SeamlessFastTravel.dll": 5,
+          "ShadowBoxing.dll": 15,
+          "skee64.dll": 763,
+          "SKSE_ISL.dll": 4,
+          "SkyParkourNG.dll": 1,
+          "SkyPatcher.dll": 10,
+          "SkyrimPoE.dll": 3,
+          "SkyrimUpscaler.dll": 1,
+          "SmoothArrowTrails.dll": 1,
+          "SoundRecordDistributor.dll": 121,
+          "SwiftPotion-NG.dll": 1,
+          "TheNewGentleman.dll": 9,
+          "TrueDirectionalMovement.dll": 3,
+          "TrueHUD.dll": 2,
+          "TulliusNovelist.dll": 6,
+          "wheeler.dll": 199
+        }
+      },
+      "allocation": {
+        "total": 0,
+        "by_stage": {}
+      },
+      "all": 43936
+    }
+  }
+}

@@ -4,6 +4,10 @@
 // write retains vanilla behavior. This is not a general form-data lock.
 #include <SKSE/SKSE.h>
 #include "VmSyncCore.h"
+#ifdef STARTUP_LOADER_STUDY
+#include "LoaderStudy.h"
+namespace study = startup::suite::LoaderStudy;
+#endif
 #ifdef STARTUP_SUITE_MODULE
 #include "../suite/SuiteModules.h"
 #endif
@@ -43,6 +47,12 @@ namespace {
     }
 
     bool onAddTask(void* ioMgr, void* task) {
+#ifdef STARTUP_LOADER_STUDY
+        if (tls_questDepth && study::current) {
+            study::VmScope measure(&study::Work::quest);
+            return g_coord->executeAddTask(ioMgr, task, callAddTask, g_origTaskRun, g_origTaskFinish, g_origTaskDtor);
+        }
+#endif
         return g_coord->executeAddTask(ioMgr, task, callAddTask, g_origTaskRun, g_origTaskFinish, g_origTaskDtor);
     }
 
@@ -55,16 +65,29 @@ namespace {
     }
 
     void onClearBoundInfo(void* policy, std::uint64_t handle) {
+#ifdef STARTUP_LOADER_STUDY
+        study::VmScope prepare(&study::Work::prepareClear);
+#endif
         g_coord->beforeClearBoundInfo(handle, [](std::uint64_t h, unsigned timeouts) {
             SKSE::log::warn("StartupVMSync ClearBoundInfo waiting handle={:016X} timeouts={}", h, timeouts);
         });
+#ifdef STARTUP_LOADER_STUDY
+        prepare.stop();
+        study::VmScope clear(&study::Work::clear);
+#endif
         g_origClearBoundInfo(policy, handle);
     }
 
     bool onConstructObject(void* self, void* file, bool first, void* arg, bool last) {
         if (g_coord->armed.load(std::memory_order_acquire) && isQuestRecordFile(file)) {
             // Hold across ClearBoundInfo, ClearData, InitializeData and Load.
+#ifdef STARTUP_LOADER_STUDY
+            study::VmScope admission(&study::Work::admission);
+#endif
             QuestWriteGuard write(*g_coord);
+#ifdef STARTUP_LOADER_STUDY
+            admission.stop();
+#endif
             return g_origConstructObject(self, file, first, arg, last);
         }
         return g_origConstructObject(self, file, first, arg, last);

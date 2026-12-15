@@ -1,0 +1,1385 @@
+{
+  "Control": {
+    "trace_sha256": "ffee8c2ebd4ed9bd34a6261edb342c173333e6c9835a030ad39cfc1f2a2390d4",
+    "searches": {
+      "groups": {
+        "all": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1116.762,
+          "repeat_ms": 1019.4638
+        },
+        "cwd.game": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1116.762,
+          "repeat_ms": 1019.4638
+        },
+        "depth.0": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1116.762,
+          "repeat_ms": 1019.4638
+        },
+        "error.2": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1116.762,
+          "repeat_ms": 1019.4638
+        },
+        "form.relative_other": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1116.762,
+          "repeat_ms": 1019.4638
+        },
+        "root.outside": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1116.762,
+          "repeat_ms": 1019.4638
+        },
+        "shape.literal": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1116.762,
+          "repeat_ms": 1019.4638
+        },
+        "special.0": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1116.762,
+          "repeat_ms": 1019.4638
+        },
+        "suffix.esl": {
+          "calls": 897,
+          "unique": 151,
+          "normalized": 105,
+          "repeats": 746,
+          "ms": 52.9036,
+          "repeat_ms": 43.5045
+        },
+        "suffix.esm": {
+          "calls": 10684,
+          "unique": 50,
+          "normalized": 39,
+          "repeats": 10634,
+          "ms": 611.8148,
+          "repeat_ms": 608.852
+        },
+        "suffix.esp": {
+          "calls": 7256,
+          "unique": 1342,
+          "normalized": 1341,
+          "repeats": 5914,
+          "ms": 452.0436,
+          "repeat_ms": 367.1073
+        },
+        "tree.outside": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1116.762,
+          "repeat_ms": 1019.4638
+        }
+      },
+      "changed_status": 0,
+      "root_calls": {
+        "outside": 18837,
+        "textures": 0,
+        "meshes": 0,
+        "interface": 0,
+        "music": 0,
+        "sound": 0,
+        "scripts": 0,
+        "grass": 0,
+        "strings": 0
+      },
+      "tree_calls": {
+        "outside": 18837,
+        "ambiguous": 0,
+        "missing_parent": 0,
+        "enumerated_query": 0,
+        "pattern": 0,
+        "file": 0,
+        "directory": 0,
+        "missing_leaf": 0
+      },
+      "raw_set_sha256": "1bb73a5c18f9ba465ef786f79f72f1da8a3abb2616553cc37264f0a824a6082e",
+      "parents": 0,
+      "top_folders": 0,
+      "threads": 1,
+      "max_count": 3809,
+      "after_first": 0,
+      "last_to_first_ms": 56.3456
+    },
+    "decode": {
+      "engine": {
+        "calls": 92703,
+        "unique": 89771,
+        "input_bytes": 112199386,
+        "output_bytes": 237506966,
+        "native_ms": 412.7981,
+        "hash_ms": 168.8665,
+        "threads": 1
+      },
+      "modex": {
+        "calls": 268298,
+        "unique": 246345,
+        "input_bytes": 436388655,
+        "output_bytes": 959282487,
+        "native_ms": 1487.2216,
+        "hash_ms": 617.9973,
+        "threads": 1
+      },
+      "engine_to_modex": {
+        "calls": 93144,
+        "unique": 89771,
+        "input_bytes": 113565958,
+        "output_bytes": 240134549,
+        "native_ms": 405.7788,
+        "hash_ms": 164.5962,
+        "threads": 1
+      },
+      "retain_engine_bytes": 346843343,
+      "retain_union_bytes": 1306551477,
+      "modex_repeat": {
+        "calls": 21953,
+        "unique": 2419,
+        "input_bytes": 4048179,
+        "output_bytes": 85071486,
+        "native_ms": 79.3864,
+        "hash_ms": 40.8143,
+        "threads": 1
+      },
+      "both": {
+        "calls": 3373,
+        "unique": 2086,
+        "input_bytes": 2438166,
+        "output_bytes": 4418998,
+        "native_ms": 8.6723,
+        "hash_ms": 3.6827,
+        "threads": 1
+      },
+      "cold": {
+        "calls": 156574,
+        "unique": 156574,
+        "input_bytes": 321212684,
+        "output_bytes": 638495450,
+        "native_ms": 1010.7287,
+        "hash_ms": 416.2695,
+        "threads": 1
+      },
+      "union_calls": 111724,
+      "union_ms": 476.4929,
+      "changed_outputs": 0,
+      "ordered_pair_sha256": "ec438cffa61e03cd9f5eaf0da6beb1e8a57e4108b5d14c6441f4739e9dc2bb73",
+      "whole": {
+        "engine": {
+          "calls": 92693,
+          "unique": 89761,
+          "input_bytes": 112185563,
+          "output_bytes": 237484480,
+          "native_ms": 412.7465,
+          "hash_ms": 168.8489,
+          "threads": 1
+        },
+        "modex": {
+          "calls": 268288,
+          "unique": 246335,
+          "input_bytes": 436374832,
+          "output_bytes": 959260001,
+          "native_ms": 1487.167,
+          "hash_ms": 617.9789,
+          "threads": 1
+        },
+        "engine_to_modex": {
+          "calls": 93134,
+          "unique": 89761,
+          "input_bytes": 113552135,
+          "output_bytes": 240112063,
+          "native_ms": 405.7242,
+          "hash_ms": 164.5778,
+          "threads": 1
+        },
+        "retain_engine_bytes": 346807034,
+        "retain_union_bytes": 1306515168,
+        "modex_repeat": {
+          "calls": 21953,
+          "unique": 2419,
+          "input_bytes": 4048179,
+          "output_bytes": 85071486,
+          "native_ms": 79.3864,
+          "hash_ms": 40.8143,
+          "threads": 1
+        },
+        "both": {
+          "calls": 3373,
+          "unique": 2086,
+          "input_bytes": 2438166,
+          "output_bytes": 4418998,
+          "native_ms": 8.6723,
+          "hash_ms": 3.6827,
+          "threads": 1
+        },
+        "cold": {
+          "calls": 156574,
+          "unique": 156574,
+          "input_bytes": 321212684,
+          "output_bytes": 638495450,
+          "native_ms": 1010.7287,
+          "hash_ms": 416.2695,
+          "threads": 1
+        },
+        "union_calls": 111714,
+        "union_ms": 476.4383,
+        "changed_outputs": 0
+      },
+      "trailing_bytes": {
+        "engine": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 2,
+          "5": 2,
+          "7": 1,
+          "14": 1,
+          "27": 1
+        },
+        "modex": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 2,
+          "5": 2,
+          "7": 1,
+          "14": 1,
+          "27": 1
+        }
+      },
+      "internal": {
+        "calls": 0,
+        "unique": 0,
+        "input_bytes": 0,
+        "output_bytes": 0,
+        "native_ms": 0.0,
+        "hash_ms": 0.0,
+        "threads": 0
+      },
+      "outside": {
+        "calls": 0,
+        "unique": 0,
+        "input_bytes": 0,
+        "output_bytes": 0,
+        "native_ms": 0.0,
+        "hash_ms": 0.0,
+        "threads": 0
+      },
+      "flush": {
+        "0": 361001
+      },
+      "status": {
+        "1": 361001
+      }
+    },
+    "snapshot_unchanged": true,
+    "deployment_absent": true,
+    "lock_after": false,
+    "new_crashes": 0,
+    "dll": "3911BBC1360D75749AA5EEB3BBC933CCDC90B139F1D7EB4C5B95514C2281B411",
+    "ini": "6A38163C503714915C64631DA46398AF0D7BFA0DFFABC70D7C32BFEC8D16A395",
+    "providers": {
+      "modex.dll": "F8DC4AF473B89131EECBDBE1FF19E33149B22FF73FCBB035FE5BBCE0DD4BD712",
+      "crdw.dll": "1EAC84A1493D1BF460054078CF6F60385A189E326F94BEB0D1388E0E93F36803",
+      "fastdecompressskyrim.dll": "8DBFD1BA82AFED72BA462AF8C4E95933B70037F3A9A6909BED55292FD448DECA"
+    },
+    "game": "C434208894F07F604B852F29B8EDC3A58C4DE63DE783373733E72B2B73F33BE9",
+    "menu_s": 87.773,
+    "mo_game_s": 16.625,
+    "world": {
+      "load_s": 25.353,
+      "world_diff": [],
+      "journal_open": true,
+      "journal_close": true,
+      "messages": 0,
+      "frames": 1902,
+      "save_lines": 2
+    },
+    "live": {
+      "listeners": 282,
+      "listener_hash": "12603045d7e6a6d5360177c38542d5fe4aafc17873b1db2246c89186653a067f",
+      "modex": 134418027736985986,
+      "modex_ms": 2949.0058,
+      "first": 134418027531470000,
+      "refs": 134418027643490000,
+      "mx_start": 134418027737280000,
+      "mx_end": 134418027766350000,
+      "modex_counts": [
+        9809,
+        1926,
+        134529
+      ],
+      "kid_matches": [
+        2
+      ],
+      "oar_match": true
+    },
+    "walk": {
+      "ahead": 1,
+      "installed": 1,
+      "restored": 1,
+      "failed": 0,
+      "ready": 1,
+      "live": 297699,
+      "files": 220623,
+      "opens": 19271,
+      "ends": 19271,
+      "wait_us": 7245850,
+      "live_us": 3838989,
+      "api_us": 3024258,
+      "prepared": 297699,
+      "items": 220623,
+      "worker_us": 4071841,
+      "lead_us": 3173970,
+      "changed": 0,
+      "names": 0,
+      "sizes": 0,
+      "attrs": 0,
+      "errors": 0
+    },
+    "start": {
+      "path": 1,
+      "engine": 1,
+      "modex": 1,
+      "marker": 1
+    },
+    "end": {
+      "saved": 1,
+      "restored": 1,
+      "disable": 0,
+      "failed": 0,
+      "loader": 61504,
+      "roots": 8,
+      "dirs": 19271,
+      "leaves": 220623,
+      "files": 18837,
+      "calls": 361001,
+      "seeks": 3587206,
+      "begin": 134418027289669108,
+      "walked": 134418027400517960,
+      "input": 134418027461622382,
+      "source": 134418027537456531,
+      "mapped": 1
+    },
+    "watches": [
+      {
+        "id": 0,
+        "error": 0,
+        "lost": 0,
+        "walk": 0,
+        "gap": 0,
+        "input": 0,
+        "names": 0,
+        "marker0": 0,
+        "marker1": 0,
+        "marker2": 0,
+        "roots0": 0,
+        "roots1": 0,
+        "roots2": 0
+      },
+      {
+        "id": 1,
+        "error": 0,
+        "lost": 0,
+        "walk": 1,
+        "gap": 0,
+        "input": 0,
+        "names": 0,
+        "marker0": 1,
+        "marker1": 0,
+        "marker2": 0,
+        "roots0": 0,
+        "roots1": 0,
+        "roots2": 0
+      },
+      {
+        "id": 2,
+        "error": 0,
+        "lost": 0,
+        "walk": 84,
+        "gap": 6,
+        "input": 0,
+        "names": 0,
+        "marker0": 0,
+        "marker1": 0,
+        "marker2": 0,
+        "roots0": 0,
+        "roots1": 0,
+        "roots2": 0
+      },
+      {
+        "id": 3,
+        "error": 0,
+        "lost": 0,
+        "walk": 87,
+        "gap": 3,
+        "input": 0,
+        "names": 50,
+        "marker0": 1,
+        "marker1": 0,
+        "marker2": 0,
+        "roots0": 1,
+        "roots1": 0,
+        "roots2": 0
+      }
+    ],
+    "source_digest": 9095302068080396876,
+    "saves": 355,
+    "screenshots": 288,
+    "snapshot": "5FA79F1AD9658CB24CA1F5305E629D17ADDCE92BF6E89FBAD14FB07A49524ABC",
+    "exact_ini": true,
+    "caches": {
+      "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+      "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+    }
+  },
+  "Run2": {
+    "trace_sha256": "085b39a1c30f869c8942def974bd1cd58e39f22a1624c75e2a1520287623f81f",
+    "searches": {
+      "groups": {
+        "all": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1169.6757,
+          "repeat_ms": 1073.443
+        },
+        "cwd.game": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1169.6757,
+          "repeat_ms": 1073.443
+        },
+        "depth.0": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1169.6757,
+          "repeat_ms": 1073.443
+        },
+        "error.2": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1169.6757,
+          "repeat_ms": 1073.443
+        },
+        "form.relative_other": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1169.6757,
+          "repeat_ms": 1073.443
+        },
+        "root.outside": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1169.6757,
+          "repeat_ms": 1073.443
+        },
+        "shape.literal": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1169.6757,
+          "repeat_ms": 1073.443
+        },
+        "special.0": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1169.6757,
+          "repeat_ms": 1073.443
+        },
+        "suffix.esl": {
+          "calls": 897,
+          "unique": 151,
+          "normalized": 105,
+          "repeats": 746,
+          "ms": 55.2262,
+          "repeat_ms": 46.3874
+        },
+        "suffix.esm": {
+          "calls": 10684,
+          "unique": 50,
+          "normalized": 39,
+          "repeats": 10634,
+          "ms": 654.8382,
+          "repeat_ms": 651.8165
+        },
+        "suffix.esp": {
+          "calls": 7256,
+          "unique": 1342,
+          "normalized": 1341,
+          "repeats": 5914,
+          "ms": 459.6113,
+          "repeat_ms": 375.2391
+        },
+        "tree.outside": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1169.6757,
+          "repeat_ms": 1073.443
+        }
+      },
+      "changed_status": 0,
+      "root_calls": {
+        "outside": 18837,
+        "textures": 0,
+        "meshes": 0,
+        "interface": 0,
+        "music": 0,
+        "sound": 0,
+        "scripts": 0,
+        "grass": 0,
+        "strings": 0
+      },
+      "tree_calls": {
+        "outside": 18837,
+        "ambiguous": 0,
+        "missing_parent": 0,
+        "enumerated_query": 0,
+        "pattern": 0,
+        "file": 0,
+        "directory": 0,
+        "missing_leaf": 0
+      },
+      "raw_set_sha256": "1bb73a5c18f9ba465ef786f79f72f1da8a3abb2616553cc37264f0a824a6082e",
+      "parents": 0,
+      "top_folders": 0,
+      "threads": 1,
+      "max_count": 3809,
+      "after_first": 0,
+      "last_to_first_ms": 51.4708
+    },
+    "decode": {
+      "engine": {
+        "calls": 92703,
+        "unique": 89771,
+        "input_bytes": 112199386,
+        "output_bytes": 237506966,
+        "native_ms": 413.5862,
+        "hash_ms": 169.2988,
+        "threads": 1
+      },
+      "modex": {
+        "calls": 268298,
+        "unique": 246345,
+        "input_bytes": 436388655,
+        "output_bytes": 959282487,
+        "native_ms": 1497.0464,
+        "hash_ms": 618.2744,
+        "threads": 1
+      },
+      "engine_to_modex": {
+        "calls": 93144,
+        "unique": 89771,
+        "input_bytes": 113565958,
+        "output_bytes": 240134549,
+        "native_ms": 406.6404,
+        "hash_ms": 164.088,
+        "threads": 1
+      },
+      "retain_engine_bytes": 346843343,
+      "retain_union_bytes": 1306551477,
+      "modex_repeat": {
+        "calls": 21953,
+        "unique": 2419,
+        "input_bytes": 4048179,
+        "output_bytes": 85071486,
+        "native_ms": 81.1949,
+        "hash_ms": 40.8062,
+        "threads": 1
+      },
+      "both": {
+        "calls": 3373,
+        "unique": 2086,
+        "input_bytes": 2438166,
+        "output_bytes": 4418998,
+        "native_ms": 8.5717,
+        "hash_ms": 3.6605,
+        "threads": 1
+      },
+      "cold": {
+        "calls": 156574,
+        "unique": 156574,
+        "input_bytes": 321212684,
+        "output_bytes": 638495450,
+        "native_ms": 1017.7828,
+        "hash_ms": 417.0407,
+        "threads": 1
+      },
+      "union_calls": 111724,
+      "union_ms": 479.2636,
+      "changed_outputs": 0,
+      "ordered_pair_sha256": "ec438cffa61e03cd9f5eaf0da6beb1e8a57e4108b5d14c6441f4739e9dc2bb73",
+      "whole": {
+        "engine": {
+          "calls": 92693,
+          "unique": 89761,
+          "input_bytes": 112185563,
+          "output_bytes": 237484480,
+          "native_ms": 413.5347,
+          "hash_ms": 169.2816,
+          "threads": 1
+        },
+        "modex": {
+          "calls": 268288,
+          "unique": 246335,
+          "input_bytes": 436374832,
+          "output_bytes": 959260001,
+          "native_ms": 1496.9961,
+          "hash_ms": 618.2572,
+          "threads": 1
+        },
+        "engine_to_modex": {
+          "calls": 93134,
+          "unique": 89761,
+          "input_bytes": 113552135,
+          "output_bytes": 240112063,
+          "native_ms": 406.5901,
+          "hash_ms": 164.0708,
+          "threads": 1
+        },
+        "retain_engine_bytes": 346807034,
+        "retain_union_bytes": 1306515168,
+        "modex_repeat": {
+          "calls": 21953,
+          "unique": 2419,
+          "input_bytes": 4048179,
+          "output_bytes": 85071486,
+          "native_ms": 81.1949,
+          "hash_ms": 40.8062,
+          "threads": 1
+        },
+        "both": {
+          "calls": 3373,
+          "unique": 2086,
+          "input_bytes": 2438166,
+          "output_bytes": 4418998,
+          "native_ms": 8.5717,
+          "hash_ms": 3.6605,
+          "threads": 1
+        },
+        "cold": {
+          "calls": 156574,
+          "unique": 156574,
+          "input_bytes": 321212684,
+          "output_bytes": 638495450,
+          "native_ms": 1017.7828,
+          "hash_ms": 417.0407,
+          "threads": 1
+        },
+        "union_calls": 111714,
+        "union_ms": 479.2133,
+        "changed_outputs": 0
+      },
+      "trailing_bytes": {
+        "engine": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 2,
+          "5": 2,
+          "7": 1,
+          "14": 1,
+          "27": 1
+        },
+        "modex": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 2,
+          "5": 2,
+          "7": 1,
+          "14": 1,
+          "27": 1
+        }
+      },
+      "internal": {
+        "calls": 0,
+        "unique": 0,
+        "input_bytes": 0,
+        "output_bytes": 0,
+        "native_ms": 0.0,
+        "hash_ms": 0.0,
+        "threads": 0
+      },
+      "outside": {
+        "calls": 0,
+        "unique": 0,
+        "input_bytes": 0,
+        "output_bytes": 0,
+        "native_ms": 0.0,
+        "hash_ms": 0.0,
+        "threads": 0
+      },
+      "flush": {
+        "0": 361001
+      },
+      "status": {
+        "1": 361001
+      }
+    },
+    "snapshot_unchanged": true,
+    "deployment_absent": true,
+    "lock_after": false,
+    "new_crashes": 0,
+    "dll": "3911BBC1360D75749AA5EEB3BBC933CCDC90B139F1D7EB4C5B95514C2281B411",
+    "ini": "6A38163C503714915C64631DA46398AF0D7BFA0DFFABC70D7C32BFEC8D16A395",
+    "providers": {
+      "modex.dll": "F8DC4AF473B89131EECBDBE1FF19E33149B22FF73FCBB035FE5BBCE0DD4BD712",
+      "crdw.dll": "1EAC84A1493D1BF460054078CF6F60385A189E326F94BEB0D1388E0E93F36803",
+      "fastdecompressskyrim.dll": "8DBFD1BA82AFED72BA462AF8C4E95933B70037F3A9A6909BED55292FD448DECA"
+    },
+    "game": "C434208894F07F604B852F29B8EDC3A58C4DE63DE783373733E72B2B73F33BE9",
+    "menu_s": 88.657,
+    "mo_game_s": 16.15,
+    "world": {
+      "load_s": 24.517,
+      "world_diff": [],
+      "journal_open": true,
+      "journal_close": true,
+      "messages": 0,
+      "frames": 1927,
+      "save_lines": 2
+    },
+    "live": {
+      "listeners": 282,
+      "listener_hash": "12603045d7e6a6d5360177c38542d5fe4aafc17873b1db2246c89186653a067f",
+      "modex": 134418029834365537,
+      "modex_ms": 2954.4956,
+      "first": 134418029627850000,
+      "refs": 134418029741670000,
+      "mx_start": 134418029834680000,
+      "mx_end": 134418029863810000,
+      "modex_counts": [
+        9809,
+        1926,
+        134529
+      ],
+      "kid_matches": [
+        1
+      ],
+      "oar_match": true
+    },
+    "walk": {
+      "ahead": 1,
+      "installed": 1,
+      "restored": 1,
+      "failed": 0,
+      "ready": 1,
+      "live": 297698,
+      "files": 220622,
+      "opens": 19271,
+      "ends": 19271,
+      "wait_us": 7979344,
+      "live_us": 4156013,
+      "api_us": 3272684,
+      "prepared": 297698,
+      "items": 220622,
+      "worker_us": 4153293,
+      "lead_us": 3826017,
+      "changed": 0,
+      "names": 0,
+      "sizes": 0,
+      "attrs": 0,
+      "errors": 0
+    },
+    "start": {
+      "path": 1,
+      "engine": 1,
+      "modex": 1,
+      "marker": 0
+    },
+    "end": {
+      "saved": 1,
+      "restored": 1,
+      "disable": 0,
+      "failed": 0,
+      "loader": 65388,
+      "roots": 8,
+      "dirs": 19271,
+      "leaves": 220622,
+      "files": 18837,
+      "calls": 361001,
+      "seeks": 3587206,
+      "begin": 134418029378081251,
+      "walked": 134418029499435284,
+      "input": 134418029558802475,
+      "source": 134418029633012535,
+      "mapped": 0
+    },
+    "watches": [
+      {
+        "id": 0,
+        "error": 0,
+        "lost": 0,
+        "walk": 0,
+        "gap": 0,
+        "input": 0,
+        "names": 0,
+        "marker0": 0,
+        "marker1": 0,
+        "marker2": 0,
+        "roots0": 0,
+        "roots1": 0,
+        "roots2": 0
+      },
+      {
+        "id": 1,
+        "error": 0,
+        "lost": 0,
+        "walk": 0,
+        "gap": 0,
+        "input": 0,
+        "names": 0,
+        "marker0": 0,
+        "marker1": 0,
+        "marker2": 0,
+        "roots0": 0,
+        "roots1": 0,
+        "roots2": 0
+      },
+      {
+        "id": 2,
+        "error": 0,
+        "lost": 0,
+        "walk": 84,
+        "gap": 6,
+        "input": 0,
+        "names": 0,
+        "marker0": 0,
+        "marker1": 0,
+        "marker2": 0,
+        "roots0": 0,
+        "roots1": 0,
+        "roots2": 0
+      },
+      {
+        "id": 3,
+        "error": 0,
+        "lost": 0,
+        "walk": 86,
+        "gap": 3,
+        "input": 0,
+        "names": 50,
+        "marker0": 0,
+        "marker1": 0,
+        "marker2": 0,
+        "roots0": 0,
+        "roots1": 0,
+        "roots2": 0
+      }
+    ],
+    "source_digest": 9095302068080396876,
+    "saves": 355,
+    "screenshots": 288,
+    "snapshot": "5FA79F1AD9658CB24CA1F5305E629D17ADDCE92BF6E89FBAD14FB07A49524ABC",
+    "exact_ini": true,
+    "caches": {
+      "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+      "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+    }
+  },
+  "Run3": {
+    "trace_sha256": "bc1020a7cfeaa335a8134c4fa242ad6ec8093bec7f6e07ab77731a1f2e5e88cc",
+    "searches": {
+      "groups": {
+        "all": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1158.6262,
+          "repeat_ms": 1063.9964
+        },
+        "cwd.game": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1158.6262,
+          "repeat_ms": 1063.9964
+        },
+        "depth.0": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1158.6262,
+          "repeat_ms": 1063.9964
+        },
+        "error.2": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1158.6262,
+          "repeat_ms": 1063.9964
+        },
+        "form.relative_other": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1158.6262,
+          "repeat_ms": 1063.9964
+        },
+        "root.outside": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1158.6262,
+          "repeat_ms": 1063.9964
+        },
+        "shape.literal": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1158.6262,
+          "repeat_ms": 1063.9964
+        },
+        "special.0": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1158.6262,
+          "repeat_ms": 1063.9964
+        },
+        "suffix.esl": {
+          "calls": 897,
+          "unique": 151,
+          "normalized": 105,
+          "repeats": 746,
+          "ms": 55.0893,
+          "repeat_ms": 46.2487
+        },
+        "suffix.esm": {
+          "calls": 10684,
+          "unique": 50,
+          "normalized": 39,
+          "repeats": 10634,
+          "ms": 653.7252,
+          "repeat_ms": 650.7781
+        },
+        "suffix.esp": {
+          "calls": 7256,
+          "unique": 1342,
+          "normalized": 1341,
+          "repeats": 5914,
+          "ms": 449.8117,
+          "repeat_ms": 366.9696
+        },
+        "tree.outside": {
+          "calls": 18837,
+          "unique": 1543,
+          "normalized": 1485,
+          "repeats": 17294,
+          "ms": 1158.6262,
+          "repeat_ms": 1063.9964
+        }
+      },
+      "changed_status": 0,
+      "root_calls": {
+        "outside": 18837,
+        "textures": 0,
+        "meshes": 0,
+        "interface": 0,
+        "music": 0,
+        "sound": 0,
+        "scripts": 0,
+        "grass": 0,
+        "strings": 0
+      },
+      "tree_calls": {
+        "outside": 18837,
+        "ambiguous": 0,
+        "missing_parent": 0,
+        "enumerated_query": 0,
+        "pattern": 0,
+        "file": 0,
+        "directory": 0,
+        "missing_leaf": 0
+      },
+      "raw_set_sha256": "1bb73a5c18f9ba465ef786f79f72f1da8a3abb2616553cc37264f0a824a6082e",
+      "parents": 0,
+      "top_folders": 0,
+      "threads": 1,
+      "max_count": 3809,
+      "after_first": 0,
+      "last_to_first_ms": 51.709
+    },
+    "decode": {
+      "engine": {
+        "calls": 92703,
+        "unique": 89771,
+        "input_bytes": 112199386,
+        "output_bytes": 237506966,
+        "native_ms": 410.1838,
+        "hash_ms": 169.9415,
+        "threads": 1
+      },
+      "modex": {
+        "calls": 268298,
+        "unique": 246345,
+        "input_bytes": 436388655,
+        "output_bytes": 959282487,
+        "native_ms": 1494.5734,
+        "hash_ms": 625.7433,
+        "threads": 1
+      },
+      "engine_to_modex": {
+        "calls": 93144,
+        "unique": 89771,
+        "input_bytes": 113565958,
+        "output_bytes": 240134549,
+        "native_ms": 402.6339,
+        "hash_ms": 165.6894,
+        "threads": 1
+      },
+      "retain_engine_bytes": 346843343,
+      "retain_union_bytes": 1306551477,
+      "modex_repeat": {
+        "calls": 21953,
+        "unique": 2419,
+        "input_bytes": 4048179,
+        "output_bytes": 85071486,
+        "native_ms": 79.4091,
+        "hash_ms": 41.2982,
+        "threads": 1
+      },
+      "both": {
+        "calls": 3373,
+        "unique": 2086,
+        "input_bytes": 2438166,
+        "output_bytes": 4418998,
+        "native_ms": 8.5575,
+        "hash_ms": 3.7087,
+        "threads": 1
+      },
+      "cold": {
+        "calls": 156574,
+        "unique": 156574,
+        "input_bytes": 321212684,
+        "output_bytes": 638495450,
+        "native_ms": 1021.0879,
+        "hash_ms": 422.4644,
+        "threads": 1
+      },
+      "union_calls": 111724,
+      "union_ms": 473.4855,
+      "changed_outputs": 0,
+      "ordered_pair_sha256": "ec438cffa61e03cd9f5eaf0da6beb1e8a57e4108b5d14c6441f4739e9dc2bb73",
+      "whole": {
+        "engine": {
+          "calls": 92693,
+          "unique": 89761,
+          "input_bytes": 112185563,
+          "output_bytes": 237484480,
+          "native_ms": 410.1311,
+          "hash_ms": 169.9237,
+          "threads": 1
+        },
+        "modex": {
+          "calls": 268288,
+          "unique": 246335,
+          "input_bytes": 436374832,
+          "output_bytes": 959260001,
+          "native_ms": 1494.5234,
+          "hash_ms": 625.7262,
+          "threads": 1
+        },
+        "engine_to_modex": {
+          "calls": 93134,
+          "unique": 89761,
+          "input_bytes": 113552135,
+          "output_bytes": 240112063,
+          "native_ms": 402.5839,
+          "hash_ms": 165.6723,
+          "threads": 1
+        },
+        "retain_engine_bytes": 346807034,
+        "retain_union_bytes": 1306515168,
+        "modex_repeat": {
+          "calls": 21953,
+          "unique": 2419,
+          "input_bytes": 4048179,
+          "output_bytes": 85071486,
+          "native_ms": 79.4091,
+          "hash_ms": 41.2982,
+          "threads": 1
+        },
+        "both": {
+          "calls": 3373,
+          "unique": 2086,
+          "input_bytes": 2438166,
+          "output_bytes": 4418998,
+          "native_ms": 8.5575,
+          "hash_ms": 3.7087,
+          "threads": 1
+        },
+        "cold": {
+          "calls": 156574,
+          "unique": 156574,
+          "input_bytes": 321212684,
+          "output_bytes": 638495450,
+          "native_ms": 1021.0879,
+          "hash_ms": 422.4644,
+          "threads": 1
+        },
+        "union_calls": 111714,
+        "union_ms": 473.4355,
+        "changed_outputs": 0
+      },
+      "trailing_bytes": {
+        "engine": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 2,
+          "5": 2,
+          "7": 1,
+          "14": 1,
+          "27": 1
+        },
+        "modex": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 2,
+          "5": 2,
+          "7": 1,
+          "14": 1,
+          "27": 1
+        }
+      },
+      "internal": {
+        "calls": 0,
+        "unique": 0,
+        "input_bytes": 0,
+        "output_bytes": 0,
+        "native_ms": 0.0,
+        "hash_ms": 0.0,
+        "threads": 0
+      },
+      "outside": {
+        "calls": 0,
+        "unique": 0,
+        "input_bytes": 0,
+        "output_bytes": 0,
+        "native_ms": 0.0,
+        "hash_ms": 0.0,
+        "threads": 0
+      },
+      "flush": {
+        "0": 361001
+      },
+      "status": {
+        "1": 361001
+      }
+    },
+    "snapshot_unchanged": true,
+    "deployment_absent": true,
+    "lock_after": false,
+    "new_crashes": 0,
+    "dll": "3911BBC1360D75749AA5EEB3BBC933CCDC90B139F1D7EB4C5B95514C2281B411",
+    "ini": "6A38163C503714915C64631DA46398AF0D7BFA0DFFABC70D7C32BFEC8D16A395",
+    "providers": {
+      "modex.dll": "F8DC4AF473B89131EECBDBE1FF19E33149B22FF73FCBB035FE5BBCE0DD4BD712",
+      "crdw.dll": "1EAC84A1493D1BF460054078CF6F60385A189E326F94BEB0D1388E0E93F36803",
+      "fastdecompressskyrim.dll": "8DBFD1BA82AFED72BA462AF8C4E95933B70037F3A9A6909BED55292FD448DECA"
+    },
+    "game": "C434208894F07F604B852F29B8EDC3A58C4DE63DE783373733E72B2B73F33BE9",
+    "menu_s": 88.684,
+    "mo_game_s": 16.862,
+    "world": {
+      "load_s": 24.396,
+      "world_diff": [],
+      "journal_open": true,
+      "journal_close": true,
+      "messages": 0,
+      "frames": 1917,
+      "save_lines": 2
+    },
+    "live": {
+      "listeners": 282,
+      "listener_hash": "12603045d7e6a6d5360177c38542d5fe4aafc17873b1db2246c89186653a067f",
+      "modex": 134418031996555790,
+      "modex_ms": 2956.0758,
+      "first": 134418031792530000,
+      "refs": 134418031902690000,
+      "mx_start": 134418031996880000,
+      "mx_end": 134418032026030000,
+      "modex_counts": [
+        9809,
+        1926,
+        134529
+      ],
+      "kid_matches": [
+        1
+      ],
+      "oar_match": true
+    },
+    "walk": {
+      "ahead": 1,
+      "installed": 1,
+      "restored": 1,
+      "failed": 0,
+      "ready": 1,
+      "live": 297698,
+      "files": 220622,
+      "opens": 19271,
+      "ends": 19271,
+      "wait_us": 7302036,
+      "live_us": 4158662,
+      "api_us": 3286411,
+      "prepared": 297698,
+      "items": 220622,
+      "worker_us": 4214655,
+      "lead_us": 3087343,
+      "changed": 0,
+      "names": 0,
+      "sizes": 0,
+      "attrs": 0,
+      "errors": 0
+    },
+    "start": {
+      "path": 1,
+      "engine": 1,
+      "modex": 1,
+      "marker": 0
+    },
+    "end": {
+      "saved": 1,
+      "restored": 1,
+      "disable": 0,
+      "failed": 0,
+      "loader": 74016,
+      "roots": 8,
+      "dirs": 19271,
+      "leaves": 220622,
+      "files": 18837,
+      "calls": 361001,
+      "seeks": 3587206,
+      "begin": 134418031548210289,
+      "walked": 134418031662817601,
+      "input": 134418031723068459,
+      "source": 134418031797647667,
+      "mapped": 0
+    },
+    "watches": [
+      {
+        "id": 0,
+        "error": 0,
+        "lost": 0,
+        "walk": 0,
+        "gap": 0,
+        "input": 0,
+        "names": 0,
+        "marker0": 0,
+        "marker1": 0,
+        "marker2": 0,
+        "roots0": 0,
+        "roots1": 0,
+        "roots2": 0
+      },
+      {
+        "id": 1,
+        "error": 0,
+        "lost": 0,
+        "walk": 0,
+        "gap": 0,
+        "input": 0,
+        "names": 0,
+        "marker0": 0,
+        "marker1": 0,
+        "marker2": 0,
+        "roots0": 0,
+        "roots1": 0,
+        "roots2": 0
+      },
+      {
+        "id": 2,
+        "error": 0,
+        "lost": 0,
+        "walk": 84,
+        "gap": 6,
+        "input": 0,
+        "names": 0,
+        "marker0": 0,
+        "marker1": 0,
+        "marker2": 0,
+        "roots0": 0,
+        "roots1": 0,
+        "roots2": 0
+      },
+      {
+        "id": 3,
+        "error": 0,
+        "lost": 0,
+        "walk": 86,
+        "gap": 3,
+        "input": 0,
+        "names": 50,
+        "marker0": 0,
+        "marker1": 0,
+        "marker2": 0,
+        "roots0": 0,
+        "roots1": 0,
+        "roots2": 0
+      }
+    ],
+    "source_digest": 9095302068080396876,
+    "saves": 355,
+    "screenshots": 288,
+    "snapshot": "5FA79F1AD9658CB24CA1F5305E629D17ADDCE92BF6E89FBAD14FB07A49524ABC",
+    "exact_ini": true,
+    "caches": {
+      "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+      "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+    }
+  }
+}

@@ -57,12 +57,16 @@ param(
     [switch]$Beta1,
     [switch]$Phase3,
     [switch]$QueryTrial,
+    [switch]$LoaderStudy,
+    [switch]$OverlapStudy,
     [switch]$CastTrial,
     [switch]$FileTrial,
     [switch]$SourceTrial,
     [string]$PrebuiltLibDir
 )
 $ErrorActionPreference = 'Stop'
+if ($OverlapStudy -and (!$Phase3 -or !$SourceTrial -or $LoaderStudy -or $QueryTrial)) { throw 'OverlapStudy requires Phase3 and SourceTrial alone.' }
+if ($LoaderStudy -and (!$Phase3 -or !$SourceTrial -or $QueryTrial)) { throw 'LoaderStudy requires Phase3 and SourceTrial alone.' }
 if ($QueryTrial -and !$Phase3) { throw 'QueryTrial requires Phase3.' }
 if ($Phase3) {
     if ($Beta1 -or $FileTrial -or $CastTrial) { throw 'Phase3 uses its own experimental build.' }
@@ -79,7 +83,7 @@ if ($CastTrial -and !$OarTrial) { throw 'Use CastTrial with OarTrial and a separ
 if ($TestStartupSuite -and !$ActiveStartupSuite) { throw 'Use TestStartupSuite with ActiveStartupSuite.' }
 if ($ActiveStartupSuite) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Phase3','QueryTrial') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Phase3','QueryTrial','LoaderStudy','OverlapStudy') {
             throw 'Select the integrated startup suite only.'
         }
     }
@@ -402,6 +406,8 @@ try {
             "/pathmap:$CommonLibRoot=commonlibsse-ng", "/pathmap:$out=generated",
             "/pathmap:$((Get-Location).Path)=.")
     }
+    if ($LoaderStudy) { $compile += '/DSTARTUP_LOADER_STUDY=1' }
+    if ($OverlapStudy) { $compile += '/DSTARTUP_OVERLAP_STUDY=1' }
     if ($QueryTrial) { $compile += '/DSTARTUP_QUERY_TRIAL=1' }
     if ($Phase3) { $compile += '/DSTARTUP_PHASE3=1' }
     if ($OarTrial) { $compile += '/DSTARTUP_OAR_TRIAL=1' }
@@ -434,6 +440,14 @@ try {
             if ($LASTEXITCODE) { throw "$stem test link failed" }
             & "$test.exe"
             if ($LASTEXITCODE) { throw "$stem test failed" }
+            if ($OverlapStudy) {
+                cl.exe @testFlags /W4 /WX "/Fo$out\OverlapTest.obj" tests\OverlapStudy.cpp
+                if ($LASTEXITCODE) { throw 'Overlap test compilation failed' }
+                link.exe /nologo /machine:x64 "/out:$out\OverlapTest.exe" "$out\OverlapTest.obj" @($sdkFlags.Library)
+                if ($LASTEXITCODE) { throw 'Overlap test link failed' }
+                & "$out\OverlapTest.exe" $out
+                if ($LASTEXITCODE) { throw 'Overlap tests failed' }
+            }
             if ($OarTrial) {
                 cl.exe @testFlags /W4 /WX "/Fo$out\OarProjectIndex.obj" tests\OarProjectIndex.cpp
                 if ($LASTEXITCODE) { throw 'OAR index test compilation failed' }
@@ -533,6 +547,8 @@ try {
                  '.\startup\vmsync\StartupVMSync.cpp','.\startup\trace\IniTrial.cpp',
                  '.\startup\kid\SuiteKid.cpp','.\startup\compass\SuiteCompass.cpp')
         if ($OarTrial) { $suiteSources += '.\startup\oar\SuiteOar.cpp' }
+        if ($LoaderStudy) { $suiteSources += '.\startup\vmsync\LoaderStudy.cpp' }
+        if ($OverlapStudy) { $suiteSources += '.\startup\walkcache\OverlapStudy.cpp' }
         if ($QueryTrial) { $suiteSources += '.\startup\kid\SuiteQueries.cpp' }
         if ($Phase3) { $suiteSources += '.\startup\pixels\StartupPixels.cpp' }
         if ($Beta1) { $suiteSources += '.\startup\oar\SuiteAttributes.cpp' }

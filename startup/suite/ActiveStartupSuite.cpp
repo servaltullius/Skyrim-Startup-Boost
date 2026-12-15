@@ -1,6 +1,12 @@
 #include "PCH.h"
 #include "SuiteModules.h"
 #include "SuiteMinHook.h"
+#ifdef STARTUP_OVERLAP_STUDY
+#include "../walkcache/OverlapStudy.h"
+#endif
+#ifdef STARTUP_LOADER_STUDY
+#include "../vmsync/LoaderStudy.h"
+#endif
 #include <atomic>
 #include <fstream>
 
@@ -10,7 +16,11 @@ namespace startup::suite {
     namespace {
         constexpr char name[] = "ActiveStartupSuite";
         constexpr auto runtime = SKSE::RUNTIME_SSE_1_6_1170;
-#ifdef STARTUP_QUERY_TRIAL
+#ifdef STARTUP_OVERLAP_STUDY
+        constexpr REL::Version version{1, 2, 0, 15};
+#elif defined(STARTUP_LOADER_STUDY)
+        constexpr REL::Version version{1, 2, 0, 14};
+#elif defined(STARTUP_QUERY_TRIAL)
         constexpr REL::Version version{1, 2, 0, 13};
 #elif defined(STARTUP_PHASE3)
         constexpr REL::Version version{1, 2, 0, 7};
@@ -58,6 +68,9 @@ namespace startup::suite {
 
         void finishMenuModules() {
             if (!needsMenu(config) || menuDone.test_and_set()) return;
+#ifdef STARTUP_OVERLAP_STUDY
+            invokeModule(Module::SourceLists, OverlapStudy::finish);
+#endif
             // InitWait disables waiting atomically and reads counters only on its owner thread.
             if (config.allows(Module::InitWait)) invokeModule(Module::InitWait, InitWait::onMainMenu);
             if (config.allows(Module::Placement)) invokeModule(Module::Placement, Placement::onMainMenu);
@@ -114,6 +127,9 @@ namespace startup::suite {
                 if (d3dStarted) invokeModule(Module::D3DCache, D3DCache::onPostLoad, m);
                 break;
             case Bus::kPostPostLoad:
+#ifdef STARTUP_OVERLAP_STUDY
+                invokeModule(Module::SourceLists, OverlapStudy::post);
+#endif
                 // Restore the main affinity before Placement samples it.
                 run(Module::ActiveStartup, ActiveStartup::onPostPostLoad);
                 start(Module::IniCache, IniCache::onPostPostLoad);
@@ -129,6 +145,9 @@ namespace startup::suite {
 #endif
                 break;
             case Bus::kInputLoaded:
+#ifdef STARTUP_OVERLAP_STUDY
+                invokeModule(Module::SourceLists, OverlapStudy::input);
+#endif
 #ifdef STARTUP_PHASE3
                 if (config.allows(Module::OarProjects) && config.reuseFileAttributes && config.discoverRoots)
                     invokeModule(Module::OarProjects, OarProjects::prepare);
@@ -152,6 +171,10 @@ namespace startup::suite {
                 run(Module::IniCache, IniCache::onInputLoaded);
 #ifdef STARTUP_SOURCE_TRIAL
                 if (config.allows(Module::SourceLists)) invokeModule(Module::SourceLists, SourceLists::start);
+#ifdef STARTUP_LOADER_STUDY
+                if (config.allows(Module::SourceLists) && config.allows(Module::VMSync))
+                    invokeModule(Module::SourceLists, LoaderStudy::install);
+#endif
 #endif
 #ifdef STARTUP_CAST_TRIAL
                 if (config.allows(Module::DynamicCastCache))
@@ -159,6 +182,9 @@ namespace startup::suite {
 #endif
                 break;
             case Bus::kDataLoaded: {
+#ifdef STARTUP_LOADER_STUDY
+                invokeModule(Module::SourceLists, LoaderStudy::finish);
+#endif
 #ifdef STARTUP_SOURCE_TRIAL
                 if (config.allows(Module::SourceLists)) invokeModule(Module::SourceLists, SourceLists::finish);
 #endif
@@ -260,6 +286,9 @@ namespace startup::suite {
             if (config.allows(Module::ActiveStartup)) invokeModule(Module::ActiveStartup, ActiveStartup::onLoad);
             if (config.allows(Module::ToolhelpFast)) invokeModule(Module::ToolhelpFast, ToolhelpFast::onLoad);
             if (config.allows(Module::Placement)) invokeModule(Module::Placement, Placement::onLoad);
+#ifdef STARTUP_OVERLAP_STUDY
+            if (config.allows(Module::SourceLists)) invokeModule(Module::SourceLists, OverlapStudy::prepare);
+#endif
             return true;
         }
     }
