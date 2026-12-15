@@ -76,6 +76,9 @@ namespace startup::suite {
     }
 
     inline bool needsMenu(const Config& cfg) noexcept {
+#ifdef STARTUP_OAR_FCL_TRIAL
+        if (cfg.allows(Module::FclCompletion)) return true;
+#endif
 #ifdef STARTUP_ATTR_TRIAL
         if (cfg.allows(Module::AttrTrial)) return true;
 #endif
@@ -91,6 +94,9 @@ namespace startup::suite {
 
 #ifdef STARTUP_SUITE_MODULE
     const Config& settings() noexcept;
+#ifdef STARTUP_OAR_FCL_TRIAL
+    namespace FclCompletion { void start(); void finish(); }
+#endif
 #ifdef STARTUP_QUERY_TRIAL
     namespace KidQueries { void start(); void finish(); }
 #endif

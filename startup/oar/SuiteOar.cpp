@@ -4,6 +4,9 @@
 #include "../combo/MatchModule.h"
 #include "ProjectIndex.h"
 #include <intrin.h>
+#ifdef STARTUP_OAR_FCL_TRIAL
+#include "ProjectBatch.h"
+#endif
 
 namespace startup::suite::OarProjects {
 #ifdef STARTUP_BETA1
@@ -51,6 +54,9 @@ namespace startup::suite::OarProjects {
                 for(auto value:values) number(value);
             }
         };
+#ifdef STARTUP_OAR_FCL_TRIAL
+        struct Batches;
+#endif
         struct Scope {
             void* strings;
             void* owner{};
@@ -64,12 +70,18 @@ namespace startup::suite::OarProjects {
             std::vector<std::uint64_t> requests,members;
             std::size_t verified{};
             bool failed{};
+#ifdef STARTUP_OAR_FCL_TRIAL
+            Batches* batches{};
+#endif
         };
         thread_local Scope* current{};
         template<class T>
         T& field(void* p,std::size_t offset) {
             return *reinterpret_cast<T*>(static_cast<std::byte*>(p)+offset);
         }
+#ifdef STARTUP_OAR_FCL_TRIAL
+#include "BatchHooks.inl"
+#endif
         void onLoad(void* self) {
             const auto caller=reinterpret_cast<Address>(_ReturnAddress())-image;
             const auto saved=initial;
@@ -132,6 +144,10 @@ namespace startup::suite::OarProjects {
                reinterpret_cast<Address>(_ReturnAddress())-image!=0x1454bc)
                 return build(self,path,strings,db);
             Scope scope{strings};
+#ifdef STARTUP_OAR_FCL_TRIAL
+            std::optional<Batches> batch;
+            if (batching) scope.batches=&batch.emplace();
+#endif
             auto& names=field<Array>(strings,0x30);
             for(int i=0;i<names.size;++i) {
                 const auto name=reinterpret_cast<const char*>(names.data[i]&~Address(1));
@@ -141,6 +157,10 @@ namespace startup::suite::OarProjects {
             struct Clear { ~Clear(){current=nullptr;} } clear;
             build(self,path,strings,db);
             current=nullptr;
+#ifdef STARTUP_OAR_FCL_TRIAL
+            if (batch) SKSE::log::info("OAR_BATCH projects={} submods={} visits={} skipped={} bypassed={} proven={} different={}",
+                batch->projects.size(),batch->submods,batch->visits,batch->skipped,batch->bypassed,batch->proven,batch->different);
+#endif
             Digest nameDigest,orderDigest;
             for(int i=0;i<names.size;++i) {
                 const auto name=reinterpret_cast<const char*>(names.data[i]&~Address(1));
@@ -353,12 +373,18 @@ namespace startup::suite::OarProjects {
             hook(1,0x18d500,create,build) && hook(2,0x1dc260,append,add) &&
             hook(3,0x1cc070,update,refresh) && hook(4,0x1a3670,finalPass,finalize) &&
             SuiteMinHook::enableTargets(targets)==MH_OK;
+#ifdef STARTUP_OAR_FCL_TRIAL
+        if (installed && settings().allows(Module::OarBatch)) startBatch(same);
+#endif
         enabled=installed;
         SKSE::log::info("OAR_PROJECTS installed={} audit={}",installed,audit);
     }
     void finish() {
         enabled=false;
         if(installed) {
+#ifdef STARTUP_OAR_FCL_TRIAL
+            if (batching) finishBatch();
+#endif
             const auto status=SuiteMinHook::disableTargets(targets);
             SKSE::log::info("OAR_DONE disable={}",int(status));
         }

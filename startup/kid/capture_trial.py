@@ -17,10 +17,10 @@ KID = 'po3_KeywordItemDistributor'
 ORIGINAL = 'E7526B84193E04CAB0B73735698311A36C0851C3726C7EF6CF57E2C6AA2065CE'
 
 
-def archive(folder, game):
+def archive(folder, game, names=LOGS):
     manifest = load(folder/'logs.json')
     digests = {}
-    for name in LOGS:
+    for name in names:
         row = manifest[name+'.log']
         path = folder/'logs'/(name+'.log')
         if name == 'skse64':

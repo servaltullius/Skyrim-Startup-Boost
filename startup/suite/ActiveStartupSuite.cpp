@@ -21,6 +21,9 @@ namespace startup::suite {
         // into the next patch instead of advertising 1.2.0.0 again.
         constexpr REL::Version version{1, 2, 1, 0};
         static_assert(version.pack() == REL::Version{1, 2, 0, 15}.pack() + 1);
+#elif defined(STARTUP_OAR_FCL_TRIAL)
+        constexpr REL::Version version{1, 2, 1, 3};
+        static_assert(version.pack() == REL::Version{1, 2, 1, 2}.pack() + 1);
 #elif defined(STARTUP_KID_TRIAL)
         constexpr REL::Version version{1, 2, 1, 2};
         static_assert(version.pack() == REL::Version{1, 2, 1, 1}.pack() + 1);
@@ -79,6 +82,9 @@ namespace startup::suite {
 
         void finishMenuModules() {
             if (!needsMenu(config) || menuDone.test_and_set()) return;
+#ifdef STARTUP_OAR_FCL_TRIAL
+            if (config.allows(Module::FclCompletion)) invokeModule(Module::FclCompletion, FclCompletion::finish);
+#endif
 #ifdef STARTUP_ATTR_TRIAL
             invokeModule(Module::AttrTrial, AttrTrial::finish);
 #endif
@@ -159,6 +165,9 @@ namespace startup::suite {
 #endif
                 break;
             case Bus::kInputLoaded:
+#ifdef STARTUP_OAR_FCL_TRIAL
+                if (config.allows(Module::FclCompletion)) invokeModule(Module::FclCompletion, FclCompletion::start);
+#endif
 #ifdef STARTUP_OVERLAP_STUDY
                 invokeModule(Module::SourceLists, OverlapStudy::input);
 #endif

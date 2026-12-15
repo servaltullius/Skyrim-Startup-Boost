@@ -60,6 +60,7 @@ param(
     [switch]$LoaderStudy,
     [switch]$OverlapStudy,
     [switch]$AttrTrial,
+    [switch]$OarFclTrial,
     [switch]$KidTrial,
     [switch]$RootTrial,
     [switch]$CastTrial,
@@ -68,6 +69,7 @@ param(
     [string]$PrebuiltLibDir
 )
 $ErrorActionPreference = 'Stop'
+if ($OarFclTrial -and (!$Phase3 -or !$SourceTrial -or $KidTrial -or $AttrTrial -or $RootTrial -or $OverlapStudy -or $LoaderStudy -or $QueryTrial)) { throw 'OarFclTrial requires Phase3 and SourceTrial alone.' }
 if ($KidTrial -and (!$Phase3 -or !$SourceTrial -or $AttrTrial -or $RootTrial -or $OverlapStudy -or $LoaderStudy -or $QueryTrial)) { throw 'KidTrial requires Phase3 and SourceTrial alone.' }
 if ($AttrTrial -and (!$Phase3 -or !$SourceTrial -or $RootTrial -or $OverlapStudy -or $LoaderStudy -or $QueryTrial)) { throw 'AttrTrial requires Phase3 and SourceTrial alone.' }
 if ($RootTrial -and (!$Phase3 -or !$SourceTrial -or $OverlapStudy -or $LoaderStudy -or $QueryTrial)) { throw 'RootTrial requires Phase3 and SourceTrial alone.' }
@@ -89,7 +91,7 @@ if ($CastTrial -and !$OarTrial) { throw 'Use CastTrial with OarTrial and a separ
 if ($TestStartupSuite -and !$ActiveStartupSuite) { throw 'Use TestStartupSuite with ActiveStartupSuite.' }
 if ($ActiveStartupSuite) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Phase3','QueryTrial','LoaderStudy','OverlapStudy','RootTrial','AttrTrial','KidTrial') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Phase3','QueryTrial','LoaderStudy','OverlapStudy','RootTrial','AttrTrial','KidTrial','OarFclTrial') {
             throw 'Select the integrated startup suite only.'
         }
     }
@@ -416,6 +418,7 @@ try {
     if ($AttrTrial) { $compile += '/DSTARTUP_ATTR_TRIAL=1' }
     if ($RootTrial) { $compile += '/DSTARTUP_ROOT_TRIAL=1' }
     if ($OverlapStudy) { $compile += '/DSTARTUP_OVERLAP_STUDY=1' }
+    if ($OarFclTrial) { $compile += '/DSTARTUP_OAR_FCL_TRIAL=1' }
     if ($KidTrial) { $compile += '/DSTARTUP_KID_TRIAL=1','/DSTARTUP_QUERY_TRIAL=1' }
     if ($QueryTrial) { $compile += '/DSTARTUP_QUERY_TRIAL=1' }
     if ($Phase3) { $compile += '/DSTARTUP_PHASE3=1' }
@@ -449,6 +452,14 @@ try {
             if ($LASTEXITCODE) { throw "$stem test link failed" }
             & "$test.exe"
             if ($LASTEXITCODE) { throw "$stem test failed" }
+            if ($OarFclTrial) {
+                cl.exe @testFlags /W4 /WX "/Fo$out\OarFclTrialTest.obj" tests\OarFclTrial.cpp
+                if ($LASTEXITCODE) { throw 'OAR/FCL trial test compilation failed' }
+                link.exe /nologo /machine:x64 "/out:$out\OarFclTrialTest.exe" "$out\OarFclTrialTest.obj" @($sdkFlags.Library)
+                if ($LASTEXITCODE) { throw 'OAR/FCL trial test link failed' }
+                & "$out\OarFclTrialTest.exe"
+                if ($LASTEXITCODE) { throw 'OAR/FCL trial tests failed' }
+            }
             if ($KidTrial) {
                 cl.exe @testFlags /W4 /WX "/Fo$out\KidTrialTest.obj" tests\KidTrial.cpp
                 if ($LASTEXITCODE) { throw 'Kid trial test compilation failed' }
@@ -598,6 +609,7 @@ try {
                  '.\startup\shaders\StartupD3DCache.cpp','.\startup\fonts\StartupFontCache.cpp',
                  '.\startup\vmsync\StartupVMSync.cpp','.\startup\trace\IniTrial.cpp',
                  '.\startup\kid\SuiteKid.cpp','.\startup\compass\SuiteCompass.cpp')
+        if ($OarFclTrial) { $suiteSources += '.\startup\progress\SuiteFcl.cpp' }
         if ($OarTrial) { $suiteSources += '.\startup\oar\SuiteOar.cpp' }
         if ($LoaderStudy) { $suiteSources += '.\startup\vmsync\LoaderStudy.cpp' }
         if ($AttrTrial) { $suiteSources += '.\startup\attributes\AttrTrial.cpp' }
@@ -689,6 +701,7 @@ try {
         if ($SourceTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[SourceLists]`r`nEnabled=1`r`nAudit=0" }
         if ($AttrTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[AttrTrial]`r`nEnabled=0`r`nAudit=0" }
         if ($RootTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[RootTrial]`r`nEnabled=0`r`nAudit=0" }
+        if ($OarFclTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[FclCompletion]`r`nEnabled=0`r`nAudit=0`r`n`r`n[OarBatch]`r`nEnabled=0`r`nAudit=0" }
         if ($KidTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[KidTrial]`r`nEnabled=0`r`nAudit=0" }
         if ($QueryTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[KidQueries]`r`nEnabled=0`r`nAudit=0" }
         if ($FileTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[PluginFiles]`r`nEnabled=1`r`nAudit=0" }

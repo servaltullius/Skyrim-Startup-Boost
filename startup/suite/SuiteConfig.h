@@ -35,6 +35,9 @@ namespace startup::suite {
 #ifdef STARTUP_ROOT_TRIAL
         RootTrial,
 #endif
+#ifdef STARTUP_OAR_FCL_TRIAL
+        FclCompletion, OarBatch,
+#endif
         Count
     };
     inline constexpr std::string_view moduleNames[]{
@@ -66,6 +69,9 @@ namespace startup::suite {
 #ifdef STARTUP_ROOT_TRIAL
         "RootTrial",
 #endif
+#ifdef STARTUP_OAR_FCL_TRIAL
+        "FclCompletion", "OarBatch",
+#endif
     };
     inline constexpr auto moduleCount = std::size(moduleNames);
     static_assert(moduleCount == static_cast<std::size_t>(Module::Count));
@@ -85,6 +91,12 @@ namespace startup::suite {
 #endif
 #endif
         std::array<Options, moduleCount> modules{};
+#ifdef STARTUP_OAR_FCL_TRIAL
+        Config() noexcept {
+            modules[static_cast<std::size_t>(Module::FclCompletion)].enabled = false;
+            modules[static_cast<std::size_t>(Module::OarBatch)].enabled = false;
+        }
+#endif
 #ifdef STARTUP_ATTR_TRIAL
         Config() noexcept { modules[static_cast<std::size_t>(Module::AttrTrial)].enabled = false; }
 #endif

@@ -36,6 +36,12 @@ def study(folder, name):
             continue
         references.append(ref_name)
     require(references, 'Changed KID distribution, count or control mask')
+    return verified_run(folder, live, references, current, FIELDS[:3])
+
+
+def verified_run(folder, live, references, current, fields):
+    '''Validate the shared one-launch DevBench protocol and its restoration.'''
+    p = folder/'B1'
     final = load(folder/'final.json')
     before = load(folder/'invariants-before.json')
     screenshots = sum(x['files'] for x in before['screenshots'].values())
@@ -73,12 +79,12 @@ def study(folder, name):
                 snapshot=final['snapshot_sha256'], caches=caches, start=session['mo'], end=final['time'],
                 cpu=timing['cpu_at_launch'], mo_game_s=timing['mo_to_game_sec'],
                 menu_s=timing['mo_to_ready_sec'], load_s=world['load_s'], world=world,
-                **{k:live[k] for k in FIELDS[:3]}, live=live, saves=final['saves_count'], screenshots=screenshots,
+                **{k:live[k] for k in fields}, live=live, saves=final['saves_count'], screenshots=screenshots,
                 lock_after=locked, exact_ini=final['ini']['exact'], new_crashes=len(final['new_crashes']),
                 deployment_absent=final['deployment_absent'])
 
 
-def paired(runs):
+def paired(runs, fields=FIELDS):
     require(list(runs) == list(MODES), 'Expected audit and ABBA')
     rows = list(runs.values())
     require(all(datetime.fromisoformat(a['end']) < datetime.fromisoformat(b['start'])
@@ -88,7 +94,7 @@ def paired(runs):
     require(rows[1]['ini'] == rows[4]['ini'] and rows[2]['ini'] == rows[3]['ini']
             and len({r['ini'] for r in rows}) == 3, 'INI mismatch')
     result = {}
-    for key in FIELDS:
+    for key in fields:
         a, b, c, d = (row[key] for row in rows[1:])
         result[key] = {k: round(v, 6) for k, v in dict(off=mean([a, d]), on=mean([b, c]),
                        pair1=b-a, pair2=c-d, delta=mean([b-a, c-d])).items()}

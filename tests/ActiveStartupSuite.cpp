@@ -69,6 +69,9 @@ namespace {
 #ifdef STARTUP_ROOT_TRIAL
         "RootTrial",
 #endif
+#ifdef STARTUP_OAR_FCL_TRIAL
+        "FclCompletion", "OarBatch",
+#endif
     };
     static_assert(std::size(sections) == moduleCount);
 
@@ -90,6 +93,12 @@ namespace {
 #endif
 #ifdef STARTUP_ROOT_TRIAL
             if (id == Module::RootTrial) {
+                CHECK(!cfg.allows(id) && !cfg.audit(id));
+                continue;
+            }
+#endif
+#ifdef STARTUP_OAR_FCL_TRIAL
+            if (id == Module::FclCompletion || id == Module::OarBatch) {
                 CHECK(!cfg.allows(id) && !cfg.audit(id));
                 continue;
             }
@@ -186,6 +195,9 @@ namespace {
 #endif
 #ifdef STARTUP_ATTR_TRIAL
             trialMenu=trialMenu || one==Module::AttrTrial;
+#endif
+#ifdef STARTUP_OAR_FCL_TRIAL
+            trialMenu=trialMenu || one==Module::FclCompletion;
 #endif
             CHECK(needsMenu(selected) == (trialMenu || one == Module::InitWait || one == Module::Placement ||
                                           one == Module::SkyPatcherForms || one == Module::KidIndex));
