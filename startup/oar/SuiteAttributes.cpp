@@ -3,11 +3,44 @@
 #include "EntryAttributes.h"
 #include <SKSE/IAT.h>
 #include <chrono>
+#ifdef STARTUP_PHASE3
+#include "Discovery.h"
+#include <future>
+#endif
 
 namespace startup::suite::OarProjects {
     namespace {
         using Clock = std::chrono::steady_clock;
+#ifdef STARTUP_PHASE3
+        constexpr auto meshes = L"data\\meshes";
+        struct Pending {
+            std::mutex mutex;
+            std::future<std::pair<Discovery, Clock::duration>> task;
+        };
+        Pending& pending() {
+            // Never join an unfinished task under the DLL unload lock.
+            static auto* work = new Pending;
+            return *work;
+        }
+#endif
         struct Scan {
+#ifdef STARTUP_PHASE3
+            std::optional<Discovery> tree;
+            Clock::duration walk{}, validation{};
+            std::uint64_t skipped{};
+
+            void consume() {
+                auto& work = pending();
+                std::scoped_lock lock(work.mutex);
+                if (!work.task.valid() || work.task.wait_for(std::chrono::seconds(0)) != std::future_status::ready)
+                    return;
+                auto [snapshot, duration] = work.task.get();
+                walk = duration;
+                const auto begin = Clock::now();
+                if (snapshot.valid(meshes)) tree.emplace(std::move(snapshot));
+                validation = Clock::now() - begin;
+            }
+#endif
             EntryAttributes entries;
             bool audit{}, failed{};
             std::uint64_t opens{}, advances{}, queries{}, matched{}, checks{}, served{}, different{};
@@ -38,11 +71,33 @@ namespace startup::suite::OarProjects {
                     ++s.opens;
                     const bool ok = name && h != INVALID_HANDLE_VALUE && op == FindExSearchNameMatch &&
                                     (level == FindExInfoBasic || level == FindExInfoStandard);
+#ifdef STARTUP_PHASE3
+                    if (s.tree && ok) s.tree->opened(name);
+#endif
                     s.entries.open(h, ok ? name : L"", ok ? static_cast<WIN32_FIND_DATAW*>(out) : nullptr);
                 });
         }
         BOOL WINAPI next(HANDLE h, LPWIN32_FIND_DATAW data) {
-            return enumerate([&] { return FindNextFileW(h, data); },
+            return enumerate([&] {
+                auto ok = FindNextFileW(h, data);
+#ifdef STARTUP_PHASE3
+                auto* s = current;
+                if (ok && s && s->tree && !s->audit && !s->failed) {
+                    const auto* parent = s->entries.parent(h);
+                    while (ok && parent) {
+                        const auto error = GetLastError();
+                        bool skip{};
+                        try { skip = s->tree->skip(*parent, *data); }
+                        catch (...) { s->failed = true; }
+                        SetLastError(error);
+                        if (!skip) break;
+                        ++s->skipped;
+                        ok = FindNextFileW(h, data);
+                    }
+                }
+#endif
+                return ok;
+            },
                 [&](Scan& s, BOOL ok) {
                     ++s.advances;
                     s.entries.next(h, ok ? data : nullptr);
@@ -127,9 +182,29 @@ namespace startup::suite::OarProjects {
         };
     }
 
+#ifdef STARTUP_PHASE3
+    void prepare() {
+        if (!GetModuleHandleW(L"OpenAnimationReplacer.dll")) return;
+        auto& work = pending();
+        std::scoped_lock lock(work.mutex);
+        if (!work.task.valid()) work.task = std::async(std::launch::async, [] {
+            const auto begin = Clock::now();
+            Discovery tree(meshes);
+            return std::make_pair(std::move(tree), Clock::now() - begin);
+        });
+    }
+#endif
+
     void withAttributes(std::uintptr_t image, void(*load)(void*), void* self) {
         Scan s;
         s.audit = settings().auditFileAttributes || settings().audit(Module::OarProjects);
+#ifdef STARTUP_PHASE3
+        if (settings().discoverRoots) {
+            try { s.consume(); }
+            catch (const std::exception& e) { SKSE::log::warn("OAR_DISCOVERY exception={}", e.what()); }
+            if (!s.tree) SKSE::log::info("OAR_DISCOVERY fallback=native");
+        }
+#endif
         Imports imports;
         if (!imports.install(image)) {
             SKSE::log::warn("OAR_SCAN skipped=imports restored={}", imports.restore());
@@ -140,6 +215,13 @@ namespace startup::suite::OarProjects {
         current = nullptr;
         const bool restored = imports.restore();
         auto us = [](auto d) { return std::chrono::duration_cast<std::chrono::microseconds>(d).count(); };
+#ifdef STARTUP_PHASE3
+        if (s.tree) {
+            SKSE::log::info("OAR_DISCOVERY dirs={} expected={} observed={} matches={} skipped={} walk_us={} validate_us={}",
+                            s.tree->directories(), s.tree->expected(), s.tree->observed(), s.tree->matches(),
+                            s.skipped, us(s.walk), us(s.validation));
+        }
+#endif
         SKSE::log::info("OAR_SCAN audit={} restored={} failed={} opens={} advances={} queries={} matched={} "
                         "checks={} served={} different={} status_us={} enum_us={}",
                         s.audit, restored, s.failed, s.opens, s.advances, s.queries, s.matched, s.checks,

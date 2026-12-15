@@ -8,6 +8,11 @@ namespace startup::suite {
         const wchar_t* filename;
     };
     inline constexpr LegacyFile legacyFiles[]{
+#ifdef STARTUP_PHASE3
+        {Module::WheelerPixels, L"SkyrimStartupPixels.dll"},
+        {Module::WheelerPixels, L"SkyrimStartupPixelsLocal.dll"},
+        {Module::WheelerPixels, L"SkyrimStartupPixelsPrepared.dll"},
+#endif
         {Module::ActiveStartup, L"ActiveStartup.dll"},
         {Module::ActiveStartup, L"ActiveStartupCore.dll"},
         {Module::ActiveStartup, L"ActiveStartupTraining.dll"},
@@ -82,6 +87,9 @@ namespace startup::suite {
     const Config& settings() noexcept;
     namespace KidIndex { void start(); void finish(); }
     namespace CompassWait { void start(); void finish(); }
+#ifdef STARTUP_PHASE3
+    namespace OarProjects { void prepare(); }
+#endif
 #ifdef STARTUP_OAR_TRIAL
     namespace OarProjects { void start(); void finish(); }
 #endif
@@ -95,6 +103,9 @@ namespace startup::suite {
     namespace SourceLists { void start(); void finish(); }
 #endif
     using Message = SKSE::MessagingInterface::Message;
+#ifdef STARTUP_PHASE3
+    namespace WheelerPixels { void onEvent(Message*); }
+#endif
     namespace ActiveStartup {
         void onLoad();
         void onPostPostLoad(Message*);

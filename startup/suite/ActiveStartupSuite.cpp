@@ -10,7 +10,9 @@ namespace startup::suite {
     namespace {
         constexpr char name[] = "ActiveStartupSuite";
         constexpr auto runtime = SKSE::RUNTIME_SSE_1_6_1170;
-#ifdef STARTUP_BETA1
+#ifdef STARTUP_PHASE3
+        constexpr REL::Version version{1, 2, 0, 7};
+#elif defined(STARTUP_BETA1)
         constexpr REL::Version version{1, 2, 0, 6};
 #elif defined(STARTUP_SOURCE_TRIAL)
         constexpr REL::Version version{1, 2, 0, 5};
@@ -122,6 +124,10 @@ namespace startup::suite {
 #endif
                 break;
             case Bus::kInputLoaded:
+#ifdef STARTUP_PHASE3
+                if (config.allows(Module::OarProjects) && config.reuseFileAttributes && config.discoverRoots)
+                    invokeModule(Module::OarProjects, OarProjects::prepare);
+#endif
 #ifdef STARTUP_FILE_TRIAL
                 if (config.allows(Module::PluginFiles)) invokeModule(Module::PluginFiles, PluginFiles::input);
 #endif
@@ -162,6 +168,9 @@ namespace startup::suite {
                 if (config.allows(Module::OarProjects)) invokeModule(Module::OarProjects, OarProjects::start);
 #endif
                 if (config.allows(Module::KidIndex)) invokeModule(Module::KidIndex, KidIndex::start);
+#ifdef STARTUP_PHASE3
+                start(Module::WheelerPixels, WheelerPixels::onEvent);
+#endif
                 run(Module::FontCache, FontCache::onDataLoaded);
                 if (d3dStarted) invokeModule(Module::D3DCache, D3DCache::onDataLoaded, m);
                 run(Module::VMSync, VMSync::onDataLoaded);
@@ -186,6 +195,9 @@ namespace startup::suite {
                 finishMenuModules();
                 break;
             case Bus::kPostLoadGame:
+#ifdef STARTUP_PHASE3
+                run(Module::WheelerPixels, WheelerPixels::onEvent);
+#endif
                 run(Module::ChildWalk, ChildWalk::onPostLoadGame);
                 run(Module::SkyPatcherForms, SkyPatcherForms::onPostLoadGame);
                 break;

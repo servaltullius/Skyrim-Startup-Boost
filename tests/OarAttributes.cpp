@@ -1,4 +1,7 @@
 #include "../startup/oar/EntryAttributes.h"
+#ifdef STARTUP_PHASE3
+#include "../startup/oar/Discovery.h"
+#endif
 #include <cstdio>
 #include <stdexcept>
 
@@ -54,5 +57,41 @@ int main() {
         entries.open(a, root, &file);
         CHECK(!entries.take(L"data\\meshes\\한글.hkx"));
     }
+#ifdef STARTUP_PHASE3
+    namespace fs = std::filesystem;
+    using startup::suite::OarProjects::Discovery;
+    const auto tree = fs::temp_directory_path() / (L"OarDiscovery-" + std::to_wstring(GetCurrentProcessId()));
+    CHECK(fs::create_directory(tree));
+    const auto oar = tree / "actor" / "OpenAnimationReplacer";
+    const auto dar = tree / "actor" / "legacy" / "DYNAMICANIMATIONREPLACER.ext";
+    fs::create_directories(tree / "unrelated" / "deeper");
+    fs::create_directories(tree / "skip.MOHIDDEN" / "OpenAnimationReplacer");
+    CHECK(!Discovery(tree).valid(tree));
+    fs::create_directories(oar / "example");
+    fs::create_directories(dar);
+    Discovery plan(tree);
+    CHECK(plan.valid(tree) && !plan.valid(oar) && plan.expected() == 2);
+    dir.dwFileAttributes = FILE_ATTRIBUTE_DIRECTORY;
+    auto prefix = tree.native() + L"\\";
+    wcscpy_s(dir.cFileName, L"unrelated");
+    CHECK(plan.skip(prefix, dir));
+    dir.dwFileAttributes |= FILE_ATTRIBUTE_REPARSE_POINT;
+    CHECK(!plan.skip(prefix, dir));
+    dir.dwFileAttributes = FILE_ATTRIBUTE_DIRECTORY;
+    wcscpy_s(dir.cFileName, L"actor");
+    CHECK(!plan.skip(prefix, dir));
+    wcscpy_s(dir.cFileName, L"example");
+    CHECK(!plan.skip(oar.native() + L"\\", dir));
+    for (fs::recursive_directory_iterator it(tree), end; it != end; ++it) {
+        if (it->path() == oar || it->path() == dar) plan.opened(it->path().native() + L"\\*");
+    }
+    CHECK(plan.matches());
+    plan.opened(dar.native() + L"\\*");
+    CHECK(!plan.matches());
+    fs::remove(tree / "unrelated" / "deeper");
+    CHECK(!plan.valid(tree));
+    fs::remove_all(tree);
+    std::puts("PASS discovery roots, hidden folders, changes and duplicate detection");
+#endif
     std::puts("PASS OAR iterator lifetime, nested paths, timestamps, unicode and reparse points");
 }

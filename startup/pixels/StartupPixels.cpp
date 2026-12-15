@@ -1,5 +1,8 @@
 // Local SKSE adapter. Only the boot-time pixel operations of one supported renderer.
 #include "PCH.h"
+#ifdef STARTUP_SUITE_MODULE
+#include "../suite/SuiteModules.h"
+#endif
 #include "../combo/OptionalStorage.h"
 #if defined(STARTUP_PREPARE)
 #include "../combo/PreparedClient.h"
@@ -134,9 +137,13 @@ namespace {
     bool install(bool preparing=false) {
         auto* ui=preparing ? nullptr : RE::UI::GetSingleton();
         if (session.nativeImage || (!preparing && !ui)) return false;
+#ifdef STARTUP_SUITE_MODULE
+        const bool verify=startup::suite::settings().audit(startup::suite::Module::WheelerPixels);
+#else
         const bool verify=std::filesystem::exists(L"Data\\SKSE\\Plugins\\SkyrimStartupPixels.audit");
         const bool fast=std::filesystem::exists(L"Data\\SKSE\\Plugins\\SkyrimStartupPixels.fast");
         if (verify==fast) return false;
+#endif
         const auto base=startup::modules::confirmed(L"wheeler.dll",supported,imageEntry,498,imageHash);
         if (!base || startup::modules::confirmed(L"wheeler.dll",supported,lineEntry,1802,lineHash)!=base)
             return false;
@@ -199,6 +206,11 @@ namespace {
     }
 }
 
+#ifdef STARTUP_SUITE_MODULE
+namespace startup::suite::WheelerPixels {
+    void onEvent(Message* m) { onMessage(m); }
+}
+#else
 SKSE_PLUGIN_VERSION = [] {
     SKSE::PluginVersionData v{};
     v.PluginName(name);
@@ -217,3 +229,4 @@ SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* skse) {
     const auto* bus=SKSE::GetMessagingInterface();
     return bus && bus->RegisterListener(onMessage);
 }
+#endif

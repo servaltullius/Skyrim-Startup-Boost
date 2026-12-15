@@ -36,6 +36,12 @@ namespace startup::suite::OarProjects {
             remember(parents.emplace(h, pattern).first->second, *data);
         }
 
+#ifdef STARTUP_PHASE3
+        const std::wstring* parent(HANDLE h) const {
+            const auto it = parents.find(h);
+            return it == parents.end() ? nullptr : &it->second;
+        }
+#endif
         void next(HANDLE h, const WIN32_FIND_DATAW* data) {
             ready = false;
             const auto it = parents.find(h);

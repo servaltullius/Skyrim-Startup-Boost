@@ -1,0 +1,1046 @@
+{
+  "suitePhase3Ref1/B1": {
+    "menu": 93.621,
+    "load": 25.962,
+    "game_menu": 78.678,
+    "mo_game": 14.943,
+    "stages": {
+      "init_input": 15.991,
+      "input_data": 24.887,
+      "data_menu": 35.538
+    },
+    "cpu": 14,
+    "bg_launch": 0.99,
+    "bg_ready": 0.52,
+    "kid": 2.280614,
+    "kid_lookup": 3.133832,
+    "effects": 377,
+    "oar_sections": [
+      3.553,
+      0.392,
+      0.726
+    ],
+    "oar_parsing": [
+      3.401,
+      0.123,
+      0.153
+    ],
+    "skypatcher": 1.201353,
+    "form_cache": true,
+    "counts": {
+      "inventory": 248,
+      "quests": 127,
+      "mcm": 109,
+      "skyui": 12,
+      "player": 1,
+      "difficulty": 1
+    },
+    "kid_rows": 5786,
+    "modules": [
+      "CNO_WAIT installed=true",
+      "CNO_DONE skipped_waits=1 disable=0",
+      "KID_INDEX installed=true audit=false",
+      "KID_GROUPS count=18 byte_compatible=18",
+      "KID_DONE items=91436 candidates=46052111 total=271716103 accepted=853173 missed=0 fallback=0 disable=0"
+    ],
+    "warnings": 0,
+    "dll_sha256": "B7C055FD3A95BBE06752A713355B420932ACA714AB2D6CC4C7EA8AB1933854D4",
+    "ini_sha256": "A4220A5C845DC4FA75F26FC174DD20282FE35DE8211E9C0EF19CB84DD7FD554D",
+    "kid_removed": 0,
+    "kid_added": 0,
+    "world_diff": [],
+    "oar_sha256": "A433CF83AF7878DCAD14177FD6FF209FBE5DBA5059741F18B4DF82E24400AF4E",
+    "effects_removed": 0,
+    "effects_added": 0,
+    "oar_counts": {
+      "projects": 17,
+      "duplicates": 9,
+      "flags": 1434,
+      "warnings": 102,
+      "errors": 2
+    },
+    "oar_digests": {
+      "projects": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33",
+      "duplicates": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773",
+      "flags": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d",
+      "warnings": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7",
+      "errors": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+    },
+    "oar_diffs": {},
+    "oar_default_duplicates": {
+      "DefaultMale": 11728,
+      "DefaultFemale": 12140
+    },
+    "oar_updates": [
+      0.262,
+      0.565
+    ],
+    "oar_modules": [
+      "OAR_PROJECTS installed=true audit=false",
+      "OAR_RESULT names=28513 lists=1054 rows=21496 paths=10769517160094392059 order=9197346417960853154",
+      "OAR_INPUT base=3576350903010193813 sequence=11377824257640729859 requests=16403836259939940944 members=2580536021350220905 verified=22521",
+      "OAR_NAMES calls=22521 new=10791 existing=0 hashes=11728 native=2 checked=61 different=0",
+      "OAR_ORDER lists=1054 updates=3320100 stationary=3316938 checked=6478 different=0 fallback=false",
+      "OAR_RESULT names=29016 lists=1049 rows=22064 paths=12270010444969217080 order=14604787074023470890",
+      "OAR_INPUT base=15528522768990090900 sequence=8153898970073450558 requests=15887553846659630558 members=2141185259902905764 verified=23436",
+      "OAR_NAMES calls=23436 new=11294 existing=0 hashes=12140 native=2 checked=52 different=0",
+      "OAR_ORDER lists=2103 updates=6794328 stationary=6788019 checked=13257 different=0 fallback=false",
+      "OAR_SCAN audit=false restored=true failed=false opens=8035 advances=130777 queries=114717 matched=105932 checks=541 served=105391 different=0 status_us=18507 enum_us=3028306",
+      "OAR_DONE disable=0"
+    ],
+    "mode": "control",
+    "phases": {
+      "mo_to_game": 14.943,
+      "game_to_input": 16.93401,
+      "input_to_data": 26.8,
+      "data_to_ready": 34.94399
+    },
+    "pixels": null,
+    "discovery": null,
+    "attributes": {
+      "opens": 8035,
+      "advances": 130777,
+      "queries": 114717,
+      "matched": 105932,
+      "checks": 541,
+      "served": 105391,
+      "different": 0,
+      "status_us": 18507,
+      "enum_us": 3028306
+    },
+    "accel": {
+      "kDataLoaded": {
+        "total": 1432963,
+        "seconds": 1.81,
+        "rows": 40096,
+        "calls": 217574,
+        "own": 5,
+        "found": 180205,
+        "appended": 37364,
+        "engine": 1.43,
+        "wrapper": 1.45,
+        "refs": 153343,
+        "walks_skipped": 149085,
+        "ref_engine": 0.87,
+        "ref_checks": 1.12,
+        "ref_appends": 281286,
+        "ref_digest": "9B687DFCDD40E2F4"
+      },
+      "kPostLoadGame": {
+        "total": 1447314,
+        "seconds": 1.84,
+        "rows": 40471,
+        "calls": 218777,
+        "own": 29,
+        "found": 181012,
+        "appended": 37736,
+        "engine": 1.45,
+        "wrapper": 1.48,
+        "refs": 153343,
+        "walks_skipped": 149085,
+        "ref_engine": 0.87,
+        "ref_checks": 1.12,
+        "ref_appends": 281286,
+        "ref_digest": "9B687DFCDD40E2F4"
+      }
+    },
+    "source": null,
+    "kid_changes": []
+  },
+  "suitePhase3Ref2/B1": {
+    "menu": 85.893,
+    "load": 23.745,
+    "game_menu": 71.542,
+    "mo_game": 14.351,
+    "stages": {
+      "init_input": 15.472,
+      "input_data": 24.151,
+      "data_menu": 29.541
+    },
+    "cpu": 8,
+    "bg_launch": 0.5,
+    "bg_ready": 0.43,
+    "kid": 1.784364,
+    "kid_lookup": 2.50603,
+    "effects": 377,
+    "oar_sections": [
+      2.524,
+      0.333,
+      0.624
+    ],
+    "oar_parsing": [
+      2.396,
+      0.099,
+      0.126
+    ],
+    "skypatcher": 1.086569,
+    "form_cache": true,
+    "counts": {
+      "inventory": 248,
+      "quests": 127,
+      "mcm": 109,
+      "skyui": 12,
+      "player": 1,
+      "difficulty": 1
+    },
+    "kid_rows": 5786,
+    "modules": [
+      "CNO_WAIT installed=true",
+      "CNO_DONE skipped_waits=1 disable=0",
+      "KID_INDEX installed=true audit=false",
+      "KID_GROUPS count=18 byte_compatible=18",
+      "KID_DONE items=91436 candidates=46052109 total=271716103 accepted=853173 missed=0 fallback=0 disable=0"
+    ],
+    "warnings": 0,
+    "dll_sha256": "B7C055FD3A95BBE06752A713355B420932ACA714AB2D6CC4C7EA8AB1933854D4",
+    "ini_sha256": "A4220A5C845DC4FA75F26FC174DD20282FE35DE8211E9C0EF19CB84DD7FD554D",
+    "kid_removed": 0,
+    "kid_added": 0,
+    "world_diff": [],
+    "oar_sha256": "A433CF83AF7878DCAD14177FD6FF209FBE5DBA5059741F18B4DF82E24400AF4E",
+    "effects_removed": 0,
+    "effects_added": 0,
+    "oar_counts": {
+      "projects": 17,
+      "duplicates": 9,
+      "flags": 1434,
+      "warnings": 102,
+      "errors": 2
+    },
+    "oar_digests": {
+      "projects": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33",
+      "duplicates": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773",
+      "flags": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d",
+      "warnings": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7",
+      "errors": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+    },
+    "oar_diffs": {},
+    "oar_default_duplicates": {
+      "DefaultMale": 11728,
+      "DefaultFemale": 12140
+    },
+    "oar_updates": [
+      0.227,
+      0.491
+    ],
+    "oar_modules": [
+      "OAR_PROJECTS installed=true audit=false",
+      "OAR_RESULT names=28513 lists=1054 rows=21496 paths=1615415356760588580 order=14287826992519015456",
+      "OAR_INPUT base=3576350903010193813 sequence=2702087996243315481 requests=16403836259939940944 members=2580536021350220905 verified=22521",
+      "OAR_NAMES calls=22521 new=10791 existing=0 hashes=11728 native=2 checked=47 different=0",
+      "OAR_ORDER lists=1054 updates=3320100 stationary=3316938 checked=6478 different=0 fallback=false",
+      "OAR_RESULT names=29016 lists=1049 rows=22064 paths=9270282181649604808 order=13329680892773599392",
+      "OAR_INPUT base=15528522768990090900 sequence=2522113787537615750 requests=15887553846659630558 members=2141185259902905764 verified=23436",
+      "OAR_NAMES calls=23436 new=11294 existing=0 hashes=12140 native=2 checked=49 different=0",
+      "OAR_ORDER lists=2103 updates=6794328 stationary=6788019 checked=13257 different=0 fallback=false",
+      "OAR_SCAN audit=false restored=true failed=false opens=8035 advances=130777 queries=114717 matched=105932 checks=541 served=105391 different=0 status_us=11026 enum_us=2125210",
+      "OAR_DONE disable=0"
+    ],
+    "mode": "control",
+    "phases": {
+      "mo_to_game": 14.351,
+      "game_to_input": 16.374417,
+      "input_to_data": 25.996,
+      "data_to_ready": 29.171583
+    },
+    "pixels": null,
+    "discovery": null,
+    "attributes": {
+      "opens": 8035,
+      "advances": 130777,
+      "queries": 114717,
+      "matched": 105932,
+      "checks": 541,
+      "served": 105391,
+      "different": 0,
+      "status_us": 11026,
+      "enum_us": 2125210
+    },
+    "accel": {
+      "kDataLoaded": {
+        "total": 1432963,
+        "seconds": 1.81,
+        "rows": 40096,
+        "calls": 217574,
+        "own": 5,
+        "found": 180205,
+        "appended": 37364,
+        "engine": 1.43,
+        "wrapper": 1.45,
+        "refs": 153343,
+        "walks_skipped": 149085,
+        "ref_engine": 0.8,
+        "ref_checks": 1.09,
+        "ref_appends": 281284,
+        "ref_digest": "8E60253D2B6F01C3"
+      },
+      "kPostLoadGame": {
+        "total": 1447315,
+        "seconds": 1.84,
+        "rows": 40471,
+        "calls": 218778,
+        "own": 30,
+        "found": 181012,
+        "appended": 37736,
+        "engine": 1.45,
+        "wrapper": 1.48,
+        "refs": 153343,
+        "walks_skipped": 149085,
+        "ref_engine": 0.8,
+        "ref_checks": 1.09,
+        "ref_appends": 281284,
+        "ref_digest": "8E60253D2B6F01C3"
+      }
+    },
+    "source": null,
+    "kid_changes": []
+  },
+  "suitePhase3Fast2/B1": {
+    "menu": 84.547,
+    "load": 24.998,
+    "game_menu": 69.765,
+    "mo_game": 14.781,
+    "stages": {
+      "init_input": 16.503,
+      "input_data": 22.899,
+      "data_menu": 27.612
+    },
+    "cpu": 7,
+    "bg_launch": 0.6,
+    "bg_ready": 0.74,
+    "kid": 1.830629,
+    "kid_lookup": 2.412604,
+    "effects": 377,
+    "oar_sections": [
+      1.204,
+      0.339,
+      0.622
+    ],
+    "oar_parsing": [
+      0.202,
+      0.098,
+      0.126
+    ],
+    "skypatcher": 1.067409,
+    "form_cache": true,
+    "counts": {
+      "inventory": 248,
+      "quests": 127,
+      "mcm": 109,
+      "skyui": 12,
+      "player": 1,
+      "difficulty": 1
+    },
+    "kid_rows": 5786,
+    "modules": [
+      "CNO_WAIT installed=true",
+      "CNO_DONE skipped_waits=1 disable=0",
+      "KID_INDEX installed=true audit=false",
+      "KID_GROUPS count=18 byte_compatible=18",
+      "KID_DONE items=91436 candidates=46052107 total=271716103 accepted=853169 missed=0 fallback=0 disable=0"
+    ],
+    "warnings": 0,
+    "dll_sha256": "BFBB0E4BC6E4CF0A082F79734170B44F052D152870EF989FAF5772B50773388F",
+    "ini_sha256": "6A38163C503714915C64631DA46398AF0D7BFA0DFFABC70D7C32BFEC8D16A395",
+    "kid_removed": 1,
+    "kid_added": 1,
+    "world_diff": [],
+    "oar_sha256": "A433CF83AF7878DCAD14177FD6FF209FBE5DBA5059741F18B4DF82E24400AF4E",
+    "effects_removed": 0,
+    "effects_added": 0,
+    "oar_counts": {
+      "projects": 17,
+      "duplicates": 9,
+      "flags": 1434,
+      "warnings": 102,
+      "errors": 2
+    },
+    "oar_digests": {
+      "projects": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33",
+      "duplicates": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773",
+      "flags": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d",
+      "warnings": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7",
+      "errors": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+    },
+    "oar_diffs": {},
+    "oar_default_duplicates": {
+      "DefaultMale": 11728,
+      "DefaultFemale": 12140
+    },
+    "oar_updates": [
+      0.234,
+      0.488
+    ],
+    "oar_modules": [
+      "OAR_PROJECTS installed=true audit=false",
+      "OAR_RESULT names=28513 lists=1054 rows=21496 paths=413494239280789479 order=6806209825066000322",
+      "OAR_INPUT base=3576350903010193813 sequence=12563800606981272577 requests=16403836259939940944 members=2580536021350220905 verified=22521",
+      "OAR_NAMES calls=22521 new=10791 existing=0 hashes=11728 native=2 checked=52 different=0",
+      "OAR_ORDER lists=1054 updates=3320100 stationary=3316938 checked=6478 different=0 fallback=false",
+      "OAR_RESULT names=29016 lists=1049 rows=22064 paths=2079413267251008879 order=14798421408960961104",
+      "OAR_INPUT base=15528522768990090900 sequence=10174654265236531246 requests=15887553846659630558 members=2141185259902905764 verified=23436",
+      "OAR_NAMES calls=23436 new=11294 existing=0 hashes=12140 native=2 checked=53 different=0",
+      "OAR_ORDER lists=2103 updates=6794328 stationary=6788019 checked=13257 different=0 fallback=false",
+      "OAR_DISCOVERY dirs=8013 expected=26 observed=26 matches=true skipped=1813 walk_us=2036978 validate_us=84725",
+      "OAR_SCAN audit=false restored=true failed=false opens=93 advances=1600 queries=1424 matched=581 checks=130 served=451 different=0 status_us=1409 enum_us=167850",
+      "OAR_DONE disable=0"
+    ],
+    "mode": "fast",
+    "phases": {
+      "mo_to_game": 14.781,
+      "game_to_input": 17.489437,
+      "input_to_data": 24.782,
+      "data_to_ready": 27.494563
+    },
+    "pixels": {
+      "PIXIMAGE1": {
+        "calls": 1890,
+        "pixels": 495516176,
+        "checked": 30,
+        "fast": 1860,
+        "skipped": 0,
+        "ns": 170852700
+      },
+      "PIXLINE1": {
+        "calls": 1127863,
+        "pixels": 184756099,
+        "checked": 2125,
+        "fast": 1125738,
+        "skipped": 0,
+        "ns": 59827200
+      }
+    },
+    "discovery": {
+      "dirs": 8013,
+      "expected": 26,
+      "observed": 26,
+      "skipped": 1813,
+      "walk_us": 2036978,
+      "validate_us": 84725
+    },
+    "attributes": {
+      "opens": 93,
+      "advances": 1600,
+      "queries": 1424,
+      "matched": 581,
+      "checks": 130,
+      "served": 451,
+      "different": 0,
+      "status_us": 1409,
+      "enum_us": 167850
+    },
+    "accel": {
+      "kDataLoaded": {
+        "total": 1432963,
+        "seconds": 0.52,
+        "rows": 40096,
+        "calls": 217574,
+        "own": 5,
+        "found": 180205,
+        "appended": 37364,
+        "engine": 0.14,
+        "wrapper": 0.16,
+        "refs": 153343,
+        "walks_skipped": 149085,
+        "ref_engine": 0.8,
+        "ref_checks": 1.06,
+        "ref_appends": 281286,
+        "ref_digest": "84C2C3E1E98AC3A6"
+      },
+      "kPostLoadGame": {
+        "total": 1447312,
+        "seconds": 0.56,
+        "rows": 40471,
+        "calls": 218775,
+        "own": 27,
+        "found": 181012,
+        "appended": 37736,
+        "engine": 0.17,
+        "wrapper": 0.19,
+        "refs": 153343,
+        "walks_skipped": 149085,
+        "ref_engine": 0.8,
+        "ref_checks": 1.06,
+        "ref_appends": 281286,
+        "ref_digest": "84C2C3E1E98AC3A6"
+      }
+    },
+    "source": {
+      "disable": 0,
+      "calls": 40142,
+      "candidates": 37331,
+      "checked": 278,
+      "skipped": 37053,
+      "hits": 2778,
+      "added": 311,
+      "different": 0,
+      "growth": 11,
+      "add_us": 11251,
+      "hit_us": 109128,
+      "fast_us": 6002,
+      "rows": 40096,
+      "digest": 9095302068080396876
+    },
+    "kid_changes": [
+      [
+        "HighHeel [0xD7B~Sonders_Keyword_Distribution.esp]",
+        503,
+        24607
+      ],
+      [
+        "HighHeel [0xD7B~Sonders_Keyword_Distribution.esp]",
+        499,
+        24607
+      ]
+    ]
+  },
+  "suitePhase3Fast3/B1": {
+    "menu": 85.581,
+    "load": 23.582,
+    "game_menu": 70.77,
+    "mo_game": 14.812,
+    "stages": {
+      "init_input": 17.693,
+      "input_data": 23.573,
+      "data_menu": 27.026
+    },
+    "cpu": 14,
+    "bg_launch": 1.16,
+    "bg_ready": 0.33,
+    "kid": 1.741878,
+    "kid_lookup": 2.506051,
+    "effects": 378,
+    "oar_sections": [
+      1.245,
+      0.336,
+      0.638
+    ],
+    "oar_parsing": [
+      0.206,
+      0.1,
+      0.125
+    ],
+    "skypatcher": 1.056951,
+    "form_cache": true,
+    "counts": {
+      "inventory": 248,
+      "quests": 127,
+      "mcm": 109,
+      "skyui": 12,
+      "player": 1,
+      "difficulty": 1
+    },
+    "kid_rows": 5786,
+    "modules": [
+      "CNO_WAIT installed=true",
+      "CNO_DONE skipped_waits=1 disable=0",
+      "KID_INDEX installed=true audit=false",
+      "KID_GROUPS count=18 byte_compatible=18",
+      "KID_DONE items=91436 candidates=46052111 total=271716103 accepted=853173 missed=0 fallback=0 disable=0"
+    ],
+    "warnings": 0,
+    "dll_sha256": "BFBB0E4BC6E4CF0A082F79734170B44F052D152870EF989FAF5772B50773388F",
+    "ini_sha256": "6A38163C503714915C64631DA46398AF0D7BFA0DFFABC70D7C32BFEC8D16A395",
+    "kid_removed": 0,
+    "kid_added": 0,
+    "world_diff": [],
+    "oar_sha256": "A433CF83AF7878DCAD14177FD6FF209FBE5DBA5059741F18B4DF82E24400AF4E",
+    "effects_removed": 0,
+    "effects_added": 1,
+    "oar_counts": {
+      "projects": 17,
+      "duplicates": 9,
+      "flags": 1434,
+      "warnings": 102,
+      "errors": 2
+    },
+    "oar_digests": {
+      "projects": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33",
+      "duplicates": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773",
+      "flags": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d",
+      "warnings": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7",
+      "errors": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+    },
+    "oar_diffs": {},
+    "oar_default_duplicates": {
+      "DefaultMale": 11728,
+      "DefaultFemale": 12140
+    },
+    "oar_updates": [
+      0.23,
+      0.505
+    ],
+    "oar_modules": [
+      "OAR_PROJECTS installed=true audit=false",
+      "OAR_RESULT names=28513 lists=1054 rows=21496 paths=9747894303259377670 order=16980567491080799466",
+      "OAR_INPUT base=3576350903010193813 sequence=12791945878229939197 requests=16403836259939940944 members=2580536021350220905 verified=22521",
+      "OAR_NAMES calls=22521 new=10791 existing=0 hashes=11728 native=2 checked=49 different=0",
+      "OAR_ORDER lists=1054 updates=3320100 stationary=3316938 checked=6478 different=0 fallback=false",
+      "OAR_RESULT names=29016 lists=1049 rows=22064 paths=9296078962193393149 order=12966289996005792742",
+      "OAR_INPUT base=15528522768990090900 sequence=18179478878916733256 requests=15887553846659630558 members=2141185259902905764 verified=23436",
+      "OAR_NAMES calls=23436 new=11294 existing=0 hashes=12140 native=2 checked=42 different=0",
+      "OAR_ORDER lists=2103 updates=6794328 stationary=6788019 checked=13257 different=0 fallback=false",
+      "OAR_DISCOVERY dirs=8013 expected=26 observed=26 matches=true skipped=1813 walk_us=2191879 validate_us=84664",
+      "OAR_SCAN audit=false restored=true failed=false opens=93 advances=1600 queries=1424 matched=581 checks=130 served=451 different=0 status_us=1551 enum_us=178922",
+      "OAR_DONE disable=0"
+    ],
+    "mode": "fast",
+    "phases": {
+      "mo_to_game": 14.812,
+      "game_to_input": 18.629677,
+      "input_to_data": 25.44,
+      "data_to_ready": 26.699323
+    },
+    "pixels": {
+      "PIXIMAGE1": {
+        "calls": 1890,
+        "pixels": 495516176,
+        "checked": 30,
+        "fast": 1860,
+        "skipped": 0,
+        "ns": 170742800
+      },
+      "PIXLINE1": {
+        "calls": 1127863,
+        "pixels": 184756099,
+        "checked": 2125,
+        "fast": 1125738,
+        "skipped": 0,
+        "ns": 59757200
+      }
+    },
+    "discovery": {
+      "dirs": 8013,
+      "expected": 26,
+      "observed": 26,
+      "skipped": 1813,
+      "walk_us": 2191879,
+      "validate_us": 84664
+    },
+    "attributes": {
+      "opens": 93,
+      "advances": 1600,
+      "queries": 1424,
+      "matched": 581,
+      "checks": 130,
+      "served": 451,
+      "different": 0,
+      "status_us": 1551,
+      "enum_us": 178922
+    },
+    "accel": {
+      "kDataLoaded": {
+        "total": 1432963,
+        "seconds": 0.53,
+        "rows": 40096,
+        "calls": 217574,
+        "own": 5,
+        "found": 180205,
+        "appended": 37364,
+        "engine": 0.14,
+        "wrapper": 0.16,
+        "refs": 153343,
+        "walks_skipped": 149085,
+        "ref_engine": 0.78,
+        "ref_checks": 1.05,
+        "ref_appends": 281285,
+        "ref_digest": "B5E87ED9E08075DC"
+      },
+      "kPostLoadGame": {
+        "total": 1447313,
+        "seconds": 0.56,
+        "rows": 40471,
+        "calls": 218776,
+        "own": 28,
+        "found": 181012,
+        "appended": 37736,
+        "engine": 0.16,
+        "wrapper": 0.19,
+        "refs": 153343,
+        "walks_skipped": 149085,
+        "ref_engine": 0.78,
+        "ref_checks": 1.05,
+        "ref_appends": 281285,
+        "ref_digest": "B5E87ED9E08075DC"
+      }
+    },
+    "source": {
+      "disable": 0,
+      "calls": 40142,
+      "candidates": 37322,
+      "checked": 278,
+      "skipped": 37044,
+      "hits": 2778,
+      "added": 320,
+      "different": 0,
+      "growth": 11,
+      "add_us": 11833,
+      "hit_us": 107257,
+      "fast_us": 6190,
+      "rows": 40096,
+      "digest": 9095302068080396876
+    },
+    "kid_changes": []
+  },
+  "suitePhase3Fast1/B1": {
+    "menu": 194.842,
+    "load": 32.482,
+    "game_menu": 144.111,
+    "mo_game": 50.73,
+    "stages": {
+      "init_input": 52.046,
+      "input_data": 42.278,
+      "data_menu": 45.325
+    },
+    "cpu": 100,
+    "bg_launch": 4.0,
+    "bg_ready": 2.35,
+    "kid": 3.309488,
+    "kid_lookup": 4.417742,
+    "effects": 377,
+    "oar_sections": [
+      1.6,
+      0.576,
+      1.025
+    ],
+    "oar_parsing": [
+      0.305,
+      0.201,
+      0.262
+    ],
+    "skypatcher": 1.935108,
+    "form_cache": true,
+    "counts": {
+      "inventory": 248,
+      "quests": 127,
+      "mcm": 109,
+      "skyui": 12,
+      "player": 1,
+      "difficulty": 1
+    },
+    "kid_rows": 5786,
+    "modules": [
+      "CNO_WAIT installed=true",
+      "CNO_DONE skipped_waits=1 disable=0",
+      "KID_INDEX installed=true audit=false",
+      "KID_GROUPS count=18 byte_compatible=18",
+      "KID_DONE items=91436 candidates=46052105 total=271716103 accepted=853169 missed=0 fallback=0 disable=0"
+    ],
+    "warnings": 0,
+    "dll_sha256": "BFBB0E4BC6E4CF0A082F79734170B44F052D152870EF989FAF5772B50773388F",
+    "ini_sha256": "6A38163C503714915C64631DA46398AF0D7BFA0DFFABC70D7C32BFEC8D16A395",
+    "kid_removed": 1,
+    "kid_added": 1,
+    "world_diff": [],
+    "oar_sha256": "A433CF83AF7878DCAD14177FD6FF209FBE5DBA5059741F18B4DF82E24400AF4E",
+    "effects_removed": 0,
+    "effects_added": 0,
+    "oar_counts": {
+      "projects": 17,
+      "duplicates": 9,
+      "flags": 1434,
+      "warnings": 102,
+      "errors": 2
+    },
+    "oar_digests": {
+      "projects": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33",
+      "duplicates": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773",
+      "flags": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d",
+      "warnings": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7",
+      "errors": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+    },
+    "oar_diffs": {},
+    "oar_default_duplicates": {
+      "DefaultMale": 11728,
+      "DefaultFemale": 12140
+    },
+    "oar_updates": [
+      0.366,
+      0.753
+    ],
+    "oar_modules": [
+      "OAR_PROJECTS installed=true audit=false",
+      "OAR_RESULT names=28513 lists=1054 rows=21496 paths=15571011818022636116 order=1392099672542446940",
+      "OAR_INPUT base=3576350903010193813 sequence=14465411097243247185 requests=16403836259939940944 members=2580536021350220905 verified=22521",
+      "OAR_NAMES calls=22521 new=10791 existing=0 hashes=11728 native=2 checked=52 different=0",
+      "OAR_ORDER lists=1054 updates=3320100 stationary=3316938 checked=6478 different=0 fallback=false",
+      "OAR_RESULT names=29016 lists=1049 rows=22064 paths=4785586479729926832 order=3112372191492306720",
+      "OAR_INPUT base=15528522768990090900 sequence=5355447122189713002 requests=15887553846659630558 members=2141185259902905764 verified=23436",
+      "OAR_NAMES calls=23436 new=11294 existing=0 hashes=12140 native=2 checked=53 different=0",
+      "OAR_ORDER lists=2103 updates=6794328 stationary=6788019 checked=13257 different=0 fallback=false",
+      "OAR_DISCOVERY dirs=8013 expected=26 observed=26 matches=true skipped=1813 walk_us=4073354 validate_us=156328",
+      "OAR_SCAN audit=false restored=true failed=false opens=93 advances=1600 queries=1424 matched=581 checks=130 served=451 different=0 status_us=2458 enum_us=218908",
+      "OAR_DONE disable=0"
+    ],
+    "mode": "fast",
+    "phases": {
+      "mo_to_game": 50.73,
+      "game_to_input": 55.44099,
+      "input_to_data": 44.225,
+      "data_to_ready": 44.44601
+    },
+    "pixels": {
+      "PIXIMAGE1": {
+        "calls": 1890,
+        "pixels": 495516176,
+        "checked": 30,
+        "fast": 1860,
+        "skipped": 0,
+        "ns": 254937200
+      },
+      "PIXLINE1": {
+        "calls": 1127863,
+        "pixels": 184756099,
+        "checked": 2125,
+        "fast": 1125738,
+        "skipped": 0,
+        "ns": 90592200
+      }
+    },
+    "discovery": {
+      "dirs": 8013,
+      "expected": 26,
+      "observed": 26,
+      "skipped": 1813,
+      "walk_us": 4073354,
+      "validate_us": 156328
+    },
+    "attributes": {
+      "opens": 93,
+      "advances": 1600,
+      "queries": 1424,
+      "matched": 581,
+      "checks": 130,
+      "served": 451,
+      "different": 0,
+      "status_us": 2458,
+      "enum_us": 218908
+    },
+    "accel": {
+      "kDataLoaded": {
+        "total": 1432963,
+        "seconds": 0.97,
+        "rows": 40096,
+        "calls": 217574,
+        "own": 5,
+        "found": 180205,
+        "appended": 37364,
+        "engine": 0.29,
+        "wrapper": 0.33,
+        "refs": 153343,
+        "walks_skipped": 149085,
+        "ref_engine": 1.23,
+        "ref_checks": 1.66,
+        "ref_appends": 281284,
+        "ref_digest": "87A88638B8DB3AC3"
+      },
+      "kPostLoadGame": {
+        "total": 1447313,
+        "seconds": 1.01,
+        "rows": 40471,
+        "calls": 218776,
+        "own": 28,
+        "found": 181012,
+        "appended": 37736,
+        "engine": 0.33,
+        "wrapper": 0.37,
+        "refs": 153343,
+        "walks_skipped": 149085,
+        "ref_engine": 1.23,
+        "ref_checks": 1.66,
+        "ref_appends": 281284,
+        "ref_digest": "87A88638B8DB3AC3"
+      }
+    },
+    "source": {
+      "disable": 0,
+      "calls": 40142,
+      "candidates": 37322,
+      "checked": 278,
+      "skipped": 37044,
+      "hits": 2778,
+      "added": 320,
+      "different": 0,
+      "growth": 11,
+      "add_us": 23565,
+      "hit_us": 227832,
+      "fast_us": 11471,
+      "rows": 40096,
+      "digest": 9095302068080396876
+    },
+    "kid_changes": [
+      [
+        "HighHeel [0xD7B~Sonders_Keyword_Distribution.esp]",
+        503,
+        24607
+      ],
+      [
+        "HighHeel [0xD7B~Sonders_Keyword_Distribution.esp]",
+        499,
+        24607
+      ]
+    ]
+  },
+  "suitePhase3Audit/B3": {
+    "menu": 88.951,
+    "load": null,
+    "game_menu": 74.399,
+    "mo_game": 14.552,
+    "stages": {
+      "init_input": 16.326,
+      "input_data": 24.438,
+      "data_menu": 31.488
+    },
+    "cpu": 17,
+    "bg_launch": 0.54,
+    "bg_ready": 0.33,
+    "kid": 1.720853,
+    "kid_lookup": 2.435158,
+    "effects": null,
+    "oar_sections": [
+      3.798,
+      0.35,
+      0.664
+    ],
+    "oar_parsing": [
+      3.668,
+      0.103,
+      0.13
+    ],
+    "skypatcher": 1.076856,
+    "form_cache": true,
+    "counts": {},
+    "kid_rows": 5786,
+    "modules": [
+      "CNO_WAIT installed=true",
+      "CNO_DONE skipped_waits=1 disable=0",
+      "KID_INDEX installed=true audit=false",
+      "KID_GROUPS count=18 byte_compatible=18",
+      "KID_DONE items=91436 candidates=46052111 total=271716103 accepted=853173 missed=0 fallback=0 disable=0"
+    ],
+    "warnings": 0,
+    "dll_sha256": "BFBB0E4BC6E4CF0A082F79734170B44F052D152870EF989FAF5772B50773388F",
+    "ini_sha256": "411910EC0C157B6E53B7F4BDB9B9F8BFC711E25E443BC79717683A4E8C12CB43",
+    "kid_removed": 0,
+    "kid_added": 0,
+    "world_diff": null,
+    "oar_sha256": "A433CF83AF7878DCAD14177FD6FF209FBE5DBA5059741F18B4DF82E24400AF4E",
+    "oar_counts": {
+      "projects": 2,
+      "duplicates": 2,
+      "flags": 1268,
+      "warnings": 102,
+      "errors": 2
+    },
+    "oar_digests": {
+      "projects": "b9d6478c7716e2e3cf0314eb3e0d3cd829f773616983a430d6227fcfa696435b",
+      "duplicates": "b29741866f231a937f704fea6fd0f096ba5060fbfd573b8ed6f28276a99bb042",
+      "flags": "46762b53542460270321ef36f2cb96f0f56f21691e94eaf82550538f6d365cad",
+      "warnings": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7",
+      "errors": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+    },
+    "oar_diffs": null,
+    "oar_default_duplicates": {
+      "DefaultMale": 11728,
+      "DefaultFemale": 12140
+    },
+    "oar_updates": [
+      0.241,
+      0.526
+    ],
+    "oar_modules": [
+      "OAR_PROJECTS installed=true audit=false",
+      "OAR_RESULT names=28513 lists=1054 rows=21496 paths=8481940487128957378 order=12333760968765642304",
+      "OAR_INPUT base=3576350903010193813 sequence=14334211526051415607 requests=16403836259939940944 members=2580536021350220905 verified=22521",
+      "OAR_NAMES calls=22521 new=10791 existing=0 hashes=11728 native=2 checked=60 different=0",
+      "OAR_ORDER lists=1054 updates=3320100 stationary=3316938 checked=6478 different=0 fallback=false",
+      "OAR_RESULT names=29016 lists=1049 rows=22064 paths=6603088841880201974 order=714789802940903556",
+      "OAR_INPUT base=15528522768990090900 sequence=3285606303493497620 requests=15887553846659630558 members=2141185259902905764 verified=23436",
+      "OAR_NAMES calls=23436 new=11294 existing=0 hashes=12140 native=2 checked=57 different=0",
+      "OAR_ORDER lists=2103 updates=6794328 stationary=6788019 checked=13257 different=0 fallback=false",
+      "OAR_DISCOVERY dirs=8013 expected=26 observed=26 matches=true skipped=0 walk_us=2045726 validate_us=87087",
+      "OAR_SCAN audit=true restored=true failed=false opens=8035 advances=130777 queries=114717 matched=105932 checks=105932 served=0 different=0 status_us=1375235 enum_us=2032491",
+      "OAR_DONE disable=0"
+    ],
+    "mode": "audit",
+    "phases": {
+      "mo_to_game": 14.552,
+      "game_to_input": 17.249194,
+      "input_to_data": 26.211,
+      "data_to_ready": 30.938806
+    },
+    "pixels": {
+      "PIXIMAGE1": {
+        "calls": 1890,
+        "pixels": 495516176,
+        "checked": 1890,
+        "fast": 0,
+        "skipped": 0,
+        "ns": 215931400
+      },
+      "PIXLINE1": {
+        "calls": 1127863,
+        "pixels": 184756099,
+        "checked": 1127863,
+        "fast": 0,
+        "skipped": 0,
+        "ns": 76216000
+      }
+    },
+    "discovery": {
+      "dirs": 8013,
+      "expected": 26,
+      "observed": 26,
+      "skipped": 0,
+      "walk_us": 2045726,
+      "validate_us": 87087
+    },
+    "attributes": {
+      "opens": 8035,
+      "advances": 130777,
+      "queries": 114717,
+      "matched": 105932,
+      "checks": 105932,
+      "served": 0,
+      "different": 0,
+      "status_us": 1375235,
+      "enum_us": 2032491
+    },
+    "accel": {
+      "kDataLoaded": {
+        "total": 1432963,
+        "seconds": 1.86,
+        "rows": 40096,
+        "calls": 217574,
+        "own": 5,
+        "found": 180205,
+        "appended": 37364,
+        "engine": 1.47,
+        "wrapper": 1.49,
+        "refs": 153343,
+        "walks_skipped": 149085,
+        "ref_engine": 0.8,
+        "ref_checks": 1.08,
+        "ref_appends": 281285,
+        "ref_digest": "43A6C9CD4BB59AFE"
+      }
+    },
+    "source": {
+      "disable": 0,
+      "calls": 40142,
+      "candidates": 37332,
+      "checked": 37332,
+      "skipped": 0,
+      "hits": 2778,
+      "added": 37364,
+      "different": 0,
+      "growth": 11,
+      "add_us": 1363205,
+      "hit_us": 91308,
+      "fast_us": 0,
+      "rows": 40096,
+      "digest": 9095302068080396876
+    },
+    "kid_changes": []
+  }
+}

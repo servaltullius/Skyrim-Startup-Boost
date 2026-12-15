@@ -52,6 +52,9 @@ namespace {
 #ifdef STARTUP_SOURCE_TRIAL
         "SourceLists",
 #endif
+#ifdef STARTUP_PHASE3
+        "WheelerPixels",
+#endif
     };
     static_assert(std::size(sections) == moduleCount);
 
@@ -66,6 +69,11 @@ namespace {
     void configTests() {
         checkDefaults(parseConfig("").config);
 #ifdef STARTUP_BETA1
+#ifdef STARTUP_PHASE3
+        CHECK(!parseConfig("[General]\nDiscoverRoots=1").config.discoverRoots);
+        CHECK(parseConfig("[OarProjects]\nDiscoverRoots=1").config.discoverRoots);
+        CHECK(!parseConfig("[OarProjects]\nDiscoverRoots=bad").config.discoverRoots);
+#endif
         const auto beta = parseConfig("[OarProjects]\nReuseFileAttributes=0\nAuditFileAttributes=1");
         CHECK(!beta.config.reuseFileAttributes && beta.config.auditFileAttributes);
         CHECK(parseConfig("[General]\nReuseFileAttributes=0").config.reuseFileAttributes);
@@ -261,8 +269,15 @@ namespace {
         expect(Module::VMSync, {L"StartupVMSync.dll"});
         expect(Module::IniCache, {L"SkyrimLoadTrace.dll", L"SkyrimLoadTraceIniPlus.dll", L"SkyrimLoadTraceSuite.dll",
                                   L"SkyrimLoadTraceIniFast.dll", L"SkyrimLoadTraceIniAudit.dll"});
+#ifdef STARTUP_PHASE3
+        expect(Module::WheelerPixels, {L"SkyrimStartupPixels.dll", L"SkyrimStartupPixelsLocal.dll",
+                                       L"SkyrimStartupPixelsPrepared.dll"});
+        CHECK(std::size(legacyFiles) == 24);
+        std::puts("PASS Wheeler standalone variants and existing legacy DLL aliases");
+#else
         CHECK(std::size(legacyFiles) == 21);
         std::puts("PASS 21/21 legacy DLL aliases mapped to the correct module");
+#endif
     }
 
     using Function = int (*)(int);

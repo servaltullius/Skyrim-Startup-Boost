@@ -709,10 +709,16 @@ class Documents(unittest.TestCase):
         text = suite.readme().decode()
         config = (suite.SUITE / 'SuiteConfig.h').read_text(encoding='utf-8')
         names = config.split('moduleNames[]', 1)[1].split('};', 1)[0]
-        defaults = re.sub(r'#ifdef STARTUP_(?:OAR|CAST|FILE|SOURCE)_TRIAL.*?#endif', '', names, flags=re.S)
+        defaults = re.sub(r'#ifdef STARTUP_(?:(?:OAR|CAST|FILE|SOURCE)_TRIAL|PHASE3).*?#endif', '', names, flags=re.S)
         modules = re.findall(r'"(\w+)"', defaults)
         self.assertEqual(len(modules), 12)
-        legacy = re.findall(r'L"([\w.]+\.dll)"', (suite.SUITE / 'SuiteModules.h').read_text(encoding='utf-8'))
+        header = (suite.SUITE / 'SuiteModules.h').read_text(encoding='utf-8')
+        aliases = header.split('legacyFiles[]{', 1)[1].split('};', 1)[0]
+        stable = re.sub(r'#ifdef STARTUP_PHASE3.*?#endif', '', aliases, flags=re.S)
+        legacy = re.findall(r'L"([\w.]+\.dll)"', stable)
+        extras = set(re.findall(r'L"([\w.]+\.dll)"', aliases)) - set(legacy)
+        self.assertEqual(extras, {'SkyrimStartupPixels.dll', 'SkyrimStartupPixelsLocal.dll',
+                                  'SkyrimStartupPixelsPrepared.dll'})
         self.assertEqual(len(legacy), 21)
         for word in [*modules, *legacy, 'Address Library for SKSE Plugins', '1.6.1170', '2.2.8', '[General]',
                      'Enabled=0', 'ActiveStartupSuite.log', r'AppData\Local\SkyrimStartup', 'THIRD_PARTY_NOTICES.txt',

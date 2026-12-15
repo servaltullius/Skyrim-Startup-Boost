@@ -23,6 +23,9 @@ namespace startup::suite {
 #ifdef STARTUP_SOURCE_TRIAL
         SourceLists,
 #endif
+#ifdef STARTUP_PHASE3
+        WheelerPixels,
+#endif
         Count
     };
     inline constexpr std::string_view moduleNames[]{
@@ -40,6 +43,9 @@ namespace startup::suite {
 #ifdef STARTUP_SOURCE_TRIAL
         "SourceLists",
 #endif
+#ifdef STARTUP_PHASE3
+        "WheelerPixels",
+#endif
     };
     inline constexpr auto moduleCount = std::size(moduleNames);
     static_assert(moduleCount == static_cast<std::size_t>(Module::Count));
@@ -54,6 +60,9 @@ namespace startup::suite {
 #ifdef STARTUP_BETA1
         bool reuseFileAttributes{true};
         bool auditFileAttributes{};
+#ifdef STARTUP_PHASE3
+        bool discoverRoots{};
+#endif
 #endif
         std::array<Options, moduleCount> modules{};
 #ifdef STARTUP_FILE_TRIAL
@@ -130,6 +139,9 @@ namespace startup::suite {
                 if (equalKey(key, "Audit")) field = &cfg.modules[section].audit;
 #ifdef STARTUP_BETA1
                 if (section == static_cast<std::size_t>(Module::OarProjects)) {
+#ifdef STARTUP_PHASE3
+                    if (equalKey(key, "DiscoverRoots")) field = &cfg.discoverRoots;
+#endif
                     if (equalKey(key, "ReuseFileAttributes")) field = &cfg.reuseFileAttributes;
                     if (equalKey(key, "AuditFileAttributes")) field = &cfg.auditFileAttributes;
                 }
