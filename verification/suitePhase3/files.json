@@ -1,0 +1,4150 @@
+{
+  "suiteIO2": {
+    "menu": 80.91,
+    "load": 23.887,
+    "cpu": 8,
+    "game_menu": 66.421,
+    "dll_sha256": "D73BAECEED2D5E06CA37DDD5CAF67580AF0AF084C7B6FC01B9BB8183E751FA7F",
+    "ini_sha256": "82207B658340817802F0CC28F82B0B2C816FA6E9E2EB24AC04945101FB933D63",
+    "effects": 377,
+    "kid_rows": 5786,
+    "kid_removed": 0,
+    "kid_added": 0,
+    "oar_counts": {
+      "projects": 17,
+      "duplicates": 9,
+      "flags": 1434,
+      "warnings": 102,
+      "errors": 2
+    },
+    "world_diff": [],
+    "oar_diffs": {},
+    "phases": {
+      "mo_to_game": 14.489,
+      "game_to_input": 16.693053,
+      "input_to_data": 23.662,
+      "data_to_ready": 26.065947
+    },
+    "spans": {
+      "game_device": 10.926053,
+      "device_proxy": 4.714,
+      "proxy_init3d": 0.794,
+      "init3d_input": 0.259,
+      "input_sources": 6.318,
+      "sources_refs": 10.199,
+      "refs_data": 7.145,
+      "shader_markers": 0.939,
+      "dispatch": 26.439968
+    },
+    "loader_s": {
+      "input_sources": 6.318,
+      "sources_refs": 10.199,
+      "large_refs": 2.4,
+      "refs_dispatch": 2.788305,
+      "dispatch_fcl": 1.956695
+    },
+    "extra": {
+      "modex_ms": 2174,
+      "modex_counts": [
+        9809,
+        1926,
+        134529
+      ],
+      "pg_hold_ms": 607,
+      "pg_ms": {
+        "total": 2890,
+        "offline": 289,
+        "uses": 526,
+        "plan": 1337,
+        "streams": 581,
+        "records": 92,
+        "lights": 47,
+        "facegen": 15
+      }
+    },
+    "source_digest": 9095302068080396876,
+    "effects_added": 0,
+    "effects_removed": 0,
+    "absent_imports": 91,
+    "shader": {
+      "input_queued": 0,
+      "compiled_before_drain": 0,
+      "queued": 0,
+      "compiled": 0,
+      "failed": 0,
+      "sync": 0,
+      "backpressure": 0,
+      "waits": 0,
+      "syncQi": 0,
+      "replay": 0,
+      "enqueueNs": 0,
+      "drainNs": 0
+    },
+    "d3d_cache": {
+      "hits": 118,
+      "native": 0,
+      "total_us": 260497
+    },
+    "kid_reference": 1,
+    "files": {
+      "trace_sha256": "7b1cd834aa95e33bea81302be75641dfd5b9b7367876441a100c31184a1c371d",
+      "crdw": {
+        "init_to_first_s": 6.581484,
+        "postpost_to_first_s": 2.383104,
+        "first_to_last_s": 3.448917,
+        "calls_ms": 2701.7338,
+        "opens": 19271,
+        "advances": 278427
+      },
+      "imports": {
+        "SkyrimSE.exe": [
+          "CreateFileA",
+          "GetFileAttributesA",
+          "GetFileAttributesExA",
+          "FindFirstFileA",
+          "FindNextFileA",
+          "CreateFileW",
+          "fopen_s",
+          "_wfopen_s",
+          "fopen"
+        ],
+        "CRDW.dll": [
+          "CreateFileA",
+          "FindFirstFileA",
+          "FindNextFileA",
+          "CreateFileW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW"
+        ],
+        "LoadAccel.dll": [
+          "CreateFileA",
+          "FindFirstFileA",
+          "FindNextFileA",
+          "CreateFileW",
+          "GetFileAttributesW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW"
+        ],
+        "FasterCellLookup.dll": [
+          "CreateFileW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW"
+        ],
+        "CommunityShaders.dll": [
+          "FindFirstFileA",
+          "CreateFileW",
+          "GetFileAttributesW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW",
+          "fopen_s",
+          "_wfopen_s"
+        ],
+        "PGLite.dll": [
+          "CreateFileA",
+          "FindFirstFileA",
+          "FindNextFileA",
+          "CreateFileW",
+          "GetFileAttributesW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW"
+        ],
+        "Modex.dll": [
+          "CreateFileA",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW",
+          "fopen_s"
+        ],
+        "po3_KeywordItemDistributor.dll": [
+          "GetFileAttributesA",
+          "CreateFileW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW"
+        ],
+        "po3_PhotoMode.dll": [
+          "CreateFileA",
+          "CreateFileW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW"
+        ],
+        "skee64.dll": [
+          "CreateFileA",
+          "GetFileAttributesA",
+          "FindFirstFileA",
+          "FindNextFileA",
+          "CreateFileW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW"
+        ],
+        "EngineFixes.dll": [
+          "CreateFileW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW"
+        ],
+        "wheeler.dll": [
+          "CreateFileA",
+          "CreateFileW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW",
+          "fopen_s",
+          "fopen"
+        ]
+      },
+      "skipped": {},
+      "count": 1089354,
+      "windows": {
+        "early": {
+          "span_s": 2.848621,
+          "calls": 78782,
+          "ms": 672.0551,
+          "repeat": 13061,
+          "repeat_ms": 71.1392,
+          "changed": 0,
+          "clipped": 1,
+          "groups": [
+            {
+              "module": "CRDW.dll",
+              "api": "FindFirstFileA",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 2547,
+              "ms": 220.385,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CRDW.dll",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 39346,
+              "ms": 160.3098,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 1
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "bsa",
+              "status": "missing",
+              "calls": 26036,
+              "ms": 154.0813,
+              "repeat": 13026,
+              "repeat_ms": 70.8321,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "bsa",
+              "status": "ok",
+              "calls": 1985,
+              "ms": 84.4951,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "EngineFixes.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "ini",
+              "status": "missing",
+              "calls": 4153,
+              "ms": 26.0846,
+              "repeat": 2,
+              "repeat_ms": 0.0118,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "bsa",
+              "status": "ok",
+              "calls": 1985,
+              "ms": 21.0032,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "esl",
+              "status": "ok",
+              "calls": 65,
+              "ms": 2.832,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CRDW.dll",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "end",
+              "calls": 2545,
+              "ms": 0.7736,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 62,
+              "ms": 0.4835,
+              "repeat": 31,
+              "repeat_ms": 0.2076,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "esm",
+              "status": "ok",
+              "calls": 10,
+              "ms": 0.4714,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "EngineFixes.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "ini",
+              "status": "ok",
+              "calls": 23,
+              "ms": 0.3612,
+              "repeat": 1,
+              "repeat_ms": 0.0117,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 6,
+              "ms": 0.3087,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "fopen_s",
+              "suffix": "txt",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.1767,
+              "repeat": 1,
+              "repeat_ms": 0.076,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 8,
+              "ms": 0.1137,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "_wfopen_s",
+              "suffix": "ini",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.1099,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "EngineFixes.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 8,
+              "ms": 0.0654,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            }
+          ]
+        },
+        "before_device": {
+          "span_s": 3.0,
+          "calls": 253288,
+          "ms": 2320.7734,
+          "repeat": 9,
+          "repeat_ms": 0.0501,
+          "changed": 0,
+          "clipped": 1,
+          "groups": [
+            {
+              "module": "CRDW.dll",
+              "api": "FindFirstFileA",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 16634,
+              "ms": 1369.7652,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CRDW.dll",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 219811,
+              "ms": 939.7104,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 1
+            },
+            {
+              "module": "CRDW.dll",
+              "api": "FindFirstFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 90,
+              "ms": 5.7751,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CRDW.dll",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "end",
+              "calls": 16726,
+              "ms": 5.0147,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "txt",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.1932,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 16,
+              "ms": 0.1538,
+              "repeat": 8,
+              "repeat_ms": 0.044,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 6,
+              "ms": 0.1285,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "txt",
+              "status": "missing",
+              "calls": 2,
+              "ms": 0.0238,
+              "repeat": 1,
+              "repeat_ms": 0.0061,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "txt",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.0087,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            }
+          ]
+        },
+        "device_to_input": {
+          "span_s": 5.767,
+          "calls": 1079,
+          "ms": 13.1245,
+          "repeat": 85,
+          "repeat_ms": 2.3046,
+          "changed": 0,
+          "clipped": 0,
+          "groups": [
+            {
+              "module": "CommunityShaders.dll",
+              "api": "FindFirstFileExW",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 32,
+              "ms": 3.5807,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 154,
+              "ms": 3.5373,
+              "repeat": 75,
+              "repeat_ms": 1.8075,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 819,
+              "ms": 3.1361,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "fopen_s",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 20,
+              "ms": 1.7345,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "CreateFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 12,
+              "ms": 0.6896,
+              "repeat": 9,
+              "repeat_ms": 0.4893,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 2,
+              "ms": 0.1076,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "FindFirstFileExW",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.107,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "fopen_s",
+              "suffix": "ini",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.082,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.0617,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.0486,
+              "repeat": 1,
+              "repeat_ms": 0.0078,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "dds",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.0289,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "end",
+              "calls": 32,
+              "ms": 0.0105,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            }
+          ]
+        },
+        "input_sources": {
+          "span_s": 6.318,
+          "calls": 55385,
+          "ms": 2165.1677,
+          "repeat": 21736,
+          "repeat_ms": 1138.5738,
+          "changed": 0,
+          "clipped": 0,
+          "groups": [
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindFirstFileA",
+              "suffix": "esm",
+              "status": "missing",
+              "calls": 10684,
+              "ms": 655.6734,
+              "repeat": 10634,
+              "repeat_ms": 652.2263,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindFirstFileA",
+              "suffix": "esp",
+              "status": "missing",
+              "calls": 7256,
+              "ms": 423.2119,
+              "repeat": 5914,
+              "repeat_ms": 343.4866,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "esp",
+              "status": "ok",
+              "calls": 8226,
+              "ms": 346.4613,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "esp",
+              "status": "missing",
+              "calls": 8226,
+              "ms": 221.3017,
+              "repeat": 4113,
+              "repeat_ms": 92.3466,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 14786,
+              "ms": 220.4315,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "fopen_s",
+              "suffix": "esp",
+              "status": "ok",
+              "calls": 4113,
+              "ms": 174.4256,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindFirstFileA",
+              "suffix": "esl",
+              "status": "missing",
+              "calls": 897,
+              "ms": 54.6307,
+              "repeat": 746,
+              "repeat_ms": 45.2786,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindFirstFileA",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 2,
+              "ms": 34.0535,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "esl",
+              "status": "ok",
+              "calls": 254,
+              "ms": 10.3485,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "esl",
+              "status": "missing",
+              "calls": 254,
+              "ms": 6.9047,
+              "repeat": 127,
+              "repeat_ms": 2.9328,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "fopen_s",
+              "suffix": "esl",
+              "status": "ok",
+              "calls": 127,
+              "ms": 5.1099,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "esm",
+              "status": "ok",
+              "calls": 84,
+              "ms": 3.7016,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "esm",
+              "status": "missing",
+              "calls": 84,
+              "ms": 2.4584,
+              "repeat": 42,
+              "repeat_ms": 1.0153,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "fopen_s",
+              "suffix": "esm",
+              "status": "ok",
+              "calls": 42,
+              "ms": 1.8567,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "bsa",
+              "status": "missing",
+              "calls": 300,
+              "ms": 1.8474,
+              "repeat": 150,
+              "repeat_ms": 0.8337,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 19,
+              "ms": 0.9465,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "fopen_s",
+              "suffix": "txt",
+              "status": "ok",
+              "calls": 3,
+              "ms": 0.7896,
+              "repeat": 2,
+              "repeat_ms": 0.276,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 16,
+              "ms": 0.4181,
+              "repeat": 8,
+              "repeat_ms": 0.1779,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "fopen_s",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 8,
+              "ms": 0.3394,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindFirstFileA",
+              "suffix": "other",
+              "status": "other_error",
+              "calls": 1,
+              "ms": 0.1329,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "nif",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.1226,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "end",
+              "calls": 2,
+              "ms": 0.0018,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            }
+          ]
+        },
+        "sources_refs": {
+          "span_s": 10.199,
+          "calls": 17009,
+          "ms": 239.9458,
+          "repeat": 8098,
+          "repeat_ms": 75.1406,
+          "changed": 0,
+          "clipped": 0,
+          "groups": [
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 16092,
+              "ms": 183.1675,
+              "repeat": 8056,
+              "repeat_ms": 74.7042,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "pex",
+              "status": "ok",
+              "calls": 497,
+              "ms": 36.2137,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 291,
+              "ms": 18.4891,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "pex",
+              "status": "missing",
+              "calls": 84,
+              "ms": 1.3436,
+              "repeat": 42,
+              "repeat_ms": 0.4364,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 45,
+              "ms": 0.7319,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            }
+          ]
+        },
+        "refs_dispatch": {
+          "span_s": 5.188305,
+          "calls": 16297,
+          "ms": 420.998,
+          "repeat": 142,
+          "repeat_ms": 1.509,
+          "changed": 0,
+          "clipped": 0,
+          "groups": [
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "bsa",
+              "status": "missing",
+              "calls": 6563,
+              "ms": 216.1153,
+              "repeat": 4,
+              "repeat_ms": 0.122,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 7395,
+              "ms": 94.6742,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "bsa",
+              "status": "ok",
+              "calls": 1986,
+              "ms": 85.1572,
+              "repeat": 2,
+              "repeat_ms": 0.0667,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindFirstFileA",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 3,
+              "ms": 15.2383,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "pex",
+              "status": "ok",
+              "calls": 48,
+              "ms": 4.7431,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 264,
+              "ms": 3.464,
+              "repeat": 132,
+              "repeat_ms": 1.273,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 16,
+              "ms": 0.555,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 6,
+              "ms": 0.3415,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "pex",
+              "status": "missing",
+              "calls": 8,
+              "ms": 0.1995,
+              "repeat": 4,
+              "repeat_ms": 0.0473,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "txt",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.1765,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "fopen_s",
+              "suffix": "txt",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.1598,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "other",
+              "status": "other_error",
+              "calls": 1,
+              "ms": 0.1217,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesA",
+              "suffix": "txt",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.0364,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.0115,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "end",
+              "calls": 3,
+              "ms": 0.004,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            }
+          ]
+        },
+        "dispatch_menu": {
+          "span_s": 26.542966,
+          "calls": 191141,
+          "ms": 2042.3776,
+          "repeat": 89291,
+          "repeat_ms": 782.3572,
+          "changed": 0,
+          "clipped": 0,
+          "groups": [
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 104852,
+              "ms": 969.8234,
+              "repeat": 52890,
+              "repeat_ms": 472.8075,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "ini",
+              "status": "missing",
+              "calls": 50984,
+              "ms": 443.9132,
+              "repeat": 25492,
+              "repeat_ms": 214.989,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "nif",
+              "status": "missing",
+              "calls": 20008,
+              "ms": 185.6767,
+              "repeat": 10882,
+              "repeat_ms": 93.6309,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "fopen",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 1890,
+              "ms": 182.6361,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "FasterCellLookup.dll",
+              "api": "FindFirstFileExW",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 1259,
+              "ms": 101.6223,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "FasterCellLookup.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 4951,
+              "ms": 64.3066,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 597,
+              "ms": 29.4231,
+              "repeat": 16,
+              "repeat_ms": 0.609,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 1816,
+              "ms": 17.2213,
+              "repeat": 1,
+              "repeat_ms": 0.0082,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "Modex.dll",
+              "api": "fopen_s",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 158,
+              "ms": 10.6265,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "hkx",
+              "status": "ok",
+              "calls": 114,
+              "ms": 6.3303,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "PGLite.dll",
+              "api": "CreateFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 108,
+              "ms": 5.336,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "swf",
+              "status": "ok",
+              "calls": 62,
+              "ms": 4.6562,
+              "repeat": 1,
+              "repeat_ms": 0.0989,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 1897,
+              "ms": 3.958,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "FindFirstFileExW",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 2,
+              "ms": 3.7333,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "nif",
+              "status": "ok",
+              "calls": 18,
+              "ms": 1.816,
+              "repeat": 2,
+              "repeat_ms": 0.1584,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "Modex.dll",
+              "api": "FindFirstFileExW",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 7,
+              "ms": 1.738,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 129,
+              "ms": 1.5016,
+              "repeat": 4,
+              "repeat_ms": 0.0333,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "Modex.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 751,
+              "ms": 1.1754,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "PGLite.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 121,
+              "ms": 0.9564,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "PGLite.dll",
+              "api": "FindFirstFileExW",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 7,
+              "ms": 0.8628,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "ini",
+              "status": "ok",
+              "calls": 12,
+              "ms": 0.8033,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_PhotoMode.dll",
+              "api": "FindFirstFileExW",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 8,
+              "ms": 0.6355,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "dds",
+              "status": "ok",
+              "calls": 4,
+              "ms": 0.475,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "skee64.dll",
+              "api": "FindFirstFileA",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 3,
+              "ms": 0.3816,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_PhotoMode.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 38,
+              "ms": 0.3646,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "FasterCellLookup.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "end",
+              "calls": 1262,
+              "ms": 0.3259,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "FasterCellLookup.dll",
+              "api": "FindFirstFileExW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 3,
+              "ms": 0.2338,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "Modex.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 15,
+              "ms": 0.2102,
+              "repeat": 3,
+              "repeat_ms": 0.022,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "fopen_s",
+              "suffix": "ini",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.1585,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "pex",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.1558,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "xml",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.1343,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_PhotoMode.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 4,
+              "ms": 0.1322,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_PhotoMode.dll",
+              "api": "CreateFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.1311,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "_wfopen_s",
+              "suffix": "ini",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.1252,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_PhotoMode.dll",
+              "api": "CreateFileW",
+              "suffix": "txt",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.109,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "fopen_s",
+              "suffix": "ini",
+              "status": "missing",
+              "calls": 1,
+              "ms": 0.1067,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "skee64.dll",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 6,
+              "ms": 0.1027,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "PGLite.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 7,
+              "ms": 0.0775,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "EngineFixes.dll",
+              "api": "CreateFileW",
+              "suffix": "ini",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.0718,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "skee64.dll",
+              "api": "FindFirstFileA",
+              "suffix": "wildcard",
+              "status": "missing",
+              "calls": 1,
+              "ms": 0.0688,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "xml",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.0539,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_PhotoMode.dll",
+              "api": "CreateFileW",
+              "suffix": "ini",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.0484,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_PhotoMode.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "txt",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.0379,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "PGLite.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "dll",
+              "status": "missing",
+              "calls": 1,
+              "ms": 0.034,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_KeywordItemDistributor.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "dll",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.0313,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_PhotoMode.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "dll",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.0162,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "FasterCellLookup.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.0152,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_PhotoMode.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "end",
+              "calls": 8,
+              "ms": 0.0073,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "PGLite.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "end",
+              "calls": 7,
+              "ms": 0.0059,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "Modex.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "end",
+              "calls": 7,
+              "ms": 0.0053,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "end",
+              "calls": 2,
+              "ms": 0.0045,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "skee64.dll",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "end",
+              "calls": 3,
+              "ms": 0.001,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            }
+          ]
+        }
+      },
+      "mo2": {
+        "phases_s": {
+          "startup": 0.444779,
+          "game_plugin": 1.012,
+          "before_root": 5.902,
+          "root_build": 1.412,
+          "after_root": 5.717947
+        },
+        "growth": [
+          {
+            "tree": "inv_mod_organizer_instance_2",
+            "bytes": 262144,
+            "observed_s": 9.0092
+          },
+          {
+            "tree": "inv_mod_organizer_instance_3",
+            "bytes": 524288,
+            "observed_s": 9.0092
+          },
+          {
+            "tree": "mod_organizer_instance_2",
+            "bytes": 8388608,
+            "observed_s": 9.0297
+          },
+          {
+            "tree": "mod_organizer_instance_3",
+            "bytes": 16777216,
+            "observed_s": 9.2351
+          },
+          {
+            "tree": "mod_organizer_instance_4",
+            "bytes": 33554432,
+            "observed_s": 9.5633
+          },
+          {
+            "tree": "mod_organizer_instance_5",
+            "bytes": 67108864,
+            "observed_s": 10.1587
+          },
+          {
+            "tree": "inv_mod_organizer_instance_4",
+            "bytes": 1048576,
+            "observed_s": 10.713
+          },
+          {
+            "tree": "mod_organizer_instance_6",
+            "bytes": 134217728,
+            "observed_s": 11.677
+          },
+          {
+            "tree": "mod_organizer_instance_7",
+            "bytes": 268435456,
+            "observed_s": 13.7706
+          }
+        ]
+      },
+      "missing_sites": [
+        {
+          "stage": "dispatch",
+          "api": "GetFileAttributesExA",
+          "site": "0xd171d6",
+          "unique": 86580,
+          "max_count": 104,
+          "calls": 175844,
+          "ms": 1599.4133,
+          "repeat": 89264,
+          "repeat_ms": 781.4274,
+          "changed": 0,
+          "clipped": 0,
+          "within_ms": {
+            "1": 769.0311,
+            "10": 770.8363,
+            "100": 774.9729,
+            "1000": 778.3273
+          }
+        },
+        {
+          "stage": "input",
+          "api": "FindFirstFileA",
+          "site": "0x1c6db7",
+          "unique": 1543,
+          "max_count": 3809,
+          "calls": 18837,
+          "ms": 1133.516,
+          "repeat": 17294,
+          "repeat_ms": 1040.9915,
+          "changed": 0,
+          "clipped": 0,
+          "within_ms": {
+            "1": 713.7207,
+            "10": 835.8105,
+            "100": 963.8683,
+            "1000": 1040.5655
+          }
+        },
+        {
+          "stage": "engine",
+          "api": "GetFileAttributesExA",
+          "site": "0xd171d6",
+          "unique": 8214,
+          "max_count": 4,
+          "calls": 16448,
+          "ms": 188.1746,
+          "repeat": 8234,
+          "repeat_ms": 76.4609,
+          "changed": 0,
+          "clipped": 0,
+          "within_ms": {
+            "1": 76.3366,
+            "10": 76.3366,
+            "100": 76.3366,
+            "1000": 76.357
+          }
+        },
+        {
+          "stage": "input",
+          "api": "GetFileAttributesExA",
+          "site": "0xd171d6",
+          "unique": 150,
+          "max_count": 2,
+          "calls": 300,
+          "ms": 1.8474,
+          "repeat": 150,
+          "repeat_ms": 0.8337,
+          "changed": 0,
+          "clipped": 0,
+          "within_ms": {
+            "1": 0.8337,
+            "10": 0.8337,
+            "100": 0.8337,
+            "1000": 0.8337
+          }
+        }
+      ],
+      "listener_calls": {
+        "skee64.dll": {
+          "calls": 85946,
+          "ms": 747.1325
+        },
+        "wheeler.dll": {
+          "calls": 3791,
+          "ms": 190.2514
+        },
+        "InventoryInjector.dll": {
+          "calls": 16971,
+          "ms": 173.3017
+        },
+        "CraftingCategories.dll": {
+          "calls": 17109,
+          "ms": 168.9954
+        },
+        "DynamicArmorVariants.dll": {
+          "calls": 17079,
+          "ms": 168.6537
+        },
+        "FasterCellLookup.dll": {
+          "calls": 7474,
+          "ms": 164.1575
+        },
+        "MapMarkerFramework.dll": {
+          "calls": 17116,
+          "ms": 154.44
+        },
+        "PGLite.dll": {
+          "calls": 13783,
+          "ms": 132.8521
+        },
+        "RaceSwapper.dll": {
+          "calls": 6500,
+          "ms": 60.3899
+        },
+        "OpenAnimationReplacer.dll": {
+          "calls": 1496,
+          "ms": 23.8676
+        },
+        "po3_FloatingSubtitles.dll": {
+          "calls": 921,
+          "ms": 18.9867
+        },
+        "CommunityShaders.dll": {
+          "calls": 1816,
+          "ms": 17.2213
+        },
+        "Modex.dll": {
+          "calls": 934,
+          "ms": 13.5184
+        }
+      }
+    },
+    "listeners_ms": {
+      "CommunityShaders.dll": 684.004,
+      "DynamicArmorVariants.dll": 368.261,
+      "FasterCellLookup.dll": 950.539,
+      "InventoryInjector.dll": 248.458,
+      "Modex.dll": 2211.209,
+      "OpenAnimationReplacer.dll": 3425.519,
+      "PGLite.dll": 3500.115,
+      "po3_FloatingSubtitles.dll": 654.453,
+      "po3_KeywordItemDistributor.dll": 4777.418,
+      "po3_PhotoMode.dll": 1788.383,
+      "po3_SpellPerkItemDistributor.dll": 293.236,
+      "RaceSwapper.dll": 224.137,
+      "SexLabUtil.dll": 1072.701,
+      "skee64.dll": 1112.758,
+      "SkyPatcher.dll": 1048.184,
+      "SoundRecordDistributor.dll": 289.419,
+      "wheeler.dll": 1461.485
+    }
+  },
+  "suiteIO3": {
+    "menu": 81.12,
+    "load": 24.193,
+    "cpu": 29,
+    "game_menu": 66.929,
+    "dll_sha256": "D73BAECEED2D5E06CA37DDD5CAF67580AF0AF084C7B6FC01B9BB8183E751FA7F",
+    "ini_sha256": "82207B658340817802F0CC28F82B0B2C816FA6E9E2EB24AC04945101FB933D63",
+    "effects": 377,
+    "kid_rows": 5786,
+    "kid_removed": 1,
+    "kid_added": 1,
+    "oar_counts": {
+      "projects": 17,
+      "duplicates": 9,
+      "flags": 1434,
+      "warnings": 102,
+      "errors": 2
+    },
+    "world_diff": [],
+    "oar_diffs": {},
+    "phases": {
+      "mo_to_game": 14.191,
+      "game_to_input": 16.349471,
+      "input_to_data": 24.258,
+      "data_to_ready": 26.321529
+    },
+    "spans": {
+      "game_device": 10.801471,
+      "device_proxy": 4.55,
+      "proxy_init3d": 0.761,
+      "init3d_input": 0.237,
+      "input_sources": 6.419,
+      "sources_refs": 10.457,
+      "refs_data": 7.382,
+      "shader_markers": 0.876,
+      "dispatch": 26.766784
+    },
+    "loader_s": {
+      "input_sources": 6.419,
+      "sources_refs": 10.457,
+      "large_refs": 2.5,
+      "refs_dispatch": 2.845415,
+      "dispatch_fcl": 2.036585
+    },
+    "extra": {
+      "modex_ms": 2181,
+      "modex_counts": [
+        9809,
+        1926,
+        134529
+      ],
+      "pg_hold_ms": 605,
+      "pg_ms": {
+        "total": 2865,
+        "offline": 288,
+        "uses": 520,
+        "plan": 1328,
+        "streams": 572,
+        "records": 93,
+        "lights": 46,
+        "facegen": 15
+      }
+    },
+    "source_digest": 9095302068080396876,
+    "effects_added": 0,
+    "effects_removed": 0,
+    "absent_imports": 91,
+    "shader": {
+      "input_queued": 0,
+      "compiled_before_drain": 0,
+      "queued": 0,
+      "compiled": 0,
+      "failed": 0,
+      "sync": 0,
+      "backpressure": 0,
+      "waits": 0,
+      "syncQi": 0,
+      "replay": 0,
+      "enqueueNs": 0,
+      "drainNs": 0
+    },
+    "d3d_cache": {
+      "hits": 118,
+      "native": 0,
+      "total_us": 228361
+    },
+    "kid_reference": 2,
+    "files": {
+      "trace_sha256": "a504b74ed17617664850febed5bef317f2635a4e5a229239c8e6f04f37838bdc",
+      "crdw": {
+        "init_to_first_s": 6.571524,
+        "postpost_to_first_s": 2.397457,
+        "first_to_last_s": 3.36464,
+        "calls_ms": 2634.066,
+        "opens": 19271,
+        "advances": 278427
+      },
+      "imports": {
+        "SkyrimSE.exe": [
+          "CreateFileA",
+          "GetFileAttributesA",
+          "GetFileAttributesExA",
+          "FindFirstFileA",
+          "FindNextFileA",
+          "CreateFileW",
+          "fopen_s",
+          "_wfopen_s",
+          "fopen"
+        ],
+        "CRDW.dll": [
+          "CreateFileA",
+          "FindFirstFileA",
+          "FindNextFileA",
+          "CreateFileW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW"
+        ],
+        "LoadAccel.dll": [
+          "CreateFileA",
+          "FindFirstFileA",
+          "FindNextFileA",
+          "CreateFileW",
+          "GetFileAttributesW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW"
+        ],
+        "FasterCellLookup.dll": [
+          "CreateFileW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW"
+        ],
+        "CommunityShaders.dll": [
+          "FindFirstFileA",
+          "CreateFileW",
+          "GetFileAttributesW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW",
+          "fopen_s",
+          "_wfopen_s"
+        ],
+        "PGLite.dll": [
+          "CreateFileA",
+          "FindFirstFileA",
+          "FindNextFileA",
+          "CreateFileW",
+          "GetFileAttributesW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW"
+        ],
+        "Modex.dll": [
+          "CreateFileA",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW",
+          "fopen_s"
+        ],
+        "po3_KeywordItemDistributor.dll": [
+          "GetFileAttributesA",
+          "CreateFileW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW"
+        ],
+        "po3_PhotoMode.dll": [
+          "CreateFileA",
+          "CreateFileW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW"
+        ],
+        "skee64.dll": [
+          "CreateFileA",
+          "GetFileAttributesA",
+          "FindFirstFileA",
+          "FindNextFileA",
+          "CreateFileW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW"
+        ],
+        "EngineFixes.dll": [
+          "CreateFileW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW"
+        ],
+        "wheeler.dll": [
+          "CreateFileA",
+          "CreateFileW",
+          "GetFileAttributesExW",
+          "FindFirstFileW",
+          "FindFirstFileExW",
+          "FindNextFileW",
+          "fopen_s",
+          "fopen"
+        ]
+      },
+      "skipped": {},
+      "count": 1089363,
+      "windows": {
+        "early": {
+          "span_s": 2.778933,
+          "calls": 71180,
+          "ms": 607.892,
+          "repeat": 13061,
+          "repeat_ms": 73.8852,
+          "changed": 0,
+          "clipped": 0,
+          "groups": [
+            {
+              "module": "CRDW.dll",
+              "api": "FindFirstFileA",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 2001,
+              "ms": 177.0007,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "bsa",
+              "status": "missing",
+              "calls": 26036,
+              "ms": 160.4271,
+              "repeat": 13026,
+              "repeat_ms": 73.6327,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CRDW.dll",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 32838,
+              "ms": 133.5715,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "bsa",
+              "status": "ok",
+              "calls": 1985,
+              "ms": 85.0258,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "EngineFixes.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "ini",
+              "status": "missing",
+              "calls": 4153,
+              "ms": 25.04,
+              "repeat": 2,
+              "repeat_ms": 0.0117,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "bsa",
+              "status": "ok",
+              "calls": 1985,
+              "ms": 21.3613,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "esl",
+              "status": "ok",
+              "calls": 65,
+              "ms": 2.9055,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CRDW.dll",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "end",
+              "calls": 1997,
+              "ms": 0.5882,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "esm",
+              "status": "ok",
+              "calls": 10,
+              "ms": 0.5389,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 62,
+              "ms": 0.3875,
+              "repeat": 31,
+              "repeat_ms": 0.1686,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "EngineFixes.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "ini",
+              "status": "ok",
+              "calls": 23,
+              "ms": 0.3476,
+              "repeat": 1,
+              "repeat_ms": 0.011,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 6,
+              "ms": 0.2784,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "fopen_s",
+              "suffix": "txt",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.1353,
+              "repeat": 1,
+              "repeat_ms": 0.0612,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "_wfopen_s",
+              "suffix": "ini",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.1104,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 8,
+              "ms": 0.1072,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "EngineFixes.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 8,
+              "ms": 0.0666,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            }
+          ]
+        },
+        "before_device": {
+          "span_s": 3.0,
+          "calls": 260889,
+          "ms": 2323.3725,
+          "repeat": 9,
+          "repeat_ms": 0.0505,
+          "changed": 0,
+          "clipped": 0,
+          "groups": [
+            {
+              "module": "CRDW.dll",
+              "api": "FindFirstFileA",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 17180,
+              "ms": 1372.8154,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CRDW.dll",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 226318,
+              "ms": 939.4927,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CRDW.dll",
+              "api": "FindFirstFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 90,
+              "ms": 5.6451,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CRDW.dll",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "end",
+              "calls": 17274,
+              "ms": 4.9524,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "txt",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.1708,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 16,
+              "ms": 0.1489,
+              "repeat": 8,
+              "repeat_ms": 0.0448,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 6,
+              "ms": 0.1196,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "txt",
+              "status": "missing",
+              "calls": 2,
+              "ms": 0.0198,
+              "repeat": 1,
+              "repeat_ms": 0.0057,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "txt",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.0078,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            }
+          ]
+        },
+        "device_to_input": {
+          "span_s": 5.548,
+          "calls": 1079,
+          "ms": 14.4842,
+          "repeat": 85,
+          "repeat_ms": 2.1135,
+          "changed": 0,
+          "clipped": 0,
+          "groups": [
+            {
+              "module": "CommunityShaders.dll",
+              "api": "FindFirstFileExW",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 32,
+              "ms": 4.3623,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 819,
+              "ms": 4.0675,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 154,
+              "ms": 3.4288,
+              "repeat": 75,
+              "repeat_ms": 1.6145,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "fopen_s",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 20,
+              "ms": 1.4649,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "CreateFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 12,
+              "ms": 0.6937,
+              "repeat": 9,
+              "repeat_ms": 0.4907,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "FindFirstFileExW",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.1227,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "fopen_s",
+              "suffix": "ini",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.0899,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 2,
+              "ms": 0.0892,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.0646,
+              "repeat": 1,
+              "repeat_ms": 0.0083,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.0512,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "dds",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.0352,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "end",
+              "calls": 32,
+              "ms": 0.0142,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            }
+          ]
+        },
+        "input_sources": {
+          "span_s": 6.419,
+          "calls": 55385,
+          "ms": 2123.6075,
+          "repeat": 21736,
+          "repeat_ms": 1134.2395,
+          "changed": 0,
+          "clipped": 0,
+          "groups": [
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindFirstFileA",
+              "suffix": "esm",
+              "status": "missing",
+              "calls": 10684,
+              "ms": 651.2554,
+              "repeat": 10634,
+              "repeat_ms": 648.1825,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindFirstFileA",
+              "suffix": "esp",
+              "status": "missing",
+              "calls": 7256,
+              "ms": 427.3474,
+              "repeat": 5914,
+              "repeat_ms": 347.3992,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "esp",
+              "status": "ok",
+              "calls": 8226,
+              "ms": 334.2871,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 14786,
+              "ms": 212.597,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "esp",
+              "status": "missing",
+              "calls": 8226,
+              "ms": 209.2803,
+              "repeat": 4113,
+              "repeat_ms": 88.401,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "fopen_s",
+              "suffix": "esp",
+              "status": "ok",
+              "calls": 4113,
+              "ms": 167.2907,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindFirstFileA",
+              "suffix": "esl",
+              "status": "missing",
+              "calls": 897,
+              "ms": 54.4761,
+              "repeat": 746,
+              "repeat_ms": 45.435,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindFirstFileA",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 2,
+              "ms": 35.0435,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "esl",
+              "status": "ok",
+              "calls": 254,
+              "ms": 9.7049,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "esl",
+              "status": "missing",
+              "calls": 254,
+              "ms": 6.1604,
+              "repeat": 127,
+              "repeat_ms": 2.6837,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "fopen_s",
+              "suffix": "esl",
+              "status": "ok",
+              "calls": 127,
+              "ms": 4.7709,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "esm",
+              "status": "ok",
+              "calls": 84,
+              "ms": 3.3053,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "esm",
+              "status": "missing",
+              "calls": 84,
+              "ms": 2.105,
+              "repeat": 42,
+              "repeat_ms": 0.8785,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "bsa",
+              "status": "missing",
+              "calls": 300,
+              "ms": 1.7955,
+              "repeat": 150,
+              "repeat_ms": 0.8031,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "fopen_s",
+              "suffix": "esm",
+              "status": "ok",
+              "calls": 42,
+              "ms": 1.6319,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 19,
+              "ms": 1.0174,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "fopen_s",
+              "suffix": "txt",
+              "status": "ok",
+              "calls": 3,
+              "ms": 0.5117,
+              "repeat": 2,
+              "repeat_ms": 0.2819,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 16,
+              "ms": 0.4233,
+              "repeat": 8,
+              "repeat_ms": 0.1746,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "fopen_s",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 8,
+              "ms": 0.3423,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindFirstFileA",
+              "suffix": "other",
+              "status": "other_error",
+              "calls": 1,
+              "ms": 0.1371,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "nif",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.1225,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "end",
+              "calls": 2,
+              "ms": 0.0018,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            }
+          ]
+        },
+        "sources_refs": {
+          "span_s": 10.457,
+          "calls": 17009,
+          "ms": 240.6413,
+          "repeat": 8098,
+          "repeat_ms": 74.9688,
+          "changed": 0,
+          "clipped": 0,
+          "groups": [
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 16092,
+              "ms": 183.105,
+              "repeat": 8056,
+              "repeat_ms": 74.5053,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "pex",
+              "status": "ok",
+              "calls": 497,
+              "ms": 36.6712,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 291,
+              "ms": 18.7197,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "pex",
+              "status": "missing",
+              "calls": 84,
+              "ms": 1.4194,
+              "repeat": 42,
+              "repeat_ms": 0.4635,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 45,
+              "ms": 0.726,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            }
+          ]
+        },
+        "refs_dispatch": {
+          "span_s": 5.345415,
+          "calls": 16297,
+          "ms": 442.7003,
+          "repeat": 142,
+          "repeat_ms": 1.4928,
+          "changed": 0,
+          "clipped": 0,
+          "groups": [
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "bsa",
+              "status": "missing",
+              "calls": 6563,
+              "ms": 225.2272,
+              "repeat": 4,
+              "repeat_ms": 0.1224,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 7395,
+              "ms": 99.6106,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "bsa",
+              "status": "ok",
+              "calls": 1986,
+              "ms": 92.3148,
+              "repeat": 2,
+              "repeat_ms": 0.074,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindFirstFileA",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 3,
+              "ms": 15.0724,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "pex",
+              "status": "ok",
+              "calls": 48,
+              "ms": 5.2594,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 264,
+              "ms": 3.4463,
+              "repeat": 132,
+              "repeat_ms": 1.2495,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 16,
+              "ms": 0.5857,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 6,
+              "ms": 0.3863,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "pex",
+              "status": "missing",
+              "calls": 8,
+              "ms": 0.2191,
+              "repeat": 4,
+              "repeat_ms": 0.0469,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "txt",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.1948,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "fopen_s",
+              "suffix": "txt",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.1893,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "other",
+              "status": "other_error",
+              "calls": 1,
+              "ms": 0.1221,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesA",
+              "suffix": "txt",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.0559,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.0124,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "end",
+              "calls": 3,
+              "ms": 0.004,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            }
+          ]
+        },
+        "dispatch_menu": {
+          "span_s": 26.870281,
+          "calls": 191141,
+          "ms": 2082.8467,
+          "repeat": 89291,
+          "repeat_ms": 790.469,
+          "changed": 0,
+          "clipped": 0,
+          "groups": [
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 104852,
+              "ms": 982.5017,
+              "repeat": 52890,
+              "repeat_ms": 478.6992,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "ini",
+              "status": "missing",
+              "calls": 50984,
+              "ms": 449.973,
+              "repeat": 25492,
+              "repeat_ms": 217.9647,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "fopen",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 1890,
+              "ms": 190.171,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "nif",
+              "status": "missing",
+              "calls": 20008,
+              "ms": 183.5259,
+              "repeat": 10882,
+              "repeat_ms": 92.8218,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "FasterCellLookup.dll",
+              "api": "FindFirstFileExW",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 1259,
+              "ms": 109.8701,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "FasterCellLookup.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 4951,
+              "ms": 66.8688,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 597,
+              "ms": 31.5414,
+              "repeat": 16,
+              "repeat_ms": 0.6228,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "other",
+              "status": "missing",
+              "calls": 1816,
+              "ms": 19.9097,
+              "repeat": 1,
+              "repeat_ms": 0.0083,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "Modex.dll",
+              "api": "fopen_s",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 158,
+              "ms": 10.0482,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "hkx",
+              "status": "ok",
+              "calls": 114,
+              "ms": 6.5093,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "PGLite.dll",
+              "api": "CreateFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 108,
+              "ms": 5.4026,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "swf",
+              "status": "ok",
+              "calls": 62,
+              "ms": 4.6236,
+              "repeat": 1,
+              "repeat_ms": 0.1026,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 1897,
+              "ms": 4.166,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "FindFirstFileExW",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 2,
+              "ms": 3.9766,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "nif",
+              "status": "ok",
+              "calls": 18,
+              "ms": 2.0151,
+              "repeat": 2,
+              "repeat_ms": 0.1941,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "Modex.dll",
+              "api": "FindFirstFileExW",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 7,
+              "ms": 1.8323,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 129,
+              "ms": 1.5212,
+              "repeat": 4,
+              "repeat_ms": 0.0332,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "Modex.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 751,
+              "ms": 1.1939,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "PGLite.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 121,
+              "ms": 0.988,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "PGLite.dll",
+              "api": "FindFirstFileExW",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 7,
+              "ms": 0.8315,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "ini",
+              "status": "ok",
+              "calls": 12,
+              "ms": 0.7999,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_PhotoMode.dll",
+              "api": "FindFirstFileExW",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 8,
+              "ms": 0.6513,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "dds",
+              "status": "ok",
+              "calls": 4,
+              "ms": 0.4703,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "skee64.dll",
+              "api": "FindFirstFileA",
+              "suffix": "wildcard",
+              "status": "ok",
+              "calls": 3,
+              "ms": 0.3985,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_PhotoMode.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 38,
+              "ms": 0.3874,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "FasterCellLookup.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "end",
+              "calls": 1262,
+              "ms": 0.341,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "FasterCellLookup.dll",
+              "api": "FindFirstFileExW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 3,
+              "ms": 0.3232,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "Modex.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 15,
+              "ms": 0.2202,
+              "repeat": 3,
+              "repeat_ms": 0.0223,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "CommunityShaders.dll",
+              "api": "_wfopen_s",
+              "suffix": "ini",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.2163,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "fopen_s",
+              "suffix": "ini",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.1731,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "pex",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.1686,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "CreateFileA",
+              "suffix": "xml",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.1458,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_PhotoMode.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 4,
+              "ms": 0.1391,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_PhotoMode.dll",
+              "api": "CreateFileW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.1295,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "skee64.dll",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 6,
+              "ms": 0.1075,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "EngineFixes.dll",
+              "api": "CreateFileW",
+              "suffix": "ini",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.1063,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_PhotoMode.dll",
+              "api": "CreateFileW",
+              "suffix": "txt",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.1022,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "fopen_s",
+              "suffix": "ini",
+              "status": "missing",
+              "calls": 1,
+              "ms": 0.0914,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "skee64.dll",
+              "api": "FindFirstFileA",
+              "suffix": "wildcard",
+              "status": "missing",
+              "calls": 1,
+              "ms": 0.0746,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "PGLite.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 7,
+              "ms": 0.0728,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "SkyrimSE.exe",
+              "api": "GetFileAttributesExA",
+              "suffix": "xml",
+              "status": "ok",
+              "calls": 2,
+              "ms": 0.0533,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_PhotoMode.dll",
+              "api": "CreateFileW",
+              "suffix": "ini",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.0468,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_PhotoMode.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "txt",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.0366,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "PGLite.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "dll",
+              "status": "missing",
+              "calls": 1,
+              "ms": 0.0337,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_KeywordItemDistributor.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "dll",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.0315,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "FasterCellLookup.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "other",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.0158,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_PhotoMode.dll",
+              "api": "GetFileAttributesExW",
+              "suffix": "dll",
+              "status": "ok",
+              "calls": 1,
+              "ms": 0.0157,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "po3_PhotoMode.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "end",
+              "calls": 8,
+              "ms": 0.0072,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "PGLite.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "end",
+              "calls": 7,
+              "ms": 0.0063,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "wheeler.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "end",
+              "calls": 2,
+              "ms": 0.005,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "Modex.dll",
+              "api": "FindNextFileW",
+              "suffix": "other",
+              "status": "end",
+              "calls": 7,
+              "ms": 0.0049,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            },
+            {
+              "module": "skee64.dll",
+              "api": "FindNextFileA",
+              "suffix": "other",
+              "status": "end",
+              "calls": 3,
+              "ms": 0.001,
+              "repeat": 0,
+              "repeat_ms": 0.0,
+              "changed": 0,
+              "clipped": 0
+            }
+          ]
+        }
+      },
+      "mo2": {
+        "phases_s": {
+          "startup": 0.446474,
+          "game_plugin": 0.999,
+          "before_root": 5.864,
+          "root_build": 1.4,
+          "after_root": 5.481529
+        },
+        "growth": [
+          {
+            "tree": "inv_mod_organizer_instance_2",
+            "bytes": 262144,
+            "observed_s": 8.8026
+          },
+          {
+            "tree": "inv_mod_organizer_instance_3",
+            "bytes": 524288,
+            "observed_s": 8.8436
+          },
+          {
+            "tree": "mod_organizer_instance_2",
+            "bytes": 8388608,
+            "observed_s": 8.9462
+          },
+          {
+            "tree": "mod_organizer_instance_3",
+            "bytes": 16777216,
+            "observed_s": 9.1512
+          },
+          {
+            "tree": "mod_organizer_instance_4",
+            "bytes": 33554432,
+            "observed_s": 9.459
+          },
+          {
+            "tree": "mod_organizer_instance_5",
+            "bytes": 67108864,
+            "observed_s": 10.0539
+          },
+          {
+            "tree": "inv_mod_organizer_instance_4",
+            "bytes": 1048576,
+            "observed_s": 10.5872
+          },
+          {
+            "tree": "mod_organizer_instance_6",
+            "bytes": 134217728,
+            "observed_s": 11.4695
+          },
+          {
+            "tree": "mod_organizer_instance_7",
+            "bytes": 268435456,
+            "observed_s": 13.4614
+          }
+        ]
+      },
+      "missing_sites": [
+        {
+          "stage": "dispatch",
+          "api": "GetFileAttributesExA",
+          "site": "0xd171d6",
+          "unique": 86580,
+          "max_count": 104,
+          "calls": 175844,
+          "ms": 1616.0006,
+          "repeat": 89264,
+          "repeat_ms": 789.4857,
+          "changed": 0,
+          "clipped": 0,
+          "within_ms": {
+            "1": 776.7528,
+            "10": 778.5578,
+            "100": 782.7485,
+            "1000": 786.1141
+          }
+        },
+        {
+          "stage": "input",
+          "api": "FindFirstFileA",
+          "site": "0x1c6db7",
+          "unique": 1543,
+          "max_count": 3809,
+          "calls": 18837,
+          "ms": 1133.0789,
+          "repeat": 17294,
+          "repeat_ms": 1041.0167,
+          "changed": 0,
+          "clipped": 0,
+          "within_ms": {
+            "1": 712.4169,
+            "10": 833.1799,
+            "100": 962.6786,
+            "1000": 1040.5285
+          }
+        },
+        {
+          "stage": "engine",
+          "api": "GetFileAttributesExA",
+          "site": "0xd171d6",
+          "unique": 8214,
+          "max_count": 4,
+          "calls": 16448,
+          "ms": 188.1898,
+          "repeat": 8234,
+          "repeat_ms": 76.2652,
+          "changed": 0,
+          "clipped": 0,
+          "within_ms": {
+            "1": 76.1383,
+            "10": 76.1383,
+            "100": 76.1383,
+            "1000": 76.1603
+          }
+        },
+        {
+          "stage": "input",
+          "api": "GetFileAttributesExA",
+          "site": "0xd171d6",
+          "unique": 150,
+          "max_count": 2,
+          "calls": 300,
+          "ms": 1.7955,
+          "repeat": 150,
+          "repeat_ms": 0.8031,
+          "changed": 0,
+          "clipped": 0,
+          "within_ms": {
+            "1": 0.8031,
+            "10": 0.8031,
+            "100": 0.8031,
+            "1000": 0.8031
+          }
+        }
+      ],
+      "listener_calls": {
+        "skee64.dll": {
+          "calls": 85938,
+          "ms": 758.5878
+        },
+        "wheeler.dll": {
+          "calls": 3789,
+          "ms": 198.0056
+        },
+        "FasterCellLookup.dll": {
+          "calls": 7476,
+          "ms": 177.4189
+        },
+        "CraftingCategories.dll": {
+          "calls": 17110,
+          "ms": 174.083
+        },
+        "InventoryInjector.dll": {
+          "calls": 16982,
+          "ms": 173.6607
+        },
+        "DynamicArmorVariants.dll": {
+          "calls": 17049,
+          "ms": 171.1911
+        },
+        "MapMarkerFramework.dll": {
+          "calls": 17118,
+          "ms": 155.2656
+        },
+        "PGLite.dll": {
+          "calls": 13775,
+          "ms": 130.3238
+        },
+        "RaceSwapper.dll": {
+          "calls": 6500,
+          "ms": 60.6785
+        },
+        "OpenAnimationReplacer.dll": {
+          "calls": 1496,
+          "ms": 24.2127
+        },
+        "CommunityShaders.dll": {
+          "calls": 1816,
+          "ms": 19.9097
+        },
+        "po3_FloatingSubtitles.dll": {
+          "calls": 928,
+          "ms": 19.6828
+        },
+        "Modex.dll": {
+          "calls": 931,
+          "ms": 13.025
+        }
+      }
+    },
+    "listeners_ms": {
+      "CommunityShaders.dll": 736.138,
+      "DynamicArmorVariants.dll": 380.455,
+      "FasterCellLookup.dll": 963.422,
+      "InventoryInjector.dll": 250.236,
+      "Modex.dll": 2217.887,
+      "OpenAnimationReplacer.dll": 3489.758,
+      "PGLite.dll": 3471.798,
+      "po3_FloatingSubtitles.dll": 703.022,
+      "po3_KeywordItemDistributor.dll": 4766.764,
+      "po3_PhotoMode.dll": 1795.282,
+      "po3_SpellPerkItemDistributor.dll": 291.589,
+      "RaceSwapper.dll": 227.396,
+      "SexLabUtil.dll": 1069.726,
+      "skee64.dll": 1232.69,
+      "SkyPatcher.dll": 1060.134,
+      "SoundRecordDistributor.dll": 286.983,
+      "wheeler.dll": 1457.295
+    }
+  }
+}
