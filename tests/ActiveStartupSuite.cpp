@@ -65,6 +65,12 @@ namespace {
 
     void configTests() {
         checkDefaults(parseConfig("").config);
+#ifdef STARTUP_BETA1
+        const auto beta = parseConfig("[OarProjects]\nReuseFileAttributes=0\nAuditFileAttributes=1");
+        CHECK(!beta.config.reuseFileAttributes && beta.config.auditFileAttributes);
+        CHECK(parseConfig("[General]\nReuseFileAttributes=0").config.reuseFileAttributes);
+        CHECK(!parseConfig("[OarProjects]\nAuditFileAttributes=bad").config.auditFileAttributes);
+#endif
         const fs::path source{__FILE__};
         auto ini = source.parent_path().parent_path() / L"startup/suite/ActiveStartupSuite.ini";
         // MSVC without /FC can emit a relative __FILE__. A standalone rerun

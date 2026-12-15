@@ -6,6 +6,9 @@
 #include <intrin.h>
 
 namespace startup::suite::OarProjects {
+#ifdef STARTUP_BETA1
+    void withAttributes(std::uintptr_t image, void(*load)(void*), void* self);
+#endif
     namespace {
         using Address=std::uintptr_t;
         using Index=std::uint16_t;
@@ -72,6 +75,9 @@ namespace startup::suite::OarProjects {
             const auto saved=initial;
             initial=caller==0x151cc4 && enabled.load();
             struct Reset { bool value; ~Reset(){ initial=value; } } reset{saved};
+#ifdef STARTUP_BETA1
+            if (initial && settings().reuseFileAttributes) return withAttributes(image, load, self);
+#endif
             load(self);
         }
         // The final pass is distinct from the per-submod refresh. Always run

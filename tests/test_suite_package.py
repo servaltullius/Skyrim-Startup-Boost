@@ -155,6 +155,32 @@ class Fixture(unittest.TestCase):
         return self.built_files(payload, repo_ini), payload, repo_ini
 
 
+class BetaPackage(Fixture):
+    def test_separate_beta_manifest_and_docs(self):
+        payload, ini = self.stage(ini=suite.BETA_INI.read_bytes())
+        candidate = suite.Payload(payload.dll, payload.ini, suite.BETA_VERSION)
+        target, receipt = self.build(candidate, ini)
+        self.assertEqual(receipt['version'], suite.BETA_VERSION)
+        self.assertIn(suite.BETA_VERSION, target.name)
+        self.assertEqual(suite.verify_file(target, candidate, ini)['sha256'], receipt['sha256'])
+        with self.assertRaises(suite.PackageError):
+            suite.verify_file(target, payload, ini)
+        files = suite.read_archive(target.read_bytes())
+        self.assertIn(b'ReuseFileAttributes=1', files[suite.INI_ENTRY])
+        self.assertIn(b'AuditFileAttributes=0', files[suite.INI_ENTRY])
+        self.assertIn(b'[OarProjects]', files[suite.README_ENTRY])
+        self.assertIn(suite.BETA_VERSION.encode(), files[suite.NOTICES_ENTRY])
+        self.assertEqual(suite.digest(files[suite.INI_ENTRY]), suite.BETA.ini.sha256)
+
+    def test_beta_rejects_build_paths(self):
+        for encoding in ('utf-8', 'utf-16-le'):
+            self.assertFalse(suite.has_build_path('https://example.org/project\0'.encode(encoding)))
+            dll = make_pe(extra='C:\\private\\폴더\\plugin.pdb\0'.encode(encoding))
+            payload, ini = self.stage(dll=dll, ini=suite.BETA_INI.read_bytes())
+            with self.assertRaisesRegex(suite.PackageError, 'absolute build path'):
+                self.build(suite.Payload(payload.dll, payload.ini, suite.BETA_VERSION), ini)
+
+
 class Determinism(Fixture):
     def test_two_builds_are_byte_identical(self):
         payload, repo_ini = self.stage()

@@ -1,6 +1,14 @@
 # Skyrim 시작 시간 개선 실험
 
-## 현재 개발판 — ActiveStartupSuite 1.1.0
+## 넥서스 1차 베타 후보 · ActiveStartupSuite 1.2.0 Beta 1
+
+기존 12개 모듈과 OAR 초기 탐색·기본 프로젝트 가속을 DLL 하나로 통합했다. Steam 1.6.1170과 SKSE 2.2.8용이며 OAR는 선택 사항이다. 검증한 OAR 3.0.2.0에서만 관련 기능을 적용한다. 모드 관리자용 로컬 ZIP은 `SkyrimStartup/dist/ActiveStartupSuite-AE1170-v1.2.0-beta.1-83110D20AA.zip`이다. 공개 업로드는 하지 않았다.
+
+같은 DLL에서 파일 조회 재사용만 켜고 끈 결과, OAR 파싱은 평균 3.718초에서 2.568초로 줄었다. 메뉴 준비는 평균 87.651초와 87.474초로 두 쌍의 방향이 달랐다. 첫 로드는 평균 23.559초와 23.497초였다. 다른 환경에서의 개선은 확인하지 않았다.
+
+[설치와 복구](startup/suite/docs/Beta1.md) · [실게임 비교와 한계](verification/suiteBeta1/RESULTS.md) · [ZIP 명세](verification/suiteBeta1/package.json)
+
+## 이전 개발판 — ActiveStartupSuite 1.1.0
 
 Skyrim Steam 1.6.1170과 SKSE 2.2.8용 단일 DLL에 12개 모듈을 통합했다. 검증한 원본 KID와 CNO에서 키워드 분배와 초기 대기를 줄인다. 외부 모드 DLL과 MO2의 USVFS는 교체하지 않는다.
 

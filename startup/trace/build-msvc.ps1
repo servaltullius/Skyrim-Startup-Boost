@@ -54,12 +54,17 @@ param(
     [switch]$ActiveStartupSuite,
     [switch]$TestStartupSuite,
     [switch]$OarTrial,
+    [switch]$Beta1,
     [switch]$CastTrial,
     [switch]$FileTrial,
     [switch]$SourceTrial,
     [string]$PrebuiltLibDir
 )
 $ErrorActionPreference = 'Stop'
+if ($Beta1) {
+    if ($FileTrial -or $CastTrial -or $SourceTrial) { throw 'Beta1 excludes isolated experiments.' }
+    $OarTrial = $true
+}
 if ($OarTrial -and (!$ActiveStartupSuite -or !$BuildRoot)) { throw 'Use OarTrial with ActiveStartupSuite and a separate build root.' }
 if ($SourceTrial -and (!$OarTrial -or $CastTrial -or $FileTrial)) { throw 'SourceTrial requires OarTrial without CastTrial or FileTrial.' }
 if ($FileTrial -and (!$OarTrial -or $CastTrial)) { throw 'FileTrial requires OarTrial without CastTrial.' }
@@ -67,7 +72,7 @@ if ($CastTrial -and !$OarTrial) { throw 'Use CastTrial with OarTrial and a separ
 if ($TestStartupSuite -and !$ActiveStartupSuite) { throw 'Use TestStartupSuite with ActiveStartupSuite.' }
 if ($ActiveStartupSuite) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1') {
             throw 'Select the integrated startup suite only.'
         }
     }
@@ -384,6 +389,12 @@ try {
     if ($StartupFileCost) { $compile += '/DSTARTUP_FILECOST=1' }
     if ($StartupBlocks) { $compile += "/I$CompressionRoot\zlib" }
     $compile += $sdkFlags.Include
+    if ($Beta1) {
+        # Keep source locations useful without embedding checkout or user paths.
+        $compile += @('/DSTARTUP_BETA1=1','/experimental:deterministic',
+            "/pathmap:$CommonLibRoot=commonlibsse-ng", "/pathmap:$out=generated",
+            "/pathmap:$((Get-Location).Path)=.")
+    }
     if ($OarTrial) { $compile += '/DSTARTUP_OAR_TRIAL=1' }
     if ($CastTrial) { $compile += '/DSTARTUP_CAST_TRIAL=1' }
     if ($SourceTrial) { $compile += '/DSTARTUP_SOURCE_TRIAL=1' }
@@ -421,6 +432,14 @@ try {
                 if ($LASTEXITCODE) { throw 'OAR index test link failed' }
                 & "$out\OarProjectIndex.exe"
                 if ($LASTEXITCODE) { throw 'OAR index tests failed' }
+            }
+            if ($Beta1) {
+                cl.exe @testFlags /W4 /WX "/Fo$out\OarAttributes.obj" tests\OarAttributes.cpp
+                if ($LASTEXITCODE) { throw 'OAR attributes test compilation failed' }
+                link.exe /nologo /machine:x64 "/out:$out\OarAttributes.exe" "$out\OarAttributes.obj" @($sdkFlags.Library)
+                if ($LASTEXITCODE) { throw 'OAR attributes test link failed' }
+                & "$out\OarAttributes.exe"
+                if ($LASTEXITCODE) { throw 'OAR attributes test failed' }
             }
             if ($CastTrial) {
                 cl.exe @testFlags /W4 /WX "/Fo$out\CastTable.obj" tests\CastTable.cpp
@@ -505,6 +524,7 @@ try {
                  '.\startup\vmsync\StartupVMSync.cpp','.\startup\trace\IniTrial.cpp',
                  '.\startup\kid\SuiteKid.cpp','.\startup\compass\SuiteCompass.cpp')
         if ($OarTrial) { $suiteSources += '.\startup\oar\SuiteOar.cpp' }
+        if ($Beta1) { $suiteSources += '.\startup\oar\SuiteAttributes.cpp' }
         if ($CastTrial) { $suiteSources += '.\startup\cast\SuiteCast.cpp' }
         if ($SourceTrial) { $suiteSources += '.\startup\sources\SuiteSources.cpp' }
         if ($FileTrial) { $suiteSources += '.\startup\pluginfiles\SuiteFiles.cpp' }
@@ -526,6 +546,7 @@ try {
         '/opt:ref','/opt:icf','/debug',"/pdb:$base.pdb",'commonlibsse-ng.lib','DirectXTK.lib','spdlog.lib',
         'advapi32.lib','bcrypt.lib','d3d11.lib','d3dcompiler.lib','dbghelp.lib','dxgi.lib','ole32.lib',
         'shell32.lib','user32.lib','version.lib','/DLL',"/OUT:$base.dll") + $objects
+    if ($Beta1) { $libs += '/PDBALTPATH:%_PDB%' }
     $libs += $sdkFlags.Library
     if ($StartupD3DCache -or $ActiveToolhelpFast -or $ActiveStartupSuite) { $libs += $mhObj }
     if ($StartupBlocks) { $libs += "$CompressionRoot\cmake-out\cellz.lib" }
@@ -537,6 +558,17 @@ try {
         $optionFlags=@($compile | Where-Object {$_ -ne $source -and $_ -ne "/Fo$base.obj"})
         $optionFlags+="/I$($hde.DirectoryName)"
         $optionFlags+='/Istartup\combo'
+        if ($Beta1) {
+            # These objects in the shared library embed the dependency checkout
+            # in source_location strings. Recompile the unmodified sources with
+            # the same path mapping as the suite, leaving the shared lib intact.
+            foreach ($unit in 'REL\IDDB','SKSE\API') {
+                $obj = "$base.$([IO.Path]::GetFileName($unit)).obj"
+                cl.exe @optionFlags /FISKSE/Impl/PCH.h "/Fo$obj" "$CommonLibRoot\src\$unit.cpp"
+                if ($LASTEXITCODE) { throw "CommonLib source mapping failed for $unit" }
+                $libs += $obj
+            }
+        }
         if ($TestOptionalStorage) {
             $mock="$out\OptionalFailureTest.cpp"
             & "$PSScriptRoot\..\combo\prepare-optional.ps1" -CommonLibRoot $CommonLibRoot -Output $mock -SimulateFailure
@@ -563,8 +595,9 @@ try {
         if ($ActiveStartupSuite) { Write-Output "PASS export $item" }
     }
     if ($ActiveStartupSuite) {
-        Copy-Item -LiteralPath '.\startup\suite\ActiveStartupSuite.ini' -Destination "$base.ini"
-        if ($OarTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[OarProjects]`r`nEnabled=1`r`nAudit=0" }
+        $iniSource = if ($Beta1) { '.\startup\suite\Beta1.ini' } else { '.\startup\suite\ActiveStartupSuite.ini' }
+        Copy-Item -LiteralPath $iniSource -Destination "$base.ini"
+        if ($OarTrial -and !$Beta1) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[OarProjects]`r`nEnabled=1`r`nAudit=0" }
         if ($CastTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[DynamicCastCache]`r`nEnabled=1`r`nAudit=0" }
         if ($SourceTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[SourceLists]`r`nEnabled=1`r`nAudit=0" }
         if ($FileTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[PluginFiles]`r`nEnabled=1`r`nAudit=0" }

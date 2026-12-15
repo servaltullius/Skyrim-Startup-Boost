@@ -51,6 +51,10 @@ namespace startup::suite {
         };
         bool enabled{true};
         bool extended{true};
+#ifdef STARTUP_BETA1
+        bool reuseFileAttributes{true};
+        bool auditFileAttributes{};
+#endif
         std::array<Options, moduleCount> modules{};
 #ifdef STARTUP_FILE_TRIAL
         bool mappedReads{};
@@ -124,6 +128,12 @@ namespace startup::suite {
             if (section < moduleCount) {
                 if (equalKey(key, "Enabled")) field = &cfg.modules[section].enabled;
                 if (equalKey(key, "Audit")) field = &cfg.modules[section].audit;
+#ifdef STARTUP_BETA1
+                if (section == static_cast<std::size_t>(Module::OarProjects)) {
+                    if (equalKey(key, "ReuseFileAttributes")) field = &cfg.reuseFileAttributes;
+                    if (equalKey(key, "AuditFileAttributes")) field = &cfg.auditFileAttributes;
+                }
+#endif
                 if (section == static_cast<std::size_t>(Module::IniCache) && equalKey(key, "Extended"))
                     field = &cfg.extended;
 #ifdef STARTUP_FILE_TRIAL

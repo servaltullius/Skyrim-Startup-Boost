@@ -10,7 +10,9 @@ namespace startup::suite {
     namespace {
         constexpr char name[] = "ActiveStartupSuite";
         constexpr auto runtime = SKSE::RUNTIME_SSE_1_6_1170;
-#ifdef STARTUP_SOURCE_TRIAL
+#ifdef STARTUP_BETA1
+        constexpr REL::Version version{1, 2, 0, 6};
+#elif defined(STARTUP_SOURCE_TRIAL)
         constexpr REL::Version version{1, 2, 0, 5};
 #elif defined(STARTUP_FILE_TRIAL)
         constexpr REL::Version version{1, 2, 0, 4};

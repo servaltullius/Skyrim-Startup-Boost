@@ -1,5 +1,7 @@
 """Package ActiveStartupSuite as a deterministic MO2/Vortex Data-root ZIP.
 
+Use --beta1 before build or verify for the integrated Beta 1 release candidate.
+
 build   check the pinned DLL and INI, then write the ZIP under SkyrimStartup/dist in the build root
         and record its receipt in verification/suitePhase2/package.json
 verify  re-check an existing archive: ZIP layout and attributes, PE exports, forbidden strings,
@@ -14,6 +16,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import struct
 import sys
 import textwrap
@@ -28,8 +31,11 @@ REPO_INI = SUITE / 'ActiveStartupSuite.ini'
 DIST = Path(os.environ.get('SKYRIM_BUILD_ROOT') or 'G:/skyrim-build') / 'SkyrimStartup/dist'
 RECEIPT = ROOT / 'verification/suitePhase2/package.json'
 
+BETA_INI = SUITE / 'Beta1.ini'
+BETA_RECEIPT = ROOT / 'verification/suiteBeta1/package.json'
 NAME = 'ActiveStartupSuite'
 VERSION = '1.1.0'
+BETA_VERSION = '1.2.0-beta.1'
 RUNTIME = '1.6.1170'
 SKSE_VERSION = '2.2.8'
 PREFIX = f'{NAME}-AE1170-v{VERSION}-'
@@ -85,6 +91,14 @@ class Payload:
     """Exact bytes allowed in the archive. Tests substitute their own fixtures."""
     dll: Pin = Pin(886_784, '53277996CC6B44A328B91393FB9D03DD85A13B29B8EDF0B9C33CDA08DFF0A45D')
     ini: Pin = Pin(782, 'E4F92F9B9BF59D686D484FA3B34EF880F1B21879D866FB3B6F8211CD92DD2F82')
+    version: str = VERSION
+
+
+BETA = Payload(
+    dll=Pin(927232, 'B7C055FD3A95BBE06752A713355B420932ACA714AB2D6CC4C7EA8AB1933854D4'),
+    ini=Pin(865, 'A4220A5C845DC4FA75F26FC174DD20282FE35DE8211E9C0EF19CB84DD7FD554D'),
+    version=BETA_VERSION,
+)
 
 
 @dataclass(frozen=True)
@@ -349,18 +363,20 @@ def license_text(entry):
     return data.removeprefix(b'\xef\xbb\xbf')
 
 
-def notices():
+def notices(version=VERSION):
     texts = {entry.file: license_text(entry) for entry in LICENSES}
     rule = '=' * 80
-    parts = [NOTICES_HEADER.encode()]
+    title = f'{NAME} {version} - third-party notices'
+    header = NOTICES_HEADER.replace(_TITLE + '\n' + '=' * len(_TITLE), title + '\n' + '=' * len(title), 1)
+    parts = [header.encode()]
     for letter, title, file in SECTIONS:
         body = texts[file]
         parts.append(f'\n{rule}\n{letter}. {title}\n{rule}\n\n'.encode() + body.rstrip(b'\n') + b'\n')
     return check_document(b''.join(parts), 'THIRD_PARTY_NOTICES.txt')
 
 
-def readme():
-    path = DOCS / 'README.md'
+def readme(version=VERSION):
+    path = DOCS / ('Beta1.md' if version == BETA_VERSION else 'README.md')
     require(path.is_file(), f'missing {path}')
     return check_document(text_bytes(path.read_bytes()), str(path))
 
@@ -369,9 +385,9 @@ MANIFEST_KEYS = frozenset(('schema', 'name', 'version', 'runtime', 'skse', 'inst
 MANIFEST_ROW_KEYS = frozenset(('path', 'size', 'sha256'))
 
 
-def manifest(files):
+def manifest(files, version=VERSION):
     rows = [dict(path=name, size=len(data), sha256=digest(data)) for name, data in sorted(files.items())]
-    doc = dict(schema=1, name=NAME, version=VERSION, runtime=RUNTIME, skse=SKSE_VERSION, install_root='Data',
+    doc = dict(schema=1, name=NAME, version=version, runtime=RUNTIME, skse=SKSE_VERSION, install_root='Data',
                files=rows)
     return (json.dumps(doc, indent=2) + '\n').encode()
 
@@ -507,7 +523,7 @@ def read_archive(body):
             for info, start in zip(infos, starts)}
 
 
-def check_manifest(files):
+def check_manifest(files, version=VERSION):
     try:
         doc = json.loads(files[MANIFEST_ENTRY])
     except (ValueError, RecursionError) as exc:  # includes UnicodeDecodeError and JSONDecodeError
@@ -515,7 +531,7 @@ def check_manifest(files):
     require(isinstance(doc, dict), 'manifest is not an object')
     require(set(doc) == MANIFEST_KEYS, f'manifest keys {sorted(doc)} != {sorted(MANIFEST_KEYS)}')
     require(is_int(doc['schema']) and doc['schema'] == 1, f'manifest schema {doc["schema"]!r} is not the integer 1')
-    expected = dict(name=NAME, version=VERSION, runtime=RUNTIME, skse=SKSE_VERSION, install_root='Data')
+    expected = dict(name=NAME, version=version, runtime=RUNTIME, skse=SKSE_VERSION, install_root='Data')
     require({key: doc[key] for key in expected} == expected, 'manifest header mismatch')
     rows = doc['files']
     require(isinstance(rows, list) and all(isinstance(row, dict) and set(row) == MANIFEST_ROW_KEYS for row in rows),
@@ -529,23 +545,42 @@ def check_manifest(files):
     return digest(files[MANIFEST_ENTRY])
 
 
+def has_build_path(data):
+    # Match complete, readable source locations. Short byte patterns alone
+    # also occur in compressed tables and x64 instructions.
+    for encoding, pattern in (('utf-8', rb'[A-Za-z]:[\\/][^\0]+\0'),
+                              ('utf-16-le', rb'[A-Za-z]\0:\0[\\/]\0(?:(?!\0\0)..)+\0\0')):
+        for match in re.finditer(pattern, data, re.DOTALL):
+            try:
+                text = match.group().decode(encoding)
+            except UnicodeDecodeError:
+                continue
+            if not text.startswith('://', 1) and text[:-1].isprintable():
+                return True
+    return False
+
+
 def verify_archive(body, payload=Payload(), repo_ini=REPO_INI):
     files = read_archive(body)
     exports = check_dll(files[DLL_ENTRY], payload.dll)
     check_ini(files[INI_ENTRY], payload.ini, repo_ini)
-    manifest_sha = check_manifest(files)
+    if payload.version == BETA_VERSION:
+        # Compiler source locations and the CodeView PDB name can disclose
+        # local project names even if no other files are shipped.
+        require(not has_build_path(files[DLL_ENTRY]), 'beta DLL contains an absolute build path')
+    manifest_sha = check_manifest(files, payload.version)
     # The documents are generated from this repository, so they must match byte for byte. A
     # manifest recomputed over edited documents is not enough.
-    for name, expected in ((README_ENTRY, readme()), (NOTICES_ENTRY, notices())):
+    for name, expected in ((README_ENTRY, readme(payload.version)), (NOTICES_ENTRY, notices(payload.version))):
         require(files[name] == expected, f'{name} differs from the document the repository generates')
     listed = {name: data for name, data in files.items() if name != MANIFEST_ENTRY}
-    require(files[MANIFEST_ENTRY] == manifest(listed), f'{MANIFEST_ENTRY} is not the canonical manifest')
+    require(files[MANIFEST_ENTRY] == manifest(listed, payload.version), f'{MANIFEST_ENTRY} is not the canonical manifest')
     return dict(sha256=digest(body), size=len(body), manifest=manifest_sha, exports=exports,
                 entries=[dict(path=name, size=len(files[name]), sha256=digest(files[name])) for name in ENTRIES])
 
 
-def archive_name(body):
-    return PREFIX + digest(body)[:10] + '.zip'
+def archive_name(body, version=VERSION):
+    return f'{NAME}-AE1170-v{version}-' + digest(body)[:10] + '.zip'
 
 
 def assemble(build_dir, payload=Payload(), repo_ini=REPO_INI):
@@ -556,14 +591,15 @@ def assemble(build_dir, payload=Payload(), repo_ini=REPO_INI):
     dll, ini = (sources[label].read_bytes() for label in ('dll', 'ini'))
     exports = check_dll(dll, payload.dll)
     check_ini(ini, payload.ini, repo_ini)
-    files = {DLL_ENTRY: dll, INI_ENTRY: ini, README_ENTRY: readme(), NOTICES_ENTRY: notices()}
-    files[MANIFEST_ENTRY] = manifest(files)
+    version = payload.version
+    files = {DLL_ENTRY: dll, INI_ENTRY: ini, README_ENTRY: readme(version), NOTICES_ENTRY: notices(version)}
+    files[MANIFEST_ENTRY] = manifest(files, version)
     body = write_zip(files)
     require(write_zip(files) == body, 'archive writer is not deterministic')
     checked = verify_archive(body, payload, repo_ini)
     receipt = dict(
-        archive=archive_name(body), size=len(body), sha256=checked['sha256'], manifest=checked['manifest'],
-        name=NAME, version=VERSION, runtime=RUNTIME, skse=SKSE_VERSION, entries=checked['entries'],
+        archive=archive_name(body, version), size=len(body), sha256=checked['sha256'], manifest=checked['manifest'],
+        name=NAME, version=version, runtime=RUNTIME, skse=SKSE_VERSION, entries=checked['entries'],
         dll=dict(source=str(sources['dll']), size=len(dll), sha256=digest(dll), machine='x64', exports=exports,
                  forbidden_strings_absent=list(FORBIDDEN_STRINGS)),
         ini=dict(source=str(sources['ini']), size=len(ini), sha256=digest(ini),
@@ -610,27 +646,33 @@ def verify_file(path, payload=Payload(), repo_ini=REPO_INI):
     require(size <= MAX_TOTAL_SIZE, f'{path.name} is {size} bytes, over the {MAX_TOTAL_SIZE}-byte limit')
     body = path.read_bytes()
     result = verify_archive(body, payload, repo_ini)
-    if path.name.startswith(PREFIX):
-        require(path.name == archive_name(body), f'{path.name} does not match its SHA-256 {result["sha256"]}')
+    if path.name.startswith(f'{NAME}-AE1170-v'):
+        require(path.name == archive_name(body, payload.version), f'{path.name} does not match its SHA-256 {result["sha256"]}')
     return dict(archive=path.name, **result)
 
 
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    cli.add_argument('--beta1', action='store_true', help='use Beta 1 pins, documentation and build directory')
     commands = cli.add_subparsers(dest='command', required=True)
     make = commands.add_parser('build', help='package the pinned build outputs')
-    make.add_argument('--build-dir', type=Path, default=default_build_dir())
+    make.add_argument('--build-dir', type=Path)
     make.add_argument('--dist', type=Path, default=DIST)
-    make.add_argument('--receipt', type=Path, default=RECEIPT)
+    make.add_argument('--receipt', type=Path)
     check = commands.add_parser('verify', help='verify an existing archive')
     check.add_argument('archive', type=Path)
     args = cli.parse_args(argv)
+    payload, ini = (BETA, BETA_INI) if args.beta1 else (Payload(), REPO_INI)
     try:
         if args.command == 'build':
-            target, result = build(args.build_dir, args.dist, args.receipt)
+            directory = default_build_dir()
+            if args.beta1:
+                directory = directory.parents[3] / 'beta1' / 'SkyrimStartup/native/windows/x64/releasedbg'
+            receipt = args.receipt or (BETA_RECEIPT if args.beta1 else RECEIPT)
+            target, result = build(args.build_dir or directory, args.dist, receipt, payload, ini)
             result = dict(path=str(target), **result)
         else:
-            result = verify_file(args.archive)
+            result = verify_file(args.archive, payload, ini)
     except (OSError, PackageError) as exc:
         print(f'FAIL {exc}', file=sys.stderr)
         return 1
