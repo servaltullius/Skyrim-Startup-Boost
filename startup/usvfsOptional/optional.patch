@@ -1,0 +1,302 @@
+diff --git a/include/usvfs/usvfs_version.h b/include/usvfs/usvfs_version.h
+index 03e0cf0..4647e46 100644
+--- a/include/usvfs/usvfs_version.h
++++ b/include/usvfs/usvfs_version.h
+@@ -1,3 +1,4 @@
++// Modified 2026-12-16 by SkyrimStartup contributors (GPL-3.0-or-later).
+ #pragma once
+ 
+ #define USVFS_VERSION_MAJOR 0
+@@ -5,8 +6,8 @@
+ #define USVFS_VERSION_BUILD 7
+ #define USVFS_VERSION_REVISION 2
+ 
+-#define USVFS_BUILD_STRING ""
+-#define USVFS_BUILD_WSTRING L""
++#define USVFS_BUILD_STRING "-pr99-alpha.9-opt.2b"
++#define USVFS_BUILD_WSTRING L"-pr99-alpha.9-opt.2b"
+ 
+ #ifndef USVFS_STRINGIFY
+ #define USVFS_STRINGIFY(x) USVFS_STRINGIFY_HELPER(x)
+diff --git a/src/shared/directory_tree.h b/src/shared/directory_tree.h
+index f82187f..4dd0a0a 100644
+--- a/src/shared/directory_tree.h
++++ b/src/shared/directory_tree.h
+@@ -1,3 +1,4 @@
++// Modified 2026-12-16 by SkyrimStartup contributors (GPL-3.0-or-later).
+ /*
+ Userspace Virtual Filesystem
+ 
+@@ -324,11 +325,22 @@ public:
+    * @param path the path to look up
+    * @return a pointer to the node or a null ptr
+    */
+-  NodePtrT findNode(const fs::path& path)
++#if defined(USVFS_LOOKUP_TRIAL)
++  NodePtrT originalLookup(const fs::path& path)
++  {
++    fs::path::iterator iter = path.begin();
++    return findNode(path, iter);
++  }
++  const NodePtrT originalLookup(const fs::path& path) const
+   {
+     fs::path::iterator iter = path.begin();
+     return findNode(path, iter);
+   }
++#endif
++  NodePtrT findNode(const fs::path& path)
++  {
++    return lookupDrivePath(path);
++  }
+ 
+   /**
+    * @brief find a node by its path
+@@ -337,8 +349,7 @@ public:
+    */
+   const NodePtrT findNode(const fs::path& path) const
+   {
+-    fs::path::iterator iter = path.begin();
+-    return findNode(path, iter);
++    return lookupDrivePath(path);
+   }
+ 
+   /**
+@@ -524,6 +535,28 @@ public:
+     }
+   }
+ 
++  // Convert each absolute drive path once, keeping comparison and ownership
++  // unchanged. Other root syntaxes retain the original Boost path traversal.
++  NodePtrT lookupDrivePath(const fs::path& path) const
++  {
++    const auto& p = path.native();
++    if (p.size() < 3 || p[1] != L':' || (p[2] != L'\\' && p[2] != L'/') ||
++        !((p[0] >= L'A' && p[0] <= L'Z') || (p[0] >= L'a' && p[0] <= L'z'))) {
++      fs::path::iterator iter = path.begin();
++      return findNode(path, iter);
++    }
++    DecomposablePath parts(path.string());
++    const NodeT* current = this;
++    for (;;) {
++      const auto it = current->m_Nodes.find(parts.current());
++      if (it == current->m_Nodes.end())
++        return {};
++      if (!parts.next())
++        return it->second;
++      current = it->second.get().get();
++    }
++  }
++
+   NodePtrT findNode(const fs::path& name, fs::path::iterator& iter)
+   {
+     std::string l = iter->string();
+diff --git a/src/shared/tree_container.h b/src/shared/tree_container.h
+index 7b4bb89..09d8452 100644
+--- a/src/shared/tree_container.h
++++ b/src/shared/tree_container.h
+@@ -1,3 +1,4 @@
++// Modified 2026-12-16 by SkyrimStartup contributors (GPL-3.0-or-later).
+ #pragma once
+ 
+ #include "directory_tree.h"
+@@ -257,16 +258,18 @@ private:
+                                    bool overwrite, unsigned int flags,
+                                    const VoidAllocatorT& allocator)
+   {
+-    if (!path.peekNext()) {
+-      typename TreeT::NodePtrT newNode = base->node(path.current());
++    // Keep the current view while advancing the cursor once.
++    const auto component = path.current();
++    if (!path.next()) {
++      typename TreeT::NodePtrT newNode = base->node(component);
+ 
+       if (!newNode) {
+         // last name component, should be the filename
+-        TreeT* node       = createSubNode(allocator, path.current(), flags, data);
++        TreeT* node       = createSubNode(allocator, component, flags, data);
+         newNode           = createSubPtr(node);
+         newNode->m_Self   = typename TreeT::WeakPtrT(newNode);
+         newNode->m_Parent = base->m_Self;
+-        base->set(StringT(path.current(), allocator), newNode);
++        base->set(StringT(component, allocator), newNode);
+         return newNode;
+       } else if (overwrite) {
+         newNode->m_Data  = createData<typename TreeT::DataT, T>(data, allocator);
+@@ -278,20 +281,18 @@ private:
+       }
+     } else {
+       // not last component, continue search in child node
+-      auto subNode = base->m_Nodes.find(path.current());
++      auto subNode = base->m_Nodes.find(component);
+ 
+       if (subNode == base->m_Nodes.end()) {
+         typename TreeT::NodePtrT newNode = createSubPtr(createSubNode(
+-            allocator, path.current(), FLAG_DIRECTORY | FLAG_DUMMY, createEmpty()));
++            allocator, component, FLAG_DIRECTORY | FLAG_DUMMY, createEmpty()));
+ 
+         subNode =
+-            base->m_Nodes.emplace(StringT(path.current(), allocator), newNode).first;
++            base->m_Nodes.emplace(StringT(component, allocator), newNode).first;
+         subNode->second->m_Self   = typename TreeT::WeakPtrT(subNode->second);
+         subNode->second->m_Parent = base->m_Self;
+       }
+ 
+-      path.next();
+-
+       return addNode(subNode->second.get().get(), path, data, overwrite, flags,
+                      allocator);
+     }
+@@ -531,7 +532,17 @@ private:
+     const std::string nextName = followupName(m_SHMName);
+     spdlog::get("usvfs")->info("creating {0}", nextName);
+ 
+-    SharedMemoryT* shm = createSHM(nextName, m_SHM->get_size() * 2);
++    // Preserve the 4 MiB start. Only reserve extra after proven pressure.
++    // The 32-bit address space and small (inverse) segments use stock doubling.
++    const size_t bytes = m_SHM->get_size();
++    constexpr size_t MiB = 1024 * 1024;
++    SharedMemoryT* shm = nullptr;
++    if (sizeof(void*) == 8 && bytes >= 4 * MiB && bytes <= 64 * MiB) {
++      shm = createSHM(nextName, bytes * 4);
++    }
++    if (!shm) {
++      shm = createSHM(nextName, bytes * 2);
++    }
+ 
+     if (!shm) {
+       // this shouldn't happen
+diff --git a/src/usvfs_dll/usvfs.cpp b/src/usvfs_dll/usvfs.cpp
+index 3ba3685..3b8da8e 100644
+--- a/src/usvfs_dll/usvfs.cpp
++++ b/src/usvfs_dll/usvfs.cpp
+@@ -1,3 +1,4 @@
++// Modified 2026-12-16 by SkyrimStartup contributors (GPL-3.0-or-later).
+ /*
+ Userspace Virtual Filesystem
+ 
+@@ -38,6 +39,8 @@ along with usvfs. If not, see <http://www.gnu.org/licenses/>.
+ // that they're not completely compatible
+ #include <filesystem>
+ #include <mutex>
++#include <future>
++#include <array>
+ 
+ namespace bfs = boost::filesystem;
+ namespace ush = usvfs::shared;
+@@ -760,8 +763,21 @@ static usvfs::shared::TreeFlags convertRedirectionFlags(unsigned int flags)
+   return result;
+ }
+ 
+-BOOL WINAPI usvfsVirtualLinkDirectoryStatic(LPCWSTR source, LPCWSTR destination,
+-                                            unsigned int flags)
++namespace
++{
++using Listing = std::vector<winapi::ex::wide::FileResult>;
++
++// Never defer across API calls: failures and the static snapshot are observable
++// as soon as the call returns. Defer committing sibling listings until their
++// original depth-first position. Workers never access the tree or context.
++struct PendingScan
++{
++  size_t index;
++  std::future<Listing> listing;
++};
++
++BOOL linkDirectory(LPCWSTR source, LPCWSTR destination, unsigned int flags,
++                   Listing* prefetched, bool allowBatch)
+ {
+   // TODO change notification not yet implemented
+   try {
+@@ -794,8 +810,45 @@ BOOL WINAPI usvfsVirtualLinkDirectoryStatic(LPCWSTR source, LPCWSTR destination,
+       sourceP                      = ush::toWin32Path(sourceP);
+       const std::wstring sourceKey = treeKeyOfLinkPath(source);
+ 
+-      for (winapi::ex::wide::FileResult file :
+-           winapi::ex::wide::quickFindFiles(sourceP.c_str(), L"*")) {
++      auto files = prefetched ? std::move(*prefetched)
++                              : winapi::ex::wide::quickFindFiles(sourceP.c_str(), L"*");
++      std::array<PendingScan, 3> pending{};
++      size_t cursor = 0;
++      bool batched = false;
++      auto eligible = [&](const auto& f) {
++        return (f.attributes & FILE_ATTRIBUTE_DIRECTORY) &&
++               !(f.attributes & FILE_ATTRIBUTE_REPARSE_POINT) &&
++               f.fileName != L"." && f.fileName != L"..";
++      };
++      if (allowBatch && files.size() >= 8 &&
++          std::count_if(files.begin(), files.end(), eligible) >= 8) {
++        batched = true;
++      }
++      auto schedule = [&](PendingScan& slot) {
++        while (cursor < files.size()) {
++          const auto& f = files[cursor++];
++          if (!eligible(f) || fileNameInSkipDirectories(
++                  ush::string_cast<std::string>(f.fileName.c_str(), ush::CodePage::UTF8),
++                  skipDirectories))
++            continue;
++          try {
++            slot.index = cursor - 1;
++            slot.listing = std::async(std::launch::async, [p = sourceW + f.fileName] {
++              return winapi::ex::wide::quickFindFiles(ush::toWin32Path(p).c_str(), L"*");
++            });
++          } catch (const std::exception&) {
++            // Resource pressure: leave this and subsequent listings synchronous.
++            cursor = files.size();
++          }
++          break;
++        }
++      };
++      if (batched)
++        for (auto& slot : pending)
++          schedule(slot);
++
++      for (size_t i = 0; i < files.size(); ++i) {
++        const auto& file = files[i];
+         if (file.attributes & FILE_ATTRIBUTE_DIRECTORY) {
+           if ((file.fileName != L".") && (file.fileName != L"..")) {
+ 
+@@ -813,9 +866,25 @@ BOOL WINAPI usvfsVirtualLinkDirectoryStatic(LPCWSTR source, LPCWSTR destination,
+               continue;
+             }
+ 
+-            usvfsVirtualLinkDirectoryStatic((sourceW + file.fileName).c_str(),
+-                                            (destinationW + file.fileName).c_str(),
+-                                            flags);
++            Listing ready;
++            Listing* input = nullptr;
++            if (batched) {
++              for (auto& slot : pending) {
++                if (slot.index == i && slot.listing.valid()) {
++                  try {
++                    ready = slot.listing.get();
++                    input = &ready;
++                  } catch (const std::exception&) {
++                    // Retry through the normal synchronous error path below.
++                  }
++                  schedule(slot);
++                  break;
++                }
++              }
++            }
++            linkDirectory((sourceW + file.fileName).c_str(),
++                          (destinationW + file.fileName).c_str(), flags, input,
++                          allowBatch && !batched && eligible(file));
+           }
+         } else {
+           const auto nameU8 =
+@@ -862,6 +931,15 @@ BOOL WINAPI usvfsVirtualLinkDirectoryStatic(LPCWSTR source, LPCWSTR destination,
+   }
+ }
+ 
++}
++
++BOOL WINAPI usvfsVirtualLinkDirectoryStatic(LPCWSTR source, LPCWSTR destination,
++                                            unsigned int flags)
++{
++  return linkDirectory(source, destination, flags, nullptr,
++                       flags == LINKFLAG_RECURSIVE);
++}
++
+ BOOL WINAPI usvfsCreateProcessHooked(LPCWSTR lpApplicationName, LPWSTR lpCommandLine,
+                                      LPSECURITY_ATTRIBUTES lpProcessAttributes,
+                                      LPSECURITY_ATTRIBUTES lpThreadAttributes,
