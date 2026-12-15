@@ -10,6 +10,9 @@
 #include <filesystem>
 #include "Choice.h"
 #include "RecentActivity.h"
+#ifdef STARTUP_SUITE_MODULE
+#include "../suite/SuiteModules.h"
+#endif
 #ifdef STARTUP_PLACEMENT
 #include "Placement.h"
 #ifdef STARTUP_COMPLEMENT
@@ -194,7 +197,9 @@ bool install(){
     std::memcpy(&offset,reinterpret_cast<const void*>(call+1),4);
     if(call+5+offset!=routine)return false;
     original=reinterpret_cast<Start>(routine);
+#ifndef STARTUP_SUITE_MODULE
     SKSE::AllocTrampoline(64);
+#endif
     SKSE::GetTrampoline().write_call<5>(call,launch);
     return true;
 }
@@ -236,6 +241,7 @@ void summary() {
         ok?r.error:99,int(ok),int(ended),int(timing),ok?r.initial+16:99,ok?r.applied+16:99,
         ok?r.prior:none,ok?r.choice:none,ok?r.after:none,life,elapsed,val(kernel)/10,val(user)/10,cycles);
 }
+#ifndef STARTUP_SUITE_MODULE
 struct Menu final : RE::BSTEventSink<RE::MenuOpenCloseEvent> {
     RE::BSEventNotifyControl ProcessEvent(const RE::MenuOpenCloseEvent* e,
         RE::BSTEventSource<RE::MenuOpenCloseEvent>*) override {
@@ -243,6 +249,7 @@ struct Menu final : RE::BSTEventSink<RE::MenuOpenCloseEvent> {
         return RE::BSEventNotifyControl::kContinue;
     }
 };
+#endif
 void listen(SKSE::MessagingInterface::Message* m){
     using Bus=SKSE::MessagingInterface;
     if(!m)return;
@@ -250,7 +257,11 @@ void listen(SKSE::MessagingInterface::Message* m){
         owner=GetCurrentThreadId();
 #ifdef STARTUP_PLACEMENT
         try{
+#ifdef STARTUP_SUITE_MODULE
+            enabled=startup::suite::settings().allows(startup::suite::Module::Placement);
+#else
             enabled=std::filesystem::is_regular_file(L"Data\\SKSE\\Plugins\\SkyrimStartupPlacement.fast");
+#endif
             if(!GetModuleHandleW(L"SkyrimStartupSchedule.dll") && rank()){
                 firstChoice=startup::schedule::select(scores,preferred(GetCurrentThread()));
                 primary.select(GetCurrentThread(),firstChoice,enabled);
@@ -276,6 +287,10 @@ void listen(SKSE::MessagingInterface::Message* m){
         firstReport=initialSet.finish();
 #endif
         primary.release(GetCurrentThread());
+#ifdef STARTUP_SUITE_MODULE
+        // Even a late legacy conflict must restore the main thread first.
+        if(!startup::suite::settings().allows(startup::suite::Module::Placement))return;
+#endif
         if(GetModuleHandleW(L"SkyrimStartupSchedule.dll") || primary.error || !primary.restored)return;
 #endif
         try{
@@ -297,12 +312,23 @@ void listen(SKSE::MessagingInterface::Message* m){
             workerMask=startup::placement::mask(GetCurrentThread());
         }
 #endif
+#ifndef STARTUP_SUITE_MODULE
         static Menu sink;
         if(auto ui=RE::UI::GetSingleton())ui->AddEventSink(&sink);
+#endif
     }
 }
 }
 
+#ifdef STARTUP_SUITE_MODULE
+namespace startup::suite::Placement {
+    void onLoad() { before.take(); }
+    void onPostPostLoad(Message* m) { listen(m); }
+    void onInputLoaded(Message* m) { listen(m); }
+    void onDataLoaded(Message* m) { listen(m); }
+    void onMainMenu() { summary(); }
+}
+#else
 SKSE_PLUGIN_VERSION = [] {
     SKSE::PluginVersionData v{};
     v.PluginName(name);
@@ -324,3 +350,4 @@ SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* skse) {
     const auto* bus=SKSE::GetMessagingInterface();
     return bus && bus->RegisterListener(listen);
 }
+#endif

@@ -1,6 +1,10 @@
 #pragma once
 #include "CompileCache.h"
+#ifdef STARTUP_SUITE_MODULE
+#include "../suite/SuiteMinHook.h"
+#else
 #include <MinHook.h>
+#endif
 #include <psapi.h>
 #include <memory>
 #include <array>
@@ -18,6 +22,8 @@ namespace StartupD3D {
         };
         static constexpr size_t capacity=8;
         inline static std::array<Entry,capacity> entries{};
+        inline static std::array<void*,2*capacity> targets{};
+        inline static size_t targetCount{};
         inline static std::atomic<std::shared_ptr<Session>> current;
         inline static std::shared_ptr<Session> draining;
         inline static thread_local bool within{};
@@ -25,6 +31,23 @@ namespace StartupD3D {
         inline static bool started{};
         inline static bool armed{};
         inline static bool stopped{};
+
+        static MH_STATUS setTargets(size_t start, bool enable) noexcept {
+#ifdef STARTUP_SUITE_MODULE
+            const std::span<void* const> batch{targets.data()+start,targetCount-start};
+            using Hooks=startup::suite::SuiteMinHook;
+            return enable ? Hooks::enableTargets(batch) : Hooks::disableTargets(batch);
+#else
+            // Only the standalone compiler cache owns this MinHook queue.
+            const auto queue=enable ? MH_QueueEnableHook : MH_QueueDisableHook;
+            for (size_t i=start;i<targetCount;++i) {
+                if (!targets[i]) return MH_ERROR_NOT_EXECUTABLE;
+                const auto status=queue(targets[i]);
+                if (status!=MH_OK) return status;
+            }
+            return MH_ApplyQueued();
+#endif
+        }
 
         static HRESULT dispatch(const Request& r) {
             if (within) return r.native();
@@ -84,7 +107,8 @@ namespace StartupD3D {
                 void* prior{};
                 if (MH_CreateHook(p,reinterpret_cast<void*>(fn),&prior)!=MH_OK) return false;
                 orig=reinterpret_cast<std::remove_reference_t<decltype(orig)>>(prior);
-                return MH_QueueEnableHook(p)==MH_OK;
+                targets[targetCount++]=p;
+                return true;
             };
             bool first=bind(e.first,primary[count],api.compile);
             bool second=bind(e.second,extended[count],api.compile2);
@@ -106,6 +130,7 @@ namespace StartupD3D {
                 mods.resize(n+64);
             }
             size_t added{};
+            const auto start=targetCount;
             for (auto m:mods) {
                 wchar_t name[128]{};
                 if (!K32GetModuleBaseNameW(GetCurrentProcess(),m,name,128) ||
@@ -120,14 +145,18 @@ namespace StartupD3D {
             }
             if (added) {
                 armed=true;
-                require(MH_ApplyQueued()==MH_OK);
+                require(setTargets(start,true)==MH_OK);
             }
             return added;
         }
         static void begin(const Path& archive) {
             require(!started && !stopped);
             auto session=std::make_shared<Session>(archive);
+#ifdef STARTUP_SUITE_MODULE
+            require(startup::suite::SuiteMinHook::initialize()==MH_OK);
+#else
             require(MH_Initialize()==MH_OK);
+#endif
             current.store(session,std::memory_order_release);
             started=true;
         }
@@ -138,13 +167,13 @@ namespace StartupD3D {
             }
             Stats result{};
             if (draining) result=draining->finish();
-            if (!result.outstanding) draining.reset();
-            // MinHook is linked privately with this plugin. No hooks owned by
-            // another module are in this list. Never free in-flight trampolines.
-            if (armed && MH_DisableHook(MH_ALL_HOOKS)!=MH_OK) ++result.ioErrors;
+            // Only addresses successfully bound above. Never free in-flight trampolines.
+            if (armed && setTargets(0,false)!=MH_OK) ++result.ioErrors;
             else armed=false;
+            if (!result.outstanding && !armed) draining.reset();
             return result;
         }
+        static bool isArmed() noexcept { return armed; }
         static size_t compilerCount() { return count; }
     };
 }

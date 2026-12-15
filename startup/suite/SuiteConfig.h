@@ -1,0 +1,129 @@
+#pragma once
+
+#include <Windows.h>
+#include <array>
+#include <filesystem>
+#include <optional>
+#include <string>
+#include <string_view>
+
+namespace startup::suite {
+    enum class Module : std::size_t {
+        ActiveStartup, ToolhelpFast, ChildWalk, SkyPatcherForms, Placement,
+        InitWait, D3DCache, FontCache, VMSync, IniCache, Count
+    };
+    inline constexpr std::string_view moduleNames[]{
+        "ActiveStartup", "ToolhelpFast", "ChildWalk", "SkyPatcherForms", "Placement",
+        "InitWait", "D3DCache", "FontCache", "VMSync", "IniCache"
+    };
+    inline constexpr auto moduleCount = std::size(moduleNames);
+    static_assert(moduleCount == static_cast<std::size_t>(Module::Count));
+
+    struct Config {
+        struct Options {
+            bool enabled{true};
+            bool audit{};
+        };
+        bool enabled{true};
+        bool extended{true};
+        std::array<Options, moduleCount> modules{};
+
+        bool allows(Module id) const noexcept {
+            return enabled && modules[static_cast<std::size_t>(id)].enabled;
+        }
+        bool audit(Module id) const noexcept {
+            return modules[static_cast<std::size_t>(id)].audit;
+        }
+    };
+
+    inline constexpr DWORD maxIniBytes = 64 * 1024;
+    enum class ReadStatus { ok, missing, tooLarge, ioError };
+    struct ConfigResult {
+        Config config{};
+        ReadStatus status{ReadStatus::ok};
+        unsigned invalidValues{};
+    };
+
+    inline std::string_view trim(std::string_view text) noexcept {
+        constexpr auto space = " \t\r\n";
+        const auto first = text.find_first_not_of(space);
+        if (first == text.npos) return {};
+        return text.substr(first, text.find_last_not_of(space) - first + 1);
+    }
+
+    inline bool equalKey(std::string_view a, std::string_view b) noexcept {
+        if (a.size() != b.size()) return false;
+        const auto lower = [](char c) { return c >= 'A' && c <= 'Z' ? c + ('a' - 'A') : c; };
+        for (std::size_t i = 0; i < a.size(); ++i)
+            if (lower(a[i]) != lower(b[i])) return false;
+        return true;
+    }
+
+    inline std::optional<bool> parseBool(std::string_view value) noexcept {
+        for (auto s : {"1", "true", "yes", "on"}) if (equalKey(value, s)) return true;
+        for (auto s : {"0", "false", "no", "off"}) if (equalKey(value, s)) return false;
+        return {};
+    }
+
+    inline ConfigResult parseConfig(std::string_view text) noexcept {
+        if (text.size() > maxIniBytes) return {.status = ReadStatus::tooLarge};
+        if (text.starts_with("\xEF\xBB\xBF")) text.remove_prefix(3);
+        ConfigResult result;
+        auto& cfg = result.config;
+        bool general{};
+        std::size_t section = moduleCount;
+        while (!text.empty()) {
+            const auto end = text.find_first_of("\r\n");
+            auto line = text.substr(0, end);
+            text.remove_prefix(end == text.npos ? text.size() : end + 1);
+            line = trim(line.substr(0, line.find_first_of(";#")));
+            if (line.empty()) continue;
+            if (line.front() == '[') {
+                general = false;
+                section = moduleCount;
+                if (line.back() != ']') continue;
+                const auto name = trim(line.substr(1, line.size() - 2));
+                general = equalKey(name, "General");
+                for (std::size_t i = 0; i < moduleCount; ++i)
+                    if (equalKey(name, moduleNames[i])) section = i;
+                continue;
+            }
+            const auto eq = line.find('=');
+            if (eq == line.npos) continue;
+            const auto key = trim(line.substr(0, eq));
+            bool* field{};
+            if (general && equalKey(key, "Enabled")) field = &cfg.enabled;
+            if (section < moduleCount) {
+                if (equalKey(key, "Enabled")) field = &cfg.modules[section].enabled;
+                if (equalKey(key, "Audit")) field = &cfg.modules[section].audit;
+                if (section == static_cast<std::size_t>(Module::IniCache) && equalKey(key, "Extended"))
+                    field = &cfg.extended;
+            }
+            if (!field) continue;
+            // A malformed duplicate must not undo an earlier explicit opt-out.
+            if (auto value = parseBool(trim(line.substr(eq + 1)))) *field = *value;
+            else ++result.invalidValues;
+        }
+        return result;
+    }
+
+    inline ConfigResult readConfig(const std::filesystem::path& path) {
+        const auto file = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr,
+                                      OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+        if (file == INVALID_HANDLE_VALUE) {
+            const auto error = GetLastError();
+            return {.status = error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND ?
+                                  ReadStatus::missing : ReadStatus::ioError};
+        }
+        struct Close { HANDLE h; ~Close() { CloseHandle(h); } } close{file};
+        LARGE_INTEGER size{};
+        if (GetFileType(file) != FILE_TYPE_DISK || !GetFileSizeEx(file, &size) || size.QuadPart < 0)
+            return {.status = ReadStatus::ioError};
+        if (size.QuadPart > maxIniBytes) return {.status = ReadStatus::tooLarge};
+        std::string bytes(size.LowPart, '\0');
+        DWORD got{};
+        if (!ReadFile(file, bytes.data(), size.LowPart, &got, nullptr) || got != size.LowPart)
+            return {.status = ReadStatus::ioError};
+        return parseConfig(bytes);
+    }
+}

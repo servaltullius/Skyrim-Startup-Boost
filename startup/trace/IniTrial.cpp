@@ -5,6 +5,9 @@
 #include <chrono>
 #include <sstream>
 #include <Windows.h>
+#ifdef STARTUP_SUITE_MODULE
+#include "../suite/SuiteModules.h"
+#endif
 #ifdef INI_FAST
 #include "IniMiss.h"
 #ifdef STARTUP_TRAIN_INI
@@ -34,6 +37,11 @@ namespace {
     using U64 = std::uint64_t;
 
     constexpr U64 seed = 14695981039346656037ull;
+#ifdef STARTUP_SUITE_MODULE
+    bool audit{};
+#else
+    constexpr bool audit=true;
+#endif
     void mix(U64& h, std::string_view bytes)
     {
         for (unsigned char c : bytes) h = (h ^ c) * 1099511628211ull;
@@ -83,6 +91,11 @@ namespace {
         std::array<IniMiss::Observation,4096> items{};
         unsigned mode{}, profiles{}, extraFiles{}, learned{}, candidates{}, checked{}, used{}, different{};
         void start() noexcept {
+#ifdef STARTUP_SUITE_MODULE
+            const auto& cfg=startup::suite::settings();
+            audit=cfg.audit(startup::suite::Module::IniCache);
+            mode=cfg.extended ? (audit ? 1 : 2) : 0;
+#else
             auto mark=[](const wchar_t* p){
                 auto x=GetFileAttributesW(p);
                 return x!=INVALID_FILE_ATTRIBUTES && !(x&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT));
@@ -90,6 +103,7 @@ namespace {
             auto a=mark(L"Data\\SKSE\\Plugins\\SkyrimStartupIni.audit");
             auto b=mark(L"Data\\SKSE\\Plugins\\SkyrimStartupIni.fast");
             if(a!=b)mode=a?1:2;
+#endif
         }
         void print() const{
             SKSE::log::info("IniLearn1 pid={} mode={} profile={} expanded={} learned={} candidates={} checked={} used={} different={}",
@@ -234,8 +248,11 @@ namespace {
         }
         auto& b=batches[used-1];
         nested=true;
-        const auto before=digest(*setting);
-        mix(b.hash,setting->GetName());
+        U64 before{};
+        if (audit) {
+            before=digest(*setting);
+            mix(b.hash,setting->GetName());
+        }
         const bool number=setting->GetType()!=Setting::Type::kUnknown &&
                           setting->GetType()!=Setting::Type::kString;
 #ifdef INI_FAST
@@ -243,17 +260,19 @@ namespace {
 #else
         const bool result=readOne(ini,setting);
 #endif
-        U64 after=digest(*setting);
-        mix(b.hash,setting->GetName());
-        mix(b.hash,{reinterpret_cast<const char*>(&before),sizeof(before)});
-        mix(b.hash,{reinterpret_cast<const char*>(&after),sizeof(after)});
-        mix(b.hash,result?"1":"0");
+        if (audit) {
+            const U64 after=digest(*setting);
+            mix(b.hash,setting->GetName());
+            mix(b.hash,{reinterpret_cast<const char*>(&before),sizeof(before)});
+            mix(b.hash,{reinterpret_cast<const char*>(&after),sizeof(after)});
+            mix(b.hash,result?"1":"0");
+            b.changed+=before!=after;
+            b.numericChanged+=number && before!=after;
+        }
         b.yes+=result;
-        b.changed+=before!=after;
         b.scoped+=within==ini;
         b.numeric+=number;
         b.numericYes+=number && result;
-        b.numericChanged+=number && before!=after;
         ++b.count;
         ++total;
         b.stop=Clock::now();
@@ -304,6 +323,12 @@ namespace {
     }
 }
 
+#ifdef STARTUP_SUITE_MODULE
+namespace startup::suite::IniCache {
+    void onPostPostLoad(Message* m) { onMessage(m); }
+    void onInputLoaded(Message* m) { onMessage(m); }
+}
+#else
 SKSE_PLUGIN_VERSION = [] {
     SKSE::PluginVersionData data{};
     data.PluginName(name);
@@ -326,3 +351,4 @@ SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* skse)
     const auto* messages=SKSE::GetMessagingInterface();
     return messages && messages->RegisterListener(onMessage);
 }
+#endif

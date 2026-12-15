@@ -7,6 +7,9 @@
 #include <atomic>
 #include <filesystem>
 #include "LiveWalk.h"
+#ifdef STARTUP_SUITE_MODULE
+#include "../suite/SuiteModules.h"
+#endif
 
 namespace {
     using Clock=std::chrono::steady_clock;
@@ -173,13 +176,19 @@ namespace {
             SKSE::log::warn("ChildWalk inactive: unexpected runtime or plugin conflict");
             return false;
         }
+#ifdef STARTUP_SUITE_MODULE
+        mode=startup::suite::settings().audit(startup::suite::Module::ChildWalk)?Mode::audit:Mode::fast;
+#else
         const bool audit=std::filesystem::exists(L"Data\\SKSE\\Plugins\\SkyrimChildWalk.audit");
         const bool fast=std::filesystem::exists(L"Data\\SKSE\\Plugins\\SkyrimChildWalk.fast");
         if (audit && fast) return false;
         mode=audit?Mode::audit:fast?Mode::fast:Mode::reference;
+#endif
         order.reserve(131072);
         original=reinterpret_cast<Add>(fn);
+#ifndef STARTUP_SUITE_MODULE
         SKSE::AllocTrampoline(32);
+#endif
         SKSE::GetTrampoline().write_call<5>(call,addChild);
         SKSE::log::info("CHILD1 {} {}",GetCurrentProcessId(),static_cast<unsigned>(mode));
         active.store(true,std::memory_order_release);
@@ -202,6 +211,13 @@ namespace {
     }
 }
 
+#ifdef STARTUP_SUITE_MODULE
+namespace startup::suite::ChildWalk {
+    void onInputLoaded(Message* m) { onMessage(m); }
+    void onDataLoaded(Message* m) { onMessage(m); }
+    void onPostLoadGame(Message* m) { onMessage(m); }
+}
+#else
 SKSE_PLUGIN_VERSION = [] {
     SKSE::PluginVersionData v{};
     v.PluginName(name);
@@ -220,3 +236,4 @@ SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* skse) {
     const auto* bus=SKSE::GetMessagingInterface();
     return bus && bus->RegisterListener(onMessage);
 }
+#endif

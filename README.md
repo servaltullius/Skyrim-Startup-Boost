@@ -1,5 +1,13 @@
 # Skyrim 시작 시간 개선 실험
 
+## 현재 개발판 — ActiveStartupSuite 1.0.0
+
+Skyrim 1.6.1170용 단일 SKSE DLL에 자체 모듈 10종을 통합했다. [설치 안내](startup/suite/docs/README.md) · [검증 기록](verification/suitePhase1/RESULTS.md) · [패키저](startup/suite/package_suite.py) · [빌드](startup/trace/build-msvc.ps1)
+
+기존 MO2 환경에서 캐시를 재사용한 고부하 ABBA 4회는 평균 231.333초 → 192.297초였다. 117.031초는 별도의 분리 DLL 10종 기록이다. 첫 세이브 로드는 한 쌍에서 13.024초 더 걸려 재검증이 필요하다. 공개 라이선스와 소스 제공 방식은 미정이다.
+
+## 개인용 연구 기록
+
 **[135차 실측](verification/moactivity/RESULTS.md)은 완전 종료 후 메뉴 입력까지 평균 44.548초, 최단 44.427초입니다.** [128차 개인용 구성](verification/earlyViews/RESULTS.md)에 Root Builder의 폴더 조회 순서만 바꿔 평균 45.206초에서 0.657초 줄였습니다. 첫 두 번은 별도 검증 실행이었습니다. 10초대까지는 평균 24.548초를 넘게 더 줄여야 합니다.
 
 [툴챈 글 미리보기](dist/SkyrimStartup-135-preview.html) · [복사용 HTML](dist/SkyrimStartup-135-body.txt) · [글 제목](dist/SkyrimStartup-135-title.txt)

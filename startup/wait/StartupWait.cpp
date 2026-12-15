@@ -6,6 +6,9 @@
 #include <chrono>
 #include <cstring>
 #include <filesystem>
+#ifdef STARTUP_SUITE_MODULE
+#include "../suite/SuiteModules.h"
+#endif
 
 namespace {
     constexpr char name[] = "SkyrimStartupWait";
@@ -75,29 +78,36 @@ namespace {
         auto actual=*reinterpret_cast<decltype(&Sleep) const*>(slot);
         if (actual!=&Sleep) return false;
         if (!enabled) return true;
+#ifndef STARTUP_SUITE_MODULE
         SKSE::AllocTrampoline(32);
+#endif
         SKSE::GetTrampoline().write_call<6>(call,waitForInput);
         active.store(true,std::memory_order_release);
         return true;
     }
 
+    void report() {
+        if (reported.exchange(true)) return;
+        active.store(false,std::memory_order_release);
+        if (GetCurrentThreadId()!=owner) {
+            SKSE::log::warn("Unexpected menu thread");
+            return;
+        }
+        const auto wall=std::chrono::duration_cast<std::chrono::microseconds>(Clock::now()-started);
+        const auto end=cpu();
+        SKSE::log::info("InitWait1 pid={} tid={} fast={} guard={} calls={} timeout={} input={} errors={} cpu_us={} wall_us={}",
+            GetCurrentProcessId(),owner,int(enabled),int(installed),calls,timeouts,notified,failures,
+            (startedCpu && end>startedCpu)?end-startedCpu:0,wall.count());
+    }
+
+#ifndef STARTUP_SUITE_MODULE
     struct Menu final : Sink {
         RE::BSEventNotifyControl ProcessEvent(const Event* e, RE::BSTEventSource<Event>*) override {
-            if (e && e->opening && e->menuName==RE::MainMenu::MENU_NAME && !reported.exchange(true)) {
-                active.store(false,std::memory_order_release);
-                if (GetCurrentThreadId()!=owner) {
-                    SKSE::log::warn("Unexpected menu thread");
-                    return RE::BSEventNotifyControl::kContinue;
-                }
-                const auto wall=std::chrono::duration_cast<std::chrono::microseconds>(Clock::now()-started);
-                const auto end=cpu();
-                SKSE::log::info("InitWait1 pid={} tid={} fast={} guard={} calls={} timeout={} input={} errors={} cpu_us={} wall_us={}",
-                    GetCurrentProcessId(),owner,int(enabled),int(installed),calls,timeouts,notified,failures,
-                    (startedCpu && end>startedCpu)?end-startedCpu:0,wall.count());
-            }
+            if (e && e->opening && e->menuName==RE::MainMenu::MENU_NAME) report();
             return RE::BSEventNotifyControl::kContinue;
         }
     };
+#endif
 
     void onMessage(SKSE::MessagingInterface::Message* m) {
         using Bus=SKSE::MessagingInterface;
@@ -107,20 +117,32 @@ namespace {
             started=Clock::now();
             startedCpu=cpu();
             try {
+#ifdef STARTUP_SUITE_MODULE
+                enabled=startup::suite::settings().allows(startup::suite::Module::InitWait);
+#else
                 enabled=std::filesystem::is_regular_file(L"Data\\SKSE\\Plugins\\SkyrimStartupWait.fast");
+#endif
                 installed=install();
             } catch (...) {
                 active.store(false,std::memory_order_release);
                 installed=false;
             }
             if (!installed) SKSE::log::warn("No compatible initialization loop. Leaving unchanged.");
+#ifndef STARTUP_SUITE_MODULE
         } else if (m->type==Bus::kDataLoaded) {
             static Menu sink;
             if (auto* ui=RE::UI::GetSingleton()) ui->AddEventSink(&sink);
+#endif
         }
     }
 }
 
+#ifdef STARTUP_SUITE_MODULE
+namespace startup::suite::InitWait {
+    void onInputLoaded(Message* m) { onMessage(m); }
+    void onMainMenu() { report(); }
+}
+#else
 SKSE_PLUGIN_VERSION = [] {
     SKSE::PluginVersionData v{};
     v.PluginName(name);
@@ -139,3 +161,4 @@ SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* skse) {
     const auto* bus=SKSE::GetMessagingInterface();
     return bus && bus->RegisterListener(onMessage);
 }
+#endif

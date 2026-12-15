@@ -1,0 +1,223 @@
+#include "PCH.h"
+#include "SuiteModules.h"
+#include "SuiteMinHook.h"
+#include <atomic>
+#include <fstream>
+
+namespace startup::suite {
+    namespace FontCache { void rollbackOnLegacyConflict(); }
+
+    namespace {
+        constexpr char name[] = "ActiveStartupSuite";
+        constexpr auto runtime = SKSE::RUNTIME_SSE_1_6_1170;
+        constexpr REL::Version version{1, 0, 0, 0};
+        using Bus = SKSE::MessagingInterface;
+        Config config;
+        bool d3dStarted{};
+        std::atomic_flag menuDone{};
+
+        void skipLegacy(Module id) {
+            const auto index = static_cast<std::size_t>(id);
+            config.modules[index].enabled = false;
+            SKSE::log::warn("SUITE_MODULE1 module={} skipped_legacy=1", moduleNames[index]);
+        }
+
+        bool canStart(Module id) {
+            if (!config.allows(id)) return false;
+            if (!legacyLoaded(id)) return true;
+            skipLegacy(id);
+            return false;
+        }
+
+        // Once any module has installed hooks, a failure must not unload this
+        // DLL or prevent later modules from restoring their startup state.
+        template<class Callback, class... Args>
+        void invokeModule(Module id, Callback callback, Args... args) noexcept {
+            try { callback(args...); }
+            catch (...) {
+                SKSE::log::error("SUITE_MODULE1 module={} callback_failed=1",
+                                 moduleNames[static_cast<std::size_t>(id)]);
+            }
+        }
+
+        void finishMenuModules() {
+            if (!needsMenu(config) || menuDone.test_and_set()) return;
+            // InitWait disables waiting atomically and reads counters only on its owner thread.
+            if (config.allows(Module::InitWait)) invokeModule(Module::InitWait, InitWait::onMainMenu);
+            if (config.allows(Module::Placement)) invokeModule(Module::Placement, Placement::onMainMenu);
+            if (config.allows(Module::SkyPatcherForms))
+                invokeModule(Module::SkyPatcherForms, SkyPatcherForms::finish);
+            SKSE::log::info("SUITE_MENU1 pid={}", GetCurrentProcessId());
+        }
+
+        void startInitWait(Message* m) {
+            auto& tramp = SKSE::GetTrampoline();
+            // A branch-pool slice need not start at a page boundary. allocate(0)
+            // returns base + allocated_size() without consuming any space.
+            const auto next = reinterpret_cast<std::uintptr_t>(tramp.allocate(0));
+            const auto padding = (8u - (next & 7u)) & 7u;
+            if (!next || tramp.allocated_size() + padding + sizeof(std::uintptr_t) > tramp.capacity()) {
+                config.modules[static_cast<std::size_t>(Module::InitWait)].enabled = false;
+                SKSE::log::error("InitWait disabled: no aligned trampoline slot");
+                return;
+            }
+            if (padding) (void)tramp.allocate(padding);
+            InitWait::onInputLoaded(m);
+        }
+
+        struct Menu final : RE::BSTEventSink<RE::MenuOpenCloseEvent> {
+            RE::BSEventNotifyControl ProcessEvent(const RE::MenuOpenCloseEvent* e,
+                RE::BSTEventSource<RE::MenuOpenCloseEvent>* source) override {
+                if (e && e->opening && e->menuName == RE::MainMenu::MENU_NAME) {
+                    finishMenuModules();
+                    if (source) source->RemoveEventSink(this);
+                }
+                return RE::BSEventNotifyControl::kContinue;
+            }
+        };
+
+        void listen(Message* m) {
+            if (!m) return;
+            auto run = [m](Module id, auto callback) {
+                if (config.allows(id)) invokeModule(id, callback, m);
+            };
+            auto start = [m](Module id, auto callback) {
+                if (canStart(id)) invokeModule(id, callback, m);
+            };
+            switch (m->type) {
+            case Bus::kPostLoad:
+                d3dStarted = canStart(Module::D3DCache);
+                if (d3dStarted) invokeModule(Module::D3DCache, D3DCache::onPostLoad, m);
+                break;
+            case Bus::kPostPostLoad:
+                // Restore the main affinity before Placement samples it.
+                run(Module::ActiveStartup, ActiveStartup::onPostPostLoad);
+                start(Module::IniCache, IniCache::onPostPostLoad);
+                start(Module::Placement, Placement::onPostPostLoad);
+                if (d3dStarted) {
+                    canStart(Module::D3DCache); // A late conflict still needs the first scan drained.
+                    invokeModule(Module::D3DCache, D3DCache::onPostPostLoad, m);
+                }
+                start(Module::FontCache, FontCache::onPostPostLoad);
+                start(Module::VMSync, VMSync::onPostPostLoad);
+                break;
+            case Bus::kInputLoaded:
+                run(Module::ActiveStartup, ActiveStartup::onInputLoaded);
+                if (config.allows(Module::Placement)) {
+                    canStart(Module::Placement); // Always release an existing main-thread placement.
+                    invokeModule(Module::Placement, Placement::onInputLoaded, m);
+                }
+                start(Module::InitWait, startInitWait);
+                start(Module::ChildWalk, ChildWalk::onInputLoaded);
+                start(Module::SkyPatcherForms, SkyPatcherForms::onInputLoaded);
+                if (config.allows(Module::FontCache)) {
+                    if (canStart(Module::FontCache)) invokeModule(Module::FontCache, FontCache::onInputLoaded, m);
+                    else invokeModule(Module::FontCache, FontCache::rollbackOnLegacyConflict);
+                }
+                if (d3dStarted) invokeModule(Module::D3DCache, D3DCache::onInputLoaded, m);
+                run(Module::IniCache, IniCache::onInputLoaded);
+                break;
+            case Bus::kDataLoaded: {
+                run(Module::FontCache, FontCache::onDataLoaded);
+                if (d3dStarted) invokeModule(Module::D3DCache, D3DCache::onDataLoaded, m);
+                run(Module::VMSync, VMSync::onDataLoaded);
+                run(Module::ChildWalk, ChildWalk::onDataLoaded);
+                run(Module::ToolhelpFast, ToolhelpFast::onDataLoaded);
+                run(Module::Placement, Placement::onDataLoaded);
+                // SkyPatcher receives this message after us. Keep its index alive.
+                bool registered{};
+                if (needsMenu(config) && !menuDone.test()) {
+                    static Menu menu;
+                    if (auto* ui = RE::UI::GetSingleton()) {
+                        ui->AddEventSink(&menu);
+                        registered = true;
+                    } else SKSE::log::warn("Startup menu event source unavailable");
+                }
+                SKSE::log::info("SUITE_DATA1 pid={} menu={} trampoline={}", GetCurrentProcessId(),
+                                int(registered), SKSE::GetTrampoline().allocated_size());
+                break;
+            }
+            case Bus::kPreLoadGame:
+            case Bus::kNewGame:
+                finishMenuModules();
+                break;
+            case Bus::kPostLoadGame:
+                run(Module::ChildWalk, ChildWalk::onPostLoadGame);
+                run(Module::SkyPatcherForms, SkyPatcherForms::onPostLoadGame);
+                break;
+            }
+        }
+
+        bool load(const SKSE::LoadInterface* skse) {
+            HMODULE self{};
+            GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                               reinterpret_cast<LPCWSTR>(&load), &self);
+            PluginPaths paths{self ? imagePath(self) : std::filesystem::path{},
+                              imagePath(nullptr).parent_path() / L"Data\\SKSE\\Plugins"};
+            const auto input = paths.read();
+            config = input.config;
+            if (!config.enabled) {
+                // Avoid even the automatic version banner and trampoline allocation.
+                if (auto dir = SKSE::log::log_directory())
+                    std::ofstream(*dir / L"ActiveStartupSuite.log") << "SUITE_INIT1 disabled=1\n";
+                return true;
+            }
+            SKSE::Init(skse, {.logName = name, .trampoline = true, .trampolineSize = 512});
+            const auto capacity = SKSE::GetTrampoline().capacity();
+            if (capacity < 256) {
+                for (auto id : {Module::FontCache, Module::VMSync, Module::Placement, Module::InitWait, Module::ChildWalk})
+                    config.modules[static_cast<std::size_t>(id)].enabled = false;
+                SKSE::log::error("Suite trampoline capacity {} < 256, disabling FontCache, VMSync, Placement, InitWait and ChildWalk",
+                                 capacity);
+            }
+            if (input.status == ReadStatus::tooLarge)
+                SKSE::log::warn("ActiveStartupSuite.ini exceeds 64 KiB, using defaults");
+            if (input.status == ReadStatus::ioError)
+                SKSE::log::warn("Cannot read ActiveStartupSuite.ini, using defaults");
+            if (input.invalidValues) SKSE::log::warn("Ignored {} invalid INI values", input.invalidValues);
+            for (const auto& entry : legacyFiles)
+                if (config.allows(entry.module) && paths.legacyPresent(entry.filename)) skipLegacy(entry.module);
+
+            const auto* bus = SKSE::GetMessagingInterface();
+            if (!bus || !bus->RegisterListener(listen)) return false;
+            if (config.allows(Module::ToolhelpFast) || config.allows(Module::D3DCache)) {
+                const auto status = SuiteMinHook::initialize();
+                if (status != MH_OK) {
+                    config.modules[static_cast<std::size_t>(Module::ToolhelpFast)].enabled = false;
+                    config.modules[static_cast<std::size_t>(Module::D3DCache)].enabled = false;
+                    SKSE::log::error("Suite MinHook initialization failed: {}", MH_StatusToString(status));
+                }
+            }
+            SKSE::log::info("SUITE_INIT1 disabled=0 pid={} modules={} ini_audit={} extended={}",
+                GetCurrentProcessId(), std::count_if(config.modules.begin(), config.modules.end(),
+                    [](const auto& module) { return module.enabled; }),
+                int(config.audit(Module::IniCache)), int(config.extended));
+            if (config.allows(Module::ActiveStartup)) invokeModule(Module::ActiveStartup, ActiveStartup::onLoad);
+            if (config.allows(Module::ToolhelpFast)) invokeModule(Module::ToolhelpFast, ToolhelpFast::onLoad);
+            if (config.allows(Module::Placement)) invokeModule(Module::Placement, Placement::onLoad);
+            return true;
+        }
+    }
+
+    const Config& settings() noexcept { return config; }
+}
+
+SKSE_PLUGIN_VERSION = [] {
+    SKSE::PluginVersionData v{};
+    v.PluginName(startup::suite::name);
+    v.PluginVersion(startup::suite::version);
+    v.CompatibleVersions({startup::suite::runtime});
+    return v;
+}();
+
+SKSE_PLUGIN_QUERY(const SKSE::QueryInterface* skse, SKSE::PluginInfo* info) {
+    using namespace startup::suite;
+    if (!skse || !info || skse->IsEditor() || skse->RuntimeVersion() != runtime) return false;
+    *info = {SKSE::PluginInfo::kVersion, name, version.pack()};
+    return true;
+}
+
+SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* skse) {
+    if (!skse || skse->IsEditor() || skse->RuntimeVersion() != startup::suite::runtime) return false;
+    return startup::suite::load(skse);
+}

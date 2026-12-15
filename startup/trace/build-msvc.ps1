@@ -1,10 +1,10 @@
 # Use an x64 developer shell and the same CommonLib and dependency builds as build.ps1.
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][string]$CommonLibRoot,
-    [Parameter(Mandatory)][string]$DirectXMathInclude,
-    [Parameter(Mandatory)][string]$DirectXTKRoot,
-    [Parameter(Mandatory)][string]$SpdlogRoot,
+    [string]$CommonLibRoot = $env:COMMONLIBSSE_ROOT,
+    [string]$DirectXMathInclude,
+    [string]$DirectXTKRoot,
+    [string]$SpdlogRoot,
     [switch]$WorldIds,
     [switch]$Breakdown,
     [switch]$CellDetail,
@@ -20,6 +20,8 @@ param(
     [switch]$StartupShaders,
     [switch]$StartupD3DCache,
     [switch]$TestD3DCache,
+    [switch]$StartupFontCache,
+    [switch]$TestFontCache,
     [switch]$ChildWalk,
     [switch]$TestOptionalStorage,
     [switch]$SeparateLocalBuild,
@@ -44,14 +46,53 @@ param(
     [switch]$StartupPacing,
     [switch]$StartupPaths,
     [string]$BuildRoot,
-    [switch]$LocalBuild
+    [switch]$LocalBuild,
+    [switch]$ActiveToolhelpFast,
+    [switch]$TestToolhelpFast,
+    [switch]$StartupVMSync,
+    [switch]$TestVMSync,
+    [switch]$ActiveStartupSuite,
+    [switch]$TestStartupSuite,
+    [string]$PrebuiltLibDir
 )
 $ErrorActionPreference = 'Stop'
+if ($TestStartupSuite -and !$ActiveStartupSuite) { throw 'Use TestStartupSuite with ActiveStartupSuite.' }
+if ($ActiveStartupSuite) {
+    foreach ($entry in $PSBoundParameters.GetEnumerator()) {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild') {
+            throw 'Select the integrated startup suite only.'
+        }
+    }
+}
 if ($TestD3DCache -and !$StartupD3DCache) { throw 'Use TestD3DCache with StartupD3DCache.' }
+if ($TestFontCache -and !$StartupFontCache) { throw 'Use TestFontCache with StartupFontCache.' }
+if ($TestVMSync -and !$StartupVMSync) { throw 'Use TestVMSync with StartupVMSync.' }
+if ($TestToolhelpFast -and !$ActiveToolhelpFast) { throw 'Use TestToolhelpFast with ActiveToolhelpFast.' }
+if ($ActiveToolhelpFast) {
+    foreach ($entry in $PSBoundParameters.GetEnumerator()) {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveToolhelpFast','TestToolhelpFast','LocalBuild') {
+            throw 'Select the standalone Toolhelp cache only.'
+        }
+    }
+}
 if ($StartupD3DCache) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
         if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'StartupD3DCache','TestD3DCache','LocalBuild') {
             throw 'Select the standalone D3D cache only.'
+        }
+    }
+}
+if ($StartupFontCache) {
+    foreach ($entry in $PSBoundParameters.GetEnumerator()) {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'StartupFontCache','TestFontCache','LocalBuild') {
+            throw 'Select the standalone font cache only.'
+        }
+    }
+}
+if ($StartupVMSync) {
+    foreach ($entry in $PSBoundParameters.GetEnumerator()) {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'StartupVMSync','TestVMSync','LocalBuild') {
+            throw 'Select the standalone VM sync plugin only.'
         }
     }
 }
@@ -61,14 +102,63 @@ if ($EarlyCore -and (!$EarlyPlacement -or $TrainingDirectory)) {
 if ($TestOptionalStorage -and !($StartupForms -or $StartupPixels -or $StartupPacing)) {
     throw 'Select an optional integration to test.'
 }
-foreach ($key in 'CommonLibRoot','DirectXMathInclude','DirectXTKRoot','SpdlogRoot') {
-    Set-Variable -Name $key -Value (Resolve-Path -LiteralPath (Get-Variable -Name $key -ValueOnly)).ProviderPath
+if ($PrebuiltLibDir) {
+    $PrebuiltLibDir = (Resolve-Path -LiteralPath $PrebuiltLibDir).ProviderPath
 }
 . "$PSScriptRoot\..\BuildRoot.ps1"
 $buildDir = Get-SkyrimStartupBuildDirectory -BuildRoot $BuildRoot -Component native -LocalBuild:$LocalBuild
+$project = (Resolve-Path -LiteralPath "$PSScriptRoot\..\..").ProviderPath
+$roots = @($buildDir)
+if ($PrebuiltLibDir) {
+    for ($dir = Get-Item -LiteralPath $PrebuiltLibDir; $dir; $dir = $dir.Parent) {
+        $roots += $dir.FullName
+    }
+}
+$roots = @($roots + 'G:\skyrim-build\SkyrimStartup\native' + "$project\build" | Select-Object -Unique)
+function Find-StartupHeader([string]$Name) {
+    foreach ($root in $roots) {
+        $gens = Join-Path $root '.gens\commonlibsse-ng\windows\x64\releasedbg'
+        if (!(Test-Path -LiteralPath $gens -PathType Container)) { continue }
+        $found = @(Get-ChildItem -LiteralPath $gens -Recurse -Filter $Name -File)
+        if ($found.Count -gt 1) { throw "Ambiguous $Name in $gens" }
+        if ($found.Count) { return $found[0] }
+    }
+    throw "Missing CommonLib dependency $Name"
+}
+
+# Allow the short developer-shell commands to reuse the native build's exact
+# xmake package variants. Read paths as data, never execute the Lua cache.
+foreach ($root in $roots) {
+    if ($CommonLibRoot -and $DirectXMathInclude -and $DirectXTKRoot -and $SpdlogRoot) { break }
+    if ($root -eq "$project\build") { $root = $project }
+    $cache = Join-Path $root '.xmake\windows\x64\cache'
+    if (!$CommonLibRoot -and (Test-Path -LiteralPath "$cache\option" -PathType Leaf)) {
+        $options = Get-Content -LiteralPath "$cache\option" -Raw
+        if ($options -match '(?im)^\s*__scriptdir\s*=\s*\[\[([^\]\r\n]+\\commonlibsse-ng)\]\]') {
+            $CommonLibRoot = $Matches[1]
+        }
+    }
+    if (!(Test-Path -LiteralPath "$cache\package" -PathType Leaf)) { continue }
+    $packages = Get-Content -LiteralPath "$cache\package" -Raw
+    foreach ($pkg in 'directxmath','directxtk','spdlog') {
+        if ($packages -match "(?ms)^    $pkg = \{(.*?)^    \}" -and
+            $Matches[1] -match '(?m)^\s*installdir\s*=\s*\[\[([^\]\r\n]+)\]\]') {
+            $install = $Matches[1]
+            if ($pkg -eq 'directxmath' -and !$DirectXMathInclude) { $DirectXMathInclude = "$install\include\directxmath" }
+            if ($pkg -eq 'directxtk' -and !$DirectXTKRoot) { $DirectXTKRoot = $install }
+            if ($pkg -eq 'spdlog' -and !$SpdlogRoot) { $SpdlogRoot = $install }
+        }
+    }
+}
+foreach ($key in 'CommonLibRoot','DirectXMathInclude','DirectXTKRoot','SpdlogRoot') {
+    $value = Get-Variable -Name $key -ValueOnly
+    if (!$value) { throw "Supply -$key or configure the native xmake build." }
+    Set-Variable -Name $key -Value (Resolve-Path -LiteralPath $value).ProviderPath
+}
 Push-Location -LiteralPath (Join-Path $PSScriptRoot '..\..')
 try {
     $out = Join-Path $buildDir 'windows\x64\releasedbg'
+    $commonLibDir = if ($PrebuiltLibDir) { $PrebuiltLibDir } else { $out }
     if ($SpellAudit) {
         if ($SpellCheck) { throw 'Choose one spell capture name.' }
         $SpellCheck = $true
@@ -175,6 +265,22 @@ try {
         $stem='StartupD3DCache'
         $source='.\startup\shaders\StartupD3DCache.cpp'
     }
+    if ($StartupFontCache) {
+        $stem='StartupFontCache'
+        $source='.\startup\fonts\StartupFontCache.cpp'
+    }
+    if ($StartupVMSync) {
+        $stem='StartupVMSync'
+        $source='.\startup\vmsync\StartupVMSync.cpp'
+    }
+    if ($ActiveToolhelpFast) {
+        $stem='ActiveToolhelpFast'
+        $source='.\startup\toolhelp\ActiveToolhelpFast.cpp'
+    }
+    if ($ActiveStartupSuite) {
+        $stem='ActiveStartupSuite'
+        $source='.\startup\suite\ActiveStartupSuite.cpp'
+    }
     if ($StartupShaders) {
         if ($StartupSuite -or $StartupProfile -or $ScanTrial -or $IniFast -or $IniAudit -or $SpellCheck -or $Breakdown -or $WorldIds -or $BeforeD3D) {
             throw 'Use StartupShaders alone.'
@@ -241,13 +347,14 @@ try {
         $stem = 'ActiveStartupTraining'
     }
     $base = "$out\$stem"
-    foreach ($file in @("$out\commonlibsse-ng.lib","$CommonLibRoot\include\RE\Skyrim.h",
+    foreach ($file in @("$commonLibDir\commonlibsse-ng.lib","$CommonLibRoot\include\RE\Skyrim.h",
             "$DirectXMathInclude\DirectXMath.h","$DirectXTKRoot\lib\DirectXTK.lib","$SpdlogRoot\lib\spdlog.lib")) {
         if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing build dependency $file" }
     }
     $sdkFlags = Get-SkyrimStartupSdkFlags -BuildDirectory $buildDir
+    if ($PrebuiltLibDir) { [void][IO.Directory]::CreateDirectory($out) }
     $compile = @('/nologo','/MD','/Zi','/FS',"/Fd$out\compile.$stem.pdb",'/O2','/std:c++23preview',
-        "/I$CommonLibRoot\include",'/DNOMINMAX','/DWIN32_LEAN_AND_MEAN','/DHAS_SKYRIM_MULTI_TARGETING=1',
+        "/external:I$CommonLibRoot\include",'/DNOMINMAX','/DWIN32_LEAN_AND_MEAN','/DHAS_SKYRIM_MULTI_TARGETING=1',
         '/DENABLE_SKYRIM_SE=1','/DENABLE_SKYRIM_AE=1','/DSKSE_SUPPORT_PATCH_SAFETY=1',
         '/DSPDLOG_COMPILED_LIB','/DSPDLOG_USE_STD_FORMAT','/DSPDLOG_WCHAR_TO_UTF8_SUPPORT',
         '/external:W0',"/external:I$DirectXMathInclude","/external:I$DirectXTKRoot\include",
@@ -269,11 +376,10 @@ try {
     if ($StartupFileCost) { $compile += '/DSTARTUP_FILECOST=1' }
     if ($StartupBlocks) { $compile += "/I$CompressionRoot\zlib" }
     $compile += $sdkFlags.Include
-    if ($StartupD3DCache) {
-        $mh=@(Get-ChildItem -LiteralPath (Join-Path $buildDir '.gens\commonlibsse-ng\windows\x64\releasedbg') -Recurse -Filter 'MinHook.h' -File)
-        if ($mh.Count -ne 1) { throw 'Missing the CommonLib MinHook dependency.' }
-        $mhSrc=Join-Path $mh[0].Directory.Parent.FullName 'src'
-        $compile+="/I$($mh[0].DirectoryName)"
+    if ($StartupD3DCache -or $ActiveToolhelpFast -or $ActiveStartupSuite) {
+        $mh=Find-StartupHeader 'MinHook.h'
+        $mhSrc=Join-Path $mh.Directory.Parent.FullName 'src'
+        $compile+="/I$($mh.DirectoryName)"
         $mhObj=@()
         foreach ($unit in 'buffer','hook','trampoline') {
             $o="$base.$unit.obj"
@@ -282,12 +388,27 @@ try {
             if ($LASTEXITCODE) { throw "MinHook $unit compile failed" }
             $mhObj+=$o
         }
+        if ($TestToolhelpFast -or $TestStartupSuite) {
+            $test="$base.Tests"
+            $hde="$test.hde64.obj"
+            $flags=@('/nologo','/MD','/external:W0','/O2','/DNDEBUG','/c',"/Fo$hde","$mhSrc\hde\hde64.c") + $sdkFlags.Include
+            cl.exe @flags
+            if ($LASTEXITCODE) { throw 'MinHook hde64 compile failed' }
+            $testFlags=@($compile | Where-Object { $_ -ne $source -and $_ -ne "/Fo$base.obj" })
+            cl.exe @testFlags "/Fo$test.obj" "tests\$stem.cpp"
+            if ($LASTEXITCODE) { throw "$stem test compilation failed" }
+            $testLink=@('/nologo','/machine:x64',"/out:$test.exe","$test.obj",$hde) + $mhObj + $sdkFlags.Library
+            link.exe @testLink
+            if ($LASTEXITCODE) { throw "$stem test link failed" }
+            & "$test.exe"
+            if ($LASTEXITCODE) { throw "$stem test failed" }
+        }
         if ($TestD3DCache) {
             $test="$base.Tests"
             $testFlags=@($compile | Where-Object { $_ -ne $source -and $_ -ne "/Fo$base.obj" })
             cl.exe @testFlags "/Fo$test.obj" tests\StartupD3DCache.cpp
             if ($LASTEXITCODE) { throw 'Compiler cache test compilation failed' }
-            $testLink=@('/nologo','/machine:x64',"/out:$test.exe","$test.obj","/libpath:$out",'commonlibsse-ng.lib','bcrypt.lib','d3dcompiler.lib') + $mhObj + $sdkFlags.Library
+            $testLink=@('/nologo','/machine:x64',"/out:$test.exe","$test.obj","/libpath:$commonLibDir",'commonlibsse-ng.lib','bcrypt.lib','d3dcompiler.lib') + $mhObj + $sdkFlags.Library
             link.exe @testLink
             if ($LASTEXITCODE) { throw 'Compiler cache test link failed' }
             $testDir=Join-Path $out ("ShaderTest-"+[guid]::NewGuid().ToString('N'))
@@ -298,23 +419,67 @@ try {
             }
         }
     }
-    cl.exe @compile
-    if ($LASTEXITCODE) { throw 'Trace compile failed' }
-    $libs = @('/nologo','/machine:x64',"/libpath:$out","/libpath:$DirectXTKRoot\lib","/libpath:$SpdlogRoot\lib",
+    if ($StartupFontCache -and $TestFontCache) {
+        $test="$base.Tests"
+        $testFlags=@($compile | Where-Object { $_ -ne $source -and $_ -ne "/Fo$base.obj" })
+        cl.exe @testFlags "/Fo$test.obj" tests\StartupFontCache.cpp
+        if ($LASTEXITCODE) { throw 'Font cache test compilation failed' }
+        $testLink=@('/nologo','/machine:x64',"/out:$test.exe","$test.obj",'bcrypt.lib') + $sdkFlags.Library
+        link.exe @testLink
+        if ($LASTEXITCODE) { throw 'Font cache test link failed' }
+        $testDir=Join-Path $out ("FontTest-"+[guid]::NewGuid().ToString('N'))
+        [void][IO.Directory]::CreateDirectory($testDir)
+        & "$test.exe" $testDir
+        if ($LASTEXITCODE) { throw 'Font cache test failed' }
+    }
+    if ($StartupVMSync -and $TestVMSync) {
+        $test="$base.Tests"
+        $testFlags=@($compile | Where-Object { $_ -ne $source -and $_ -ne "/Fo$base.obj" })
+        cl.exe @testFlags "/Fo$test.obj" tests\StartupVMSync.cpp
+        if ($LASTEXITCODE) { throw 'VM sync test compilation failed' }
+        $testLink=@('/nologo','/machine:x64',"/out:$test.exe","$test.obj") + $sdkFlags.Library
+        link.exe @testLink
+        if ($LASTEXITCODE) { throw 'VM sync test link failed' }
+        & "$test.exe"
+        if ($LASTEXITCODE) { throw 'VM sync test failed' }
+    }
+    $objects = @("$base.obj")
+    if ($ActiveStartupSuite) {
+        $objects = @()
+        $moduleFlags = @($compile | Where-Object { $_ -ne $source -and $_ -ne "/Fo$base.obj" })
+        $moduleFlags += '/DSTARTUP_SUITE_MODULE=1'
+        foreach ($file in $source,'.\startup\schedule\ActiveStartup.cpp','.\startup\toolhelp\ActiveToolhelpFast.cpp',
+                 '.\startup\children\ChildWalk.cpp','.\startup\resolve\StartupForms.cpp',
+                 '.\startup\schedule\StartupSchedule.cpp','.\startup\wait\StartupWait.cpp',
+                 '.\startup\shaders\StartupD3DCache.cpp','.\startup\fonts\StartupFontCache.cpp',
+                 '.\startup\vmsync\StartupVMSync.cpp','.\startup\trace\IniTrial.cpp') {
+            $unit = [IO.Path]::GetFileNameWithoutExtension($file)
+            $obj = "$base.$unit.obj"
+            $flags = $moduleFlags + "/Fo$obj"
+            if ($unit -eq 'StartupSchedule') { $flags += '/DSTARTUP_PLACEMENT=1' }
+            if ($unit -eq 'IniTrial') { $flags += '/DINI_FAST=1','/DSTARTUP_TRAIN_INI=1' }
+            cl.exe @flags $file
+            if ($LASTEXITCODE) { throw "Suite compile failed for $unit" }
+            $objects += $obj
+        }
+    } else {
+        cl.exe @compile
+        if ($LASTEXITCODE) { throw 'Trace compile failed' }
+    }
+    $libs = @('/nologo','/machine:x64',"/libpath:$commonLibDir","/libpath:$DirectXTKRoot\lib","/libpath:$SpdlogRoot\lib",
         '/opt:ref','/opt:icf','/debug',"/pdb:$base.pdb",'commonlibsse-ng.lib','DirectXTK.lib','spdlog.lib',
         'advapi32.lib','bcrypt.lib','d3d11.lib','d3dcompiler.lib','dbghelp.lib','dxgi.lib','ole32.lib',
-        'shell32.lib','user32.lib','version.lib','/DLL',"/OUT:$base.dll","$base.obj")
+        'shell32.lib','user32.lib','version.lib','/DLL',"/OUT:$base.dll") + $objects
     $libs += $sdkFlags.Library
-    if ($StartupD3DCache) { $libs += $mhObj }
+    if ($StartupD3DCache -or $ActiveToolhelpFast -or $ActiveStartupSuite) { $libs += $mhObj }
     if ($StartupBlocks) { $libs += "$CompressionRoot\cmake-out\cellz.lib" }
-    if ($StartupForms -or $StartupPixels -or $StartupPacing) {
+    if ($StartupForms -or $StartupPixels -or $StartupPacing -or $ActiveStartupSuite) {
         # Compile a separate, checked library object for the three optional
         # integrations. No dependency checkout or other DLL is modified.
         $generated="$base.Optional.cpp"
-        $hde=@(Get-ChildItem -LiteralPath (Join-Path $buildDir '.gens\commonlibsse-ng\windows\x64\releasedbg') -Recurse -Filter 'hde64.h' -File)
-        if ($hde.Count -ne 1) { throw 'Expected the original CommonLib instruction-length decoder.' }
+        $hde=Find-StartupHeader 'hde64.h'
         $optionFlags=@($compile | Where-Object {$_ -ne $source -and $_ -ne "/Fo$base.obj"})
-        $optionFlags+="/I$($hde[0].DirectoryName)"
+        $optionFlags+="/I$($hde.DirectoryName)"
         $optionFlags+='/Istartup\combo'
         if ($TestOptionalStorage) {
             $mock="$out\OptionalFailureTest.cpp"
@@ -339,6 +504,10 @@ try {
     $exports = dumpbin.exe /nologo /exports "$base.dll"
     foreach ($item in 'SKSEPlugin_Load','SKSEPlugin_Query','SKSEPlugin_Version') {
         if (!($exports -match "\b$item\b")) { throw "Missing export $item" }
+        if ($ActiveStartupSuite) { Write-Output "PASS export $item" }
+    }
+    if ($ActiveStartupSuite) {
+        Copy-Item -LiteralPath '.\startup\suite\ActiveStartupSuite.ini' -Destination "$base.ini"
     }
     Get-FileHash -LiteralPath "$base.dll"
 } finally {

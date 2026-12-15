@@ -9,6 +9,10 @@
 #include <atomic>
 #include <chrono>
 #include <filesystem>
+#ifdef STARTUP_SUITE_MODULE
+#include "../suite/SuiteModules.h"
+#include <mutex>
+#endif
 
 namespace {
     namespace names=startup::names;
@@ -79,7 +83,12 @@ namespace {
     thread_local bool busy{};
     bool audit{};
     std::uint64_t elapsedNS{};
+#ifdef STARTUP_SUITE_MODULE
+    std::mutex cacheMutex;
+    std::atomic_uint64_t executed{};
+#else
     std::uint64_t executed{};
+#endif
 
     Form* resolve(const std::string& key) {
         if (!active.load(std::memory_order_acquire) || busy) return native(key);
@@ -89,6 +98,14 @@ namespace {
             ++foreign;
             return native(key);
         }
+#ifdef STARTUP_SUITE_MODULE
+        // The UI thread can end the session between the fast check and here.
+        std::unique_lock lock(cacheMutex);
+        if (!active.load(std::memory_order_acquire)) {
+            lock.unlock();
+            return native(key);
+        }
+#endif
         struct Guard { Guard(){ busy=true; } ~Guard(){ busy=false; } } guard;
         const auto enter=Clock::now();
         Game game;
@@ -98,9 +115,14 @@ namespace {
     }
 
     bool install(bool preparing=false) {
+#ifdef STARTUP_SUITE_MODULE
+        const bool verify=startup::suite::settings().audit(startup::suite::Module::SkyPatcherForms);
+        if (native) return false;
+#else
         const bool verify=std::filesystem::exists(L"Data\\SKSE\\Plugins\\SkyrimStartupForms.audit");
         const bool fast=std::filesystem::exists(L"Data\\SKSE\\Plugins\\SkyrimStartupForms.fast");
         if (verify==fast || native) return false;
+#endif
         const auto base=startup::modules::confirmed(L"SkyPatcher.dll",supported,resolver,1070,functionHash);
         if (!base) return false;
         for (auto a:callers)
@@ -140,6 +162,26 @@ namespace {
         active.store(true,std::memory_order_release);
         return true;
     }
+    void finishSession() {
+        if (!active.exchange(false)) return;
+#ifdef STARTUP_SUITE_MODULE
+        std::lock_guard lock(cacheMutex);
+#else
+        if (owner.load() && owner.load()!=GetCurrentThreadId()) {
+            SKSE::log::warn("Unexpected loader thread"); return;
+        }
+#endif
+        const auto s=cache->counts;
+        const auto disabled=cache->disabled();
+        executed=s.fast;
+        cache->release();
+#ifdef STARTUP_SUITE_MODULE
+        cache.reset();
+#endif
+        SKSE::log::info("FORMEND1 {} {} {} {} {} {} {} {} {} {} {} {} {}",
+            s.calls,s.learned,s.reuse,s.checked,s.fast,s.fallback,s.stale,s.mismatch,s.failed,
+            foreign.load(),disabled,owner.load(),elapsedNS);
+    }
     void onMessage(SKSE::MessagingInterface::Message* message) {
         if (!message) return;
         using Msg=SKSE::MessagingInterface;
@@ -154,22 +196,23 @@ namespace {
             try {
                 if (!install()) SKSE::log::warn("StartupForms idle: mode, module identity or call conflict");
             } catch (...) { SKSE::log::warn("StartupForms unavailable"); }
-        } else if (message->type==Msg::kDataLoaded && active.exchange(false)) {
-            if (owner.load() && owner.load()!=GetCurrentThreadId()) {
-                SKSE::log::warn("Unexpected loader thread"); return;
-            }
-            const auto& s=cache->counts;
-            executed=s.fast;
-            SKSE::log::info("FORMEND1 {} {} {} {} {} {} {} {} {} {} {} {} {}",
-                s.calls,s.learned,s.reuse,s.checked,s.fast,s.fallback,s.stale,s.mismatch,s.failed,
-                foreign.load(),cache->disabled(),owner.load(),elapsedNS);
-            cache->release();
+#ifndef STARTUP_SUITE_MODULE
+        } else if (message->type==Msg::kDataLoaded) {
+            finishSession();
+#endif
         } else if (message->type==Msg::kPostLoadGame) {
-            SKSE::log::info("FORMSAVE1 {} {}",active.load(),executed);
+            SKSE::log::info("FORMSAVE1 {} {}",active.load(),static_cast<std::uint64_t>(executed));
         }
     }
 }
 
+#ifdef STARTUP_SUITE_MODULE
+namespace startup::suite::SkyPatcherForms {
+    void onInputLoaded(Message* m) { onMessage(m); }
+    void finish() { finishSession(); }
+    void onPostLoadGame(Message* m) { onMessage(m); }
+}
+#else
 SKSE_PLUGIN_VERSION = [] {
     SKSE::PluginVersionData v{};
     v.PluginName(name);
@@ -188,3 +231,4 @@ SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* skse) {
     const auto* bus=SKSE::GetMessagingInterface();
     return bus && bus->RegisterListener(onMessage);
 }
+#endif

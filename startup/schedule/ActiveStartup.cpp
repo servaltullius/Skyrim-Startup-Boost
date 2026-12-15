@@ -1,5 +1,8 @@
 // Only the thread executing this SKSE listener. Finish before the post-load helper.
 #include "PCH.h"
+#ifdef STARTUP_SUITE_MODULE
+#include "../suite/SuiteModules.h"
+#endif
 #include "Placement.h"
 #include "RecentActivity.h"
 #if defined(STARTUP_EARLY_CORE)
@@ -87,6 +90,12 @@ void listen(SKSE::MessagingInterface::Message* msg){
 }
 } // namespace
 
+#ifdef STARTUP_SUITE_MODULE
+namespace startup::suite::ActiveStartup {
+void onPostPostLoad(Message* m) { listen(m); }
+void onInputLoaded(Message* m) { listen(m); }
+void onLoad() {
+#else
 SKSE_PLUGIN_VERSION = [] {
     SKSE::PluginVersionData v{};
     v.PluginName(name);
@@ -103,9 +112,11 @@ SKSE_PLUGIN_QUERY(const SKSE::QueryInterface* skse, SKSE::PluginInfo* info) {
 
 SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* skse){
     if(!skse || skse->IsEditor() || skse->RuntimeVersion()!=runtime)return false;
+#endif
     const auto before=Timer::now();
     Snapshot baseline;
     baseline.take();
+#ifndef STARTUP_SUITE_MODULE
     SKSE::Init(skse,{.logName=name});
 #if defined(STARTUP_COMPILER_TRAINING)
     const bool profiled=startup::compiler::train();
@@ -114,12 +125,17 @@ SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* skse){
 #endif
     const auto* bus=SKSE::GetMessagingInterface();
     if(!bus || !bus->RegisterListener(listen))return false;
+#endif
     const auto thread=GetCurrentThread();
     owner=GetCurrentThreadId();
     priority=GetThreadPriority(thread);
     try{
         // Keep both control and treatment in the same build. Timing includes this interval.
+#ifdef STARTUP_SUITE_MODULE
+        enabled=settings().allows(Module::ActiveStartup);
+#else
         enabled=std::filesystem::is_regular_file(L"Data\\SKSE\\Plugins\\ActiveStartup.fast");
+#endif
         if(baseline.ok && startup::placement::defaults(thread)){
             std::this_thread::sleep_until(before+std::chrono::milliseconds(16));
             Slots scores{};
@@ -141,5 +157,9 @@ SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* skse){
     initialCpu=GetCurrentProcessorNumber();
     start.sample();
     prepareUs=std::chrono::duration_cast<std::chrono::microseconds>(start.at-before).count();
+#ifdef STARTUP_SUITE_MODULE
+}
+#else
     return true;
+#endif
 }

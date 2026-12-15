@@ -1,6 +1,9 @@
 #include "PCH.h"
 #include "StartupCompilers.h"
 #include <ShlObj.h>
+#ifdef STARTUP_SUITE_MODULE
+#include "../suite/SuiteModules.h"
+#endif
 
 namespace {
     using namespace StartupD3D;
@@ -34,23 +37,23 @@ namespace {
         return file;
     }
 
-    void event(SKSE::MessagingInterface::Message* m) {
-        if (!m || ended) return;
+    void handle(std::uint32_t type) {
+        if (ended) return;
         using Bus=SKSE::MessagingInterface;
         try {
-            if (m->type==Bus::kPostLoad || m->type==Bus::kPostPostLoad) {
+            if (type==Bus::kPostLoad || type==Bus::kPostPostLoad) {
                 if (!open) {
                     StartupCompilers::begin(archivePath());
                     open=true;
                 }
                 auto added=StartupCompilers::scan();
-                SKSE::log::info("D3DSTART1 {} {} {} {}",GetCurrentProcessId(),m->type,
+                SKSE::log::info("D3DSTART1 {} {} {} {}",GetCurrentProcessId(),type,
                                 added,StartupCompilers::compilerCount());
-            } else if (m->type==Bus::kInputLoaded || m->type==Bus::kDataLoaded) {
+            } else if (type==Bus::kInputLoaded || type==Bus::kDataLoaded) {
                 ended=true;
                 if (!open) return;
                 auto s=StartupCompilers::finish();
-                if (s.outstanding && m->type==Bus::kInputLoaded) {
+                if (type==Bus::kInputLoaded && (s.outstanding || StartupCompilers::isArmed())) {
                     ended=false;
                     SKSE::log::info("D3DDRAIN1 {}",s.outstanding);
                     return;
@@ -66,7 +69,21 @@ namespace {
             SKSE::log::warn("D3D cache unavailable or partially disabled");
         }
     }
+    void event(SKSE::MessagingInterface::Message* m) {
+        if (m) handle(m->type);
+    }
 }
+#ifdef STARTUP_SUITE_MODULE
+namespace startup::suite::D3DCache {
+    void onPostLoad(Message* m) { event(m); }
+    void onPostPostLoad(Message* m) {
+        if (settings().allows(Module::D3DCache)) event(m);
+        else handle(SKSE::MessagingInterface::kInputLoaded); // Late legacy DLL, drain the first scan.
+    }
+    void onInputLoaded(Message* m) { event(m); }
+    void onDataLoaded(Message* m) { event(m); }
+}
+#else
 SKSE_PLUGIN_VERSION = [] {
     SKSE::PluginVersionData data{};
     data.PluginName(plugin);
@@ -90,3 +107,4 @@ SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* skse)
     const auto* bus=SKSE::GetMessagingInterface();
     return bus && bus->RegisterListener(event);
 }
+#endif

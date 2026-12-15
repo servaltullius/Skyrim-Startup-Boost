@@ -1,0 +1,131 @@
+#pragma once
+
+#include "SuiteConfig.h"
+
+namespace startup::suite {
+    struct LegacyFile {
+        Module module;
+        const wchar_t* filename;
+    };
+    inline constexpr LegacyFile legacyFiles[]{
+        {Module::ActiveStartup, L"ActiveStartup.dll"},
+        {Module::ActiveStartup, L"ActiveStartupCore.dll"},
+        {Module::ActiveStartup, L"ActiveStartupTraining.dll"},
+        {Module::ToolhelpFast, L"ActiveToolhelpFast.dll"},
+        {Module::ChildWalk, L"SkyrimChildWalk.dll"},
+        {Module::SkyPatcherForms, L"SkyrimStartupForms.dll"},
+        {Module::SkyPatcherForms, L"SkyrimStartupFormsLocal.dll"},
+        {Module::SkyPatcherForms, L"SkyrimStartupFormsPrepared.dll"},
+        {Module::Placement, L"SkyrimStartupPlacement.dll"},
+        {Module::Placement, L"SkyrimStartupSchedule.dll"},
+        {Module::Placement, L"SkyrimStartupHandoff.dll"},
+        {Module::Placement, L"SkyrimStartupComplement.dll"},
+        {Module::InitWait, L"SkyrimStartupWait.dll"},
+        {Module::D3DCache, L"StartupD3DCache.dll"},
+        {Module::FontCache, L"StartupFontCache.dll"},
+        {Module::VMSync, L"StartupVMSync.dll"},
+        {Module::IniCache, L"SkyrimLoadTrace.dll"},
+        {Module::IniCache, L"SkyrimLoadTraceIniPlus.dll"},
+        {Module::IniCache, L"SkyrimLoadTraceSuite.dll"},
+        {Module::IniCache, L"SkyrimLoadTraceIniFast.dll"},
+        {Module::IniCache, L"SkyrimLoadTraceIniAudit.dll"}
+    };
+
+    inline std::filesystem::path imagePath(HMODULE image) {
+        std::wstring path(32768, L'\0');
+        const auto n = GetModuleFileNameW(image, path.data(), static_cast<DWORD>(path.size()));
+        if (!n || n >= path.size()) return {};
+        path.resize(n);
+        return path;
+    }
+
+    struct PluginPaths {
+        std::filesystem::path dll;
+        std::filesystem::path plugins;
+
+        ConfigResult read() const {
+            auto ini = dll;
+            ini.replace_extension(L".ini");
+            if (!dll.empty()) {
+                auto result = readConfig(ini);
+                if (result.status != ReadStatus::missing) return result;
+            }
+            return readConfig(plugins / L"ActiveStartupSuite.ini");
+        }
+
+        bool legacyPresent(const wchar_t* filename) const {
+            const auto exists = [](const std::filesystem::path& path) {
+                const auto attr = GetFileAttributesW(path.c_str());
+                return attr != INVALID_FILE_ATTRIBUTES && !(attr & FILE_ATTRIBUTE_DIRECTORY);
+            };
+            return GetModuleHandleW(filename) ||
+                   (!dll.empty() && exists(dll.parent_path() / filename)) ||
+                   exists(plugins / filename);
+        }
+    };
+
+    inline bool legacyLoaded(Module id) noexcept {
+        for (const auto& entry : legacyFiles)
+            if (entry.module == id && GetModuleHandleW(entry.filename)) return true;
+        return false;
+    }
+
+    inline bool needsMenu(const Config& cfg) noexcept {
+        return cfg.allows(Module::InitWait) || cfg.allows(Module::Placement) ||
+               cfg.allows(Module::SkyPatcherForms);
+    }
+
+#ifdef STARTUP_SUITE_MODULE
+    const Config& settings() noexcept;
+    using Message = SKSE::MessagingInterface::Message;
+    namespace ActiveStartup {
+        void onLoad();
+        void onPostPostLoad(Message*);
+        void onInputLoaded(Message*);
+    }
+    namespace ToolhelpFast {
+        void onLoad();
+        void onDataLoaded(Message*);
+    }
+    namespace ChildWalk {
+        void onInputLoaded(Message*);
+        void onDataLoaded(Message*);
+        void onPostLoadGame(Message*);
+    }
+    namespace SkyPatcherForms {
+        void onInputLoaded(Message*);
+        void finish();
+        void onPostLoadGame(Message*);
+    }
+    namespace Placement {
+        void onLoad();
+        void onPostPostLoad(Message*);
+        void onInputLoaded(Message*);
+        void onDataLoaded(Message*);
+        void onMainMenu();
+    }
+    namespace InitWait {
+        void onInputLoaded(Message*);
+        void onMainMenu();
+    }
+    namespace D3DCache {
+        void onPostLoad(Message*);
+        void onPostPostLoad(Message*);
+        void onInputLoaded(Message*);
+        void onDataLoaded(Message*);
+    }
+    namespace FontCache {
+        void onPostPostLoad(Message*);
+        void onInputLoaded(Message*);
+        void onDataLoaded(Message*);
+    }
+    namespace VMSync {
+        void onPostPostLoad(Message*);
+        void onDataLoaded(Message*);
+    }
+    namespace IniCache {
+        void onPostPostLoad(Message*);
+        void onInputLoaded(Message*);
+    }
+#endif
+}
