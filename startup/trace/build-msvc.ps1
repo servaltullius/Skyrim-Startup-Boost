@@ -53,13 +53,15 @@ param(
     [switch]$TestVMSync,
     [switch]$ActiveStartupSuite,
     [switch]$TestStartupSuite,
+    [switch]$OarTrial,
     [string]$PrebuiltLibDir
 )
 $ErrorActionPreference = 'Stop'
+if ($OarTrial -and (!$ActiveStartupSuite -or !$BuildRoot)) { throw 'Use OarTrial with ActiveStartupSuite and a separate build root.' }
 if ($TestStartupSuite -and !$ActiveStartupSuite) { throw 'Use TestStartupSuite with ActiveStartupSuite.' }
 if ($ActiveStartupSuite) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial') {
             throw 'Select the integrated startup suite only.'
         }
     }
@@ -376,6 +378,7 @@ try {
     if ($StartupFileCost) { $compile += '/DSTARTUP_FILECOST=1' }
     if ($StartupBlocks) { $compile += "/I$CompressionRoot\zlib" }
     $compile += $sdkFlags.Include
+    if ($OarTrial) { $compile += '/DSTARTUP_OAR_TRIAL=1' }
     if ($StartupD3DCache -or $ActiveToolhelpFast -or $ActiveStartupSuite) {
         $mh=Find-StartupHeader 'MinHook.h'
         $mhSrc=Join-Path $mh.Directory.Parent.FullName 'src'
@@ -402,6 +405,14 @@ try {
             if ($LASTEXITCODE) { throw "$stem test link failed" }
             & "$test.exe"
             if ($LASTEXITCODE) { throw "$stem test failed" }
+            if ($OarTrial) {
+                cl.exe @testFlags /W4 /WX "/Fo$out\OarProjectIndex.obj" tests\OarProjectIndex.cpp
+                if ($LASTEXITCODE) { throw 'OAR index test compilation failed' }
+                link.exe /nologo /machine:x64 "/out:$out\OarProjectIndex.exe" "$out\OarProjectIndex.obj" @($sdkFlags.Library)
+                if ($LASTEXITCODE) { throw 'OAR index test link failed' }
+                & "$out\OarProjectIndex.exe"
+                if ($LASTEXITCODE) { throw 'OAR index tests failed' }
+            }
         }
         if ($TestD3DCache) {
             $test="$base.Tests"
@@ -448,12 +459,14 @@ try {
         $objects = @()
         $moduleFlags = @($compile | Where-Object { $_ -ne $source -and $_ -ne "/Fo$base.obj" })
         $moduleFlags += '/DSTARTUP_SUITE_MODULE=1'
-        foreach ($file in $source,'.\startup\schedule\ActiveStartup.cpp','.\startup\toolhelp\ActiveToolhelpFast.cpp',
+        $suiteSources = @($source,'.\startup\schedule\ActiveStartup.cpp','.\startup\toolhelp\ActiveToolhelpFast.cpp',
                  '.\startup\children\ChildWalk.cpp','.\startup\resolve\StartupForms.cpp',
                  '.\startup\schedule\StartupSchedule.cpp','.\startup\wait\StartupWait.cpp',
                  '.\startup\shaders\StartupD3DCache.cpp','.\startup\fonts\StartupFontCache.cpp',
                  '.\startup\vmsync\StartupVMSync.cpp','.\startup\trace\IniTrial.cpp',
-                 '.\startup\kid\SuiteKid.cpp','.\startup\compass\SuiteCompass.cpp') {
+                 '.\startup\kid\SuiteKid.cpp','.\startup\compass\SuiteCompass.cpp')
+        if ($OarTrial) { $suiteSources += '.\startup\oar\SuiteOar.cpp' }
+        foreach ($file in $suiteSources) {
             $unit = [IO.Path]::GetFileNameWithoutExtension($file)
             $obj = "$base.$unit.obj"
             $flags = $moduleFlags + "/Fo$obj"
@@ -509,6 +522,7 @@ try {
     }
     if ($ActiveStartupSuite) {
         Copy-Item -LiteralPath '.\startup\suite\ActiveStartupSuite.ini' -Destination "$base.ini"
+        if ($OarTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[OarProjects]`r`nEnabled=1`r`nAudit=0" }
     }
     Get-FileHash -LiteralPath "$base.dll"
 } finally {

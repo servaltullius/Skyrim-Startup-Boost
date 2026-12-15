@@ -10,7 +10,11 @@ namespace startup::suite {
     namespace {
         constexpr char name[] = "ActiveStartupSuite";
         constexpr auto runtime = SKSE::RUNTIME_SSE_1_6_1170;
+#ifdef STARTUP_OAR_TRIAL
+        constexpr REL::Version version{1, 2, 0, 1};
+#else
         constexpr REL::Version version{1, 1, 0, 0};
+#endif
         using Bus = SKSE::MessagingInterface;
         Config config;
         bool d3dStarted{};
@@ -48,6 +52,9 @@ namespace startup::suite {
             if (config.allows(Module::SkyPatcherForms))
                 invokeModule(Module::SkyPatcherForms, SkyPatcherForms::finish);
             if (config.allows(Module::KidIndex)) invokeModule(Module::KidIndex, KidIndex::finish);
+#ifdef STARTUP_OAR_TRIAL
+            if (config.allows(Module::OarProjects)) invokeModule(Module::OarProjects, OarProjects::finish);
+#endif
             SKSE::log::info("SUITE_MENU1 pid={}", GetCurrentProcessId());
         }
 
@@ -120,6 +127,9 @@ namespace startup::suite {
                 run(Module::IniCache, IniCache::onInputLoaded);
                 break;
             case Bus::kDataLoaded: {
+#ifdef STARTUP_OAR_TRIAL
+                if (config.allows(Module::OarProjects)) invokeModule(Module::OarProjects, OarProjects::start);
+#endif
                 if (config.allows(Module::KidIndex)) invokeModule(Module::KidIndex, KidIndex::start);
                 run(Module::FontCache, FontCache::onDataLoaded);
                 if (d3dStarted) invokeModule(Module::D3DCache, D3DCache::onDataLoaded, m);

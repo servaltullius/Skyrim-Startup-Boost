@@ -71,6 +71,9 @@ namespace startup::suite {
     }
 
     inline bool needsMenu(const Config& cfg) noexcept {
+#ifdef STARTUP_OAR_TRIAL
+        if (cfg.allows(Module::OarProjects)) return true;
+#endif
         return cfg.allows(Module::InitWait) || cfg.allows(Module::Placement) ||
                cfg.allows(Module::SkyPatcherForms) || cfg.allows(Module::KidIndex);
     }
@@ -79,6 +82,9 @@ namespace startup::suite {
     const Config& settings() noexcept;
     namespace KidIndex { void start(); void finish(); }
     namespace CompassWait { void start(); void finish(); }
+#ifdef STARTUP_OAR_TRIAL
+    namespace OarProjects { void start(); void finish(); }
+#endif
     using Message = SKSE::MessagingInterface::Message;
     namespace ActiveStartup {
         void onLoad();

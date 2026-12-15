@@ -682,7 +682,8 @@ class Documents(unittest.TestCase):
     def test_readme_covers_modules_legacy_files_and_requirements(self):
         text = suite.readme().decode()
         config = (suite.SUITE / 'SuiteConfig.h').read_text(encoding='utf-8')
-        modules = re.findall(r'"(\w+)"', config.split('moduleNames[]', 1)[1].split('};', 1)[0])
+        names = config.split('moduleNames[]', 1)[1].split('};', 1)[0]
+        modules = re.findall(r'"(\w+)"', re.sub(r'#ifdef STARTUP_OAR_TRIAL.*?#endif', '', names, flags=re.S))
         self.assertEqual(len(modules), 12)
         legacy = re.findall(r'L"([\w.]+\.dll)"', (suite.SUITE / 'SuiteModules.h').read_text(encoding='utf-8'))
         self.assertEqual(len(legacy), 21)

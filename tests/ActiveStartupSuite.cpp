@@ -39,7 +39,10 @@ namespace {
 
     constexpr std::string_view sections[]{
         "ActiveStartup", "ToolhelpFast", "ChildWalk", "SkyPatcherForms", "Placement",
-        "InitWait", "D3DCache", "FontCache", "VMSync", "IniCache", "KidIndex", "CompassWait"
+        "InitWait", "D3DCache", "FontCache", "VMSync", "IniCache", "KidIndex", "CompassWait",
+#ifdef STARTUP_OAR_TRIAL
+        "OarProjects",
+#endif
     };
     static_assert(std::size(sections) == moduleCount);
 
@@ -100,7 +103,11 @@ namespace {
             const auto selected = parseConfig(text).config;
             const auto disabled = parseConfig(text + "[GENERAL]\nEnabled=0\n").config;
             CHECK(!needsMenu(disabled));
-            CHECK(needsMenu(selected) == (one == Module::InitWait || one == Module::Placement ||
+            bool trialMenu=false;
+#ifdef STARTUP_OAR_TRIAL
+            trialMenu=one==Module::OarProjects;
+#endif
+            CHECK(needsMenu(selected) == (trialMenu || one == Module::InitWait || one == Module::Placement ||
                                           one == Module::SkyPatcherForms || one == Module::KidIndex));
             for (std::size_t j = 0; j < moduleCount; ++j) {
                 const auto id = static_cast<Module>(j);

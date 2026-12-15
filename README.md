@@ -8,6 +8,8 @@ Skyrim Steam 1.6.1170과 SKSE 2.2.8용 단일 DLL에 12개 모듈을 통합했�
 
 로컬 시험판 `ActiveStartupSuite-AE1170-v1.1.0-22B193D03B.zip`은 빌드 루트의 `SkyrimStartup/dist`에 있다. [설치 안내](startup/suite/docs/README.md) · [검증 기록](verification/suitePhase2/RESULTS.md) · [패키지 명세](verification/suitePhase2/package.json)
 
+[OAR 실험판 1.2.0.1](verification/suiteOar/RESULTS.md)은 별도 시험에서 1.1.0 평균 104.146초, 가속판 평균 **93.244초**를 기록했다. 기본 남녀 프로젝트 생성은 평균 6.217초 줄었고 90초 목표까지 3.244초가 남았다. 각 2회 측정이며 동순위 애니메이션의 실제 선택은 미검증이다. `-OarTrial` 전용으로 기존 ZIP에 포함하지 않았다.
+
 ## 이전 개발판 — ActiveStartupSuite 1.0.0
 
 Skyrim 1.6.1170용 단일 SKSE DLL에 자체 모듈 10종을 통합했다. [설치 안내](startup/suite/docs/README.md) · [검증 기록](verification/suitePhase1/RESULTS.md) · [패키저](startup/suite/package_suite.py) · [빌드](startup/trace/build-msvc.ps1)
