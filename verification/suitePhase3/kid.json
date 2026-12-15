@@ -1,0 +1,733 @@
+{
+  "original": "E7526B84193E04CAB0B73735698311A36C0851C3726C7EF6CF57E2C6AA2065CE",
+  "history": {
+    "file_study": {
+      "suiteIO2": {
+        "log_sha256": "4110c692b3339288c9f9c8bba735e406a7df2037a6b9c2943393eb751536b4c3",
+        "lookup_us": 2407502,
+        "distribution_us": 1768997,
+        "listener_ms": 4777.418
+      },
+      "suiteIO3": {
+        "log_sha256": "bffccc7731e868389fe4acebff89339d4127b48f06c906a24a7686caede8344e",
+        "lookup_us": 2432982,
+        "distribution_us": 1731037,
+        "listener_ms": 4766.764
+      }
+    },
+    "source145": {
+      "B3": {
+        "log_sha256": "5892b2f5c6b7b0ef73f3bee23f062560c9e29d92ed11e9b1c53233dba9a6e5b1",
+        "candidates": 28740983,
+        "by_kind": {
+          "14": 21,
+          "18": 2025516,
+          "21": 21616,
+          "22": 7570382,
+          "23": 180703,
+          "24": 1818,
+          "26": 6526653,
+          "27": 1748781,
+          "30": 38832,
+          "32": 81467,
+          "39": 325,
+          "40": 358,
+          "41": 10214409,
+          "42": 2023,
+          "45": 12,
+          "46": 276144,
+          "52": 1153,
+          "104": 50770
+        },
+        "lookup_us": 262688,
+        "distribution_us": 682891,
+        "listener_ms": 1387.4927
+      },
+      "B4": {
+        "log_sha256": "5aa6887383bebe92d99f28f3735f33e39d492a6b29c3a989f3dcbf2e44b36f80",
+        "candidates": 28740983,
+        "by_kind": {
+          "14": 21,
+          "18": 2025516,
+          "21": 21616,
+          "22": 7570382,
+          "23": 180703,
+          "24": 1818,
+          "26": 6526653,
+          "27": 1748781,
+          "30": 38832,
+          "32": 81467,
+          "39": 325,
+          "40": 358,
+          "41": 10214409,
+          "42": 2023,
+          "45": 12,
+          "46": 276144,
+          "52": 1153,
+          "104": 50770
+        },
+        "lookup_us": 341440,
+        "distribution_us": 793644,
+        "listener_ms": 1606.0712
+      },
+      "B7": {
+        "log_sha256": "ebd6dd5add59933292b18b14ea513ac8b3d9b651d6787e8fbb51fef430f3c069",
+        "candidates": 28740987,
+        "by_kind": {
+          "14": 21,
+          "18": 2025516,
+          "21": 21616,
+          "22": 7570382,
+          "23": 180703,
+          "24": 1818,
+          "26": 6526657,
+          "27": 1748781,
+          "30": 38832,
+          "32": 81467,
+          "39": 325,
+          "40": 358,
+          "41": 10214409,
+          "42": 2023,
+          "45": 12,
+          "46": 276144,
+          "52": 1153,
+          "104": 50770
+        },
+        "lookup_us": 291024,
+        "distribution_us": 757631,
+        "listener_ms": 1484.3533
+      }
+    },
+    "gap": {
+      "lookup_s": 2.121858,
+      "distribution_s": 1.005295,
+      "listener_s": 3.2794519
+    }
+  },
+  "runs": {
+    "Audit": {
+      "references": [
+        "suitePhase3Fast1"
+      ],
+      "high_heel": 499,
+      "dll": "7A8CB3623F8A69FC8025080FCCA0653630FF90402FF264378910C694ED1FA820",
+      "ini": "2D729833805991BD2E834FB0D80D11BB023146F6365D363DE72D5A24DC77B7D9",
+      "snapshot": "8EFE39D5FB6EB88C2C5A1A03B06C80AB85770CCCBFD0B10C3484A318121BC3D7",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-15T20:55:45.0930713+09:00",
+      "end": "2026-12-15T20:59:08.1617085+09:00",
+      "cpu": 32,
+      "mo_game_s": 15.711,
+      "menu_s": 107.527,
+      "load_s": 26.081,
+      "world": {
+        "load_s": 26.081,
+        "settle_s": 35,
+        "world_diff": [],
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 1729,
+        "save_lines": 2,
+        "player_fields": [],
+        "combat": null,
+        "save": "TN_autotest_base"
+      },
+      "lookup_s": 3.572066,
+      "distribution_s": 21.756761,
+      "listener_s": 25.966682,
+      "live": {
+        "mode": "audit",
+        "index": {
+          "items": 91436,
+          "candidates": 28404992,
+          "total": 271716103,
+          "accepted": 853169,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": {
+          "queries": 48141,
+          "total": 366139223,
+          "candidates": 14398133,
+          "checks": 48141,
+          "different": 0,
+          "roots": 25764,
+          "visits": 279602994,
+          "hits": 278154603,
+          "verified": 278154603,
+          "lookup_us": 84112,
+          "reference_us": 844570,
+          "deps_us": 1442111
+        },
+        "trampoline": 120,
+        "cache_hits": 118,
+        "extra": {
+          "paths": 367,
+          "used": 367,
+          "path_checks": 367,
+          "path_us": 183,
+          "path_ref_us": 611283,
+          "words": 3719,
+          "indexed": 3718,
+          "observed": 3718,
+          "probes": 5982,
+          "word_us": 1436,
+          "word_ref_us": 234258
+        },
+        "kinds": [
+          {
+            "kind": 14,
+            "forms": 1131,
+            "before": 21,
+            "after": 21
+          },
+          {
+            "kind": 18,
+            "forms": 15503,
+            "before": 9171835,
+            "after": 2025516
+          },
+          {
+            "kind": 21,
+            "forms": 3088,
+            "before": 21616,
+            "after": 21616
+          },
+          {
+            "kind": 22,
+            "forms": 10539,
+            "before": 11638424,
+            "after": 7570382
+          },
+          {
+            "kind": 23,
+            "forms": 990,
+            "before": 212383,
+            "after": 180703
+          },
+          {
+            "kind": 24,
+            "forms": 6289,
+            "before": 1818,
+            "after": 1818
+          },
+          {
+            "kind": 26,
+            "forms": 24607,
+            "before": 6526653,
+            "after": 6526653
+          },
+          {
+            "kind": 27,
+            "forms": 5054,
+            "before": 2496771,
+            "after": 1743728
+          },
+          {
+            "kind": 30,
+            "forms": 374,
+            "before": 168606,
+            "after": 33597
+          },
+          {
+            "kind": 32,
+            "forms": 3514,
+            "before": 81467,
+            "after": 21733
+          },
+          {
+            "kind": 39,
+            "forms": 243,
+            "before": 325,
+            "after": 325
+          },
+          {
+            "kind": 40,
+            "forms": 2042,
+            "before": 358,
+            "after": 358
+          },
+          {
+            "kind": 41,
+            "forms": 14029,
+            "before": 14843930,
+            "after": 9989967
+          },
+          {
+            "kind": 42,
+            "forms": 202,
+            "before": 2023,
+            "after": 2023
+          },
+          {
+            "kind": 45,
+            "forms": 973,
+            "before": 5850,
+            "after": 12
+          },
+          {
+            "kind": 46,
+            "forms": 1247,
+            "before": 824795,
+            "after": 235101
+          },
+          {
+            "kind": 52,
+            "forms": 25,
+            "before": 1303,
+            "after": 669
+          },
+          {
+            "kind": 104,
+            "forms": 1586,
+            "before": 53927,
+            "after": 50770
+          }
+        ],
+        "lock": {
+          "control_ns": 741256100,
+          "lock_ns": 704265300,
+          "build_ns": 27168100,
+          "quick_ns": 29595000,
+          "hits": 91418
+        },
+        "logs": {
+          "ActiveStartupSuite": "998A7DD4099D37DF67438FC832B4735A1BE6A4DFE4F8D1F3FF8C20AE4A3CBE17",
+          "skse64": "F2F64B09B1FDC88B2E809E145FF5AFBBF84DCBFA99377612E4E36B74ECB497C8",
+          "LoadAccel": "2CC8C0A11649CBD55E727D28FA0C683CB0506FBA4D8F87F80644AA0D95277D0D",
+          "Modex": "6829FDC272E9909BAE08ADF12B70C9EF2EDDCE80F620122CF63C338A93500400",
+          "po3_KeywordItemDistributor": "746C181EB581FC830C8BA046CFB1EC87F6C0445A6FC60E7308A795B3AE4DC87B",
+          "OpenAnimationReplacer": "32E5524947C71857ABA4D248E6A5CE73B6A515908AA88DBF2198E48E52007D38"
+        },
+        "kid_matches": [
+          1
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "lookup_s": 3.572066,
+        "distribution_s": 21.756761,
+        "listener_s": 25.966682,
+        "listener_bounds_ms": [
+          25965.67,
+          25967.7448
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true
+    },
+    "A1": {
+      "references": [
+        "suiteQueryRef2"
+      ],
+      "high_heel": 503,
+      "dll": "7A8CB3623F8A69FC8025080FCCA0653630FF90402FF264378910C694ED1FA820",
+      "ini": "C663753B7D06E90852204524AEA457834DE1432A1759F8E8B93A9F6F286E05BE",
+      "snapshot": "8EFE39D5FB6EB88C2C5A1A03B06C80AB85770CCCBFD0B10C3484A318121BC3D7",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-15T20:59:34.4200478+09:00",
+      "end": "2026-12-15T21:02:36.7530031+09:00",
+      "cpu": 26,
+      "mo_game_s": 15.121,
+      "menu_s": 87.166,
+      "load_s": 25.329,
+      "world": {
+        "load_s": 25.329,
+        "settle_s": 35,
+        "world_diff": [
+          "player"
+        ],
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 1677,
+        "save_lines": 2,
+        "player_fields": [
+          "actorValues"
+        ],
+        "combat": null,
+        "save": "TN_autotest_base"
+      },
+      "lookup_s": 2.45011,
+      "distribution_s": 1.846438,
+      "listener_s": 4.911408,
+      "live": {
+        "mode": "control",
+        "index": {
+          "items": 91436,
+          "candidates": 46052111,
+          "total": 271716103,
+          "accepted": 853173,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": null,
+        "trampoline": 120,
+        "cache_hits": 118,
+        "logs": {
+          "ActiveStartupSuite": "F283D66BCC3991AE5CF213FC7B73F4CF80CF835DAF10ED9B59AC0EFE6DA53E9F",
+          "skse64": "3C826679C57C20785F122EB82D67D771B003DBC1042041ED5F5A69ABF4B2BEAD",
+          "LoadAccel": "69A2D334A11998953F66AEEEF3A38EE90BE96282BDE954F8A44ABAACDD802D01",
+          "Modex": "24BA3D949836ED42456F388C29BC069AE0CEBC1195E7255E5CD22D86412DE99C",
+          "po3_KeywordItemDistributor": "48C15186CA44D8C8163976F1D643FE4349CEDC7A79E29006014B7F9A5DD2F362",
+          "OpenAnimationReplacer": "D483D268BAC6285EB04FD7C2B7E07AE0BA2FC4B85060E6F13D8D588BE05FDF6C"
+        },
+        "kid_matches": [
+          2
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "lookup_s": 2.45011,
+        "distribution_s": 1.846438,
+        "listener_s": 4.911408,
+        "listener_bounds_ms": [
+          4910.3867,
+          4912.4376
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true
+    },
+    "B1": {
+      "references": [
+        "suiteQueryRef1",
+        "suitePhase3Fast1"
+      ],
+      "high_heel": 499,
+      "dll": "7A8CB3623F8A69FC8025080FCCA0653630FF90402FF264378910C694ED1FA820",
+      "ini": "A2A8B0735E8A3A0107D8EFAE7D3253C9AFCE793DB149BC0817DF5B3C4DDB84C8",
+      "snapshot": "8EFE39D5FB6EB88C2C5A1A03B06C80AB85770CCCBFD0B10C3484A318121BC3D7",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-15T21:02:55.8893713+09:00",
+      "end": "2026-12-15T21:05:54.1365866+09:00",
+      "cpu": 36,
+      "mo_game_s": 15.309,
+      "menu_s": 83.066,
+      "load_s": 24.749,
+      "world": {
+        "load_s": 24.749,
+        "settle_s": 35,
+        "world_diff": [],
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 1723,
+        "save_lines": 2,
+        "player_fields": [],
+        "changed_values": [],
+        "combat": null,
+        "save": "TN_autotest_base"
+      },
+      "lookup_s": 0.618093,
+      "distribution_s": 0.950715,
+      "listener_s": 2.196061,
+      "live": {
+        "mode": "fast",
+        "index": {
+          "items": 91436,
+          "candidates": 28404994,
+          "total": 271716103,
+          "accepted": 853169,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": {
+          "queries": 48141,
+          "total": 366139223,
+          "candidates": 14398133,
+          "checks": 878,
+          "different": 0,
+          "roots": 25764,
+          "visits": 1407729,
+          "hits": 924795,
+          "verified": 14575,
+          "lookup_us": 74901,
+          "reference_us": 17295,
+          "deps_us": 8077
+        },
+        "trampoline": 120,
+        "cache_hits": 118,
+        "extra": {
+          "paths": 367,
+          "used": 367,
+          "path_checks": 131,
+          "path_us": 101,
+          "path_ref_us": 207086,
+          "words": 3719,
+          "indexed": 3718,
+          "observed": 184,
+          "probes": 5982,
+          "word_us": 1198,
+          "word_ref_us": 10524
+        },
+        "logs": {
+          "ActiveStartupSuite": "A85A4339F983F152A970E1156CACCC4321BFBBE3CF01692BD10AB530B240F44B",
+          "skse64": "0D996D01B4C5DDCD97B69D13E80890A18171EB4B0480DAEE8B4676642E184A62",
+          "LoadAccel": "714AE9D807DA02CE63059E5FE51C7C249B39B12533CB087F41ADC8B16D5FC9C6",
+          "Modex": "620EBB55ADC72C2E75B09481FA231AB4CDEA87198FDDD515E4AB1A51927E83AE",
+          "po3_KeywordItemDistributor": "B08BD03CDA8A049BE99B0D1DEE741220E16471906E91BAE6C83FCF1A50BBBF36",
+          "OpenAnimationReplacer": "377CB945BCAEF26164FD9F00A3DDF424B88949BD0786D994D6A706FFCFE25B84"
+        },
+        "kid_matches": [
+          1
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "lookup_s": 0.618093,
+        "distribution_s": 0.950715,
+        "listener_s": 2.196061,
+        "listener_bounds_ms": [
+          2194.9949,
+          2197.0904
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true
+    },
+    "B2": {
+      "references": [
+        "suiteQueryRef1",
+        "suitePhase3Fast1"
+      ],
+      "high_heel": 499,
+      "dll": "7A8CB3623F8A69FC8025080FCCA0653630FF90402FF264378910C694ED1FA820",
+      "ini": "A2A8B0735E8A3A0107D8EFAE7D3253C9AFCE793DB149BC0817DF5B3C4DDB84C8",
+      "snapshot": "8EFE39D5FB6EB88C2C5A1A03B06C80AB85770CCCBFD0B10C3484A318121BC3D7",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-15T21:06:13.0067456+09:00",
+      "end": "2026-12-15T21:09:10.4835440+09:00",
+      "cpu": 13,
+      "mo_game_s": 14.966,
+      "menu_s": 83.164,
+      "load_s": 25.09,
+      "world": {
+        "load_s": 25.09,
+        "settle_s": 35,
+        "world_diff": [],
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 1725,
+        "save_lines": 2,
+        "player_fields": [],
+        "changed_values": [],
+        "combat": null,
+        "save": "TN_autotest_base"
+      },
+      "lookup_s": 0.62195,
+      "distribution_s": 0.809495,
+      "listener_s": 2.056193,
+      "live": {
+        "mode": "fast",
+        "index": {
+          "items": 91436,
+          "candidates": 28404994,
+          "total": 271716103,
+          "accepted": 853169,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": {
+          "queries": 48141,
+          "total": 366139223,
+          "candidates": 14398133,
+          "checks": 878,
+          "different": 0,
+          "roots": 25764,
+          "visits": 1370570,
+          "hits": 895402,
+          "verified": 14116,
+          "lookup_us": 76224,
+          "reference_us": 17571,
+          "deps_us": 7892
+        },
+        "trampoline": 120,
+        "cache_hits": 118,
+        "extra": {
+          "paths": 367,
+          "used": 367,
+          "path_checks": 131,
+          "path_us": 108,
+          "path_ref_us": 210398,
+          "words": 3719,
+          "indexed": 3718,
+          "observed": 184,
+          "probes": 5982,
+          "word_us": 1173,
+          "word_ref_us": 10268
+        },
+        "logs": {
+          "ActiveStartupSuite": "8991AFFC80C3680F9D41365E00C2101D5492CD7EDF89D9EC61D6A97630C4B4C1",
+          "skse64": "6D2D4D21DAF2C6BA755E2407EABCE2A7F7C1A2BB46A62D4E9D3872A4609DF9B6",
+          "LoadAccel": "0C8D0285FA18A7B220CE6DB98BC6970D9009624985A549BF4F66BAB1988D6F0A",
+          "Modex": "79482E1959B55946286F80B535D5310624754EE01C68062603464B3CC9DEB05E",
+          "po3_KeywordItemDistributor": "536A43FFAE28111FD52570AFD5AF78E0102F6D91D6FBAE49EB0584672F5F98F9",
+          "OpenAnimationReplacer": "C322F05ED0E769EBCBC747A8E8391E9D79632DC2162A97D437B9633B13E0DD57"
+        },
+        "kid_matches": [
+          1
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "lookup_s": 0.62195,
+        "distribution_s": 0.809495,
+        "listener_s": 2.056193,
+        "listener_bounds_ms": [
+          2055.1754,
+          2057.3147
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true
+    },
+    "A2": {
+      "references": [
+        "suiteQueryRef1"
+      ],
+      "high_heel": 499,
+      "dll": "7A8CB3623F8A69FC8025080FCCA0653630FF90402FF264378910C694ED1FA820",
+      "ini": "C663753B7D06E90852204524AEA457834DE1432A1759F8E8B93A9F6F286E05BE",
+      "snapshot": "8EFE39D5FB6EB88C2C5A1A03B06C80AB85770CCCBFD0B10C3484A318121BC3D7",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-15T21:09:29.2958383+09:00",
+      "end": "2026-12-15T21:12:29.7634619+09:00",
+      "cpu": 14,
+      "mo_game_s": 15.348,
+      "menu_s": 85.321,
+      "load_s": 25.267,
+      "world": {
+        "load_s": 25.267,
+        "settle_s": 35,
+        "world_diff": [],
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 1693,
+        "save_lines": 2,
+        "player_fields": [],
+        "changed_values": [],
+        "combat": null,
+        "save": "TN_autotest_base"
+      },
+      "lookup_s": 2.411997,
+      "distribution_s": 1.911335,
+      "listener_s": 4.93937,
+      "live": {
+        "mode": "control",
+        "index": {
+          "items": 91436,
+          "candidates": 46052107,
+          "total": 271716103,
+          "accepted": 853169,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": null,
+        "trampoline": 120,
+        "cache_hits": 118,
+        "logs": {
+          "ActiveStartupSuite": "3E10AB24809101DC9DB47924C84BEB6025A9C330016BB60C93C9F7B665F2ADC4",
+          "skse64": "C981EBB054FC711E704A133141F7730DFC32DE2EB1E7E37E519FA144013C6C13",
+          "LoadAccel": "2218E35269E8511B5B12D507784E4F503457881ED32FF067D6B3CA63AAEE3C18",
+          "Modex": "1A7A3EE63C9E95B92EAC8E6D94DE4B893E4BACCD95EDE1F16FE94C5CA6397FB0",
+          "po3_KeywordItemDistributor": "0405A762DA998CF9BCCA450E10933D76E21182270CFAFDF3E0DC52C1FAE59614",
+          "OpenAnimationReplacer": "B68BB042E9BA049CB34DB90191E8FE19AA446B04FE15E2B91EB587F1C75200E9"
+        },
+        "kid_matches": [
+          1
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "lookup_s": 2.411997,
+        "distribution_s": 1.911335,
+        "listener_s": 4.93937,
+        "listener_bounds_ms": [
+          4938.3299,
+          4940.389
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true
+    }
+  },
+  "paired": {
+    "lookup_s": {
+      "off": 2.431053,
+      "on": 0.620022,
+      "pair1": -1.832017,
+      "pair2": -1.790047,
+      "delta": -1.811032
+    },
+    "distribution_s": {
+      "off": 1.878887,
+      "on": 0.880105,
+      "pair1": -0.895723,
+      "pair2": -1.10184,
+      "delta": -0.998782
+    },
+    "listener_s": {
+      "off": 4.925389,
+      "on": 2.126127,
+      "pair1": -2.715347,
+      "pair2": -2.883177,
+      "delta": -2.799262
+    },
+    "menu_s": {
+      "off": 86.2435,
+      "on": 83.115,
+      "pair1": -4.1,
+      "pair2": -2.157,
+      "delta": -3.1285
+    },
+    "load_s": {
+      "off": 25.298,
+      "on": 24.9195,
+      "pair1": -0.58,
+      "pair2": -0.177,
+      "delta": -0.3785
+    }
+  },
+  "failed_world_checks": [
+    "A1"
+  ]
+}

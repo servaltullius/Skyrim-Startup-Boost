@@ -26,6 +26,9 @@ namespace startup::suite::KidIndex {
     using Mask = Startup::Candidates;
     using Ids = std::vector<std::size_t>;
 
+#ifdef STARTUP_KID_TRIAL
+    using Special = bool(*)(const std::string&);
+#endif
     class Index {
         Mask base, indirect;
         Startup::Patterns patterns;
@@ -35,6 +38,10 @@ namespace startup::suite::KidIndex {
         std::size_t remaining=16384;
         RE::FormType type;
         bool simple;
+#ifdef STARTUP_KID_TRIAL
+        Special special{};
+        std::unordered_map<std::string,Ids> models;
+#endif
 
         static std::string folded(std::string_view value) {
             std::string out(value);
@@ -42,6 +49,18 @@ namespace startup::suite::KidIndex {
             return out;
         }
         bool key(const Filter& filter, std::size_t i) {
+#ifdef STARTUP_KID_TRIAL
+            if (special && simple) {
+                if (auto s=std::get_if<std::string>(&filter); s && !s->contains('\0')) {
+                    // AV and archetype tokens may also match the name. Never
+                    // discard one based on name or editor ID alone.
+                    if (special(*s)) return false;
+                    names[folded(*s)].push_back(i);
+                    if (s->contains(".nif")) models[*s].push_back(i);
+                    return true;
+                }
+            }
+#endif
             // Keep actor-value and archetype checks on the native path.
             if (auto s=std::get_if<std::string>(&filter); s && simple &&
                 (type==RE::FormType::Armor || type==RE::FormType::Ammo ||
@@ -62,6 +81,18 @@ namespace startup::suite::KidIndex {
                 exact[*form].push_back(i);
                 return true;
             }
+#ifdef STARTUP_KID_TRIAL
+            if (special) {
+                using F=RE::FormType;
+                const auto kind=(*form)->GetFormType();
+                if ((kind==F::Enchantment && (type==F::Weapon || type==F::Armor)) ||
+                    (kind==F::Projectile && (type==F::Ammo || type==F::MagicEffect)) ||
+                    (kind==F::Armor && type==F::Race) || (kind==F::Spell && type==F::Book)) {
+                    exact[*form].push_back(i);
+                    return true;
+                }
+            }
+#endif
             if ((*form)->GetFormType()!=type) return false;
             // A same-type match can involve inheritance or other relationships.
             // Only use equality where KID has an explicit identity comparison.
@@ -115,8 +146,15 @@ namespace startup::suite::KidIndex {
                 if (upper(c)!=Startup::fold(static_cast<unsigned char>(c))) return false;
             return true;
         }
-        Index(std::span<const Rule> rules,RE::FormType kind,bool ascii) :
+        Index(std::span<const Rule> rules,RE::FormType kind,bool ascii
+#ifdef STARTUP_KID_TRIAL
+              ,Special check=nullptr
+#endif
+              ) :
             base(rules.size()),indirect(rules.size()),type(kind),simple(ascii) {
+#ifdef STARTUP_KID_TRIAL
+            special=check;
+#endif
             for(std::size_t i=0;i<rules.size();++i) rule(rules[i].filters,i);
             patterns.build();
         }
@@ -127,12 +165,22 @@ namespace startup::suite::KidIndex {
             }
         }
         Mask start(RE::TESForm* form,const std::string& edid,const std::string& name,
-                   const std::string& model,RE::BGSKeywordForm* keywords,bool mayInherit=true) const {
+                   const std::string& model,RE::BGSKeywordForm* keywords,bool mayInherit=true
+#ifdef STARTUP_KID_TRIAL
+                   ,const RE::TESForm* linked=nullptr
+#endif
+                   ) const {
             auto result=base;
             auto id=form->GetFormID();
             include(plugins,id>>24,result);
             if ((id>>24)==0xfe) include(plugins,id>>12,result);
             include(exact,form,result);
+#ifdef STARTUP_KID_TRIAL
+            if (special) {
+                if (!models.empty()) include(models,model,result);
+                if (linked) include(exact,linked,result);
+            }
+#endif
             if (!names.empty()) {
                 include(names,folded(edid),result);
                 include(names,folded(name),result);

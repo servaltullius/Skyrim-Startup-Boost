@@ -55,7 +55,9 @@ namespace startup::suite {
 #ifdef STARTUP_PHASE3
         "WheelerPixels",
 #endif
-#ifdef STARTUP_QUERY_TRIAL
+#ifdef STARTUP_KID_TRIAL
+        "KidTrial",
+#elif defined(STARTUP_QUERY_TRIAL)
         "KidQueries",
 #endif
 #ifdef STARTUP_ATTR_TRIAL

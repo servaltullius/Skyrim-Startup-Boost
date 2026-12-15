@@ -58,7 +58,9 @@ namespace {
 #ifdef STARTUP_PHASE3
         "WheelerPixels",
 #endif
-#ifdef STARTUP_QUERY_TRIAL
+#ifdef STARTUP_KID_TRIAL
+        "KidTrial",
+#elif defined(STARTUP_QUERY_TRIAL)
         "KidQueries",
 #endif
 #ifdef STARTUP_ATTR_TRIAL
@@ -98,7 +100,13 @@ namespace {
 
     void configTests() {
         checkDefaults(parseConfig("").config);
-#ifdef STARTUP_QUERY_TRIAL
+#ifdef STARTUP_KID_TRIAL
+        CHECK(!parseConfig("[KidIndex]\nEnabled=1\n[KidTrial]\nAudit=1").config.allows(Module::KidQueries));
+        const auto invalid = parseConfig("[KidTrial]\nEnabled=maybe");
+        CHECK(invalid.invalidValues == 1 && !invalid.config.allows(Module::KidQueries));
+        const auto audit = parseConfig("[KidTrial]\nEnabled=1\nAudit=1").config;
+        CHECK(audit.allows(Module::KidQueries) && audit.audit(Module::KidQueries));
+#elif defined(STARTUP_QUERY_TRIAL)
         CHECK(!parseConfig("[KidIndex]\nEnabled=1\n[KidQueries]\nAudit=1").config.allows(Module::KidQueries));
         const auto invalid = parseConfig("[KidQueries]\nEnabled=maybe");
         CHECK(invalid.invalidValues == 1 && !invalid.config.allows(Module::KidQueries));

@@ -21,6 +21,9 @@ namespace startup::suite {
         // into the next patch instead of advertising 1.2.0.0 again.
         constexpr REL::Version version{1, 2, 1, 0};
         static_assert(version.pack() == REL::Version{1, 2, 0, 15}.pack() + 1);
+#elif defined(STARTUP_KID_TRIAL)
+        constexpr REL::Version version{1, 2, 1, 2};
+        static_assert(version.pack() == REL::Version{1, 2, 1, 1}.pack() + 1);
 #elif defined(STARTUP_ATTR_TRIAL)
         constexpr REL::Version version{1, 2, 1, 1};
         static_assert(version.pack() == REL::Version{1, 2, 1, 0}.pack() + 1);

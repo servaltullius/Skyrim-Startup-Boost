@@ -9,7 +9,7 @@
 namespace RE {
     enum class FormType { Armor, Weapon, Ammo, Scroll, Book, KeyMaster, SoulGem, Flora,
                           Activator, Furniture, Race, TalkingActivator, Location, Keyword,
-                          Spell, MagicEffect, Misc, AlchemyItem, Ingredient, Enchantment };
+                          Spell, MagicEffect, Misc, AlchemyItem, Ingredient, Enchantment, Projectile };
     struct TESForm {
         FormType type;
         std::uint32_t id;
@@ -36,12 +36,12 @@ inline bool checkKidIndex() {
         return false;
     using F=RE::FormType;
     RE::TESForm a{F::Armor,0xfe009ace}, b{F::Armor,0x2000c80};
-    RE::TESFile master{2},light{0xfe009},other{0xfe008};
+    RE::TESFile master{2},light{0xfe009},otherFile{0xfe008};
     RE::BGSKeyword k{{F::Keyword,0x1},"Required"},next{{F::Keyword,0x2},"NewKey"};
     RE::BGSKeywordForm list{{&k}};
     std::vector<Rule> rules(15);
     rules[0].filters.all={&a};
-    rules[1].filters.match={&master,&other};
+    rules[1].filters.match={&master,&otherFile};
     rules[2].filters.match={&light};
     rules[3].filters.any={"arm","frost"};
     rules[4].filters.match={&b,std::string("named")};
