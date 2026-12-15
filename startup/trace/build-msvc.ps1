@@ -56,16 +56,18 @@ param(
     [switch]$OarTrial,
     [switch]$CastTrial,
     [switch]$FileTrial,
+    [switch]$SourceTrial,
     [string]$PrebuiltLibDir
 )
 $ErrorActionPreference = 'Stop'
 if ($OarTrial -and (!$ActiveStartupSuite -or !$BuildRoot)) { throw 'Use OarTrial with ActiveStartupSuite and a separate build root.' }
+if ($SourceTrial -and (!$OarTrial -or $CastTrial -or $FileTrial)) { throw 'SourceTrial requires OarTrial without CastTrial or FileTrial.' }
 if ($FileTrial -and (!$OarTrial -or $CastTrial)) { throw 'FileTrial requires OarTrial without CastTrial.' }
 if ($CastTrial -and !$OarTrial) { throw 'Use CastTrial with OarTrial and a separate build root.' }
 if ($TestStartupSuite -and !$ActiveStartupSuite) { throw 'Use TestStartupSuite with ActiveStartupSuite.' }
 if ($ActiveStartupSuite) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial') {
             throw 'Select the integrated startup suite only.'
         }
     }
@@ -384,6 +386,7 @@ try {
     $compile += $sdkFlags.Include
     if ($OarTrial) { $compile += '/DSTARTUP_OAR_TRIAL=1' }
     if ($CastTrial) { $compile += '/DSTARTUP_CAST_TRIAL=1' }
+    if ($SourceTrial) { $compile += '/DSTARTUP_SOURCE_TRIAL=1' }
     if ($FileTrial) { $compile += '/DSTARTUP_FILE_TRIAL=1' }
     if ($StartupD3DCache -or $ActiveToolhelpFast -or $ActiveStartupSuite) {
         $mh=Find-StartupHeader 'MinHook.h'
@@ -426,6 +429,14 @@ try {
                 if ($LASTEXITCODE) { throw 'Cast table test link failed' }
                 & "$out\CastTable.exe"
                 if ($LASTEXITCODE) { throw 'Cast table tests failed' }
+            }
+            if ($SourceTrial) {
+                cl.exe @testFlags /W4 /WX "/Fo$out\SourceLists.obj" tests\SourceLists.cpp
+                if ($LASTEXITCODE) { throw 'Source list test compilation failed' }
+                link.exe /nologo /machine:x64 "/out:$out\SourceLists.exe" "$out\SourceLists.obj" @($sdkFlags.Library)
+                if ($LASTEXITCODE) { throw 'Source list test link failed' }
+                & "$out\SourceLists.exe"
+                if ($LASTEXITCODE) { throw 'Source list tests failed' }
             }
             if ($FileTrial) {
                 cl.exe @testFlags /W4 /WX "/Fo$out\PluginFiles.obj" tests\PluginFiles.cpp
@@ -495,6 +506,7 @@ try {
                  '.\startup\kid\SuiteKid.cpp','.\startup\compass\SuiteCompass.cpp')
         if ($OarTrial) { $suiteSources += '.\startup\oar\SuiteOar.cpp' }
         if ($CastTrial) { $suiteSources += '.\startup\cast\SuiteCast.cpp' }
+        if ($SourceTrial) { $suiteSources += '.\startup\sources\SuiteSources.cpp' }
         if ($FileTrial) { $suiteSources += '.\startup\pluginfiles\SuiteFiles.cpp' }
         foreach ($file in $suiteSources) {
             $unit = [IO.Path]::GetFileNameWithoutExtension($file)
@@ -554,6 +566,7 @@ try {
         Copy-Item -LiteralPath '.\startup\suite\ActiveStartupSuite.ini' -Destination "$base.ini"
         if ($OarTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[OarProjects]`r`nEnabled=1`r`nAudit=0" }
         if ($CastTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[DynamicCastCache]`r`nEnabled=1`r`nAudit=0" }
+        if ($SourceTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[SourceLists]`r`nEnabled=1`r`nAudit=0" }
         if ($FileTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[PluginFiles]`r`nEnabled=1`r`nAudit=0" }
     }
     Get-FileHash -LiteralPath "$base.dll"

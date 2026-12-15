@@ -91,6 +91,9 @@ namespace startup::suite {
 #ifdef STARTUP_FILE_TRIAL
     namespace PluginFiles { void start(); void input(); void finish(); }
 #endif
+#ifdef STARTUP_SOURCE_TRIAL
+    namespace SourceLists { void start(); void finish(); }
+#endif
     using Message = SKSE::MessagingInterface::Message;
     namespace ActiveStartup {
         void onLoad();

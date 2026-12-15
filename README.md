@@ -14,6 +14,8 @@ Skyrim Steam 1.6.1170과 SKSE 2.2.8용 단일 DLL에 12개 모듈을 통합했�
 
 [플러그인 파일 매핑 실험](verification/suiteFiles/RESULTS.md)에서 읽기와 매핑 비용은 원본 평균 0.495초, 전체 매핑 0.639초, 선별 매핑 0.554초였다. 같은 기간 OAR 기준판의 메뉴 준비는 평균 **86.660초**였고 두 매핑 방식은 모두 92초를 넘겼다. 각 2회 측정이며 실행 전후 부하가 달랐다. 원본 읽기를 유지하고 매핑은 별도 시험 빌드에서만 켤 수 있게 했다.
 
+[원본 파일 목록 실험 1.2.0.5](verification/suiteSources/RESULTS.md)은 기존 LoadAccel과 함께 새 목록을 추가할 때 전체 검색을 줄인다. OAR 기준판과 각 3회 비교에서 메뉴 준비 중앙값은 87.766초에서 **86.324초**로 줄었고 첫 세이브 로드는 23.949초에서 24.461초로 늘었다. 세 쌍 중 두 쌍에서 메뉴가 빨라졌다. `-SourceTrial` 전용이며 기본판 적용은 보류했다.
+
 ## 이전 개발판 — ActiveStartupSuite 1.0.0
 
 Skyrim 1.6.1170용 단일 SKSE DLL에 자체 모듈 10종을 통합했다. [설치 안내](startup/suite/docs/README.md) · [검증 기록](verification/suitePhase1/RESULTS.md) · [패키저](startup/suite/package_suite.py) · [빌드](startup/trace/build-msvc.ps1)

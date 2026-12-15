@@ -20,6 +20,9 @@ namespace startup::suite {
 #ifdef STARTUP_FILE_TRIAL
         PluginFiles,
 #endif
+#ifdef STARTUP_SOURCE_TRIAL
+        SourceLists,
+#endif
         Count
     };
     inline constexpr std::string_view moduleNames[]{
@@ -33,6 +36,9 @@ namespace startup::suite {
 #endif
 #ifdef STARTUP_FILE_TRIAL
         "PluginFiles",
+#endif
+#ifdef STARTUP_SOURCE_TRIAL
+        "SourceLists",
 #endif
     };
     inline constexpr auto moduleCount = std::size(moduleNames);

@@ -10,7 +10,9 @@ namespace startup::suite {
     namespace {
         constexpr char name[] = "ActiveStartupSuite";
         constexpr auto runtime = SKSE::RUNTIME_SSE_1_6_1170;
-#ifdef STARTUP_FILE_TRIAL
+#ifdef STARTUP_SOURCE_TRIAL
+        constexpr REL::Version version{1, 2, 0, 5};
+#elif defined(STARTUP_FILE_TRIAL)
         constexpr REL::Version version{1, 2, 0, 4};
 #elif defined(STARTUP_CAST_TRIAL)
         constexpr REL::Version version{1, 2, 0, 2};
@@ -135,12 +137,18 @@ namespace startup::suite {
                 }
                 if (d3dStarted) invokeModule(Module::D3DCache, D3DCache::onInputLoaded, m);
                 run(Module::IniCache, IniCache::onInputLoaded);
+#ifdef STARTUP_SOURCE_TRIAL
+                if (config.allows(Module::SourceLists)) invokeModule(Module::SourceLists, SourceLists::start);
+#endif
 #ifdef STARTUP_CAST_TRIAL
                 if (config.allows(Module::DynamicCastCache))
                     invokeModule(Module::DynamicCastCache, DynamicCastCache::start);
 #endif
                 break;
             case Bus::kDataLoaded: {
+#ifdef STARTUP_SOURCE_TRIAL
+                if (config.allows(Module::SourceLists)) invokeModule(Module::SourceLists, SourceLists::finish);
+#endif
 #ifdef STARTUP_FILE_TRIAL
                 if (config.allows(Module::PluginFiles)) invokeModule(Module::PluginFiles, PluginFiles::finish);
 #endif

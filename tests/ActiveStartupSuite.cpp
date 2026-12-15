@@ -49,6 +49,9 @@ namespace {
 #ifdef STARTUP_FILE_TRIAL
         "PluginFiles",
 #endif
+#ifdef STARTUP_SOURCE_TRIAL
+        "SourceLists",
+#endif
     };
     static_assert(std::size(sections) == moduleCount);
 
