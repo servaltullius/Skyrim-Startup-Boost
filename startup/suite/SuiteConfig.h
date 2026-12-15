@@ -26,6 +26,9 @@ namespace startup::suite {
 #ifdef STARTUP_PHASE3
         WheelerPixels,
 #endif
+#ifdef STARTUP_QUERY_TRIAL
+        KidQueries,
+#endif
         Count
     };
     inline constexpr std::string_view moduleNames[]{
@@ -46,6 +49,9 @@ namespace startup::suite {
 #ifdef STARTUP_PHASE3
         "WheelerPixels",
 #endif
+#ifdef STARTUP_QUERY_TRIAL
+        "KidQueries",
+#endif
     };
     inline constexpr auto moduleCount = std::size(moduleNames);
     static_assert(moduleCount == static_cast<std::size_t>(Module::Count));
@@ -65,6 +71,10 @@ namespace startup::suite {
 #endif
 #endif
         std::array<Options, moduleCount> modules{};
+#ifdef STARTUP_QUERY_TRIAL
+        // Existing, missing and unreadable INIs must keep KID's original queries.
+        Config() noexcept { modules[static_cast<std::size_t>(Module::KidQueries)].enabled = false; }
+#endif
 #ifdef STARTUP_FILE_TRIAL
         bool mappedReads{};
 #endif

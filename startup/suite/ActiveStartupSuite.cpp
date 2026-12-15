@@ -10,7 +10,9 @@ namespace startup::suite {
     namespace {
         constexpr char name[] = "ActiveStartupSuite";
         constexpr auto runtime = SKSE::RUNTIME_SSE_1_6_1170;
-#ifdef STARTUP_PHASE3
+#ifdef STARTUP_QUERY_TRIAL
+        constexpr REL::Version version{1, 2, 0, 13};
+#elif defined(STARTUP_PHASE3)
         constexpr REL::Version version{1, 2, 0, 7};
 #elif defined(STARTUP_BETA1)
         constexpr REL::Version version{1, 2, 0, 6};
@@ -62,6 +64,9 @@ namespace startup::suite {
             if (config.allows(Module::SkyPatcherForms))
                 invokeModule(Module::SkyPatcherForms, SkyPatcherForms::finish);
             if (config.allows(Module::KidIndex)) invokeModule(Module::KidIndex, KidIndex::finish);
+#ifdef STARTUP_QUERY_TRIAL
+            if (config.allows(Module::KidQueries)) invokeModule(Module::KidQueries, KidQueries::finish);
+#endif
 #ifdef STARTUP_OAR_TRIAL
             if (config.allows(Module::OarProjects)) invokeModule(Module::OarProjects, OarProjects::finish);
 #endif
@@ -168,6 +173,9 @@ namespace startup::suite {
                 if (config.allows(Module::OarProjects)) invokeModule(Module::OarProjects, OarProjects::start);
 #endif
                 if (config.allows(Module::KidIndex)) invokeModule(Module::KidIndex, KidIndex::start);
+#ifdef STARTUP_QUERY_TRIAL
+                if (config.allows(Module::KidQueries)) invokeModule(Module::KidQueries, KidQueries::start);
+#endif
 #ifdef STARTUP_PHASE3
                 start(Module::WheelerPixels, WheelerPixels::onEvent);
 #endif

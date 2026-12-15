@@ -56,12 +56,14 @@ param(
     [switch]$OarTrial,
     [switch]$Beta1,
     [switch]$Phase3,
+    [switch]$QueryTrial,
     [switch]$CastTrial,
     [switch]$FileTrial,
     [switch]$SourceTrial,
     [string]$PrebuiltLibDir
 )
 $ErrorActionPreference = 'Stop'
+if ($QueryTrial -and !$Phase3) { throw 'QueryTrial requires Phase3.' }
 if ($Phase3) {
     if ($Beta1 -or $FileTrial -or $CastTrial) { throw 'Phase3 uses its own experimental build.' }
     $Beta1 = $true
@@ -77,7 +79,7 @@ if ($CastTrial -and !$OarTrial) { throw 'Use CastTrial with OarTrial and a separ
 if ($TestStartupSuite -and !$ActiveStartupSuite) { throw 'Use TestStartupSuite with ActiveStartupSuite.' }
 if ($ActiveStartupSuite) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Phase3') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Phase3','QueryTrial') {
             throw 'Select the integrated startup suite only.'
         }
     }
@@ -400,6 +402,7 @@ try {
             "/pathmap:$CommonLibRoot=commonlibsse-ng", "/pathmap:$out=generated",
             "/pathmap:$((Get-Location).Path)=.")
     }
+    if ($QueryTrial) { $compile += '/DSTARTUP_QUERY_TRIAL=1' }
     if ($Phase3) { $compile += '/DSTARTUP_PHASE3=1' }
     if ($OarTrial) { $compile += '/DSTARTUP_OAR_TRIAL=1' }
     if ($CastTrial) { $compile += '/DSTARTUP_CAST_TRIAL=1' }
@@ -530,6 +533,7 @@ try {
                  '.\startup\vmsync\StartupVMSync.cpp','.\startup\trace\IniTrial.cpp',
                  '.\startup\kid\SuiteKid.cpp','.\startup\compass\SuiteCompass.cpp')
         if ($OarTrial) { $suiteSources += '.\startup\oar\SuiteOar.cpp' }
+        if ($QueryTrial) { $suiteSources += '.\startup\kid\SuiteQueries.cpp' }
         if ($Phase3) { $suiteSources += '.\startup\pixels\StartupPixels.cpp' }
         if ($Beta1) { $suiteSources += '.\startup\oar\SuiteAttributes.cpp' }
         if ($CastTrial) { $suiteSources += '.\startup\cast\SuiteCast.cpp' }
@@ -608,6 +612,7 @@ try {
         if ($Phase3) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "DiscoverRoots=1`r`n`r`n[WheelerPixels]`r`nEnabled=1`r`nAudit=0" }
         if ($CastTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[DynamicCastCache]`r`nEnabled=1`r`nAudit=0" }
         if ($SourceTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[SourceLists]`r`nEnabled=1`r`nAudit=0" }
+        if ($QueryTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[KidQueries]`r`nEnabled=0`r`nAudit=0" }
         if ($FileTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[PluginFiles]`r`nEnabled=1`r`nAudit=0" }
     }
     Get-FileHash -LiteralPath "$base.dll"

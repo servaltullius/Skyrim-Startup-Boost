@@ -1,5 +1,8 @@
 #include "../startup/suite/SuiteModules.h"
 #include "KidIndexFixture.h"
+#ifdef STARTUP_QUERY_TRIAL
+#include "../startup/kid/QueryCandidates.h"
+#endif
 #include <MinHook.h>
 #include <cstdio>
 #include <fstream>
@@ -55,6 +58,9 @@ namespace {
 #ifdef STARTUP_PHASE3
         "WheelerPixels",
 #endif
+#ifdef STARTUP_QUERY_TRIAL
+        "KidQueries",
+#endif
     };
     static_assert(std::size(sections) == moduleCount);
 
@@ -62,12 +68,25 @@ namespace {
         CHECK(cfg.enabled && cfg.extended);
         for (std::size_t i = 0; i < moduleCount; ++i) {
             const auto id = static_cast<Module>(i);
+#ifdef STARTUP_QUERY_TRIAL
+            if (id == Module::KidQueries) {
+                CHECK(!cfg.allows(id) && !cfg.audit(id));
+                continue;
+            }
+#endif
             CHECK(cfg.allows(id) && !cfg.audit(id));
         }
     }
 
     void configTests() {
         checkDefaults(parseConfig("").config);
+#ifdef STARTUP_QUERY_TRIAL
+        CHECK(!parseConfig("[KidIndex]\nEnabled=1\n[KidQueries]\nAudit=1").config.allows(Module::KidQueries));
+        const auto invalid = parseConfig("[KidQueries]\nEnabled=maybe");
+        CHECK(invalid.invalidValues == 1 && !invalid.config.allows(Module::KidQueries));
+        const auto audit = parseConfig("[KidQueries]\nEnabled=1\nAudit=1").config;
+        CHECK(audit.allows(Module::KidQueries) && audit.audit(Module::KidQueries));
+#endif
 #ifdef STARTUP_BETA1
 #ifdef STARTUP_PHASE3
         CHECK(!parseConfig("[General]\nDiscoverRoots=1").config.discoverRoots);
@@ -135,6 +154,9 @@ namespace {
             bool trialMenu=false;
 #ifdef STARTUP_OAR_TRIAL
             trialMenu=one==Module::OarProjects;
+#endif
+#ifdef STARTUP_QUERY_TRIAL
+            trialMenu=trialMenu || one==Module::KidQueries;
 #endif
             CHECK(needsMenu(selected) == (trialMenu || one == Module::InitWait || one == Module::Placement ||
                                           one == Module::SkyPatcherForms || one == Module::KidIndex));
@@ -369,6 +391,36 @@ int main() {
     try {
         configTests();
         candidateTests();
+#ifdef STARTUP_QUERY_TRIAL
+        struct Keyword { std::string formEditorID; };
+        Keyword a{"name"}, b{"long name"}, c{"name"}, d{"한글"}, e{""};
+        std::vector<Keyword*> first{&a, &b}, second{&d, &e};
+        KidQueries::Candidates<decltype(first)> index;
+        CHECK(index.select(first, "name")->back() == &a);
+        first.push_back(&c);
+        const auto& duplicates = *index.select(first, "name");
+        CHECK(duplicates.size() == 2 && duplicates.front() == &a && duplicates.back() == &c);
+        CHECK(index.select(first, "x")->empty());
+        first.resize(1);
+        CHECK(index.select(first, "name")->size() == 1);
+        CHECK(index.select(second, "한글")->back() == &d);
+        CHECK(index.select(second, "")->back() == &e);
+        std::vector<Keyword*> replacement{&b, &a};
+        second.swap(replacement);
+        CHECK(index.select(second, "한글")->empty());
+        CHECK(index.select(second, "name")->back() == &a);
+        second.push_back(nullptr);
+        CHECK(!index.select(second, "name"));
+        KidQueries::Misses misses;
+        misses.begin(&a, &first);
+        CHECK(!misses.known(&c));
+        misses.remember(&c);
+        CHECK(misses.known(&c) && misses.same(&a, &first));
+        CHECK(!misses.same(&a, &second) && !misses.same(&b, &first));
+        misses.begin(&a, &first);
+        CHECK(!misses.known(&c));
+        std::puts("PASS KID query order, growth, shrink, empty and Unicode IDs, graph scope");
+#endif
         fileTests();
         legacyTests();
         hookTests();

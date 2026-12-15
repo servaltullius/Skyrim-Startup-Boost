@@ -1,0 +1,1887 @@
+{
+  "suiteQueryRef1/B1": {
+    "menu": 85.539,
+    "load": 23.852,
+    "game_menu": 69.52,
+    "mo_game": 16.019,
+    "stages": {
+      "init_input": 16.256,
+      "input_data": 23.297,
+      "data_menu": 27.695
+    },
+    "cpu": 16,
+    "bg_launch": 1.42,
+    "bg_ready": 0.56,
+    "kid": 1.96081,
+    "kid_lookup": 2.436599,
+    "effects": 377,
+    "oar_sections": [
+      1.465,
+      0.348,
+      0.634
+    ],
+    "oar_parsing": [
+      0.26,
+      0.104,
+      0.129
+    ],
+    "skypatcher": 1.073041,
+    "form_cache": true,
+    "counts": {
+      "inventory": 248,
+      "quests": 127,
+      "mcm": 109,
+      "skyui": 12,
+      "player": 1,
+      "difficulty": 1
+    },
+    "kid_rows": 5786,
+    "modules": [
+      "CNO_WAIT installed=true",
+      "CNO_DONE skipped_waits=1 disable=0",
+      "KID_INDEX installed=true audit=false",
+      "KID_GROUPS count=18 byte_compatible=18",
+      "KID_DONE items=91436 candidates=46052107 total=271716103 accepted=853169 missed=0 fallback=0 disable=0"
+    ],
+    "warnings": 0,
+    "dll_sha256": "BFBB0E4BC6E4CF0A082F79734170B44F052D152870EF989FAF5772B50773388F",
+    "ini_sha256": "6A38163C503714915C64631DA46398AF0D7BFA0DFFABC70D7C32BFEC8D16A395",
+    "kid_removed": 0,
+    "kid_added": 0,
+    "world_diff": [],
+    "oar_sha256": "A433CF83AF7878DCAD14177FD6FF209FBE5DBA5059741F18B4DF82E24400AF4E",
+    "effects_removed": 0,
+    "effects_added": 0,
+    "oar_counts": {
+      "projects": 17,
+      "duplicates": 9,
+      "flags": 1434,
+      "warnings": 102,
+      "errors": 2
+    },
+    "oar_digests": {
+      "projects": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33",
+      "duplicates": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773",
+      "flags": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d",
+      "warnings": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7",
+      "errors": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+    },
+    "oar_diffs": {},
+    "oar_default_duplicates": {
+      "DefaultMale": 11728,
+      "DefaultFemale": 12140
+    },
+    "oar_updates": [
+      0.238,
+      0.498
+    ],
+    "oar_modules": [
+      "OAR_PROJECTS installed=true audit=false",
+      "OAR_RESULT names=28513 lists=1054 rows=21496 paths=12147568305219977950 order=13421640658505333368",
+      "OAR_INPUT base=3576350903010193813 sequence=6911389631228567445 requests=16403836259939940944 members=2580536021350220905 verified=22521",
+      "OAR_NAMES calls=22521 new=10791 existing=0 hashes=11728 native=2 checked=51 different=0",
+      "OAR_ORDER lists=1054 updates=3320100 stationary=3316938 checked=6478 different=0 fallback=false",
+      "OAR_RESULT names=29016 lists=1049 rows=22064 paths=4244528057105756385 order=2377995146021966712",
+      "OAR_INPUT base=15528522768990090900 sequence=11320217765246390690 requests=15887553846659630558 members=2141185259902905764 verified=23436",
+      "OAR_NAMES calls=23436 new=11294 existing=0 hashes=12140 native=2 checked=56 different=0",
+      "OAR_ORDER lists=2103 updates=6794328 stationary=6788019 checked=13257 different=0 fallback=false",
+      "OAR_DISCOVERY dirs=8013 expected=26 observed=26 matches=true skipped=1813 walk_us=2193109 validate_us=88823",
+      "OAR_SCAN audit=false restored=true failed=false opens=93 advances=1600 queries=1424 matched=581 checks=130 served=451 different=0 status_us=1536 enum_us=233712",
+      "OAR_DONE disable=0"
+    ],
+    "mode": "control",
+    "query": null,
+    "phases": {
+      "mo_to_game": 16.019,
+      "game_to_input": 17.253622,
+      "input_to_data": 25.138,
+      "data_to_ready": 27.128378
+    },
+    "plugin_details": null,
+    "intervals": {
+      "game_device": 11.291622,
+      "device_proxy": 4.913,
+      "proxy_init3d": 0.806,
+      "init3d_input": 0.243,
+      "input_sources": 6.842,
+      "sources_refs": 10.9,
+      "refs_data": 7.396,
+      "shader_markers": 0.954,
+      "dispatch": 27.771607
+    },
+    "listeners": 282,
+    "kid_listener_ms": 5004.4373,
+    "top": [
+      {
+        "plugin": "po3_KeywordItemDistributor.dll",
+        "observed_ms": 5004.4373,
+        "cpu_ms": 3765.625,
+        "min_ms": 5003.3733,
+        "max_ms": 5005.5492,
+        "same_read": false
+      },
+      {
+        "plugin": "OpenAnimationReplacer.dll",
+        "observed_ms": 3701.3165,
+        "cpu_ms": 2515.625,
+        "min_ms": 3700.1851,
+        "max_ms": 3702.3265,
+        "same_read": false
+      },
+      {
+        "plugin": "PGLite.dll",
+        "observed_ms": 3583.3012,
+        "cpu_ms": 2906.25,
+        "min_ms": 3582.2487,
+        "max_ms": 3584.359,
+        "same_read": false
+      },
+      {
+        "plugin": "Modex.dll",
+        "observed_ms": 2225.4851,
+        "cpu_ms": 2234.375,
+        "min_ms": 2224.4566,
+        "max_ms": 2226.5252,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_PhotoMode.dll",
+        "observed_ms": 1787.9779,
+        "cpu_ms": 1781.25,
+        "min_ms": 1786.9578,
+        "max_ms": 1789.0191,
+        "same_read": false
+      },
+      {
+        "plugin": "wheeler.dll",
+        "observed_ms": 1482.8461,
+        "cpu_ms": 1484.375,
+        "min_ms": 1481.7123,
+        "max_ms": 1483.8599,
+        "same_read": false
+      },
+      {
+        "plugin": "skee64.dll",
+        "observed_ms": 1311.1028,
+        "cpu_ms": 1156.25,
+        "min_ms": 1310.0195,
+        "max_ms": 1312.1691,
+        "same_read": false
+      },
+      {
+        "plugin": "SexLabUtil.dll",
+        "observed_ms": 1087.5951,
+        "cpu_ms": 0.0,
+        "min_ms": 1086.5744,
+        "max_ms": 1088.4478,
+        "same_read": false
+      },
+      {
+        "plugin": "SkyPatcher.dll",
+        "observed_ms": 1073.202,
+        "cpu_ms": 1078.125,
+        "min_ms": 1072.1825,
+        "max_ms": 1074.242,
+        "same_read": false
+      },
+      {
+        "plugin": "FasterCellLookup.dll",
+        "observed_ms": 944.8004,
+        "cpu_ms": 171.875,
+        "min_ms": 943.7371,
+        "max_ms": 945.839,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_FloatingSubtitles.dll",
+        "observed_ms": 846.3406,
+        "cpu_ms": 703.125,
+        "min_ms": 845.2287,
+        "max_ms": 847.3625,
+        "same_read": false
+      },
+      {
+        "plugin": "CommunityShaders.dll",
+        "observed_ms": 707.0849,
+        "cpu_ms": 703.125,
+        "min_ms": 706.0139,
+        "max_ms": 708.1492,
+        "same_read": false
+      },
+      {
+        "plugin": "DynamicArmorVariants.dll",
+        "observed_ms": 376.8597,
+        "cpu_ms": 375.0,
+        "min_ms": 375.8259,
+        "max_ms": 377.8308,
+        "same_read": false
+      },
+      {
+        "plugin": "MuFacialExpressionExtended.dll",
+        "observed_ms": 299.2416,
+        "cpu_ms": 218.75,
+        "min_ms": 298.2349,
+        "max_ms": 300.2701,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_SpellPerkItemDistributor.dll",
+        "observed_ms": 289.5458,
+        "cpu_ms": 296.875,
+        "min_ms": 288.4948,
+        "max_ms": 290.5659,
+        "same_read": false
+      }
+    ],
+    "engine": {
+      "lists": 0.53,
+      "refs": 0.78,
+      "checks": 1.04,
+      "digest": 9095302068080396876,
+      "rows": 40096
+    },
+    "kid_changes": []
+  },
+  "suiteQueryRef2/B1": {
+    "menu": 83.91,
+    "load": 26.978,
+    "game_menu": 68.484,
+    "mo_game": 15.427,
+    "stages": {
+      "init_input": 16.231,
+      "input_data": 22.894,
+      "data_menu": 27.059
+    },
+    "cpu": 17,
+    "bg_launch": 0.69,
+    "bg_ready": 0.6,
+    "kid": 1.699098,
+    "kid_lookup": 2.425664,
+    "effects": 377,
+    "oar_sections": [
+      1.206,
+      0.335,
+      0.63
+    ],
+    "oar_parsing": [
+      0.215,
+      0.101,
+      0.127
+    ],
+    "skypatcher": 1.056106,
+    "form_cache": true,
+    "counts": {
+      "inventory": 248,
+      "quests": 127,
+      "mcm": 109,
+      "skyui": 12,
+      "player": 1,
+      "difficulty": 1
+    },
+    "kid_rows": 5786,
+    "modules": [
+      "CNO_WAIT installed=true",
+      "CNO_DONE skipped_waits=1 disable=0",
+      "KID_INDEX installed=true audit=false",
+      "KID_GROUPS count=18 byte_compatible=18",
+      "KID_DONE items=91436 candidates=46052111 total=271716103 accepted=853173 missed=0 fallback=0 disable=0"
+    ],
+    "warnings": 0,
+    "dll_sha256": "BFBB0E4BC6E4CF0A082F79734170B44F052D152870EF989FAF5772B50773388F",
+    "ini_sha256": "6A38163C503714915C64631DA46398AF0D7BFA0DFFABC70D7C32BFEC8D16A395",
+    "kid_removed": 1,
+    "kid_added": 1,
+    "world_diff": [],
+    "oar_sha256": "A433CF83AF7878DCAD14177FD6FF209FBE5DBA5059741F18B4DF82E24400AF4E",
+    "effects_removed": 0,
+    "effects_added": 0,
+    "oar_counts": {
+      "projects": 17,
+      "duplicates": 9,
+      "flags": 1434,
+      "warnings": 102,
+      "errors": 2
+    },
+    "oar_digests": {
+      "projects": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33",
+      "duplicates": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773",
+      "flags": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d",
+      "warnings": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7",
+      "errors": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+    },
+    "oar_diffs": {},
+    "oar_default_duplicates": {
+      "DefaultMale": 11728,
+      "DefaultFemale": 12140
+    },
+    "oar_updates": [
+      0.228,
+      0.496
+    ],
+    "oar_modules": [
+      "OAR_PROJECTS installed=true audit=false",
+      "OAR_RESULT names=28513 lists=1054 rows=21496 paths=18444343993223206864 order=16631738340884743658",
+      "OAR_INPUT base=3576350903010193813 sequence=2148686906282358253 requests=16403836259939940944 members=2580536021350220905 verified=22521",
+      "OAR_NAMES calls=22521 new=10791 existing=0 hashes=11728 native=2 checked=59 different=0",
+      "OAR_ORDER lists=1054 updates=3320100 stationary=3316938 checked=6478 different=0 fallback=false",
+      "OAR_RESULT names=29016 lists=1049 rows=22064 paths=5675738721372427841 order=13682999072930538324",
+      "OAR_INPUT base=15528522768990090900 sequence=11042962670315486464 requests=15887553846659630558 members=2141185259902905764 verified=23436",
+      "OAR_NAMES calls=23436 new=11294 existing=0 hashes=12140 native=2 checked=53 different=0",
+      "OAR_ORDER lists=2103 updates=6794328 stationary=6788019 checked=13257 different=0 fallback=false",
+      "OAR_DISCOVERY dirs=8013 expected=26 observed=26 matches=true skipped=1813 walk_us=2066544 validate_us=81896",
+      "OAR_SCAN audit=false restored=true failed=false opens=93 advances=1600 queries=1424 matched=581 checks=130 served=451 different=0 status_us=1453 enum_us=185113",
+      "OAR_DONE disable=0"
+    ],
+    "mode": "control",
+    "query": null,
+    "phases": {
+      "mo_to_game": 15.427,
+      "game_to_input": 17.193379,
+      "input_to_data": 24.667,
+      "data_to_ready": 26.622621
+    },
+    "plugin_details": {
+      "modex_ms": 2186,
+      "modex_counts": [
+        9809,
+        1926,
+        134529
+      ],
+      "pg_hold_ms": 605,
+      "pg_ms": {
+        "total": 2973,
+        "offline": 284,
+        "uses": 530,
+        "plan": 1357,
+        "streams": 632,
+        "records": 103,
+        "lights": 50,
+        "facegen": 15
+      }
+    },
+    "intervals": {
+      "game_device": 11.314379,
+      "device_proxy": 4.851,
+      "proxy_init3d": 0.779,
+      "init3d_input": 0.249,
+      "input_sources": 6.532,
+      "sources_refs": 10.801,
+      "refs_data": 7.334,
+      "shader_markers": 0.929,
+      "dispatch": 27.089261
+    },
+    "listeners": 282,
+    "kid_listener_ms": 4720.0534,
+    "top": [
+      {
+        "plugin": "po3_KeywordItemDistributor.dll",
+        "observed_ms": 4720.0534,
+        "cpu_ms": 3656.25,
+        "min_ms": 4719.0248,
+        "max_ms": 4721.2981,
+        "same_read": false
+      },
+      {
+        "plugin": "PGLite.dll",
+        "observed_ms": 3580.532,
+        "cpu_ms": 2984.375,
+        "min_ms": 3579.2732,
+        "max_ms": 3581.5715,
+        "same_read": false
+      },
+      {
+        "plugin": "OpenAnimationReplacer.dll",
+        "observed_ms": 3402.8691,
+        "cpu_ms": 2468.75,
+        "min_ms": 3401.8058,
+        "max_ms": 3403.8514,
+        "same_read": false
+      },
+      {
+        "plugin": "Modex.dll",
+        "observed_ms": 2224.7082,
+        "cpu_ms": 2234.375,
+        "min_ms": 2223.6484,
+        "max_ms": 2225.7224,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_PhotoMode.dll",
+        "observed_ms": 1873.3887,
+        "cpu_ms": 1875.0,
+        "min_ms": 1872.2331,
+        "max_ms": 1874.3269,
+        "same_read": false
+      },
+      {
+        "plugin": "wheeler.dll",
+        "observed_ms": 1489.4325,
+        "cpu_ms": 1468.75,
+        "min_ms": 1488.2951,
+        "max_ms": 1490.4806,
+        "same_read": false
+      },
+      {
+        "plugin": "skee64.dll",
+        "observed_ms": 1299.7795,
+        "cpu_ms": 1156.25,
+        "min_ms": 1298.7661,
+        "max_ms": 1300.7994,
+        "same_read": false
+      },
+      {
+        "plugin": "SexLabUtil.dll",
+        "observed_ms": 1144.5658,
+        "cpu_ms": 0.0,
+        "min_ms": 1143.5358,
+        "max_ms": 1145.6308,
+        "same_read": false
+      },
+      {
+        "plugin": "SkyPatcher.dll",
+        "observed_ms": 1056.147,
+        "cpu_ms": 1062.5,
+        "min_ms": 1055.056,
+        "max_ms": 1057.1167,
+        "same_read": false
+      },
+      {
+        "plugin": "FasterCellLookup.dll",
+        "observed_ms": 952.8787,
+        "cpu_ms": 171.875,
+        "min_ms": 951.8152,
+        "max_ms": 953.923,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_FloatingSubtitles.dll",
+        "observed_ms": 770.3738,
+        "cpu_ms": 687.5,
+        "min_ms": 769.1291,
+        "max_ms": 771.4069,
+        "same_read": false
+      },
+      {
+        "plugin": "CommunityShaders.dll",
+        "observed_ms": 680.8649,
+        "cpu_ms": 671.875,
+        "min_ms": 679.8105,
+        "max_ms": 681.8947,
+        "same_read": false
+      },
+      {
+        "plugin": "DynamicArmorVariants.dll",
+        "observed_ms": 375.779,
+        "cpu_ms": 375.0,
+        "min_ms": 374.724,
+        "max_ms": 376.8215,
+        "same_read": false
+      },
+      {
+        "plugin": "MuFacialExpressionExtended.dll",
+        "observed_ms": 293.4722,
+        "cpu_ms": 234.375,
+        "min_ms": 292.4316,
+        "max_ms": 294.5259,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_SpellPerkItemDistributor.dll",
+        "observed_ms": 292.8707,
+        "cpu_ms": 296.875,
+        "min_ms": 291.8112,
+        "max_ms": 294.0263,
+        "same_read": false
+      }
+    ],
+    "engine": {
+      "lists": 0.51,
+      "refs": 0.79,
+      "checks": 1.1,
+      "digest": 9095302068080396876,
+      "rows": 40096
+    },
+    "kid_changes": [
+      [
+        "HighHeel [0xD7B~Sonders_Keyword_Distribution.esp]",
+        499,
+        24607
+      ],
+      [
+        "HighHeel [0xD7B~Sonders_Keyword_Distribution.esp]",
+        503,
+        24607
+      ]
+    ]
+  },
+  "suiteQueryFast1/B1": {
+    "menu": 90.744,
+    "load": 24.935,
+    "game_menu": 74.185,
+    "mo_game": 16.559,
+    "stages": {
+      "init_input": 19.043,
+      "input_data": 24.711,
+      "data_menu": 28.166
+    },
+    "cpu": 56,
+    "bg_launch": 3.19,
+    "bg_ready": 0.38,
+    "kid": 1.999598,
+    "kid_lookup": 1.261375,
+    "effects": 378,
+    "oar_sections": [
+      1.795,
+      0.339,
+      0.64
+    ],
+    "oar_parsing": [
+      0.28,
+      0.103,
+      0.129
+    ],
+    "skypatcher": 1.062614,
+    "form_cache": true,
+    "counts": {
+      "inventory": 248,
+      "quests": 127,
+      "mcm": 109,
+      "skyui": 12,
+      "player": 1,
+      "difficulty": 1
+    },
+    "kid_rows": 5786,
+    "modules": [
+      "CNO_WAIT installed=true",
+      "CNO_DONE skipped_waits=1 disable=0",
+      "KID_INDEX installed=true audit=false",
+      "KID_GROUPS count=18 byte_compatible=18",
+      "KID_DONE items=91436 candidates=46052107 total=271716103 accepted=853169 missed=0 fallback=0 disable=0"
+    ],
+    "warnings": 0,
+    "dll_sha256": "7BA1B8585BD78AB70093EAEF2357512120C41EEA8F3266D752F5E32BB1A06548",
+    "ini_sha256": "3AF526024DDB7EE9627A9B46C51004D1AAEE8D413F6FAA5A62EA0000E6659DD5",
+    "kid_removed": 0,
+    "kid_added": 0,
+    "world_diff": [],
+    "oar_sha256": "A433CF83AF7878DCAD14177FD6FF209FBE5DBA5059741F18B4DF82E24400AF4E",
+    "effects_removed": 0,
+    "effects_added": 1,
+    "oar_counts": {
+      "projects": 17,
+      "duplicates": 9,
+      "flags": 1434,
+      "warnings": 102,
+      "errors": 2
+    },
+    "oar_digests": {
+      "projects": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33",
+      "duplicates": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773",
+      "flags": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d",
+      "warnings": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7",
+      "errors": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+    },
+    "oar_diffs": {},
+    "oar_default_duplicates": {
+      "DefaultMale": 11728,
+      "DefaultFemale": 12140
+    },
+    "oar_updates": [
+      0.229,
+      0.503
+    ],
+    "oar_modules": [
+      "OAR_PROJECTS installed=true audit=false",
+      "OAR_RESULT names=28513 lists=1054 rows=21496 paths=14015555870692863735 order=13491144026503740186",
+      "OAR_INPUT base=3576350903010193813 sequence=2679290143986027835 requests=16403836259939940944 members=2580536021350220905 verified=22521",
+      "OAR_NAMES calls=22521 new=10791 existing=0 hashes=11728 native=2 checked=59 different=0",
+      "OAR_ORDER lists=1054 updates=3320100 stationary=3316938 checked=6478 different=0 fallback=false",
+      "OAR_RESULT names=29016 lists=1049 rows=22064 paths=9315673023532215250 order=3290864946537189814",
+      "OAR_INPUT base=15528522768990090900 sequence=5663581129307001808 requests=15887553846659630558 members=2141185259902905764 verified=23436",
+      "OAR_NAMES calls=23436 new=11294 existing=0 hashes=12140 native=2 checked=61 different=0",
+      "OAR_ORDER lists=2103 updates=6794328 stationary=6788019 checked=13257 different=0 fallback=false",
+      "OAR_DISCOVERY dirs=8013 expected=26 observed=26 matches=true skipped=1813 walk_us=2042648 validate_us=86229",
+      "OAR_SCAN audit=false restored=true failed=false opens=93 advances=1600 queries=1424 matched=581 checks=130 served=451 different=0 status_us=1419 enum_us=249193",
+      "OAR_DONE disable=0"
+    ],
+    "mode": "fast",
+    "query": {
+      "queries": 48141,
+      "total": 366139223,
+      "candidates": 14398133,
+      "checks": 878,
+      "different": 0,
+      "roots": 25764,
+      "visits": 1347640,
+      "hits": 867054,
+      "verified": 13673,
+      "lookup_us": 83950,
+      "reference_us": 20080,
+      "deps_us": 8863
+    },
+    "phases": {
+      "mo_to_game": 16.559,
+      "game_to_input": 20.124973,
+      "input_to_data": 26.685,
+      "data_to_ready": 27.375027
+    },
+    "plugin_details": {
+      "modex_ms": 2232,
+      "modex_counts": [
+        9809,
+        1926,
+        134529
+      ],
+      "pg_hold_ms": 655,
+      "pg_ms": {
+        "total": 3047,
+        "offline": 293,
+        "uses": 556,
+        "plan": 1395,
+        "streams": 636,
+        "records": 102,
+        "lights": 48,
+        "facegen": 15
+      }
+    },
+    "intervals": {
+      "game_device": 14.053973,
+      "device_proxy": 4.982,
+      "proxy_init3d": 0.782,
+      "init3d_input": 0.307,
+      "input_sources": 6.648,
+      "sources_refs": 11.87,
+      "refs_data": 8.167,
+      "shader_markers": 0.814,
+      "dispatch": 28.24292
+    },
+    "listeners": 282,
+    "kid_listener_ms": 3922.402,
+    "top": [
+      {
+        "plugin": "OpenAnimationReplacer.dll",
+        "observed_ms": 4131.9816,
+        "cpu_ms": 2562.5,
+        "min_ms": 4130.957,
+        "max_ms": 4133.0221,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_KeywordItemDistributor.dll",
+        "observed_ms": 3922.402,
+        "cpu_ms": 2578.125,
+        "min_ms": 3921.3248,
+        "max_ms": 3923.4574,
+        "same_read": false
+      },
+      {
+        "plugin": "PGLite.dll",
+        "observed_ms": 3703.5997,
+        "cpu_ms": 3046.875,
+        "min_ms": 3702.5469,
+        "max_ms": 3704.5797,
+        "same_read": false
+      },
+      {
+        "plugin": "Modex.dll",
+        "observed_ms": 2280.1086,
+        "cpu_ms": 2281.25,
+        "min_ms": 2279.0824,
+        "max_ms": 2281.1461,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_PhotoMode.dll",
+        "observed_ms": 1965.551,
+        "cpu_ms": 1890.625,
+        "min_ms": 1964.5447,
+        "max_ms": 1966.6193,
+        "same_read": false
+      },
+      {
+        "plugin": "wheeler.dll",
+        "observed_ms": 1793.5003,
+        "cpu_ms": 1640.625,
+        "min_ms": 1792.4368,
+        "max_ms": 1794.5581,
+        "same_read": false
+      },
+      {
+        "plugin": "skee64.dll",
+        "observed_ms": 1413.0569,
+        "cpu_ms": 1125.0,
+        "min_ms": 1412.0104,
+        "max_ms": 1414.1184,
+        "same_read": false
+      },
+      {
+        "plugin": "SexLabUtil.dll",
+        "observed_ms": 1164.9753,
+        "cpu_ms": 15.625,
+        "min_ms": 1163.7525,
+        "max_ms": 1166.0258,
+        "same_read": false
+      },
+      {
+        "plugin": "SkyPatcher.dll",
+        "observed_ms": 1062.3475,
+        "cpu_ms": 1062.5,
+        "min_ms": 1061.3133,
+        "max_ms": 1063.4044,
+        "same_read": false
+      },
+      {
+        "plugin": "FasterCellLookup.dll",
+        "observed_ms": 1006.501,
+        "cpu_ms": 171.875,
+        "min_ms": 1005.4733,
+        "max_ms": 1007.521,
+        "same_read": false
+      },
+      {
+        "plugin": "CommunityShaders.dll",
+        "observed_ms": 798.0307,
+        "cpu_ms": 796.875,
+        "min_ms": 796.999,
+        "max_ms": 798.8949,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_FloatingSubtitles.dll",
+        "observed_ms": 772.896,
+        "cpu_ms": 718.75,
+        "min_ms": 771.8406,
+        "max_ms": 773.9333,
+        "same_read": false
+      },
+      {
+        "plugin": "DynamicArmorVariants.dll",
+        "observed_ms": 382.5957,
+        "cpu_ms": 375.0,
+        "min_ms": 381.5449,
+        "max_ms": 383.7031,
+        "same_read": false
+      },
+      {
+        "plugin": "MuFacialExpressionExtended.dll",
+        "observed_ms": 299.1595,
+        "cpu_ms": 187.5,
+        "min_ms": 298.1311,
+        "max_ms": 300.202,
+        "same_read": false
+      },
+      {
+        "plugin": "SoundRecordDistributor.dll",
+        "observed_ms": 297.5241,
+        "cpu_ms": 296.875,
+        "min_ms": 296.4822,
+        "max_ms": 298.5206,
+        "same_read": false
+      }
+    ],
+    "engine": {
+      "lists": 0.54,
+      "refs": 0.84,
+      "checks": 1.11,
+      "digest": 9095302068080396876,
+      "rows": 40096
+    },
+    "kid_changes": []
+  },
+  "suiteQueryFast2/B1": {
+    "menu": 83.608,
+    "load": 23.704,
+    "game_menu": 68.588,
+    "mo_game": 15.02,
+    "stages": {
+      "init_input": 17.441,
+      "input_data": 22.878,
+      "data_menu": 26.176
+    },
+    "cpu": 25,
+    "bg_launch": 1.21,
+    "bg_ready": 0.37,
+    "kid": 2.006441,
+    "kid_lookup": 1.23031,
+    "effects": 378,
+    "oar_sections": [
+      1.346,
+      0.34,
+      0.633
+    ],
+    "oar_parsing": [
+      0.223,
+      0.101,
+      0.132
+    ],
+    "skypatcher": 1.058818,
+    "form_cache": true,
+    "counts": {
+      "inventory": 248,
+      "quests": 127,
+      "mcm": 109,
+      "skyui": 12,
+      "player": 1,
+      "difficulty": 1
+    },
+    "kid_rows": 5786,
+    "modules": [
+      "CNO_WAIT installed=true",
+      "CNO_DONE skipped_waits=1 disable=0",
+      "KID_INDEX installed=true audit=false",
+      "KID_GROUPS count=18 byte_compatible=18",
+      "KID_DONE items=91436 candidates=46052107 total=271716103 accepted=853169 missed=0 fallback=0 disable=0"
+    ],
+    "warnings": 0,
+    "dll_sha256": "7BA1B8585BD78AB70093EAEF2357512120C41EEA8F3266D752F5E32BB1A06548",
+    "ini_sha256": "3AF526024DDB7EE9627A9B46C51004D1AAEE8D413F6FAA5A62EA0000E6659DD5",
+    "kid_removed": 0,
+    "kid_added": 0,
+    "world_diff": [],
+    "oar_sha256": "A433CF83AF7878DCAD14177FD6FF209FBE5DBA5059741F18B4DF82E24400AF4E",
+    "effects_removed": 0,
+    "effects_added": 1,
+    "oar_counts": {
+      "projects": 17,
+      "duplicates": 9,
+      "flags": 1434,
+      "warnings": 102,
+      "errors": 2
+    },
+    "oar_digests": {
+      "projects": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33",
+      "duplicates": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773",
+      "flags": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d",
+      "warnings": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7",
+      "errors": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+    },
+    "oar_diffs": {},
+    "oar_default_duplicates": {
+      "DefaultMale": 11728,
+      "DefaultFemale": 12140
+    },
+    "oar_updates": [
+      0.232,
+      0.493
+    ],
+    "oar_modules": [
+      "OAR_PROJECTS installed=true audit=false",
+      "OAR_RESULT names=28513 lists=1054 rows=21496 paths=8583447921710074131 order=3505161800611821654",
+      "OAR_INPUT base=3576350903010193813 sequence=11068470548142524439 requests=16403836259939940944 members=2580536021350220905 verified=22521",
+      "OAR_NAMES calls=22521 new=10791 existing=0 hashes=11728 native=2 checked=47 different=0",
+      "OAR_ORDER lists=1054 updates=3320100 stationary=3316938 checked=6478 different=0 fallback=false",
+      "OAR_RESULT names=29016 lists=1049 rows=22064 paths=1794795986258565571 order=9930297315223038808",
+      "OAR_INPUT base=15528522768990090900 sequence=2567728150605968348 requests=15887553846659630558 members=2141185259902905764 verified=23436",
+      "OAR_NAMES calls=23436 new=11294 existing=0 hashes=12140 native=2 checked=54 different=0",
+      "OAR_ORDER lists=2103 updates=6794328 stationary=6788019 checked=13257 different=0 fallback=false",
+      "OAR_DISCOVERY dirs=8013 expected=26 observed=26 matches=true skipped=1813 walk_us=2387099 validate_us=85056",
+      "OAR_SCAN audit=false restored=true failed=false opens=93 advances=1600 queries=1424 matched=581 checks=130 served=451 different=0 status_us=1459 enum_us=188146",
+      "OAR_DONE disable=0"
+    ],
+    "mode": "fast",
+    "query": {
+      "queries": 48141,
+      "total": 366139223,
+      "candidates": 14398133,
+      "checks": 878,
+      "different": 0,
+      "roots": 25764,
+      "visits": 1304867,
+      "hits": 834499,
+      "verified": 13165,
+      "lookup_us": 79250,
+      "reference_us": 17778,
+      "deps_us": 9231
+    },
+    "phases": {
+      "mo_to_game": 15.02,
+      "game_to_input": 18.399243,
+      "input_to_data": 24.687,
+      "data_to_ready": 25.501757
+    },
+    "plugin_details": {
+      "modex_ms": 2218,
+      "modex_counts": [
+        9809,
+        1926,
+        134529
+      ],
+      "pg_hold_ms": 605,
+      "pg_ms": {
+        "total": 2875,
+        "offline": 282,
+        "uses": 525,
+        "plan": 1331,
+        "streams": 577,
+        "records": 96,
+        "lights": 47,
+        "facegen": 15
+      }
+    },
+    "intervals": {
+      "game_device": 12.317243,
+      "device_proxy": 5.005,
+      "proxy_init3d": 0.789,
+      "init3d_input": 0.288,
+      "input_sources": 6.528,
+      "sources_refs": 10.789,
+      "refs_data": 7.37,
+      "shader_markers": 0.849,
+      "dispatch": 26.21452
+    },
+    "listeners": 282,
+    "kid_listener_ms": 3885.5033,
+    "top": [
+      {
+        "plugin": "po3_KeywordItemDistributor.dll",
+        "observed_ms": 3885.5033,
+        "cpu_ms": 2484.375,
+        "min_ms": 3884.4684,
+        "max_ms": 3886.53,
+        "same_read": false
+      },
+      {
+        "plugin": "OpenAnimationReplacer.dll",
+        "observed_ms": 3539.4807,
+        "cpu_ms": 2453.125,
+        "min_ms": 3538.4499,
+        "max_ms": 3540.5416,
+        "same_read": false
+      },
+      {
+        "plugin": "PGLite.dll",
+        "observed_ms": 3482.3336,
+        "cpu_ms": 2875.0,
+        "min_ms": 3481.3016,
+        "max_ms": 3483.3849,
+        "same_read": false
+      },
+      {
+        "plugin": "Modex.dll",
+        "observed_ms": 2258.2553,
+        "cpu_ms": 2250.0,
+        "min_ms": 2257.2029,
+        "max_ms": 2259.3048,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_PhotoMode.dll",
+        "observed_ms": 1798.4916,
+        "cpu_ms": 1796.875,
+        "min_ms": 1797.4302,
+        "max_ms": 1799.4971,
+        "same_read": false
+      },
+      {
+        "plugin": "wheeler.dll",
+        "observed_ms": 1479.1723,
+        "cpu_ms": 1453.125,
+        "min_ms": 1478.1269,
+        "max_ms": 1480.2365,
+        "same_read": false
+      },
+      {
+        "plugin": "skee64.dll",
+        "observed_ms": 1289.9339,
+        "cpu_ms": 1125.0,
+        "min_ms": 1288.8951,
+        "max_ms": 1290.9974,
+        "same_read": false
+      },
+      {
+        "plugin": "SexLabUtil.dll",
+        "observed_ms": 1064.6085,
+        "cpu_ms": 0.0,
+        "min_ms": 1063.5556,
+        "max_ms": 1065.6593,
+        "same_read": false
+      },
+      {
+        "plugin": "SkyPatcher.dll",
+        "observed_ms": 1059.1726,
+        "cpu_ms": 1062.5,
+        "min_ms": 1058.1219,
+        "max_ms": 1060.2889,
+        "same_read": false
+      },
+      {
+        "plugin": "FasterCellLookup.dll",
+        "observed_ms": 956.7505,
+        "cpu_ms": 187.5,
+        "min_ms": 955.6945,
+        "max_ms": 957.7616,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_FloatingSubtitles.dll",
+        "observed_ms": 742.4356,
+        "cpu_ms": 687.5,
+        "min_ms": 741.4089,
+        "max_ms": 743.496,
+        "same_read": false
+      },
+      {
+        "plugin": "CommunityShaders.dll",
+        "observed_ms": 699.4197,
+        "cpu_ms": 703.125,
+        "min_ms": 698.336,
+        "max_ms": 700.4545,
+        "same_read": false
+      },
+      {
+        "plugin": "DynamicArmorVariants.dll",
+        "observed_ms": 372.7471,
+        "cpu_ms": 375.0,
+        "min_ms": 371.6814,
+        "max_ms": 373.796,
+        "same_read": false
+      },
+      {
+        "plugin": "MuFacialExpressionExtended.dll",
+        "observed_ms": 299.7172,
+        "cpu_ms": 234.375,
+        "min_ms": 298.6985,
+        "max_ms": 300.7585,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_SpellPerkItemDistributor.dll",
+        "observed_ms": 287.1458,
+        "cpu_ms": 296.875,
+        "min_ms": 286.1103,
+        "max_ms": 288.2072,
+        "same_read": false
+      }
+    ],
+    "engine": {
+      "lists": 0.52,
+      "refs": 0.79,
+      "checks": 1.08,
+      "digest": 9095302068080396876,
+      "rows": 40096
+    },
+    "kid_changes": []
+  },
+  "suiteQueryBusy/B1": {
+    "menu": 220.617,
+    "load": 26.777,
+    "game_menu": 184.807,
+    "mo_game": 35.81,
+    "stages": {
+      "init_input": 33.192,
+      "input_data": 110.229,
+      "data_menu": 38.179
+    },
+    "cpu": 96,
+    "bg_launch": 3.05,
+    "bg_ready": 0.34,
+    "kid": 2.536206,
+    "kid_lookup": 1.208399,
+    "effects": 378,
+    "oar_sections": [
+      2.237,
+      0.421,
+      0.678
+    ],
+    "oar_parsing": [
+      0.871,
+      0.128,
+      0.14
+    ],
+    "skypatcher": 1.238738,
+    "form_cache": true,
+    "counts": {
+      "inventory": 248,
+      "quests": 127,
+      "mcm": 109,
+      "skyui": 12,
+      "player": 1,
+      "difficulty": 1
+    },
+    "kid_rows": 5786,
+    "modules": [
+      "CNO_WAIT installed=true",
+      "CNO_DONE skipped_waits=1 disable=0",
+      "KID_INDEX installed=true audit=false",
+      "KID_GROUPS count=18 byte_compatible=18",
+      "KID_DONE items=91436 candidates=46052111 total=271716103 accepted=853173 missed=0 fallback=0 disable=0"
+    ],
+    "warnings": 0,
+    "dll_sha256": "7BA1B8585BD78AB70093EAEF2357512120C41EEA8F3266D752F5E32BB1A06548",
+    "ini_sha256": "3AF526024DDB7EE9627A9B46C51004D1AAEE8D413F6FAA5A62EA0000E6659DD5",
+    "kid_removed": 1,
+    "kid_added": 1,
+    "world_diff": [],
+    "oar_sha256": "A433CF83AF7878DCAD14177FD6FF209FBE5DBA5059741F18B4DF82E24400AF4E",
+    "effects_removed": 0,
+    "effects_added": 1,
+    "oar_counts": {
+      "projects": 17,
+      "duplicates": 9,
+      "flags": 1434,
+      "warnings": 102,
+      "errors": 2
+    },
+    "oar_digests": {
+      "projects": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33",
+      "duplicates": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773",
+      "flags": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d",
+      "warnings": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7",
+      "errors": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+    },
+    "oar_diffs": {},
+    "oar_default_duplicates": {
+      "DefaultMale": 11728,
+      "DefaultFemale": 12140
+    },
+    "oar_updates": [
+      0.285,
+      0.53
+    ],
+    "oar_modules": [
+      "OAR_PROJECTS installed=true audit=false",
+      "OAR_RESULT names=28513 lists=1054 rows=21496 paths=10154216197729651596 order=18326674624086668826",
+      "OAR_INPUT base=3576350903010193813 sequence=14491102064431200999 requests=16403836259939940944 members=2580536021350220905 verified=22521",
+      "OAR_NAMES calls=22521 new=10791 existing=0 hashes=11728 native=2 checked=52 different=0",
+      "OAR_ORDER lists=1054 updates=3320100 stationary=3316938 checked=6478 different=0 fallback=false",
+      "OAR_RESULT names=29016 lists=1049 rows=22064 paths=5031874691280345031 order=11322829843016949664",
+      "OAR_INPUT base=15528522768990090900 sequence=16229332087017612556 requests=15887553846659630558 members=2141185259902905764 verified=23436",
+      "OAR_NAMES calls=23436 new=11294 existing=0 hashes=12140 native=2 checked=57 different=0",
+      "OAR_ORDER lists=2103 updates=6794328 stationary=6788019 checked=13257 different=0 fallback=false",
+      "OAR_DISCOVERY dirs=8013 expected=26 observed=26 matches=true skipped=1813 walk_us=9115538 validate_us=938236",
+      "OAR_SCAN audit=false restored=true failed=false opens=93 advances=1600 queries=1424 matched=581 checks=130 served=451 different=0 status_us=16404 enum_us=569009",
+      "OAR_DONE disable=0"
+    ],
+    "mode": "fast",
+    "query": {
+      "queries": 48141,
+      "total": 366139223,
+      "candidates": 14398133,
+      "checks": 878,
+      "different": 0,
+      "roots": 25764,
+      "visits": 1375355,
+      "hits": 908216,
+      "verified": 14316,
+      "lookup_us": 79781,
+      "reference_us": 19187,
+      "deps_us": 8221
+    },
+    "phases": {
+      "mo_to_game": 35.81,
+      "game_to_input": 40.182602,
+      "input_to_data": 109.075,
+      "data_to_ready": 35.549398
+    },
+    "plugin_details": {
+      "modex_ms": 2415,
+      "modex_counts": [
+        9809,
+        1926,
+        134529
+      ],
+      "pg_hold_ms": 666,
+      "pg_ms": {
+        "total": 4797,
+        "offline": 313,
+        "uses": 682,
+        "plan": 1700,
+        "streams": 1918,
+        "records": 109,
+        "lights": 57,
+        "facegen": 15
+      }
+    },
+    "intervals": {
+      "game_device": 21.375602,
+      "device_proxy": 8.493,
+      "proxy_init3d": 4.384,
+      "init3d_input": 5.93,
+      "input_sources": 50.115,
+      "sources_refs": 40.733,
+      "refs_data": 18.227,
+      "shader_markers": 1.292,
+      "dispatch": 38.757089
+    },
+    "listeners": 282,
+    "kid_listener_ms": 4496.6358,
+    "top": [
+      {
+        "plugin": "OpenAnimationReplacer.dll",
+        "observed_ms": 5812.5829,
+        "cpu_ms": 2796.875,
+        "min_ms": 5811.5315,
+        "max_ms": 5813.6451,
+        "same_read": false
+      },
+      {
+        "plugin": "PGLite.dll",
+        "observed_ms": 5468.2369,
+        "cpu_ms": 3484.375,
+        "min_ms": 5467.2275,
+        "max_ms": 5469.2856,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_KeywordItemDistributor.dll",
+        "observed_ms": 4496.6358,
+        "cpu_ms": 2578.125,
+        "min_ms": 4495.5622,
+        "max_ms": 4497.6965,
+        "same_read": false
+      },
+      {
+        "plugin": "skee64.dll",
+        "observed_ms": 2717.201,
+        "cpu_ms": 1484.375,
+        "min_ms": 2716.1838,
+        "max_ms": 2718.259,
+        "same_read": false
+      },
+      {
+        "plugin": "Modex.dll",
+        "observed_ms": 2478.3709,
+        "cpu_ms": 2375.0,
+        "min_ms": 2477.3116,
+        "max_ms": 2479.3781,
+        "same_read": false
+      },
+      {
+        "plugin": "wheeler.dll",
+        "observed_ms": 2368.0208,
+        "cpu_ms": 1843.75,
+        "min_ms": 2366.8979,
+        "max_ms": 2369.0769,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_PhotoMode.dll",
+        "observed_ms": 2050.1335,
+        "cpu_ms": 1906.25,
+        "min_ms": 2049.1264,
+        "max_ms": 2051.146,
+        "same_read": false
+      },
+      {
+        "plugin": "CommunityShaders.dll",
+        "observed_ms": 1347.7614,
+        "cpu_ms": 859.375,
+        "min_ms": 1346.6523,
+        "max_ms": 1348.832,
+        "same_read": false
+      },
+      {
+        "plugin": "SexLabUtil.dll",
+        "observed_ms": 1267.3287,
+        "cpu_ms": 0.0,
+        "min_ms": 1266.3152,
+        "max_ms": 1268.3646,
+        "same_read": false
+      },
+      {
+        "plugin": "SkyPatcher.dll",
+        "observed_ms": 1238.578,
+        "cpu_ms": 1187.5,
+        "min_ms": 1237.5647,
+        "max_ms": 1239.734,
+        "same_read": false
+      },
+      {
+        "plugin": "FasterCellLookup.dll",
+        "observed_ms": 1126.6437,
+        "cpu_ms": 250.0,
+        "min_ms": 1125.5815,
+        "max_ms": 1127.6659,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_FloatingSubtitles.dll",
+        "observed_ms": 936.0873,
+        "cpu_ms": 765.625,
+        "min_ms": 935.0266,
+        "max_ms": 937.1083,
+        "same_read": false
+      },
+      {
+        "plugin": "DynamicArmorVariants.dll",
+        "observed_ms": 603.2428,
+        "cpu_ms": 484.375,
+        "min_ms": 602.1944,
+        "max_ms": 603.8227,
+        "same_read": false
+      },
+      {
+        "plugin": "DescriptionFramework.dll",
+        "observed_ms": 570.0916,
+        "cpu_ms": 171.875,
+        "min_ms": 569.0016,
+        "max_ms": 571.1011,
+        "same_read": false
+      },
+      {
+        "plugin": "AccuratePenetration.dll",
+        "observed_ms": 435.3694,
+        "cpu_ms": 93.75,
+        "min_ms": 434.3141,
+        "max_ms": 436.8297,
+        "same_read": false
+      }
+    ],
+    "engine": {
+      "lists": 1.66,
+      "refs": 1.78,
+      "checks": 2.27,
+      "digest": 9095302068080396876,
+      "rows": 40096
+    },
+    "kid_changes": [
+      [
+        "HighHeel [0xD7B~Sonders_Keyword_Distribution.esp]",
+        499,
+        24607
+      ],
+      [
+        "HighHeel [0xD7B~Sonders_Keyword_Distribution.esp]",
+        503,
+        24607
+      ]
+    ]
+  },
+  "suiteQueryOff/B1": {
+    "menu": 105.314,
+    "load": 28.945,
+    "game_menu": 85.292,
+    "mo_game": 20.022,
+    "stages": {
+      "init_input": 21.362,
+      "input_data": 26.144,
+      "data_menu": 35.348
+    },
+    "cpu": 46,
+    "bg_launch": 0.72,
+    "bg_ready": 0.74,
+    "kid": 2.092841,
+    "kid_lookup": 2.62014,
+    "effects": 378,
+    "oar_sections": [
+      2.263,
+      0.364,
+      0.747
+    ],
+    "oar_parsing": [
+      0.346,
+      0.113,
+      0.169
+    ],
+    "skypatcher": 1.095353,
+    "form_cache": true,
+    "counts": {
+      "inventory": 248,
+      "quests": 127,
+      "mcm": 109,
+      "skyui": 12,
+      "player": 1,
+      "difficulty": 1
+    },
+    "kid_rows": 5786,
+    "modules": [
+      "CNO_WAIT installed=true",
+      "CNO_DONE skipped_waits=1 disable=0",
+      "KID_INDEX installed=true audit=false",
+      "KID_GROUPS count=18 byte_compatible=18",
+      "KID_DONE items=91436 candidates=46052111 total=271716103 accepted=853173 missed=0 fallback=0 disable=0"
+    ],
+    "warnings": 0,
+    "dll_sha256": "7BA1B8585BD78AB70093EAEF2357512120C41EEA8F3266D752F5E32BB1A06548",
+    "ini_sha256": "3BA8BD1A2F5D807A0696A671F8134E1172FE3EA4BECB54B78E9E17FF9B1A17FF",
+    "kid_removed": 1,
+    "kid_added": 1,
+    "world_diff": [],
+    "oar_sha256": "A433CF83AF7878DCAD14177FD6FF209FBE5DBA5059741F18B4DF82E24400AF4E",
+    "effects_removed": 0,
+    "effects_added": 1,
+    "oar_counts": {
+      "projects": 17,
+      "duplicates": 9,
+      "flags": 1434,
+      "warnings": 102,
+      "errors": 2
+    },
+    "oar_digests": {
+      "projects": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33",
+      "duplicates": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773",
+      "flags": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d",
+      "warnings": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7",
+      "errors": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+    },
+    "oar_diffs": {},
+    "oar_default_duplicates": {
+      "DefaultMale": 11728,
+      "DefaultFemale": 12140
+    },
+    "oar_updates": [
+      0.244,
+      0.57
+    ],
+    "oar_modules": [
+      "OAR_PROJECTS installed=true audit=false",
+      "OAR_RESULT names=28513 lists=1054 rows=21496 paths=10527394342149853755 order=14384979533807707364",
+      "OAR_INPUT base=3576350903010193813 sequence=9908805437405357023 requests=16403836259939940944 members=2580536021350220905 verified=22521",
+      "OAR_NAMES calls=22521 new=10791 existing=0 hashes=11728 native=2 checked=59 different=0",
+      "OAR_ORDER lists=1054 updates=3320100 stationary=3316938 checked=6478 different=0 fallback=false",
+      "OAR_RESULT names=29016 lists=1049 rows=22064 paths=6272114990944143248 order=2302801258097767788",
+      "OAR_INPUT base=15528522768990090900 sequence=11533773402630429878 requests=15887553846659630558 members=2141185259902905764 verified=23436",
+      "OAR_NAMES calls=23436 new=11294 existing=0 hashes=12140 native=2 checked=53 different=0",
+      "OAR_ORDER lists=2103 updates=6794328 stationary=6788019 checked=13257 different=0 fallback=false",
+      "OAR_DISCOVERY dirs=8013 expected=26 observed=26 matches=true skipped=1813 walk_us=2305730 validate_us=86804",
+      "OAR_SCAN audit=false restored=true failed=false opens=93 advances=1600 queries=1424 matched=581 checks=130 served=451 different=0 status_us=2922 enum_us=127728",
+      "OAR_DONE disable=0"
+    ],
+    "mode": "disabled",
+    "query": null,
+    "phases": {
+      "mo_to_game": 20.022,
+      "game_to_input": 22.570044,
+      "input_to_data": 28.473,
+      "data_to_ready": 34.248956
+    },
+    "plugin_details": {
+      "modex_ms": 2254,
+      "modex_counts": [
+        9809,
+        1926,
+        134529
+      ],
+      "pg_hold_ms": 3230,
+      "pg_ms": {
+        "total": 3309,
+        "offline": 319,
+        "uses": 574,
+        "plan": 1536,
+        "streams": 652,
+        "records": 123,
+        "lights": 80,
+        "facegen": 22
+      }
+    },
+    "intervals": {
+      "game_device": 15.268044,
+      "device_proxy": 5.917,
+      "proxy_init3d": 1.089,
+      "init3d_input": 0.296,
+      "input_sources": 7.134,
+      "sources_refs": 13.015,
+      "refs_data": 8.324,
+      "shader_markers": 0.812,
+      "dispatch": 35.414114
+    },
+    "listeners": 282,
+    "kid_listener_ms": 5377.4677,
+    "top": [
+      {
+        "plugin": "PGLite.dll",
+        "observed_ms": 6544.0072,
+        "cpu_ms": 3281.25,
+        "min_ms": 6542.7756,
+        "max_ms": 6545.0338,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_KeywordItemDistributor.dll",
+        "observed_ms": 5377.4677,
+        "cpu_ms": 3921.875,
+        "min_ms": 5376.3969,
+        "max_ms": 5378.5173,
+        "same_read": false
+      },
+      {
+        "plugin": "OpenAnimationReplacer.dll",
+        "observed_ms": 4951.621,
+        "cpu_ms": 2828.125,
+        "min_ms": 4950.5889,
+        "max_ms": 4952.6615,
+        "same_read": false
+      },
+      {
+        "plugin": "Modex.dll",
+        "observed_ms": 2311.4684,
+        "cpu_ms": 2250.0,
+        "min_ms": 2310.4781,
+        "max_ms": 2312.5183,
+        "same_read": false
+      },
+      {
+        "plugin": "wheeler.dll",
+        "observed_ms": 2194.5068,
+        "cpu_ms": 1765.625,
+        "min_ms": 2193.4621,
+        "max_ms": 2195.527,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_PhotoMode.dll",
+        "observed_ms": 2113.991,
+        "cpu_ms": 2015.625,
+        "min_ms": 2112.9252,
+        "max_ms": 2115.0457,
+        "same_read": false
+      },
+      {
+        "plugin": "skee64.dll",
+        "observed_ms": 1533.1435,
+        "cpu_ms": 1171.875,
+        "min_ms": 1532.0843,
+        "max_ms": 1534.5849,
+        "same_read": false
+      },
+      {
+        "plugin": "SexLabUtil.dll",
+        "observed_ms": 1272.3681,
+        "cpu_ms": 0.0,
+        "min_ms": 1271.0442,
+        "max_ms": 1273.4299,
+        "same_read": false
+      },
+      {
+        "plugin": "SkyPatcher.dll",
+        "observed_ms": 1096.0148,
+        "cpu_ms": 1093.75,
+        "min_ms": 1094.9558,
+        "max_ms": 1097.0704,
+        "same_read": false
+      },
+      {
+        "plugin": "FasterCellLookup.dll",
+        "observed_ms": 1069.5017,
+        "cpu_ms": 187.5,
+        "min_ms": 1068.4201,
+        "max_ms": 1070.584,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_FloatingSubtitles.dll",
+        "observed_ms": 928.5322,
+        "cpu_ms": 781.25,
+        "min_ms": 927.4826,
+        "max_ms": 929.4834,
+        "same_read": false
+      },
+      {
+        "plugin": "CommunityShaders.dll",
+        "observed_ms": 697.7372,
+        "cpu_ms": 671.875,
+        "min_ms": 696.6788,
+        "max_ms": 698.7531,
+        "same_read": false
+      },
+      {
+        "plugin": "MuFacialExpressionExtended.dll",
+        "observed_ms": 567.9911,
+        "cpu_ms": 265.625,
+        "min_ms": 566.9283,
+        "max_ms": 568.9969,
+        "same_read": false
+      },
+      {
+        "plugin": "DynamicArmorVariants.dll",
+        "observed_ms": 424.3999,
+        "cpu_ms": 421.875,
+        "min_ms": 423.3411,
+        "max_ms": 425.3781,
+        "same_read": false
+      },
+      {
+        "plugin": "CrashLogger.dll",
+        "observed_ms": 365.668,
+        "cpu_ms": 234.375,
+        "min_ms": 364.6653,
+        "max_ms": 366.7045,
+        "same_read": false
+      }
+    ],
+    "engine": {
+      "lists": 0.56,
+      "refs": 0.84,
+      "checks": 1.09,
+      "digest": 9095302068080396876,
+      "rows": 40096
+    },
+    "kid_changes": [
+      [
+        "HighHeel [0xD7B~Sonders_Keyword_Distribution.esp]",
+        499,
+        24607
+      ],
+      [
+        "HighHeel [0xD7B~Sonders_Keyword_Distribution.esp]",
+        503,
+        24607
+      ]
+    ]
+  },
+  "suiteQueryAudit/B3": {
+    "menu": 116.207,
+    "load": null,
+    "game_menu": 100.967,
+    "mo_game": 15.24,
+    "stages": {
+      "init_input": 16.611,
+      "input_data": 35.531,
+      "data_menu": 44.412
+    },
+    "cpu": 27,
+    "bg_launch": 0.65,
+    "bg_ready": 0.76,
+    "kid": 3.017934,
+    "kid_lookup": 5.82847,
+    "effects": null,
+    "oar_sections": [
+      1.651,
+      0.556,
+      1.024
+    ],
+    "oar_parsing": [
+      0.275,
+      0.187,
+      0.234
+    ],
+    "skypatcher": 1.980721,
+    "form_cache": true,
+    "counts": {},
+    "kid_rows": 5786,
+    "modules": [
+      "CNO_WAIT installed=true",
+      "CNO_DONE skipped_waits=1 disable=0",
+      "KID_INDEX installed=true audit=false",
+      "KID_GROUPS count=18 byte_compatible=18",
+      "KID_DONE items=91436 candidates=46052107 total=271716103 accepted=853169 missed=0 fallback=0 disable=0"
+    ],
+    "warnings": 0,
+    "dll_sha256": "7BA1B8585BD78AB70093EAEF2357512120C41EEA8F3266D752F5E32BB1A06548",
+    "ini_sha256": "D78385D232B99A2C67FE7261029280CE7EEC203EFE425E3801E489B7A30C2829",
+    "kid_removed": 0,
+    "kid_added": 0,
+    "world_diff": null,
+    "oar_sha256": "A433CF83AF7878DCAD14177FD6FF209FBE5DBA5059741F18B4DF82E24400AF4E",
+    "oar_counts": {
+      "projects": 2,
+      "duplicates": 2,
+      "flags": 1268,
+      "warnings": 102,
+      "errors": 2
+    },
+    "oar_digests": {
+      "projects": "b9d6478c7716e2e3cf0314eb3e0d3cd829f773616983a430d6227fcfa696435b",
+      "duplicates": "b29741866f231a937f704fea6fd0f096ba5060fbfd573b8ed6f28276a99bb042",
+      "flags": "46762b53542460270321ef36f2cb96f0f56f21691e94eaf82550538f6d365cad",
+      "warnings": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7",
+      "errors": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+    },
+    "oar_diffs": null,
+    "oar_default_duplicates": {
+      "DefaultMale": 11728,
+      "DefaultFemale": 12140
+    },
+    "oar_updates": [
+      0.36,
+      0.78
+    ],
+    "oar_modules": [
+      "OAR_PROJECTS installed=true audit=false",
+      "OAR_RESULT names=28513 lists=1054 rows=21496 paths=11250466488503715369 order=3210928786672842854",
+      "OAR_INPUT base=3576350903010193813 sequence=10524990740535490869 requests=16403836259939940944 members=2580536021350220905 verified=22521",
+      "OAR_NAMES calls=22521 new=10791 existing=0 hashes=11728 native=2 checked=62 different=0",
+      "OAR_ORDER lists=1054 updates=3320100 stationary=3316938 checked=6478 different=0 fallback=false",
+      "OAR_RESULT names=29016 lists=1049 rows=22064 paths=3150350595180034785 order=9007897303343342406",
+      "OAR_INPUT base=15528522768990090900 sequence=5210926478050886390 requests=15887553846659630558 members=2141185259902905764 verified=23436",
+      "OAR_NAMES calls=23436 new=11294 existing=0 hashes=12140 native=2 checked=56 different=0",
+      "OAR_ORDER lists=2103 updates=6794328 stationary=6788019 checked=13257 different=0 fallback=false",
+      "OAR_DISCOVERY dirs=8013 expected=26 observed=26 matches=true skipped=1813 walk_us=3449760 validate_us=132174",
+      "OAR_SCAN audit=false restored=true failed=false opens=93 advances=1600 queries=1424 matched=581 checks=130 served=451 different=0 status_us=2325 enum_us=220853",
+      "OAR_DONE disable=0"
+    ],
+    "mode": "audit",
+    "query": {
+      "queries": 48141,
+      "total": 366139223,
+      "candidates": 14398133,
+      "checks": 48141,
+      "different": 0,
+      "roots": 25764,
+      "visits": 280643902,
+      "hits": 279840814,
+      "verified": 279840814,
+      "lookup_us": 145041,
+      "reference_us": 1557523,
+      "deps_us": 2469802
+    },
+    "phases": {
+      "mo_to_game": 15.24,
+      "game_to_input": 17.598021,
+      "input_to_data": 38.288,
+      "data_to_ready": 45.080979
+    },
+    "plugin_details": {
+      "modex_ms": 2744,
+      "modex_counts": [
+        9809,
+        1926,
+        134529
+      ],
+      "pg_hold_ms": 956,
+      "pg_ms": {
+        "total": 5106,
+        "offline": 542,
+        "uses": 945,
+        "plan": 2455,
+        "streams": 910,
+        "records": 142,
+        "lights": 86,
+        "facegen": 24
+      }
+    },
+    "intervals": {
+      "game_device": 11.210021,
+      "device_proxy": 5.075,
+      "proxy_init3d": 1.037,
+      "init3d_input": 0.276,
+      "input_sources": 9.355,
+      "sources_refs": 17.248,
+      "refs_data": 11.685,
+      "shader_markers": 0.816,
+      "dispatch": 44.749766
+    },
+    "listeners": 282,
+    "kid_listener_ms": 9882.3813,
+    "top": [
+      {
+        "plugin": "po3_KeywordItemDistributor.dll",
+        "observed_ms": 9882.3813,
+        "cpu_ms": 7953.125,
+        "min_ms": 9879.8744,
+        "max_ms": 9884.7361,
+        "same_read": false
+      },
+      {
+        "plugin": "PGLite.dll",
+        "observed_ms": 6060.9189,
+        "cpu_ms": 5078.125,
+        "min_ms": 6058.9468,
+        "max_ms": 6071.2982,
+        "same_read": false
+      },
+      {
+        "plugin": "OpenAnimationReplacer.dll",
+        "observed_ms": 5360.0103,
+        "cpu_ms": 3718.75,
+        "min_ms": 5349.631,
+        "max_ms": 5363.7386,
+        "same_read": false
+      },
+      {
+        "plugin": "Modex.dll",
+        "observed_ms": 2798.0222,
+        "cpu_ms": 2796.875,
+        "min_ms": 2788.3539,
+        "max_ms": 2828.122,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_PhotoMode.dll",
+        "observed_ms": 2350.584,
+        "cpu_ms": 2343.75,
+        "min_ms": 2348.7535,
+        "max_ms": 2357.1795,
+        "same_read": false
+      },
+      {
+        "plugin": "wheeler.dll",
+        "observed_ms": 2025.8423,
+        "cpu_ms": 2000.0,
+        "min_ms": 1995.0419,
+        "max_ms": 2034.9208,
+        "same_read": false
+      },
+      {
+        "plugin": "SkyPatcher.dll",
+        "observed_ms": 1981.7227,
+        "cpu_ms": 1953.125,
+        "min_ms": 1980.3892,
+        "max_ms": 1982.7859,
+        "same_read": false
+      },
+      {
+        "plugin": "skee64.dll",
+        "observed_ms": 1797.8453,
+        "cpu_ms": 1656.25,
+        "min_ms": 1796.783,
+        "max_ms": 1798.9004,
+        "same_read": false
+      },
+      {
+        "plugin": "SexLabUtil.dll",
+        "observed_ms": 1710.3194,
+        "cpu_ms": 15.625,
+        "min_ms": 1699.4522,
+        "max_ms": 1711.7517,
+        "same_read": false
+      },
+      {
+        "plugin": "CommunityShaders.dll",
+        "observed_ms": 1168.2491,
+        "cpu_ms": 1171.875,
+        "min_ms": 1166.1274,
+        "max_ms": 1169.2594,
+        "same_read": false
+      },
+      {
+        "plugin": "FasterCellLookup.dll",
+        "observed_ms": 1095.2114,
+        "cpu_ms": 312.5,
+        "min_ms": 1094.0706,
+        "max_ms": 1096.2622,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_FloatingSubtitles.dll",
+        "observed_ms": 1075.485,
+        "cpu_ms": 984.375,
+        "min_ms": 1073.1302,
+        "max_ms": 1077.0415,
+        "same_read": false
+      },
+      {
+        "plugin": "ShadowBoxing.dll",
+        "observed_ms": 1031.7772,
+        "cpu_ms": 125.0,
+        "min_ms": 1030.7221,
+        "max_ms": 1042.6444,
+        "same_read": false
+      },
+      {
+        "plugin": "DynamicArmorVariants.dll",
+        "observed_ms": 567.1861,
+        "cpu_ms": 578.125,
+        "min_ms": 566.1231,
+        "max_ms": 568.1798,
+        "same_read": false
+      },
+      {
+        "plugin": "po3_SpellPerkItemDistributor.dll",
+        "observed_ms": 528.1197,
+        "cpu_ms": 515.625,
+        "min_ms": 507.8828,
+        "max_ms": 529.9502,
+        "same_read": false
+      }
+    ],
+    "engine": {
+      "lists": 0.82,
+      "refs": 1.06,
+      "checks": 1.49,
+      "digest": 9095302068080396876,
+      "rows": 40096
+    },
+    "kid_changes": []
+  }
+}

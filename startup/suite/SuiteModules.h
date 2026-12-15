@@ -76,6 +76,9 @@ namespace startup::suite {
     }
 
     inline bool needsMenu(const Config& cfg) noexcept {
+#ifdef STARTUP_QUERY_TRIAL
+        if (cfg.allows(Module::KidQueries)) return true;
+#endif
 #ifdef STARTUP_OAR_TRIAL
         if (cfg.allows(Module::OarProjects)) return true;
 #endif
@@ -85,6 +88,9 @@ namespace startup::suite {
 
 #ifdef STARTUP_SUITE_MODULE
     const Config& settings() noexcept;
+#ifdef STARTUP_QUERY_TRIAL
+    namespace KidQueries { void start(); void finish(); }
+#endif
     namespace KidIndex { void start(); void finish(); }
     namespace CompassWait { void start(); void finish(); }
 #ifdef STARTUP_PHASE3
