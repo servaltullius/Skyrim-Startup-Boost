@@ -24,13 +24,13 @@ def phases(folder, row):
     return {k: round(v, 6) for k, v in result.items()}
 
 
-def pixels(text, mode):
+def pixels(text, mode, *, menu_only=False):
     if mode == 'control':
         require('PIXIMAGE1' not in text and 'PIXLINE1' not in text, 'Unexpected Wheeler module')
         return None
     audit = mode == 'audit'
     require(text.count('PIXEND1 false 0') == 1 and
-            (audit or 'PIXSAVE1 false ' in text), 'Pixel adapter still active or worker overlap')
+            (audit or (menu_only and 'PIXSAVE1 ' not in text) or 'PIXSAVE1 false ' in text), 'Pixel adapter still active or worker overlap')
     result = {}
     for tag in ('PIXIMAGE1', 'PIXLINE1'):
         values, = re.findall(r'\] ' + tag + r' ([0-9 ]+)$', text, re.M)

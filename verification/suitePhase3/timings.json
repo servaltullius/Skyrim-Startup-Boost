@@ -1,0 +1,6826 @@
+{
+  "suiteQueryRef1": {
+    "menu": 85.539,
+    "load": 23.852,
+    "cpu": 16,
+    "game_menu": 69.52,
+    "dll_sha256": "BFBB0E4BC6E4CF0A082F79734170B44F052D152870EF989FAF5772B50773388F",
+    "ini_sha256": "6A38163C503714915C64631DA46398AF0D7BFA0DFFABC70D7C32BFEC8D16A395",
+    "effects": 377,
+    "kid_rows": 5786,
+    "kid_removed": 0,
+    "kid_added": 0,
+    "oar_counts": {
+      "projects": 17,
+      "duplicates": 9,
+      "flags": 1434,
+      "warnings": 102,
+      "errors": 2
+    },
+    "world_diff": [],
+    "oar_diffs": {},
+    "phases": {
+      "mo_to_game": 16.019,
+      "game_to_input": 17.253622,
+      "input_to_data": 25.138,
+      "data_to_ready": 27.128378
+    },
+    "spans": {
+      "game_device": 11.291622,
+      "device_proxy": 4.913,
+      "proxy_init3d": 0.806,
+      "init3d_input": 0.243,
+      "input_sources": 6.842,
+      "sources_refs": 10.9,
+      "refs_data": 7.396,
+      "shader_markers": 0.954,
+      "dispatch": 27.771607
+    },
+    "loader_s": {
+      "input_sources": 6.842,
+      "sources_refs": 10.9,
+      "large_refs": 2.5,
+      "refs_dispatch": 2.818094,
+      "dispatch_fcl": 2.077906
+    },
+    "extra": null,
+    "source_digest": 9095302068080396876,
+    "effects_added": 0,
+    "effects_removed": 0,
+    "delivery": {
+      "pre_fcl": 2.077906,
+      "data_ready": 27.128788,
+      "remaining": 19.21134,
+      "nested": {
+        "OpenAnimationReplacer.dll": 2.447,
+        "po3_KeywordItemDistributor.dll": 4.397409,
+        "SkyPatcher.dll": 1.073041
+      },
+      "outside": {
+        "before_dispatch": 0,
+        "dispatch_to_closed": 0.128299,
+        "closed_to_probe": 1.306788
+      },
+      "listeners": {
+        "_SplashScreen.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.015,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "aaaa_TypeMode.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.015,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AccuratePenetration.dll": {
+          "observed_ms": 53.469,
+          "cpu_ms": 62.5,
+          "same_read": false,
+          "min_ms": 52.386,
+          "max_ms": 54.484,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "Acheron.dll": {
+          "observed_ms": 6.019,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 4.995,
+          "max_ms": 7.102,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ActiveStartupSuite.dll": {
+          "observed_ms": 126.585,
+          "cpu_ms": 125.0,
+          "same_read": false,
+          "min_ms": 125.536,
+          "max_ms": 127.609,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ActorValueGenerator.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.049,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AHZmoreHUDInventory.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.049,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AHZmoreHUDPlugin.dll": {
+          "observed_ms": 9.366,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 8.316,
+          "max_ms": 10.415,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AlchemyPlus.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.05,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AlphaBloodBlendingBug-Fix-NG.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.05,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AltTabFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.05,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AnimationInjector.dll": {
+          "observed_ms": 2.056,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 1.046,
+          "max_ms": 3.105,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AnimationLedgeBlockNG.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.01,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AttackAnimationFlingFixNG.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.01,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AutoPhysicsReset.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.01,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AutoSneakBugFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.01,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "BakaWorldMapFOV.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.01,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "BakaWorldMapSpeed.dll": {
+          "observed_ms": 2.209,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 1.189,
+          "max_ms": 3.219,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "BeamWalking.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.02,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "BehaviorDataInjector.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.02,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "BerserkerFrenzyInput.dll": {
+          "observed_ms": 12.011,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 10.956,
+          "max_ms": 13.031,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "BetterAltTab.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.055,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "BetterGrabbing.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.055,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "BetterThirdPersonSelection.dll": {
+          "observed_ms": 3.192,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 2.1,
+          "max_ms": 4.247,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "BlockCancelFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.093,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CalamityAffixes.dll": {
+          "observed_ms": 34.416,
+          "cpu_ms": 31.25,
+          "same_read": false,
+          "min_ms": 33.391,
+          "max_ms": 35.508,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CameraShake.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.025,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CastingBar.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.025,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "cbp.dll": {
+          "observed_ms": 118.415,
+          "cpu_ms": 125.0,
+          "same_read": false,
+          "min_ms": 117.379,
+          "max_ms": 119.439,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CharacterSheet.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.036,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ClassicSprintingRedone.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.036,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ColdBreathNG.dll": {
+          "observed_ms": 1.086,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.022,
+          "max_ms": 2.122,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CombatMusicFixNG.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.064,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CombatPathingRevolution.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.064,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CommunityShaders.dll": {
+          "observed_ms": 707.085,
+          "cpu_ms": 703.125,
+          "same_read": false,
+          "min_ms": 706.014,
+          "max_ms": 708.149,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CompareEquipmentNG.dll": {
+          "observed_ms": 0.027,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.0,
+          "max_ms": 1.098,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CompassNavigationOverhaul.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.036,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ComprehensiveAttackRatePatch.dll": {
+          "observed_ms": 1.028,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.002,
+          "max_ms": 1.064,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ConsiderateFollowers.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.026,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ConsoleUtilSSE.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.026,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ContainerDistributionFramework.dll": {
+          "observed_ms": 38.85,
+          "cpu_ms": 46.875,
+          "same_read": false,
+          "min_ms": 37.657,
+          "max_ms": 39.876,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ContainerItemDistributor.dll": {
+          "observed_ms": 110.314,
+          "cpu_ms": 109.375,
+          "same_read": false,
+          "min_ms": 109.27,
+          "max_ms": 111.506,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CoreImpactFramework.dll": {
+          "observed_ms": 33.265,
+          "cpu_ms": 31.25,
+          "same_read": false,
+          "min_ms": 32.218,
+          "max_ms": 34.309,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CraftingCategories.dll": {
+          "observed_ms": 183.343,
+          "cpu_ms": 187.5,
+          "same_read": false,
+          "min_ms": 182.287,
+          "max_ms": 184.391,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CrashFixCompendium.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.056,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CrashLogger.dll": {
+          "observed_ms": 110.361,
+          "cpu_ms": 109.375,
+          "same_read": false,
+          "min_ms": 109.316,
+          "max_ms": 111.417,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CrashTester.dll": {
+          "observed_ms": 2.153,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 1.091,
+          "max_ms": 3.198,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CRDW.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.062,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CrosshairRefEventsFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.062,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CustomSkills.dll": {
+          "observed_ms": 2.078,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 1.028,
+          "max_ms": 3.139,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CustomSkillsToolkit.dll": {
+          "observed_ms": 2.269,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 1.235,
+          "max_ms": 3.318,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DeathDropOverhaul.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.034,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DeathIdleFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.034,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DescriptionFramework.dll": {
+          "observed_ms": 117.725,
+          "cpu_ms": 125.0,
+          "same_read": false,
+          "min_ms": 116.708,
+          "max_ms": 118.759,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "destroy-orphan-hazards.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.018,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "devbench.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.018,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DisabledReferenceIntegrityFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.018,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DismemberingFramework.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.018,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DKAF.dll": {
+          "observed_ms": 1.022,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.02,
+          "max_ms": 2.04,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "dmenu.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.002,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DoroCollision.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.002,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DragonbornsBestiary.dll": {
+          "observed_ms": 0.996,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.01,
+          "max_ms": 1.998,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DragonWar.dll": {
+          "observed_ms": 0.98,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.009,
+          "max_ms": 1.966,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DtryKeyUtil.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.971,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DualWieldParryingNG.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.971,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DynamicArmorVariants.dll": {
+          "observed_ms": 376.86,
+          "cpu_ms": 375.0,
+          "same_read": false,
+          "min_ms": 375.826,
+          "max_ms": 377.831,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DynamicBloodpoolFramework.dll": {
+          "observed_ms": 1.064,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.022,
+          "max_ms": 2.097,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DynamicInventoryIconInjector.dll": {
+          "observed_ms": 1.048,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.013,
+          "max_ms": 2.09,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DynamicMagicModificationFramework.dll": {
+          "observed_ms": 1.031,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.004,
+          "max_ms": 2.066,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DynamicPricing.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.027,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DynamicStringDistributor.dll": {
+          "observed_ms": 1.043,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.009,
+          "max_ms": 2.07,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DynamicTooltipsSE.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.033,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DynamicTranslationFrameworkSE.dll": {
+          "observed_ms": 2.103,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 1.046,
+          "max_ms": 3.137,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DynDOLOD.DLL": {
+          "observed_ms": 4.238,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 3.218,
+          "max_ms": 5.295,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "EnchantmentArtExtender.dll": {
+          "observed_ms": 2.991,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 1.988,
+          "max_ms": 4.011,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "EncounterZoneInformer.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.003,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "EnemiesRespectEncounterZones.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.003,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "EngineFixes.dll": {
+          "observed_ms": 1.004,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.007,
+          "max_ms": 2.007,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "EquipEnchantmentFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.997,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "Experience.dll": {
+          "observed_ms": 7.016,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 5.985,
+          "max_ms": 8.013,
+          "clipped_ms": 0.811,
+          "remaining_ms": 0.811
+        },
+        "FactionRanks.dll": {
+          "observed_ms": 1.046,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.008,
+          "max_ms": 2.078,
+          "clipped_ms": 1.046,
+          "remaining_ms": 1.046
+        },
+        "FasterCellLookup.dll": {
+          "observed_ms": 944.8,
+          "cpu_ms": 171.875,
+          "same_read": false,
+          "min_ms": 943.737,
+          "max_ms": 945.839,
+          "clipped_ms": 944.8,
+          "remaining_ms": 944.8
+        },
+        "FasterShadows.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.063,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "FavoritesMenuEffectsDescription.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.063,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "FixToggleWalkRun.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.063,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "FlatMapMarkersSSE.dll": {
+          "observed_ms": 1.074,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.022,
+          "max_ms": 2.137,
+          "clipped_ms": 1.074,
+          "remaining_ms": 1.074
+        },
+        "FollowerEquipControl.dll": {
+          "observed_ms": 2.079,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 1.037,
+          "max_ms": 3.13,
+          "clipped_ms": 2.079,
+          "remaining_ms": 2.079
+        },
+        "FollowerScaling.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.042,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "FormListManipulator.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.042,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "FortifyAttributeRefillFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.042,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "Fuz Ro D'oh.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.042,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "GlowBeGoneSKSE.dll": {
+          "observed_ms": 3.509,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 2.035,
+          "max_ms": 4.551,
+          "clipped_ms": 3.509,
+          "remaining_ms": 3.509
+        },
+        "GrassCacheHelperNG.dll": {
+          "observed_ms": 3.144,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 2.117,
+          "max_ms": 4.619,
+          "clipped_ms": 3.145,
+          "remaining_ms": 3.145
+        },
+        "hdtsmp64.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.028,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "HitchHunter.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.028,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "HorsePoseCorrection.dll": {
+          "observed_ms": 0.986,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.007,
+          "max_ms": 2.014,
+          "clipped_ms": 0.986,
+          "remaining_ms": 0.986
+        },
+        "HorsePower.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.979,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ImmersiveEquipmentDisplays.dll": {
+          "observed_ms": 95.255,
+          "cpu_ms": 93.75,
+          "same_read": false,
+          "min_ms": 94.046,
+          "max_ms": 96.233,
+          "clipped_ms": 95.255,
+          "remaining_ms": 95.255
+        },
+        "ImWalkinHere.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.208,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "Inertia.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.208,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ingredient-priority-fix-ng.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.208,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "InventoryInjector.dll": {
+          "observed_ms": 246.823,
+          "cpu_ms": 250.0,
+          "same_read": false,
+          "min_ms": 245.761,
+          "max_ms": 248.031,
+          "clipped_ms": 246.823,
+          "remaining_ms": 246.823
+        },
+        "ItemStackingTweaks.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.062,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "IWantWidgetsNative.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.062,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "JContainers64.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.062,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "Journeyman.dll": {
+          "observed_ms": 1.035,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.021,
+          "max_ms": 2.097,
+          "clipped_ms": 1.035,
+          "remaining_ms": 1.035
+        },
+        "LeveledListCrashPrevention.dll": {
+          "observed_ms": 1.007,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.009,
+          "max_ms": 2.022,
+          "clipped_ms": 1.007,
+          "remaining_ms": 1.007
+        },
+        "LexiconSKSE.dll": {
+          "observed_ms": 0.983,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.003,
+          "max_ms": 1.982,
+          "clipped_ms": 0.983,
+          "remaining_ms": 0.983
+        },
+        "LoadAccel.dll": {
+          "observed_ms": 23.18,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 22.056,
+          "max_ms": 24.16,
+          "clipped_ms": 23.18,
+          "remaining_ms": 23.18
+        },
+        "LoadingMenuOverhaul.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.124,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "LocalMapIcons.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.124,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "LocalMapUpgrade.dll": {
+          "observed_ms": 89.448,
+          "cpu_ms": 93.75,
+          "same_read": false,
+          "min_ms": 88.4,
+          "max_ms": 90.572,
+          "clipped_ms": 89.448,
+          "remaining_ms": 89.448
+        },
+        "LocationalEncounterZones.dll": {
+          "observed_ms": 8.364,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 7.249,
+          "max_ms": 9.412,
+          "clipped_ms": 8.364,
+          "remaining_ms": 8.364
+        },
+        "LockBashing.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.115,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "LockpickRevealBar.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.115,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "loki_DynamicAnimationCasting.dll": {
+          "observed_ms": 14.693,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 13.557,
+          "max_ms": 15.808,
+          "clipped_ms": 14.693,
+          "remaining_ms": 14.693
+        },
+        "Magelight.dll": {
+          "observed_ms": 46.699,
+          "cpu_ms": 46.875,
+          "same_read": false,
+          "min_ms": 45.53,
+          "max_ms": 47.834,
+          "clipped_ms": 46.699,
+          "remaining_ms": 46.699
+        },
+        "MapMarkerFramework.dll": {
+          "observed_ms": 168.386,
+          "cpu_ms": 171.875,
+          "same_read": false,
+          "min_ms": 167.337,
+          "max_ms": 169.555,
+          "clipped_ms": 168.386,
+          "remaining_ms": 168.386
+        },
+        "MaxsuAIProcessFix.dll": {
+          "observed_ms": 1.099,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.019,
+          "max_ms": 2.148,
+          "clipped_ms": 1.099,
+          "remaining_ms": 1.099
+        },
+        "MaxsuCombatEscape.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.08,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "MaxsuDetectionMeter.dll": {
+          "observed_ms": 1.048,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.008,
+          "max_ms": 2.128,
+          "clipped_ms": 1.049,
+          "remaining_ms": 1.049
+        },
+        "MaxsuPoise.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.04,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "MCMHelper.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.04,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ModelSwapper.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.04,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ModernStaggerLock.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.04,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ModernWaitMenu.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.04,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "Modex.dll": {
+          "observed_ms": 2225.485,
+          "cpu_ms": 2234.375,
+          "same_read": false,
+          "min_ms": 2224.457,
+          "max_ms": 2226.525,
+          "clipped_ms": 2225.485,
+          "remaining_ms": 2225.485
+        },
+        "ModlistUpdateChecker.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.028,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "MuFacialExpressionExtended.dll": {
+          "observed_ms": 299.242,
+          "cpu_ms": 218.75,
+          "same_read": false,
+          "min_ms": 298.235,
+          "max_ms": 300.27,
+          "clipped_ms": 299.242,
+          "remaining_ms": 299.242
+        },
+        "MuImpactFramework.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.007,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "MuJointFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.007,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "MultithreadedPhysicsNG.dll": {
+          "observed_ms": 1.015,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.02,
+          "max_ms": 2.022,
+          "clipped_ms": 1.015,
+          "remaining_ms": 1.015
+        },
+        "MusicTypeDistributor.dll": {
+          "observed_ms": 162.666,
+          "cpu_ms": 156.25,
+          "same_read": false,
+          "min_ms": 161.645,
+          "max_ms": 163.661,
+          "clipped_ms": 162.666,
+          "remaining_ms": 162.666
+        },
+        "MuSkeletonEditor.dll": {
+          "observed_ms": 25.987,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 24.972,
+          "max_ms": 27.008,
+          "clipped_ms": 25.987,
+          "remaining_ms": 25.987
+        },
+        "NextGenDecapitations.dll": {
+          "observed_ms": 1.004,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.027,
+          "max_ms": 2.018,
+          "clipped_ms": 1.004,
+          "remaining_ms": 1.004
+        },
+        "NoAutoEquipBehaviour.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.977,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "NoCrimeTeleportRE.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.977,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "NoFurnitureCamera.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.977,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "NPCsNamesDistributor.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.977,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "NPCSoulGemRecharge.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.977,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "NPCSpellVariance.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.977,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "OBody.dll": {
+          "observed_ms": 104.793,
+          "cpu_ms": 109.375,
+          "same_read": false,
+          "min_ms": 103.783,
+          "max_ms": 105.77,
+          "clipped_ms": 104.793,
+          "remaining_ms": 104.793
+        },
+        "OpenAnimationReplacer-DetectionPlugin.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.01,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "OpenAnimationReplacer-IEDConditionExtensions.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.01,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "OpenAnimationReplacer-RaySense.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.01,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "OpenAnimationReplacer.dll": {
+          "observed_ms": 3701.316,
+          "cpu_ms": 2515.625,
+          "same_read": false,
+          "min_ms": 3700.185,
+          "max_ms": 3702.327,
+          "clipped_ms": 3701.317,
+          "remaining_ms": 1254.317
+        },
+        "OSLAroused.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.131,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "OverlayFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.131,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "OverlayFpsHelper.dll": {
+          "observed_ms": 0.959,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.025,
+          "max_ms": 2.091,
+          "clipped_ms": 0.959,
+          "remaining_ms": 0.959
+        },
+        "oxygenMeter2.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.934,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "PapyrusCatchUp.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.934,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "PapyrusIniManipulator.dll": {
+          "observed_ms": 0.035,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.0,
+          "max_ms": 0.969,
+          "clipped_ms": 0.035,
+          "remaining_ms": 0.035
+        },
+        "PapyrusTweaks.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.05,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "PapyrusUtilTFC.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.05,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "Paraglider.dll": {
+          "observed_ms": 1.013,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.01,
+          "max_ms": 1.062,
+          "clipped_ms": 1.013,
+          "remaining_ms": 1.013
+        },
+        "paragon-perks.dll": {
+          "observed_ms": 1.078,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.008,
+          "max_ms": 2.08,
+          "clipped_ms": 1.078,
+          "remaining_ms": 1.078
+        },
+        "ParryAll.dll": {
+          "observed_ms": 1.073,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.015,
+          "max_ms": 2.143,
+          "clipped_ms": 1.073,
+          "remaining_ms": 1.073
+        },
+        "PayloadInterpreter.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.058,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "PerkEntryPointExtender.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.058,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "PersistentFavorites.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.058,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "PGLite.dll": {
+          "observed_ms": 3583.301,
+          "cpu_ms": 2906.25,
+          "same_read": false,
+          "min_ms": 3582.249,
+          "max_ms": 3584.359,
+          "clipped_ms": 3583.301,
+          "remaining_ms": 3583.301
+        },
+        "PickpocketCriminals.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.052,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "PlayerNameRandomizer.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.052,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_AlchemyXPFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.052,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_AnimObjectSwapper.dll": {
+          "observed_ms": 122.725,
+          "cpu_ms": 125.0,
+          "same_read": false,
+          "min_ms": 121.703,
+          "max_ms": 123.777,
+          "clipped_ms": 122.725,
+          "remaining_ms": 122.725
+        },
+        "po3_BaseObjectSwapper.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.022,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_CameraPersistenceFixes.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.022,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_ClassicParalysis.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.022,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_ConsolePlusPlus.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.022,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_CopyPasteInMenus.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.022,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_DualCastingFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.022,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_DynamicLocationPopups.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.022,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_EnhancedDeathCamera.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.022,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_EnhancedInvisibility.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.022,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_EnhancedReanimation.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.022,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_EssentialFavorites.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.022,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_FavoriteMiscItems.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.022,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_FloatingSubtitles.dll": {
+          "observed_ms": 846.341,
+          "cpu_ms": 703.125,
+          "same_read": false,
+          "min_ms": 845.229,
+          "max_ms": 847.362,
+          "clipped_ms": 846.341,
+          "remaining_ms": 846.341
+        },
+        "po3_ItemEquipRestrictor.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.112,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_KeywordItemDistributor.dll": {
+          "observed_ms": 5004.437,
+          "cpu_ms": 3765.625,
+          "same_read": false,
+          "min_ms": 5003.373,
+          "max_ms": 5005.549,
+          "clipped_ms": 5004.437,
+          "remaining_ms": 607.028
+        },
+        "po3_LightPlacer.dll": {
+          "observed_ms": 14.669,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 13.608,
+          "max_ms": 15.733,
+          "clipped_ms": 14.669,
+          "remaining_ms": 14.669
+        },
+        "po3_LockVariations.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.061,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_MagicSneakAttacks.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.061,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_MenuZoom.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.061,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_NameThoseAshpiles.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.061,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_PapyrusExtender.dll": {
+          "observed_ms": 1.061,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.02,
+          "max_ms": 2.122,
+          "clipped_ms": 1.061,
+          "remaining_ms": 1.061
+        },
+        "po3_PhotoMode.dll": {
+          "observed_ms": 1787.978,
+          "cpu_ms": 1781.25,
+          "same_read": false,
+          "min_ms": 1786.958,
+          "max_ms": 1789.019,
+          "clipped_ms": 1787.978,
+          "remaining_ms": 1787.978
+        },
+        "po3_RegionalSaveNames.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.02,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_SandboxWhenIdle.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.02,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_SavageOffspring.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.02,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_SaveUnbaker.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.02,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_SimpleActivateSKSE.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.02,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_SimpleOffenceSuppression.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.02,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_SlayableOffspring.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.02,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_SpellPerkItemDistributor.dll": {
+          "observed_ms": 289.546,
+          "cpu_ms": 296.875,
+          "same_read": false,
+          "min_ms": 288.495,
+          "max_ms": 290.566,
+          "clipped_ms": 289.546,
+          "remaining_ms": 289.546
+        },
+        "po3_Tweaks.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.051,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "Precision.dll": {
+          "observed_ms": 4.256,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 3.215,
+          "max_ms": 5.307,
+          "clipped_ms": 4.256,
+          "remaining_ms": 4.256
+        },
+        "PrismaUI.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.041,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ProjectBroHesThere.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.041,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ProjectGapClose.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.041,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "QuestJournalOverhaul.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.041,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "QuickItemTransfer.dll": {
+          "observed_ms": 8.389,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 7.379,
+          "max_ms": 9.43,
+          "clipped_ms": 8.389,
+          "remaining_ms": 8.389
+        },
+        "QuickLootIE.dll": {
+          "observed_ms": 8.525,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 7.503,
+          "max_ms": 9.536,
+          "clipped_ms": 8.525,
+          "remaining_ms": 8.525
+        },
+        "race-compatibility-skse.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.022,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "race-compatibility.dll": {
+          "observed_ms": 1.048,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.008,
+          "max_ms": 2.071,
+          "clipped_ms": 1.048,
+          "remaining_ms": 1.048
+        },
+        "RaceSwapper.dll": {
+          "observed_ms": 234.694,
+          "cpu_ms": 234.375,
+          "same_read": false,
+          "min_ms": 233.634,
+          "max_ms": 235.734,
+          "clipped_ms": 234.694,
+          "remaining_ms": 234.694
+        },
+        "ReadingIsBad.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.06,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ReadItNow.dll": {
+          "observed_ms": 1.05,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.009,
+          "max_ms": 2.11,
+          "clipped_ms": 1.05,
+          "remaining_ms": 1.05
+        },
+        "Recipes.dll": {
+          "observed_ms": 10.319,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 9.273,
+          "max_ms": 11.36,
+          "clipped_ms": 10.319,
+          "remaining_ms": 10.319
+        },
+        "RememberLockpickAngle.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.046,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "RemoveAllItemsFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.046,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "RicochetFramework.dll": {
+          "observed_ms": 1.041,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.01,
+          "max_ms": 2.087,
+          "clipped_ms": 1.041,
+          "remaining_ms": 1.041
+        },
+        "RoguesGallery.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.031,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "samrim.dll": {
+          "observed_ms": 22.895,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 21.774,
+          "max_ms": 23.926,
+          "clipped_ms": 22.895,
+          "remaining_ms": 22.895
+        },
+        "SanguineSymphony.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.122,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SavingOnHorse.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.122,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ScaleformTranslationPP.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.122,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SCAR.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.122,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ScrambledBugs.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.122,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ScriptLatencyFixNG.dll": {
+          "observed_ms": 3.155,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 2.076,
+          "max_ms": 4.276,
+          "clipped_ms": 3.155,
+          "remaining_ms": 3.155
+        },
+        "SeamlessFastTravel.dll": {
+          "observed_ms": 5.468,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 4.615,
+          "max_ms": 6.546,
+          "clipped_ms": 5.468,
+          "remaining_ms": 5.468
+        },
+        "SexLabUtil.dll": {
+          "observed_ms": 1087.595,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 1086.574,
+          "max_ms": 1088.448,
+          "clipped_ms": 1087.595,
+          "remaining_ms": 1087.595
+        },
+        "ShadowBoxing.dll": {
+          "observed_ms": 97.67,
+          "cpu_ms": 78.125,
+          "same_read": false,
+          "min_ms": 96.603,
+          "max_ms": 98.691,
+          "clipped_ms": 97.67,
+          "remaining_ms": 97.67
+        },
+        "ShowPlayerInMenus.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.066,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ShowRaceMenu-NG.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.066,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SimpleDiving.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.066,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SimpleDualSheath.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.066,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SimpleIME.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.066,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "skee64.dll": {
+          "observed_ms": 1311.103,
+          "cpu_ms": 1156.25,
+          "same_read": false,
+          "min_ms": 1310.02,
+          "max_ms": 1312.169,
+          "clipped_ms": 1311.103,
+          "remaining_ms": 1311.103
+        },
+        "SKEEcosaveLoadCrashFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.083,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SkeeHeadPartLookupFix.dll": {
+          "observed_ms": 4.213,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 3.158,
+          "max_ms": 5.296,
+          "clipped_ms": 4.213,
+          "remaining_ms": 4.213
+        },
+        "SkeletonAutoPatch.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.054,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "skse-auto-heels.dll": {
+          "observed_ms": 1.06,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.017,
+          "max_ms": 2.114,
+          "clipped_ms": 1.06,
+          "remaining_ms": 1.06
+        },
+        "SKSE_ISL.dll": {
+          "observed_ms": 19.647,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 18.6,
+          "max_ms": 20.691,
+          "clipped_ms": 19.647,
+          "remaining_ms": 19.647
+        },
+        "SkyParkourNG.dll": {
+          "observed_ms": 1.051,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.011,
+          "max_ms": 2.098,
+          "clipped_ms": 1.051,
+          "remaining_ms": 1.051
+        },
+        "SkyPatcher.dll": {
+          "observed_ms": 1073.202,
+          "cpu_ms": 1078.125,
+          "same_read": false,
+          "min_ms": 1072.182,
+          "max_ms": 1074.242,
+          "clipped_ms": 1073.202,
+          "remaining_ms": 0.161
+        },
+        "SkyPrompt.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.02,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "skyrim-freeze-fix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.02,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SkyrimDiag.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.02,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SkyrimPartySheet.dll": {
+          "observed_ms": 2.087,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 1.048,
+          "max_ms": 3.106,
+          "clipped_ms": 2.086,
+          "remaining_ms": 2.086
+        },
+        "SkyrimPoE.dll": {
+          "observed_ms": 135.282,
+          "cpu_ms": 140.625,
+          "same_read": false,
+          "min_ms": 134.228,
+          "max_ms": 136.32,
+          "clipped_ms": 135.282,
+          "remaining_ms": 135.282
+        },
+        "SkyrimUncapper.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.054,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SkyrimUpscaler.dll": {
+          "observed_ms": 1.077,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.021,
+          "max_ms": 2.13,
+          "clipped_ms": 1.076,
+          "remaining_ms": 1.076
+        },
+        "SmartNPCTargetSelector.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.056,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SmartTalk.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.056,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SmoothArrowTrails.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.056,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SmoothCam.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.056,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SoundRecordDistributor.dll": {
+          "observed_ms": 287.051,
+          "cpu_ms": 281.25,
+          "same_read": false,
+          "min_ms": 286.012,
+          "max_ms": 288.107,
+          "clipped_ms": 287.051,
+          "remaining_ms": 287.051
+        },
+        "SpellAbsorptionRework.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.04,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SprintCancelsSneak.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.04,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SPSControls.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.04,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SSEDisplayTweaks.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.04,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "StancesNG.dll": {
+          "observed_ms": 1.075,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.022,
+          "max_ms": 2.115,
+          "clipped_ms": 1.075,
+          "remaining_ms": 1.075
+        },
+        "StatusIndicatorFramework.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.053,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "STB_NSLIC.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.053,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "StepUpOntoSKSE.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.053,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "StormLightning.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.053,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "StreamlinedInteractions.dll": {
+          "observed_ms": 1.287,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.011,
+          "max_ms": 2.34,
+          "clipped_ms": 1.287,
+          "remaining_ms": 1.287
+        },
+        "StuckUnderwater.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.276,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SurvivalControlPanel.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.276,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SurvivalModeImproved.dll": {
+          "observed_ms": 2.148,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 1.091,
+          "max_ms": 3.424,
+          "clipped_ms": 2.148,
+          "remaining_ms": 2.148
+        },
+        "SwiftPotion-NG.dll": {
+          "observed_ms": 1.105,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.009,
+          "max_ms": 2.162,
+          "clipped_ms": 1.105,
+          "remaining_ms": 1.105
+        },
+        "tesfankeepup.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.096,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "TextureDownscaler.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.096,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "TheNewGentleman.dll": {
+          "observed_ms": 32.331,
+          "cpu_ms": 31.25,
+          "same_read": false,
+          "min_ms": 31.286,
+          "max_ms": 33.428,
+          "clipped_ms": 32.331,
+          "remaining_ms": 32.331
+        },
+        "TISC.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.046,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "TK_Dodge_RE.dll": {
+          "observed_ms": 1.0,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.013,
+          "max_ms": 2.046,
+          "clipped_ms": 1.0,
+          "remaining_ms": 1.0
+        },
+        "TrueDirectionalMovement.dll": {
+          "observed_ms": 1.209,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.014,
+          "max_ms": 2.196,
+          "clipped_ms": 1.209,
+          "remaining_ms": 1.209
+        },
+        "TrueHUD.dll": {
+          "observed_ms": 4.11,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 3.095,
+          "max_ms": 5.305,
+          "clipped_ms": 4.11,
+          "remaining_ms": 4.11
+        },
+        "TulliusNovelist.dll": {
+          "observed_ms": 9.424,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 8.371,
+          "max_ms": 10.438,
+          "clipped_ms": 9.424,
+          "remaining_ms": 9.424
+        },
+        "TulliusNovelistAutoTest.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.052,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "TulliusWidgets.dll": {
+          "observed_ms": 2.096,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 1.04,
+          "max_ms": 3.149,
+          "clipped_ms": 2.096,
+          "remaining_ms": 2.096
+        },
+        "TweenMenuOverhaul.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.057,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "UAPNG.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.057,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "UAPNGPotionSafety.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.057,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "UND.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.057,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "UnpoisonedBlocking.dll": {
+          "observed_ms": 1.025,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.011,
+          "max_ms": 2.082,
+          "clipped_ms": 1.025,
+          "remaining_ms": 1.025
+        },
+        "UnsearchedCorpsesIndicator.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.014,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "wheeler.dll": {
+          "observed_ms": 1482.846,
+          "cpu_ms": 1484.375,
+          "same_read": false,
+          "min_ms": 1481.712,
+          "max_ms": 1483.86,
+          "clipped_ms": 1482.846,
+          "remaining_ms": 1482.846
+        },
+        "WhichKey-NG.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.134,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ZladeAndBlunt.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.134,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "zzzz_TypeMode.dll": {
+          "observed_ms": 0.975,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.026,
+          "max_ms": 2.109,
+          "clipped_ms": 0.975,
+          "remaining_ms": 0.975
+        }
+      }
+    }
+  },
+  "suiteQueryRef2": {
+    "menu": 83.91,
+    "load": 26.978,
+    "cpu": 17,
+    "game_menu": 68.484,
+    "dll_sha256": "BFBB0E4BC6E4CF0A082F79734170B44F052D152870EF989FAF5772B50773388F",
+    "ini_sha256": "6A38163C503714915C64631DA46398AF0D7BFA0DFFABC70D7C32BFEC8D16A395",
+    "effects": 377,
+    "kid_rows": 5786,
+    "kid_removed": 1,
+    "kid_added": 1,
+    "oar_counts": {
+      "projects": 17,
+      "duplicates": 9,
+      "flags": 1434,
+      "warnings": 102,
+      "errors": 2
+    },
+    "world_diff": [],
+    "oar_diffs": {},
+    "phases": {
+      "mo_to_game": 15.427,
+      "game_to_input": 17.193379,
+      "input_to_data": 24.667,
+      "data_to_ready": 26.622621
+    },
+    "spans": {
+      "game_device": 11.314379,
+      "device_proxy": 4.851,
+      "proxy_init3d": 0.779,
+      "init3d_input": 0.249,
+      "input_sources": 6.532,
+      "sources_refs": 10.801,
+      "refs_data": 7.334,
+      "shader_markers": 0.929,
+      "dispatch": 27.089261
+    },
+    "loader_s": {
+      "input_sources": 6.532,
+      "sources_refs": 10.801,
+      "large_refs": 2.5,
+      "refs_dispatch": 2.870749,
+      "dispatch_fcl": 1.963251
+    },
+    "extra": {
+      "modex_ms": 2186,
+      "modex_counts": [
+        9809,
+        1926,
+        134529
+      ],
+      "pg_hold_ms": 605,
+      "pg_ms": {
+        "total": 2973,
+        "offline": 284,
+        "uses": 530,
+        "plan": 1357,
+        "streams": 632,
+        "records": 103,
+        "lights": 50,
+        "facegen": 15
+      }
+    },
+    "source_digest": 9095302068080396876,
+    "effects_added": 0,
+    "effects_removed": 0,
+    "delivery": {
+      "pre_fcl": 1.963251,
+      "data_ready": 26.623165,
+      "remaining": 19.271294,
+      "nested": {
+        "OpenAnimationReplacer.dll": 2.171,
+        "po3_KeywordItemDistributor.dll": 4.124762,
+        "SkyPatcher.dll": 1.056106
+      },
+      "outside": {
+        "before_dispatch": 0,
+        "dispatch_to_closed": 0.13099,
+        "closed_to_probe": 1.366165
+      },
+      "listeners": {
+        "_SplashScreen.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.054,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "aaaa_TypeMode.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.054,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AccuratePenetration.dll": {
+          "observed_ms": 40.148,
+          "cpu_ms": 31.25,
+          "same_read": false,
+          "min_ms": 39.069,
+          "max_ms": 41.202,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "Acheron.dll": {
+          "observed_ms": 4.371,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 3.179,
+          "max_ms": 5.45,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ActiveStartupSuite.dll": {
+          "observed_ms": 97.235,
+          "cpu_ms": 78.125,
+          "same_read": false,
+          "min_ms": 96.198,
+          "max_ms": 98.427,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ActorValueGenerator.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.037,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AHZmoreHUDInventory.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.037,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AHZmoreHUDPlugin.dll": {
+          "observed_ms": 7.223,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 6.135,
+          "max_ms": 8.26,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AlchemyPlus.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.087,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AlphaBloodBlendingBug-Fix-NG.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.087,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AltTabFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.087,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AnimationInjector.dll": {
+          "observed_ms": 2.084,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 1.05,
+          "max_ms": 3.172,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AnimationLedgeBlockNG.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.034,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AttackAnimationFlingFixNG.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.034,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AutoPhysicsReset.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.034,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "AutoSneakBugFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.034,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "BakaWorldMapFOV.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.034,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "BakaWorldMapSpeed.dll": {
+          "observed_ms": 1.061,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 0.011,
+          "max_ms": 2.095,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "BeamWalking.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.05,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "BehaviorDataInjector.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.05,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "BerserkerFrenzyInput.dll": {
+          "observed_ms": 9.401,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 8.322,
+          "max_ms": 10.45,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "BetterAltTab.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.079,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "BetterGrabbing.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.079,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "BetterThirdPersonSelection.dll": {
+          "observed_ms": 3.054,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 1.987,
+          "max_ms": 4.133,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "BlockCancelFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.067,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CalamityAffixes.dll": {
+          "observed_ms": 28.166,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 27.029,
+          "max_ms": 29.233,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CameraShake.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.136,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CastingBar.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.136,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "cbp.dll": {
+          "observed_ms": 88.285,
+          "cpu_ms": 93.75,
+          "same_read": false,
+          "min_ms": 87.234,
+          "max_ms": 89.421,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CharacterSheet.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.051,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ClassicSprintingRedone.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.051,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ColdBreathNG.dll": {
+          "observed_ms": 1.043,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.013,
+          "max_ms": 2.094,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CombatMusicFixNG.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.03,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CombatPathingRevolution.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.03,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CommunityShaders.dll": {
+          "observed_ms": 680.865,
+          "cpu_ms": 671.875,
+          "same_read": false,
+          "min_ms": 679.811,
+          "max_ms": 681.895,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CompareEquipmentNG.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.054,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CompassNavigationOverhaul.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.054,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ComprehensiveAttackRatePatch.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.054,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ConsiderateFollowers.dll": {
+          "observed_ms": 1.071,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.025,
+          "max_ms": 2.126,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ConsoleUtilSSE.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.046,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ContainerDistributionFramework.dll": {
+          "observed_ms": 38.319,
+          "cpu_ms": 46.875,
+          "same_read": false,
+          "min_ms": 37.215,
+          "max_ms": 39.365,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ContainerItemDistributor.dll": {
+          "observed_ms": 109.966,
+          "cpu_ms": 109.375,
+          "same_read": false,
+          "min_ms": 108.813,
+          "max_ms": 111.07,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CoreImpactFramework.dll": {
+          "observed_ms": 33.445,
+          "cpu_ms": 31.25,
+          "same_read": false,
+          "min_ms": 32.419,
+          "max_ms": 34.598,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CraftingCategories.dll": {
+          "observed_ms": 181.074,
+          "cpu_ms": 187.5,
+          "same_read": false,
+          "min_ms": 180.056,
+          "max_ms": 182.099,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CrashFixCompendium.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.018,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CrashLogger.dll": {
+          "observed_ms": 112.596,
+          "cpu_ms": 109.375,
+          "same_read": false,
+          "min_ms": 111.482,
+          "max_ms": 113.614,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CrashTester.dll": {
+          "observed_ms": 1.95,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.935,
+          "max_ms": 3.064,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CRDW.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.016,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CrosshairRefEventsFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.016,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CustomSkills.dll": {
+          "observed_ms": 2.188,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 1.091,
+          "max_ms": 3.203,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "CustomSkillsToolkit.dll": {
+          "observed_ms": 3.086,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 2.072,
+          "max_ms": 4.182,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DeathDropOverhaul.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.014,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DeathIdleFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.014,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DescriptionFramework.dll": {
+          "observed_ms": 115.132,
+          "cpu_ms": 125.0,
+          "same_read": false,
+          "min_ms": 114.083,
+          "max_ms": 116.146,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "destroy-orphan-hazards.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.05,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "devbench.dll": {
+          "observed_ms": 1.012,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.015,
+          "max_ms": 2.062,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DisabledReferenceIntegrityFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.997,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DismemberingFramework.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.997,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DKAF.dll": {
+          "observed_ms": 1.067,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.009,
+          "max_ms": 2.064,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "dmenu.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.058,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DoroCollision.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.058,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DragonbornsBestiary.dll": {
+          "observed_ms": 1.059,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.009,
+          "max_ms": 2.117,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DragonWar.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.05,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DtryKeyUtil.dll": {
+          "observed_ms": 1.051,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.009,
+          "max_ms": 2.101,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DualWieldParryingNG.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.042,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DynamicArmorVariants.dll": {
+          "observed_ms": 375.779,
+          "cpu_ms": 375.0,
+          "same_read": false,
+          "min_ms": 374.724,
+          "max_ms": 376.822,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DynamicBloodpoolFramework.dll": {
+          "observed_ms": 1.076,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.025,
+          "max_ms": 2.131,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DynamicInventoryIconInjector.dll": {
+          "observed_ms": 1.108,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.018,
+          "max_ms": 2.159,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DynamicMagicModificationFramework.dll": {
+          "observed_ms": 1.077,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.013,
+          "max_ms": 2.168,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DynamicPricing.dll": {
+          "observed_ms": 1.008,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.01,
+          "max_ms": 2.072,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DynamicStringDistributor.dll": {
+          "observed_ms": 0.994,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.017,
+          "max_ms": 1.992,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DynamicTooltipsSE.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.976,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DynamicTranslationFrameworkSE.dll": {
+          "observed_ms": 0.992,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.011,
+          "max_ms": 1.968,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "DynDOLOD.DLL": {
+          "observed_ms": 5.27,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 4.128,
+          "max_ms": 6.251,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "EnchantmentArtExtender.dll": {
+          "observed_ms": 2.104,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 1.048,
+          "max_ms": 3.246,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "EncounterZoneInformer.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.056,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "EnemiesRespectEncounterZones.dll": {
+          "observed_ms": 1.002,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.007,
+          "max_ms": 2.059,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "EngineFixes.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.995,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "EquipEnchantmentFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.995,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "Experience.dll": {
+          "observed_ms": 8.322,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 7.277,
+          "max_ms": 9.317,
+          "clipped_ms": 1.431,
+          "remaining_ms": 1.431
+        },
+        "FactionRanks.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.044,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "FasterCellLookup.dll": {
+          "observed_ms": 952.879,
+          "cpu_ms": 171.875,
+          "same_read": false,
+          "min_ms": 951.815,
+          "max_ms": 953.923,
+          "clipped_ms": 952.879,
+          "remaining_ms": 952.879
+        },
+        "FasterShadows.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.063,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "FavoritesMenuEffectsDescription.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.063,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "FixToggleWalkRun.dll": {
+          "observed_ms": 1.077,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.025,
+          "max_ms": 2.14,
+          "clipped_ms": 1.077,
+          "remaining_ms": 1.077
+        },
+        "FlatMapMarkersSSE.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.052,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "FollowerEquipControl.dll": {
+          "observed_ms": 2.126,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 1.048,
+          "max_ms": 3.178,
+          "clipped_ms": 2.126,
+          "remaining_ms": 2.126
+        },
+        "FollowerScaling.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.077,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "FormListManipulator.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.077,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "FortifyAttributeRefillFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.077,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "Fuz Ro D'oh.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.077,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "GlowBeGoneSKSE.dll": {
+          "observed_ms": 3.139,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 2.091,
+          "max_ms": 4.216,
+          "clipped_ms": 3.139,
+          "remaining_ms": 3.139
+        },
+        "GrassCacheHelperNG.dll": {
+          "observed_ms": 4.252,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 3.09,
+          "max_ms": 5.3,
+          "clipped_ms": 4.252,
+          "remaining_ms": 4.252
+        },
+        "hdtsmp64.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.162,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "HitchHunter.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.162,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "HorsePoseCorrection.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.162,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "HorsePower.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.162,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ImmersiveEquipmentDisplays.dll": {
+          "observed_ms": 96.585,
+          "cpu_ms": 93.75,
+          "same_read": false,
+          "min_ms": 95.532,
+          "max_ms": 97.747,
+          "clipped_ms": 96.585,
+          "remaining_ms": 96.585
+        },
+        "ImWalkinHere.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.052,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "Inertia.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.052,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ingredient-priority-fix-ng.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.052,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "InventoryInjector.dll": {
+          "observed_ms": 250.007,
+          "cpu_ms": 250.0,
+          "same_read": false,
+          "min_ms": 248.97,
+          "max_ms": 251.059,
+          "clipped_ms": 250.007,
+          "remaining_ms": 250.007
+        },
+        "ItemStackingTweaks.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.037,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "IWantWidgetsNative.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.037,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "JContainers64.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.037,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "Journeyman.dll": {
+          "observed_ms": 1.062,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.021,
+          "max_ms": 2.099,
+          "clipped_ms": 1.062,
+          "remaining_ms": 1.062
+        },
+        "LeveledListCrashPrevention.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.041,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "LexiconSKSE.dll": {
+          "observed_ms": 1.007,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.01,
+          "max_ms": 2.048,
+          "clipped_ms": 1.007,
+          "remaining_ms": 1.007
+        },
+        "LoadAccel.dll": {
+          "observed_ms": 22.999,
+          "cpu_ms": 31.25,
+          "same_read": false,
+          "min_ms": 21.892,
+          "max_ms": 23.996,
+          "clipped_ms": 22.999,
+          "remaining_ms": 22.999
+        },
+        "LoadingMenuOverhaul.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.107,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "LocalMapIcons.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.107,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "LocalMapUpgrade.dll": {
+          "observed_ms": 90.749,
+          "cpu_ms": 93.75,
+          "same_read": false,
+          "min_ms": 89.7,
+          "max_ms": 91.857,
+          "clipped_ms": 90.75,
+          "remaining_ms": 90.75
+        },
+        "LocationalEncounterZones.dll": {
+          "observed_ms": 8.344,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 7.298,
+          "max_ms": 9.393,
+          "clipped_ms": 8.344,
+          "remaining_ms": 8.344
+        },
+        "LockBashing.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.047,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "LockpickRevealBar.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.047,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "loki_DynamicAnimationCasting.dll": {
+          "observed_ms": 15.644,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 14.552,
+          "max_ms": 16.691,
+          "clipped_ms": 15.644,
+          "remaining_ms": 15.644
+        },
+        "Magelight.dll": {
+          "observed_ms": 52.248,
+          "cpu_ms": 46.875,
+          "same_read": false,
+          "min_ms": 51.254,
+          "max_ms": 53.34,
+          "clipped_ms": 52.248,
+          "remaining_ms": 52.248
+        },
+        "MapMarkerFramework.dll": {
+          "observed_ms": 167.26,
+          "cpu_ms": 156.25,
+          "same_read": false,
+          "min_ms": 166.234,
+          "max_ms": 168.254,
+          "clipped_ms": 167.26,
+          "remaining_ms": 167.26
+        },
+        "MaxsuAIProcessFix.dll": {
+          "observed_ms": 1.067,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.024,
+          "max_ms": 2.093,
+          "clipped_ms": 1.066,
+          "remaining_ms": 1.066
+        },
+        "MaxsuCombatEscape.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.043,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "MaxsuDetectionMeter.dll": {
+          "observed_ms": 1.024,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.01,
+          "max_ms": 2.067,
+          "clipped_ms": 1.024,
+          "remaining_ms": 1.024
+        },
+        "MaxsuPoise.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.014,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "MCMHelper.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.014,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ModelSwapper.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.014,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ModernStaggerLock.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.014,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ModernWaitMenu.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.014,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "Modex.dll": {
+          "observed_ms": 2224.708,
+          "cpu_ms": 2234.375,
+          "same_read": false,
+          "min_ms": 2223.648,
+          "max_ms": 2225.722,
+          "clipped_ms": 2224.708,
+          "remaining_ms": 2224.708
+        },
+        "ModlistUpdateChecker.dll": {
+          "observed_ms": 1.078,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.024,
+          "max_ms": 2.138,
+          "clipped_ms": 1.078,
+          "remaining_ms": 1.078
+        },
+        "MuFacialExpressionExtended.dll": {
+          "observed_ms": 293.472,
+          "cpu_ms": 234.375,
+          "same_read": false,
+          "min_ms": 292.432,
+          "max_ms": 294.526,
+          "clipped_ms": 293.472,
+          "remaining_ms": 293.472
+        },
+        "MuImpactFramework.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.041,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "MuJointFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.041,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "MultithreadedPhysicsNG.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.041,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "MusicTypeDistributor.dll": {
+          "observed_ms": 147.712,
+          "cpu_ms": 140.625,
+          "same_read": false,
+          "min_ms": 146.615,
+          "max_ms": 148.753,
+          "clipped_ms": 147.712,
+          "remaining_ms": 147.712
+        },
+        "MuSkeletonEditor.dll": {
+          "observed_ms": 20.533,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 19.479,
+          "max_ms": 21.631,
+          "clipped_ms": 20.533,
+          "remaining_ms": 20.533
+        },
+        "NextGenDecapitations.dll": {
+          "observed_ms": 1.076,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 0.019,
+          "max_ms": 2.131,
+          "clipped_ms": 1.076,
+          "remaining_ms": 1.076
+        },
+        "NoAutoEquipBehaviour.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.057,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "NoCrimeTeleportRE.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.057,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "NoFurnitureCamera.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.057,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "NPCsNamesDistributor.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.057,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "NPCSoulGemRecharge.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.057,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "NPCSpellVariance.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.057,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "OBody.dll": {
+          "observed_ms": 90.755,
+          "cpu_ms": 78.125,
+          "same_read": false,
+          "min_ms": 89.689,
+          "max_ms": 91.812,
+          "clipped_ms": 90.755,
+          "remaining_ms": 90.755
+        },
+        "OpenAnimationReplacer-DetectionPlugin.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.066,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "OpenAnimationReplacer-IEDConditionExtensions.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.066,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "OpenAnimationReplacer-RaySense.dll": {
+          "observed_ms": 1.008,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.026,
+          "max_ms": 2.074,
+          "clipped_ms": 1.008,
+          "remaining_ms": 1.008
+        },
+        "OpenAnimationReplacer.dll": {
+          "observed_ms": 3402.869,
+          "cpu_ms": 2468.75,
+          "same_read": false,
+          "min_ms": 3401.806,
+          "max_ms": 3403.851,
+          "clipped_ms": 3402.869,
+          "remaining_ms": 1231.869
+        },
+        "OSLAroused.dll": {
+          "observed_ms": 1.019,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.027,
+          "max_ms": 2.082,
+          "clipped_ms": 1.019,
+          "remaining_ms": 1.019
+        },
+        "OverlayFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.992,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "OverlayFpsHelper.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.992,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "oxygenMeter2.dll": {
+          "observed_ms": 1.056,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.013,
+          "max_ms": 2.048,
+          "clipped_ms": 1.056,
+          "remaining_ms": 1.056
+        },
+        "PapyrusCatchUp.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.043,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "PapyrusIniManipulator.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.043,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "PapyrusTweaks.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.043,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "PapyrusUtilTFC.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.043,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "Paraglider.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.043,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "paragon-perks.dll": {
+          "observed_ms": 1.053,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.013,
+          "max_ms": 2.096,
+          "clipped_ms": 1.053,
+          "remaining_ms": 1.053
+        },
+        "ParryAll.dll": {
+          "observed_ms": 1.048,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.008,
+          "max_ms": 2.088,
+          "clipped_ms": 1.048,
+          "remaining_ms": 1.048
+        },
+        "PayloadInterpreter.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.04,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "PerkEntryPointExtender.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.04,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "PersistentFavorites.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.04,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "PGLite.dll": {
+          "observed_ms": 3580.532,
+          "cpu_ms": 2984.375,
+          "same_read": false,
+          "min_ms": 3579.273,
+          "max_ms": 3581.572,
+          "clipped_ms": 3580.532,
+          "remaining_ms": 3580.532
+        },
+        "PickpocketCriminals.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.259,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "PlayerNameRandomizer.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.259,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_AlchemyXPFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.259,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_AnimObjectSwapper.dll": {
+          "observed_ms": 115.224,
+          "cpu_ms": 109.375,
+          "same_read": false,
+          "min_ms": 114.191,
+          "max_ms": 116.483,
+          "clipped_ms": 115.224,
+          "remaining_ms": 115.224
+        },
+        "po3_BaseObjectSwapper.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.033,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_CameraPersistenceFixes.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.033,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_ClassicParalysis.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.033,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_ConsolePlusPlus.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.033,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_CopyPasteInMenus.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.033,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_DualCastingFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.033,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_DynamicLocationPopups.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.033,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_EnhancedDeathCamera.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.033,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_EnhancedInvisibility.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.033,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_EnhancedReanimation.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.033,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_EssentialFavorites.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.033,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_FavoriteMiscItems.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.033,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_FloatingSubtitles.dll": {
+          "observed_ms": 770.374,
+          "cpu_ms": 687.5,
+          "same_read": false,
+          "min_ms": 769.129,
+          "max_ms": 771.407,
+          "clipped_ms": 770.374,
+          "remaining_ms": 770.374
+        },
+        "po3_ItemEquipRestrictor.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.245,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_KeywordItemDistributor.dll": {
+          "observed_ms": 4720.053,
+          "cpu_ms": 3656.25,
+          "same_read": false,
+          "min_ms": 4719.025,
+          "max_ms": 4721.298,
+          "clipped_ms": 4720.053,
+          "remaining_ms": 595.291
+        },
+        "po3_LightPlacer.dll": {
+          "observed_ms": 13.572,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 12.466,
+          "max_ms": 14.601,
+          "clipped_ms": 13.572,
+          "remaining_ms": 13.572
+        },
+        "po3_LockVariations.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.105,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_MagicSneakAttacks.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.105,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_MenuZoom.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.105,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_NameThoseAshpiles.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.105,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_PapyrusExtender.dll": {
+          "observed_ms": 0.953,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.014,
+          "max_ms": 2.058,
+          "clipped_ms": 0.952,
+          "remaining_ms": 0.952
+        },
+        "po3_PhotoMode.dll": {
+          "observed_ms": 1873.389,
+          "cpu_ms": 1875.0,
+          "same_read": false,
+          "min_ms": 1872.233,
+          "max_ms": 1874.327,
+          "clipped_ms": 1873.389,
+          "remaining_ms": 1873.389
+        },
+        "po3_RegionalSaveNames.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.156,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_SandboxWhenIdle.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.156,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_SavageOffspring.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.156,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_SaveUnbaker.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.156,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_SimpleActivateSKSE.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.156,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_SimpleOffenceSuppression.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.156,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_SlayableOffspring.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.156,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "po3_SpellPerkItemDistributor.dll": {
+          "observed_ms": 292.871,
+          "cpu_ms": 296.875,
+          "same_read": false,
+          "min_ms": 291.811,
+          "max_ms": 294.026,
+          "clipped_ms": 292.871,
+          "remaining_ms": 292.871
+        },
+        "po3_Tweaks.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.06,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "Precision.dll": {
+          "observed_ms": 4.258,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 3.179,
+          "max_ms": 5.317,
+          "clipped_ms": 4.258,
+          "remaining_ms": 4.258
+        },
+        "PrismaUI.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.079,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ProjectBroHesThere.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.079,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ProjectGapClose.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.079,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "QuestJournalOverhaul.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.079,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "QuickItemTransfer.dll": {
+          "observed_ms": 8.549,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 7.479,
+          "max_ms": 9.628,
+          "clipped_ms": 8.549,
+          "remaining_ms": 8.549
+        },
+        "QuickLootIE.dll": {
+          "observed_ms": 8.422,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 7.373,
+          "max_ms": 9.492,
+          "clipped_ms": 8.422,
+          "remaining_ms": 8.422
+        },
+        "race-compatibility-skse.dll": {
+          "observed_ms": 1.003,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.01,
+          "max_ms": 2.053,
+          "clipped_ms": 1.004,
+          "remaining_ms": 1.004
+        },
+        "race-compatibility.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.993,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "RaceSwapper.dll": {
+          "observed_ms": 227.063,
+          "cpu_ms": 234.375,
+          "same_read": false,
+          "min_ms": 226.027,
+          "max_ms": 228.057,
+          "clipped_ms": 227.063,
+          "remaining_ms": 227.063
+        },
+        "ReadingIsBad.dll": {
+          "observed_ms": 1.035,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.009,
+          "max_ms": 2.072,
+          "clipped_ms": 1.035,
+          "remaining_ms": 1.035
+        },
+        "ReadItNow.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.027,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "Recipes.dll": {
+          "observed_ms": 10.692,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 9.639,
+          "max_ms": 11.719,
+          "clipped_ms": 10.692,
+          "remaining_ms": 10.692
+        },
+        "RememberLockpickAngle.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.052,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "RemoveAllItemsFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.052,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "RicochetFramework.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.052,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "RoguesGallery.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.052,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "samrim.dll": {
+          "observed_ms": 23.721,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 22.716,
+          "max_ms": 24.773,
+          "clipped_ms": 23.721,
+          "remaining_ms": 23.721
+        },
+        "SanguineSymphony.dll": {
+          "observed_ms": 1.069,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.009,
+          "max_ms": 2.074,
+          "clipped_ms": 1.069,
+          "remaining_ms": 1.069
+        },
+        "SavingOnHorse.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.06,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ScaleformTranslationPP.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.06,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SCAR.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.06,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ScrambledBugs.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.06,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ScriptLatencyFixNG.dll": {
+          "observed_ms": 1.939,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.926,
+          "max_ms": 2.998,
+          "clipped_ms": 1.939,
+          "remaining_ms": 1.939
+        },
+        "SeamlessFastTravel.dll": {
+          "observed_ms": 6.056,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 4.991,
+          "max_ms": 7.069,
+          "clipped_ms": 6.056,
+          "remaining_ms": 6.056
+        },
+        "SexLabUtil.dll": {
+          "observed_ms": 1144.566,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 1143.536,
+          "max_ms": 1145.631,
+          "clipped_ms": 1144.566,
+          "remaining_ms": 1144.566
+        },
+        "ShadowBoxing.dll": {
+          "observed_ms": 100.289,
+          "cpu_ms": 78.125,
+          "same_read": false,
+          "min_ms": 99.269,
+          "max_ms": 101.319,
+          "clipped_ms": 100.289,
+          "remaining_ms": 100.289
+        },
+        "ShowPlayerInMenus.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.02,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "ShowRaceMenu-NG.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.02,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SimpleDiving.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.02,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SimpleDualSheath.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.02,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SimpleIME.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.02,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "skee64.dll": {
+          "observed_ms": 1299.78,
+          "cpu_ms": 1156.25,
+          "same_read": false,
+          "min_ms": 1298.766,
+          "max_ms": 1300.799,
+          "clipped_ms": 1299.779,
+          "remaining_ms": 1299.779
+        },
+        "SKEEcosaveLoadCrashFix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.013,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SkeeHeadPartLookupFix.dll": {
+          "observed_ms": 4.519,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 3.463,
+          "max_ms": 5.533,
+          "clipped_ms": 4.519,
+          "remaining_ms": 4.519
+        },
+        "SkeletonAutoPatch.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.057,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "skse-auto-heels.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.057,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SKSE_ISL.dll": {
+          "observed_ms": 20.486,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 19.64,
+          "max_ms": 21.543,
+          "clipped_ms": 20.486,
+          "remaining_ms": 20.486
+        },
+        "SkyParkourNG.dll": {
+          "observed_ms": 0.991,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.021,
+          "max_ms": 1.837,
+          "clipped_ms": 0.99,
+          "remaining_ms": 0.99
+        },
+        "SkyPatcher.dll": {
+          "observed_ms": 1056.147,
+          "cpu_ms": 1062.5,
+          "same_read": false,
+          "min_ms": 1055.056,
+          "max_ms": 1057.117,
+          "clipped_ms": 1056.147,
+          "remaining_ms": 0.041
+        },
+        "SkyPrompt.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.091,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "skyrim-freeze-fix.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.091,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SkyrimDiag.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.091,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SkyrimPartySheet.dll": {
+          "observed_ms": 2.001,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.952,
+          "max_ms": 3.092,
+          "clipped_ms": 2.001,
+          "remaining_ms": 2.001
+        },
+        "SkyrimPoE.dll": {
+          "observed_ms": 135.405,
+          "cpu_ms": 140.625,
+          "same_read": false,
+          "min_ms": 134.345,
+          "max_ms": 136.453,
+          "clipped_ms": 135.405,
+          "remaining_ms": 135.405
+        },
+        "SkyrimUncapper.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.06,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SkyrimUpscaler.dll": {
+          "observed_ms": 1.002,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.018,
+          "max_ms": 2.062,
+          "clipped_ms": 1.002,
+          "remaining_ms": 1.002
+        },
+        "SmartNPCTargetSelector.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.983,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SmartTalk.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.983,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SmoothArrowTrails.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.983,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SmoothCam.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.983,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SoundRecordDistributor.dll": {
+          "observed_ms": 289.715,
+          "cpu_ms": 281.25,
+          "same_read": false,
+          "min_ms": 288.666,
+          "max_ms": 290.698,
+          "clipped_ms": 289.715,
+          "remaining_ms": 289.715
+        },
+        "SpellAbsorptionRework.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.048,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SprintCancelsSneak.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.048,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SPSControls.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.048,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SSEDisplayTweaks.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.048,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "StancesNG.dll": {
+          "observed_ms": 1.377,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.021,
+          "max_ms": 2.425,
+          "clipped_ms": 1.377,
+          "remaining_ms": 1.377
+        },
+        "StatusIndicatorFramework.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.356,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "STB_NSLIC.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.356,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "StepUpOntoSKSE.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.356,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "StormLightning.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.356,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "StreamlinedInteractions.dll": {
+          "observed_ms": 3.032,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 1.97,
+          "max_ms": 4.388,
+          "clipped_ms": 3.032,
+          "remaining_ms": 3.032
+        },
+        "StuckUnderwater.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.062,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SurvivalControlPanel.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.062,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "SurvivalModeImproved.dll": {
+          "observed_ms": 1.01,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.011,
+          "max_ms": 2.072,
+          "clipped_ms": 1.009,
+          "remaining_ms": 1.009
+        },
+        "SwiftPotion-NG.dll": {
+          "observed_ms": 1.092,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.01,
+          "max_ms": 2.091,
+          "clipped_ms": 1.092,
+          "remaining_ms": 1.092
+        },
+        "tesfankeepup.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.082,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "TextureDownscaler.dll": {
+          "observed_ms": 0.97,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.01,
+          "max_ms": 2.053,
+          "clipped_ms": 0.97,
+          "remaining_ms": 0.97
+        },
+        "TheNewGentleman.dll": {
+          "observed_ms": 31.293,
+          "cpu_ms": 31.25,
+          "same_read": false,
+          "min_ms": 30.172,
+          "max_ms": 32.254,
+          "clipped_ms": 31.293,
+          "remaining_ms": 31.293
+        },
+        "TISC.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.122,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "TK_Dodge_RE.dll": {
+          "observed_ms": 1.076,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.018,
+          "max_ms": 2.197,
+          "clipped_ms": 1.076,
+          "remaining_ms": 1.076
+        },
+        "TrueDirectionalMovement.dll": {
+          "observed_ms": 2.064,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 1.006,
+          "max_ms": 3.121,
+          "clipped_ms": 2.064,
+          "remaining_ms": 2.064
+        },
+        "TrueHUD.dll": {
+          "observed_ms": 4.17,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 3.115,
+          "max_ms": 5.227,
+          "clipped_ms": 4.169,
+          "remaining_ms": 4.169
+        },
+        "TulliusNovelist.dll": {
+          "observed_ms": 10.383,
+          "cpu_ms": 15.625,
+          "same_read": false,
+          "min_ms": 9.332,
+          "max_ms": 11.437,
+          "clipped_ms": 10.383,
+          "remaining_ms": 10.383
+        },
+        "TulliusNovelistAutoTest.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.05,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "TulliusWidgets.dll": {
+          "observed_ms": 2.013,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 1.0,
+          "max_ms": 3.063,
+          "clipped_ms": 2.012,
+          "remaining_ms": 2.012
+        },
+        "TweenMenuOverhaul.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.013,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "UAPNG.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.013,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "UAPNGPotionSafety.dll": {
+          "observed_ms": 0.015,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.0,
+          "max_ms": 1.028,
+          "clipped_ms": 0.015,
+          "remaining_ms": 0.015
+        },
+        "UND.dll": {
+          "observed_ms": 1.05,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.002,
+          "max_ms": 1.079,
+          "clipped_ms": 1.05,
+          "remaining_ms": 1.05
+        },
+        "UnpoisonedBlocking.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.048,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "UnsearchedCorpsesIndicator.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 1.048,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "wheeler.dll": {
+          "observed_ms": 1489.432,
+          "cpu_ms": 1468.75,
+          "same_read": false,
+          "min_ms": 1488.295,
+          "max_ms": 1490.481,
+          "clipped_ms": 1489.433,
+          "remaining_ms": 1489.433
+        },
+        "WhichKey-NG.dll": {
+          "observed_ms": 0.027,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.0,
+          "max_ms": 1.165,
+          "clipped_ms": 0.027,
+          "remaining_ms": 0.027
+        },
+        "ZladeAndBlunt.dll": {
+          "observed_ms": 0.0,
+          "cpu_ms": 0.0,
+          "same_read": true,
+          "min_ms": 0.0,
+          "max_ms": 0.041,
+          "clipped_ms": 0,
+          "remaining_ms": 0
+        },
+        "zzzz_TypeMode.dll": {
+          "observed_ms": 1.044,
+          "cpu_ms": 0.0,
+          "same_read": false,
+          "min_ms": 0.002,
+          "max_ms": 1.085,
+          "clipped_ms": 1.044,
+          "remaining_ms": 1.044
+        }
+      }
+    }
+  },
+  "suitePSOn1": {
+    "menu": 81.36,
+    "load": 23.27,
+    "cpu": 12,
+    "game_menu": 66.996,
+    "dll_sha256": "FC82EC498DB1EFB33B8982A6512BBECBAE1B965F685E5914FDB7AD0A39FA506B",
+    "ini_sha256": "93EAE877F10E29FD2232315CFF354A247982496FE0005163CA0D6795E63AA3BF",
+    "effects": 378,
+    "kid_rows": 5786,
+    "kid_removed": 1,
+    "kid_added": 1,
+    "oar_counts": {
+      "projects": 17,
+      "duplicates": 9,
+      "flags": 1434,
+      "warnings": 102,
+      "errors": 2
+    },
+    "world_diff": [],
+    "oar_diffs": {},
+    "phases": {
+      "mo_to_game": 14.363,
+      "game_to_input": 17.097287,
+      "input_to_data": 23.425,
+      "data_to_ready": 26.474713
+    },
+    "spans": {
+      "game_device": 11.146287,
+      "device_proxy": 4.729,
+      "proxy_init3d": 0.932,
+      "init3d_input": 0.29,
+      "input_sources": 5.719,
+      "sources_refs": 10.49,
+      "refs_data": 7.216,
+      "shader_markers": 0.292,
+      "dispatch": 26.795149
+    },
+    "loader_s": {
+      "input_sources": 5.719,
+      "sources_refs": 10.49,
+      "large_refs": 2.4,
+      "refs_dispatch": 2.870563,
+      "dispatch_fcl": 1.945436
+    },
+    "extra": {
+      "modex_ms": 2221,
+      "modex_counts": [
+        9809,
+        1926,
+        134529
+      ],
+      "pg_hold_ms": 605,
+      "pg_ms": {
+        "total": 2893,
+        "offline": 283,
+        "uses": 528,
+        "plan": 1334,
+        "streams": 587,
+        "records": 98,
+        "lights": 46,
+        "facegen": 14
+      }
+    },
+    "source_digest": 9095302068080396876,
+    "effects_added": 1,
+    "effects_removed": 0,
+    "shader": {
+      "input_queued": 4,
+      "compiled_before_drain": 14733,
+      "queued": 14733,
+      "compiled": 14733,
+      "failed": 0,
+      "sync": 0,
+      "backpressure": 0,
+      "waits": 0,
+      "syncQi": 0,
+      "replay": 0,
+      "enqueueNs": 102155300,
+      "drainNs": 4298100
+    },
+    "d3d_cache": {
+      "hits": 118,
+      "native": 0,
+      "total_us": 223740
+    }
+  },
+  "suitePSOff1": {
+    "menu": 82.142,
+    "load": 23.776,
+    "cpu": 26,
+    "game_menu": 67.185,
+    "dll_sha256": "FC82EC498DB1EFB33B8982A6512BBECBAE1B965F685E5914FDB7AD0A39FA506B",
+    "ini_sha256": "82207B658340817802F0CC28F82B0B2C816FA6E9E2EB24AC04945101FB933D63",
+    "effects": 377,
+    "kid_rows": 5786,
+    "kid_removed": 1,
+    "kid_added": 1,
+    "oar_counts": {
+      "projects": 17,
+      "duplicates": 9,
+      "flags": 1434,
+      "warnings": 102,
+      "errors": 2
+    },
+    "world_diff": [],
+    "oar_diffs": {},
+    "phases": {
+      "mo_to_game": 14.957,
+      "game_to_input": 16.793891,
+      "input_to_data": 23.957,
+      "data_to_ready": 26.434109
+    },
+    "spans": {
+      "game_device": 11.123891,
+      "device_proxy": 4.627,
+      "proxy_init3d": 0.766,
+      "init3d_input": 0.277,
+      "input_sources": 6.477,
+      "sources_refs": 10.348,
+      "refs_data": 7.132,
+      "shader_markers": 0.836,
+      "dispatch": 26.715484
+    },
+    "loader_s": {
+      "input_sources": 6.477,
+      "sources_refs": 10.348,
+      "large_refs": 2.4,
+      "refs_dispatch": 2.788372,
+      "dispatch_fcl": 1.943628
+    },
+    "extra": {
+      "modex_ms": 2190,
+      "modex_counts": [
+        9809,
+        1926,
+        134529
+      ],
+      "pg_hold_ms": 604,
+      "pg_ms": {
+        "total": 2871,
+        "offline": 287,
+        "uses": 523,
+        "plan": 1336,
+        "streams": 569,
+        "records": 92,
+        "lights": 46,
+        "facegen": 14
+      }
+    },
+    "source_digest": 9095302068080396876,
+    "effects_added": 0,
+    "effects_removed": 0,
+    "shader": {
+      "input_queued": 0,
+      "compiled_before_drain": 0,
+      "queued": 0,
+      "compiled": 0,
+      "failed": 0,
+      "sync": 0,
+      "backpressure": 0,
+      "waits": 0,
+      "syncQi": 0,
+      "replay": 0,
+      "enqueueNs": 0,
+      "drainNs": 0
+    },
+    "d3d_cache": {
+      "hits": 118,
+      "native": 0,
+      "total_us": 231221
+    }
+  },
+  "suitePSOff2": {
+    "menu": 81.754,
+    "load": 23.799,
+    "cpu": 12,
+    "game_menu": 67.157,
+    "dll_sha256": "FC82EC498DB1EFB33B8982A6512BBECBAE1B965F685E5914FDB7AD0A39FA506B",
+    "ini_sha256": "82207B658340817802F0CC28F82B0B2C816FA6E9E2EB24AC04945101FB933D63",
+    "effects": 377,
+    "kid_rows": 5786,
+    "kid_removed": 1,
+    "kid_added": 1,
+    "oar_counts": {
+      "projects": 17,
+      "duplicates": 9,
+      "flags": 1434,
+      "warnings": 102,
+      "errors": 2
+    },
+    "world_diff": [],
+    "oar_diffs": {},
+    "phases": {
+      "mo_to_game": 14.597,
+      "game_to_input": 16.844571,
+      "input_to_data": 24.083,
+      "data_to_ready": 26.229429
+    },
+    "spans": {
+      "game_device": 10.945571,
+      "device_proxy": 4.797,
+      "proxy_init3d": 0.83,
+      "init3d_input": 0.272,
+      "input_sources": 6.401,
+      "sources_refs": 10.36,
+      "refs_data": 7.322,
+      "shader_markers": 0.871,
+      "dispatch": 26.894121
+    },
+    "loader_s": {
+      "input_sources": 6.401,
+      "sources_refs": 10.36,
+      "large_refs": 2.5,
+      "refs_dispatch": 2.831671,
+      "dispatch_fcl": 1.990329
+    },
+    "extra": {
+      "modex_ms": 2180,
+      "modex_counts": [
+        9809,
+        1926,
+        134529
+      ],
+      "pg_hold_ms": 604,
+      "pg_ms": {
+        "total": 2904,
+        "offline": 287,
+        "uses": 543,
+        "plan": 1343,
+        "streams": 573,
+        "records": 95,
+        "lights": 46,
+        "facegen": 14
+      }
+    },
+    "source_digest": 9095302068080396876,
+    "effects_added": 0,
+    "effects_removed": 0,
+    "shader": {
+      "input_queued": 0,
+      "compiled_before_drain": 0,
+      "queued": 0,
+      "compiled": 0,
+      "failed": 0,
+      "sync": 0,
+      "backpressure": 0,
+      "waits": 0,
+      "syncQi": 0,
+      "replay": 0,
+      "enqueueNs": 0,
+      "drainNs": 0
+    },
+    "d3d_cache": {
+      "hits": 118,
+      "native": 0,
+      "total_us": 289397
+    }
+  },
+  "suitePSOn2": {
+    "menu": 80.792,
+    "load": 23.319,
+    "cpu": 16,
+    "game_menu": 66.541,
+    "dll_sha256": "FC82EC498DB1EFB33B8982A6512BBECBAE1B965F685E5914FDB7AD0A39FA506B",
+    "ini_sha256": "93EAE877F10E29FD2232315CFF354A247982496FE0005163CA0D6795E63AA3BF",
+    "effects": 377,
+    "kid_rows": 5786,
+    "kid_removed": 0,
+    "kid_added": 0,
+    "oar_counts": {
+      "projects": 17,
+      "duplicates": 9,
+      "flags": 1434,
+      "warnings": 102,
+      "errors": 2
+    },
+    "world_diff": [],
+    "oar_diffs": {},
+    "phases": {
+      "mo_to_game": 14.251,
+      "game_to_input": 16.699887,
+      "input_to_data": 23.39,
+      "data_to_ready": 26.451113
+    },
+    "spans": {
+      "game_device": 10.764887,
+      "device_proxy": 4.704,
+      "proxy_init3d": 0.957,
+      "init3d_input": 0.274,
+      "input_sources": 5.701,
+      "sources_refs": 10.378,
+      "refs_data": 7.311,
+      "shader_markers": 0.25,
+      "dispatch": 26.899678
+    },
+    "loader_s": {
+      "input_sources": 5.701,
+      "sources_refs": 10.378,
+      "large_refs": 2.5,
+      "refs_dispatch": 2.765435,
+      "dispatch_fcl": 2.045565
+    },
+    "extra": {
+      "modex_ms": 2171,
+      "modex_counts": [
+        9809,
+        1926,
+        134529
+      ],
+      "pg_hold_ms": 606,
+      "pg_ms": {
+        "total": 2876,
+        "offline": 286,
+        "uses": 536,
+        "plan": 1331,
+        "streams": 565,
+        "records": 95,
+        "lights": 46,
+        "facegen": 15
+      }
+    },
+    "source_digest": 9095302068080396876,
+    "effects_added": 0,
+    "effects_removed": 0,
+    "shader": {
+      "input_queued": 4,
+      "compiled_before_drain": 14733,
+      "queued": 14733,
+      "compiled": 14733,
+      "failed": 0,
+      "sync": 0,
+      "backpressure": 0,
+      "waits": 0,
+      "syncQi": 0,
+      "replay": 0,
+      "enqueueNs": 107244800,
+      "drainNs": 4973600
+    },
+    "d3d_cache": {
+      "hits": 118,
+      "native": 0,
+      "total_us": 253270
+    }
+  },
+  "suitePSProfileOff": {
+    "menu": 87.529,
+    "load": null,
+    "cpu": 9,
+    "game_menu": 71.629,
+    "dll_sha256": "FC82EC498DB1EFB33B8982A6512BBECBAE1B965F685E5914FDB7AD0A39FA506B",
+    "ini_sha256": "82207B658340817802F0CC28F82B0B2C816FA6E9E2EB24AC04945101FB933D63",
+    "effects": null,
+    "kid_rows": 5786,
+    "kid_removed": 0,
+    "kid_added": 0,
+    "oar_counts": {
+      "projects": 2,
+      "duplicates": 2,
+      "flags": 1268,
+      "warnings": 102,
+      "errors": 2
+    },
+    "world_diff": null,
+    "oar_diffs": null,
+    "phases": {
+      "mo_to_game": 15.899,
+      "game_to_input": 18.283782,
+      "input_to_data": 25.486,
+      "data_to_ready": 27.860218
+    },
+    "spans": {
+      "game_device": 11.823782,
+      "device_proxy": 4.969,
+      "proxy_init3d": 1.15,
+      "init3d_input": 0.341,
+      "input_sources": 6.582,
+      "sources_refs": 11.495,
+      "refs_data": 7.409,
+      "shader_markers": 0.888,
+      "dispatch": 28.366447
+    },
+    "loader_s": {
+      "input_sources": 6.582,
+      "sources_refs": 11.495,
+      "large_refs": 2.5,
+      "refs_dispatch": 2.84078,
+      "dispatch_fcl": 2.06822
+    },
+    "extra": {
+      "modex_ms": 2213,
+      "modex_counts": [
+        9809,
+        1926,
+        134529
+      ],
+      "pg_hold_ms": 604,
+      "pg_ms": {
+        "total": 2960,
+        "offline": 293,
+        "uses": 545,
+        "plan": 1367,
+        "streams": 588,
+        "records": 95,
+        "lights": 51,
+        "facegen": 17
+      }
+    },
+    "source_digest": 9095302068080396876,
+    "effects_added": null,
+    "effects_removed": null,
+    "shader": {
+      "input_queued": 0,
+      "compiled_before_drain": 0,
+      "queued": 0,
+      "compiled": 0,
+      "failed": 0,
+      "sync": 0,
+      "backpressure": 0,
+      "waits": 0,
+      "syncQi": 0,
+      "replay": 0,
+      "enqueueNs": 0,
+      "drainNs": 0
+    },
+    "d3d_cache": {
+      "hits": 118,
+      "native": 0,
+      "total_us": 268928
+    },
+    "cpu_profile": {
+      "device_proxy": {
+        "seconds": 4.969,
+        "main": {
+          "samples": 4610,
+          "first_s": 0.000155,
+          "groups": {
+            "nvapi64_impl.dll": 2850,
+            "VFS": 447,
+            "gameoverlayrenderer64.dll": 174,
+            "activestartupsuite.dll": 156,
+            "bcryptprimitives.dll": 148,
+            "win32u.dll": 144,
+            "nvmemmapstoragex.dll": 141,
+            "nvngx_dlssnr.dll": 85,
+            "ntdll.dll": 77,
+            "graphics": 53
+          },
+          "engine_ids": {
+            "77396": 3911,
+            "77226": 3861,
+            "36547": 3857,
+            "36544": 3847,
+            "109636": 3842
+          }
+        }
+      },
+      "proxy_input": {
+        "seconds": 1.491,
+        "main": {
+          "samples": 1131,
+          "first_s": 0.001292,
+          "groups": {
+            "VFS": 261,
+            "graphics": 260,
+            "activestartupsuite.dll": 168,
+            "sksemenuframework.dll": 151,
+            "communityshaders.dll": 148,
+            "win32u.dll": 35,
+            "ntdll.dll": 34,
+            "dmenu.dll": 12,
+            "gameoverlayrenderer64.dll": 11,
+            "immersiveequipmentdisplays.dll": 9
+          },
+          "engine_ids": {
+            "36544": 821,
+            "36547": 821,
+            "109636": 819,
+            "77226": 760,
+            "77396": 125,
+            "36545": 61,
+            "107175": 7,
+            "68674": 7,
+            "77253": 5,
+            "68615": 2
+          }
+        }
+      },
+      "input_sources": {
+        "seconds": 6.582,
+        "main": {
+          "samples": 2184,
+          "first_s": 0.000638,
+          "groups": {
+            "skyrimse.exe": 1019,
+            "graphics": 481,
+            "VFS": 235,
+            "skse64_1_6_1170.dll": 149,
+            "decompression": 123,
+            "communityshaders.dll": 40,
+            "scaleformtranslationpp.dll": 39,
+            "bcryptprimitives.dll": 29,
+            "win32u.dll": 15,
+            "activestartupsuite.dll": 14
+          },
+          "engine_ids": {
+            "36544": 1940,
+            "109636": 1940,
+            "36547": 1197,
+            "36548": 743,
+            "36554": 600,
+            "105624": 599,
+            "82323": 259,
+            "84583": 257,
+            "84585": 257,
+            "82334": 254
+          }
+        },
+        "loader": {
+          "samples": 3797,
+          "first_s": 2.619685,
+          "groups": {
+            "VFS": 2036,
+            "skyrimse.exe": 1509,
+            "ntdll.dll": 224,
+            "enginefixes.dll": 27,
+            "tisc.dll": 1
+          },
+          "engine_ids": {
+            "36644": 1536,
+            "36553": 1536,
+            "68445": 1536,
+            "13743": 1058,
+            "13279": 1058,
+            "441529": 659,
+            "13744": 506,
+            "13945": 470,
+            "13731": 449,
+            "441548": 253
+          }
+        },
+        "worker_first": 1.880107,
+        "worker_last": 2.618374
+      },
+      "sources_refs": {
+        "seconds": 11.495,
+        "main": {
+          "samples": 69,
+          "first_s": 0.121696,
+          "groups": {
+            "win32u.dll": 58,
+            "gameoverlayrenderer64.dll": 4,
+            "skyrimse.exe": 4,
+            "activestartupsuite.dll": 2,
+            "user32.dll": 1
+          },
+          "engine_ids": {
+            "36544": 69,
+            "36548": 69,
+            "109636": 69
+          }
+        },
+        "loader": {
+          "samples": 10717,
+          "first_s": 0.000595,
+          "groups": {
+            "skyrimse.exe": 7602,
+            "enginefixes.dll": 1113,
+            "VFS": 465,
+            "decompression": 456,
+            "po3_tweaks.dll": 369,
+            "loadaccel.dll": 246,
+            "nativeeditoridfix.dll": 176,
+            "po3_baseobjectswapper.dll": 143,
+            "activestartupsuite.dll": 36,
+            "dynamicstringdistributor.dll": 28
+          },
+          "engine_ids": {
+            "13753": 10217,
+            "36553": 10216,
+            "36644": 10215,
+            "68445": 10214,
+            "13760": 9717,
+            "13763": 8673,
+            "13690": 5914,
+            "69201": 1614,
+            "14654": 1099,
+            "24971": 1072
+          }
+        },
+        "families": {
+          "13760": {
+            "samples": 1045,
+            "groups": {
+              "skyrimse.exe": 518,
+              "decompression": 455,
+              "enginefixes.dll": 64,
+              "activestartupsuite.dll": 7,
+              "crashlogger.dll": 1
+            }
+          },
+          "13690": {
+            "samples": 5914,
+            "groups": {
+              "skyrimse.exe": 4596,
+              "enginefixes.dll": 442,
+              "po3_tweaks.dll": 369,
+              "loadaccel.dll": 246,
+              "nativeeditoridfix.dll": 175
+            }
+          },
+          "13763": {
+            "samples": 2760,
+            "groups": {
+              "skyrimse.exe": 2311,
+              "enginefixes.dll": 417,
+              "po3_lightplacer.dll": 23,
+              "activestartupsuite.dll": 4,
+              "comprehensiveattackratepatch.dll": 3
+            }
+          },
+          "other": {
+            "samples": 497,
+            "groups": {
+              "VFS": 465,
+              "skyrimse.exe": 13,
+              "ntdll.dll": 13,
+              "ssedisplaytweaks.dll": 6
+            }
+          },
+          "13753": {
+            "samples": 352,
+            "groups": {
+              "enginefixes.dll": 190,
+              "skyrimse.exe": 158,
+              "po3_spellperkitemdistributor.dll": 4
+            }
+          },
+          "19283": {
+            "samples": 149,
+            "groups": {
+              "po3_baseobjectswapper.dll": 143,
+              "skyrimse.exe": 6
+            }
+          }
+        }
+      },
+      "large_refs": {
+        "seconds": 2.5,
+        "main": {
+          "samples": 12,
+          "first_s": 0.282445,
+          "groups": {
+            "win32u.dll": 11,
+            "skyrimse.exe": 1
+          },
+          "engine_ids": {
+            "36544": 12,
+            "36548": 12,
+            "109636": 12
+          }
+        },
+        "loader": {
+          "samples": 2486,
+          "first_s": 9e-06,
+          "groups": {
+            "skyrimse.exe": 1170,
+            "loadaccel.dll": 1148,
+            "enginefixes.dll": 82,
+            "activestartupsuite.dll": 41,
+            "po3_baseobjectswapper.dll": 28,
+            "VFS": 8,
+            "disabledreferenceintegrityfix.dll": 5,
+            "skse64_1_6_1170.dll": 3,
+            "scrabspapyrusextender.dll": 1
+          },
+          "engine_ids": {
+            "36644": 2475,
+            "20455": 2475,
+            "36553": 2475,
+            "13784": 2475,
+            "13753": 2475,
+            "68445": 2475,
+            "18881": 2467,
+            "18882": 2467,
+            "19283": 2354,
+            "19507": 2345
+          }
+        }
+      },
+      "refs_dispatch": {
+        "seconds": 2.84078,
+        "main": {
+          "samples": 14,
+          "first_s": 0.090138,
+          "groups": {
+            "win32u.dll": 12,
+            "gameoverlayrenderer64.dll": 1,
+            "skyrimse.exe": 1
+          },
+          "engine_ids": {
+            "36544": 14,
+            "36548": 14,
+            "109636": 14
+          }
+        },
+        "loader": {
+          "samples": 2813,
+          "first_s": 0.000749,
+          "groups": {
+            "skyrimse.exe": 1763,
+            "activestartupsuite.dll": 401,
+            "VFS": 398,
+            "enginefixes.dll": 134,
+            "po3_baseobjectswapper.dll": 72,
+            "ntdll.dll": 21,
+            "disabledreferenceintegrityfix.dll": 19,
+            "loadaccel.dll": 1,
+            "enemiesrespectencounterzones.dll": 1,
+            "po3_papyrusextender.dll": 1
+          },
+          "engine_ids": {
+            "36644": 2393,
+            "36553": 2393,
+            "68445": 2393,
+            "13753": 1271,
+            "13784": 1237,
+            "18882": 1221,
+            "19283": 1120,
+            "442448": 1114,
+            "19507": 1040,
+            "13731": 765
+          }
+        }
+      },
+      "dispatch_fcl": {
+        "seconds": 2.06822,
+        "main": {
+          "samples": 13,
+          "first_s": 0.449226,
+          "groups": {
+            "win32u.dll": 12,
+            "user32.dll": 1
+          },
+          "engine_ids": {
+            "36544": 13,
+            "36548": 13,
+            "109636": 13
+          }
+        },
+        "loader": {
+          "samples": 2008,
+          "first_s": 3.2e-05,
+          "groups": {
+            "communityshaders.dll": 691,
+            "VFS": 665,
+            "dynamicarmorvariants.dll": 194,
+            "crashlogger.dll": 114,
+            "activestartupsuite.dll": 74,
+            "skyrimse.exe": 57,
+            "ntdll.dll": 46,
+            "accuratepenetration.dll": 36,
+            "coreimpactframework.dll": 30,
+            "calamityaffixes.dll": 22
+          },
+          "engine_ids": {
+            "36553": 1293,
+            "36644": 1293,
+            "68445": 1293,
+            "12329": 24,
+            "68233": 19,
+            "18905": 13,
+            "19812": 11,
+            "11728": 11,
+            "71014": 11,
+            "69839": 11
+          }
+        }
+      },
+      "listeners": {
+        "CommunityShaders.dll": {
+          "observed_ms": 712.576,
+          "cpu_ms": 703.125,
+          "samples": 713,
+          "groups": {
+            "communityshaders.dll": 691,
+            "VFS": 22
+          }
+        },
+        "DynamicArmorVariants.dll": {
+          "observed_ms": 378.533,
+          "cpu_ms": 359.375,
+          "samples": 374,
+          "groups": {
+            "dynamicarmorvariants.dll": 194,
+            "VFS": 172,
+            "skyrimse.exe": 8
+          }
+        },
+        "FasterCellLookup.dll": {
+          "observed_ms": 1029.884,
+          "cpu_ms": 187.5,
+          "samples": 192,
+          "groups": {
+            "VFS": 178,
+            "ntdll.dll": 13,
+            "fastercelllookup.dll": 1
+          }
+        },
+        "InventoryInjector.dll": {
+          "observed_ms": 282.708,
+          "cpu_ms": 265.625,
+          "samples": 268,
+          "groups": {
+            "VFS": 185,
+            "inventoryinjector.dll": 71,
+            "skyrimse.exe": 10,
+            "ntdll.dll": 1,
+            "crashlogger.dll": 1
+          }
+        },
+        "Modex.dll": {
+          "observed_ms": 2258.906,
+          "cpu_ms": 2234.375,
+          "samples": 2245,
+          "groups": {
+            "decompression": 1458,
+            "skyrimse.exe": 520,
+            "modex.dll": 179,
+            "VFS": 71,
+            "enginefixes.dll": 11
+          }
+        },
+        "MuFacialExpressionExtended.dll": {
+          "observed_ms": 306.889,
+          "cpu_ms": 250.0,
+          "samples": 241,
+          "groups": {
+            "skyrimse.exe": 205,
+            "mufacialexpressionextended.dll": 29,
+            "VFS": 6,
+            "enginefixes.dll": 1
+          }
+        },
+        "OpenAnimationReplacer.dll": {
+          "observed_ms": 3885.247,
+          "cpu_ms": 2437.5,
+          "samples": 2424,
+          "groups": {
+            "skyrimse.exe": 1360,
+            "openanimationreplacer.dll": 434,
+            "activestartupsuite.dll": 335,
+            "VFS": 188,
+            "behaviordatainjector.dll": 48
+          }
+        },
+        "PGLite.dll": {
+          "observed_ms": 3565.705,
+          "cpu_ms": 2906.25,
+          "samples": 2952,
+          "groups": {
+            "pglite.dll": 2414,
+            "skyrimse.exe": 377,
+            "VFS": 147,
+            "crashlogger.dll": 8,
+            "enginefixes.dll": 5
+          }
+        },
+        "po3_FloatingSubtitles.dll": {
+          "observed_ms": 801.683,
+          "cpu_ms": 765.625,
+          "samples": 748,
+          "groups": {
+            "po3_floatingsubtitles.dll": 700,
+            "VFS": 24,
+            "skyrimse.exe": 22,
+            "ntdll.dll": 2
+          }
+        },
+        "po3_KeywordItemDistributor.dll": {
+          "observed_ms": 4890.034,
+          "cpu_ms": 3687.5,
+          "samples": 3683,
+          "groups": {
+            "po3_keyworditemdistributor.dll": 2860,
+            "skyrimse.exe": 232,
+            "formlistmanipulator.dll": 195,
+            "VFS": 159,
+            "npcspellvariance.dll": 125
+          }
+        },
+        "po3_PhotoMode.dll": {
+          "observed_ms": 1863.98,
+          "cpu_ms": 1843.75,
+          "samples": 1861,
+          "groups": {
+            "graphics": 1737,
+            "po3_photomode.dll": 110,
+            "VFS": 9,
+            "win32u.dll": 5
+          }
+        },
+        "po3_SpellPerkItemDistributor.dll": {
+          "observed_ms": 302.475,
+          "cpu_ms": 296.875,
+          "samples": 303,
+          "groups": {
+            "po3_spellperkitemdistributor.dll": 279,
+            "crashlogger.dll": 10,
+            "skyrimse.exe": 8,
+            "VFS": 4,
+            "skyrimdiag.dll": 1
+          }
+        },
+        "SexLabUtil.dll": {
+          "observed_ms": 1172.236,
+          "cpu_ms": 0.0,
+          "samples": 2,
+          "groups": {
+            "VFS": 1,
+            "sexlabutil.dll": 1
+          }
+        },
+        "skee64.dll": {
+          "observed_ms": 1334.807,
+          "cpu_ms": 1093.75,
+          "samples": 1191,
+          "groups": {
+            "VFS": 787,
+            "skyrimse.exe": 326,
+            "enginefixes.dll": 52,
+            "skee64.dll": 23,
+            "ntdll.dll": 2
+          }
+        },
+        "SkyPatcher.dll": {
+          "observed_ms": 1099.905,
+          "cpu_ms": 1093.75,
+          "samples": 1097,
+          "groups": {
+            "skypatcher.dll": 1019,
+            "skyrimse.exe": 49,
+            "VFS": 16,
+            "activestartupsuite.dll": 7,
+            "enginefixes.dll": 4
+          }
+        },
+        "SoundRecordDistributor.dll": {
+          "observed_ms": 298.812,
+          "cpu_ms": 296.875,
+          "samples": 295,
+          "groups": {
+            "soundrecorddistributor.dll": 160,
+            "VFS": 121,
+            "ntdll.dll": 9,
+            "skyrimse.exe": 4,
+            "skse64_1_6_1170.dll": 1
+          }
+        },
+        "wheeler.dll": {
+          "observed_ms": 1580.686,
+          "cpu_ms": 1546.875,
+          "samples": 1565,
+          "groups": {
+            "wheeler.dll": 786,
+            "activestartupsuite.dll": 255,
+            "VFS": 185,
+            "win32u.dll": 162,
+            "graphics": 160
+          }
+        }
+      }
+    }
+  },
+  "suitePSProfileOn": {
+    "menu": 87.306,
+    "load": null,
+    "cpu": 24,
+    "game_menu": 72.546,
+    "dll_sha256": "FC82EC498DB1EFB33B8982A6512BBECBAE1B965F685E5914FDB7AD0A39FA506B",
+    "ini_sha256": "93EAE877F10E29FD2232315CFF354A247982496FE0005163CA0D6795E63AA3BF",
+    "effects": null,
+    "kid_rows": 5786,
+    "kid_removed": 0,
+    "kid_added": 0,
+    "oar_counts": {
+      "projects": 2,
+      "duplicates": 2,
+      "flags": 1268,
+      "warnings": 102,
+      "errors": 2
+    },
+    "world_diff": null,
+    "oar_diffs": null,
+    "phases": {
+      "mo_to_game": 14.76,
+      "game_to_input": 18.032934,
+      "input_to_data": 24.197,
+      "data_to_ready": 30.316066
+    },
+    "spans": {
+      "game_device": 11.598934,
+      "device_proxy": 5.003,
+      "proxy_init3d": 1.123,
+      "init3d_input": 0.308,
+      "input_sources": 6.001,
+      "sources_refs": 10.675,
+      "refs_data": 7.521,
+      "shader_markers": 0.244,
+      "dispatch": 30.670828
+    },
+    "loader_s": {
+      "input_sources": 6.001,
+      "sources_refs": 10.675,
+      "large_refs": 2.5,
+      "refs_dispatch": 2.94995,
+      "dispatch_fcl": 2.07105
+    },
+    "extra": {
+      "modex_ms": 2195,
+      "modex_counts": [
+        9809,
+        1926,
+        134529
+      ],
+      "pg_hold_ms": 809,
+      "pg_ms": {
+        "total": 3471,
+        "offline": 282,
+        "uses": 530,
+        "plan": 1663,
+        "streams": 765,
+        "records": 118,
+        "lights": 87,
+        "facegen": 24
+      }
+    },
+    "source_digest": 9095302068080396876,
+    "effects_added": null,
+    "effects_removed": null,
+    "shader": {
+      "input_queued": 4,
+      "compiled_before_drain": 14733,
+      "queued": 14733,
+      "compiled": 14733,
+      "failed": 0,
+      "sync": 0,
+      "backpressure": 0,
+      "waits": 0,
+      "syncQi": 0,
+      "replay": 0,
+      "enqueueNs": 98281800,
+      "drainNs": 4882400
+    },
+    "d3d_cache": {
+      "hits": 118,
+      "native": 0,
+      "total_us": 292570
+    },
+    "cpu_profile": {
+      "device_proxy": {
+        "seconds": 5.003,
+        "main": {
+          "samples": 4776,
+          "first_s": 0.000903,
+          "groups": {
+            "nvapi64_impl.dll": 3015,
+            "VFS": 438,
+            "gameoverlayrenderer64.dll": 198,
+            "activestartupsuite.dll": 170,
+            "nvmemmapstoragex.dll": 138,
+            "win32u.dll": 129,
+            "bcryptprimitives.dll": 127,
+            "ntdll.dll": 84,
+            "nvngx_dlssnr.dll": 83,
+            "graphics": 58
+          },
+          "engine_ids": {
+            "77396": 4063,
+            "77226": 4019,
+            "36547": 4011,
+            "36544": 4007,
+            "109636": 3998
+          }
+        }
+      },
+      "proxy_input": {
+        "seconds": 1.431,
+        "main": {
+          "samples": 1241,
+          "first_s": 0.001037,
+          "groups": {
+            "graphics": 254,
+            "VFS": 236,
+            "activestartupsuite.dll": 232,
+            "communityshaders.dll": 148,
+            "sksemenuframework.dll": 132,
+            "ntdll.dll": 64,
+            "fghighvaanchor.dll": 52,
+            "win32u.dll": 34,
+            "gameoverlayrenderer64.dll": 20,
+            "skyrimupscaler.dll": 18
+          },
+          "engine_ids": {
+            "36544": 926,
+            "36547": 926,
+            "109636": 926,
+            "77226": 883,
+            "77396": 276,
+            "36545": 43,
+            "107175": 6,
+            "77253": 5,
+            "68674": 3,
+            "68615": 2
+          }
+        }
+      },
+      "input_sources": {
+        "seconds": 6.001,
+        "main": {
+          "samples": 1919,
+          "first_s": 4.3e-05,
+          "groups": {
+            "skyrimse.exe": 901,
+            "VFS": 353,
+            "skse64_1_6_1170.dll": 224,
+            "decompression": 127,
+            "graphics": 86,
+            "communityshaders.dll": 50,
+            "scaleformtranslationpp.dll": 43,
+            "activestartupsuite.dll": 42,
+            "bcryptprimitives.dll": 31,
+            "win32u.dll": 23
+          },
+          "engine_ids": {
+            "36544": 1562,
+            "109636": 1561,
+            "36547": 980,
+            "36548": 582,
+            "82323": 276,
+            "84583": 273,
+            "84585": 273,
+            "82334": 271,
+            "85385": 256,
+            "87619": 255
+          }
+        },
+        "loader": {
+          "samples": 3878,
+          "first_s": 2.01601,
+          "groups": {
+            "VFS": 2011,
+            "skyrimse.exe": 1625,
+            "ntdll.dll": 215,
+            "enginefixes.dll": 25,
+            "activestartupsuite.dll": 1,
+            "win32u.dll": 1
+          },
+          "engine_ids": {
+            "36644": 1652,
+            "36553": 1652,
+            "68445": 1652,
+            "13743": 1042,
+            "13279": 1042,
+            "441529": 769,
+            "13945": 512,
+            "13744": 504,
+            "13731": 493,
+            "441548": 238
+          }
+        },
+        "worker_first": 1.44566,
+        "worker_last": 2.013873
+      },
+      "sources_refs": {
+        "seconds": 10.675,
+        "main": {
+          "samples": 90,
+          "first_s": 0.006575,
+          "groups": {
+            "win32u.dll": 69,
+            "gameoverlayrenderer64.dll": 6,
+            "skyrimse.exe": 5,
+            "user32.dll": 4,
+            "activestartupsuite.dll": 2,
+            "openanimationreplacer.dll": 2,
+            "ssedisplaytweaks.dll": 1,
+            "skyrimupscaler.dll": 1
+          },
+          "engine_ids": {
+            "36544": 90,
+            "36548": 90,
+            "109636": 90
+          }
+        },
+        "loader": {
+          "samples": 10447,
+          "first_s": 0.00023,
+          "groups": {
+            "skyrimse.exe": 7444,
+            "enginefixes.dll": 1100,
+            "VFS": 431,
+            "decompression": 425,
+            "po3_tweaks.dll": 387,
+            "loadaccel.dll": 224,
+            "nativeeditoridfix.dll": 169,
+            "po3_baseobjectswapper.dll": 134,
+            "activestartupsuite.dll": 32,
+            "dynamicstringdistributor.dll": 23
+          },
+          "engine_ids": {
+            "36644": 9998,
+            "36553": 9998,
+            "13753": 9998,
+            "68445": 9998,
+            "13760": 9496,
+            "13763": 8441,
+            "13690": 5853,
+            "69201": 1585,
+            "14654": 1039,
+            "24971": 1002
+          }
+        },
+        "families": {
+          "13760": {
+            "samples": 1055,
+            "groups": {
+              "skyrimse.exe": 561,
+              "decompression": 425,
+              "enginefixes.dll": 61,
+              "activestartupsuite.dll": 7,
+              "crashlogger.dll": 1
+            }
+          },
+          "13690": {
+            "samples": 5853,
+            "groups": {
+              "skyrimse.exe": 4560,
+              "enginefixes.dll": 435,
+              "po3_tweaks.dll": 387,
+              "loadaccel.dll": 224,
+              "nativeeditoridfix.dll": 168
+            }
+          },
+          "13763": {
+            "samples": 2588,
+            "groups": {
+              "skyrimse.exe": 2171,
+              "enginefixes.dll": 391,
+              "po3_lightplacer.dll": 18,
+              "actorvaluegenerator.dll": 2,
+              "comprehensiveattackratepatch.dll": 2
+            }
+          },
+          "other": {
+            "samples": 449,
+            "groups": {
+              "VFS": 431,
+              "ntdll.dll": 12,
+              "ssedisplaytweaks.dll": 6
+            }
+          },
+          "13753": {
+            "samples": 360,
+            "groups": {
+              "enginefixes.dll": 213,
+              "skyrimse.exe": 144,
+              "po3_spellperkitemdistributor.dll": 3
+            }
+          },
+          "19283": {
+            "samples": 142,
+            "groups": {
+              "po3_baseobjectswapper.dll": 134,
+              "skyrimse.exe": 8
+            }
+          }
+        }
+      },
+      "large_refs": {
+        "seconds": 2.5,
+        "main": {
+          "samples": 15,
+          "first_s": 0.19425,
+          "groups": {
+            "win32u.dll": 14,
+            "user32.dll": 1
+          },
+          "engine_ids": {
+            "36544": 15,
+            "36548": 15,
+            "109636": 15
+          }
+        },
+        "loader": {
+          "samples": 2497,
+          "first_s": 0.000868,
+          "groups": {
+            "skyrimse.exe": 1223,
+            "loadaccel.dll": 1104,
+            "enginefixes.dll": 82,
+            "activestartupsuite.dll": 39,
+            "po3_baseobjectswapper.dll": 30,
+            "disabledreferenceintegrityfix.dll": 8,
+            "VFS": 5,
+            "enemiesrespectencounterzones.dll": 2,
+            "locationalencounterzones.dll": 2,
+            "ntdll.dll": 1
+          },
+          "engine_ids": {
+            "36644": 2491,
+            "20455": 2491,
+            "36553": 2491,
+            "13784": 2491,
+            "13753": 2491,
+            "68445": 2491,
+            "18881": 2485,
+            "18882": 2485,
+            "19283": 2381,
+            "19507": 2378
+          }
+        }
+      },
+      "refs_dispatch": {
+        "seconds": 2.94995,
+        "main": {
+          "samples": 26,
+          "first_s": 0.015292,
+          "groups": {
+            "win32u.dll": 21,
+            "gameoverlayrenderer64.dll": 2,
+            "skyrimse.exe": 1,
+            "user32.dll": 1,
+            "activestartupsuite.dll": 1
+          },
+          "engine_ids": {
+            "36544": 26,
+            "36548": 26,
+            "109636": 26
+          }
+        },
+        "loader": {
+          "samples": 2940,
+          "first_s": 0.000884,
+          "groups": {
+            "skyrimse.exe": 1807,
+            "activestartupsuite.dll": 432,
+            "VFS": 415,
+            "enginefixes.dll": 157,
+            "po3_baseobjectswapper.dll": 80,
+            "disabledreferenceintegrityfix.dll": 27,
+            "ntdll.dll": 15,
+            "loadaccel.dll": 3,
+            "dyndolod.dll": 2,
+            "po3_papyrusextender.dll": 1
+          },
+          "engine_ids": {
+            "36644": 2509,
+            "36553": 2509,
+            "68445": 2507,
+            "13753": 1394,
+            "13784": 1360,
+            "18882": 1343,
+            "19283": 1222,
+            "19507": 1126,
+            "442448": 1107,
+            "13731": 728
+          }
+        }
+      },
+      "dispatch_fcl": {
+        "seconds": 2.07105,
+        "main": {
+          "samples": 21,
+          "first_s": 0.029408,
+          "groups": {
+            "win32u.dll": 19,
+            "activestartupsuite.dll": 1,
+            "gameoverlayrenderer64.dll": 1
+          },
+          "engine_ids": {
+            "36544": 21,
+            "36548": 21,
+            "109636": 21
+          }
+        },
+        "loader": {
+          "samples": 2048,
+          "first_s": 0.000247,
+          "groups": {
+            "communityshaders.dll": 750,
+            "VFS": 663,
+            "dynamicarmorvariants.dll": 194,
+            "crashlogger.dll": 111,
+            "activestartupsuite.dll": 80,
+            "skyrimse.exe": 49,
+            "ntdll.dll": 47,
+            "accuratepenetration.dll": 34,
+            "calamityaffixes.dll": 26,
+            "coreimpactframework.dll": 25
+          },
+          "engine_ids": {
+            "36553": 1335,
+            "36644": 1335,
+            "68445": 1335,
+            "12329": 22,
+            "18905": 16,
+            "68233": 15,
+            "11828": 15,
+            "71014": 9,
+            "69839": 9,
+            "19812": 6
+          }
+        }
+      },
+      "listeners": {
+        "CommunityShaders.dll": {
+          "observed_ms": 769.894,
+          "cpu_ms": 765.625,
+          "samples": 770,
+          "groups": {
+            "communityshaders.dll": 750,
+            "VFS": 20
+          }
+        },
+        "DynamicArmorVariants.dll": {
+          "observed_ms": 373.678,
+          "cpu_ms": 375.0,
+          "samples": 374,
+          "groups": {
+            "dynamicarmorvariants.dll": 194,
+            "VFS": 176,
+            "skyrimse.exe": 4
+          }
+        },
+        "FasterCellLookup.dll": {
+          "observed_ms": 967.799,
+          "cpu_ms": 187.5,
+          "samples": 176,
+          "groups": {
+            "VFS": 157,
+            "ntdll.dll": 18,
+            "fastercelllookup.dll": 1
+          }
+        },
+        "Modex.dll": {
+          "observed_ms": 2233.839,
+          "cpu_ms": 2234.375,
+          "samples": 2228,
+          "groups": {
+            "decompression": 1490,
+            "skyrimse.exe": 458,
+            "modex.dll": 180,
+            "VFS": 80,
+            "enginefixes.dll": 12
+          }
+        },
+        "OpenAnimationReplacer.dll": {
+          "observed_ms": 3401.433,
+          "cpu_ms": 2296.875,
+          "samples": 2387,
+          "groups": {
+            "skyrimse.exe": 1340,
+            "openanimationreplacer.dll": 420,
+            "activestartupsuite.dll": 335,
+            "VFS": 181,
+            "behaviordatainjector.dll": 47
+          }
+        },
+        "PGLite.dll": {
+          "observed_ms": 4282.092,
+          "cpu_ms": 3375.0,
+          "samples": 3379,
+          "groups": {
+            "pglite.dll": 2736,
+            "skyrimse.exe": 443,
+            "VFS": 183,
+            "enginefixes.dll": 10,
+            "shlwapi.dll": 3
+          }
+        },
+        "po3_FloatingSubtitles.dll": {
+          "observed_ms": 957.341,
+          "cpu_ms": 796.875,
+          "samples": 853,
+          "groups": {
+            "po3_floatingsubtitles.dll": 795,
+            "VFS": 36,
+            "skyrimse.exe": 19,
+            "ntdll.dll": 2,
+            "po3_keyworditemdistributor.dll": 1
+          }
+        },
+        "po3_KeywordItemDistributor.dll": {
+          "observed_ms": 6599.384,
+          "cpu_ms": 4734.375,
+          "samples": 4706,
+          "groups": {
+            "po3_keyworditemdistributor.dll": 3674,
+            "skyrimse.exe": 305,
+            "formlistmanipulator.dll": 211,
+            "VFS": 190,
+            "npcspellvariance.dll": 175
+          }
+        },
+        "po3_PhotoMode.dll": {
+          "observed_ms": 2133.204,
+          "cpu_ms": 1921.875,
+          "samples": 2026,
+          "groups": {
+            "graphics": 1897,
+            "po3_photomode.dll": 112,
+            "VFS": 15,
+            "dxcore.dll": 1,
+            "win32u.dll": 1
+          }
+        },
+        "po3_SpellPerkItemDistributor.dll": {
+          "observed_ms": 418.892,
+          "cpu_ms": 375.0,
+          "samples": 392,
+          "groups": {
+            "po3_spellperkitemdistributor.dll": 366,
+            "crashlogger.dll": 11,
+            "skyrimse.exe": 7,
+            "VFS": 5,
+            "enginefixes.dll": 1
+          }
+        },
+        "RaceSwapper.dll": {
+          "observed_ms": 324.014,
+          "cpu_ms": 265.625,
+          "samples": 298,
+          "groups": {
+            "raceswapper.dll": 160,
+            "VFS": 98,
+            "skyrimse.exe": 30,
+            "pglite.dll": 5,
+            "enginefixes.dll": 2
+          }
+        },
+        "SexLabUtil.dll": {
+          "observed_ms": 1357.416,
+          "cpu_ms": 0.0,
+          "samples": 2,
+          "groups": {
+            "sexlabutil.dll": 2
+          }
+        },
+        "skee64.dll": {
+          "observed_ms": 1315.867,
+          "cpu_ms": 1171.875,
+          "samples": 1144,
+          "groups": {
+            "VFS": 763,
+            "skyrimse.exe": 320,
+            "enginefixes.dll": 43,
+            "skee64.dll": 16,
+            "gameoverlayrenderer64.dll": 1
+          }
+        },
+        "SkyPatcher.dll": {
+          "observed_ms": 1083.53,
+          "cpu_ms": 1031.25,
+          "samples": 1081,
+          "groups": {
+            "skypatcher.dll": 1017,
+            "skyrimse.exe": 46,
+            "VFS": 10,
+            "activestartupsuite.dll": 4,
+            "enginefixes.dll": 1
+          }
+        },
+        "SoundRecordDistributor.dll": {
+          "observed_ms": 293.701,
+          "cpu_ms": 296.875,
+          "samples": 291,
+          "groups": {
+            "soundrecorddistributor.dll": 156,
+            "VFS": 121,
+            "ntdll.dll": 10,
+            "skyrimse.exe": 4
+          }
+        },
+        "wheeler.dll": {
+          "observed_ms": 1503.158,
+          "cpu_ms": 1500.0,
+          "samples": 1494,
+          "groups": {
+            "wheeler.dll": 757,
+            "activestartupsuite.dll": 240,
+            "VFS": 199,
+            "graphics": 149,
+            "win32u.dll": 139
+          }
+        }
+      }
+    }
+  }
+}

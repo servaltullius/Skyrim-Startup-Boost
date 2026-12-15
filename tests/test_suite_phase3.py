@@ -20,6 +20,12 @@ class Phase3Tests(unittest.TestCase):
         trace = ('] PIXIMAGE1 4 3000 2 1 0 0 1 100\n] PIXLINE1 3 150 1 2 0 0 0 200\n'
                  '] PIXEND1 false 0\n] PIXSAVE1 false 1 2\n')
         self.assertEqual(pixels(trace, 'fast')['PIXIMAGE1']['skipped'], 1)
+        menu = trace.split('] PIXSAVE1')[0]
+        self.assertEqual(pixels(menu, 'fast', menu_only=True)['PIXIMAGE1']['checked'], 2)
+        with self.assertRaises(ValueError):
+            pixels(menu, 'fast')
+        with self.assertRaises(ValueError):
+            pixels(trace.replace('PIXSAVE1 false', 'PIXSAVE1 true'), 'fast', menu_only=True)
         audit = trace.replace('3000 2 1', '3000 3 0').replace('150 1 2', '150 3 0')
         self.assertEqual(pixels(audit, 'audit')['PIXLINE1']['checked'], 3)
         for bad in (trace.replace('false 0', 'false 1'), trace.replace('0 0 1 100', '0 1 1 100'),
