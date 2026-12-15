@@ -73,6 +73,9 @@ namespace startup::suite::SourceLists {
             HMODULE caller{};
             if (!owner) {
                 owner = GetCurrentThreadId();
+#ifdef STARTUP_ROOT_TRIAL
+                RootTrial::source();
+#endif
 #ifdef STARTUP_OVERLAP_STUDY
                 OverlapStudy::source();
 #endif
@@ -161,6 +164,9 @@ namespace startup::suite::SourceLists {
                     MH_CreateHook(entry, reinterpret_cast<void*>(&add), reinterpret_cast<void**>(&native)) == MH_OK &&
                     SuiteMinHook::enableTargets(targets) == MH_OK;
         active = installed;
+#ifdef STARTUP_ROOT_TRIAL
+        if (installed) RootTrial::start();
+#endif
         SKSE::log::info("SOURCE_START installed={} audit={} ctor={}", installed, audit, ctorHash);
     }
 

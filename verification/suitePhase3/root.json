@@ -1,0 +1,564 @@
+{
+  "inputs": {
+    "providers": {
+      "crdw.dll": "1EAC84A1493D1BF460054078CF6F60385A189E326F94BEB0D1388E0E93F36803",
+      "modex.dll": "F8DC4AF473B89131EECBDBE1FF19E33149B22FF73FCBB035FE5BBCE0DD4BD712",
+      "fastdecompressskyrim.dll": "8DBFD1BA82AFED72BA462AF8C4E95933B70037F3A9A6909BED55292FD448DECA",
+      "devbench.dll": "4C8DE5C10A481050CEB04BCB5E5F2F72536FD7CCDC7DFEE3DA596E7E6064A6E7"
+    },
+    "files": {
+      "usvfs_proxy_x64.exe": "996622D4DEA22E8CD9EA0437B63942BB70D2567FACCC9ED47462ABDD2D929E94",
+      "usvfs_proxy_x86.exe": "7393C8F90C9F492A4E249CB5A5BFBD8EA5AC83AB24435C8C0EB3CC8D2C0EDBA3",
+      "usvfs_x64.dll": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+      "usvfs_x86.dll": "39A60B09340E10A68E9AE57F68C0715AAF356B72B2F13D0618D9F311CE633060",
+      "rootbuilder_paths.py": "08AADCE0B0CCE62CAE991D666EA59E79732F5D05EBF3C286754CD1D096897646",
+      "SkyrimSE.exe": "C434208894F07F604B852F29B8EDC3A58C4DE63DE783373733E72B2B73F33BE9",
+      "ModOrganizer.exe": "442B354A8F34754DA0048654C44D27F51628FEBA54CE46C3187CF58D6C43E622",
+      "modlist.txt": "DA6546029DF61CF9486868F3442F7A6C22576236D1EC024A6C0A146589AC77FF",
+      "plugins.txt": "A37F7FFFE1A0F8D21D9928AA7131E74655B3AF25E0248637C5F7BBF12DF37958",
+      "loadorder.txt": "A8562B37A25B6B341A194B8F0A43710515F1A3597CD460C1B9B3B385A8722BC2",
+      "skyrim.ini": "5246448D0A3569B4BD0D9ECD40F8E0C7AE8DC854F184763375249460AC64AA42",
+      "skyrimcustom.ini": "A29A359BF7801D887AE997F267B04678BFF33436DC342E88C6A9AE9CDFF1EB1F",
+      "skyrimprefs.ini": "F6BC6A64C39581CA4E8FD71C3F697E8192A5FF396754C11D015637CEA2D293AC",
+      "SimpleIME.toml": "35952A0186FE38969421220D7F837D26E1B8C70BC272385EBF343E605F66122F"
+    },
+    "saves": "f61ac23e15e0135840a9155439862775878bac7ceca096cf0c464ef7c1ce80a4",
+    "screenshots": {
+      "overwrite_root": {
+        "files": 288,
+        "bytes": 4328518727,
+        "listing_sha256": "46382f5619876e049b9fe7c06ef700cd078ee0a47421c52eb98766641f3c0e86"
+      },
+      "stock_game": {
+        "files": 0,
+        "bytes": 0,
+        "listing_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "runs": {
+    "Audit": {
+      "dll": "6F9EE3EFB0F2FF912BB251E37F3707C8B70282582663556C4445038713FC0CB4",
+      "ini": "669C79D9249D82DF45545AD4655EC17C0C96B563DF95962721A8B9E6E7614451",
+      "trampoline": 120,
+      "snapshot": "5FA79F1AD9658CB24CA1F5305E629D17ADDCE92BF6E89FBAD14FB07A49524ABC",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-15T19:44:39.2181802+09:00",
+      "end": "2026-12-15T19:47:36.0261356+09:00",
+      "menu_s": 83.568,
+      "mo_game_s": 14.639,
+      "root_to_first_s": 6.88,
+      "first_to_menu_event_s": 43.453,
+      "game_ready_s": 68.928,
+      "load_s": 24.505,
+      "world": {
+        "load_s": 24.505,
+        "settle_s": 35,
+        "world_diff": [],
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 1923,
+        "save_lines": 2
+      },
+      "search_s": 1.315355,
+      "span_s": 1.333627,
+      "live": {
+        "listeners": 282,
+        "listener_hash": "12603045d7e6a6d5360177c38542d5fe4aafc17873b1db2246c89186653a067f",
+        "modex": 134418051380792139,
+        "modex_ms": 2244.3727,
+        "first": 134418051180910000,
+        "refs": 134418051289730000,
+        "mx_start": 134418051381080000,
+        "mx_end": 134418051403139998,
+        "modex_counts": [
+          9809,
+          1926,
+          134529
+        ],
+        "kid_matches": [
+          2
+        ],
+        "oar_match": true,
+        "mode": {
+          "installed": 1,
+          "enabled": 1,
+          "audit": 1
+        },
+        "search": {
+          "reached": 1,
+          "aborted": 0,
+          "closed": 1,
+          "restored": 1,
+          "owner": 53308,
+          "loader": 53308,
+          "calls": 18837,
+          "native": 18837,
+          "misses": 18837,
+          "eligible": 11402,
+          "checked": 11383,
+          "skipped": 0,
+          "different": 0,
+          "changes": 0,
+          "rejected": 0,
+          "cwd": 0,
+          "digest": 4254644991450974101,
+          "span_us": 1333627,
+          "total_us": 1315355,
+          "api_us": 1198751,
+          "repeat_us": 716318,
+          "probe_us": 87269
+        },
+        "source_digest": 9095302068080396876,
+        "logs": {
+          "ActiveStartupSuite": "53DFDC2F4A1B6BB7810B8442CF94EA926DC68A69DC66E627E25FF44F9C20F7BC",
+          "skse64": "1FA7CCBC9BDE7DF291299FCBFF5FC7A9AF187F94CE3FA90515D1B25C34935307",
+          "LoadAccel": "F77C3ABDB9C70BF8CEB1159692ECE744B2D4036F0013F4B5A6017E92B3E0F726",
+          "Modex": "F0F8F6ACF3C44EB8A4D34FA46C002469FADB87C403D21B62E69F44D2DCA5192B",
+          "po3_KeywordItemDistributor": "14114C342B0C937CAE72C662B20F8F9732F2877881EA326230AF3A5ED156D929",
+          "OpenAnimationReplacer": "A3CD09E8595BA09BE2756ED2D9FC24374EE8FCB10C83D2C6BAB4D383B7953461"
+        }
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true
+    },
+    "A1": {
+      "dll": "6F9EE3EFB0F2FF912BB251E37F3707C8B70282582663556C4445038713FC0CB4",
+      "ini": "1B479AF97910D154B02BD1E13A170D868A0E27CE90611CF045258B77CB97D703",
+      "trampoline": 120,
+      "snapshot": "5FA79F1AD9658CB24CA1F5305E629D17ADDCE92BF6E89FBAD14FB07A49524ABC",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-15T19:48:16.1170591+09:00",
+      "end": "2026-12-15T19:51:13.9061790+09:00",
+      "menu_s": 84.357,
+      "mo_game_s": 14.801,
+      "root_to_first_s": 6.846,
+      "first_to_menu_event_s": 43.359,
+      "game_ready_s": 69.556,
+      "load_s": 24.708,
+      "world": {
+        "load_s": 24.708,
+        "settle_s": 35,
+        "world_diff": [],
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 1921,
+        "save_lines": 2
+      },
+      "search_s": 1.21903,
+      "span_s": 1.236962,
+      "live": {
+        "listeners": 282,
+        "listener_hash": "12603045d7e6a6d5360177c38542d5fe4aafc17873b1db2246c89186653a067f",
+        "modex": 134418053558305032,
+        "modex_ms": 2266.5762,
+        "first": 134418053354930000,
+        "refs": 134418053466680000,
+        "mx_start": 134418053558640000,
+        "mx_end": 134418053580860000,
+        "modex_counts": [
+          9809,
+          1926,
+          134529
+        ],
+        "kid_matches": [
+          2
+        ],
+        "oar_match": true,
+        "mode": {
+          "installed": 1,
+          "enabled": 0,
+          "audit": 0
+        },
+        "search": {
+          "reached": 1,
+          "aborted": 0,
+          "closed": 1,
+          "restored": 1,
+          "owner": 57996,
+          "loader": 57996,
+          "calls": 18837,
+          "native": 18837,
+          "misses": 18837,
+          "eligible": 11561,
+          "checked": 0,
+          "skipped": 0,
+          "different": 0,
+          "changes": 0,
+          "rejected": 0,
+          "cwd": 0,
+          "digest": 4254644991450974101,
+          "span_us": 1236962,
+          "total_us": 1219030,
+          "api_us": 1190930,
+          "repeat_us": 715727,
+          "probe_us": 0
+        },
+        "source_digest": 9095302068080396876,
+        "logs": {
+          "ActiveStartupSuite": "7175C36C943F3B77D9993E28493C5D35E7A9BF65A31E8CBDC3FB7D62B0007EF8",
+          "skse64": "1E55D82E36891346FB0E8820247275AFF5FE0C48A4C5A448B32326EC5EC08E8E",
+          "LoadAccel": "8FE7E06722B0ABAB75962ADA01ADDD7467B0679D11CEFD6D3923CFAACE6305B3",
+          "Modex": "09C539C7C93D65C3E0DB80F3663F9C3D22D4F09FE6BD54D3D0D2DA02935BA03D",
+          "po3_KeywordItemDistributor": "5A6212AC1B014CA288381503DD4C44FBFE7A8B350DDAB53C5F27B8965694081F",
+          "OpenAnimationReplacer": "94C08D84FF4D242CB6C1C7DC6C8038C0000632C4E7E79DADAA522519594192EC"
+        }
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true
+    },
+    "B1": {
+      "dll": "6F9EE3EFB0F2FF912BB251E37F3707C8B70282582663556C4445038713FC0CB4",
+      "ini": "96859B54D068AD0417BDA7794615CC4693B3F97172A54C1009C4C12F46558EDE",
+      "trampoline": 120,
+      "snapshot": "5FA79F1AD9658CB24CA1F5305E629D17ADDCE92BF6E89FBAD14FB07A49524ABC",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-15T19:51:32.7591755+09:00",
+      "end": "2026-12-15T19:54:30.5226963+09:00",
+      "menu_s": 81.986,
+      "mo_game_s": 14.759,
+      "root_to_first_s": 5.763,
+      "first_to_menu_event_s": 42.577,
+      "game_ready_s": 67.227,
+      "load_s": 25.093,
+      "world": {
+        "load_s": 25.093,
+        "settle_s": 35,
+        "world_diff": [],
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 1890,
+        "save_lines": 2
+      },
+      "search_s": 0.535653,
+      "span_s": 0.549325,
+      "live": {
+        "listeners": 282,
+        "listener_hash": "12603045d7e6a6d5360177c38542d5fe4aafc17873b1db2246c89186653a067f",
+        "modex": 134418055503401818,
+        "modex_ms": 2246.4715,
+        "first": 134418055307470000,
+        "refs": 134418055414020000,
+        "mx_start": 134418055503699998,
+        "mx_end": 134418055525770000,
+        "modex_counts": [
+          9809,
+          1926,
+          134529
+        ],
+        "kid_matches": [
+          2
+        ],
+        "oar_match": true,
+        "mode": {
+          "installed": 1,
+          "enabled": 1,
+          "audit": 0
+        },
+        "search": {
+          "reached": 1,
+          "aborted": 0,
+          "closed": 1,
+          "restored": 1,
+          "owner": 61940,
+          "loader": 61940,
+          "calls": 18837,
+          "native": 8023,
+          "misses": 18837,
+          "eligible": 11075,
+          "checked": 204,
+          "skipped": 10814,
+          "different": 0,
+          "changes": 0,
+          "rejected": 0,
+          "cwd": 0,
+          "digest": 4254644991450974101,
+          "span_us": 549325,
+          "total_us": 535653,
+          "api_us": 450203,
+          "repeat_us": 15047,
+          "probe_us": 68011
+        },
+        "source_digest": 9095302068080396876,
+        "logs": {
+          "ActiveStartupSuite": "A1FA6CAEBA6D7AA623A6055572E345F7F9F612483BD067C6D71DAB613D055DB4",
+          "skse64": "4252DA19530C3B2702845A57A18B2428DE808FB0078187DF1ABC1A23842C429E",
+          "LoadAccel": "691107C32C041EADDB98012B67E63D0BA1CCA4641F841A5357B1FC85CD74134A",
+          "Modex": "AEFAC272669E4DDE55E9BAC5C902B08EC54AE0F6D81ED333F9F08243B5536C71",
+          "po3_KeywordItemDistributor": "30BCF5454854F5E816C4B4A98D8358D50577919D4FF00AE3E5EDE5B21BA3A706",
+          "OpenAnimationReplacer": "AC5974855DAD932CC756A69EC3E27EC807FC0056F642BAA94FAAB7C7C6C35F65"
+        }
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true
+    },
+    "B2": {
+      "dll": "6F9EE3EFB0F2FF912BB251E37F3707C8B70282582663556C4445038713FC0CB4",
+      "ini": "96859B54D068AD0417BDA7794615CC4693B3F97172A54C1009C4C12F46558EDE",
+      "trampoline": 120,
+      "snapshot": "5FA79F1AD9658CB24CA1F5305E629D17ADDCE92BF6E89FBAD14FB07A49524ABC",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-15T19:54:49.6281466+09:00",
+      "end": "2026-12-15T19:57:47.4015640+09:00",
+      "menu_s": 83.488,
+      "mo_game_s": 15.176,
+      "root_to_first_s": 6.007,
+      "first_to_menu_event_s": 43.097,
+      "game_ready_s": 68.312,
+      "load_s": 25.513,
+      "world": {
+        "load_s": 25.513,
+        "settle_s": 35,
+        "world_diff": [],
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 1874,
+        "save_lines": 2
+      },
+      "search_s": 0.53044,
+      "span_s": 0.544075,
+      "live": {
+        "listeners": 282,
+        "listener_hash": "12603045d7e6a6d5360177c38542d5fe4aafc17873b1db2246c89186653a067f",
+        "modex": 134418057484288291,
+        "modex_ms": 2276.1224,
+        "first": 134418057284200000,
+        "refs": 134418057393430000,
+        "mx_start": 134418057484580000,
+        "mx_end": 134418057506940000,
+        "modex_counts": [
+          9809,
+          1926,
+          134529
+        ],
+        "kid_matches": [
+          1
+        ],
+        "oar_match": true,
+        "mode": {
+          "installed": 1,
+          "enabled": 1,
+          "audit": 0
+        },
+        "search": {
+          "reached": 1,
+          "aborted": 0,
+          "closed": 1,
+          "restored": 1,
+          "owner": 44688,
+          "loader": 44688,
+          "calls": 18837,
+          "native": 8003,
+          "misses": 18837,
+          "eligible": 11088,
+          "checked": 202,
+          "skipped": 10834,
+          "different": 0,
+          "changes": 0,
+          "rejected": 0,
+          "cwd": 0,
+          "digest": 4254644991450974101,
+          "span_us": 544075,
+          "total_us": 530440,
+          "api_us": 446494,
+          "repeat_us": 14407,
+          "probe_us": 66220
+        },
+        "source_digest": 9095302068080396876,
+        "logs": {
+          "ActiveStartupSuite": "192D753AE341C22A5CDDAB5031A6F72B272AFCB5D56C19EB19FAE13D3808F517",
+          "skse64": "1194B627D83D8BD6C1AF3951D7B2D9F860FC61CC64730C5F2838E371635028C7",
+          "LoadAccel": "F772E04888188FDC57AF98EF2A0EA0B6DBD57DBDD84CFF279D8C07A37EA4250D",
+          "Modex": "64BC965544CC3257A82BFFC283012D76F570A9A88709E64D94D33ABAC4A3F92C",
+          "po3_KeywordItemDistributor": "39D4F073C1E6E805030D5D9D9A80D20C1701F559A41B98CB18E9FB9C382C847B",
+          "OpenAnimationReplacer": "2D87216B1661E10A965BC0E857854CBE53C55F647B075BC62EA79FC61BD3A348"
+        }
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true
+    },
+    "A2": {
+      "dll": "6F9EE3EFB0F2FF912BB251E37F3707C8B70282582663556C4445038713FC0CB4",
+      "ini": "1B479AF97910D154B02BD1E13A170D868A0E27CE90611CF045258B77CB97D703",
+      "trampoline": 120,
+      "snapshot": "5FA79F1AD9658CB24CA1F5305E629D17ADDCE92BF6E89FBAD14FB07A49524ABC",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-15T19:58:05.6829836+09:00",
+      "end": "2026-12-15T20:01:06.1826556+09:00",
+      "menu_s": 85.012,
+      "mo_game_s": 15.075,
+      "root_to_first_s": 6.71,
+      "first_to_menu_event_s": 43.833,
+      "game_ready_s": 69.937,
+      "load_s": 25.19,
+      "world": {
+        "load_s": 25.19,
+        "settle_s": 35,
+        "world_diff": [],
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 1916,
+        "save_lines": 2
+      },
+      "search_s": 1.162696,
+      "span_s": 1.179801,
+      "live": {
+        "listeners": 282,
+        "listener_hash": "12603045d7e6a6d5360177c38542d5fe4aafc17873b1db2246c89186653a067f",
+        "modex": 134418059459375569,
+        "modex_ms": 2276.6441,
+        "first": 134418059254770000,
+        "refs": 134418059365070000,
+        "mx_start": 134418059459670000,
+        "mx_end": 134418059482040000,
+        "modex_counts": [
+          9809,
+          1926,
+          134529
+        ],
+        "kid_matches": [
+          1
+        ],
+        "oar_match": true,
+        "mode": {
+          "installed": 1,
+          "enabled": 0,
+          "audit": 0
+        },
+        "search": {
+          "reached": 1,
+          "aborted": 0,
+          "closed": 1,
+          "restored": 1,
+          "owner": 71404,
+          "loader": 71404,
+          "calls": 18837,
+          "native": 18837,
+          "misses": 18837,
+          "eligible": 11669,
+          "checked": 0,
+          "skipped": 0,
+          "different": 0,
+          "changes": 0,
+          "rejected": 0,
+          "cwd": 0,
+          "digest": 4254644991450974101,
+          "span_us": 1179801,
+          "total_us": 1162696,
+          "api_us": 1134386,
+          "repeat_us": 685680,
+          "probe_us": 0
+        },
+        "source_digest": 9095302068080396876,
+        "logs": {
+          "ActiveStartupSuite": "4CC0219CA03609F56946D9D0BAFB11BB12FF9C8206B10E3EE3D6F209C00E7602",
+          "skse64": "8AB044791BBE47D8B9F357564E817BA0CE32AC3BFB2D09D1BCB61A744BE459F4",
+          "LoadAccel": "578793CFF6536BA635228037C7BF82215EF0D727A94EB14C979338937FF46677",
+          "Modex": "41539B17E6029F1896FF5DEAE60A9EB027BD56D8790C5E874A349BEE19CAAC10",
+          "po3_KeywordItemDistributor": "1AAE79A128F2248AAA92A16DC69D9D9AF885386A574B26159BA67187ABB5420C",
+          "OpenAnimationReplacer": "BF792DF0116C340801A84B7FB156EB80E9F5EBF549388D7A5246B490DDC62195"
+        }
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true
+    }
+  },
+  "paired": {
+    "menu_s": {
+      "off": 84.6845,
+      "on": 82.737,
+      "pair1": -2.371,
+      "pair2": -1.524,
+      "delta": -1.9475
+    },
+    "mo_game_s": {
+      "off": 14.938,
+      "on": 14.9675,
+      "pair1": -0.042,
+      "pair2": 0.101,
+      "delta": 0.0295
+    },
+    "game_ready_s": {
+      "off": 69.7465,
+      "on": 67.7695,
+      "pair1": -2.329,
+      "pair2": -1.625,
+      "delta": -1.977
+    },
+    "load_s": {
+      "off": 24.949,
+      "on": 25.303,
+      "pair1": 0.385,
+      "pair2": 0.323,
+      "delta": 0.354
+    },
+    "search_s": {
+      "off": 1.190863,
+      "on": 0.533046,
+      "pair1": -0.683377,
+      "pair2": -0.632256,
+      "delta": -0.657817
+    },
+    "span_s": {
+      "off": 1.208381,
+      "on": 0.5467,
+      "pair1": -0.687637,
+      "pair2": -0.635726,
+      "delta": -0.661682
+    },
+    "root_to_first_s": {
+      "off": 6.778,
+      "on": 5.885,
+      "pair1": -1.083,
+      "pair2": -0.703,
+      "delta": -0.893
+    },
+    "first_to_menu_event_s": {
+      "off": 43.596,
+      "on": 42.837,
+      "pair1": -0.782,
+      "pair2": -0.736,
+      "delta": -0.759
+    }
+  }
+}

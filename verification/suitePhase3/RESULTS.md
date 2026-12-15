@@ -1,6 +1,10 @@
 # Phase 3 · OAR 사전 탐색, 원본 파일 목록, Wheeler 아이콘
 
-[최신 CRDW 경로와 Modex 해제 입력 대조](#crdw-경로와-modex-해제-입력-대조)
+[최신 AttrTrial · 데이터 알림의 동기 스트림 속성 조회](#attrtrial--데이터-알림의-동기-스트림-속성-조회)
+
+[게임 루트 마스터 파일의 즉시 반복 실패](#게임-루트-마스터-파일의-즉시-반복-실패)
+
+[CRDW 경로와 Modex 해제 입력 대조](#crdw-경로와-modex-해제-입력-대조)
 
 [로더 문자열과 퀘스트 처리 실측](#로더-문자열과-퀘스트-처리-실측)
 
@@ -571,3 +575,90 @@ NTFS에서 ReadDirectoryChangesW 하위 트리 감시를 진단 플러그인 로
 - 기존 `live.json`을 이용한 [비교](../../startup/walkcache/compare_overlap.py) 명령은 `python -B -X utf8 -m startup.walkcache.compare_overlap .local G:/skyrim-build/SkyrimStartup/overlap15 Control Run2 Run3`이다. 로컬 시험별 DevBench·복구 요약, 대조용 QueryRef 기록과 외부 루트에 남긴 시각별 해시·수치 전용 bin이 필요하다. 예비판은 레코드 형식이 달라 제외한다.
 - 세 실행의 282개 수신 순서, 원본 목록 해시, Modex 셀 9,809개·모드 1,926개·원시 레코드 134,529개, OAR 및 월드 대조가 일치했다. KID도 이전 대조 둘 중 하나와 일치했다. DevBench 저널 API를 사용했다. 원본 모드와 MO2·USVFS·게임·프로필의 검사 대상 파일, D3D·폰트 캐시, 세이브 355개·스크린샷 288장의 내용 해시를 비교했다. MO2 설정은 실행 카운터만 변한 것을 검증하고 파일 해시와 쓰기 시각까지 복구했다. 시험 DLL·INI와 대조 파일을 회수하고 Root Builder 정리, 신규 충돌 0, 실행 프로세스 0, locked=false를 확인했다. 게임·도구가 평소 갱신하는 로그와 진단 통계는 유지했다. 모드팩 전체 파일의 전수 감사나 장기 플레이는 수행하지 않았다.
 - `python -B -X utf8 -m unittest discover -s tests -p "test_*.py"` 635개, `python -B -X utf8 startup/suite/package_suite.py --beta1 verify G:/skyrim-build/SkyrimStartup/dist/ActiveStartupSuite-AE1170-v1.2.0-beta.1-83110D20AA.zip` 통과. 기본 INI, 허용 해시, dist 파일은 변경하지 않았다.
+
+## 게임 루트 마스터 파일의 즉시 반복 실패
+
+### 동일 DLL 전수 대조와 ABBA
+
+2026-12-15 KST. **이 구성에서 제한 실험은 Go, 기본 탑재·배포는 No-Go**한다. 검색 처리 시간은 두 쌍 모두 감소했다. [실행 기록과 쌍별 차이](root.json)에서 Audit은 평균에서 제외했다. 메뉴는 MO2 생성부터 SPS 입력 준비까지의 벽시계다. 검색은 대상 후크 안에서 경로·감시·속성 확인과 원본 호출을 포함한 누적 시간이다. 원본 API 열은 그 안에서 실제 FindFirstFileA를 호출한 부분이다. 세 열을 합산하지 않는다.
+
+| 실행 | MO2→게임 초 | 메뉴 초 | 첫 로드 초 | 검색 ms | 원본 API ms | 최초 후보 | 예측 대조 | 생략 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Audit | 14.639 | 83.568 | 24.505 | 1315.355 | 1198.751 | 11,402 | 11,383 | 0 |
+| A1 끔 | 14.801 | 84.357 | 24.708 | 1219.030 | 1190.930 | 11,561 | 0 | 0 |
+| B1 켬 | 14.759 | 81.986 | 25.093 | 535.653 | 450.203 | 11,075 | 204 | 10,814 |
+| B2 켬 | 15.176 | 83.488 | 25.513 | 530.440 | 446.494 | 11,088 | 202 | 10,834 |
+| A2 끔 | 15.075 | 85.012 | 25.190 | 1162.696 | 1134.386 | 11,669 | 0 | 0 |
+
+- `[RootTrial]`의 Enabled/Audit은 끔 0/0, 전수 1/1, 켬 1/0이다. 끔에서도 감시와 계측은 유지하고 원본을 전부 호출한다. 전수에서도 18,837건 모두 원본으로 처리했다. 최초 후보 중 속성·CWD·알림·잔여 시간 재검사를 통과한 11,383건을 모두 대조했다. 나머지 19건은 예측 없이 원본을 사용했다. 이탈 사유별 카운터는 없다. 켬은 최초 후보 순번 1~32와 64의 배수에서 유효 예측을 원본과 대조한다. 모든 대조의 불일치, CWD 이탈, 루트 변경 알림, 감시 중단, 복구 실패가 0건이다. 두 켬에서 속성 재확인과 그 직후 검사 비용은 각각 68.011 / 66.220ms였다.
+- 검색 누계는 1.190863 → 0.533046초로 평균 약 0.658초 감소했다. 각 쌍의 감소량은 0.683377 / 0.632256초다. 메뉴는 84.6845 → 82.737초로 2.371 / 1.524초 감소했다. LoadAccel 첫 조회부터 메뉴 이벤트까지도 평균 0.759초가 줄었다. 두 쌍만으로 메뉴 평균 차이 1.9475초 전체를 검색에 귀속할 수 없다. 첫 로드는 24.949 → 25.303초로 각각 0.385 / 0.323초 길어졌다. 첫 원본 목록 추가에서 생략이 중단되고 첫 세이브 로드 전에 IAT가 복구된다. 첫 로드의 인과 관계는 확정할 수 없으며 추가 대조 전에는 회귀 가능성을 남긴다.
+- 켬 평균에서 **60초 중간 기준**까지 22.737초가 더 필요하다. **20초 미만 장기 목표**까지는 62.737초보다 더 줄여야 한다. 검색 후크 시간을 모두 제거한다고 가정해도 약 82.204초가 남는다. 다음 검증은 대상 밖의 변동이 큰 처리 구간을 분리하고, 가상 공급자 변경·루트 생성 경쟁에서 실패 대조를 늘리는 것이다. 이 시험으로 일반 모드팩이나 장기 플레이의 안전성을 확정하지 않는다.
+
+### 정적 근거와 계측 구간
+
+- 로컬 언팩 AE 1.6.1170의 SHA-256을 [기존 대조](../ghidraConnection/connection.json)의 `reference`와 맞췄다. [재검사기](../../startup/walkcache/root_reference.py)는 Address Library 원본 해시와 ID의 정확한 시작 위치, `.pdata`, 두 `.text` 섹션의 직접 호출과 IAT 대상을 대조한다. 아래 내용은 해당 이미지에서 Capstone으로 확인한 분기와 CommonLib의 `TESFile.h` 레이아웃이다. Steam 실행 파일에는 정적 분석을 적용하지 않았다.
+- ID 13753(`0x1B96E0`)으로 진입하는 직접 호출은 ID 36553의 `0x642F11`, 36601의 `0x6492FC`, 52125의 `0x942CFF`다. 이 셋의 실시간 호출 비율은 측정하지 않았다. 바깥 루프 `0x1B9820…0x1B9894`가 파일을 순회한다. ID 14006 결과가 참이고 14001 결과 및 객체 `+0xDA0` 바이트가 0이면 `0x1B984F`에서 ID 13958(`0x1C6D40`)을 호출한다. 검색 함수로 향하는 직접 호출은 이 하나다. 이어지는 `0x1B9854…0x1B985C`는 `0x1C8EE0`을 호출한 뒤 그 결과를 검사한다. 13958의 반환값을 소비하지 않는다.
+- `0x1C6D6C`는 분할된 unwind 범위의 중간 경계이다. 실제 함수 시작에서 `TESFile+0x440`(masters)과 `+0x450`(mastersData)를 잡는다. 이름을 `%s`로 260바이트 버퍼에 복사한 뒤 `0x1C6DB1`에서 `FindFirstFileA`를 호출한다. 반환 주소 `0x1C6DB7`에서 핸들이 -1이면 `0x1C6DD7`로 가서 기대 크기의 두 DWORD를 0과 비교한다. 실패 시 출력 버퍼나 LastError를 읽지 않는다. 성공 시 핸들을 닫고 크기의 상·하위 DWORD를 비교한다. 차이가 있으면 `0x1C6DE2`에서 결과 플래그를 세우고, 양쪽 목록의 다음 노드로 이동해 `0x1C6D74`로 반복한다. 오류 2만 허용하는 것은 시험판의 보수적 제한이다.
+- 각 플러그인의 의존 목록에서 공유 마스터가 다시 등장한다. [직전 두 실행](overlap.json)의 원본 레코드를 재검사했다. 18,837건 중 원문 지문 1,543개, 반복 17,294건이며 최다 3,809건은 기본 마스터 Skyrim.esm의 지문과 일치했다. 바로 전 호출과 같은 지문은 437건뿐이다. 여기서 즉시는 다른 이름의 조회가 사이에 있어도 마지막 **원본** 실패의 종료부터 1ms 이내를 뜻한다. FNV 값은 집계와 슬롯 선택에만 쓴다.
+
+### 반환 조건과 한계
+
+[시험 코드](../../startup/walkcache/RootTrial.cpp)에서만 게임 함수 217바이트와 호출부 13바이트의 해시, 주소 ID, 원래의 IAT 슬롯과 포인터를 확인한다. `kInputLoaded` 중 기존 SourceLists 설치 성공 후 시작한다. 첫 원본 목록 추가 진입 시 중단하고 `kDataLoaded`에서 감시를 닫고 IAT를 복구한다. LoadAccel의 첫 목록 조회 로그가 첫 추가보다 앞설 수 있다. `ROOT_START`부터 그 첫 조회까지의 로그 시각 차이는 주변 구간을 살피는 보조 수치다. 검색 함수 안에서 잰 시간과 중첩된다.
+
+[판정 코드](../../startup/walkcache/RootTrial.h)는 같은 호출 지점과 첫 스레드, 실행 파일 디렉터리와 정확히 같은 CWD, 구분자·와일드카드·장치명 등을 제외한 ASCII 단일 플러그인명만 받는다. 1,024개 슬롯의 원문 전체가 대소문자까지 같고 직전 원본 결과가 `INVALID_HANDLE_VALUE / ERROR_FILE_NOT_FOUND`여야 한다. 생략한 호출로 유효 시간을 연장하지 않는다. CWD 이탈·스레드 변경·재진입·감시 오류·대조 불일치 시 이후 원본으로 복귀한다. 루트 변경 알림은 전체 슬롯을 비운다. 생략 직전 같은 상대 이름으로 `GetFileAttributesA`도 오류 2를 반환해야 하며 감시와 CWD, 1ms 한도를 다시 검사한다. 원본 호출 전후 LastError를 보존하고 생략할 때만 오류 2를 설정한다.
+
+내부 루프에 직접 CWD를 변경하거나 파일을 생성하는 명령은 없다. 바깥 루프의 다른 처리, 다른 스레드와 외부 작성자, 가상 매핑 변경은 배제할 수 없다. 디렉터리 알림과 별도 속성 조회는 원본 열거와 원자적으로 묶이지 않는다. 같은 이름이 두 API에서 같은 가상 경로를 가리키고 검사와 반환 사이에 변화가 없을 때만 이 실패 분기와 동등하다. 주기적 대조는 이미 생략한 호출을 소급 복구하지 못한다.
+
+### 재현과 검증 자료
+
+1. 로컬에서 `python -B -X utf8 -m startup.walkcache.root_reference <언팩이미지> <versionlib-1-6-1170-0.bin> G:/skyrim-build/SkyrimStartup/overlap15`를 실행하면 [정적 검사와 이전 지문 대조](root-reference.json)가 나온다. 원본 이미지와 디스어셈블리는 보관 자료에 복제하지 않았다.
+2. [MSVC 스크립트](../../startup/trace/build-msvc.ps1)에 `-ActiveStartupSuite -TestStartupSuite -Phase3 -SourceTrial -RootTrial -BuildRoot G:/skyrim-build/SkyrimStartup/root16 -PrebuiltLibDir G:/skyrim-build/SkyrimStartup/native/windows/x64/releasedbg`를 지정한다. SKSE의 버전 네 번째 필드는 4비트다. 예비 실행에서 16이 0으로 표시되어 정식 집계가 거부했다. 예비판은 비교에서 제외했다. 최종판은 `ROOT_START study=1.2.0.16`을 남기며 SKSE에는 직전 packed 값에 1을 더한 `1.2.1.0`을 등록한다. 전체 빌드 후 변경한 두 단위를 재컴파일하고 링크했다. 외부 루트의 `final.log`, `relink.log`, 실제 휴지통 삭제 감시를 추가한 시험의 `testonly.log`에 C++ 검사와 내보내기 결과가 있다. DLL SHA-256 `6F9EE3EFB0F2FF912BB251E37F3707C8B70282582663556C4445038713FC0CB4`, PDB `F9A5CF453115E0B4ABD5F0DE1F0924950FAD0D4E3F87FAA6BB7766BC581506BC`.
+3. 각 실행에서 공용 잠금을 획득하고 DevBench Start/Probe로 확인한 게임에 [관찰기](../../startup/dispatch/observe.py)를 연결했다. `TKL - MUNG ADDON - SPS Test`에서 MO2 생성부터 Loading Menu 종료 및 SPS 입력 준비까지 재고 `TN_autotest_base` 첫 로드 후 35초 관찰, 저널 API 열기·닫기, 저장 없이 `qqq` 종료를 수행했다. 실행별 폴더는 `.local/suiteRoot{Audit,A1,B1,B2,A2}/B1`이다. 각 `logs/`에 ActiveStartupSuite, skse64, LoadAccel, Modex, po3_KeywordItemDistributor, OpenAnimationReplacer의 원본 로그 6종을 복사해 해시를 검증했다. 이 원본은 로컬에만 남긴다.
+4. 매회 종료 직후 다음 실행 전에 `python -B -X utf8 -m startup.walkcache.capture_root <B1>`로 [정식 집계기](../../startup/walkcache/capture_root.py)를 직접 호출해 `live.json`을 생성했다. `--replay`는 같은 입력으로 재집계하고 기존 결과를 바꾸지 않고 비교한다. 실행별 `session.json`, `arrival.json`, `logs.json` 및 기존 `.local/suiteQueryRef1/B1`, `.local/suiteQueryRef2/B1` 대조 자료가 필요하다. `python -B -X utf8 -m startup.walkcache.compare_root .local`은 매회 재생과 함께 DevBench·배포·복구 기록을 대조해 [실행별 결과](root.json)를 출력한다. 원본 로그가 없는 공개 저장소만으로는 실게임 재집계를 수행할 수 없다.
+
+### 대조 결과와 복구
+
+- 정식 5회의 검색 순서 지문은 이전 두 실행과 같았다. 로더 스레드에서만 대상 호출을 관찰했다. SKSE 282개 수신 순서, 원본 목록 해시, Modex 셀 9,809개·모드 1,926개·원시 레코드 134,529개, OAR 대조가 일치했다. KID는 두 기존 참조 중 하나에 매번 일치했다. 월드 비교 범위는 플레이어·인벤토리·퀘스트·MCM·SkyUI·난이도다. 관찰 중 메시지 상자나 새 충돌은 없었다.
+- 매회 원본 모드 검사 대상(CRDW, Modex, FastDecompressSkyrim 등), USVFS·MO2·Root Builder·게임과 프로필의 주요 파일, D3D·폰트 캐시, 세이브 355개·스크린샷 288개를 해시 대조했다. MO2 설정은 실행 카운터만 변했는지 확인한 뒤 원본 바이트와 수정 시각을 복구했다. Root Builder 정리, 시험 DLL·INI 휴지통 회수, 잠금 해제 및 잔여 프로세스 0을 확인했다. 예비판도 복구했다. 게임이 평소 갱신하는 다른 로그와 통계는 유지했다. 전체 모드 파일의 전수 감사는 수행하지 않았다.
+- C++ 통합·단위 검사와 SKSEPlugin_Load·Query·Version 확인 통과. 추가 트램펄린 할당은 없다. 정식 5회의 사용량은 기존 SourceTrial 대조와 같은 120바이트였다. 신규 분기를 제외한 기존 C++ 소스·테스트는 75fbced와 같았다. 이전 버전을 각각 재빌드하지 않았다.
+- Python 패키지 문서 검사가 RootTrial까지 기본 모듈로 세던 부분에 시험 분기만 추가했다. 기본 12개 및 기존 별칭 21개 검사는 유지했다. `python -B -X utf8 -m unittest discover -s tests -p "test_*.py"` 644개 통과. `python -B -X utf8 startup/suite/package_suite.py --beta1 verify G:/skyrim-build/SkyrimStartup/dist/ActiveStartupSuite-AE1170-v1.2.0-beta.1-83110D20AA.zip` 통과. dist의 Beta 1과 1.1.0 ZIP 해시, 허용 해시와 기본 INI를 유지했다.
+
+## AttrTrial · 데이터 알림의 동기 스트림 속성 조회
+
+2026-12-15 KST. **No-Go.** 같은 이름의 실패를 다시 확인하는 비용이 생략하려는 원본 조회보다 높다. 감시가 놓친 [가상 Data의 물리 변경](overlap.json)과 다른 스레드의 동시 조회가 있어 TTL만 신뢰하는 시험은 진행하지 않았다. 아래는 무가속 전수 계측 두 번의 결과다. 끔·켬 ABBA 및 배포는 보류한다.
+
+### 정적 분석과 이전 트레이스 재검사
+
+[재검사기](../../startup/attributes/attr_reference.py)와 [검사 결과](attr-reference.json)를 함께 확인한다. 로컬 언팩 1.6.1170 이미지는 SHA-256 `80C1EA73…D54E7E4`, Address Library는 `C4093C56…FE0D452`다. PE의 .pdata 경계, 두 .text의 직접 호출 후보, Capstone 명령, IAT, MSVC RTTI와 가상 함수 표를 대조했다. 아래 RVA는 이 이미지 기준이다.
+
+- ID 70164는 `0xD171C0…0xD17208`의 73바이트다. `0xD171D0`이 IAT `0x174F388`의 GetFileAttributesExA를 호출하고, `0xD171D6`으로 돌아온다. RCX는 ANSI 경로, EDX는 0(GetFileExInfoStandard), R8은 로컬 버퍼다. BOOL이 0이면 `0xD171D8 → 0xD17201`에서 AL을 0으로 만들고 반환한다. 실패 경로는 출력이나 LastError를 읽지 않으며 오류 2와 3을 구분하지 않는다. 성공해도 디렉터리 비트 0x10이면 같은 분기를 탄다. 일반 파일만 +0x1C, +0x20의 크기 상·하위 DWORD를 조합해 호출자 포인터에 쓰고 AL=1을 반환한다. INVALID_FILE_ATTRIBUTES는 시험용 재확인 API GetFileAttributesA의 실패값이다.
+- 직접 호출 세 곳은 ID 69981의 `0xD0F987`, 69982의 `0xD0FBAD`, 443429의 `0xD10087`이다. 앞의 두 경로는 쓰기 플래그가 꺼졌을 때 확인하고 실패 시 EAX=1을 반환한다. 비동기 경로는 미리 0으로 초기화한 크기 하위 DWORD도 읽는다. 443429는 초기값 0인 별도 크기의 하위 DWORD를 복사한다. 이 둘은 생략 대상에서 제외했다.
+- `BSResource::LooseFileLocation` vtable 188191의 슬롯 3/4는 ID 69987/69988이다. ID 70049를 거쳐 분리한 경로를 각각 69981/69982에 넘긴다. 69981은 위치 객체 +0x10의 접두사, 경로, 파일명을 strcat_s로 260바이트 스택 버퍼에 붙인다. 69982에는 LooseFileStream의 ID 70026에서도 진입한다.
+- 실게임 스택을 거슬러 확인한 주 경로는 69839 → LocationTree 69916 → GlobalPaths 69915 → GlobalLocations 69914 → LooseFileLocation 69987 → 69981 → 70164다. 69915는 접두사를 붙이는 경로(반환 `0xD0CC99`) 및 원래 이름으로 시도하는 경로(`0xD0CCC1`)가 있다. 69914는 +0x20의 연결 목록에서 노드 +8의 위치 객체를 얻고 `0xD0CBA1`에서 슬롯 3을 호출한다. EAX가 0이면 멈추고 실패하면 다음 노드로 넘어가 `0xD0CB83`으로 반복한다. 이 구조에서 여러 플러그인의 리소스 요청이 공통 loose 파일 확인으로 모인다.
+- [기존 두 실행](files.json)의 원본 이벤트 파일 해시를 검사하고 SKSE 수신 시간창과 교차했다. 각 175,844건 중 오류 2가 37,282건, 오류 3이 138,562건이다. 바로 앞의 동일 지문·옵션·오류와 1ms 이내로 이어진 87,922건은 767.541 / 775.275ms였다. 사이에 다른 조회를 허용한 기존 반복 89,264건과 구분한다. skee64 시간창 85,732건, CraftingCategories와 MapMarkerFramework 각각 17,076건, DynamicArmorVariants 17,043 / 17,011건, InventoryInjector 16,796 / 16,803건이었다. wheeler에 귀속된 이 지점의 미스는 없었다. 수신 경계 관측의 지연이 있고 경계를 걸친 1 / 2건은 미배정이다. 수신자별 시간창은 DLL이 API를 직접 호출했다는 증거가 아니다.
+
+### 시험 조건과 실측
+
+[구현](../../startup/attributes/AttrTrial.cpp)과 [판정](../../startup/attributes/AttrTrial.h)은 `-Phase3 -SourceTrial -AttrTrial`에서만 빌드한다. SKSE에는 1.2.1.1을 등록했다. 4비트 빌드 필드가 넘어간 RootTrial 1.2.1.0의 다음 값이다. 별도 생성 INI의 [AttrTrial]은 Enabled/Audit 순으로 0/0 원본, 1/1 전수, 1/0 시험 가속이다. 0/0은 IAT 설치·감시·요청 계측을 하지 않는다. 기존 Beta 1과 기본 INI는 그대로다.
+
+- kDataLoaded에서 메뉴 이벤트 등록에 성공한 뒤 70164 전체와 69981의 호출부 29바이트 SHA-256, 두 ID, IAT 슬롯 및 원본 주소를 검사한다. 대상 반환 주소와 ID 70164의 고정 프레임에서 읽은 호출자 반환 주소 `0xD0F98C`를 구분한다. 메인 메뉴 열림 또는 게임 로드·새 게임 진입 시 더 이상 재사용하지 않고 IAT를 복구한다. 외부 스레드의 대상 호출 각 47,580건은 모두 원본으로 보냈다. 추가 트램펄린은 없고 기존 사용량은 두 번 모두 120바이트다.
+- 로더 스레드, CWD 일치, 표준 정보 수준, 원문 바이트 전체가 일치하는 직전 실패(오류 2 또는 3)의 종료 후 1ms 이내만 대상으로 한다. 재사용으로 TTL을 연장하지 않는다. GetFileAttributesA도 동일 원문에서 같은 오류로 실패하고 CWD와 TTL을 재확인해야 한다. Enabled=1, Audit=0이어도 첫 32건과 이후 64의 배수는 원본과 대조한다. 불일치·재진입·예상 밖 오류·CWD 이탈은 원본으로 복귀한다. 원본의 LastError를 복원하고 생략할 때는 실패 오류를 돌려준다. 검증과 반환 사이의 파일 생성·매핑 전환은 여전히 가능하다.
+- 실제 로더 조회는 매번 175,975건 전부 동기 스트림 경로였다. 성공 131건과 두 오류의 수가 기존 측정과 일치했다. 실패 175,844건 모두 드라이브 표기가 있는 경로였다. JSON 102,144건, INI 51,072건, NIF 20,020건, 기타 2,608건이었다. 바로 앞 수락 실패와 상위 경로가 같은 건수도 87,922건이었다. 이 수가 직전과 동일한 경로를 반복 조회한 87,922건과 일치하므로, 서로 다른 경로에서 연속으로 실패한 경우에는 상위 경로가 겹치지 않았다. 원문이나 파일 목록은 출력하지 않았다.
+- 1,024건마다 연속 3건을 표본 추출했다. 각 516개 스택 중 연속 비교가 가능한 반복 171쌍은 두 호출의 게임 반환 주소 열이 같았다. 118쌍은 GlobalPaths의 원래 이름 분기, 52쌍은 접두사 분기, 1쌍은 접두사 분기 위의 다른 호출자였다. 따라서 접두사 변경, 동기→비동기 전환, BSA 성공 여부로 쌍이 만들어졌다는 증거가 없다. 같은 위치 목록의 순회가 유력하지만 위치 객체·목록 노드·BSA 결과나 두 호출이 같은 루프 인스턴스인지까지 계측하지 않았다.
+
+| 전수 | MO2→게임 초 | 메뉴 준비 초 | 첫 로드 초 | 로더 API 전체 ms | 반복 원본 ms | 재확인 ms | 재확인 − 반복 ms | 후크 내부 합계 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 15.704 | 87.605 | 26.249 | 1650.771 | 772.753 | 812.818 | +40.065 | 2569.188 |
+| 2 | 15.938 | 88.269 | 25.192 | 1657.469 | 783.566 | 822.185 | +38.619 | 2579.705 |
+
+전수 대조 각 87,922건, 생략·불일치·오류 전환·TTL 만료·CWD 이탈은 각각 0건이다. 재확인만 평균 817.502ms로 원본 반복 평균 778.160ms보다 39.342ms 길다. 후크 내부 합계에 API와 재확인, 표본 스택 수집 8.763 / 1.796ms, 분류와 시간 측정 등 잔여 96.836 / 98.255ms가 포함된다. 후크 진입, 비대상 처리와 로그 출력 등은 합계 밖이다. 건당 평균은 재확인 약 9.24 / 9.35µs, 반복 원본 약 8.79 / 8.91µs로 비슷했다. 재확인을 먼저 실행한 순서 효과를 감안해도 앞선 무재확인 계측의 연속 반복 비용과 비슷해 이 방식으로는 절감이 어렵다. 이 수치를 무후크 대비 벽시계 손실로 해석하지 않는다. 검증 없는 생략이나 가상 폴더 감시로의 대체는 보류한다. 재시도 조건은 물리 공급자와 가상 매핑 전환을 모두 반영하면서 반복 원본보다 싼 변경 판정 또는 동일 검색 안에서 결과 불변성이 보장되는 범위를 찾는 것이다.
+
+### 재현과 복구
+
+1. `python -B -X utf8 -m startup.attributes.attr_reference <언팩이미지> <versionlib-1-6-1170-0.bin> --prior .local G:/skyrim-build/SkyrimStartup/io3`를 실행한다. 이전 계측 자료가 없으면 --prior와 그 인자 둘을 빼고 정적 정보만 재검사할 수 있다.
+2. [MSVC 빌드](../../startup/trace/build-msvc.ps1)에 `-ActiveStartupSuite -TestStartupSuite -Phase3 -SourceTrial -AttrTrial -BuildRoot G:/skyrim-build/SkyrimStartup/attr17 -PrebuiltLibDir G:/skyrim-build/SkyrimStartup/native/windows/x64/releasedbg`를 지정했다. [C++ 시험](../../tests/AttrTrial.cpp), 통합 검사와 SKSEPlugin_Load·Query·Version 확인 통과. 외부 빌드 루트의 final.log, DLL SHA-256 `EE53314189CD164E62DC53C516B9E6C9164226EFCF82EC63751D349A92837975`, PDB `165F7B5D9D86B13ABBC7B561A4F73B271371D528BEAE904C65CF44217E7F087A`가 대응한다.
+3. 매회 공용 잠금을 잡고 MO2와 게임이 종료된 상태에서 DevBench Start/Probe로 `TKL - MUNG ADDON - SPS Test`를 실행했다. 메뉴 준비는 MO2 생성부터 로딩 메뉴 종료 및 SPS 입력 준비까지다. TN_autotest_base를 첫 로드하고 35초 관찰, 저널 열기·닫기, 무저장 qqq로 종료했다. 로컬 `.local/suiteAttrAudit/B1` 및 `.local/suiteAttrAudit2/B1`의 logs에 ActiveStartupSuite, skse64, LoadAccel, Modex, po3_KeywordItemDistributor, OpenAnimationReplacer 원본 로그를 별도 보관했다. 진단 로그와 [저장소 집계](attr.json)에는 요청 경로 원문을 기록하지 않았다.
+4. 매회 종료 직후 [정식 집계](../../startup/attributes/capture_attr.py) `python -B -X utf8 -m startup.attributes.capture_attr <B1>`로 live.json을 만들고 같은 명령에 `--replay`를 추가해 두 번 모두 일치를 확인했다. 기존 suiteQueryRef1/2와 원본 로그, 세션·시각·배포·복구 자료가 필요하다. [교차 검사](../../startup/attributes/compare_attr.py) `python -B -X utf8 -m startup.attributes.compare_attr .local`은 두 실행을 재생해 JSON을 출력한 뒤 **종료 코드 1**로 월드 비교 실패를 알린다. [회귀 검사](../../tests/test_attr_trial.py)에도 이 판정을 보존했다.
+5. 첫 실행에서 월드 기준 중 player가 달랐다. 당시에는 차이 항목만 기록해 세부 원인을 특정하지 못했다. 두 번째는 플레이어·인벤토리·퀘스트·MCM·SkyUI·난이도가 모두 일치했다. 전투 여부는 확인되지 않았다. 두 번 모두 원본 API 결과만 반환했다. 282개 수신 순서, 원본 목록 지문, Modex 수치, OAR와 기존 대조 중 하나의 KID가 일치했다. 새 충돌과 메시지 상자는 없었다.
+6. 매회 세이브 355개, 스크린샷 288장, 검사 대상 원본 16종, 프로필, USVFS·MO2·Root Builder 및 D3D·폰트 캐시를 대조했다. MO2 INI는 실행 카운터만 변경된 것을 확인한 뒤 원본 바이트와 시각을 복원했다. 시험 DLL·INI는 SendToRecycleBin으로 회수하고 Root Builder 정리와 잠금 해제(locked=false), 잔여 프로세스 0을 확인했다. 전체 모드 트리 전수 검사와 이전 모든 버전 재빌드는 수행하지 않았다.
+7. `python -B -X utf8 -m unittest discover -s tests -p "test_*.py"`는 651개(신규 7개) 통과했다. 기존 Beta 1 ZIP의 `package_suite.py --beta1 verify`도 통과했다. 새 조건부 분기를 제외한 기존 수정 파일 9개의 Git 블롭과 기존 신규 파일 9개의 SHA-256은 작업 시작 때와 일치했다.

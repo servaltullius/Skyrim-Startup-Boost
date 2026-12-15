@@ -29,6 +29,12 @@ namespace startup::suite {
 #ifdef STARTUP_QUERY_TRIAL
         KidQueries,
 #endif
+#ifdef STARTUP_ATTR_TRIAL
+        AttrTrial,
+#endif
+#ifdef STARTUP_ROOT_TRIAL
+        RootTrial,
+#endif
         Count
     };
     inline constexpr std::string_view moduleNames[]{
@@ -52,6 +58,12 @@ namespace startup::suite {
 #ifdef STARTUP_QUERY_TRIAL
         "KidQueries",
 #endif
+#ifdef STARTUP_ATTR_TRIAL
+        "AttrTrial",
+#endif
+#ifdef STARTUP_ROOT_TRIAL
+        "RootTrial",
+#endif
     };
     inline constexpr auto moduleCount = std::size(moduleNames);
     static_assert(moduleCount == static_cast<std::size_t>(Module::Count));
@@ -71,6 +83,12 @@ namespace startup::suite {
 #endif
 #endif
         std::array<Options, moduleCount> modules{};
+#ifdef STARTUP_ATTR_TRIAL
+        Config() noexcept { modules[static_cast<std::size_t>(Module::AttrTrial)].enabled = false; }
+#endif
+#ifdef STARTUP_ROOT_TRIAL
+        Config() noexcept { modules[static_cast<std::size_t>(Module::RootTrial)].enabled = false; }
+#endif
 #ifdef STARTUP_QUERY_TRIAL
         // Existing, missing and unreadable INIs must keep KID's original queries.
         Config() noexcept { modules[static_cast<std::size_t>(Module::KidQueries)].enabled = false; }

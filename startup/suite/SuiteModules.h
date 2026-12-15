@@ -76,6 +76,9 @@ namespace startup::suite {
     }
 
     inline bool needsMenu(const Config& cfg) noexcept {
+#ifdef STARTUP_ATTR_TRIAL
+        if (cfg.allows(Module::AttrTrial)) return true;
+#endif
 #ifdef STARTUP_QUERY_TRIAL
         if (cfg.allows(Module::KidQueries)) return true;
 #endif
@@ -107,6 +110,12 @@ namespace startup::suite {
 #endif
 #ifdef STARTUP_SOURCE_TRIAL
     namespace SourceLists { void start(); void finish(); }
+#ifdef STARTUP_ATTR_TRIAL
+    namespace AttrTrial { void start(); void finish(); }
+#endif
+#ifdef STARTUP_ROOT_TRIAL
+    namespace RootTrial { void start(); void source() noexcept; void finish(); }
+#endif
 #endif
     using Message = SKSE::MessagingInterface::Message;
 #ifdef STARTUP_PHASE3

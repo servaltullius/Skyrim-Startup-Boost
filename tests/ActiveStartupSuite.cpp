@@ -61,6 +61,12 @@ namespace {
 #ifdef STARTUP_QUERY_TRIAL
         "KidQueries",
 #endif
+#ifdef STARTUP_ATTR_TRIAL
+        "AttrTrial",
+#endif
+#ifdef STARTUP_ROOT_TRIAL
+        "RootTrial",
+#endif
     };
     static_assert(std::size(sections) == moduleCount);
 
@@ -70,6 +76,18 @@ namespace {
             const auto id = static_cast<Module>(i);
 #ifdef STARTUP_QUERY_TRIAL
             if (id == Module::KidQueries) {
+                CHECK(!cfg.allows(id) && !cfg.audit(id));
+                continue;
+            }
+#endif
+#ifdef STARTUP_ATTR_TRIAL
+            if (id == Module::AttrTrial) {
+                CHECK(!cfg.allows(id) && !cfg.audit(id));
+                continue;
+            }
+#endif
+#ifdef STARTUP_ROOT_TRIAL
+            if (id == Module::RootTrial) {
                 CHECK(!cfg.allows(id) && !cfg.audit(id));
                 continue;
             }
@@ -157,6 +175,9 @@ namespace {
 #endif
 #ifdef STARTUP_QUERY_TRIAL
             trialMenu=trialMenu || one==Module::KidQueries;
+#endif
+#ifdef STARTUP_ATTR_TRIAL
+            trialMenu=trialMenu || one==Module::AttrTrial;
 #endif
             CHECK(needsMenu(selected) == (trialMenu || one == Module::InitWait || one == Module::Placement ||
                                           one == Module::SkyPatcherForms || one == Module::KidIndex));

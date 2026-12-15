@@ -1,0 +1,229 @@
+{
+  "image": "80c1ea737d33c6bfac09b101b8d77ab0f9f6630128c3ed052f9d945bed54e7e4",
+  "library": "C4093C569A3C83B26587F4B9EA4C55DE9AE6E73B84A2AF9FB3FBD30E2FE0D452",
+  "entries": {
+    "70164": {
+      "start": "0xd171c0",
+      "end": "0xd17209",
+      "sha256": "59338302AA36AFA3B7E8D5E86BE4AE893C288BA259725DE9003F618598F09865"
+    },
+    "69981": {
+      "start": "0xd0f8e0",
+      "end": "0xd0faf6",
+      "sha256": "5D23A080DB6FD1FB93888E4A74921BC161A8320597F86D3F21EE1664DEA6BB66"
+    },
+    "69982": {
+      "start": "0xd0fb00",
+      "end": "0xd0fd70",
+      "sha256": "F650FE87E47B8963877ACCD114020B8C9D475262C4A0EE0D974C253869CE6DC8"
+    },
+    "443429": {
+      "start": "0xd10070",
+      "end": "0xd10098",
+      "sha256": "321AD30C59FC9478CC5F20F7ECC30C13B7B2908C27E7B025A2DC582884C74B80"
+    },
+    "69987": {
+      "start": "0xd100f0",
+      "end": "0xd101e7",
+      "sha256": "B4259F013C475CC514CE0A50D8A04EA185DCA83D0519BBC699A4B6C6A6B72EE9"
+    },
+    "69988": {
+      "start": "0xd101f0",
+      "end": "0xd102f8",
+      "sha256": "F7629924E8091FDDAACC37845CBA898F66F7CEE2EAE2A0980098F8E0EAF68903"
+    },
+    "70026": {
+      "start": "0xd11360",
+      "end": "0xd11390",
+      "sha256": "ADCCCCB25B26ED646A16C72EBA64B09DB912216C8E98D9BBF8BC2360B0F56ED7"
+    },
+    "70049": {
+      "start": "0xd126b0",
+      "end": "0xd1272a",
+      "sha256": "4037874DE37859F3974D5C7AAC8224C9445DB0245846A8077B48A95D2B87606E"
+    },
+    "69839": {
+      "start": "0xd0a100",
+      "end": "0xd0a2b7",
+      "sha256": "486F3895071CDA56969AA4C955CCB3C7BF01195A27FFB4463BEC245E95550F90"
+    },
+    "69914": {
+      "start": "0xd0cb30",
+      "end": "0xd0cc04",
+      "sha256": "00F46DB3A5C76081EEC3084F85B977C5DB5B53C7370CFF104AC01FF2755B265C"
+    },
+    "69915": {
+      "start": "0xd0cc10",
+      "end": "0xd0cce5",
+      "sha256": "97EF2C83271234957C2FF9DE5DDD3C23C80812800E1143F042084214BD1B9948"
+    },
+    "69916": {
+      "start": "0xd0ccf0",
+      "end": "0xd0cd86",
+      "sha256": "B9560D64F74EFA14CBD65FAD2BAC693047C16C8A7E9977B835EFE4D9A06963E7"
+    }
+  },
+  "tables": {
+    "LocationTree": {
+      "id": 237009,
+      "rva": "0x19a98b0",
+      "slots": {
+        "3": 69916
+      }
+    },
+    "GlobalPaths": {
+      "id": 237015,
+      "rva": "0x19a9918",
+      "slots": {
+        "3": 69915
+      }
+    },
+    "GlobalLocations": {
+      "id": 237007,
+      "rva": "0x19a9848",
+      "slots": {
+        "3": 69914
+      }
+    },
+    "LooseFileLocation": {
+      "id": 188191,
+      "rva": "0x1786260",
+      "slots": {
+        "3": 69987,
+        "4": 69988
+      }
+    },
+    "LooseFileStream": {
+      "id": 237052,
+      "rva": "0x19aa020",
+      "slots": {
+        "11": 70026
+      }
+    }
+  },
+  "direct": {
+    "70164": [
+      "0xd0f987",
+      "0xd0fbad",
+      "0xd10087"
+    ],
+    "69981": [
+      "0xd101c9"
+    ],
+    "69982": [
+      "0xd102d3",
+      "0xd11386"
+    ],
+    "443429": []
+  },
+  "caller_sha256": "9217F74988D0D7DE4090D9683A387C471DF4C42D6F26D07766B6CF6FA0A14E72",
+  "traversal": {
+    "0xd0a268": "call qword ptr [rip + 0xc9f65a]",
+    "0xd0cb6d": "mov rbx, qword ptr [rbx + 0x20]",
+    "0xd0cb71": "mov edi, 1",
+    "0xd0cb76": "test rbx, rbx",
+    "0xd0cb79": "je 0xd0cbb5",
+    "0xd0cb7b": "movzx ebp, byte ptr [rsp + 0x80]",
+    "0xd0cb83": "test edi, edi",
+    "0xd0cb85": "je 0xd0cbb5",
+    "0xd0cb87": "mov rcx, qword ptr [rbx + 8]",
+    "0xd0cb8b": "test rsi, rsi",
+    "0xd0cb8e": "je 0xd0cba8",
+    "0xd0cb90": "mov rax, qword ptr [rcx]",
+    "0xd0cb93": "mov byte ptr [rsp + 0x20], bpl",
+    "0xd0cb98": "mov r9, r14",
+    "0xd0cb9b": "mov r8, r15",
+    "0xd0cb9e": "mov rdx, rsi",
+    "0xd0cba1": "call qword ptr [rax + 0x18]",
+    "0xd0cba4": "mov edi, eax",
+    "0xd0cba6": "jmp 0xd0cbad",
+    "0xd0cba8": "mov edi, 2",
+    "0xd0cbad": "mov rbx, qword ptr [rbx]",
+    "0xd0cbb0": "test rbx, rbx",
+    "0xd0cbb3": "jne 0xd0cb83",
+    "0xd0cc96": "call qword ptr [rax + 0x18]",
+    "0xd0ccbe": "call qword ptr [rax + 0x18]",
+    "0xd0cd34": "call qword ptr [rax + 0x18]",
+    "0xd0cd61": "call qword ptr [rax + 0x18]"
+  },
+  "wrapper": {
+    "0xd171c0": "push rbx",
+    "0xd171c2": "sub rsp, 0x50",
+    "0xd171c6": "mov rbx, rdx",
+    "0xd171c9": "lea r8, [rsp + 0x20]",
+    "0xd171ce": "xor edx, edx",
+    "0xd171d0": "call qword ptr [rip + 0xa381b2]",
+    "0xd171d6": "test eax, eax",
+    "0xd171d8": "je 0xd17201",
+    "0xd171da": "test byte ptr [rsp + 0x20], 0x10",
+    "0xd171df": "jne 0xd17201",
+    "0xd171e1": "mov eax, dword ptr [rsp + 0x3c]",
+    "0xd171e5": "mov dword ptr [rsp + 0x74], eax",
+    "0xd171e9": "mov eax, dword ptr [rsp + 0x40]",
+    "0xd171ed": "mov dword ptr [rsp + 0x70], eax",
+    "0xd171f1": "mov rax, qword ptr [rsp + 0x70]",
+    "0xd171f6": "mov qword ptr [rbx], rax",
+    "0xd171f9": "mov al, 1",
+    "0xd171fb": "add rsp, 0x50",
+    "0xd171ff": "pop rbx",
+    "0xd17200": "ret",
+    "0xd17201": "xor al, al",
+    "0xd17203": "add rsp, 0x50",
+    "0xd17207": "pop rbx",
+    "0xd17208": "ret"
+  },
+  "prior": {
+    "suiteIO2": {
+      "counts": {
+        "error_0": 131,
+        "error_2": 37282,
+        "misses": 175844,
+        "adjacent": 87922,
+        "adjacent_ticks": 7675409,
+        "error_3": 138562
+      },
+      "listener_windows": {
+        "CoreImpactFramework.dll": 4,
+        "CraftingCategories.dll": 17076,
+        "DragonWar.dll": 44,
+        "unassigned": 1,
+        "DynamicArmorVariants.dll": 17043,
+        "ImmersiveEquipmentDisplays.dll": 8,
+        "InventoryInjector.dll": 16796,
+        "MapMarkerFramework.dll": 17076,
+        "MuFacialExpressionExtended.dll": 4,
+        "OpenAnimationReplacer.dll": 1360,
+        "PGLite.dll": 13528,
+        "po3_AnimObjectSwapper.dll": 4,
+        "po3_FloatingSubtitles.dll": 668,
+        "RaceSwapper.dll": 6500,
+        "skee64.dll": 85732
+      }
+    },
+    "suiteIO3": {
+      "counts": {
+        "error_0": 131,
+        "error_2": 37282,
+        "misses": 175844,
+        "adjacent": 87922,
+        "adjacent_ticks": 7752746,
+        "error_3": 138562
+      },
+      "listener_windows": {
+        "CoreImpactFramework.dll": 4,
+        "CraftingCategories.dll": 17076,
+        "DtryKeyUtil.dll": 76,
+        "unassigned": 2,
+        "DynamicArmorVariants.dll": 17011,
+        "InventoryInjector.dll": 16803,
+        "MapMarkerFramework.dll": 17076,
+        "MuFacialExpressionExtended.dll": 4,
+        "OpenAnimationReplacer.dll": 1360,
+        "PGLite.dll": 13528,
+        "po3_FloatingSubtitles.dll": 672,
+        "RaceSwapper.dll": 6500,
+        "skee64.dll": 85732
+      }
+    }
+  }
+}

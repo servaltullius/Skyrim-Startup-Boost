@@ -59,12 +59,16 @@ param(
     [switch]$QueryTrial,
     [switch]$LoaderStudy,
     [switch]$OverlapStudy,
+    [switch]$AttrTrial,
+    [switch]$RootTrial,
     [switch]$CastTrial,
     [switch]$FileTrial,
     [switch]$SourceTrial,
     [string]$PrebuiltLibDir
 )
 $ErrorActionPreference = 'Stop'
+if ($AttrTrial -and (!$Phase3 -or !$SourceTrial -or $RootTrial -or $OverlapStudy -or $LoaderStudy -or $QueryTrial)) { throw 'AttrTrial requires Phase3 and SourceTrial alone.' }
+if ($RootTrial -and (!$Phase3 -or !$SourceTrial -or $OverlapStudy -or $LoaderStudy -or $QueryTrial)) { throw 'RootTrial requires Phase3 and SourceTrial alone.' }
 if ($OverlapStudy -and (!$Phase3 -or !$SourceTrial -or $LoaderStudy -or $QueryTrial)) { throw 'OverlapStudy requires Phase3 and SourceTrial alone.' }
 if ($LoaderStudy -and (!$Phase3 -or !$SourceTrial -or $QueryTrial)) { throw 'LoaderStudy requires Phase3 and SourceTrial alone.' }
 if ($QueryTrial -and !$Phase3) { throw 'QueryTrial requires Phase3.' }
@@ -83,7 +87,7 @@ if ($CastTrial -and !$OarTrial) { throw 'Use CastTrial with OarTrial and a separ
 if ($TestStartupSuite -and !$ActiveStartupSuite) { throw 'Use TestStartupSuite with ActiveStartupSuite.' }
 if ($ActiveStartupSuite) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Phase3','QueryTrial','LoaderStudy','OverlapStudy') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Phase3','QueryTrial','LoaderStudy','OverlapStudy','RootTrial','AttrTrial') {
             throw 'Select the integrated startup suite only.'
         }
     }
@@ -407,6 +411,8 @@ try {
             "/pathmap:$((Get-Location).Path)=.")
     }
     if ($LoaderStudy) { $compile += '/DSTARTUP_LOADER_STUDY=1' }
+    if ($AttrTrial) { $compile += '/DSTARTUP_ATTR_TRIAL=1' }
+    if ($RootTrial) { $compile += '/DSTARTUP_ROOT_TRIAL=1' }
     if ($OverlapStudy) { $compile += '/DSTARTUP_OVERLAP_STUDY=1' }
     if ($QueryTrial) { $compile += '/DSTARTUP_QUERY_TRIAL=1' }
     if ($Phase3) { $compile += '/DSTARTUP_PHASE3=1' }
@@ -440,6 +446,41 @@ try {
             if ($LASTEXITCODE) { throw "$stem test link failed" }
             & "$test.exe"
             if ($LASTEXITCODE) { throw "$stem test failed" }
+            if ($AttrTrial) {
+                cl.exe @testFlags /W4 /WX "/Fo$out\AttrTrialTest.obj" tests\AttrTrial.cpp
+                if ($LASTEXITCODE) { throw 'Attr trial test compilation failed' }
+                link.exe /nologo /machine:x64 "/out:$out\AttrTrialTest.exe" "$out\AttrTrialTest.obj" @($sdkFlags.Library)
+                if ($LASTEXITCODE) { throw 'Attr trial test link failed' }
+                $fixture = Join-Path $out ("AttrTrial-" + [guid]::NewGuid())
+                [void](New-Item -ItemType Directory -Path $fixture)
+                Add-Type -AssemblyName Microsoft.VisualBasic
+                try {
+                    & "$out\AttrTrialTest.exe" $fixture
+                    if ($LASTEXITCODE) { throw 'Attr trial tests failed' }
+                } finally {
+                    [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory($fixture,'OnlyErrorDialogs','SendToRecycleBin')
+                }
+            }
+            if ($RootTrial) {
+                cl.exe @testFlags /W4 /WX "/Fo$out\RootTrialTest.obj" tests\RootTrial.cpp
+                if ($LASTEXITCODE) { throw 'Root trial test compilation failed' }
+                link.exe /nologo /machine:x64 "/out:$out\RootTrialTest.exe" "$out\RootTrialTest.obj" @($sdkFlags.Library)
+                if ($LASTEXITCODE) { throw 'Root trial test link failed' }
+                $fixture = Join-Path $out ("RootTrial-" + [guid]::NewGuid())
+                [void](New-Item -ItemType Directory -Path $fixture)
+                Add-Type -AssemblyName Microsoft.VisualBasic
+                try {
+                    & "$out\RootTrialTest.exe" $fixture | ForEach-Object {
+                        if ($_ -ceq 'RECYCLE fixture') {
+                            [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile(
+                                (Join-Path $fixture 'a.esp'),'OnlyErrorDialogs','SendToRecycleBin')
+                        } else { Write-Output $_ }
+                    }
+                    if ($LASTEXITCODE) { throw 'Root trial tests failed' }
+                } finally {
+                    [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory($fixture,'OnlyErrorDialogs','SendToRecycleBin')
+                }
+            }
             if ($OverlapStudy) {
                 cl.exe @testFlags /W4 /WX "/Fo$out\OverlapTest.obj" tests\OverlapStudy.cpp
                 if ($LASTEXITCODE) { throw 'Overlap test compilation failed' }
@@ -548,6 +589,8 @@ try {
                  '.\startup\kid\SuiteKid.cpp','.\startup\compass\SuiteCompass.cpp')
         if ($OarTrial) { $suiteSources += '.\startup\oar\SuiteOar.cpp' }
         if ($LoaderStudy) { $suiteSources += '.\startup\vmsync\LoaderStudy.cpp' }
+        if ($AttrTrial) { $suiteSources += '.\startup\attributes\AttrTrial.cpp' }
+        if ($RootTrial) { $suiteSources += '.\startup\walkcache\RootTrial.cpp' }
         if ($OverlapStudy) { $suiteSources += '.\startup\walkcache\OverlapStudy.cpp' }
         if ($QueryTrial) { $suiteSources += '.\startup\kid\SuiteQueries.cpp' }
         if ($Phase3) { $suiteSources += '.\startup\pixels\StartupPixels.cpp' }
@@ -628,6 +671,8 @@ try {
         if ($Phase3) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "DiscoverRoots=1`r`n`r`n[WheelerPixels]`r`nEnabled=1`r`nAudit=0" }
         if ($CastTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[DynamicCastCache]`r`nEnabled=1`r`nAudit=0" }
         if ($SourceTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[SourceLists]`r`nEnabled=1`r`nAudit=0" }
+        if ($AttrTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[AttrTrial]`r`nEnabled=0`r`nAudit=0" }
+        if ($RootTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[RootTrial]`r`nEnabled=0`r`nAudit=0" }
         if ($QueryTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[KidQueries]`r`nEnabled=0`r`nAudit=0" }
         if ($FileTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[PluginFiles]`r`nEnabled=1`r`nAudit=0" }
     }

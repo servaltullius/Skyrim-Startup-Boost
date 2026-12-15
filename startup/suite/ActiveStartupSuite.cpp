@@ -16,7 +16,15 @@ namespace startup::suite {
     namespace {
         constexpr char name[] = "ActiveStartupSuite";
         constexpr auto runtime = SKSE::RUNTIME_SSE_1_6_1170;
-#ifdef STARTUP_OVERLAP_STUDY
+#ifdef STARTUP_ROOT_TRIAL
+        // SKSE packs the fourth component into four bits. Carry study 16
+        // into the next patch instead of advertising 1.2.0.0 again.
+        constexpr REL::Version version{1, 2, 1, 0};
+        static_assert(version.pack() == REL::Version{1, 2, 0, 15}.pack() + 1);
+#elif defined(STARTUP_ATTR_TRIAL)
+        constexpr REL::Version version{1, 2, 1, 1};
+        static_assert(version.pack() == REL::Version{1, 2, 1, 0}.pack() + 1);
+#elif defined(STARTUP_OVERLAP_STUDY)
         constexpr REL::Version version{1, 2, 0, 15};
 #elif defined(STARTUP_LOADER_STUDY)
         constexpr REL::Version version{1, 2, 0, 14};
@@ -68,6 +76,9 @@ namespace startup::suite {
 
         void finishMenuModules() {
             if (!needsMenu(config) || menuDone.test_and_set()) return;
+#ifdef STARTUP_ATTR_TRIAL
+            invokeModule(Module::AttrTrial, AttrTrial::finish);
+#endif
 #ifdef STARTUP_OVERLAP_STUDY
             invokeModule(Module::SourceLists, OverlapStudy::finish);
 #endif
@@ -182,6 +193,9 @@ namespace startup::suite {
 #endif
                 break;
             case Bus::kDataLoaded: {
+#ifdef STARTUP_ROOT_TRIAL
+                invokeModule(Module::RootTrial, RootTrial::finish);
+#endif
 #ifdef STARTUP_LOADER_STUDY
                 invokeModule(Module::SourceLists, LoaderStudy::finish);
 #endif
@@ -220,6 +234,9 @@ namespace startup::suite {
                         registered = true;
                     } else SKSE::log::warn("Startup menu event source unavailable");
                 }
+#ifdef STARTUP_ATTR_TRIAL
+                if (registered && config.allows(Module::AttrTrial)) invokeModule(Module::AttrTrial, AttrTrial::start);
+#endif
                 SKSE::log::info("SUITE_DATA1 pid={} menu={} trampoline={}", GetCurrentProcessId(),
                                 int(registered), SKSE::GetTrampoline().allocated_size());
                 break;
