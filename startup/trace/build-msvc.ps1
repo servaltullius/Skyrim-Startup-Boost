@@ -54,14 +54,16 @@ param(
     [switch]$ActiveStartupSuite,
     [switch]$TestStartupSuite,
     [switch]$OarTrial,
+    [switch]$CastTrial,
     [string]$PrebuiltLibDir
 )
 $ErrorActionPreference = 'Stop'
 if ($OarTrial -and (!$ActiveStartupSuite -or !$BuildRoot)) { throw 'Use OarTrial with ActiveStartupSuite and a separate build root.' }
+if ($CastTrial -and !$OarTrial) { throw 'Use CastTrial with OarTrial and a separate build root.' }
 if ($TestStartupSuite -and !$ActiveStartupSuite) { throw 'Use TestStartupSuite with ActiveStartupSuite.' }
 if ($ActiveStartupSuite) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial') {
             throw 'Select the integrated startup suite only.'
         }
     }
@@ -379,6 +381,7 @@ try {
     if ($StartupBlocks) { $compile += "/I$CompressionRoot\zlib" }
     $compile += $sdkFlags.Include
     if ($OarTrial) { $compile += '/DSTARTUP_OAR_TRIAL=1' }
+    if ($CastTrial) { $compile += '/DSTARTUP_CAST_TRIAL=1' }
     if ($StartupD3DCache -or $ActiveToolhelpFast -or $ActiveStartupSuite) {
         $mh=Find-StartupHeader 'MinHook.h'
         $mhSrc=Join-Path $mh.Directory.Parent.FullName 'src'
@@ -412,6 +415,14 @@ try {
                 if ($LASTEXITCODE) { throw 'OAR index test link failed' }
                 & "$out\OarProjectIndex.exe"
                 if ($LASTEXITCODE) { throw 'OAR index tests failed' }
+            }
+            if ($CastTrial) {
+                cl.exe @testFlags /W4 /WX "/Fo$out\CastTable.obj" tests\CastTable.cpp
+                if ($LASTEXITCODE) { throw 'Cast table test compilation failed' }
+                link.exe /nologo /machine:x64 "/out:$out\CastTable.exe" "$out\CastTable.obj" @($sdkFlags.Library)
+                if ($LASTEXITCODE) { throw 'Cast table test link failed' }
+                & "$out\CastTable.exe"
+                if ($LASTEXITCODE) { throw 'Cast table tests failed' }
             }
         }
         if ($TestD3DCache) {
@@ -466,6 +477,7 @@ try {
                  '.\startup\vmsync\StartupVMSync.cpp','.\startup\trace\IniTrial.cpp',
                  '.\startup\kid\SuiteKid.cpp','.\startup\compass\SuiteCompass.cpp')
         if ($OarTrial) { $suiteSources += '.\startup\oar\SuiteOar.cpp' }
+        if ($CastTrial) { $suiteSources += '.\startup\cast\SuiteCast.cpp' }
         foreach ($file in $suiteSources) {
             $unit = [IO.Path]::GetFileNameWithoutExtension($file)
             $obj = "$base.$unit.obj"
@@ -523,6 +535,7 @@ try {
     if ($ActiveStartupSuite) {
         Copy-Item -LiteralPath '.\startup\suite\ActiveStartupSuite.ini' -Destination "$base.ini"
         if ($OarTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[OarProjects]`r`nEnabled=1`r`nAudit=0" }
+        if ($CastTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[DynamicCastCache]`r`nEnabled=1`r`nAudit=0" }
     }
     Get-FileHash -LiteralPath "$base.dll"
 } finally {

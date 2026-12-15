@@ -14,6 +14,9 @@ namespace startup::suite {
 #ifdef STARTUP_OAR_TRIAL
         OarProjects,
 #endif
+#ifdef STARTUP_CAST_TRIAL
+        DynamicCastCache,
+#endif
         Count
     };
     inline constexpr std::string_view moduleNames[]{
@@ -21,6 +24,9 @@ namespace startup::suite {
         "InitWait", "D3DCache", "FontCache", "VMSync", "IniCache", "KidIndex", "CompassWait",
 #ifdef STARTUP_OAR_TRIAL
         "OarProjects",
+#endif
+#ifdef STARTUP_CAST_TRIAL
+        "DynamicCastCache",
 #endif
     };
     inline constexpr auto moduleCount = std::size(moduleNames);

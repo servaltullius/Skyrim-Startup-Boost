@@ -85,6 +85,9 @@ namespace startup::suite {
 #ifdef STARTUP_OAR_TRIAL
     namespace OarProjects { void start(); void finish(); }
 #endif
+#ifdef STARTUP_CAST_TRIAL
+    namespace DynamicCastCache { void start(); void finish(); }
+#endif
     using Message = SKSE::MessagingInterface::Message;
     namespace ActiveStartup {
         void onLoad();

@@ -43,6 +43,9 @@ namespace {
 #ifdef STARTUP_OAR_TRIAL
         "OarProjects",
 #endif
+#ifdef STARTUP_CAST_TRIAL
+        "DynamicCastCache",
+#endif
     };
     static_assert(std::size(sections) == moduleCount);
 

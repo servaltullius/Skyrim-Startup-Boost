@@ -10,7 +10,9 @@ namespace startup::suite {
     namespace {
         constexpr char name[] = "ActiveStartupSuite";
         constexpr auto runtime = SKSE::RUNTIME_SSE_1_6_1170;
-#ifdef STARTUP_OAR_TRIAL
+#ifdef STARTUP_CAST_TRIAL
+        constexpr REL::Version version{1, 2, 0, 2};
+#elif defined(STARTUP_OAR_TRIAL)
         constexpr REL::Version version{1, 2, 0, 1};
 #else
         constexpr REL::Version version{1, 1, 0, 0};
@@ -125,8 +127,16 @@ namespace startup::suite {
                 }
                 if (d3dStarted) invokeModule(Module::D3DCache, D3DCache::onInputLoaded, m);
                 run(Module::IniCache, IniCache::onInputLoaded);
+#ifdef STARTUP_CAST_TRIAL
+                if (config.allows(Module::DynamicCastCache))
+                    invokeModule(Module::DynamicCastCache, DynamicCastCache::start);
+#endif
                 break;
             case Bus::kDataLoaded: {
+#ifdef STARTUP_CAST_TRIAL
+                if (config.allows(Module::DynamicCastCache))
+                    invokeModule(Module::DynamicCastCache, DynamicCastCache::finish);
+#endif
 #ifdef STARTUP_OAR_TRIAL
                 if (config.allows(Module::OarProjects)) invokeModule(Module::OarProjects, OarProjects::start);
 #endif
