@@ -1,6 +1,7 @@
-"""Package ActiveStartupSuite Phase 1 as a deterministic MO2/Vortex Data-root ZIP.
+"""Package ActiveStartupSuite as a deterministic MO2/Vortex Data-root ZIP.
 
-build   check the pinned DLL and INI, then write dist/<archive>.zip and verification/suitePhase1/package.json
+build   check the pinned DLL and INI, then write the ZIP under SkyrimStartup/dist in the build root
+        and record its receipt in verification/suitePhase2/package.json
 verify  re-check an existing archive: ZIP layout and attributes, PE exports, forbidden strings,
         documents (byte-equal to what this repository generates) and manifest
 """
@@ -24,11 +25,11 @@ SUITE = ROOT / 'startup/suite'
 DOCS = SUITE / 'docs'
 LICENSE_DIR = DOCS / 'licenses'
 REPO_INI = SUITE / 'ActiveStartupSuite.ini'
-DIST = ROOT / 'dist'
-RECEIPT = ROOT / 'verification/suitePhase1/package.json'
+DIST = Path(os.environ.get('SKYRIM_BUILD_ROOT') or 'G:/skyrim-build') / 'SkyrimStartup/dist'
+RECEIPT = ROOT / 'verification/suitePhase2/package.json'
 
 NAME = 'ActiveStartupSuite'
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 RUNTIME = '1.6.1170'
 SKSE_VERSION = '2.2.8'
 PREFIX = f'{NAME}-AE1170-v{VERSION}-'
@@ -82,8 +83,8 @@ class Pin:
 @dataclass(frozen=True)
 class Payload:
     """Exact bytes allowed in the archive. Tests substitute their own fixtures."""
-    dll: Pin = Pin(852_992, '6A40FC8AC168BE149ECE3B06E5E5472E8D862D25DC36FD21EED6FC1928117D95')
-    ini: Pin = Pin(658, 'ADF84493E6A2043D9F7D463F0B7D9FA9423613881A27AFC3FEB5011F67EA86FA')
+    dll: Pin = Pin(886_784, '53277996CC6B44A328B91393FB9D03DD85A13B29B8EDF0B9C33CDA08DFF0A45D')
+    ini: Pin = Pin(782, 'E4F92F9B9BF59D686D484FA3B34EF880F1B21879D866FB3B6F8211CD92DD2F82')
 
 
 @dataclass(frozen=True)
@@ -163,7 +164,7 @@ narrowed to the libraries whose object modules the release PDB records.
 
    Corresponding Source (GPL-3.0 section 6). This package contains object
    code only. Its Corresponding Source is the ActiveStartupSuite source
-   (startup/suite and the ten module sources that build-msvc.ps1
+   (startup/suite and the module sources that build-msvc.ps1
    compiles with STARTUP_SUITE_MODULE=1, with the headers they include),
    startup/trace/build-msvc.ps1, startup/BuildRoot.ps1,
    startup/combo/prepare-optional.ps1, startup/combo/OptionalStorage.h,

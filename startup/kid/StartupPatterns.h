@@ -16,6 +16,7 @@ namespace Startup
     public:
         explicit Candidates(std::size_t size) : words((size + 63) / 64) {}
         void mark(std::size_t n) { words[n / 64] |= std::uint64_t{1} << (n % 64); }
+        bool contains(std::size_t n) const { return (words[n / 64] >> (n % 64)) & 1; }
         void merge(const Candidates& mask)
         {
             for (std::size_t i = 0; i < words.size(); ++i) words[i] |= mask.words[i];

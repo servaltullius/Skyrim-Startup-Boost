@@ -1,4 +1,4 @@
-"""ActiveStartupSuite Phase 1 packager: determinism, PE checks, rejections and the real archive."""
+"""ActiveStartupSuite packager: determinism, PE checks, rejections and the real archive."""
 from contextlib import redirect_stderr, redirect_stdout
 import io
 import json
@@ -20,7 +20,7 @@ if str(ROOT) not in sys.path:
 from startup.suite import package_suite as suite  # noqa: E402
 
 SUMMARY = ROOT / '.local/suitePhase1Trial/summary.json'
-RESULTS = ROOT / 'verification/suitePhase1/RESULTS.md'
+RESULTS = suite.RECEIPT.with_name('RESULTS.md')
 
 SECTION_RVA, SECTION_RAW = 0x1000, 0x200
 EAT = SECTION_RAW + 40  # file offset of AddressOfFunctions[0]; the export directory opens the section
@@ -192,7 +192,7 @@ class Determinism(Fixture):
             self.assertEqual(archive.read(suite.README_ENTRY), suite.readme())
             self.assertEqual(archive.read(suite.NOTICES_ENTRY), suite.notices())
             doc = json.loads(archive.read(suite.MANIFEST_ENTRY))
-        self.assertEqual((doc['version'], doc['runtime'], doc['install_root']), ('1.0.0', '1.6.1170', 'Data'))
+        self.assertEqual((doc['version'], doc['runtime'], doc['install_root']), ('1.1.0', '1.6.1170', 'Data'))
         self.assertEqual([row['path'] for row in doc['files']],
                          [name for name in suite.ENTRIES if name != suite.MANIFEST_ENTRY])
         self.assertEqual(receipt['dll']['exports'], list(suite.EXPORTS))
@@ -683,7 +683,7 @@ class Documents(unittest.TestCase):
         text = suite.readme().decode()
         config = (suite.SUITE / 'SuiteConfig.h').read_text(encoding='utf-8')
         modules = re.findall(r'"(\w+)"', config.split('moduleNames[]', 1)[1].split('};', 1)[0])
-        self.assertEqual(len(modules), 10)
+        self.assertEqual(len(modules), 12)
         legacy = re.findall(r'L"([\w.]+\.dll)"', (suite.SUITE / 'SuiteModules.h').read_text(encoding='utf-8'))
         self.assertEqual(len(legacy), 21)
         for word in [*modules, *legacy, 'Address Library for SKSE Plugins', '1.6.1170', '2.2.8', '[General]',
@@ -754,16 +754,17 @@ class RealPackage(unittest.TestCase):
         self.assertEqual(body, self.archive.read_bytes())
         self.assertEqual(receipt, self.receipt)
 
-    def test_results_and_dist_readme_name_the_receipt_archive(self):
+    def test_results_and_project_readme_name_the_receipt_archive(self):
         results = RESULTS.read_text(encoding='utf-8')
         self.assertNotIn('{{', results)
         self.assertNotIn('}}', results)
         for value in (self.receipt['archive'], self.receipt['sha256'], f'{self.receipt["size"]:,}',
                       self.receipt['manifest']):
             self.assertIn(value, results, value)
-        listing = (suite.DIST / 'README.md').read_text(encoding='utf-8')
-        self.assertIn(f']({self.receipt["archive"]})', listing)
-        self.assertLess(listing.index('## ActiveStartupSuite v1.0.0'), listing.index('## Beta 1 공통판'))
+        listing = (ROOT / 'README.md').read_text(encoding='utf-8')
+        self.assertIn(self.receipt['archive'], listing)
+        self.assertIn(f'ActiveStartupSuite {suite.VERSION}', listing)
+        self.assertIn(RESULTS.relative_to(ROOT).as_posix(), listing)
 
 
 if __name__ == '__main__':

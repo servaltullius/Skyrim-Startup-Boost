@@ -245,6 +245,11 @@ float4 alt():SV_Target { return float4(VALUE, 0.0, 3.0, 1.0); }
         checkTest(StartupCompilers::scan()>0);
         checkTest(StartupCompilers::scan()==0);
         for (int i=0;i<3;++i) checkTest(run(i)==known);
+        static_assert(StartupCompilers::retainSession(false,true,false));
+        static_assert(!StartupCompilers::retainSession(false,true,true));
+        static_assert(StartupCompilers::retainSession(true,false,true));
+        static_assert(StartupCompilers::retainSession(true,true,true));
+        static_assert(!StartupCompilers::retainSession(false,false,false));
         auto s=StartupCompilers::finish();
         std::cout<<std::format("api1={} api2={} native={} hit={} independent={} compared={} blocked={} bypass={} read={} wrote={} io={} includes={}\n",
              s.calls1,s.calls2,s.native,s.hits,s.checked,s.compared,s.rejected,s.bypass,s.loaded,s.written,s.ioErrors,s.includes);

@@ -10,7 +10,7 @@ namespace startup::suite {
     namespace {
         constexpr char name[] = "ActiveStartupSuite";
         constexpr auto runtime = SKSE::RUNTIME_SSE_1_6_1170;
-        constexpr REL::Version version{1, 0, 0, 0};
+        constexpr REL::Version version{1, 1, 0, 0};
         using Bus = SKSE::MessagingInterface;
         Config config;
         bool d3dStarted{};
@@ -47,6 +47,7 @@ namespace startup::suite {
             if (config.allows(Module::Placement)) invokeModule(Module::Placement, Placement::onMainMenu);
             if (config.allows(Module::SkyPatcherForms))
                 invokeModule(Module::SkyPatcherForms, SkyPatcherForms::finish);
+            if (config.allows(Module::KidIndex)) invokeModule(Module::KidIndex, KidIndex::finish);
             SKSE::log::info("SUITE_MENU1 pid={}", GetCurrentProcessId());
         }
 
@@ -86,6 +87,7 @@ namespace startup::suite {
             };
             switch (m->type) {
             case Bus::kPostLoad:
+                if (config.allows(Module::CompassWait)) invokeModule(Module::CompassWait, CompassWait::finish);
                 d3dStarted = canStart(Module::D3DCache);
                 if (d3dStarted) invokeModule(Module::D3DCache, D3DCache::onPostLoad, m);
                 break;
@@ -118,6 +120,7 @@ namespace startup::suite {
                 run(Module::IniCache, IniCache::onInputLoaded);
                 break;
             case Bus::kDataLoaded: {
+                if (config.allows(Module::KidIndex)) invokeModule(Module::KidIndex, KidIndex::start);
                 run(Module::FontCache, FontCache::onDataLoaded);
                 if (d3dStarted) invokeModule(Module::D3DCache, D3DCache::onDataLoaded, m);
                 run(Module::VMSync, VMSync::onDataLoaded);
@@ -192,6 +195,7 @@ namespace startup::suite {
                 GetCurrentProcessId(), std::count_if(config.modules.begin(), config.modules.end(),
                     [](const auto& module) { return module.enabled; }),
                 int(config.audit(Module::IniCache)), int(config.extended));
+            if (config.allows(Module::CompassWait)) invokeModule(Module::CompassWait, CompassWait::start);
             if (config.allows(Module::ActiveStartup)) invokeModule(Module::ActiveStartup, ActiveStartup::onLoad);
             if (config.allows(Module::ToolhelpFast)) invokeModule(Module::ToolhelpFast, ToolhelpFast::onLoad);
             if (config.allows(Module::Placement)) invokeModule(Module::Placement, Placement::onLoad);

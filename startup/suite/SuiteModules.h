@@ -72,11 +72,13 @@ namespace startup::suite {
 
     inline bool needsMenu(const Config& cfg) noexcept {
         return cfg.allows(Module::InitWait) || cfg.allows(Module::Placement) ||
-               cfg.allows(Module::SkyPatcherForms);
+               cfg.allows(Module::SkyPatcherForms) || cfg.allows(Module::KidIndex);
     }
 
 #ifdef STARTUP_SUITE_MODULE
     const Config& settings() noexcept;
+    namespace KidIndex { void start(); void finish(); }
+    namespace CompassWait { void start(); void finish(); }
     using Message = SKSE::MessagingInterface::Message;
     namespace ActiveStartup {
         void onLoad();

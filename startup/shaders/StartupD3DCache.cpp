@@ -52,7 +52,7 @@ namespace {
             } else if (type==Bus::kInputLoaded || type==Bus::kDataLoaded) {
                 ended=true;
                 if (!open) return;
-                auto s=StartupCompilers::finish();
+                auto s=StartupCompilers::finish(type==Bus::kDataLoaded);
                 if (type==Bus::kInputLoaded && (s.outstanding || StartupCompilers::isArmed())) {
                     ended=false;
                     SKSE::log::info("D3DDRAIN1 {}",s.outstanding);

@@ -10,11 +10,11 @@
 namespace startup::suite {
     enum class Module : std::size_t {
         ActiveStartup, ToolhelpFast, ChildWalk, SkyPatcherForms, Placement,
-        InitWait, D3DCache, FontCache, VMSync, IniCache, Count
+        InitWait, D3DCache, FontCache, VMSync, IniCache, KidIndex, CompassWait, Count
     };
     inline constexpr std::string_view moduleNames[]{
         "ActiveStartup", "ToolhelpFast", "ChildWalk", "SkyPatcherForms", "Placement",
-        "InitWait", "D3DCache", "FontCache", "VMSync", "IniCache"
+        "InitWait", "D3DCache", "FontCache", "VMSync", "IniCache", "KidIndex", "CompassWait"
     };
     inline constexpr auto moduleCount = std::size(moduleNames);
     static_assert(moduleCount == static_cast<std::size_t>(Module::Count));

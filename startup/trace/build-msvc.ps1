@@ -452,7 +452,8 @@ try {
                  '.\startup\children\ChildWalk.cpp','.\startup\resolve\StartupForms.cpp',
                  '.\startup\schedule\StartupSchedule.cpp','.\startup\wait\StartupWait.cpp',
                  '.\startup\shaders\StartupD3DCache.cpp','.\startup\fonts\StartupFontCache.cpp',
-                 '.\startup\vmsync\StartupVMSync.cpp','.\startup\trace\IniTrial.cpp') {
+                 '.\startup\vmsync\StartupVMSync.cpp','.\startup\trace\IniTrial.cpp',
+                 '.\startup\kid\SuiteKid.cpp','.\startup\compass\SuiteCompass.cpp') {
             $unit = [IO.Path]::GetFileNameWithoutExtension($file)
             $obj = "$base.$unit.obj"
             $flags = $moduleFlags + "/Fo$obj"

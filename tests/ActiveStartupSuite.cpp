@@ -1,4 +1,5 @@
 #include "../startup/suite/SuiteModules.h"
+#include "KidIndexFixture.h"
 #include <MinHook.h>
 #include <cstdio>
 #include <fstream>
@@ -38,7 +39,7 @@ namespace {
 
     constexpr std::string_view sections[]{
         "ActiveStartup", "ToolhelpFast", "ChildWalk", "SkyPatcherForms", "Placement",
-        "InitWait", "D3DCache", "FontCache", "VMSync", "IniCache"
+        "InitWait", "D3DCache", "FontCache", "VMSync", "IniCache", "KidIndex", "CompassWait"
     };
     static_assert(std::size(sections) == moduleCount);
 
@@ -100,14 +101,36 @@ namespace {
             const auto disabled = parseConfig(text + "[GENERAL]\nEnabled=0\n").config;
             CHECK(!needsMenu(disabled));
             CHECK(needsMenu(selected) == (one == Module::InitWait || one == Module::Placement ||
-                                          one == Module::SkyPatcherForms));
+                                          one == Module::SkyPatcherForms || one == Module::KidIndex));
             for (std::size_t j = 0; j < moduleCount; ++j) {
                 const auto id = static_cast<Module>(j);
                 CHECK(selected.allows(id) == (j == i));
                 CHECK(!disabled.allows(id));
             }
         }
-        std::puts("PASS 10/10 independent module toggles, master kill switch and menu subscription");
+        std::printf("PASS %zu independent module toggles, master kill switch and menu subscription\n",moduleCount);
+    }
+
+    void candidateTests() {
+        CHECK(checkKidIndex());
+        Startup::Patterns patterns;
+        patterns.add("abc",0);
+        patterns.add("BC",63);
+        patterns.add("armor",64);
+        patterns.add("mor",128);
+        patterns.add("new",127);
+        patterns.build();
+        Startup::Candidates mask(129);
+        patterns.scan("prefix_AbC",mask);
+        CHECK(mask.contains(0) && mask.contains(63) && !mask.contains(64));
+        std::vector<std::size_t> visited;
+        mask.ordered([&](auto id) {
+            visited.push_back(id);
+            if (id==63) patterns.scan("armor",mask);
+            if (id==64) patterns.scan("new_abc",mask);
+        });
+        CHECK(visited==std::vector<std::size_t>({0,63,64,127,128}));
+        std::puts("PASS KID suffixes, case folding and chained keywords across word boundaries");
     }
 
     struct Scratch {
@@ -302,6 +325,7 @@ namespace {
 int main() {
     try {
         configTests();
+        candidateTests();
         fileTests();
         legacyTests();
         hookTests();

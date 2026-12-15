@@ -160,7 +160,10 @@ namespace StartupD3D {
             current.store(session,std::memory_order_release);
             started=true;
         }
-        static Stats finish() {
+        static constexpr bool retainSession(bool outstanding, bool stillArmed, bool finalAttempt) noexcept {
+            return outstanding || (stillArmed && !finalAttempt);
+        }
+        static Stats finish(bool finalAttempt = true) {
             if (!stopped) {
                 stopped=true;
                 draining=current.exchange({});
@@ -170,7 +173,9 @@ namespace StartupD3D {
             // Only addresses successfully bound above. Never free in-flight trampolines.
             if (armed && setTargets(0,false)!=MH_OK) ++result.ioErrors;
             else armed=false;
-            if (!result.outstanding && !armed) draining.reset();
+            // Dispatch no longer acquires the session after current.exchange.
+            // A failed last disable needs the trampoline, not an idle cache.
+            if (!retainSession(result.outstanding, armed, finalAttempt)) draining.reset();
             return result;
         }
         static bool isArmed() noexcept { return armed; }

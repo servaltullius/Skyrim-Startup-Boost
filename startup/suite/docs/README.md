@@ -1,6 +1,6 @@
-# ActiveStartupSuite 1.0.0
+# ActiveStartupSuite 1.1.0
 
-Skyrim Special Edition **1.6.1170**의 시작 시간을 줄이는 SKSE 플러그인입니다. 따로 쓰던 시작 가속 DLL 10종을 DLL 하나와 INI 하나로 묶었습니다.
+Skyrim Special Edition **1.6.1170**의 시작 시간을 줄이는 SKSE 플러그인입니다. 시작 가속 기능 12개를 DLL 하나와 INI 하나로 묶었습니다.
 
 ## 요구 사항
 
@@ -11,6 +11,8 @@ Skyrim Special Edition **1.6.1170**의 시작 시간을 줄이는 SKSE 플러그
 | Address Library | **Address Library for SKSE Plugins** (1.6.1170용 `versionlib-1-6-1170-0.bin`). 필수입니다. 통합 진입점과 ChildWalk·SkyPatcherForms·Placement·InitWait·FontCache·VMSync·IniCache가 주소 ID로 게임 함수를 찾습니다. 파일이 없으면 시작 중 오류 창이 뜨고 게임이 종료됩니다. |
 | 런타임 | Microsoft Visual C++ 재배포 패키지(x64) 최신판, **14.50 이상**. 이 DLL은 MSVC 14.50 도구 집합(Visual Studio 2026)으로 빌드했고, Microsoft는 설치된 재배포 패키지가 빌드에 쓴 도구 집합과 같거나 더 새 버전이어야 한다고 안내합니다. 예전 2015–2022 재배포 패키지(14.4x 이하)는 이 조건에 맞지 않습니다. `MSVCP140.dll`, `MSVCP140_ATOMIC_WAIT.dll`, `VCRUNTIME140.dll`, `VCRUNTIME140_1.dll`을 시스템에서 불러오며 이 ZIP에는 들어 있지 않습니다. |
 | SkyPatcher (선택) | SkyPatcherForms 모듈은 시험 팩의 SkyPatcher 6.4.1 DLL 한 빌드(파일 SHA-256 `8A1CD86768551F7F353C1F53E84F8C7D1C3EE5E33C2FAD8487B0F2B2C4BA8AE6`)에서만 켜집니다. 다른 빌드에서는 이 모듈만 쉬고 로그에 경고를 남깁니다. |
+| Keyword Item Distributor (선택) | KidIndex가 지원하는 3.4.0.1 DLL의 SHA-256은 `E7526B84193E04CAB0B73735698311A36C0851C3726C7EF6CF57E2C6AA2065CE`입니다. |
+| Compass Navigation Overhaul (선택) | CompassWait가 지원하는 2.2.0 DLL의 SHA-256은 `4449723B381FA111FA8F21BFDE4E899DCE53001308F0CC1920C55033BF0F51BA`입니다. |
 | 모드 관리자 | Mod Organizer 2 또는 Vortex (수동 설치도 가능) |
 
 ## 설치
@@ -31,7 +33,7 @@ Docs/ActiveStartupSuite/manifest.json
 
 `manifest.json`에는 각 파일의 크기와 SHA-256이 있습니다.
 
-## 내장 모듈 10종
+## 내장 모듈 12종
 
 동작 구간은 SKSE 메시지 이름으로 적었습니다. `kPostLoad`(SKSE 플러그인 로드 직후), `kPostPostLoad`(모든 플러그인 로드 완료), `kInputLoaded`(입력 로드), `kDataLoaded`(데이터 로드 완료), 메인 메뉴 순서로 옵니다.
 
@@ -46,6 +48,8 @@ Docs/ActiveStartupSuite/manifest.json
 | `[D3DCache]` | 로드된 `d3dcompiler*.dll`의 `D3DCompile`/`D3DCompile2` 결과를 캐시합니다. 새 결과는 한 번 더 컴파일해 바이트가 같을 때만 저장합니다. | `kPostLoad` → `kInputLoaded`(컴파일 중이면 `kDataLoaded`) |
 | `[FontCache]` | Scaleform 글꼴 태그의 글리프 파싱 결과를 태그 SHA-256 기준으로 캐시합니다. 설치 중 실패하면 패치를 되돌리고, 구간이 끝난 뒤에는 원래 함수로 넘깁니다. | `kPostPostLoad`에 설치·캐시 읽기, `kInputLoaded` → `kDataLoaded`에 적중 |
 | `[VMSync]` | 속도 기능이 아니라 경합 방지입니다. 백그라운드 스크립트 데이터 로드와 퀘스트 별칭 교체 사이의 경합을 막습니다. `kDataLoaded`에 시작 단계 잠금을 풀고, 이미 시작된 백그라운드 작업은 끝날 때까지 계속 동기화합니다. | `kPostPostLoad` → 게임 종료 |
+| `[KidIndex]` | KID 3.4.0.1의 키워드 분배 규칙을 미리 분류합니다. 필터 판정, 의존 순서와 키워드 추가는 KID가 담당합니다. | 데이터 알림 → 메인 메뉴 |
+| `[CompassWait]` | Compass Navigation Overhaul 2.2.0의 초기 대기 6초를 한 번 건너뜁니다. | 플러그인 초기화 → 모든 플러그인 로드 |
 | `[IniCache]` | `Data` 폴더 INI를 읽을 때 그 파일에 없는 숫자 설정의 엔진 조회를 건너뛰고 앞서 관찰한 결과를 재사용합니다. 설정 값을 쓰지 않습니다. | `kPostPostLoad` → `kInputLoaded` |
 
 **모듈마다 안전장치가 다릅니다.**
@@ -60,7 +64,14 @@ Docs/ActiveStartupSuite/manifest.json
 
 SKSE 트램펄린이 256바이트보다 작으면 FontCache·VMSync·Placement·InitWait·ChildWalk를 끕니다. MinHook 초기화에 실패하면 ToolhelpFast·D3DCache를 끕니다.
 
+KID와 CNO는 선택 사항입니다. KidIndex와 CompassWait는 각각 검증한 DLL 파일과 해당 함수의 해시가 일치할 때만 작동합니다. 원본 DLL을 교체하지 않습니다. 검사한 코드가 달라졌거나 버전이 다르면 해당 기능을 건너뜁니다.
+
+CompassWait를 켜면 가상 Data 폴더에서 확인한 CNO 2.2.0 DLL을 SKSE의 일반 로드 시점보다 먼저 메모리에 올릴 수 있습니다. SKSE 초기화 함수는 기존 순서대로 한 번 호출됩니다. 통합판이 추가로 얻은 로더 참조는 플러그인 로드가 끝날 때 해제합니다. 다른 나침반 대기 수정 모드와 함께 사용하거나 로드 순서를 그대로 유지하려면 이 기능을 끄세요.
+
 ## INI 설정
+
+- `[KidIndex]`에서 `Audit=1`을 선택하면 KID가 모든 규칙을 검사합니다. 로그의 `KID_DONE`에서 `missed`는 가속 시 제외했을 규칙 중 실제로 통과한 횟수입니다. 0보다 크면 해당 기능을 끄세요. 기본값 `Audit=0`에서는 제외한 규칙을 검사하지 않으므로 0으로 표시돼도 누락 여부를 알 수 없습니다.
+- 나침반이나 HUD가 정상적으로 나타나지 않으면 `[CompassWait]`에서 `Enabled=0`을 설정하고 게임을 다시 시작하세요.
 
 설정 파일은 DLL 옆의 `ActiveStartupSuite.ini`입니다. 없으면 `<게임 폴더>\Data\SKSE\Plugins\ActiveStartupSuite.ini`를 읽습니다. 바꾼 설정은 게임을 다시 시작해야 적용됩니다.
 
@@ -90,9 +101,9 @@ SKSE 트램펄린이 256바이트보다 작으면 FontCache·VMSync·Placement·
 
 ## 로그
 
-`Documents\My Games\Skyrim Special Edition\SKSE\ActiveStartupSuite.log` 한 파일에 10개 모듈이 모두 씁니다. 정상 시작이면 `SUITE_INIT1 disabled=0 ... modules=10`, `SUITE_DATA1`, `SUITE_MENU1` 줄이 보입니다.
+`Documents\My Games\Skyrim Special Edition\SKSE\ActiveStartupSuite.log` 한 파일에 모듈별 기록이 남습니다. 정상 시작이면 `SUITE_INIT1 disabled=0 ... modules=12`, `SUITE_DATA1`, `SUITE_MENU1` 줄이 보입니다.
 
-`modules=`는 설정, 예전 DLL, 트램펄린, MinHook 검사를 통과해 시작을 시도한 모듈 수입니다. 그 뒤 모듈이 대상 해시가 달라 쉬면 경고 줄이 따로 남습니다. 실제 동작 여부는 모듈별 로그 줄과 경고 줄로 확인하세요.
+`modules=`는 설정과 초기 충돌 검사 후 시작을 시도한 모듈 수입니다. 실제 동작 여부는 모듈별 로그에서 확인하세요. KID와 CNO가 없거나 지원하지 않는 버전이면 `skipped=`가 남습니다. CNO 대기가 생략됐을 때는 `CNO_DONE skipped_waits=1 disable=0`이 기록됩니다.
 
 ## 디스크와 세이브에 남기는 것
 
@@ -109,7 +120,25 @@ SKSE 트램펄린이 256바이트보다 작으면 FontCache·VMSync·Placement·
 
 플러그인을 뺀 상태에서 이 플러그인으로 만든 세이브를 불러오는 경우는 따로 시험하지 않았습니다.
 
-## 실측 결과와 한계
+## 1.1.0 실측 결과와 한계
+
+Skyrim 1.6.1170, SKSE 2.2.8, MO2 한 프로필에서 활성 모드 4,404개와 플러그인 4,262개를 유지했습니다. 매번 MO2와 게임을 완전히 종료했고, 파일·셰이더·글꼴 캐시는 유지했습니다. 메뉴가 열리고 로딩 화면이 닫힌 뒤 SPS 입력이 준비되기까지 측정했습니다.
+
+| 조건 | MO2 실행부터 메뉴 준비까지 | KID 키워드 분배 평균 |
+|---|---:|---:|
+| 기존 모드팩 | 163.988초, 169.298초 | 26.107초 |
+| 1.0.0 | 122.758초, 126.407초 | 22.106초 |
+| 1.1.0 기본 설정 | 93.793초, 95.919초 | 1.828초 |
+
+기존 모드팩과 1.0.0은 A1, B1, B2, A2 순으로 측정했습니다. 1.1.0은 이후에 두 번 연속 측정했고, 실행 직전 CPU 사용률이 16%와 8%로 더 낮았습니다. 1.1.0에서 측정한 평균 94.856초는 이 구성의 결과입니다. 두 선택 모드의 유무와 버전, 동시 실행 프로그램에 따라 달라집니다.
+
+별도 감사 실행에서는 KID의 판정 271,716,103회 중 실제로 통과한 853,169회를 모두 가속 후보에 포함했습니다. HighHeel 키워드 분배 수는 24,607개 중 499개 또는 503개로 기존 팩에서도 관찰된 차이가 남았습니다. 각 장비의 키워드가 완전히 같은지는 검증하지 못했습니다.
+
+1.1.0에서 같은 세이브를 처음 불러오는 데 24.553초와 25.054초가 걸렸습니다. 두 번 모두 화면에서 나침반을 확인하고 저널을 열고 닫았습니다. 인벤토리와 장착 상태, 퀘스트 단계·활성·완료 여부, 플레이어와 난이도, MCM과 SkyUI 스크립트 목록이 기준과 같았습니다. MCM 이름은 대소문자를 구분하지 않았습니다.
+
+이 시험은 DLL과 INI를 MO2 overwrite에 넣어 진행했습니다. 모드 관리자를 통한 ZIP 설치, 빈 캐시 첫 실행, 다른 프로필, 장시간 플레이와 새 저장 후 재로드는 1.1.0에서 확인하지 않았습니다.
+
+## 이전 버전 1.0.0 실측 결과와 한계
 
 한 PC의 한 모드 구성(Skyrim 1.6.1170, SKSE 2.2.8, MO2)에서 순정과 통합판을 A1, B1, B2, A2 순서로 두 번씩 번갈아 실행했습니다. 시간은 MO2 시작부터 메인 메뉴 입력 준비까지입니다.
 

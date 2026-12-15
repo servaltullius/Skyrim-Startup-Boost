@@ -1,10 +1,18 @@
 # Skyrim 시작 시간 개선 실험
 
-## 현재 개발판 — ActiveStartupSuite 1.0.0
+## 현재 개발판 — ActiveStartupSuite 1.1.0
+
+Skyrim Steam 1.6.1170과 SKSE 2.2.8용 단일 DLL에 12개 모듈을 통합했다. 검증한 원본 KID와 CNO에서 키워드 분배와 초기 대기를 줄인다. 외부 모드 DLL과 MO2의 USVFS는 교체하지 않는다.
+
+같은 프로필의 MO2 시작부터 메뉴 입력 준비까지 기존 팩 평균 166.643초, 1.0.0 평균 124.583초, 1.1.0 평균 **94.856초**였다. 조건마다 2회다. 1.1.0은 뒤에 측정했고 시작 직전 CPU 부하가 낮았다. 캐시를 재사용했으며 첫 로드 13초 지연은 재현되지 않았다. 90초까지 4.856초가 남았다.
+
+로컬 시험판 `ActiveStartupSuite-AE1170-v1.1.0-22B193D03B.zip`은 빌드 루트의 `SkyrimStartup/dist`에 있다. [설치 안내](startup/suite/docs/README.md) · [검증 기록](verification/suitePhase2/RESULTS.md) · [패키지 명세](verification/suitePhase2/package.json)
+
+## 이전 개발판 — ActiveStartupSuite 1.0.0
 
 Skyrim 1.6.1170용 단일 SKSE DLL에 자체 모듈 10종을 통합했다. [설치 안내](startup/suite/docs/README.md) · [검증 기록](verification/suitePhase1/RESULTS.md) · [패키저](startup/suite/package_suite.py) · [빌드](startup/trace/build-msvc.ps1)
 
-기존 MO2 환경에서 캐시를 재사용한 고부하 ABBA 4회는 평균 231.333초 → 192.297초였다. 117.031초는 별도의 분리 DLL 10종 기록이다. 첫 세이브 로드는 한 쌍에서 13.024초 더 걸려 재검증이 필요하다. 공개 라이선스와 소스 제공 방식은 미정이다.
+기존 MO2 환경에서 캐시를 재사용한 고부하 ABBA 4회는 평균 231.333초 → 192.297초였다. 117.031초는 별도의 분리 DLL 10종 기록이다. 첫 세이브 로드는 당시 한 쌍에서 13.024초 더 걸렸다. 공개 라이선스와 소스 제공 방식은 미정이다.
 
 ## 개인용 연구 기록
 
