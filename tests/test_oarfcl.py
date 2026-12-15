@@ -95,17 +95,19 @@ class Trial(unittest.TestCase):
                      for i,n in enumerate([c.FCL+'.dll',c.OAR+'.dll']+list(range(280)))]
         logs = {'ActiveStartupSuite':suite(1,1),
                 'LoadAccel':'] first call +1', 'Modex':'Cached 9809 cells from 1926 mods. Raw records 134529',
-                c.KID:'', c.OAR:'', c.FCL:''}
+                c.KID:'', c.OAR:'  Adding mods: 1ms\n  Total: 2ms\n' +
+                '  Updating animations in submods: 1ms\n  Total: 3ms\n'*17, c.FCL:''}
         from collections import Counter
         with patch.multiple(c, load=lambda p:records[p.name], log=lambda p,n:logs[n],
                             archive=lambda p,t,n:(b'',dict.fromkeys(n,'hash')),
                             timing=lambda p:(None,listeners), intervals=lambda *args:listeners,
-                            distribution=lambda t:Counter(test=5786), components=lambda t:{},
+                            distribution=lambda t:Counter(test=5786),
                             outcome=lambda t:dict(fast=0,coverage=coverage),
-                            groups=lambda t:dict(flags=Counter(test=1434))), \
+                            groups=lambda t:dict(flags=Counter(test=1434),projects=Counter(test=17))), \
              patch.object(Path,'read_bytes',lambda p:b'base' if 'Ref1' in str(p) else data):
             result = c.summarize(Path('trial/B1'))
             self.assertEqual(len(result['logs']),7)
+            self.assertEqual(len(result['submod_ms']),17)
             self.assertEqual(result['evidence']['flags']['count'],1434)
             self.assertEqual((result['fcl_s'],result['oar_s']),(.001,.002))
             providers['fastercelllookup.dll']='changed'

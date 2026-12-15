@@ -1,0 +1,6931 @@
+{
+  "version": "1.2.1.5",
+  "runs": {
+    "A1": {
+      "references": [
+        2
+      ],
+      "high_heel": 503,
+      "dll": "457A8541F8E32636519C67D0EF9157959182EF31B2EC7B4BE1EDEB81DE30DAB5",
+      "ini": "36311CB77C7707D7829CC538798CF8FAD4C1BB8C0CF814CDA57A843DAD1451CA",
+      "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-16T03:42:15.0062004+09:00",
+      "end": "2026-12-16T03:45:12.7679575+09:00",
+      "cpu": 28,
+      "mo_game_s": 15.979,
+      "menu_s": 83.123,
+      "load_s": 24.575,
+      "world": {
+        "load_s": 24.575,
+        "settle_s": 35,
+        "world_diff": [],
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 1976,
+        "save_lines": 2,
+        "player_fields": [],
+        "changed_values": [],
+        "actor_delta": {},
+        "combat": null,
+        "actor_in_combat": false,
+        "initial_values": {
+          "health": {
+            "current": 280.0
+          },
+          "magicka": {
+            "current": 100.0
+          }
+        },
+        "save": "TN_autotest_base",
+        "fingerprints": {
+          "inventory": {
+            "count": 248,
+            "sha256": "66303262981ece04be382e2b966c533ce9b9f01a2e30efcf9a0ea2e5108a649b"
+          },
+          "quests": {
+            "count": 127,
+            "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+          },
+          "mcm": {
+            "count": 109,
+            "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+          },
+          "skyui": {
+            "count": 12,
+            "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+          },
+          "player": {
+            "count": 1,
+            "sha256": "d5d5927c4eea991ffe511835747ef5d57fee9a5c881accb88178bc32ad063aba"
+          },
+          "difficulty": {
+            "count": 1,
+            "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+          }
+        }
+      },
+      "lookup_s": 0.605218,
+      "distribution_s": 0.93114,
+      "kid_s": 2.140632,
+      "combined_s": 5.324473,
+      "fcl_s": 0.338934,
+      "oar_s": 2.844907,
+      "first_s": 1.364,
+      "second_s": 0.116,
+      "third_s": 0.151,
+      "adding_s": 1.104,
+      "updates_s": 0.022,
+      "live": {
+        "mode": "control",
+        "trampoline": 120,
+        "cache_hits": 118,
+        "projects": [
+          {
+            "names": 28513,
+            "lists": 1054,
+            "rows": 21496,
+            "paths": 14332783744535818530,
+            "order": 12389904017160903088
+          },
+          {
+            "names": 29016,
+            "lists": 1049,
+            "rows": 22064,
+            "paths": 10263802500685340486,
+            "order": 14310275161958471526
+          }
+        ],
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "sequence": 12781260424849477657,
+            "requests": 16403836259939940944,
+            "members": 2580536021350220905,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "sequence": 17265443648315717068,
+            "requests": 15887553846659630558,
+            "members": 2141185259902905764,
+            "verified": 23436
+          }
+        ],
+        "orders": [
+          {
+            "lists": 1054,
+            "updates": 29512,
+            "stationary": 26350,
+            "checked": 51,
+            "different": 0
+          },
+          {
+            "lists": 2103,
+            "updates": 59933,
+            "stationary": 53624,
+            "checked": 104,
+            "different": 0
+          }
+        ],
+        "batch": [
+          {
+            "projects": 1,
+            "submods": 3150,
+            "visits": 3150,
+            "skipped": 3122,
+            "bypassed": 3290588,
+            "proven": 26350,
+            "different": 0
+          },
+          {
+            "projects": 2,
+            "submods": 3324,
+            "visits": 6462,
+            "skipped": 6405,
+            "bypassed": 6734395,
+            "proven": 53624,
+            "different": 0
+          }
+        ],
+        "registration": {
+          "gets": 205,
+          "get_ns": 628466000,
+          "adds": 205,
+          "add_ns": 458585400,
+          "waits": 205,
+          "wait_ns": 628380100,
+          "disable": 0
+        },
+        "completion": {
+          "skipped": 1,
+          "polls": 1,
+          "joined": 1,
+          "disable": 0
+        },
+        "index": {
+          "items": 91436,
+          "candidates": 28404998,
+          "total": 271716103,
+          "accepted": 853173,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": {
+          "queries": 48141,
+          "total": 366139223,
+          "candidates": 14398133,
+          "checks": 878,
+          "different": 0,
+          "roots": 25764,
+          "visits": 1347238,
+          "hits": 880458,
+          "verified": 13883,
+          "lookup_us": 74306,
+          "reference_us": 16971,
+          "deps_us": 7359
+        },
+        "extra": {
+          "paths": 367,
+          "used": 367,
+          "path_checks": 131,
+          "path_us": 93,
+          "path_ref_us": 207409,
+          "words": 3719,
+          "indexed": 3718,
+          "observed": 184,
+          "probes": 5982,
+          "word_us": 1182,
+          "word_ref_us": 10939
+        },
+        "fcl_s": 0.338934,
+        "fcl_bounds_ms": [
+          337.8131,
+          339.9942
+        ],
+        "oar_s": 2.844907,
+        "oar_bounds_ms": [
+          2843.8476,
+          2845.9179
+        ],
+        "kid_s": 2.140632,
+        "kid_bounds_ms": [
+          2139.5648,
+          2141.5882
+        ],
+        "lookup_s": 0.605218,
+        "distribution_s": 0.93114,
+        "combined_s": 5.324473,
+        "logs": {
+          "ActiveStartupSuite": "BF66AA32C461FAFD594BE6703359A1FC310987B72B59A372804B5808F8E58A28",
+          "skse64": "EB5FE6D91FCC3B941C908021807276D700F4B814FD9DF01830AADC73F4085380",
+          "LoadAccel": "A3F7C5E75CF1A41CBEAD0B7A6CA1141BF7D57B730145E19FF89AB019BA6F98A3",
+          "Modex": "1414E2CF22C4D1DFBC537D7667369F0D1D8F3FAF110E94D0F95C4E72709A7731",
+          "po3_KeywordItemDistributor": "308054B8846E1287B22D3CEDFC5A8537A3D1F2DDFF75490D0CD0D1E3976A5AA3",
+          "OpenAnimationReplacer": "0ED9244CE088846A26F71CECCA834C8CDDD42756C3616FEBB799B6E4E8C5E373",
+          "FasterCellLookup": "03C25EBA97BE81756A3AB2D23466EB4C0D7D1DC0CD933F5B3BC68D30E83C003D"
+        },
+        "kid_matches": [
+          2
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "evidence": {
+          "projects": {
+            "count": 17,
+            "sha256": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33"
+          },
+          "duplicates": {
+            "count": 9,
+            "sha256": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          }
+        },
+        "window": {
+          "fast": 0,
+          "elapsed": 338,
+          "post": 339,
+          "coverage": {
+            "files": 1264,
+            "worlds": 126,
+            "threads": 15,
+            "counts": {
+              "generated": 0,
+              "cache-hits": 1889,
+              "OFST-intact": 89,
+              "plugin-OFST-replaced": 90,
+              "empty-worlds": 435,
+              "no-bounds": 7,
+              "identity-failed": 0,
+              "verify-mismatch": 9,
+              "scan-failed": 0
+            },
+            "warnings": 10,
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8"
+          }
+        },
+        "first_s": 1.364,
+        "second_s": 0.116,
+        "third_s": 0.151,
+        "adding_s": 1.104,
+        "updates_s": 0.022,
+        "submod_ms": [
+          8,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          36
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true,
+      "other_listeners_s": 17.438521,
+      "outside_dispatch_s": 60.360006,
+      "background_cores": {
+        "launch": 1.19,
+        "ready": 0.42,
+        "preflight": [
+          1.19
+        ]
+      },
+      "adding_detail_s": {
+        "get": 0.628466,
+        "nested_wait": 0.6283801,
+        "register": 0.4585854,
+        "remainder": 0.0169486
+      },
+      "pre_post_load_s": 23.692,
+      "game_to_input": 18.63775,
+      "input_to_data": 25.587,
+      "data_to_ready": 22.91925,
+      "input_to_sources": 6.726,
+      "sources_to_data": 18.861,
+      "same_sequence_as_verify2": [
+        false,
+        false
+      ],
+      "observation": {
+        "checkpoints": [
+          {
+            "second": 0,
+            "elapsed_s": 1.454,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 4691,
+            "cell": "0x00009712",
+            "actors": 47,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 2190,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 2915,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 3510,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 4583,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4645,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4668,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF003175",
+                "distance": 5292,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5572,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 10,
+            "elapsed_s": 10.029,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5177,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 1902,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 2616,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 3976,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4413,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4696,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 4848,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5211,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF003175",
+                "distance": 5269,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 20,
+            "elapsed_s": 20.025,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5779,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 1767,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 2260,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4413,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 4578,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4696,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 5189,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF003175",
+                "distance": 5268,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5376,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 35,
+            "elapsed_s": 35.028,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 6667,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 1315,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 4304,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4646,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4728,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 5110,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF003175",
+                "distance": 5262,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5781,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 5782,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          }
+        ],
+        "transitions": [],
+        "attackers": {},
+        "combat_samples": 0,
+        "hostile_samples": 36,
+        "max_lag_s": 1.454,
+        "sha256": "2884a675735c28bd541a4a3dc82fc662eaad511e195d9b26a43c079cf27d749a"
+      }
+    },
+    "M1": {
+      "references": [
+        2
+      ],
+      "high_heel": 503,
+      "dll": "457A8541F8E32636519C67D0EF9157959182EF31B2EC7B4BE1EDEB81DE30DAB5",
+      "ini": "17D9DEECA17142743F6A08F32234D46DBEB2818AFFFA0822CC01F3F334785A5D",
+      "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-16T03:45:30.8278719+09:00",
+      "end": "2026-12-16T03:48:27.2485173+09:00",
+      "cpu": 27,
+      "mo_game_s": 15.475,
+      "menu_s": 79.967,
+      "load_s": 25.16,
+      "world": {
+        "load_s": 25.16,
+        "settle_s": 35,
+        "world_diff": [],
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 1964,
+        "save_lines": 2,
+        "player_fields": [],
+        "changed_values": [],
+        "actor_delta": {},
+        "combat": null,
+        "actor_in_combat": true,
+        "initial_values": {
+          "health": {
+            "current": 280.0
+          },
+          "magicka": {
+            "current": 100.0
+          }
+        },
+        "save": "TN_autotest_base",
+        "fingerprints": {
+          "inventory": {
+            "count": 248,
+            "sha256": "66303262981ece04be382e2b966c533ce9b9f01a2e30efcf9a0ea2e5108a649b"
+          },
+          "quests": {
+            "count": 127,
+            "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+          },
+          "mcm": {
+            "count": 109,
+            "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+          },
+          "skyui": {
+            "count": 12,
+            "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+          },
+          "player": {
+            "count": 1,
+            "sha256": "d5d5927c4eea991ffe511835747ef5d57fee9a5c881accb88178bc32ad063aba"
+          },
+          "difficulty": {
+            "count": 1,
+            "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+          }
+        }
+      },
+      "lookup_s": 0.604113,
+      "distribution_s": 0.967444,
+      "kid_s": 2.178621,
+      "combined_s": 5.233945,
+      "fcl_s": 0.344195,
+      "oar_s": 2.711129,
+      "first_s": 1.328,
+      "second_s": 0.116,
+      "third_s": 0.147,
+      "adding_s": 1.063,
+      "updates_s": 0.021,
+      "live": {
+        "mode": "fast",
+        "trampoline": 120,
+        "cache_hits": 118,
+        "projects": [
+          {
+            "names": 28513,
+            "lists": 1054,
+            "rows": 21496,
+            "paths": 9624771368527362544,
+            "order": 8738380370990977576
+          },
+          {
+            "names": 29016,
+            "lists": 1049,
+            "rows": 22064,
+            "paths": 16884798777353452462,
+            "order": 74417470591875348
+          }
+        ],
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "sequence": 10800089803624257467,
+            "requests": 16403836259939940944,
+            "members": 2580536021350220905,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "sequence": 7177455380705695436,
+            "requests": 15887553846659630558,
+            "members": 2141185259902905764,
+            "verified": 23436
+          }
+        ],
+        "orders": [
+          {
+            "lists": 1054,
+            "updates": 29512,
+            "stationary": 26350,
+            "checked": 51,
+            "different": 0
+          },
+          {
+            "lists": 2103,
+            "updates": 59933,
+            "stationary": 53624,
+            "checked": 104,
+            "different": 0
+          }
+        ],
+        "batch": [
+          {
+            "projects": 1,
+            "submods": 3150,
+            "visits": 3150,
+            "skipped": 3122,
+            "bypassed": 3290588,
+            "proven": 26350,
+            "different": 0
+          },
+          {
+            "projects": 2,
+            "submods": 3324,
+            "visits": 6462,
+            "skipped": 6405,
+            "bypassed": 6734395,
+            "proven": 53624,
+            "different": 0
+          }
+        ],
+        "registration": {
+          "gets": 205,
+          "get_ns": 646514500,
+          "adds": 205,
+          "add_ns": 405674600,
+          "waits": 205,
+          "wait_ns": 646455600,
+          "disable": 0
+        },
+        "completion": {
+          "skipped": 1,
+          "polls": 1,
+          "joined": 1,
+          "disable": 0
+        },
+        "index": {
+          "items": 91436,
+          "candidates": 28404996,
+          "total": 271716103,
+          "accepted": 853173,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": {
+          "queries": 48141,
+          "total": 366139223,
+          "candidates": 14398133,
+          "checks": 878,
+          "different": 0,
+          "roots": 25764,
+          "visits": 1349503,
+          "hits": 880315,
+          "verified": 13880,
+          "lookup_us": 74602,
+          "reference_us": 17590,
+          "deps_us": 7403
+        },
+        "extra": {
+          "paths": 367,
+          "used": 367,
+          "path_checks": 131,
+          "path_us": 97,
+          "path_ref_us": 209460,
+          "words": 3719,
+          "indexed": 3718,
+          "observed": 184,
+          "probes": 5982,
+          "word_us": 1103,
+          "word_ref_us": 10090
+        },
+        "master": {
+          "calls": 4027,
+          "skipped": 4027,
+          "other": 0,
+          "disable": 0
+        },
+        "fcl_s": 0.344195,
+        "fcl_bounds_ms": [
+          343.1248,
+          345.2622
+        ],
+        "oar_s": 2.711129,
+        "oar_bounds_ms": [
+          2710.0723,
+          2712.1837
+        ],
+        "kid_s": 2.178621,
+        "kid_bounds_ms": [
+          2177.5375,
+          2179.6984
+        ],
+        "lookup_s": 0.604113,
+        "distribution_s": 0.967444,
+        "combined_s": 5.233945,
+        "logs": {
+          "ActiveStartupSuite": "451ACACDE2567D2AE9A8B67AB781B4F382BF83DABF5DDCD45DD56F15C7F9CFBD",
+          "skse64": "3E8D13BC9F2A5CE99F295E6CF63B89A35DC5CE95005B8EDC8D725C81D3AD87A0",
+          "LoadAccel": "AC952DB6A92A15A58A9E5D62B8AD7AB3DC55BADB482F1A9C6BBFAD1A1866F6F1",
+          "Modex": "E8E1B34B9542F85502EFB58B10972F5249BD6382B7A3058C84555930BBE6A980",
+          "po3_KeywordItemDistributor": "0F9C4093F2FD841371D00604B4A31A66B3FBBB556BE1A6F468DE082FD724F308",
+          "OpenAnimationReplacer": "94FEDAA7DDAD228455E2FEAFF60B7C5C273B4FB3B43B2DB18F98357C338D4D3E",
+          "FasterCellLookup": "44FE36E4E0C98665D513C259033393292ACE989E63DCC7DF552BBD567D396027"
+        },
+        "kid_matches": [
+          2
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "evidence": {
+          "projects": {
+            "count": 17,
+            "sha256": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33"
+          },
+          "duplicates": {
+            "count": 9,
+            "sha256": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          }
+        },
+        "window": {
+          "fast": 0,
+          "elapsed": 344,
+          "post": 344,
+          "coverage": {
+            "files": 1264,
+            "worlds": 126,
+            "threads": 15,
+            "counts": {
+              "generated": 0,
+              "cache-hits": 1889,
+              "OFST-intact": 89,
+              "plugin-OFST-replaced": 90,
+              "empty-worlds": 435,
+              "no-bounds": 7,
+              "identity-failed": 0,
+              "verify-mismatch": 9,
+              "scan-failed": 0
+            },
+            "warnings": 10,
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8"
+          }
+        },
+        "first_s": 1.328,
+        "second_s": 0.116,
+        "third_s": 0.147,
+        "adding_s": 1.063,
+        "updates_s": 0.021,
+        "submod_ms": [
+          8,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          33
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true,
+      "other_listeners_s": 17.424901,
+      "outside_dispatch_s": 57.308154,
+      "background_cores": {
+        "launch": 1.46,
+        "ready": 0.95,
+        "preflight": [
+          1.46
+        ]
+      },
+      "adding_detail_s": {
+        "get": 0.6465145,
+        "nested_wait": 0.6464556,
+        "register": 0.4056746,
+        "remainder": 0.0108109
+      },
+      "pre_post_load_s": 24.243,
+      "game_to_input": 18.195926,
+      "input_to_data": 23.733,
+      "data_to_ready": 22.563074,
+      "input_to_sources": 5.381,
+      "sources_to_data": 18.352,
+      "same_sequence_as_verify2": [
+        false,
+        false
+      ],
+      "observation": {
+        "checkpoints": [
+          {
+            "second": 0,
+            "elapsed_s": 2.083,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 4605,
+            "cell": "0x00009712",
+            "actors": 47,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 2191,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 3001,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 3548,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 4596,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4642,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4702,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001547",
+                "distance": 5292,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5571,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 10,
+            "elapsed_s": 10.032,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5063,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 1900,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 3258,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 4001,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4454,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4747,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 4861,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001547",
+                "distance": 5150,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5362,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 20,
+            "elapsed_s": 20.033,
+            "combat": true,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5670,
+            "cell": "0x00009712",
+            "actors": 49,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 1767,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 3678,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4454,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 4595,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4608,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001547",
+                "distance": 5150,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 5194,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5362,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFF000918",
+                "base": "0xFF001516",
+                "distance": 7071,
+                "loaded": true,
+                "attack": 0,
+                "target": "0x00000014"
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 35,
+            "elapsed_s": 35.024,
+            "combat": true,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 6569,
+            "cell": "0x00009712",
+            "actors": 49,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 1097,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFF000918",
+                "base": "0xFF001516",
+                "distance": 2487,
+                "loaded": true,
+                "attack": 0,
+                "target": "0x00000014"
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 3517,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4784,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4815,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001547",
+                "distance": 5257,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 5445,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5466,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 5744,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              }
+            ],
+            "target": null
+          }
+        ],
+        "transitions": [
+          {
+            "second": 16,
+            "elapsed_s": 16.024,
+            "combat": true,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5434,
+            "cell": "0x00009712",
+            "actors": 49,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 1944,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 3499,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 4359,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4454,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4608,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 5051,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001547",
+                "distance": 5150,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5362,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFF000918",
+                "base": "0xFF001516",
+                "distance": 5482,
+                "loaded": true,
+                "attack": 0,
+                "target": "0x00000014"
+              }
+            ],
+            "target": null
+          }
+        ],
+        "attackers": {
+          "0xFF000918": {
+            "first_seen": 14.051,
+            "first_targeting": 16.024,
+            "first_distance": 8036,
+            "race": null,
+            "race_editor": null
+          }
+        },
+        "combat_samples": 20,
+        "hostile_samples": 36,
+        "max_lag_s": 2.083,
+        "sha256": "997b021fcff11966b00f6ab618bab971aa12f96c4a0eda781b243fde100dc086"
+      }
+    },
+    "G1": {
+      "references": [
+        1
+      ],
+      "high_heel": 499,
+      "dll": "457A8541F8E32636519C67D0EF9157959182EF31B2EC7B4BE1EDEB81DE30DAB5",
+      "ini": "8F7BB8B506C030580E7CC67B82AFC076FDFEBD3FEF5A93EE7B7F8336C198C449",
+      "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-16T03:48:43.9713982+09:00",
+      "end": "2026-12-16T03:51:41.2993897+09:00",
+      "cpu": 28,
+      "mo_game_s": 15.194,
+      "menu_s": 80.369,
+      "load_s": 25.9,
+      "world": {
+        "load_s": 25.9,
+        "settle_s": 35,
+        "world_diff": [],
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 1917,
+        "save_lines": 2,
+        "player_fields": [],
+        "changed_values": [],
+        "actor_delta": {},
+        "combat": null,
+        "actor_in_combat": false,
+        "initial_values": {
+          "health": {
+            "current": 280.0
+          },
+          "magicka": {
+            "current": 100.0
+          }
+        },
+        "save": "TN_autotest_base",
+        "fingerprints": {
+          "inventory": {
+            "count": 248,
+            "sha256": "66303262981ece04be382e2b966c533ce9b9f01a2e30efcf9a0ea2e5108a649b"
+          },
+          "quests": {
+            "count": 127,
+            "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+          },
+          "mcm": {
+            "count": 109,
+            "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+          },
+          "skyui": {
+            "count": 12,
+            "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+          },
+          "player": {
+            "count": 1,
+            "sha256": "d5d5927c4eea991ffe511835747ef5d57fee9a5c881accb88178bc32ad063aba"
+          },
+          "difficulty": {
+            "count": 1,
+            "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+          }
+        }
+      },
+      "lookup_s": 0.681008,
+      "distribution_s": 0.960842,
+      "kid_s": 2.266019,
+      "combined_s": 5.166751,
+      "fcl_s": 0.334513,
+      "oar_s": 2.566219,
+      "first_s": 1.222,
+      "second_s": 0.112,
+      "third_s": 0.146,
+      "adding_s": 0.983,
+      "updates_s": 0.02,
+      "live": {
+        "mode": "fast",
+        "trampoline": 120,
+        "cache_hits": 118,
+        "projects": [
+          {
+            "names": 28513,
+            "lists": 1054,
+            "rows": 21496,
+            "paths": 10162825106153304213,
+            "order": 11123097299403491780
+          },
+          {
+            "names": 29016,
+            "lists": 1049,
+            "rows": 22064,
+            "paths": 6611853470907806305,
+            "order": 8660242713063080232
+          }
+        ],
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "sequence": 5127732206321757269,
+            "requests": 16403836259939940944,
+            "members": 2580536021350220905,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "sequence": 16521152628147379310,
+            "requests": 15887553846659630558,
+            "members": 2141185259902905764,
+            "verified": 23436
+          }
+        ],
+        "orders": [
+          {
+            "lists": 1054,
+            "updates": 29512,
+            "stationary": 26350,
+            "checked": 51,
+            "different": 0
+          },
+          {
+            "lists": 2103,
+            "updates": 59933,
+            "stationary": 53624,
+            "checked": 104,
+            "different": 0
+          }
+        ],
+        "batch": [
+          {
+            "projects": 1,
+            "submods": 3150,
+            "visits": 3150,
+            "skipped": 3122,
+            "bypassed": 3290588,
+            "proven": 26350,
+            "different": 0
+          },
+          {
+            "projects": 2,
+            "submods": 3324,
+            "visits": 6462,
+            "skipped": 6405,
+            "bypassed": 6734395,
+            "proven": 53624,
+            "different": 0
+          }
+        ],
+        "registration": {
+          "gets": 205,
+          "get_ns": 324793100,
+          "adds": 205,
+          "add_ns": 630722300,
+          "waits": 205,
+          "wait_ns": 324729500,
+          "disable": 0
+        },
+        "completion": {
+          "skipped": 1,
+          "polls": 1,
+          "joined": 1,
+          "disable": 0
+        },
+        "index": {
+          "items": 91436,
+          "candidates": 28404994,
+          "total": 271716103,
+          "accepted": 853169,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": {
+          "queries": 48141,
+          "total": 366139223,
+          "candidates": 14398133,
+          "checks": 878,
+          "different": 0,
+          "roots": 25764,
+          "visits": 1317366,
+          "hits": 842179,
+          "verified": 13285,
+          "lookup_us": 88516,
+          "reference_us": 22099,
+          "deps_us": 7748
+        },
+        "extra": {
+          "paths": 367,
+          "used": 367,
+          "path_checks": 131,
+          "path_us": 148,
+          "path_ref_us": 227541,
+          "words": 3719,
+          "indexed": 3718,
+          "observed": 184,
+          "probes": 5982,
+          "word_us": 1169,
+          "word_ref_us": 10697
+        },
+        "locations": {
+          "loops": 88051,
+          "empty": 0,
+          "single": 127,
+          "multi": 87924,
+          "peak": 2,
+          "visits": 175975,
+          "native": 88053,
+          "misses": 87922,
+          "directories": 4,
+          "nodes": 0,
+          "objects": 0,
+          "prefixes": 0,
+          "pairs": 87924,
+          "same_node": 0,
+          "adjacent": 87924,
+          "same_object": 0,
+          "same_pointer": 87924,
+          "same_text": 87924,
+          "eligible": 87922,
+          "checked": 0,
+          "skipped": 87922,
+          "different": 0,
+          "invalid": 0,
+          "disable": 0,
+          "restored": 1
+        },
+        "fcl_s": 0.334513,
+        "fcl_bounds_ms": [
+          333.5806,
+          334.5223
+        ],
+        "oar_s": 2.566219,
+        "oar_bounds_ms": [
+          2565.1958,
+          2567.2456
+        ],
+        "kid_s": 2.266019,
+        "kid_bounds_ms": [
+          2264.8672,
+          2267.0422
+        ],
+        "lookup_s": 0.681008,
+        "distribution_s": 0.960842,
+        "combined_s": 5.166751,
+        "logs": {
+          "ActiveStartupSuite": "1AFBF8FC268DD6B97CDB6D0CACE63F86E240446F600E4A7672304C3DB704A223",
+          "skse64": "96CEC4FBD138F17A3FBDBC88EC84E17568BF9A34358DD1D92D5C39BC770518EA",
+          "LoadAccel": "E6299726CC3FB45A0B1A578F64A29442D7F08D84D6385A35D3EF6D06D4EBFA52",
+          "Modex": "C9376AE3C7D3552A93451193368D808AFE06CCCD9DB86B454476BC614E671EB2",
+          "po3_KeywordItemDistributor": "077D354C52FA4FFA3CEF4627F764900241A5431612059A1371B4C2887B35C8CC",
+          "OpenAnimationReplacer": "337E2E7BEC86081B08ECF93990F4522F112A2CE73C0EB7296750ACC634B1E383",
+          "FasterCellLookup": "FD38EDC6EB95C1391B80D76C73D0986B2B03244394B7731B26382F8A19E9B762"
+        },
+        "kid_matches": [
+          1
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "evidence": {
+          "projects": {
+            "count": 17,
+            "sha256": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33"
+          },
+          "duplicates": {
+            "count": 9,
+            "sha256": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          }
+        },
+        "window": {
+          "fast": 0,
+          "elapsed": 333,
+          "post": 333,
+          "coverage": {
+            "files": 1264,
+            "worlds": 126,
+            "threads": 15,
+            "counts": {
+              "generated": 0,
+              "cache-hits": 1889,
+              "OFST-intact": 89,
+              "plugin-OFST-replaced": 90,
+              "empty-worlds": 435,
+              "no-bounds": 7,
+              "identity-failed": 0,
+              "verify-mismatch": 9,
+              "scan-failed": 0
+            },
+            "warnings": 10,
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8"
+          }
+        },
+        "first_s": 1.222,
+        "second_s": 0.112,
+        "third_s": 0.146,
+        "adding_s": 0.983,
+        "updates_s": 0.02,
+        "submod_ms": [
+          8,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          40
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true,
+      "other_listeners_s": 16.772734,
+      "outside_dispatch_s": 58.429515,
+      "background_cores": {
+        "launch": 0.44,
+        "ready": 0.73,
+        "preflight": [
+          0.44
+        ]
+      },
+      "adding_detail_s": {
+        "get": 0.3247931,
+        "nested_wait": 0.3247295,
+        "register": 0.6307223,
+        "remainder": 0.0274846
+      },
+      "pre_post_load_s": 24.996,
+      "game_to_input": 18.11513,
+      "input_to_data": 25.099,
+      "data_to_ready": 21.96087,
+      "input_to_sources": 6.567,
+      "sources_to_data": 18.532,
+      "same_sequence_as_verify2": [
+        false,
+        false
+      ],
+      "observation": {
+        "checkpoints": [
+          {
+            "second": 0,
+            "elapsed_s": 1.603,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 4657,
+            "cell": "0x00009712",
+            "actors": 47,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 2169,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 2942,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 3524,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 4593,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4645,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4661,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF00151F",
+                "distance": 5293,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5559,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 10,
+            "elapsed_s": 10.019,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5123,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 1941,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 2354,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 3994,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4431,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4698,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 4871,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF00151F",
+                "distance": 5079,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5559,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 20,
+            "elapsed_s": 20.044,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5699,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 1835,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 1839,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4433,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 4590,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4720,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF00151F",
+                "distance": 5076,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 5203,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5559,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 35,
+            "elapsed_s": 35.031,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 6574,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 1294,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 3029,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4784,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF00151F",
+                "distance": 5262,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 5403,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5425,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 5440,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 5794,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          }
+        ],
+        "transitions": [],
+        "attackers": {},
+        "combat_samples": 0,
+        "hostile_samples": 36,
+        "max_lag_s": 1.603,
+        "sha256": "6b85ad606eb9473a3a809a72df167c82b83d9086c2cb25665495844540c04854"
+      }
+    },
+    "B1": {
+      "references": [
+        1
+      ],
+      "high_heel": 499,
+      "dll": "457A8541F8E32636519C67D0EF9157959182EF31B2EC7B4BE1EDEB81DE30DAB5",
+      "ini": "F69E6032AA2F8B254F68BE9859124F4B99EBB4B4A2BC811294C17BDEB744DA62",
+      "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-16T03:52:00.0217860+09:00",
+      "end": "2026-12-16T03:55:00.1349108+09:00",
+      "cpu": 33,
+      "mo_game_s": 16.372,
+      "menu_s": 84.103,
+      "load_s": 24.593,
+      "world": {
+        "load_s": 24.593,
+        "settle_s": 35,
+        "world_diff": [],
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 1964,
+        "save_lines": 2,
+        "player_fields": [],
+        "changed_values": [],
+        "actor_delta": {},
+        "combat": null,
+        "actor_in_combat": true,
+        "initial_values": {
+          "health": {
+            "current": 280.0
+          },
+          "magicka": {
+            "current": 100.0
+          }
+        },
+        "save": "TN_autotest_base",
+        "fingerprints": {
+          "inventory": {
+            "count": 248,
+            "sha256": "66303262981ece04be382e2b966c533ce9b9f01a2e30efcf9a0ea2e5108a649b"
+          },
+          "quests": {
+            "count": 127,
+            "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+          },
+          "mcm": {
+            "count": 109,
+            "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+          },
+          "skyui": {
+            "count": 12,
+            "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+          },
+          "player": {
+            "count": 1,
+            "sha256": "d5d5927c4eea991ffe511835747ef5d57fee9a5c881accb88178bc32ad063aba"
+          },
+          "difficulty": {
+            "count": 1,
+            "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+          }
+        }
+      },
+      "lookup_s": 0.624276,
+      "distribution_s": 0.976053,
+      "kid_s": 2.234335,
+      "combined_s": 5.315562,
+      "fcl_s": 0.346102,
+      "oar_s": 2.735125,
+      "first_s": 1.303,
+      "second_s": 0.115,
+      "third_s": 0.157,
+      "adding_s": 1.03,
+      "updates_s": 0.021,
+      "live": {
+        "mode": "fast",
+        "trampoline": 120,
+        "cache_hits": 118,
+        "projects": [
+          {
+            "names": 28513,
+            "lists": 1054,
+            "rows": 21496,
+            "paths": 16278386665479611733,
+            "order": 6154545979891560066
+          },
+          {
+            "names": 29016,
+            "lists": 1049,
+            "rows": 22064,
+            "paths": 11542399688480655015,
+            "order": 16207498689759488116
+          }
+        ],
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "sequence": 13130958182064852249,
+            "requests": 16403836259939940944,
+            "members": 2580536021350220905,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "sequence": 3265757740086487292,
+            "requests": 15887553846659630558,
+            "members": 2141185259902905764,
+            "verified": 23436
+          }
+        ],
+        "orders": [
+          {
+            "lists": 1054,
+            "updates": 29512,
+            "stationary": 26350,
+            "checked": 51,
+            "different": 0
+          },
+          {
+            "lists": 2103,
+            "updates": 59933,
+            "stationary": 53624,
+            "checked": 104,
+            "different": 0
+          }
+        ],
+        "batch": [
+          {
+            "projects": 1,
+            "submods": 3150,
+            "visits": 3150,
+            "skipped": 3122,
+            "bypassed": 3290588,
+            "proven": 26350,
+            "different": 0
+          },
+          {
+            "projects": 2,
+            "submods": 3324,
+            "visits": 6462,
+            "skipped": 6405,
+            "bypassed": 6734395,
+            "proven": 53624,
+            "different": 0
+          }
+        ],
+        "registration": {
+          "gets": 205,
+          "get_ns": 415590900,
+          "adds": 205,
+          "add_ns": 594067300,
+          "waits": 205,
+          "wait_ns": 415528800,
+          "disable": 0
+        },
+        "completion": {
+          "skipped": 1,
+          "polls": 1,
+          "joined": 1,
+          "disable": 0
+        },
+        "index": {
+          "items": 91436,
+          "candidates": 28404994,
+          "total": 271716103,
+          "accepted": 853169,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": {
+          "queries": 48141,
+          "total": 366139223,
+          "candidates": 14398133,
+          "checks": 878,
+          "different": 0,
+          "roots": 25764,
+          "visits": 1289961,
+          "hits": 825519,
+          "verified": 13024,
+          "lookup_us": 75332,
+          "reference_us": 17152,
+          "deps_us": 7362
+        },
+        "extra": {
+          "paths": 367,
+          "used": 367,
+          "path_checks": 131,
+          "path_us": 108,
+          "path_ref_us": 213331,
+          "words": 3719,
+          "indexed": 3718,
+          "observed": 184,
+          "probes": 5982,
+          "word_us": 1179,
+          "word_ref_us": 10636
+        },
+        "master": {
+          "calls": 4027,
+          "skipped": 4027,
+          "other": 0,
+          "disable": 0
+        },
+        "locations": {
+          "loops": 88051,
+          "empty": 0,
+          "single": 127,
+          "multi": 87924,
+          "peak": 2,
+          "visits": 175975,
+          "native": 88053,
+          "misses": 87922,
+          "directories": 4,
+          "nodes": 0,
+          "objects": 0,
+          "prefixes": 0,
+          "pairs": 87924,
+          "same_node": 0,
+          "adjacent": 87924,
+          "same_object": 0,
+          "same_pointer": 87924,
+          "same_text": 87924,
+          "eligible": 87922,
+          "checked": 0,
+          "skipped": 87922,
+          "different": 0,
+          "invalid": 0,
+          "disable": 0,
+          "restored": 1
+        },
+        "fcl_s": 0.346102,
+        "fcl_bounds_ms": [
+          345.0659,
+          347.2706
+        ],
+        "oar_s": 2.735125,
+        "oar_bounds_ms": [
+          2735.0649,
+          2736.2271
+        ],
+        "kid_s": 2.234335,
+        "kid_bounds_ms": [
+          2233.2887,
+          2235.3769
+        ],
+        "lookup_s": 0.624276,
+        "distribution_s": 0.976053,
+        "combined_s": 5.315562,
+        "logs": {
+          "ActiveStartupSuite": "CDA1DA873C503A66A0E27A478E929D88DB190502E33F1F6CC42FF8EA3A23D1A0",
+          "skse64": "0850490ED12FB764AF2B7CEB6EDB1E468643AB36B63EE168F257FC63FF952C4F",
+          "LoadAccel": "86C4EA10BEE3D2D2198C08E84472D82B8C62802F419F13475D95381A17D6E708",
+          "Modex": "A0E9FC1A72008CD3B5264D7C65A79CAA92DA13C9CEAE7CB3E5F58486FFA9281E",
+          "po3_KeywordItemDistributor": "E960DC27A42CA7AA1F71AAA56245B5047486244940ED7AD79919CD530396B67D",
+          "OpenAnimationReplacer": "B5F950FBBC976EC22846F51A4FBE138C16693D67D0078F4CFB5E21A86097C8F4",
+          "FasterCellLookup": "98B97B51240DA6A22E0B9663582BE59B04F1C57CE5D3A64062D78F63CCAD8FF3"
+        },
+        "kid_matches": [
+          1
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "evidence": {
+          "projects": {
+            "count": 17,
+            "sha256": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33"
+          },
+          "duplicates": {
+            "count": 9,
+            "sha256": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          }
+        },
+        "window": {
+          "fast": 0,
+          "elapsed": 345,
+          "post": 346,
+          "coverage": {
+            "files": 1264,
+            "worlds": 126,
+            "threads": 15,
+            "counts": {
+              "generated": 0,
+              "cache-hits": 1889,
+              "OFST-intact": 89,
+              "plugin-OFST-replaced": 90,
+              "empty-worlds": 435,
+              "no-bounds": 7,
+              "identity-failed": 0,
+              "verify-mismatch": 9,
+              "scan-failed": 0
+            },
+            "warnings": 10,
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8"
+          }
+        },
+        "first_s": 1.303,
+        "second_s": 0.115,
+        "third_s": 0.157,
+        "adding_s": 1.03,
+        "updates_s": 0.021,
+        "submod_ms": [
+          8,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          34
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true,
+      "other_listeners_s": 17.539484,
+      "outside_dispatch_s": 61.247954,
+      "background_cores": {
+        "launch": 0.48,
+        "ready": 0.5,
+        "preflight": [
+          0.48
+        ]
+      },
+      "adding_detail_s": {
+        "get": 0.4155909,
+        "nested_wait": 0.4155288,
+        "register": 0.5940673,
+        "remainder": 0.0203418
+      },
+      "pre_post_load_s": 23.684,
+      "game_to_input": 19.362427,
+      "input_to_data": 25.375,
+      "data_to_ready": 22.993573,
+      "input_to_sources": 5.696,
+      "sources_to_data": 19.679,
+      "same_sequence_as_verify2": [
+        false,
+        false
+      ],
+      "observation": {
+        "checkpoints": [
+          {
+            "second": 0,
+            "elapsed_s": 1.514,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 4675,
+            "cell": "0x00009712",
+            "actors": 47,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 2188,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 2979,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 3512,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 4593,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4642,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4654,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001544",
+                "distance": 5294,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5575,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 10,
+            "elapsed_s": 10.055,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5153,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 2408,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 3166,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 3995,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4437,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4689,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 4879,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001544",
+                "distance": 5191,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5576,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 20,
+            "elapsed_s": 20.031,
+            "combat": true,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5764,
+            "cell": "0x00009712",
+            "actors": 49,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 3146,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 3658,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4437,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 4589,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4785,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001544",
+                "distance": 5191,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 5211,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5576,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFF000917",
+                "base": "0xFF001510",
+                "distance": 6890,
+                "loaded": true,
+                "attack": 0,
+                "target": "0x00000014",
+                "race": "0x00012E82",
+                "race_editor": "DW_DragonRace"
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 35,
+            "elapsed_s": 35.04,
+            "combat": true,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 6639,
+            "cell": "0x00009712",
+            "actors": 49,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 3356,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4589,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4669,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 4811,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 5110,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5233,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001544",
+                "distance": 5240,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 5805,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFF000917",
+                "base": "0xFF001510",
+                "distance": 7300,
+                "loaded": true,
+                "attack": 0,
+                "target": "0x00000014",
+                "race": "0x00012E82",
+                "race_editor": "DW_DragonRace"
+              }
+            ],
+            "target": null
+          }
+        ],
+        "transitions": [
+          {
+            "second": 20,
+            "elapsed_s": 20.031,
+            "combat": true,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5764,
+            "cell": "0x00009712",
+            "actors": 49,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 3146,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 3658,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4437,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 4589,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4785,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001544",
+                "distance": 5191,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 5211,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5576,
+                "loaded": true,
+                "attack": 0,
+                "target": null
+              },
+              {
+                "ref": "0xFF000917",
+                "base": "0xFF001510",
+                "distance": 6890,
+                "loaded": true,
+                "attack": 0,
+                "target": "0x00000014",
+                "race": "0x00012E82",
+                "race_editor": "DW_DragonRace"
+              }
+            ],
+            "target": null
+          }
+        ],
+        "attackers": {
+          "0xFF000917": {
+            "first_seen": 20.031,
+            "first_targeting": 20.031,
+            "first_distance": 6890,
+            "race": "0x00012E82",
+            "race_editor": "DW_DragonRace"
+          }
+        },
+        "combat_samples": 16,
+        "hostile_samples": 36,
+        "max_lag_s": 1.514,
+        "sha256": "bf5eac18574ad2dd3039cd7e3e215c5f0cbf1d5c53e4a11562631f5073bf71ad"
+      }
+    },
+    "B2": {
+      "references": [
+        1
+      ],
+      "high_heel": 499,
+      "dll": "457A8541F8E32636519C67D0EF9157959182EF31B2EC7B4BE1EDEB81DE30DAB5",
+      "ini": "F69E6032AA2F8B254F68BE9859124F4B99EBB4B4A2BC811294C17BDEB744DA62",
+      "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-16T03:55:19.5752641+09:00",
+      "end": "2026-12-16T03:58:22.1938152+09:00",
+      "cpu": 41,
+      "mo_game_s": 15.851,
+      "menu_s": 83.919,
+      "load_s": 25.99,
+      "world": {
+        "load_s": 25.99,
+        "settle_s": 35,
+        "world_diff": [],
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 1819,
+        "save_lines": 2,
+        "player_fields": [],
+        "changed_values": [],
+        "actor_delta": {},
+        "combat": null,
+        "actor_in_combat": false,
+        "initial_values": {
+          "health": {
+            "current": 280.0
+          },
+          "magicka": {
+            "current": 100.0
+          }
+        },
+        "save": "TN_autotest_base",
+        "fingerprints": {
+          "inventory": {
+            "count": 248,
+            "sha256": "66303262981ece04be382e2b966c533ce9b9f01a2e30efcf9a0ea2e5108a649b"
+          },
+          "quests": {
+            "count": 127,
+            "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+          },
+          "mcm": {
+            "count": 109,
+            "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+          },
+          "skyui": {
+            "count": 12,
+            "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+          },
+          "player": {
+            "count": 1,
+            "sha256": "d5d5927c4eea991ffe511835747ef5d57fee9a5c881accb88178bc32ad063aba"
+          },
+          "difficulty": {
+            "count": 1,
+            "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+          }
+        }
+      },
+      "lookup_s": 0.761167,
+      "distribution_s": 0.986623,
+      "kid_s": 2.421213,
+      "combined_s": 5.79759,
+      "fcl_s": 0.340189,
+      "oar_s": 3.036188,
+      "first_s": 1.513,
+      "second_s": 0.13,
+      "third_s": 0.164,
+      "adding_s": 1.208,
+      "updates_s": 0.024,
+      "live": {
+        "mode": "fast",
+        "trampoline": 120,
+        "cache_hits": 118,
+        "projects": [
+          {
+            "names": 28513,
+            "lists": 1054,
+            "rows": 21496,
+            "paths": 16649725887411518414,
+            "order": 6638770196318034646
+          },
+          {
+            "names": 29016,
+            "lists": 1049,
+            "rows": 22064,
+            "paths": 10786054606016079665,
+            "order": 10849698439627678870
+          }
+        ],
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "sequence": 5571722633484396093,
+            "requests": 16403836259939940944,
+            "members": 2580536021350220905,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "sequence": 13619988543112042418,
+            "requests": 15887553846659630558,
+            "members": 2141185259902905764,
+            "verified": 23436
+          }
+        ],
+        "orders": [
+          {
+            "lists": 1054,
+            "updates": 29512,
+            "stationary": 26350,
+            "checked": 51,
+            "different": 0
+          },
+          {
+            "lists": 2103,
+            "updates": 59933,
+            "stationary": 53624,
+            "checked": 104,
+            "different": 0
+          }
+        ],
+        "batch": [
+          {
+            "projects": 1,
+            "submods": 3150,
+            "visits": 3150,
+            "skipped": 3122,
+            "bypassed": 3290588,
+            "proven": 26350,
+            "different": 0
+          },
+          {
+            "projects": 2,
+            "submods": 3324,
+            "visits": 6462,
+            "skipped": 6405,
+            "bypassed": 6734395,
+            "proven": 53624,
+            "different": 0
+          }
+        ],
+        "registration": {
+          "gets": 205,
+          "get_ns": 856319800,
+          "adds": 205,
+          "add_ns": 341108800,
+          "waits": 205,
+          "wait_ns": 856251900,
+          "disable": 0
+        },
+        "completion": {
+          "skipped": 1,
+          "polls": 1,
+          "joined": 1,
+          "disable": 0
+        },
+        "index": {
+          "items": 91436,
+          "candidates": 28404994,
+          "total": 271716103,
+          "accepted": 853169,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": {
+          "queries": 48141,
+          "total": 366139223,
+          "candidates": 14398133,
+          "checks": 878,
+          "different": 0,
+          "roots": 25764,
+          "visits": 1373147,
+          "hits": 896309,
+          "verified": 14130,
+          "lookup_us": 98799,
+          "reference_us": 22406,
+          "deps_us": 9433
+        },
+        "extra": {
+          "paths": 367,
+          "used": 367,
+          "path_checks": 131,
+          "path_us": 181,
+          "path_ref_us": 249401,
+          "words": 3719,
+          "indexed": 3718,
+          "observed": 184,
+          "probes": 5982,
+          "word_us": 1305,
+          "word_ref_us": 10970
+        },
+        "master": {
+          "calls": 4027,
+          "skipped": 4027,
+          "other": 0,
+          "disable": 0
+        },
+        "locations": {
+          "loops": 88051,
+          "empty": 0,
+          "single": 127,
+          "multi": 87924,
+          "peak": 2,
+          "visits": 175975,
+          "native": 88053,
+          "misses": 87922,
+          "directories": 4,
+          "nodes": 0,
+          "objects": 0,
+          "prefixes": 0,
+          "pairs": 87924,
+          "same_node": 0,
+          "adjacent": 87924,
+          "same_object": 0,
+          "same_pointer": 87924,
+          "same_text": 87924,
+          "eligible": 87922,
+          "checked": 0,
+          "skipped": 87922,
+          "different": 0,
+          "invalid": 0,
+          "disable": 0,
+          "restored": 1
+        },
+        "fcl_s": 0.340189,
+        "fcl_bounds_ms": [
+          339.0836,
+          341.2315
+        ],
+        "oar_s": 3.036188,
+        "oar_bounds_ms": [
+          3035.1553,
+          3037.2642
+        ],
+        "kid_s": 2.421213,
+        "kid_bounds_ms": [
+          2420.1493,
+          2422.2427
+        ],
+        "lookup_s": 0.761167,
+        "distribution_s": 0.986623,
+        "combined_s": 5.79759,
+        "logs": {
+          "ActiveStartupSuite": "D1033EB11EBEA7BA28FAFF52A87EFEFE1EB2DB68EEF30A57BFD52E57A398EB81",
+          "skse64": "087C474C918F9CF4E9D312E192C4091068C261D6DEEFEC47A38DE709D23241D9",
+          "LoadAccel": "7DBB1ED3D275648E996E14315715DAECF354C8D949F3C5B06BAD20C585C5CE5B",
+          "Modex": "2061CD0E1F564804B34180369747BF9B1CD25A7329DD5EE2B6C91B7D6585FE3B",
+          "po3_KeywordItemDistributor": "5D656212731691CBD0D6B5B18CB4B4AFDBFF5693B16E40A7D8FB48A3506871FC",
+          "OpenAnimationReplacer": "66B0A15BEAD359BEB4D93495DBBCD68F3218052CD564E9400AE9A987D8711BC4",
+          "FasterCellLookup": "A075B1230D1768050FEAEEC57AE463487CAB625F28E2185146900919EC8C581D"
+        },
+        "kid_matches": [
+          1
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "evidence": {
+          "projects": {
+            "count": 17,
+            "sha256": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33"
+          },
+          "duplicates": {
+            "count": 9,
+            "sha256": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          }
+        },
+        "window": {
+          "fast": 0,
+          "elapsed": 339,
+          "post": 339,
+          "coverage": {
+            "files": 1264,
+            "worlds": 126,
+            "threads": 15,
+            "counts": {
+              "generated": 0,
+              "cache-hits": 1889,
+              "OFST-intact": 89,
+              "plugin-OFST-replaced": 90,
+              "empty-worlds": 435,
+              "no-bounds": 7,
+              "identity-failed": 0,
+              "verify-mismatch": 9,
+              "scan-failed": 0
+            },
+            "warnings": 10,
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8"
+          }
+        },
+        "first_s": 1.513,
+        "second_s": 0.13,
+        "third_s": 0.164,
+        "adding_s": 1.208,
+        "updates_s": 0.024,
+        "submod_ms": [
+          10,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          39
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true,
+      "other_listeners_s": 17.903249,
+      "outside_dispatch_s": 60.218161,
+      "background_cores": {
+        "launch": 0.6,
+        "ready": 1.5,
+        "preflight": [
+          0.6
+        ]
+      },
+      "adding_detail_s": {
+        "get": 0.8563198,
+        "nested_wait": 0.8562519,
+        "register": 0.3411088,
+        "remainder": 0.0105714
+      },
+      "pre_post_load_s": 25.067,
+      "game_to_input": 18.96798,
+      "input_to_data": 25.297,
+      "data_to_ready": 23.80302,
+      "input_to_sources": 5.76,
+      "sources_to_data": 19.537,
+      "same_sequence_as_verify2": [
+        false,
+        false
+      ],
+      "observation": {
+        "checkpoints": [
+          {
+            "second": 0,
+            "elapsed_s": 1.513,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 4790,
+            "cell": "0x00009712",
+            "actors": 47,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 2183,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 2941,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 3513,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 4592,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4638,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4679,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001541",
+                "distance": 5292,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5568,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 10,
+            "elapsed_s": 10.028,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5260,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 1927,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 2839,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 3994,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4443,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4716,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 4878,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001541",
+                "distance": 5248,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5573,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 20,
+            "elapsed_s": 20.038,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5807,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 2084,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 2892,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 4589,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4716,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4720,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 5210,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001541",
+                "distance": 5293,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5516,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 35,
+            "elapsed_s": 35.023,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 6609,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 847,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 3441,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4601,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4754,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001541",
+                "distance": 5293,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5336,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 5402,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 5793,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          }
+        ],
+        "transitions": [],
+        "attackers": {},
+        "combat_samples": 0,
+        "hostile_samples": 36,
+        "max_lag_s": 1.513,
+        "sha256": "c639369f3d76c9f8241cba3e14b118e32f21538c4f0d0a2284efcf1aa96a8ed7"
+      }
+    },
+    "G2": {
+      "references": [
+        2
+      ],
+      "high_heel": 503,
+      "dll": "457A8541F8E32636519C67D0EF9157959182EF31B2EC7B4BE1EDEB81DE30DAB5",
+      "ini": "8F7BB8B506C030580E7CC67B82AFC076FDFEBD3FEF5A93EE7B7F8336C198C449",
+      "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-16T03:58:40.4725917+09:00",
+      "end": "2026-12-16T04:01:43.8500961+09:00",
+      "cpu": 54,
+      "mo_game_s": 16.526,
+      "menu_s": 85.491,
+      "load_s": 26.793,
+      "world": {
+        "load_s": 26.793,
+        "settle_s": 35,
+        "world_diff": [],
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 1879,
+        "save_lines": 2,
+        "player_fields": [],
+        "changed_values": [],
+        "actor_delta": {},
+        "combat": null,
+        "actor_in_combat": false,
+        "initial_values": {
+          "health": {
+            "current": 280.0
+          },
+          "magicka": {
+            "current": 100.0
+          }
+        },
+        "save": "TN_autotest_base",
+        "fingerprints": {
+          "inventory": {
+            "count": 248,
+            "sha256": "66303262981ece04be382e2b966c533ce9b9f01a2e30efcf9a0ea2e5108a649b"
+          },
+          "quests": {
+            "count": 127,
+            "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+          },
+          "mcm": {
+            "count": 109,
+            "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+          },
+          "skyui": {
+            "count": 12,
+            "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+          },
+          "player": {
+            "count": 1,
+            "sha256": "d5d5927c4eea991ffe511835747ef5d57fee9a5c881accb88178bc32ad063aba"
+          },
+          "difficulty": {
+            "count": 1,
+            "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+          }
+        }
+      },
+      "lookup_s": 0.637066,
+      "distribution_s": 1.030343,
+      "kid_s": 2.343327,
+      "combined_s": 5.645052,
+      "fcl_s": 0.368669,
+      "oar_s": 2.933056,
+      "first_s": 1.432,
+      "second_s": 0.123,
+      "third_s": 0.172,
+      "adding_s": 1.116,
+      "updates_s": 0.025,
+      "live": {
+        "mode": "fast",
+        "trampoline": 120,
+        "cache_hits": 118,
+        "projects": [
+          {
+            "names": 28513,
+            "lists": 1054,
+            "rows": 21496,
+            "paths": 6850899298727014172,
+            "order": 8946296265552787862
+          },
+          {
+            "names": 29016,
+            "lists": 1049,
+            "rows": 22064,
+            "paths": 1323177781692596866,
+            "order": 5224972748951190984
+          }
+        ],
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "sequence": 8936436699423383177,
+            "requests": 16403836259939940944,
+            "members": 2580536021350220905,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "sequence": 16265667610136981350,
+            "requests": 15887553846659630558,
+            "members": 2141185259902905764,
+            "verified": 23436
+          }
+        ],
+        "orders": [
+          {
+            "lists": 1054,
+            "updates": 29512,
+            "stationary": 26350,
+            "checked": 51,
+            "different": 0
+          },
+          {
+            "lists": 2103,
+            "updates": 59933,
+            "stationary": 53624,
+            "checked": 104,
+            "different": 0
+          }
+        ],
+        "batch": [
+          {
+            "projects": 1,
+            "submods": 3150,
+            "visits": 3150,
+            "skipped": 3122,
+            "bypassed": 3290588,
+            "proven": 26350,
+            "different": 0
+          },
+          {
+            "projects": 2,
+            "submods": 3324,
+            "visits": 6462,
+            "skipped": 6405,
+            "bypassed": 6734395,
+            "proven": 53624,
+            "different": 0
+          }
+        ],
+        "registration": {
+          "gets": 205,
+          "get_ns": 737104400,
+          "adds": 205,
+          "add_ns": 366160200,
+          "waits": 205,
+          "wait_ns": 734670700,
+          "disable": 0
+        },
+        "completion": {
+          "skipped": 1,
+          "polls": 1,
+          "joined": 1,
+          "disable": 0
+        },
+        "index": {
+          "items": 91436,
+          "candidates": 28404998,
+          "total": 271716103,
+          "accepted": 853173,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": {
+          "queries": 48141,
+          "total": 366139223,
+          "candidates": 14398133,
+          "checks": 878,
+          "different": 0,
+          "roots": 25764,
+          "visits": 1324534,
+          "hits": 852835,
+          "verified": 13451,
+          "lookup_us": 79913,
+          "reference_us": 18280,
+          "deps_us": 7344
+        },
+        "extra": {
+          "paths": 367,
+          "used": 367,
+          "path_checks": 131,
+          "path_us": 129,
+          "path_ref_us": 218778,
+          "words": 3719,
+          "indexed": 3718,
+          "observed": 184,
+          "probes": 5982,
+          "word_us": 1169,
+          "word_ref_us": 10177
+        },
+        "locations": {
+          "loops": 88051,
+          "empty": 0,
+          "single": 127,
+          "multi": 87924,
+          "peak": 2,
+          "visits": 175975,
+          "native": 88053,
+          "misses": 87922,
+          "directories": 4,
+          "nodes": 0,
+          "objects": 0,
+          "prefixes": 0,
+          "pairs": 87924,
+          "same_node": 0,
+          "adjacent": 87924,
+          "same_object": 0,
+          "same_pointer": 87924,
+          "same_text": 87924,
+          "eligible": 87922,
+          "checked": 0,
+          "skipped": 87922,
+          "different": 0,
+          "invalid": 0,
+          "disable": 0,
+          "restored": 1
+        },
+        "fcl_s": 0.368669,
+        "fcl_bounds_ms": [
+          367.6542,
+          369.6831
+        ],
+        "oar_s": 2.933056,
+        "oar_bounds_ms": [
+          2931.9349,
+          2934.0705
+        ],
+        "kid_s": 2.343327,
+        "kid_bounds_ms": [
+          2343.2596,
+          2344.3995
+        ],
+        "lookup_s": 0.637066,
+        "distribution_s": 1.030343,
+        "combined_s": 5.645052,
+        "logs": {
+          "ActiveStartupSuite": "D77AF0DCA16F8FADCE7A11564DFE6BE434FD701118957BE7755412CD90D6B748",
+          "skse64": "65602CED19E7ABC2D5946509C0A72FFF93A394009F7B75D798DD0FAA52BFFCDD",
+          "LoadAccel": "E4D35157DBAE316FFD65CB280C4EC650A0A14C35C3F6069A6F24AED8C6CD36C8",
+          "Modex": "696C41D05E644CE4B183F7545467B12F700B633EF409236F81089D1257845A26",
+          "po3_KeywordItemDistributor": "85091A4E41C029557CE873CE3BDC5F3A49A0CE6758A70867C0434B70BFF2B3DA",
+          "OpenAnimationReplacer": "679F79FE937508F0FC13518499F4D28187ADF24D93241F0D4FC50A58F71937ED",
+          "FasterCellLookup": "8F67B6AB1C28F71B94E1C71A1A40776926D38C0EACBB72377B574C9586E16D3E"
+        },
+        "kid_matches": [
+          2
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "evidence": {
+          "projects": {
+            "count": 17,
+            "sha256": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33"
+          },
+          "duplicates": {
+            "count": 9,
+            "sha256": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          }
+        },
+        "window": {
+          "fast": 0,
+          "elapsed": 368,
+          "post": 368,
+          "coverage": {
+            "files": 1264,
+            "worlds": 126,
+            "threads": 15,
+            "counts": {
+              "generated": 0,
+              "cache-hits": 1889,
+              "OFST-intact": 89,
+              "plugin-OFST-replaced": 90,
+              "empty-worlds": 435,
+              "no-bounds": 7,
+              "identity-failed": 0,
+              "verify-mismatch": 9,
+              "scan-failed": 0
+            },
+            "warnings": 10,
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8"
+          }
+        },
+        "first_s": 1.432,
+        "second_s": 0.123,
+        "third_s": 0.172,
+        "adding_s": 1.116,
+        "updates_s": 0.025,
+        "submod_ms": [
+          9,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          41
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true,
+      "other_listeners_s": 18.274254,
+      "outside_dispatch_s": 61.571694,
+      "background_cores": {
+        "launch": 1.92,
+        "ready": 1.2,
+        "preflight": [
+          1.92
+        ]
+      },
+      "adding_detail_s": {
+        "get": 0.7371044,
+        "nested_wait": 0.7346707,
+        "register": 0.3661602,
+        "remainder": 0.0127354
+      },
+      "pre_post_load_s": 25.89,
+      "game_to_input": 18.282309,
+      "input_to_data": 26.774,
+      "data_to_ready": 23.908691,
+      "input_to_sources": 7.171,
+      "sources_to_data": 19.603,
+      "same_sequence_as_verify2": [
+        false,
+        false
+      ],
+      "observation": {
+        "checkpoints": [
+          {
+            "second": 0,
+            "elapsed_s": 1.872,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 4932,
+            "cell": "0x00009712",
+            "actors": 47,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 2180,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 3011,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 3515,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 4591,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4637,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4686,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001538",
+                "distance": 5290,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5584,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 10,
+            "elapsed_s": 10.031,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5379,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 1900,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 2618,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 3955,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4572,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4735,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 4868,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001538",
+                "distance": 5260,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5589,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 20,
+            "elapsed_s": 20.029,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5933,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 1990,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 1991,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 4488,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4575,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 5013,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 5207,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001538",
+                "distance": 5260,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5583,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 35,
+            "elapsed_s": 35.024,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 6811,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 1601,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 2785,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4698,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 5013,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001538",
+                "distance": 5130,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 5238,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5493,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 5778,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          }
+        ],
+        "transitions": [],
+        "attackers": {},
+        "combat_samples": 0,
+        "hostile_samples": 36,
+        "max_lag_s": 1.872,
+        "sha256": "ba6f03880dc375ce03bcb9320082d9c480929fe40880453b7495a5ede6cc43b4"
+      }
+    },
+    "M2": {
+      "references": [
+        1
+      ],
+      "high_heel": 499,
+      "dll": "457A8541F8E32636519C67D0EF9157959182EF31B2EC7B4BE1EDEB81DE30DAB5",
+      "ini": "17D9DEECA17142743F6A08F32234D46DBEB2818AFFFA0822CC01F3F334785A5D",
+      "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-16T04:02:01.7525873+09:00",
+      "end": "2026-12-16T04:05:02.2537913+09:00",
+      "cpu": 42,
+      "mo_game_s": 15.996,
+      "menu_s": 83.96,
+      "load_s": 26.423,
+      "world": {
+        "load_s": 26.423,
+        "settle_s": 35,
+        "world_diff": [],
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 1971,
+        "save_lines": 2,
+        "player_fields": [],
+        "changed_values": [],
+        "actor_delta": {},
+        "combat": null,
+        "actor_in_combat": false,
+        "initial_values": {
+          "health": {
+            "current": 280.0
+          },
+          "magicka": {
+            "current": 100.0
+          }
+        },
+        "save": "TN_autotest_base",
+        "fingerprints": {
+          "inventory": {
+            "count": 248,
+            "sha256": "66303262981ece04be382e2b966c533ce9b9f01a2e30efcf9a0ea2e5108a649b"
+          },
+          "quests": {
+            "count": 127,
+            "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+          },
+          "mcm": {
+            "count": 109,
+            "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+          },
+          "skyui": {
+            "count": 12,
+            "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+          },
+          "player": {
+            "count": 1,
+            "sha256": "d5d5927c4eea991ffe511835747ef5d57fee9a5c881accb88178bc32ad063aba"
+          },
+          "difficulty": {
+            "count": 1,
+            "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+          }
+        }
+      },
+      "lookup_s": 0.721077,
+      "distribution_s": 0.859552,
+      "kid_s": 2.190907,
+      "combined_s": 5.356669,
+      "fcl_s": 0.346045,
+      "oar_s": 2.819717,
+      "first_s": 1.384,
+      "second_s": 0.119,
+      "third_s": 0.155,
+      "adding_s": 1.125,
+      "updates_s": 0.023,
+      "live": {
+        "mode": "fast",
+        "trampoline": 120,
+        "cache_hits": 118,
+        "projects": [
+          {
+            "names": 28513,
+            "lists": 1054,
+            "rows": 21496,
+            "paths": 4160697669915088269,
+            "order": 15654553903035310450
+          },
+          {
+            "names": 29016,
+            "lists": 1049,
+            "rows": 22064,
+            "paths": 712156513898749129,
+            "order": 12303097240480023536
+          }
+        ],
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "sequence": 15441216422429844271,
+            "requests": 16403836259939940944,
+            "members": 2580536021350220905,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "sequence": 6753749250836267862,
+            "requests": 15887553846659630558,
+            "members": 2141185259902905764,
+            "verified": 23436
+          }
+        ],
+        "orders": [
+          {
+            "lists": 1054,
+            "updates": 29512,
+            "stationary": 26350,
+            "checked": 51,
+            "different": 0
+          },
+          {
+            "lists": 2103,
+            "updates": 59933,
+            "stationary": 53624,
+            "checked": 104,
+            "different": 0
+          }
+        ],
+        "batch": [
+          {
+            "projects": 1,
+            "submods": 3150,
+            "visits": 3150,
+            "skipped": 3122,
+            "bypassed": 3290588,
+            "proven": 26350,
+            "different": 0
+          },
+          {
+            "projects": 2,
+            "submods": 3324,
+            "visits": 6462,
+            "skipped": 6405,
+            "bypassed": 6734395,
+            "proven": 53624,
+            "different": 0
+          }
+        ],
+        "registration": {
+          "gets": 205,
+          "get_ns": 639702000,
+          "adds": 205,
+          "add_ns": 472473300,
+          "waits": 205,
+          "wait_ns": 639486800,
+          "disable": 0
+        },
+        "completion": {
+          "skipped": 1,
+          "polls": 1,
+          "joined": 1,
+          "disable": 0
+        },
+        "index": {
+          "items": 91436,
+          "candidates": 28404994,
+          "total": 271716103,
+          "accepted": 853169,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": {
+          "queries": 48141,
+          "total": 366139223,
+          "candidates": 14398133,
+          "checks": 878,
+          "different": 0,
+          "roots": 25764,
+          "visits": 1324332,
+          "hits": 850228,
+          "verified": 13410,
+          "lookup_us": 89015,
+          "reference_us": 19425,
+          "deps_us": 8829
+        },
+        "extra": {
+          "paths": 367,
+          "used": 367,
+          "path_checks": 131,
+          "path_us": 133,
+          "path_ref_us": 235017,
+          "words": 3719,
+          "indexed": 3718,
+          "observed": 184,
+          "probes": 5982,
+          "word_us": 1417,
+          "word_ref_us": 11977
+        },
+        "master": {
+          "calls": 4027,
+          "skipped": 4027,
+          "other": 0,
+          "disable": 0
+        },
+        "fcl_s": 0.346045,
+        "fcl_bounds_ms": [
+          345.0295,
+          347.1128
+        ],
+        "oar_s": 2.819717,
+        "oar_bounds_ms": [
+          2818.5893,
+          2820.7801
+        ],
+        "kid_s": 2.190907,
+        "kid_bounds_ms": [
+          2189.8354,
+          2191.998
+        ],
+        "lookup_s": 0.721077,
+        "distribution_s": 0.859552,
+        "combined_s": 5.356669,
+        "logs": {
+          "ActiveStartupSuite": "5F34C0721D3FF52A7C60BC182B03E0CBB000A43D8C66A788C9AEC9562BE1DABF",
+          "skse64": "D0597A08EFF03824AA938A1569B21E3281649E9760C59083FDA36D500247149C",
+          "LoadAccel": "3F24830DAE1A91CFFF5E697929D265DBC83822E8F9395A835ABF7AA948237685",
+          "Modex": "CDB914CAEFB5B8723270FF057E77697AB6473FC69C8E70500EBCE6B9C7ED1430",
+          "po3_KeywordItemDistributor": "4E4A3262B6980DCE60EFE4929074E3246208B1A87EDB84226C56E2E472B78F68",
+          "OpenAnimationReplacer": "ED530BC7DECBBEAFCC0944FB4A40945667D3A4D06E202045819032A041600B0F",
+          "FasterCellLookup": "0760F0F9EECE19CED4614161CABFD53ED1489C96B14A61D250BCE0BE28ED7354"
+        },
+        "kid_matches": [
+          1
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "evidence": {
+          "projects": {
+            "count": 17,
+            "sha256": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33"
+          },
+          "duplicates": {
+            "count": 9,
+            "sha256": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          }
+        },
+        "window": {
+          "fast": 0,
+          "elapsed": 345,
+          "post": 345,
+          "coverage": {
+            "files": 1264,
+            "worlds": 126,
+            "threads": 15,
+            "counts": {
+              "generated": 0,
+              "cache-hits": 1889,
+              "OFST-intact": 89,
+              "plugin-OFST-replaced": 90,
+              "empty-worlds": 435,
+              "no-bounds": 7,
+              "identity-failed": 0,
+              "verify-mismatch": 9,
+              "scan-failed": 0
+            },
+            "warnings": 10,
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8"
+          }
+        },
+        "first_s": 1.384,
+        "second_s": 0.119,
+        "third_s": 0.155,
+        "adding_s": 1.125,
+        "updates_s": 0.023,
+        "submod_ms": [
+          9,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          33
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true,
+      "other_listeners_s": 17.796005,
+      "outside_dispatch_s": 60.807326,
+      "background_cores": {
+        "launch": 0.79,
+        "ready": 0.79,
+        "preflight": [
+          0.79
+        ]
+      },
+      "adding_detail_s": {
+        "get": 0.639702,
+        "nested_wait": 0.6394868,
+        "register": 0.4724733,
+        "remainder": 0.0128247
+      },
+      "pre_post_load_s": 25.489,
+      "game_to_input": 19.572566,
+      "input_to_data": 25.443,
+      "data_to_ready": 22.948434,
+      "input_to_sources": 5.901,
+      "sources_to_data": 19.542,
+      "same_sequence_as_verify2": [
+        false,
+        false
+      ],
+      "observation": {
+        "checkpoints": [
+          {
+            "second": 0,
+            "elapsed_s": 1.505,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 4792,
+            "cell": "0x00009712",
+            "actors": 47,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 2177,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 3016,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 3517,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 4560,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4645,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4701,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001541",
+                "distance": 5293,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5572,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 10,
+            "elapsed_s": 10.055,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5287,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 1943,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 3323,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 3954,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4390,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4767,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 4796,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001541",
+                "distance": 5132,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5531,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 20,
+            "elapsed_s": 20.06,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5872,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 1815,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 3673,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4516,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 4548,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4606,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 5128,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001541",
+                "distance": 5132,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5363,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 35,
+            "elapsed_s": 35.052,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 6763,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 1485,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 3604,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4407,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4541,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001541",
+                "distance": 5248,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5351,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 5407,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 5720,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          }
+        ],
+        "transitions": [],
+        "attackers": {},
+        "combat_samples": 0,
+        "hostile_samples": 36,
+        "max_lag_s": 1.505,
+        "sha256": "4c911f3b05fe041b1e3fb4e6bf04cfa6f053c62597c0bea2d831a0f7e611d319"
+      }
+    },
+    "A2": {
+      "references": [
+        2
+      ],
+      "high_heel": 503,
+      "dll": "457A8541F8E32636519C67D0EF9157959182EF31B2EC7B4BE1EDEB81DE30DAB5",
+      "ini": "36311CB77C7707D7829CC538798CF8FAD4C1BB8C0CF814CDA57A843DAD1451CA",
+      "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-16T04:14:38.9540926+09:00",
+      "end": "2026-12-16T04:17:33.6507878+09:00",
+      "cpu": 22,
+      "mo_game_s": 14.399,
+      "menu_s": 78.633,
+      "load_s": 25.937,
+      "world": {
+        "load_s": 25.937,
+        "settle_s": 35,
+        "world_diff": [],
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 1942,
+        "save_lines": 2,
+        "player_fields": [],
+        "changed_values": [],
+        "actor_delta": {},
+        "combat": null,
+        "actor_in_combat": false,
+        "initial_values": {
+          "health": {
+            "current": 280.0
+          },
+          "magicka": {
+            "current": 100.0
+          }
+        },
+        "save": "TN_autotest_base",
+        "fingerprints": {
+          "inventory": {
+            "count": 248,
+            "sha256": "66303262981ece04be382e2b966c533ce9b9f01a2e30efcf9a0ea2e5108a649b"
+          },
+          "quests": {
+            "count": 127,
+            "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+          },
+          "mcm": {
+            "count": 109,
+            "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+          },
+          "skyui": {
+            "count": 12,
+            "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+          },
+          "player": {
+            "count": 1,
+            "sha256": "d5d5927c4eea991ffe511835747ef5d57fee9a5c881accb88178bc32ad063aba"
+          },
+          "difficulty": {
+            "count": 1,
+            "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+          }
+        }
+      },
+      "lookup_s": 0.669655,
+      "distribution_s": 0.821475,
+      "kid_s": 2.10939,
+      "combined_s": 5.183279,
+      "fcl_s": 0.339077,
+      "oar_s": 2.734812,
+      "first_s": 1.412,
+      "second_s": 0.112,
+      "third_s": 0.15,
+      "adding_s": 1.168,
+      "updates_s": 0.022,
+      "live": {
+        "mode": "control",
+        "trampoline": 120,
+        "cache_hits": 118,
+        "projects": [
+          {
+            "names": 28513,
+            "lists": 1054,
+            "rows": 21496,
+            "paths": 7019518943380198119,
+            "order": 15636098759824109708
+          },
+          {
+            "names": 29016,
+            "lists": 1049,
+            "rows": 22064,
+            "paths": 16800749481957893643,
+            "order": 13684189726790434988
+          }
+        ],
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "sequence": 16658826057825157783,
+            "requests": 16403836259939940944,
+            "members": 2580536021350220905,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "sequence": 15967844721063101028,
+            "requests": 15887553846659630558,
+            "members": 2141185259902905764,
+            "verified": 23436
+          }
+        ],
+        "orders": [
+          {
+            "lists": 1054,
+            "updates": 29512,
+            "stationary": 26350,
+            "checked": 51,
+            "different": 0
+          },
+          {
+            "lists": 2103,
+            "updates": 59933,
+            "stationary": 53624,
+            "checked": 104,
+            "different": 0
+          }
+        ],
+        "batch": [
+          {
+            "projects": 1,
+            "submods": 3150,
+            "visits": 3150,
+            "skipped": 3122,
+            "bypassed": 3290588,
+            "proven": 26350,
+            "different": 0
+          },
+          {
+            "projects": 2,
+            "submods": 3324,
+            "visits": 6462,
+            "skipped": 6405,
+            "bypassed": 6734395,
+            "proven": 53624,
+            "different": 0
+          }
+        ],
+        "registration": {
+          "gets": 205,
+          "get_ns": 776481100,
+          "adds": 205,
+          "add_ns": 376228000,
+          "waits": 205,
+          "wait_ns": 776411100,
+          "disable": 0
+        },
+        "completion": {
+          "skipped": 1,
+          "polls": 1,
+          "joined": 1,
+          "disable": 0
+        },
+        "index": {
+          "items": 91436,
+          "candidates": 28404998,
+          "total": 271716103,
+          "accepted": 853173,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": {
+          "queries": 48141,
+          "total": 366139223,
+          "candidates": 14398133,
+          "checks": 878,
+          "different": 0,
+          "roots": 25764,
+          "visits": 1384745,
+          "hits": 910771,
+          "verified": 14356,
+          "lookup_us": 86377,
+          "reference_us": 21201,
+          "deps_us": 10276
+        },
+        "extra": {
+          "paths": 367,
+          "used": 367,
+          "path_checks": 131,
+          "path_us": 94,
+          "path_ref_us": 213983,
+          "words": 3719,
+          "indexed": 3718,
+          "observed": 184,
+          "probes": 5982,
+          "word_us": 1279,
+          "word_ref_us": 11558
+        },
+        "fcl_s": 0.339077,
+        "fcl_bounds_ms": [
+          338.0576,
+          340.228
+        ],
+        "oar_s": 2.734812,
+        "oar_bounds_ms": [
+          2733.7355,
+          2735.8738
+        ],
+        "kid_s": 2.10939,
+        "kid_bounds_ms": [
+          2108.3841,
+          2110.5268
+        ],
+        "lookup_s": 0.669655,
+        "distribution_s": 0.821475,
+        "combined_s": 5.183279,
+        "logs": {
+          "ActiveStartupSuite": "3BA9F90ABE4E2CB6BCB0319B6C42ED6E0A09B9E60717DB98F3DD3F9920A0673B",
+          "skse64": "C890B5149343918D6929217E9A7EBCFE81C32689C49328D59FC5D6F84DF5372C",
+          "LoadAccel": "2E5395539F93D0C7F50D0F750DA0C489BAB64AD4B09F204F8467D9842C4472D0",
+          "Modex": "3CBF33006EFEA7EE26363CF1F0B47295A994BEADFF6E2ED6829297089C56AE71",
+          "po3_KeywordItemDistributor": "AF99B82F5B2B0781F26712D797F52D94B0C28F395BEC4F95A8E1B92626623F6E",
+          "OpenAnimationReplacer": "2DAE6A3457C89E1894933DDD56F8808B1F1E2A0D9CD647D7BFD4FACADA801F84",
+          "FasterCellLookup": "9371D01215E989F1FF2B770D775F42FF809C1AACD188D73461601E2DA7ACF978"
+        },
+        "kid_matches": [
+          2
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "evidence": {
+          "projects": {
+            "count": 17,
+            "sha256": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33"
+          },
+          "duplicates": {
+            "count": 9,
+            "sha256": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          }
+        },
+        "window": {
+          "fast": 0,
+          "elapsed": 339,
+          "post": 339,
+          "coverage": {
+            "files": 1264,
+            "worlds": 126,
+            "threads": 15,
+            "counts": {
+              "generated": 0,
+              "cache-hits": 1889,
+              "OFST-intact": 89,
+              "plugin-OFST-replaced": 90,
+              "empty-worlds": 435,
+              "no-bounds": 7,
+              "identity-failed": 0,
+              "verify-mismatch": 9,
+              "scan-failed": 0
+            },
+            "warnings": 10,
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8"
+          }
+        },
+        "first_s": 1.412,
+        "second_s": 0.112,
+        "third_s": 0.15,
+        "adding_s": 1.168,
+        "updates_s": 0.022,
+        "submod_ms": [
+          8,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          35
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true,
+      "other_listeners_s": 17.298408,
+      "outside_dispatch_s": 56.151313,
+      "background_cores": {
+        "launch": 1.07,
+        "ready": 0.63,
+        "preflight": [
+          1.07
+        ]
+      },
+      "adding_detail_s": {
+        "get": 0.7764811,
+        "nested_wait": 0.7764111,
+        "register": 0.376228,
+        "remainder": 0.0152909
+      },
+      "pre_post_load_s": 25.033,
+      "game_to_input": 17.050111,
+      "input_to_data": 24.906,
+      "data_to_ready": 22.277889,
+      "input_to_sources": 6.804,
+      "sources_to_data": 18.102,
+      "same_sequence_as_verify2": [
+        false,
+        false
+      ],
+      "observation": {
+        "checkpoints": [
+          {
+            "second": 0,
+            "elapsed_s": 1.58,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 4646,
+            "cell": "0x00009712",
+            "actors": 47,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 2171,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 3021,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 3524,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 4601,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4645,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4715,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001539",
+                "distance": 5292,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5568,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 10,
+            "elapsed_s": 10.06,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5123,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 2082,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 2553,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 4003,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4436,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4762,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 4881,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001539",
+                "distance": 5109,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5568,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 20,
+            "elapsed_s": 20.021,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5707,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 1865,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 1893,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4436,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4589,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 4594,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001539",
+                "distance": 5109,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 5214,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5568,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          },
+          {
+            "second": 35,
+            "elapsed_s": 35.034,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 6588,
+            "cell": "0x00009712",
+            "actors": 48,
+            "hostile": [
+              {
+                "ref": "0xFE84A8A3",
+                "base": "0xFE84A804",
+                "distance": 906,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A4",
+                "base": "0xFE84A804",
+                "distance": 2785,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A8A5",
+                "base": "0xFE84A804",
+                "distance": 4600,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81D",
+                "base": "0xFE84A804",
+                "distance": 4688,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0x0008CACD",
+                "base": "0xFF001539",
+                "distance": 5255,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81F",
+                "base": "0xFE84A804",
+                "distance": 5461,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81A",
+                "base": "0xFE84A804",
+                "distance": 5540,
+                "loaded": true,
+                "attack": 0
+              },
+              {
+                "ref": "0xFE84A81B",
+                "base": "0xFE84A804",
+                "distance": 5809,
+                "loaded": true,
+                "attack": 0
+              }
+            ],
+            "target": null
+          }
+        ],
+        "transitions": [],
+        "attackers": {},
+        "combat_samples": 0,
+        "hostile_samples": 36,
+        "max_lag_s": 1.58,
+        "sha256": "713995b5c46f62100f50382db2ade7fdb842f03f88da759d8ef8bcda2e614511"
+      }
+    },
+    "Ai": {
+      "references": [
+        2
+      ],
+      "high_heel": 503,
+      "dll": "457A8541F8E32636519C67D0EF9157959182EF31B2EC7B4BE1EDEB81DE30DAB5",
+      "ini": "36311CB77C7707D7829CC538798CF8FAD4C1BB8C0CF814CDA57A843DAD1451CA",
+      "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-16T04:21:57.2264608+09:00",
+      "end": "2026-12-16T04:24:56.3167621+09:00",
+      "cpu": 59,
+      "mo_game_s": 16.274,
+      "menu_s": 89.706,
+      "load_s": 19.15,
+      "world": {
+        "load_s": 19.15,
+        "settle_s": 35,
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 1966,
+        "save_lines": 2,
+        "combat": null,
+        "actor_in_combat": false,
+        "initial_values": {
+          "health": {
+            "current": 280.0
+          },
+          "magicka": {
+            "current": 100.0
+          }
+        },
+        "save": "Save120 / Dragonsreach",
+        "fingerprints": {
+          "inventory": {
+            "count": 248,
+            "sha256": "a262496fde6b59c012ba3c64809febb501b1fa45d7300e3b4b91df37c9999271"
+          },
+          "quests": {
+            "count": 127,
+            "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+          },
+          "mcm": {
+            "count": 109,
+            "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+          },
+          "skyui": {
+            "count": 12,
+            "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+          },
+          "player": {
+            "count": 1,
+            "sha256": "e642889d7e3bb6fe76e4e9a86f87d612da011ac2e5081f8dd6464a2e249873a0"
+          },
+          "difficulty": {
+            "count": 1,
+            "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+          }
+        },
+        "vs_outdoor_reference": {
+          "world_diff": [
+            "inventory",
+            "player"
+          ],
+          "actor_delta": {},
+          "changed_values": [],
+          "player_fields": [
+            "equipped",
+            "hands"
+          ]
+        }
+      },
+      "lookup_s": 0.639808,
+      "distribution_s": 1.264987,
+      "kid_s": 2.596697,
+      "combined_s": 6.05671,
+      "fcl_s": 0.371844,
+      "oar_s": 3.088169,
+      "first_s": 1.511,
+      "second_s": 0.135,
+      "third_s": 0.197,
+      "adding_s": 1.179,
+      "updates_s": 0.031,
+      "live": {
+        "mode": "control",
+        "trampoline": 120,
+        "cache_hits": 118,
+        "projects": [
+          {
+            "names": 28513,
+            "lists": 1054,
+            "rows": 21496,
+            "paths": 17064967935757894905,
+            "order": 4028595194913420148
+          },
+          {
+            "names": 29016,
+            "lists": 1049,
+            "rows": 22064,
+            "paths": 11192427320149458174,
+            "order": 15442723895257383930
+          }
+        ],
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "sequence": 16838269548857561455,
+            "requests": 16403836259939940944,
+            "members": 2580536021350220905,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "sequence": 18010371768340454398,
+            "requests": 15887553846659630558,
+            "members": 2141185259902905764,
+            "verified": 23436
+          }
+        ],
+        "orders": [
+          {
+            "lists": 1054,
+            "updates": 29512,
+            "stationary": 26350,
+            "checked": 51,
+            "different": 0
+          },
+          {
+            "lists": 2103,
+            "updates": 59933,
+            "stationary": 53624,
+            "checked": 104,
+            "different": 0
+          }
+        ],
+        "batch": [
+          {
+            "projects": 1,
+            "submods": 3150,
+            "visits": 3150,
+            "skipped": 3122,
+            "bypassed": 3290588,
+            "proven": 26350,
+            "different": 0
+          },
+          {
+            "projects": 2,
+            "submods": 3324,
+            "visits": 6462,
+            "skipped": 6405,
+            "bypassed": 6734395,
+            "proven": 53624,
+            "different": 0
+          }
+        ],
+        "registration": {
+          "gets": 205,
+          "get_ns": 817531900,
+          "adds": 205,
+          "add_ns": 350885400,
+          "waits": 205,
+          "wait_ns": 817467800,
+          "disable": 0
+        },
+        "completion": {
+          "skipped": 1,
+          "polls": 1,
+          "joined": 1,
+          "disable": 0
+        },
+        "index": {
+          "items": 91436,
+          "candidates": 28404998,
+          "total": 271716103,
+          "accepted": 853173,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": {
+          "queries": 48141,
+          "total": 366139223,
+          "candidates": 14398133,
+          "checks": 878,
+          "different": 0,
+          "roots": 25764,
+          "visits": 1358421,
+          "hits": 884185,
+          "verified": 13941,
+          "lookup_us": 79201,
+          "reference_us": 18824,
+          "deps_us": 7790
+        },
+        "extra": {
+          "paths": 367,
+          "used": 367,
+          "path_checks": 131,
+          "path_us": 120,
+          "path_ref_us": 218283,
+          "words": 3719,
+          "indexed": 3718,
+          "observed": 184,
+          "probes": 5982,
+          "word_us": 1175,
+          "word_ref_us": 10817
+        },
+        "fcl_s": 0.371844,
+        "fcl_bounds_ms": [
+          370.1332,
+          372.9094
+        ],
+        "oar_s": 3.088169,
+        "oar_bounds_ms": [
+          3087.1361,
+          3089.2311
+        ],
+        "kid_s": 2.596697,
+        "kid_bounds_ms": [
+          2595.5814,
+          2597.7682
+        ],
+        "lookup_s": 0.639808,
+        "distribution_s": 1.264987,
+        "combined_s": 6.05671,
+        "logs": {
+          "ActiveStartupSuite": "726355AEBA7173483F8E0DB6937EA05D34F2CB3F392A535775D14FC9A835A6CE",
+          "skse64": "05DBFF1E84C2929139DFC7E51B33D93C8B59CFD201C419448B8E4B676F95BA04",
+          "LoadAccel": "F38FB232F37C7826E11D427434CAE88FFA4C38F4BDE5D3BEE5B6589D60811E49",
+          "Modex": "55C1BA7B5040D7BA56FAB64BCF24DA4FBBDB71CDF6EC8F9AB624940D0F285F3B",
+          "po3_KeywordItemDistributor": "3518E1ECF854FCAC0B9EAA2CBDAC320BBF0CE3CB6CE77B42C91A326EF2EA3199",
+          "OpenAnimationReplacer": "D810BB8F70982D7308C7F9E14038504D906003048C5F2A404FDA5867A7A5CD50",
+          "FasterCellLookup": "BFF4E546C7E6B8EB3EB1DE3E8075A4918445375B98E7B8678AB572820EC7E94E"
+        },
+        "kid_matches": [
+          2
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "evidence": {
+          "projects": {
+            "count": 7,
+            "sha256": "a8c7d02d24bd3e8fd2d12a3aff1e9993438f970214511c9ebb77e9842b30a015"
+          },
+          "duplicates": {
+            "count": 4,
+            "sha256": "e7a82d1038e60df5e89e14286a3b8ea882a302ee8bc463fbe012002db56c82da"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          }
+        },
+        "window": {
+          "fast": 0,
+          "elapsed": 371,
+          "post": 371,
+          "coverage": {
+            "files": 1264,
+            "worlds": 126,
+            "threads": 15,
+            "counts": {
+              "generated": 0,
+              "cache-hits": 1889,
+              "OFST-intact": 89,
+              "plugin-OFST-replaced": 90,
+              "empty-worlds": 435,
+              "no-bounds": 7,
+              "identity-failed": 0,
+              "verify-mismatch": 9,
+              "scan-failed": 0
+            },
+            "warnings": 10,
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8"
+          }
+        },
+        "first_s": 1.511,
+        "second_s": 0.135,
+        "third_s": 0.197,
+        "adding_s": 1.179,
+        "updates_s": 0.031,
+        "submod_ms": [
+          11,
+          20,
+          0,
+          0,
+          0,
+          36,
+          0
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true,
+      "other_listeners_s": 19.274395,
+      "outside_dispatch_s": 64.374895,
+      "background_cores": {
+        "launch": 1.03,
+        "ready": 0.68,
+        "preflight": [
+          1.03
+        ]
+      },
+      "adding_detail_s": {
+        "get": 0.8175319,
+        "nested_wait": 0.8174678,
+        "register": 0.3508854,
+        "remainder": 0.0105827
+      },
+      "pre_post_load_s": 18.4,
+      "game_to_input": 18.645487,
+      "input_to_data": 29.386,
+      "data_to_ready": 25.400513,
+      "input_to_sources": 8.07,
+      "sources_to_data": 21.316,
+      "same_sequence_as_verify2": [
+        false,
+        false
+      ],
+      "observation": {
+        "checkpoints": [
+          {
+            "second": 0,
+            "elapsed_s": 2.309,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 4724,
+            "cell": "0x000165A3",
+            "actors": 24,
+            "hostile": [],
+            "target": null
+          },
+          {
+            "second": 10,
+            "elapsed_s": 10.031,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5178,
+            "cell": "0x000165A3",
+            "actors": 24,
+            "hostile": [],
+            "target": null
+          },
+          {
+            "second": 20,
+            "elapsed_s": 20.051,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5785,
+            "cell": "0x000165A3",
+            "actors": 24,
+            "hostile": [],
+            "target": null
+          },
+          {
+            "second": 35,
+            "elapsed_s": 35.058,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 6690,
+            "cell": "0x000165A3",
+            "actors": 24,
+            "hostile": [],
+            "target": null
+          }
+        ],
+        "transitions": [],
+        "attackers": {},
+        "combat_samples": 0,
+        "hostile_samples": 0,
+        "max_lag_s": 2.309,
+        "sha256": "af06082760b2f974a704cf49a33d9ed3ec519fc0f8e6bc75b1da8b4200c20804"
+      }
+    },
+    "Bi": {
+      "references": [
+        2
+      ],
+      "high_heel": 503,
+      "dll": "457A8541F8E32636519C67D0EF9157959182EF31B2EC7B4BE1EDEB81DE30DAB5",
+      "ini": "F69E6032AA2F8B254F68BE9859124F4B99EBB4B4A2BC811294C17BDEB744DA62",
+      "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-16T04:25:22.4793610+09:00",
+      "end": "2026-12-16T04:28:12.8562661+09:00",
+      "cpu": 51,
+      "mo_game_s": 15.735,
+      "menu_s": 82.055,
+      "load_s": 18.728,
+      "world": {
+        "load_s": 18.728,
+        "settle_s": 35,
+        "journal_open": true,
+        "journal_close": true,
+        "messages": 0,
+        "frames": 2026,
+        "save_lines": 2,
+        "combat": null,
+        "actor_in_combat": false,
+        "initial_values": {
+          "health": {
+            "current": 280.0
+          },
+          "magicka": {
+            "current": 100.0
+          }
+        },
+        "save": "Save120 / Dragonsreach",
+        "fingerprints": {
+          "inventory": {
+            "count": 248,
+            "sha256": "a262496fde6b59c012ba3c64809febb501b1fa45d7300e3b4b91df37c9999271"
+          },
+          "quests": {
+            "count": 127,
+            "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+          },
+          "mcm": {
+            "count": 109,
+            "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+          },
+          "skyui": {
+            "count": 12,
+            "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+          },
+          "player": {
+            "count": 1,
+            "sha256": "e642889d7e3bb6fe76e4e9a86f87d612da011ac2e5081f8dd6464a2e249873a0"
+          },
+          "difficulty": {
+            "count": 1,
+            "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+          }
+        },
+        "vs_outdoor_reference": {
+          "world_diff": [
+            "inventory",
+            "player"
+          ],
+          "actor_delta": {},
+          "changed_values": [],
+          "player_fields": [
+            "equipped",
+            "hands"
+          ]
+        }
+      },
+      "lookup_s": 0.612283,
+      "distribution_s": 0.817546,
+      "kid_s": 2.044298,
+      "combined_s": 5.175347,
+      "fcl_s": 0.344276,
+      "oar_s": 2.786773,
+      "first_s": 1.366,
+      "second_s": 0.122,
+      "third_s": 0.151,
+      "adding_s": 1.085,
+      "updates_s": 0.022,
+      "live": {
+        "mode": "fast",
+        "trampoline": 120,
+        "cache_hits": 118,
+        "projects": [
+          {
+            "names": 28513,
+            "lists": 1054,
+            "rows": 21496,
+            "paths": 11046850296773527770,
+            "order": 9605129046972140858
+          },
+          {
+            "names": 29016,
+            "lists": 1049,
+            "rows": 22064,
+            "paths": 8281064270301099467,
+            "order": 11463524089780358362
+          }
+        ],
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "sequence": 7269245352490566583,
+            "requests": 16403836259939940944,
+            "members": 2580536021350220905,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "sequence": 6529006347415854770,
+            "requests": 15887553846659630558,
+            "members": 2141185259902905764,
+            "verified": 23436
+          }
+        ],
+        "orders": [
+          {
+            "lists": 1054,
+            "updates": 29512,
+            "stationary": 26350,
+            "checked": 51,
+            "different": 0
+          },
+          {
+            "lists": 2103,
+            "updates": 59933,
+            "stationary": 53624,
+            "checked": 104,
+            "different": 0
+          }
+        ],
+        "batch": [
+          {
+            "projects": 1,
+            "submods": 3150,
+            "visits": 3150,
+            "skipped": 3122,
+            "bypassed": 3290588,
+            "proven": 26350,
+            "different": 0
+          },
+          {
+            "projects": 2,
+            "submods": 3324,
+            "visits": 6462,
+            "skipped": 6405,
+            "bypassed": 6734395,
+            "proven": 53624,
+            "different": 0
+          }
+        ],
+        "registration": {
+          "gets": 205,
+          "get_ns": 509235100,
+          "adds": 205,
+          "add_ns": 561296100,
+          "waits": 205,
+          "wait_ns": 509171100,
+          "disable": 0
+        },
+        "completion": {
+          "skipped": 1,
+          "polls": 1,
+          "joined": 1,
+          "disable": 0
+        },
+        "index": {
+          "items": 91436,
+          "candidates": 28404998,
+          "total": 271716103,
+          "accepted": 853173,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": {
+          "queries": 48141,
+          "total": 366139223,
+          "candidates": 14398133,
+          "checks": 878,
+          "different": 0,
+          "roots": 25764,
+          "visits": 1348312,
+          "hits": 876154,
+          "verified": 13815,
+          "lookup_us": 73409,
+          "reference_us": 17194,
+          "deps_us": 7747
+        },
+        "extra": {
+          "paths": 367,
+          "used": 367,
+          "path_checks": 131,
+          "path_us": 98,
+          "path_ref_us": 212015,
+          "words": 3719,
+          "indexed": 3718,
+          "observed": 184,
+          "probes": 5982,
+          "word_us": 1137,
+          "word_ref_us": 10265
+        },
+        "master": {
+          "calls": 4027,
+          "skipped": 4027,
+          "other": 0,
+          "disable": 0
+        },
+        "locations": {
+          "loops": 88051,
+          "empty": 0,
+          "single": 127,
+          "multi": 87924,
+          "peak": 2,
+          "visits": 175975,
+          "native": 88053,
+          "misses": 87922,
+          "directories": 4,
+          "nodes": 0,
+          "objects": 0,
+          "prefixes": 0,
+          "pairs": 87924,
+          "same_node": 0,
+          "adjacent": 87924,
+          "same_object": 0,
+          "same_pointer": 87924,
+          "same_text": 87924,
+          "eligible": 87922,
+          "checked": 0,
+          "skipped": 87922,
+          "different": 0,
+          "invalid": 0,
+          "disable": 0,
+          "restored": 1
+        },
+        "fcl_s": 0.344276,
+        "fcl_bounds_ms": [
+          343.2164,
+          345.3013
+        ],
+        "oar_s": 2.786773,
+        "oar_bounds_ms": [
+          2785.7067,
+          2787.8161
+        ],
+        "kid_s": 2.044298,
+        "kid_bounds_ms": [
+          2043.2684,
+          2045.3547
+        ],
+        "lookup_s": 0.612283,
+        "distribution_s": 0.817546,
+        "combined_s": 5.175347,
+        "logs": {
+          "ActiveStartupSuite": "5E64909BA62D58E0EC0AC2FCD534A17F2486AE9215ADB5646C1E4CEF2914A796",
+          "skse64": "2169F4A1CBD4DC3F18B78C9A345C83E9FE2F2AC1B87B14C1E9C7D65397666A44",
+          "LoadAccel": "C69AB540C5D922F81E9AE765555311B1A7631B13C2F5933E73C08B48CB63B82E",
+          "Modex": "0948152F5B91F48CC285793EC96A920FCBA7FEAA751343D0D806B0E4E5A3967F",
+          "po3_KeywordItemDistributor": "548A77A3C85BACB44E90055F830C886D4CE766BEAC1E7176D04072BBE3EDF7BE",
+          "OpenAnimationReplacer": "E6978EC97AD94E480B5CB5AC315C99E6196DF09B050520CC2C24F8EC557747B8",
+          "FasterCellLookup": "85B0D87716A62FE260E2EC1AA43B4C324D240E4C47C9BC6039328A9DE11636CE"
+        },
+        "kid_matches": [
+          2
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "evidence": {
+          "projects": {
+            "count": 7,
+            "sha256": "a8c7d02d24bd3e8fd2d12a3aff1e9993438f970214511c9ebb77e9842b30a015"
+          },
+          "duplicates": {
+            "count": 4,
+            "sha256": "e7a82d1038e60df5e89e14286a3b8ea882a302ee8bc463fbe012002db56c82da"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          }
+        },
+        "window": {
+          "fast": 0,
+          "elapsed": 343,
+          "post": 343,
+          "coverage": {
+            "files": 1264,
+            "worlds": 126,
+            "threads": 15,
+            "counts": {
+              "generated": 0,
+              "cache-hits": 1889,
+              "OFST-intact": 89,
+              "plugin-OFST-replaced": 90,
+              "empty-worlds": 435,
+              "no-bounds": 7,
+              "identity-failed": 0,
+              "verify-mismatch": 9,
+              "scan-failed": 0
+            },
+            "warnings": 10,
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8"
+          }
+        },
+        "first_s": 1.366,
+        "second_s": 0.122,
+        "third_s": 0.151,
+        "adding_s": 1.085,
+        "updates_s": 0.022,
+        "submod_ms": [
+          9,
+          13,
+          0,
+          0,
+          0,
+          38,
+          0
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true,
+      "other_listeners_s": 16.992392,
+      "outside_dispatch_s": 59.887261,
+      "background_cores": {
+        "launch": 1.09,
+        "ready": 0.89,
+        "preflight": [
+          2.34,
+          1.09
+        ]
+      },
+      "adding_detail_s": {
+        "get": 0.5092351,
+        "nested_wait": 0.5091711,
+        "register": 0.5612961,
+        "remainder": 0.0144688
+      },
+      "pre_post_load_s": 18.176,
+      "game_to_input": 19.234284,
+      "input_to_data": 25.065,
+      "data_to_ready": 22.020716,
+      "input_to_sources": 5.864,
+      "sources_to_data": 19.201,
+      "same_sequence_as_verify2": [
+        false,
+        false
+      ],
+      "observation": {
+        "checkpoints": [
+          {
+            "second": 0,
+            "elapsed_s": 0.974,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 4183,
+            "cell": "0x000165A3",
+            "actors": 24,
+            "hostile": [],
+            "target": null
+          },
+          {
+            "second": 10,
+            "elapsed_s": 10.037,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 4697,
+            "cell": "0x000165A3",
+            "actors": 24,
+            "hostile": [],
+            "target": null
+          },
+          {
+            "second": 20,
+            "elapsed_s": 20.044,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 5306,
+            "cell": "0x000165A3",
+            "actors": 24,
+            "hostile": [],
+            "target": null
+          },
+          {
+            "second": 35,
+            "elapsed_s": 35.038,
+            "combat": false,
+            "health": 280.0,
+            "magicka": 100.0,
+            "frame": 6209,
+            "cell": "0x000165A3",
+            "actors": 24,
+            "hostile": [],
+            "target": null
+          }
+        ],
+        "transitions": [],
+        "attackers": {},
+        "combat_samples": 0,
+        "hostile_samples": 0,
+        "max_lag_s": 1.22,
+        "sha256": "f82d376e283ebe67f04d2f144fcabcad9d04fd6e3f65d5914b94025923f0c092"
+      }
+    }
+  },
+  "outdoor": {
+    "A": {
+      "lookup_s": {
+        "mean": 0.637436,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "distribution_s": {
+        "mean": 0.876308,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "kid_s": {
+        "mean": 2.125011,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "combined_s": {
+        "mean": 5.253876,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "fcl_s": {
+        "mean": 0.339006,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "oar_s": {
+        "mean": 2.789859,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "first_s": {
+        "mean": 1.388,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "second_s": {
+        "mean": 0.114,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "third_s": {
+        "mean": 0.1505,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "adding_s": {
+        "mean": 1.136,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "updates_s": {
+        "mean": 0.022,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "menu_s": {
+        "mean": 80.878,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "load_s": {
+        "mean": 25.256,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "other_listeners_s": {
+        "mean": 17.368465,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "outside_dispatch_s": {
+        "mean": 58.25566,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "mo_game_s": {
+        "mean": 15.189,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "game_to_input": {
+        "mean": 17.84393,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "input_to_data": {
+        "mean": 25.2465,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "input_to_sources": {
+        "mean": 6.765,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "sources_to_data": {
+        "mean": 18.4815,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "data_to_ready": {
+        "mean": 22.598569,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      },
+      "pre_post_load_s": {
+        "mean": 24.3625,
+        "saved": 0.0,
+        "paired_savings": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "M": {
+      "lookup_s": {
+        "mean": 0.662595,
+        "saved": -0.025158,
+        "paired_savings": [
+          0.001105,
+          -0.051422
+        ]
+      },
+      "distribution_s": {
+        "mean": 0.913498,
+        "saved": -0.037191,
+        "paired_savings": [
+          -0.036304,
+          -0.038077
+        ]
+      },
+      "kid_s": {
+        "mean": 2.184764,
+        "saved": -0.059753,
+        "paired_savings": [
+          -0.037989,
+          -0.081517
+        ]
+      },
+      "combined_s": {
+        "mean": 5.295307,
+        "saved": -0.041431,
+        "paired_savings": [
+          0.090528,
+          -0.17339
+        ]
+      },
+      "fcl_s": {
+        "mean": 0.34512,
+        "saved": -0.006114,
+        "paired_savings": [
+          -0.005261,
+          -0.006968
+        ]
+      },
+      "oar_s": {
+        "mean": 2.765423,
+        "saved": 0.024436,
+        "paired_savings": [
+          0.133778,
+          -0.084905
+        ]
+      },
+      "first_s": {
+        "mean": 1.356,
+        "saved": 0.032,
+        "paired_savings": [
+          0.036,
+          0.028
+        ]
+      },
+      "second_s": {
+        "mean": 0.1175,
+        "saved": -0.0035,
+        "paired_savings": [
+          0.0,
+          -0.007
+        ]
+      },
+      "third_s": {
+        "mean": 0.151,
+        "saved": -0.0005,
+        "paired_savings": [
+          0.004,
+          -0.005
+        ]
+      },
+      "adding_s": {
+        "mean": 1.094,
+        "saved": 0.042,
+        "paired_savings": [
+          0.041,
+          0.043
+        ]
+      },
+      "updates_s": {
+        "mean": 0.022,
+        "saved": -0.0,
+        "paired_savings": [
+          0.001,
+          -0.001
+        ]
+      },
+      "menu_s": {
+        "mean": 81.9635,
+        "saved": -1.0855,
+        "paired_savings": [
+          3.156,
+          -5.327
+        ]
+      },
+      "load_s": {
+        "mean": 25.7915,
+        "saved": -0.5355,
+        "paired_savings": [
+          -0.585,
+          -0.486
+        ]
+      },
+      "other_listeners_s": {
+        "mean": 17.610453,
+        "saved": -0.241988,
+        "paired_savings": [
+          0.01362,
+          -0.497597
+        ]
+      },
+      "outside_dispatch_s": {
+        "mean": 59.05774,
+        "saved": -0.802081,
+        "paired_savings": [
+          3.051852,
+          -4.656013
+        ]
+      },
+      "mo_game_s": {
+        "mean": 15.7355,
+        "saved": -0.5465,
+        "paired_savings": [
+          0.504,
+          -1.597
+        ]
+      },
+      "game_to_input": {
+        "mean": 18.884246,
+        "saved": -1.040315,
+        "paired_savings": [
+          0.441824,
+          -2.522455
+        ]
+      },
+      "input_to_data": {
+        "mean": 24.588,
+        "saved": 0.6585,
+        "paired_savings": [
+          1.854,
+          -0.537
+        ]
+      },
+      "input_to_sources": {
+        "mean": 5.641,
+        "saved": 1.124,
+        "paired_savings": [
+          1.345,
+          0.903
+        ]
+      },
+      "sources_to_data": {
+        "mean": 18.947,
+        "saved": -0.4655,
+        "paired_savings": [
+          0.509,
+          -1.44
+        ]
+      },
+      "data_to_ready": {
+        "mean": 22.755754,
+        "saved": -0.157184,
+        "paired_savings": [
+          0.356176,
+          -0.670545
+        ]
+      },
+      "pre_post_load_s": {
+        "mean": 24.866,
+        "saved": -0.5035,
+        "paired_savings": [
+          -0.551,
+          -0.456
+        ]
+      }
+    },
+    "G": {
+      "lookup_s": {
+        "mean": 0.659037,
+        "saved": -0.0216,
+        "paired_savings": [
+          -0.07579,
+          0.032589
+        ]
+      },
+      "distribution_s": {
+        "mean": 0.995592,
+        "saved": -0.119285,
+        "paired_savings": [
+          -0.029702,
+          -0.208868
+        ]
+      },
+      "kid_s": {
+        "mean": 2.304673,
+        "saved": -0.179662,
+        "paired_savings": [
+          -0.125387,
+          -0.233937
+        ]
+      },
+      "combined_s": {
+        "mean": 5.405901,
+        "saved": -0.152025,
+        "paired_savings": [
+          0.157722,
+          -0.461773
+        ]
+      },
+      "fcl_s": {
+        "mean": 0.351591,
+        "saved": -0.012585,
+        "paired_savings": [
+          0.004421,
+          -0.029592
+        ]
+      },
+      "oar_s": {
+        "mean": 2.749637,
+        "saved": 0.040222,
+        "paired_savings": [
+          0.278688,
+          -0.198244
+        ]
+      },
+      "first_s": {
+        "mean": 1.327,
+        "saved": 0.061,
+        "paired_savings": [
+          0.142,
+          -0.02
+        ]
+      },
+      "second_s": {
+        "mean": 0.1175,
+        "saved": -0.0035,
+        "paired_savings": [
+          0.004,
+          -0.011
+        ]
+      },
+      "third_s": {
+        "mean": 0.159,
+        "saved": -0.0085,
+        "paired_savings": [
+          0.005,
+          -0.022
+        ]
+      },
+      "adding_s": {
+        "mean": 1.0495,
+        "saved": 0.0865,
+        "paired_savings": [
+          0.121,
+          0.052
+        ]
+      },
+      "updates_s": {
+        "mean": 0.0225,
+        "saved": -0.0005,
+        "paired_savings": [
+          0.002,
+          -0.003
+        ]
+      },
+      "menu_s": {
+        "mean": 82.93,
+        "saved": -2.052,
+        "paired_savings": [
+          2.754,
+          -6.858
+        ]
+      },
+      "load_s": {
+        "mean": 26.3465,
+        "saved": -1.0905,
+        "paired_savings": [
+          -1.325,
+          -0.856
+        ]
+      },
+      "other_listeners_s": {
+        "mean": 17.523494,
+        "saved": -0.155029,
+        "paired_savings": [
+          0.665787,
+          -0.975846
+        ]
+      },
+      "outside_dispatch_s": {
+        "mean": 60.000605,
+        "saved": -1.744945,
+        "paired_savings": [
+          1.930491,
+          -5.420381
+        ]
+      },
+      "mo_game_s": {
+        "mean": 15.86,
+        "saved": -0.671,
+        "paired_savings": [
+          0.785,
+          -2.127
+        ]
+      },
+      "game_to_input": {
+        "mean": 18.19872,
+        "saved": -0.354789,
+        "paired_savings": [
+          0.52262,
+          -1.232198
+        ]
+      },
+      "input_to_data": {
+        "mean": 25.9365,
+        "saved": -0.69,
+        "paired_savings": [
+          0.488,
+          -1.868
+        ]
+      },
+      "input_to_sources": {
+        "mean": 6.869,
+        "saved": -0.104,
+        "paired_savings": [
+          0.159,
+          -0.367
+        ]
+      },
+      "sources_to_data": {
+        "mean": 19.0675,
+        "saved": -0.586,
+        "paired_savings": [
+          0.329,
+          -1.501
+        ]
+      },
+      "data_to_ready": {
+        "mean": 22.934781,
+        "saved": -0.336211,
+        "paired_savings": [
+          0.95838,
+          -1.630802
+        ]
+      },
+      "pre_post_load_s": {
+        "mean": 25.443,
+        "saved": -1.0805,
+        "paired_savings": [
+          -1.304,
+          -0.857
+        ]
+      }
+    },
+    "B": {
+      "lookup_s": {
+        "mean": 0.692721,
+        "saved": -0.055285,
+        "paired_savings": [
+          -0.019058,
+          -0.091512
+        ]
+      },
+      "distribution_s": {
+        "mean": 0.981338,
+        "saved": -0.105031,
+        "paired_savings": [
+          -0.044913,
+          -0.165148
+        ]
+      },
+      "kid_s": {
+        "mean": 2.327774,
+        "saved": -0.202763,
+        "paired_savings": [
+          -0.093703,
+          -0.311823
+        ]
+      },
+      "combined_s": {
+        "mean": 5.556576,
+        "saved": -0.3027,
+        "paired_savings": [
+          0.008911,
+          -0.614311
+        ]
+      },
+      "fcl_s": {
+        "mean": 0.343145,
+        "saved": -0.00414,
+        "paired_savings": [
+          -0.007168,
+          -0.001112
+        ]
+      },
+      "oar_s": {
+        "mean": 2.885657,
+        "saved": -0.095797,
+        "paired_savings": [
+          0.109782,
+          -0.301376
+        ]
+      },
+      "first_s": {
+        "mean": 1.408,
+        "saved": -0.02,
+        "paired_savings": [
+          0.061,
+          -0.101
+        ]
+      },
+      "second_s": {
+        "mean": 0.1225,
+        "saved": -0.0085,
+        "paired_savings": [
+          0.001,
+          -0.018
+        ]
+      },
+      "third_s": {
+        "mean": 0.1605,
+        "saved": -0.01,
+        "paired_savings": [
+          -0.006,
+          -0.014
+        ]
+      },
+      "adding_s": {
+        "mean": 1.119,
+        "saved": 0.017,
+        "paired_savings": [
+          0.074,
+          -0.04
+        ]
+      },
+      "updates_s": {
+        "mean": 0.0225,
+        "saved": -0.0005,
+        "paired_savings": [
+          0.001,
+          -0.002
+        ]
+      },
+      "menu_s": {
+        "mean": 84.011,
+        "saved": -3.133,
+        "paired_savings": [
+          -0.98,
+          -5.286
+        ]
+      },
+      "load_s": {
+        "mean": 25.2915,
+        "saved": -0.0355,
+        "paired_savings": [
+          -0.018,
+          -0.053
+        ]
+      },
+      "other_listeners_s": {
+        "mean": 17.721367,
+        "saved": -0.352902,
+        "paired_savings": [
+          -0.100963,
+          -0.604841
+        ]
+      },
+      "outside_dispatch_s": {
+        "mean": 60.733058,
+        "saved": -2.477398,
+        "paired_savings": [
+          -0.887948,
+          -4.066848
+        ]
+      },
+      "mo_game_s": {
+        "mean": 16.1115,
+        "saved": -0.9225,
+        "paired_savings": [
+          -0.393,
+          -1.452
+        ]
+      },
+      "game_to_input": {
+        "mean": 19.165204,
+        "saved": -1.321273,
+        "paired_savings": [
+          -0.724677,
+          -1.917869
+        ]
+      },
+      "input_to_data": {
+        "mean": 25.336,
+        "saved": -0.0895,
+        "paired_savings": [
+          0.212,
+          -0.391
+        ]
+      },
+      "input_to_sources": {
+        "mean": 5.728,
+        "saved": 1.037,
+        "paired_savings": [
+          1.03,
+          1.044
+        ]
+      },
+      "sources_to_data": {
+        "mean": 19.608,
+        "saved": -1.1265,
+        "paired_savings": [
+          -0.818,
+          -1.435
+        ]
+      },
+      "data_to_ready": {
+        "mean": 23.398297,
+        "saved": -0.799727,
+        "paired_savings": [
+          -0.074323,
+          -1.525131
+        ]
+      },
+      "pre_post_load_s": {
+        "mean": 24.3755,
+        "saved": -0.013,
+        "paired_savings": [
+          0.008,
+          -0.034
+        ]
+      }
+    }
+  },
+  "indoor": {
+    "world_diff": [],
+    "combat_samples": 0,
+    "savings": {
+      "lookup_s": 0.027525,
+      "distribution_s": 0.447441,
+      "kid_s": 0.552399,
+      "combined_s": 0.881363,
+      "fcl_s": 0.027568,
+      "oar_s": 0.301396,
+      "first_s": 0.145,
+      "second_s": 0.013,
+      "third_s": 0.046,
+      "adding_s": 0.094,
+      "updates_s": 0.009,
+      "menu_s": 7.651,
+      "load_s": 0.422,
+      "other_listeners_s": 2.282003,
+      "outside_dispatch_s": 4.487634,
+      "mo_game_s": 0.539,
+      "game_to_input": -0.588797,
+      "input_to_data": 4.321,
+      "input_to_sources": 2.206,
+      "sources_to_data": 2.115,
+      "data_to_ready": 3.379797,
+      "pre_post_load_s": 0.224
+    }
+  }
+}

@@ -39,7 +39,7 @@ def study(folder, name):
     return verified_run(folder, live, references, current, FIELDS[:3])
 
 
-def verified_run(folder, live, references, current, fields):
+def verified_run(folder, live, references, current, fields, *, save='TN_autotest_base'):
     '''Validate the shared one-launch DevBench protocol and its restoration.'''
     p = folder/'B1'
     final = load(folder/'final.json')
@@ -70,7 +70,7 @@ def verified_run(folder, live, references, current, fields):
             'Loading Menu' not in readiness['openMenus'] and not readiness['messageBoxOpen'] and
             quit_game['owned'] and quit_game['command'] == 'qqq' and
             quit_game['pid'] == readiness['gameProcessId'] == session['game_pid'], 'Readiness or exit missing')
-    require(world['save'] == 'TN_autotest_base' and world['journal_open'] and world['journal_close'] and
+    require(world['save'] == save and world['journal_open'] and world['journal_close'] and
             not world['messages'] and world['frames'] > 0 and world['settle_s'] == 35, 'World probe incomplete')
     require(set(payload) == {'ActiveStartupSuite.dll','ActiveStartupSuite.ini'}
             and deploy['providers'][KID.lower()+'.dll'] == ORIGINAL, 'Deployment drift')

@@ -222,11 +222,11 @@ namespace startup::suite {
             const bool restored=!attributes.attached || attributes.change(false);
             auto& s=stats;
             SKSE::log::info("LOCATION_DONE loops={} empty={} single={} multi={} peak={} visits={} native={} misses={} "
-                "directories={} nodes={} objects={} prefixes={} pairs={} same_loop={} same_node={} adjacent={} "
+                "directories={} nodes={} objects={} prefixes={} pairs={} same_node={} adjacent={} "
                 "same_object={} same_pointer={} same_text={} eligible={} checked={} skipped={} different={} "
                 "invalid={} disable={} restored={}",
                 s.loops,s.empty,s.single,s.multi,s.peak,s.visits,s.native,s.misses,s.directories,
-                s.nodes.size(),s.objects.size(),s.prefixes.size(),s.pairs,s.pairs,s.sameNode,s.adjacent,
+                s.nodes.size(),s.objects.size(),s.prefixes.size(),s.pairs,s.sameNode,s.adjacent,
                 s.sameObject,s.samePointer,s.sameText,s.eligible,s.checked,s.skipped,s.different,
                 s.invalid,int(status),int(restored));
             s={};

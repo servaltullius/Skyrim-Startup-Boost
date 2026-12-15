@@ -71,6 +71,40 @@ param(
     [string]$PrebuiltLibDir
 )
 $ErrorActionPreference = 'Stop'
+function Assert-LocationNodeUnwind([string]$Path) {
+    $table = dumpbin.exe /nologo /unwindinfo $Path
+    if ($LASTEXITCODE) { throw 'LocationNode unwind dump failed' }
+    if ($Path.EndsWith('.obj')) {
+        # COFF dumpbin lists the function table but does not decode UNWIND_INFO.
+        # One code at offset 4, UWOP_ALLOC_SMALL with OpInfo 6 = (6+1)*8.
+        $raw = dumpbin.exe /nologo /section:.xdata /rawdata $Path
+        if ($LASTEXITCODE -or !($table -match 'Function Table #\d+ \(1\)') -or
+            !($raw -match '^\s*00000000: 01 04 01 00 04 62 00 00\b')) {
+            throw 'Invalid LocationNode object unwind data'
+        }
+    } else {
+        $entry = '(?m)^[ \t]*(?:[0-9A-F]{8}\s+){4}LocationNode\s+' +
+            'Unwind version: 1\s+Unwind flags: None\s+Size of prologue: 0x04\s+' +
+            'Count of codes: 1\s+Unwind codes:\s+04: ALLOC_SMALL, size=0x38\b'
+        if (($table -join "`n") -notmatch $entry) { throw 'Invalid LocationNode DLL unwind data' }
+    }
+    Write-Output "PASS dumpbin /unwindinfo $(Split-Path $Path -Leaf) LocationNode ALLOC_SMALL 0x38"
+}
+
+function Restore-SuiteFixtures($Fixtures) {
+    $failed = 0
+    foreach ($fixture in $Fixtures) {
+        try {
+            [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory(
+                $fixture,'OnlyErrorDialogs','SendToRecycleBin')
+        } catch {
+            ++$failed
+            Write-Warning "Cannot recycle $(Split-Path $fixture -Leaf) ($($_.Exception.GetType().Name))" -WarningAction Continue
+        }
+    }
+    return $failed
+}
+
 if ($EngineTrial) {
     if ($ComboTrial) { throw 'EngineTrial already includes ComboTrial.' }
     $ComboTrial = $true
@@ -481,11 +515,9 @@ try {
                 }
                 if ($LASTEXITCODE) { throw "$stem test failed" }
             } finally {
-                foreach ($fixture in $fixtures) {
-                    [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory(
-                        $fixture,'OnlyErrorDialogs','SendToRecycleBin')
-                }
+                $cleanupFailures = Restore-SuiteFixtures $fixtures
             }
+            if ($cleanupFailures) { throw "$cleanupFailures suite fixture(s) not recycled" }
             if ($ComboTrial) {
                 cl.exe @testFlags /W4 /WX "/Fo$out\ComboTrialTest.obj" tests\ComboTrial.cpp
                 if ($LASTEXITCODE) { throw 'Combo trial test compilation failed' }
@@ -662,6 +694,7 @@ try {
             $suiteSources += '.\startup\engine\EngineTrial.cpp'
             ml64.exe /nologo /c "/Fo$base.LocationNode.obj" .\startup\engine\LocationNode.asm
             if ($LASTEXITCODE) { throw 'Location node assembly failed' }
+            if ($TestStartupSuite) { Assert-LocationNodeUnwind "$base.LocationNode.obj" }
             $objects += "$base.LocationNode.obj"
         }
         if ($QueryTrial -or $KidTrial) { $suiteSources += '.\startup\kid\SuiteQueries.cpp' }
@@ -731,6 +764,7 @@ try {
     }
     link.exe @libs
     if ($LASTEXITCODE) { throw 'Trace link failed' }
+    if ($EngineTrial -and $TestStartupSuite) { Assert-LocationNodeUnwind "$base.dll" }
     $exports = dumpbin.exe /nologo /exports "$base.dll"
     foreach ($item in 'SKSEPlugin_Load','SKSEPlugin_Query','SKSEPlugin_Version') {
         if (!($exports -match "\b$item\b")) { throw "Missing export $item" }

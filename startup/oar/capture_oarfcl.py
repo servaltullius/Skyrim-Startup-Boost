@@ -57,10 +57,13 @@ def engine_metrics(lines, one, verify, locations, master):
         require(not any(x.startswith('MASTER_') for x in lines), 'Unexpected master hook')
     if locations:
         row = one('LOCATION_DONE')
+        # Older builds printed the per-loop pairs counter twice. Preserve archived rows.
+        if 'same_loop' in row:
+            require(row['same_loop'] == row['pairs'], 'Invalid legacy pair counter')
         require(one('LOCATION_START') == dict(installed=1, audit=verify) and not row['disable']
                 and row['loops'] == row['empty']+row['single']+row['multi']
                 and row['visits'] == row['single']+2*row['multi'] >= row['misses'] > 0 and row['peak'] == 2
-                and row['pairs'] == row['multi'] == row['same_loop'] == row['adjacent'] ==
+                and row['pairs'] == row['multi'] == row['adjacent'] ==
                 row['same_pointer'] == row['same_text'] > 0 and
                 not any(row[k] for k in ('same_node','same_object','invalid','different')), 'Location audit incomplete')
         if verify:
@@ -140,11 +143,11 @@ def measure(text, pid, enabled, audit, verify=None, engine=None):
     return result
 
 
-def components(text):
+def components(text, projects=17):
     totals = [int(v)/1000 for v in re.findall(r'  Total: (\d+)ms', text)]
     updates = [int(v)/1000 for v in re.findall(r'  Updating animations in submods: (\d+)ms', text)]
     adding, = re.findall(r'  Adding mods: (\d+)ms', text)
-    require(len(totals) == 18 and len(updates) == 17, 'Missing OAR timer')
+    require(len(totals) == projects+1 and len(updates) == projects, 'Missing OAR timer')
     return dict(first_s=totals[0], second_s=totals[1], third_s=totals[2], adding_s=int(adding)/1000,
                 updates_s=round(sum(updates[:2]), 3), submod_ms=[round(v*1000) for v in updates])
 
@@ -192,14 +195,29 @@ def summarize(folder, *, combo=False, engine=False):
     require(matches and dist.total() == 5786, 'KID distribution mismatch')
     text = log(folder, OAR)
     observed = groups(text)
-    require(observed == groups(log(refs[0], OAR)), 'OAR drift')
+    reference = groups(log(refs[0], OAR))
+    projects = 17
+    if engine:
+        from startup.engine.combat import INDOOR
+        if load(folder/'world.json')['save'] == INDOOR:
+            # Save120 loads different animation projects. Keep the Riverwood
+            # flags, warnings and errors and require the full indoor multisets.
+            path = folder.parent.parent/'suiteH1IndoorRef/B1'
+            require(sha256((path/'logs/OpenAnimationReplacer.log').read_bytes()).hexdigest() ==
+                    'f0eb1a3125b7fc6dfef3f9704ddd0566ab41f30374c1f34d27366578adea10a2',
+                    'Changed Dragonsreach reference')
+            indoor = groups(log(path, OAR))
+            projects = 7
+            for key in ('projects','duplicates'):
+                reference[key] = indoor[key]
+    require(observed == reference and observed['projects'].total() == projects, 'OAR drift')
     window = outcome(log(folder,FCL))
     ref = Path(__file__).resolve().parents[2]/'verification/progress/comparison.json'
     require(window['fast'] == 0 and window['coverage'] == load(ref)['runs'][0]['window']['coverage'],
             'FCL cache or warning drift')
     return dict(result, logs=hashes, kid_matches=matches, kid_rows=dist.total(), listeners=len(order),
                 evidence={k:dict(count=v.total(),sha256=digest(v)) for k,v in observed.items()},
-                window=window, **components(text))
+                window=window, **components(text, projects))
 
 
 def replay(folder, *, combo=False, engine=False):

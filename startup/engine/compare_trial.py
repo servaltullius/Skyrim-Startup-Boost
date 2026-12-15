@@ -18,8 +18,11 @@ FIELDS = COMBO_FIELDS + ('other_listeners_s','outside_dispatch_s','mo_game_s','g
 
 
 def run(root, name):
-    folder = root/('suiteEngine21'+name)
-    row = study(folder, name, engine=True)
+    return engine_run(root/('suiteEngine21'+name), name, 'TN_autotest_base')
+
+
+def engine_run(folder, name, save):
+    row = study(folder, name, engine=True, save=save)
     p = folder/'B1'
     require(row['background_cores']['launch'] <= 2, 'CPU gate')
     game = datetime.fromisoformat(load(p/'session.json')['game'])

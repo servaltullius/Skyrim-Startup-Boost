@@ -46,8 +46,16 @@ class EngineTrial(unittest.TestCase):
                 summarize(dict(rows,B3=dict(rows['B3'],**{key:'other'})),('duration',))
 
     def test_modes(self):
-        for flags, mode in [((0,0,0),'control'), ((0,1,0),'fast'), ((1,1,0),'fast'), ((1,1,1),'verify')]:
+        for flags, mode in [((0,0,0),'control'), ((0,1,0),'fast'), ((1,0,0),'fast'), ((1,1,0),'fast'), ((1,1,1),'verify')]:
             self.assertEqual(measure(trial(*flags),1,*engine_settings(ini(*flags),b'base'))['mode'],mode)
+
+    def test_legacy_alias_and_current_pairs(self):
+        old = trial()
+        new = old.replace(' same_loop=5', '')
+        self.assertEqual(measure(old,1,1,0,1,(1,1))['locations']['same_loop'],5)
+        self.assertNotIn('same_loop', measure(new,1,1,0,1,(1,1))['locations'])
+        with self.assertRaises(ValueError):
+            measure(new.replace('pairs=5','pairs=4'),1,1,0,1,(1,1))
 
     def test_combo_required(self):
         for bad in (ini().replace(b'Enabled=1',b'Enabled=0',3), ini(loc=0), ini(master=0),

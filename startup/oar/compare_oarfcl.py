@@ -15,14 +15,14 @@ COMBO_FIELDS = ('lookup_s','distribution_s','kid_s','combined_s') + FIELDS
 COMBO_MODES = dict(Verify='verify', A1='control', B1='fast', B2='fast', A2='control', Verify2='verify')
 
 
-def study(folder, name, *, combo=False, engine=False):
+def study(folder, name, *, combo=False, engine=False, save='TN_autotest_base'):
     p = folder/'B1'
     live = replay(p, combo=combo, engine=engine)
     combo = combo or engine
     fields, modes = (COMBO_FIELDS, COMBO_MODES) if combo else (FIELDS, MODES)
     expected = {'A':'control', 'B':'fast', 'V':'verify'}[name[0]] if engine else modes[name]
     require(live['mode'] == expected, 'Unexpected mode')
-    run = verified_run(folder, live, live['kid_matches'], distribution(log(p,KID)), fields[:-2])
+    run = verified_run(folder, live, live['kid_matches'], distribution(log(p,KID)), fields[:-2], save=save)
     # Separate nonoverlapping dispatch boundaries from the menu total.
     # The post-ready CPU sample describes context only, never an exclusion rule.
     session = load(p/'session.json')
