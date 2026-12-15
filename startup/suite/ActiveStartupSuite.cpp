@@ -21,6 +21,9 @@ namespace startup::suite {
         // into the next patch instead of advertising 1.2.0.0 again.
         constexpr REL::Version version{1, 2, 1, 0};
         static_assert(version.pack() == REL::Version{1, 2, 0, 15}.pack() + 1);
+#elif defined(STARTUP_ENGINE_TRIAL)
+        constexpr REL::Version version{1, 2, 1, 5};
+        static_assert(version.pack() == REL::Version{1, 2, 1, 4}.pack() + 1);
 #elif defined(STARTUP_COMBO_TRIAL)
         constexpr REL::Version version{1, 2, 1, 4};
         static_assert(version.pack() == REL::Version{1, 2, 1, 3}.pack() + 1);
@@ -85,6 +88,9 @@ namespace startup::suite {
 
         void finishMenuModules() {
             if (!needsMenu(config) || menuDone.test_and_set()) return;
+#ifdef STARTUP_ENGINE_TRIAL
+            if (config.allows(Module::GlobalLocations)) invokeModule(Module::GlobalLocations, GlobalLocations::finish);
+#endif
 #ifdef STARTUP_OAR_FCL_TRIAL
             if (config.allows(Module::FclCompletion)) invokeModule(Module::FclCompletion, FclCompletion::finish);
 #endif
@@ -168,6 +174,9 @@ namespace startup::suite {
 #endif
                 break;
             case Bus::kInputLoaded:
+#ifdef STARTUP_ENGINE_TRIAL
+                if (config.allows(Module::MasterSize)) invokeModule(Module::MasterSize, MasterSize::start);
+#endif
 #ifdef STARTUP_OAR_FCL_TRIAL
                 if (config.allows(Module::FclCompletion)) invokeModule(Module::FclCompletion, FclCompletion::start);
 #endif
@@ -208,6 +217,9 @@ namespace startup::suite {
 #endif
                 break;
             case Bus::kDataLoaded: {
+#ifdef STARTUP_ENGINE_TRIAL
+                if (config.allows(Module::MasterSize)) invokeModule(Module::MasterSize, MasterSize::finish);
+#endif
 #ifdef STARTUP_ROOT_TRIAL
                 invokeModule(Module::RootTrial, RootTrial::finish);
 #endif
@@ -251,6 +263,10 @@ namespace startup::suite {
                 }
 #ifdef STARTUP_ATTR_TRIAL
                 if (registered && config.allows(Module::AttrTrial)) invokeModule(Module::AttrTrial, AttrTrial::start);
+#endif
+#ifdef STARTUP_ENGINE_TRIAL
+                if (registered && config.allows(Module::GlobalLocations))
+                    invokeModule(Module::GlobalLocations, GlobalLocations::start);
 #endif
                 SKSE::log::info("SUITE_DATA1 pid={} menu={} trampoline={}", GetCurrentProcessId(),
                                 int(registered), SKSE::GetTrampoline().allocated_size());

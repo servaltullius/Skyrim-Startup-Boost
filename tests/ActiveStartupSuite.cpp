@@ -72,6 +72,9 @@ namespace {
 #ifdef STARTUP_OAR_FCL_TRIAL
         "FclCompletion", "OarBatch",
 #endif
+#ifdef STARTUP_ENGINE_TRIAL
+        "GlobalLocations", "MasterSize",
+#endif
     };
     static_assert(std::size(sections) == moduleCount);
 
@@ -79,6 +82,12 @@ namespace {
         CHECK(cfg.enabled && cfg.extended);
         for (std::size_t i = 0; i < moduleCount; ++i) {
             const auto id = static_cast<Module>(i);
+#ifdef STARTUP_ENGINE_TRIAL
+            if (id == Module::MasterSize || id == Module::GlobalLocations) {
+                CHECK(!cfg.allows(id) && !cfg.audit(id));
+                continue;
+            }
+#endif
 #ifdef STARTUP_QUERY_TRIAL
             if (id == Module::KidQueries) {
                 CHECK(!cfg.allows(id) && !cfg.audit(id));
@@ -199,6 +208,9 @@ namespace {
 #ifdef STARTUP_OAR_FCL_TRIAL
             trialMenu=trialMenu || one==Module::FclCompletion;
 #endif
+#ifdef STARTUP_ENGINE_TRIAL
+            trialMenu=trialMenu || one==Module::GlobalLocations;
+#endif
             CHECK(needsMenu(selected) == (trialMenu || one == Module::InitWait || one == Module::Placement ||
                                           one == Module::SkyPatcherForms || one == Module::KidIndex));
             for (std::size_t j = 0; j < moduleCount; ++j) {
@@ -242,12 +254,15 @@ namespace {
         fs::path otherDll = paths.plugins / L"StartupFontCache.dll";
         Scratch() {
             CHECK(fs::create_directory(root));
+#ifdef STARTUP_COMBO_TRIAL
+            // Register before any later check can abort, even with piped stdout.
+            std::printf("RECYCLE %s\n",root.filename().string().c_str());
+            std::fflush(stdout);
+#endif
             CHECK(fs::create_directory(paths.plugins));
         }
         ~Scratch() {
-#ifdef STARTUP_COMBO_TRIAL
-            std::printf("RECYCLE %s\n",root.filename().string().c_str());
-#else
+#ifndef STARTUP_COMBO_TRIAL
             std::error_code error;
             for (const auto& file : {ini, fallback, localDll, otherDll, paths.plugins, root}) fs::remove(file, error);
 #endif

@@ -45,6 +45,9 @@ namespace startup::suite::OarProjects {
         std::vector<Entry> after;
         unsigned stable{};
         unsigned flags{};
+#ifdef STARTUP_COMBO_TRIAL
+        bool repeated{};
+#endif
         template<class Get>
         bool same(std::size_t n,unsigned state,Get get) const {
             if(after.size()!=n || state!=flags) return false;
@@ -68,6 +71,13 @@ namespace startup::suite::OarProjects {
 #ifdef STARTUP_COMBO_TRIAL
     struct EndCheck {
         std::size_t lists{}, rows{}, ties{}, orderDiff{}, flagDiff{}, invalid{};
+        bool include(const Order& history) {
+            if (!history.repeated) return false;
+            if (history.ready() && !history.after.empty()) return true;
+            ++invalid;
+            return false;
+        }
+        bool failed() const { return !lists || invalid || orderDiff || flagDiff; }
         template<class Snapshot, class Refresh>
         void verify(Snapshot snapshot, Refresh refresh) {
             Order before, after;

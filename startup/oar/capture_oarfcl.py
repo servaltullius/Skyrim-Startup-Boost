@@ -36,10 +36,51 @@ def combo_settings(ini, base):
     return enabled, 0, verify
 
 
-def measure(text, pid, enabled, audit, verify=None):
+def engine_settings(ini, base):
+    combo, tail = ini.split(b'[GlobalLocations]')
+    enabled, audit, verify = combo_settings(combo, base)
+    flags = re.fullmatch(rb'Enabled=([01])\s+Audit=([01])\s+\[MasterSize\]\s+Enabled=([01])\s+Audit=0', tail.strip())
+    require(enabled and flags, 'Missing Combo or engine options')
+    locations, full, master = map(int, flags.groups())
+    require(full == verify and (not verify or locations and master), 'Invalid engine verification')
+    return enabled, audit, verify, (locations, master)
+
+
+def engine_metrics(lines, one, verify, locations, master):
+    result = dict(mode='verify' if verify else 'fast' if master or locations else 'control')
+    if master:
+        row = one('MASTER_DONE')
+        require(one('MASTER_START') == dict(installed=1) and row['calls'] == row['skipped'] > 0
+                and not row['other'] and not row['disable'], 'Master skip failed')
+        result['master'] = row
+    else:
+        require(not any(x.startswith('MASTER_') for x in lines), 'Unexpected master hook')
+    if locations:
+        row = one('LOCATION_DONE')
+        require(one('LOCATION_START') == dict(installed=1, audit=verify) and not row['disable']
+                and row['loops'] == row['empty']+row['single']+row['multi']
+                and row['visits'] == row['single']+2*row['multi'] >= row['misses'] > 0 and row['peak'] == 2
+                and row['pairs'] == row['multi'] == row['same_loop'] == row['adjacent'] ==
+                row['same_pointer'] == row['same_text'] > 0 and
+                not any(row[k] for k in ('same_node','same_object','invalid','different')), 'Location audit incomplete')
+        if verify:
+            require(row['nodes'] == row['objects'] == 2 and row['prefixes'] == 1, 'Different locations')
+        if 'eligible' in row:
+            require(row['restored'] == 1 and row['visits'] == row['native']+row['skipped']
+                    and row['eligible'] == row['checked']+row['skipped'] > 0
+                    and not row['skipped' if verify else 'checked'], 'Wrong path or restoration')
+        else:
+            require(verify and row['pairs']*2 == row['misses'], 'Expected node-only probe')
+        result['locations'] = row
+    else:
+        require(not any(x.startswith('LOCATION_') for x in lines), 'Unexpected location hook')
+    return result
+
+
+def measure(text, pid, enabled, audit, verify=None, engine=None):
     combo = verify is not None
     lines = [s.split('] ')[-1] for s in text.splitlines()]
-    version = '1-2-1-4' if combo else '1-2-1-3'
+    version = '1-2-1-5' if engine is not None else '1-2-1-4' if combo else '1-2-1-3'
     require(lines[0] == 'ActiveStartupSuite v'+version and 'callback_failed' not in text, 'Unexpected suite')
 
     def one(tag):
@@ -48,7 +89,7 @@ def measure(text, pid, enabled, audit, verify=None):
 
     init, data, menu, source, index, cache = map(one, (
         'SUITE_INIT1', 'SUITE_DATA1', 'SUITE_MENU1', 'SOURCE_DONE', 'KID_DONE', 'D3DEND1'))
-    require(init['modules'] == 15+(3 if combo else 2)*enabled and data['trampoline'] == 120 and data['menu'] == 1
+    require(init['modules'] == 15+(3 if combo else 2)*enabled+sum(engine or ()) and data['trampoline'] == 120 and data['menu'] == 1
             and init['pid'] == data['pid'] == menu['pid'] == pid, 'Wrong PID, modules or trampoline')
     require(source['digest'] == 9095302068080396876 and not source['different'] and not source['disable']
             and 'OAR_DONE disable=0' in lines, 'Source lists or OAR changed')
@@ -94,6 +135,8 @@ def measure(text, pid, enabled, audit, verify=None):
                         row['order_diff'] == row['flag_diff'] == row['invalid'] == 0,
                         'Incomplete or divergent end check')
             result.update(mode='verify', end=end)
+    if engine is not None:
+        result.update(engine_metrics(lines, one, verify, *engine))
     return result
 
 
@@ -106,7 +149,8 @@ def components(text):
                 updates_s=round(sum(updates[:2]), 3), submod_ms=[round(v*1000) for v in updates])
 
 
-def summarize(folder, *, combo=False):
+def summarize(folder, *, combo=False, engine=False):
+    combo = combo or engine
     session = load(folder/'session.json')
     pid = session['game_pid']
     skse, hashes = archive(folder, datetime.fromisoformat(session['game']).timestamp(), LOGS+(FCL,))
@@ -118,9 +162,13 @@ def summarize(folder, *, combo=False):
                 'Staging drift')
     refs = [folder.parent.parent/f'suiteQueryRef{i}/B1' for i in (1, 2)]
     ini = (folder.parent/'staging/ActiveStartupSuite.ini').read_bytes()
-    parse = combo_settings if combo else settings
+    parse = engine_settings if engine else combo_settings if combo else settings
     flags = parse(ini,(refs[0].parent/'staging/ActiveStartupSuite.ini').read_bytes())
     result = measure(log(folder, 'ActiveStartupSuite'), pid, *flags)
+    if engine:
+        probe = deploy['payload']['ActiveStartupSuite.dll'] == '23A892B0C847B2AFB9B0F5464B59397FB30575E296A6ED19827C2A0D6D623632'
+        if 'locations' in result:
+            require(probe == ('eligible' not in result['locations']), 'Probe and final DLL mixed')
     rows = intervals(skse, load(folder/'arrival.json'), pid)
     order = [r['plugin'] for r in rows]
     require(len(order) == 282 and order == [r['plugin'] for r in timing(refs[0])[1]], 'Listener drift')
@@ -154,8 +202,8 @@ def summarize(folder, *, combo=False):
                 window=window, **components(text))
 
 
-def replay(folder, *, combo=False):
-    result = summarize(folder, combo=combo)
+def replay(folder, *, combo=False, engine=False):
+    result = summarize(folder, combo=combo, engine=engine)
     require(encode(result) == (folder/'live.json').read_bytes(), 'Archive replay differs')
     return result
 
@@ -165,12 +213,13 @@ if __name__ == '__main__':
     cli.add_argument('folder', type=Path)
     cli.add_argument('--replay', action='store_true')
     cli.add_argument('--combo', action='store_true', help='Check ComboTrial 1.2.1.4 including KID and VerifyEnd')
+    cli.add_argument('--engine', action='store_true', help='Check EngineTrial 1.2.1.5 on ComboTrial')
     args = cli.parse_args()
     if args.replay:
-        replay(args.folder, combo=args.combo)
+        replay(args.folder, combo=args.combo, engine=args.engine)
         print('PASS seven-log replay (byte identical)')
     else:
-        data = summarize(args.folder, combo=args.combo)
+        data = summarize(args.folder, combo=args.combo, engine=args.engine)
         with (args.folder/'live.json').open('xb') as output:
             output.write(encode(data))
         print({k: data[k] for k in ('mode','fcl_s','oar_s','first_s','updates_s')})

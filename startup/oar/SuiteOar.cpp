@@ -144,7 +144,7 @@ namespace startup::suite::OarProjects {
             const auto begin=Clock::now();
             EndCheck check;
             for (const auto& [list,history]:scope.orders) {
-                if (!history.ready()) { ++check.invalid; continue; }
+                if (!check.include(history)) continue;
                 auto snapshot=[&](Order& out) {
                     Read guard(list);
                     auto first=field<void**>(list,0x28);
@@ -164,7 +164,7 @@ namespace startup::suite::OarProjects {
                 try { check.verify(snapshot,[&]{ refresh(nullptr,list); }); }
                 catch (const std::bad_alloc&) { ++check.invalid; break; }
             }
-            if (check.orderDiff || check.flagDiff || check.invalid || check.lists!=scope.orders.size()) {
+            if (check.failed()) {
                 scope.failed=true;
                 enabled=false;
             }
@@ -346,6 +346,10 @@ namespace startup::suite::OarProjects {
                     repeat=history->same(count,flags(),get);
                     skip=repeat && history->ready();
                     if(skip) {
+#ifdef STARTUP_COMBO_TRIAL
+                        // Includes sampled repetitions that prove a later batch bypass.
+                        history->repeated=true;
+#endif
                         ++s->repeated;
                         if(!audit && s->repeated%512!=0) return;
                         ++s->compared;

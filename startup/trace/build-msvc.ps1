@@ -61,6 +61,7 @@ param(
     [switch]$OverlapStudy,
     [switch]$AttrTrial,
     [switch]$ComboTrial,
+    [switch]$EngineTrial,
     [switch]$OarFclTrial,
     [switch]$KidTrial,
     [switch]$RootTrial,
@@ -70,6 +71,10 @@ param(
     [string]$PrebuiltLibDir
 )
 $ErrorActionPreference = 'Stop'
+if ($EngineTrial) {
+    if ($ComboTrial) { throw 'EngineTrial already includes ComboTrial.' }
+    $ComboTrial = $true
+}
 if ($ComboTrial -and ($KidTrial -or $OarFclTrial)) { throw 'ComboTrial already includes KidTrial and OarFclTrial.' }
 if ($OarFclTrial -and (!$Phase3 -or !$SourceTrial -or $KidTrial -or $AttrTrial -or $RootTrial -or $OverlapStudy -or $LoaderStudy -or $QueryTrial)) { throw 'OarFclTrial requires Phase3 and SourceTrial alone.' }
 if (($KidTrial -or $ComboTrial) -and (!$Phase3 -or !$SourceTrial -or $AttrTrial -or $RootTrial -or $OverlapStudy -or $LoaderStudy -or $QueryTrial)) { throw 'KidTrial or ComboTrial requires Phase3 and SourceTrial alone.' }
@@ -93,7 +98,7 @@ if ($CastTrial -and !$OarTrial) { throw 'Use CastTrial with OarTrial and a separ
 if ($TestStartupSuite -and !$ActiveStartupSuite) { throw 'Use TestStartupSuite with ActiveStartupSuite.' }
 if ($ActiveStartupSuite) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Phase3','QueryTrial','LoaderStudy','OverlapStudy','RootTrial','AttrTrial','KidTrial','OarFclTrial','ComboTrial') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Phase3','QueryTrial','LoaderStudy','OverlapStudy','RootTrial','AttrTrial','KidTrial','OarFclTrial','ComboTrial','EngineTrial') {
             throw 'Select the integrated startup suite only.'
         }
     }
@@ -420,6 +425,7 @@ try {
     if ($AttrTrial) { $compile += '/DSTARTUP_ATTR_TRIAL=1' }
     if ($RootTrial) { $compile += '/DSTARTUP_ROOT_TRIAL=1' }
     if ($OverlapStudy) { $compile += '/DSTARTUP_OVERLAP_STUDY=1' }
+    if ($EngineTrial) { $compile += '/DSTARTUP_ENGINE_TRIAL=1' }
     if ($ComboTrial) {
         $compile += '/DSTARTUP_COMBO_TRIAL=1'
         $OarFclTrial = $KidTrial = $true
@@ -465,13 +471,21 @@ try {
             $testLink=@('/nologo','/machine:x64',"/out:$test.exe","$test.obj",$hde) + $mhObj + $sdkFlags.Library
             link.exe @testLink
             if ($LASTEXITCODE) { throw "$stem test link failed" }
-            & "$test.exe" | ForEach-Object {
-                if ($ComboTrial -and $_ -cmatch '^RECYCLE (SuiteTest-\d+-\d+)$') {
+            if ($ComboTrial) { Add-Type -AssemblyName Microsoft.VisualBasic }
+            $fixtures = @()
+            try {
+                & "$test.exe" | ForEach-Object {
+                    if ($ComboTrial -and $_ -cmatch '^RECYCLE (SuiteTest-\d+-\d+)$') {
+                        $fixtures += Join-Path $out $Matches[1]
+                    } else { Write-Output $_ }
+                }
+                if ($LASTEXITCODE) { throw "$stem test failed" }
+            } finally {
+                foreach ($fixture in $fixtures) {
                     [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory(
-                        (Join-Path $out $Matches[1]),'OnlyErrorDialogs','SendToRecycleBin')
-                } else { Write-Output $_ }
+                        $fixture,'OnlyErrorDialogs','SendToRecycleBin')
+                }
             }
-            if ($LASTEXITCODE) { throw "$stem test failed" }
             if ($ComboTrial) {
                 cl.exe @testFlags /W4 /WX "/Fo$out\ComboTrialTest.obj" tests\ComboTrial.cpp
                 if ($LASTEXITCODE) { throw 'Combo trial test compilation failed' }
@@ -644,6 +658,12 @@ try {
         if ($RootTrial) { $suiteSources += '.\startup\walkcache\RootTrial.cpp' }
         if ($OverlapStudy) { $suiteSources += '.\startup\walkcache\OverlapStudy.cpp' }
         if ($KidTrial) { $objects += "$base.KidLoops.obj" }
+        if ($EngineTrial) {
+            $suiteSources += '.\startup\engine\EngineTrial.cpp'
+            ml64.exe /nologo /c "/Fo$base.LocationNode.obj" .\startup\engine\LocationNode.asm
+            if ($LASTEXITCODE) { throw 'Location node assembly failed' }
+            $objects += "$base.LocationNode.obj"
+        }
         if ($QueryTrial -or $KidTrial) { $suiteSources += '.\startup\kid\SuiteQueries.cpp' }
         if ($Phase3) { $suiteSources += '.\startup\pixels\StartupPixels.cpp' }
         if ($Beta1) { $suiteSources += '.\startup\oar\SuiteAttributes.cpp' }
@@ -728,6 +748,11 @@ try {
         if ($OarFclTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[FclCompletion]`r`nEnabled=0`r`nAudit=0`r`n`r`n[OarBatch]`r`nEnabled=0`r`nAudit=0" }
         if ($ComboTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "VerifyEnd=0" }
         if ($KidTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[KidTrial]`r`nEnabled=0`r`nAudit=0" }
+        if ($EngineTrial) {
+            foreach ($section in 'GlobalLocations','MasterSize') {
+                Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[$section]`r`nEnabled=0`r`nAudit=0"
+            }
+        }
         if ($QueryTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[KidQueries]`r`nEnabled=0`r`nAudit=0" }
         if ($FileTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[PluginFiles]`r`nEnabled=1`r`nAudit=0" }
     }

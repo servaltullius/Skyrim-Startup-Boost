@@ -1,6 +1,8 @@
 # Phase 3 · OAR 사전 탐색, 원본 파일 목록, Wheeler 아이콘
 
-[최신 ComboTrial · KID와 OAR 및 FCL 통합](#combotrial--kid와-oar-및-fcl-통합) · [실행별 JSON](combo.json)
+[최신 EngineTrial](#enginetrial) · [실행별 JSON](engine.json)
+
+[ComboTrial · KID와 OAR 및 FCL 통합](#combotrial--kid와-oar-및-fcl-통합) · [실행별 JSON](combo.json)
 
 [OarFclTrial · FCL 완료 대기와 OAR 갱신](#oarfcltrial--fcl-완료-대기와-oar-갱신) · [실행별 JSON](oarfcl.json)
 
@@ -813,6 +815,60 @@ NTFS에서 ReadDirectoryChangesW 하위 트리 감시를 진단 플러그인 로
 - 첫 진단의 get 계측 실패와 다음 진단의 집계 변수명 충돌은 정식 집계에서 제외했다. 후자는 해시 함수와 같은 이름을 쓰던 변수를 수정해 원본 재생을 확인하고 전수 대조부터 다시 실행했다. 정식 매회 종료 직후 [집계](../../startup/oar/capture_oarfcl.py) `python -B -X utf8 -m startup.oar.capture_oarfcl .local/suiteOarFcl19Audit/B1`을 호출했다. Audit 대신 A1, B1, B2, A2도 동일하다. 각 B1/logs에 ActiveStartupSuite, skse64, LoadAccel, Modex, po3_KeywordItemDistributor, OpenAnimationReplacer, FasterCellLookup을 보관했다. skse64는 DPAPI CurrentUser로 보호한다. 같은 계정의 pywin32, 로컬 suiteQueryRef1·2와 [120차 기준](../progress/comparison.json)이 필요하다.
 - `--replay`로 5개 live.json의 바이트 일치와 [종합 비교](../../startup/oar/compare_oarfcl.py) `python -B -X utf8 -m startup.oar.compare_oarfcl .local` 출력의 [oarfcl.json](oarfcl.json) 바이트 일치를 확인했다. KID 5,786행은 대조군 중 하나와 일치했고 HighHeel은 499/503 변동이 있었다. D3D 118건 적중, 원본 목록 해시와 수신 순서 282개를 확인했다.
 - `TKL - MUNG ADDON - SPS Test`에서 5회 모두 `TN_autotest_base` 첫 로드 후 35초 관찰, 저널 열기·닫기, 무저장 `qqq` 종료를 확인했다. 월드와 player.actorValues 차이는 없었다. 전투 상태 필드는 제공되지 않았다. 매회 공용 잠금 획득·백업 등록·종료·Root Builder 정리·시험 DLL과 INI 휴지통 회수 후 세이브 355개, 스크린샷 288장, 원본 공급 파일과 MO2·USVFS, 설정과 캐시 2종을 대조했다. 신규 크래시 0건, 공용 잠금 해제와 실행 프로세스 0개를 확인했다. 다른 프로필, 빈 캐시, 외부 동시 변경과 장기 플레이는 후속 검증 대상이다.
+
+## EngineTrial
+
+**1.2.1.5는 성능 시험 유지 Go, 기본 활성화·배포 No-Go.** 동일 DLL ABBA에서 메뉴 평균은 76.1065 → 74.4680초, 추가 A3·B3 포함 세 쌍은 75.9777 → 74.4553초다. 세 쌍 모두 76초 미만이었고 신규 두 축을 켜서 각각 1.857 / 1.420 / 1.290초 줄었다. 60초까지 14.4553초가 남는다. 첫 로드의 일관된 증가는 재현되지 않았다. 전투 상태가 세 쌍 모두 갈려 안전성 판정은 보류한다.
+
+### 측정 조건과 판정 범위
+
+2026-12-15, AE 1.6.1170, `TKL - MUNG ADDON - SPS Test`, 기존 캐시. [실행별 기록](engine.json)의 Verify는 두 노드의 관계를 먼저 확인한 계측판이다. Verify2는 최종 DLL로 두 엔진 옵션을 켜고 GlobalLocations 전수 대조와 OAR 종료 대조를 수행했다. 둘 다 시간 비교에서 제외한다. A와 B 모두 KID 검색·분배, OAR 일괄 갱신, FCL 완료 대기를 켰다. A는 신규 엔진 훅 없이, B는 두 엔진 옵션을 켜고 별도 대조 없이 측정했다. 켬과 끔의 차이는 B − A다.
+
+| 실행 | 배경 코어 기동 / 준비 | MO2→게임 | 게임→입력 | 입력→데이터 | 데이터→메뉴 | 메뉴 합계 | 첫 로드 | FCL 로드 구간 | 전투 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Verify 계측 | 0.93 / 0.38 | 14.326 | 16.804 | 23.288 | 21.568 | 75.986 | 24.154 | 23.319 | 미측정 |
+| Verify2 전수 | 0.91 / 0.41 | 14.248 | 16.826 | 22.977 | 21.444 | 75.495 | 24.129 | 23.275 | 미측정 |
+| A1 | 0.89 / 0.59 | 14.329 | 16.331 | 24.202 | 21.240 | 76.102 | 25.752 | 24.881 | 아니오 |
+| B1 | 1.12 / 0.37 | 14.248 | 16.784 | 22.805 | 20.408 | 74.245 | 24.291 | 23.439 | 예 |
+| B2 | 0.97 / 0.44 | 14.343 | 16.455 | 23.160 | 20.733 | 74.691 | 24.563 | 23.726 | 예 |
+| A2 | 0.81 / 0.34 | 14.180 | 16.366 | 24.241 | 21.324 | 76.111 | 24.482 | 23.637 | 아니오 |
+| A3 | 0.95 / 0.43 | 14.190 | 16.369 | 23.978 | 21.183 | 75.720 | 24.649 | 23.823 | 아니오 |
+| B3 | 0.94 / 0.41 | 14.270 | 16.337 | 23.026 | 20.797 | 74.430 | 25.688 | 24.873 | 예 |
+
+시간 단위는 초다. 입력과 데이터는 FCL의 kInputLoaded·kDataLoaded 로그 시각이다. 메뉴는 MO2 생성부터 Main Menu 열림·Loading Menu 닫힘·팝업 없음·SPS 입력 준비까지다. 첫 로드는 `TN_autotest_base` 로드 요청부터 플레이어와 HUD 준비, 메인·로딩 메뉴 해제까지다. 별도 FCL 열은 kPreLoadGame→kPostLoadGame이다. 기동 직전 약 3초의 배경 부하가 2코어를 넘으면 5초 대기 후 재측정하도록 했고 8회 모두 첫 표본에서 통과했다. 시작한 정식 실행을 제외하지 않았다.
+
+- **구간별 효과**. 세 쌍 평균 입력→데이터는 24.1403 → 22.9970초다. 이 안의 입력→LoadAccel 첫 호출은 6.3053 → 5.2437초다. 데이터→메뉴는 21.2491 → 20.6463초다. 이 두 큰 구간에서 합계 1.7461초 줄고 입력 전 구간이 0.2238초 길어져 순단축 1.5223초다. 기존 두 상한 합계 1.97초 대비 약 77%다. 두 축을 함께 켰으므로 각 축의 독립 순효과를 분리한 수치는 아니다.
+- **수신 구간**. KID·OAR·FCL 수신 합계는 4.9588 → 4.9148초, 기타 수신 16.9036 → 16.0720초, 수신 밖은 54.1152 → 53.4685초였다. 이 분할은 위 시간대와 겹친다. [이전 ComboTrial](combo.json)의 세 기능 모두 끔 83.0010초와 켬 78.1875초는 당시의 비교값이다. 그 차이를 이번 실측에 합산하지 않는다. 73.0305초도 그때 세 수신 구간을 뺀 계산값이다.
+- **첫 로드**. ABBA 평균은 25.117 → 24.427초다. 세 쌍은 24.9610 → 24.8473초, 쌍별 −1.461 / +0.081 / +1.039초다. FCL 내부 구간도 −1.442 / +0.089 / +1.050초여서 1.2초 간격의 HUD 상태 조회만으로 편차를 설명하기 어렵다. [이전 RootTrial](root.json)의 +0.385 / +0.323초, 평균 +0.354초와 같은 지속적 증가는 재현되지 않았다. 첫 쌍의 감소가 평균을 좌우하고 두 쌍은 오히려 증가했다. 이전 증가가 우연이었다거나 이번에 회귀가 없다고 확정할 근거는 부족하다.
+- **월드와 전투**. 8회 모두 35초 관찰 후 기준 월드 차이·팝업·새 크래시 0건, 저널 열기·닫기 성공이다. 6회 시간 비교에서 로드 직후 체력 280, 매지카 100은 같았지만 관찰 종료 시점 Actor.IsInCombat은 A 0/3, B 3/3이었다. 월드 대조 필드 밖의 차이다. 전투 진입 시점과 원인은 미확인이다. 다음에는 전투 개입이 없는 세이브와 같은 세이브의 시간대별 전투 기록을 병행하고 단독 토글로 분리한다.
+- **공통 검증**. 8회 모두 수신 순서 282개, D3D 적중 118개, KID 5,786행이 기준과 일치했다. HighHeel은 순서대로 503 / 503 / 499 / 503 / 499 / 503 / 499 / 499개로 기존 두 기준 안에서 변했다. OAR 두 프로젝트의 입력 순서는 Verify2와 나머지 실행 사이에 달랐으며 구성·요청 집합과 원본 로그 집계는 같았다. FCL은 1,889적중·0생성·기존 검증 불일치 9건으로 동일했고 LoadAccel 불일치 0건이다.
+
+### 노드와 접두사
+
+- [검사 코드](../../startup/engine/EngineTrial.cpp)와 [노드 전달부](../../startup/engine/LocationNode.asm)는 ID 69914 한 호출의 스택에 상태를 두고, 그 호출이 목록을 잠근 동안 슬롯 3을 호출하는 위치 `0xD0CBA1`의 복귀 PC와 RBX를 확인한다. RBX의 +8은 현재 객체, +0은 다음 노드다. 위치 객체에서 vtable 188191과 +0x10 문자열을 읽는다. 문자열·주소 원문은 출력하지 않는다.
+- Verify의 로더 스레드에서 88,051회 순회 중 127회는 첫 위치에서 끝났고, 87,924회는 서로 다른 노드 2개와 객체 2개를 연달아 방문했다. 두 번째 노드가 첫 노드의 next인 경우, 접두사 포인터가 같은 경우, 접두사 문자열이 같은 경우 각각 87,924건이다. ID 70164가 거짓을 반환한 175,848건은 같은 루프 안에서 실제 경로가 동일한 87,924쌍이었다. 첫 계측판 SHA-256은 `23A892B0C847B2AFB9B0F5464B59397FB30575E296A6ED19827C2A0D6D623632`이다.
+- Verify2에서 원본 GetFileAttributesExA 175,975건은 파일 127건, **디렉터리 4건**, 오류 2·3의 실패 175,844건으로 나뉜다. 디렉터리에서도 70164가 거짓을 반환하므로 API 실패와 2쌍 차이가 났다. [생략 조건](../../startup/engine/Location.h)을 만족한 87,922쌍 전부 원본 두 번째 방문의 합성 경로·오류·반환값을 비교했다. 불일치와 생략은 0건이다.
+- [AttrTrial](#attrtrial--데이터-알림의-동기-스트림-속성-조회)의 요청 간 재사용과 구분한다. 같은 잠금 범위, 같은 동기 읽기 루프의 첫 두 loose 방문만 취급한다. 첫 방문이 원본 1회 조회로 실패해 출력 쓰기 전 EAX=1로 돌아왔고 두 번째의 노드·위치 객체가 별개이며 인접하고 접두사 포인터·내용과 요청 이름이 같아야 한다. 절대 경로와 1ms 상한을 검사한다. B는 두 번째 69987 진입에서 원래 오류와 1을 반환한다. 추가 GetFileAttributesA는 호출하지 않는다. 재진입·외부 스레드·쓰기·디렉터리는 원본으로 처리한다. 메뉴에서 두 MinHook 대상과 IAT를 복구한다.
+- 목록 잠금은 외부 파일 생성이나 USVFS 매핑 전환까지 동결하지 않는다. 두 방문 사이의 변경 가능성은 남는다. 경로·캐시 분포가 다른 환경에서는 전수 대조부터 재시도한다.
+
+### 마스터 크기 비교
+
+- [RootTrial](#게임-루트-마스터-파일의-즉시-반복-실패)의 [정적 검사](../../startup/walkcache/root_reference.py)를 같은 참조 이미지와 Address Library에 재실행했다. ID 13753에서 `0x1B984F`의 유일한 직접 호출이 끝나면 `0x1B9854`는 RCX를 다시 설정한다. 실제 다음 호출은 `0x1B9857`이고 대상 `0x1C8EE0` 첫 명령이 `movzx eax, byte ptr [rcx+0x438]`이다. 반환값 소비 없이 덮어쓰며 ID 13958의 결과 플래그는 호출자 데이터에 저장되지 않는다.
+- ID 13958의 217바이트, 호출부 13바이트, 후속 접근자 전체 13바이트 SHA-256을 확인하고 입력 초기화부터 데이터 알림까지 지정한 복귀 PC에만 적용한다. 타 호출자는 원본을 호출한다. 두 검증 실행에서 각각 진입 4,027회 전부 생략, 타 호출 0건이었다. 이 수는 함수 호출 수다. 이전 RootTrial의 18,837건은 내부 검색 횟수라 단위가 다르다. 타 모드가 파일 검색 자체에 기대는 부수 효과와 다른 런타임은 미검증이다.
+
+### 적용과 재현
+
+- `527f815`에서 [빌드](../../startup/trace/build-msvc.ps1) `-ActiveStartupSuite -TestStartupSuite -Phase3 -SourceTrial -EngineTrial -BuildRoot G:\skyrim-build\SkyrimStartup\engine21 -PrebuiltLibDir G:\skyrim-build\SkyrimStartup\native\windows\x64\releasedbg`. 최종 DLL SHA-256 `B25B5BE6CFC1C1D45D889F190A7C843ABFBE6E3929394407DF9E95CF59852B25`. Load·Query·Version export, KID 38개의 자동 dumpbin unwind 정보(LocationNode의 `.allocstack 38h`는 정적 확인, 자동 dumpbin 범위는 KidLoops.obj), C++ 토글 32조합과 오류·만료·디렉터리 반례를 확인했다. 게임 내 공용 트램펄린은 전부 120/512바이트다. 신규 MinHook 대상은 별도다.
+- 생성 INI의 [GlobalLocations]와 [MasterSize]는 Enabled=0, Audit=0이다. 시험 때 [KidTrial]·[OarBatch]·[FclCompletion]은 항상 Enabled=1, Audit=0으로 설정했다. A에는 신규 모듈 로그가 없고 B는 두 모듈을 활성화했다. B 세 번 모두 마스터 검색 함수 4,027회와 두 번째 방문 87,922회를 생략했고 loose 원본 호출은 88,053회였다. 고유 노드·객체·접두사 수는 전수에서만 수집한다. Verify와 Verify2만 GlobalLocations Audit=1, OarBatch VerifyEnd=1이다.
+- 매회 공용 잠금·백업·변경 등록, 커밋 여유 45GB 이상과 프로세스 부재를 확인했다. 원본 DLL이나 설정을 교체하지 않고 시험용 DLL·INI 두 파일만 임시 추가했다. 소유권 확인 후 무저장 qqq, MO2 종료와 Root Builder 정리, 휴지통 회수, 세이브 355개·스크린샷 288장·원본 모드·USVFS·MO2 설정·캐시 두 종류 일치, 잠금 해제를 확인했다. Verify와 A1에서 작업 트리 파일 목록이 달라진 것은 집계 코드·검사·결과 문서 작업과 겹친 것이다. 게임 스냅샷은 매회 동일했다.
+- 원본 7종은 실행별 `.local/suiteEngine21<실행>/B1/logs`에 보존했다. ActiveStartupSuite, skse64(DPAPI CurrentUser), LoadAccel, Modex, po3_KeywordItemDistributor, OpenAnimationReplacer, FasterCellLookup이다. 같은 계정에서 [정식 집계](../../startup/oar/capture_oarfcl.py) `python -B -X utf8 -m startup.oar.capture_oarfcl --engine .local/suiteEngine21Verify2/B1 --replay`의 실행명을 표 순서대로 바꾼 8개 live.json과 [종합 집계](../../startup/engine/compare_trial.py) `python -B -X utf8 -m startup.engine.compare_trial .local` 출력이 바이트 일치했다. engine.json SHA-256은 `f02c0cbdad7a7682e148e78b019bc0aa074e3ea27111f6a6b614a6ade10a2798`이다. 기존 kid.json·oarfcl.json·combo.json도 재생 결과가 바이트 일치했다.
+- [추가 검사](../../tests/test_engine_trial.py) 포함 Python 678개와 기존 Beta 1 ZIP 검증 통과. 변경한 공통 C++ 소스·헤더 및 통합 검사에서 공통 include 본문을 제외하고 include 지시문을 보존한 MSVC `/EP /Zc:preprocessor` 토큰은 1.1.0, Beta 1, Phase 3, 1.2.0.13~16, 1.2.1.1~3 모두 `527f815`와 일치했다. 구버전별 DLL 재빌드·실행은 하지 않았다.
+
+### 직전 검토 보완
+
+- [KID observe 스텁](../../startup/kid/KidLoops.asm)의 가상 복귀 PC를 `rva+0x10D+9`로 옮겼다. 원본 19개에서 모두 같은 RUNTIME_FUNCTION 안의 `49 3B F5`였다. [단위 검사](../../tests/ComboTrial.cpp)가 실제 스텁과 RtlAddFunctionTable로 등록한 v1 함수를 연속으로 unwind한다. E9 지점은 홈 공간을 복귀 PC로 잘못 읽고 +9는 호출자 PC·RSP·RBX를 복원했다. 실제 게임 예외를 강제로 발생시키지는 않았다. 어셈블리 한 명령 변경은 기존 1.2.1.2 KidTrial과 1.2.1.4 ComboTrial 재빌드에도, 아래 OAR VerifyEnd 보완은 1.2.1.4 ComboTrial 재빌드에도 반영된다.
+- [OAR 종료 대조](../../startup/oar/SuiteOar.cpp)는 생략 후보가 된 이력이 있는 목록만 검사한다. 표본 대조로 이후 일괄 생략을 증명한 경우를 포함한다. 무관한 빈 목록과 미준비 목록은 제외하고, 대상의 안정성 상실·스냅샷 실패·대조 0건은 계속 실패 처리한다. Verify2에서 1,054목록 21,496행과 2,103목록 43,560행을 대조해 순서·플래그·무효 모두 0건이었다.
+- [MSVC 스크립트](../../startup/trace/build-msvc.ps1)는 Microsoft.VisualBasic을 먼저 로드하고 테스트가 폴더 생성 직후 등록 메시지를 flush하면 finally에서 휴지통으로 보낸다. Windows PowerShell 5.1.26100.10248로 해당 블록을 실행해 정상 종료와 생성 직후 ExitProcess(27) 양쪽에서 잔여 SuiteTest 폴더 0개를 확인했다. 실패는 상위 스크립트에 전달됐다.
 
 ## ComboTrial · KID와 OAR 및 FCL 통합
 

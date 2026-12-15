@@ -709,7 +709,9 @@ class Documents(unittest.TestCase):
         text = suite.readme().decode()
         config = (suite.SUITE / 'SuiteConfig.h').read_text(encoding='utf-8')
         names = config.split('moduleNames[]', 1)[1].split('};', 1)[0]
-        defaults = re.sub(r'#ifdef STARTUP_(?:(?:OAR|OAR_FCL|CAST|FILE|SOURCE|QUERY|KID|ROOT|ATTR)_TRIAL|PHASE3).*?#endif', '', names, flags=re.S)
+        engine, = re.findall(r'#ifdef STARTUP_ENGINE_TRIAL(.*?)#endif', names, flags=re.S)
+        self.assertEqual(re.findall(r'"(\w+)"', engine), ['GlobalLocations', 'MasterSize'])
+        defaults = re.sub(r'#ifdef STARTUP_(?:(?:OAR|OAR_FCL|CAST|FILE|SOURCE|QUERY|KID|ROOT|ATTR|ENGINE)_TRIAL|PHASE3).*?#endif', '', names, flags=re.S)
         modules = re.findall(r'"(\w+)"', defaults)
         self.assertEqual(len(modules), 12)
         header = (suite.SUITE / 'SuiteModules.h').read_text(encoding='utf-8')

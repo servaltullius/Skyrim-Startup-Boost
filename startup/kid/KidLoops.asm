@@ -23,9 +23,9 @@ select&n proc frame
     jmp qword ptr [KidResume + 8*n]
 select&n endp
 observe&n proc frame
-    ; KidAdvance is a trampoline. Unwind to the original increment site.
+    ; Past the patched increment: E9 looks like a tail epilogue to v1 unwind.
     mov r11, qword ptr [KidResume + 8*n]
-    lea r11, [r11 + 10dh - 7]
+    lea r11, [r11 + 10dh + 9 - 7]
     push r11
     sub rsp, 28h
     .allocstack 28h

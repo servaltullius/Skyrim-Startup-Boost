@@ -38,6 +38,9 @@ namespace startup::suite {
 #ifdef STARTUP_OAR_FCL_TRIAL
         FclCompletion, OarBatch,
 #endif
+#ifdef STARTUP_ENGINE_TRIAL
+        GlobalLocations, MasterSize,
+#endif
         Count
     };
     inline constexpr std::string_view moduleNames[]{
@@ -72,6 +75,9 @@ namespace startup::suite {
 #ifdef STARTUP_OAR_FCL_TRIAL
         "FclCompletion", "OarBatch",
 #endif
+#ifdef STARTUP_ENGINE_TRIAL
+        "GlobalLocations", "MasterSize",
+#endif
     };
     inline constexpr auto moduleCount = std::size(moduleNames);
     static_assert(moduleCount == static_cast<std::size_t>(Module::Count));
@@ -101,6 +107,10 @@ namespace startup::suite {
 #endif
             modules[static_cast<std::size_t>(Module::FclCompletion)].enabled = false;
             modules[static_cast<std::size_t>(Module::OarBatch)].enabled = false;
+#ifdef STARTUP_ENGINE_TRIAL
+            modules[static_cast<std::size_t>(Module::GlobalLocations)].enabled = false;
+            modules[static_cast<std::size_t>(Module::MasterSize)].enabled = false;
+#endif
         }
 #endif
 #ifdef STARTUP_ATTR_TRIAL

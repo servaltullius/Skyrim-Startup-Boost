@@ -76,6 +76,9 @@ namespace startup::suite {
     }
 
     inline bool needsMenu(const Config& cfg) noexcept {
+#ifdef STARTUP_ENGINE_TRIAL
+        if (cfg.allows(Module::GlobalLocations)) return true;
+#endif
 #ifdef STARTUP_OAR_FCL_TRIAL
         if (cfg.allows(Module::FclCompletion)) return true;
 #endif
@@ -94,6 +97,10 @@ namespace startup::suite {
 
 #ifdef STARTUP_SUITE_MODULE
     const Config& settings() noexcept;
+#ifdef STARTUP_ENGINE_TRIAL
+    namespace MasterSize { void start(); void finish(); }
+    namespace GlobalLocations { void start(); void finish(); }
+#endif
 #ifdef STARTUP_OAR_FCL_TRIAL
     namespace FclCompletion { void start(); void finish(); }
 #endif
