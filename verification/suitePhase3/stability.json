@@ -1,0 +1,467 @@
+{
+  "payload": {
+    "ActiveStartupSuite.dll": "5A714A4E33A947BFACB4FA367BF071CA6C632FACF40E8471DEAFB960C565EA2A",
+    "ActiveStartupSuite.ini": "33D143D7422203973E3948CAD8BD0569EF831AB8B543BC8F5DD0CDBD38D5A493"
+  },
+  "settings": {
+    "checks": {
+      "B45-initial": {
+        "keys": 1065,
+        "expanded": 131,
+        "case": 0,
+        "lookup_missing": 0,
+        "alias_mismatch": 0,
+        "changed_available": 0,
+        "disk_verified": 0
+      },
+      "B45-reloaded": {
+        "keys": 1065,
+        "expanded": 131,
+        "case": 0,
+        "lookup_missing": 4,
+        "alias_mismatch": 0,
+        "changed_available": 0,
+        "disk_verified": 4
+      },
+      "B46-initial": {
+        "keys": 1065,
+        "expanded": 131,
+        "case": 109,
+        "lookup_missing": 4,
+        "alias_mismatch": 4,
+        "changed_available": 0,
+        "disk_verified": 4
+      },
+      "B47-initial": {
+        "keys": 1065,
+        "expanded": 131,
+        "case": 0,
+        "lookup_missing": 0,
+        "alias_mismatch": 0,
+        "changed_available": 0,
+        "disk_verified": 0
+      },
+      "B47-reloaded": {
+        "keys": 1065,
+        "expanded": 131,
+        "case": 0,
+        "lookup_missing": 4,
+        "alias_mismatch": 0,
+        "changed_available": 0,
+        "disk_verified": 4
+      },
+      "B48-initial": {
+        "keys": 1065,
+        "expanded": 131,
+        "case": 109,
+        "lookup_missing": 5,
+        "alias_mismatch": 5,
+        "changed_available": 0,
+        "disk_verified": 5
+      },
+      "B54-initial": {
+        "keys": 1065,
+        "expanded": 131,
+        "case": 109,
+        "lookup_missing": 1,
+        "alias_mismatch": 1,
+        "changed_available": 0,
+        "disk_verified": 1
+      },
+      "B54-settled": {
+        "keys": 1065,
+        "expanded": 131,
+        "case": 109,
+        "lookup_missing": 0,
+        "alias_mismatch": 0,
+        "changed_available": 0,
+        "disk_verified": 0
+      },
+      "B55-initial": {
+        "keys": 1065,
+        "expanded": 131,
+        "case": 109,
+        "lookup_missing": 3,
+        "alias_mismatch": 3,
+        "changed_available": 0,
+        "disk_verified": 3
+      },
+      "B55-settled": {
+        "keys": 1065,
+        "expanded": 131,
+        "case": 109,
+        "lookup_missing": 0,
+        "alias_mismatch": 0,
+        "changed_available": 0,
+        "disk_verified": 0
+      }
+    },
+    "slot_values": 109,
+    "chunk_equal": {
+      "PLGN": 157706,
+      "INTV": 4244,
+      "FLOV": 3917,
+      "STRV": 54787,
+      "FORV": 844,
+      "FLOL": 551,
+      "STRL": 103770,
+      "FORL": 2818
+    },
+    "different": []
+  },
+  "runs": {
+    "B45": {
+      "commit": "ba0e5d4ac99a2c6b0cfb982ee6f6efb51cccc4f9",
+      "installed": false,
+      "menu": 146.2,
+      "load": 18.413,
+      "fingerprints": 6,
+      "original_files": 355,
+      "ctd": false,
+      "missing_diagnostics": 0
+    },
+    "B46": {
+      "commit": "ba0e5d4ac99a2c6b0cfb982ee6f6efb51cccc4f9",
+      "installed": false,
+      "menu": 157.4,
+      "load": 19.04,
+      "fingerprints": 6,
+      "original_files": 355,
+      "ctd": false,
+      "missing_diagnostics": 0
+    },
+    "B47": {
+      "commit": "9de91c36d5dfef3af149521a95d6ca0ba3dc91cd",
+      "installed": true,
+      "menu": 75.187,
+      "load": 18.474,
+      "fingerprints": 6,
+      "original_files": 355,
+      "ctd": false,
+      "missing_diagnostics": 0
+    },
+    "B48": {
+      "commit": "9de91c36d5dfef3af149521a95d6ca0ba3dc91cd",
+      "installed": true,
+      "menu": 72.424,
+      "load": 23.226,
+      "fingerprints": 6,
+      "original_files": 355,
+      "ctd": false,
+      "missing_diagnostics": 0
+    },
+    "B50": {
+      "commit": "0f9e6458a7436ace1c0169e445f728e31784e33c",
+      "installed": true,
+      "menu": 72.783,
+      "load": 17.23,
+      "fingerprints": 6,
+      "original_files": 355,
+      "ctd": true,
+      "missing_diagnostics": 8,
+      "play": {
+        "seconds": 645.8,
+        "counts": {
+          "world": 64,
+          "move": 10,
+          "journal": 2,
+          "save": 1,
+          "reload": 2,
+          "segment": 6,
+          "outside": 1,
+          "travel": 1,
+          "inside": 1
+        },
+        "cells": [
+          "0x00009655",
+          "0x00009732",
+          "0x000165A3"
+        ],
+        "combat_samples": 18,
+        "dead": false,
+        "verified_travel": 1,
+        "journal_cycles": 2,
+        "displacement_samples": 9,
+        "vm_overstress": 2,
+        "max_frozen": 0,
+        "probes": []
+      }
+    },
+    "B51": {
+      "commit": "bb5abca49e5e89b394c564d9e953056376ca61ce",
+      "installed": false,
+      "menu": 153.892,
+      "load": 18.791,
+      "fingerprints": 6,
+      "original_files": 355,
+      "ctd": true,
+      "missing_diagnostics": 0,
+      "backed_up": 3025,
+      "recovered": 5,
+      "play": {
+        "seconds": 628.0,
+        "counts": {
+          "world": 63,
+          "move": 10,
+          "journal": 2,
+          "save": 1,
+          "reload": 2,
+          "segment": 6,
+          "console_request": 3,
+          "console_response": 3,
+          "outside": 1,
+          "travel": 1,
+          "inside": 1
+        },
+        "cells": [
+          "0x00009655",
+          "0x00009732",
+          "0x000165A3"
+        ],
+        "combat_samples": 4,
+        "dead": false,
+        "verified_travel": 1,
+        "journal_cycles": 2,
+        "displacement_samples": 10,
+        "vm_overstress": 2,
+        "max_frozen": 0,
+        "probes": []
+      }
+    },
+    "B52": {
+      "commit": "7c680f16442bb446de0c348b85e32b34abd86a73",
+      "installed": false,
+      "menu": 155.614,
+      "load": 19.318,
+      "fingerprints": 6,
+      "original_files": 355,
+      "ctd": false,
+      "missing_diagnostics": 0,
+      "backed_up": 3027,
+      "recovered": 7,
+      "play": {
+        "seconds": 102.0,
+        "counts": {
+          "world": 9,
+          "console_request": 1,
+          "console_response": 1,
+          "arrived": 1,
+          "segment": 1
+        },
+        "cells": [
+          "0x00009732",
+          "0x000165A3"
+        ],
+        "combat_samples": 0,
+        "dead": false,
+        "verified_travel": 0,
+        "journal_cycles": 0,
+        "displacement_samples": 0,
+        "vm_overstress": 0,
+        "max_frozen": 0,
+        "probes": []
+      }
+    },
+    "B53": {
+      "commit": "a0ba60f05978ceab449ef58f12a4de4be31033b6",
+      "installed": true,
+      "menu": 82.509,
+      "load": 20.257,
+      "fingerprints": 6,
+      "original_files": 355,
+      "ctd": false,
+      "missing_diagnostics": 0,
+      "backed_up": 3029,
+      "recovered": 5,
+      "play": {
+        "seconds": 3635.6,
+        "counts": {
+          "world": 345,
+          "move": 49,
+          "journal": 13,
+          "save": 10,
+          "reload": 27,
+          "segment": 35,
+          "console_request": 2,
+          "console_response": 2,
+          "outside": 1,
+          "travel": 4,
+          "death": 1,
+          "lookup": 6
+        },
+        "cells": [
+          "0x00009655",
+          "0x00009732",
+          "0x000165A3"
+        ],
+        "combat_samples": 1,
+        "dead": true,
+        "verified_travel": 4,
+        "journal_cycles": 13,
+        "displacement_samples": 48,
+        "vm_overstress": 5,
+        "max_frozen": 0,
+        "probes": [
+          {
+            "phase": 9,
+            "order": 0,
+            "keys": 77,
+            "enumerated": 77,
+            "misses": 0,
+            "retry_equal": 0,
+            "lower_misses": 0
+          },
+          {
+            "phase": 9,
+            "order": 1,
+            "keys": 77,
+            "enumerated": 77,
+            "misses": 0,
+            "retry_equal": 0,
+            "lower_misses": 0
+          },
+          {
+            "phase": 19,
+            "order": 0,
+            "keys": 77,
+            "enumerated": 77,
+            "misses": 0,
+            "retry_equal": 0,
+            "lower_misses": 0
+          },
+          {
+            "phase": 19,
+            "order": 1,
+            "keys": 77,
+            "enumerated": 77,
+            "misses": 0,
+            "retry_equal": 0,
+            "lower_misses": 0
+          },
+          {
+            "phase": 29,
+            "order": 0,
+            "keys": 77,
+            "enumerated": 77,
+            "misses": 0,
+            "retry_equal": 0,
+            "lower_misses": 0
+          },
+          {
+            "phase": 29,
+            "order": 1,
+            "keys": 77,
+            "enumerated": 77,
+            "misses": 0,
+            "retry_equal": 0,
+            "lower_misses": 0
+          }
+        ]
+      }
+    },
+    "B54": {
+      "commit": "390eccbfbb7dea1fa8d39a3d4c3a9bcbf79d17f8",
+      "installed": false,
+      "menu": 153.385,
+      "load": 23.356,
+      "fingerprints": 6,
+      "original_files": 355,
+      "ctd": false,
+      "missing_diagnostics": 0,
+      "live_slot_counts": [],
+      "backed_up": 3030,
+      "recovered": 6,
+      "play": {
+        "seconds": 23.4,
+        "counts": {
+          "world": 2,
+          "lookup": 2
+        },
+        "cells": [
+          "0x000165A3"
+        ],
+        "combat_samples": 0,
+        "dead": false,
+        "verified_travel": 0,
+        "journal_cycles": 0,
+        "displacement_samples": 0,
+        "vm_overstress": 0,
+        "max_frozen": 0,
+        "probes": [
+          {
+            "phase": 9,
+            "order": 0,
+            "keys": 77,
+            "enumerated": 77,
+            "misses": 0,
+            "retry_equal": 0,
+            "lower_misses": 0
+          },
+          {
+            "phase": 9,
+            "order": 1,
+            "keys": 77,
+            "enumerated": 77,
+            "misses": 0,
+            "retry_equal": 0,
+            "lower_misses": 0
+          }
+        ]
+      }
+    },
+    "B55": {
+      "commit": "390eccbfbb7dea1fa8d39a3d4c3a9bcbf79d17f8",
+      "installed": true,
+      "menu": 79.107,
+      "load": 19.147,
+      "fingerprints": 6,
+      "original_files": 355,
+      "ctd": false,
+      "missing_diagnostics": 0,
+      "live_slot_counts": [
+        5,
+        13,
+        62
+      ],
+      "backed_up": 3031,
+      "recovered": 7,
+      "play": {
+        "seconds": 24.4,
+        "counts": {
+          "world": 2,
+          "lookup": 2
+        },
+        "cells": [
+          "0x000165A3"
+        ],
+        "combat_samples": 0,
+        "dead": false,
+        "verified_travel": 0,
+        "journal_cycles": 0,
+        "displacement_samples": 0,
+        "vm_overstress": 0,
+        "max_frozen": 0,
+        "probes": [
+          {
+            "phase": 9,
+            "order": 0,
+            "keys": 77,
+            "enumerated": 77,
+            "misses": 0,
+            "retry_equal": 0,
+            "lower_misses": 0
+          },
+          {
+            "phase": 9,
+            "order": 1,
+            "keys": 77,
+            "enumerated": 77,
+            "misses": 0,
+            "retry_equal": 0,
+            "lower_misses": 0
+          }
+        ]
+      }
+    }
+  }
+}
