@@ -67,18 +67,30 @@ def protect(files, template, resave, reload):
             raw={key.lower():key for key in ordered}
             if len(raw)!=len(ordered) or sorted(raw)!=sorted(key.lower() for key in original):
                 raise ValueError("Missing, extra or ambiguous StorageUtil key")
+            missing_keys=[]
+            def read_value(query):
+                pap('sample',action='call',script='StorageUtil',function='Get'+kind+'Value',args=[who,query,missing])
+                value=out.pop('sample')['returned']
+                if value!=missing:
+                    return value
+                second={'Int':-2147483646,'Float':-99998.0,'String':'__absent_2__'}[kind]
+                pap('sample',action='call',script='StorageUtil',function='Has'+kind+'Value',args=[who,query])
+                exists=out.pop('sample')['returned']
+                pap('sample',action='call',script='StorageUtil',function='Get'+kind+'Value',args=[who,query,second])
+                retry=out.pop('sample')['returned']
+                if exists is True and retry==missing:
+                    return value
+                missing_keys.append({'name':hashlib.sha256(query.encode()).hexdigest(),
+                                     'has':exists,'second_default':retry==second})
+                return None
+            aliases={}
             for key in original:
                 other=raw[key.lower()]
                 if key==other:
                     continue
                 if not key.isascii() or not other.isascii():
                     raise ValueError("Unexpected non-ASCII change")
-                values=[]
-                for query in (key,other):
-                    pap('sample',action='call',script='StorageUtil',function='Get'+kind+'Value',args=[who,query,missing])
-                    values.append(out.pop('sample')['returned'])
-                if missing in values or values[0]!=values[1]:
-                    raise ValueError("StorageUtil case changed a lookup")
+                aliases[key]=read_value(other)
             ordered=original""".replace("REFERENCE", reference),
         )
         edit(
@@ -90,16 +102,23 @@ def protect(files, template, resave, reload):
             extras={}
             for name in sample:""",
         )
+        body=files[Path("settings.py")].decode()
+        start=body.index("                pap('sample',",body.index("            for name in sample:"))
+        stop=body.index("                digest=lambda",start)
+        edit("settings.py",body[start:stop],"                value=read_value(name)\n")
         edit(
             "settings.py",
             "                checks[group]['values'][digest(name)]=digest(value)",
             """
                 extras[digest(name)]=digest(value)
+            checks[group]['missing']=missing_keys
+            checks[group]['alias_mismatch']=[digest(k) for k,v in aliases.items() if digest(v)!=extras[digest(k)]]
             checks[group]['expanded']=extras
             subset=ordered if len(ordered)<12 else [ordered[i*(len(ordered)-1)//11] for i in range(12)]
             checks[group]['values']={digest(name):extras[digest(name)] for name in subset}
             checks[group]['case_aliases']=sum(k!=raw[k.lower()] for k in original)""",
         )
+        edit("settings.py", "            extras={}", "            extras={}\n            digest=lambda v:hashlib.sha256(json.dumps(v).encode()).hexdigest()")
     arg = " " + slot if slot else ""
     edit(
         "init.ps1",

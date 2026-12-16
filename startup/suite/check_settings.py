@@ -24,6 +24,7 @@ def compare_values(before, after):
     for group in sorted(GROUPS):
         a, b = before[group], after[group]
         for g in (a, b):
+            require(not g.get("missing") and not g.get("alias_mismatch"), "StorageUtil lookup or case mismatch")
             require(
                 len(g["values"]) == min(12, g["count"]) and len(g["keys"]) == 64,
                 "Incomplete StorageUtil sample",
