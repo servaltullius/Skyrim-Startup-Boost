@@ -25,9 +25,9 @@ Pair ActiveStartupSuite.dll with [NexusTrial.ini](startup/suite/NexusTrial.ini) 
 
 The public history masks one local test slot name. Historical commit identifiers in benchmark records refer to the development repository. Local saves, crash dumps, logs, PDBs and personal builds are not distributed.
 
-## Test 2 · one SKSE plugin for Steam 1.5.97 and 1.6.1170
+## Test 3 · one SKSE plugin for Steam 1.5.97 and 1.6.1170
 
-Use the universal checkout (Boost-1.2.1.12-Sources.zip) with the same dependency archive. The Test 1 tag alone lacks these changes. Use a clean output directory with the dependency library in $lib from above.
+Use the universal checkout (Boost-1.2.1.13-Sources.zip) with the same dependency archive. The Test 1 tag alone lacks these changes. Use a clean output directory with the dependency library in $lib from above.
 
 ```powershell
 $dual = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
