@@ -60,7 +60,9 @@ class TestIsolatedProfile(unittest.TestCase):
 
     def test_soak_import(self):
         from startup.suite.harness.scene import prepare
-        import hashlib, runpy, contextlib
+        import hashlib
+        import runpy
+        import contextlib
 
         (self.e / "ActiveStartupSuite.dll").write_bytes(b"fixture")
         (self.e / "ActiveStartupSuite.ini").write_bytes(
@@ -83,9 +85,32 @@ class TestIsolatedProfile(unittest.TestCase):
                 self.assertTrue(callable(env[key]))
             self.assertEqual(env["SAVES_DIR"].parent.name, "SPS Suite QA B99")
 
+    def test_direct_modes(self):
+        import contextlib
+        import hashlib
+        from startup.suite.harness.scene import prepare
+
+        (self.e / "ActiveStartupSuite.dll").write_bytes(b"fixture")
+        (self.e / "ActiveStartupSuite.ini").write_bytes(
+            Path("startup/suite/NexusTrial.ini").read_bytes()
+        )
+        with contextlib.chdir(self.d):
+            Path(".local").mkdir()
+            for tag, mode in [("B94", "direct"), ("B95", "direct-installed")]:
+                d = prepare(
+                    tag, self.e, hashlib.sha256(b"fixture").hexdigest(), False, stock=True, public=mode
+                )
+                body = (d / "round.ps1").read_text()
+                self.assertIn("$phase=6", body)
+                self.assertIn("while($phase -lt 7)", body)
+                self.assertIn(
+                    "$removed=$" + str(mode == "direct").lower(), (d / "common.ps1").read_text()
+                )
+
     def test_recheck(self):
         from startup.suite.harness.scene import prepare
-        import hashlib, contextlib
+        import hashlib
+        import contextlib
 
         (self.e / "ActiveStartupSuite.dll").write_bytes(b"fixture")
         (self.e / "ActiveStartupSuite.ini").write_bytes(

@@ -14,7 +14,8 @@ def isolate(d, tag, mode, source):
             raise ValueError((name, a))
         p.write_bytes(s.replace(a, b).encode())
 
-    long = mode in ("soak", "journey", "control-play", "direct")
+    direct = mode in ("direct", "direct-installed")
+    long = direct or mode in ("soak", "journey", "control-play")
     removed = mode in ("removed", "uninstall", "control-play", "direct")
     if not (long or removed or mode in ("save", "restart")):
         raise ValueError(mode)
@@ -129,12 +130,12 @@ $removed=$REMOVED
     $env:SPS_CLONE_PROFILE=$null""",
         )
 
-        if removed:
+        if removed or direct:
             replace(r, "while([datetime]::UtcNow -lt $end)", "while($phase -lt 7)")
 
         if mode == "journey":
             replace(r, "$d $slot $phase", "$d $slot $phase journey")
-        if mode == "direct":
+        if direct:
             replace(r, "    $phase=0", "    $phase=6")
             replace(r, "phases=$phase", "phases=($phase-6)")
 
