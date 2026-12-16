@@ -14,7 +14,18 @@ OLD = {
 
 
 def prepare(
-    tag, folder, dll_sha, enabled, resave=False, personal=False, prior=None, reload=None, stock=False
+    tag,
+    folder,
+    dll_sha,
+    enabled,
+    resave=False,
+    personal=False,
+    prior=None,
+    reload=None,
+    stock=False,
+    stability=False,
+    public=None,
+    source=None,
 ):
     if not re.fullmatch(r"B[1-9][0-9]+", tag):
         raise ValueError("Expected a numbered trial")
@@ -89,6 +100,27 @@ def prepare(
         output.parent.mkdir(exist_ok=True)
         with output.open("xb") as file:
             file.write(data)
+    if stability:
+        if not stock:
+            raise ValueError("General load restricted to stock root trials")
+        path = dst / "round.ps1"
+        body = path.read_text()
+        gate = "if($history[-1].within_two_cores){break}"
+        if body.count(gate) != 1:
+            raise ValueError("Missing CPU gate")
+        path.write_bytes(
+            body.replace(
+                gate,
+                "if($history[-1].within_two_cores -or ($history.Count -ge 3 -and $history[-1].background_cores -le 6)){break}",
+            ).encode()
+        )
+        (dst / "stability-only.txt").write_text("Exclude from G2; general load stability only.")
+    if public:
+        from .public import isolate
+
+        if not stock or reload or resave:
+            raise ValueError("Use stock roots and isolated public modes")
+        isolate(dst, tag, public, source)
     return dst
 
 
@@ -101,6 +133,9 @@ if __name__ == "__main__":
     p.add_argument("--resave", action="store_true")
     p.add_argument("--personal", action="store_true")
     p.add_argument("--stock", action="store_true")
+    p.add_argument("--stability", action="store_true")
+    p.add_argument("--public")
+    p.add_argument("--source")
     p.add_argument("--prior")
     p.add_argument("--reload")
     print(prepare(**vars(p.parse_args())))
