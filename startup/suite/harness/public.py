@@ -15,10 +15,12 @@ def isolate(d, tag, mode, source):
         p.write_bytes(s.replace(a, b).encode())
 
     long = mode in ("soak", "journey", "control-play", "direct")
-    removed = mode in ("removed", "control-play", "direct")
-    if not long and mode not in ("save", "restart", "removed"):
+    removed = mode in ("removed", "uninstall", "control-play", "direct")
+    if not (long or removed or mode in ("save", "restart")):
         raise ValueError(mode)
-    if (mode == "restart") != bool(source) or (source and not re.fullmatch("B[1-9][0-9]+", source)):
+    if (mode in ("restart", "uninstall")) != bool(source) or (
+        source and not re.fullmatch("B[1-9][0-9]+", source)
+    ):
         raise ValueError("Restart requires a verified previous slot")
     common = "common.ps1"
     run = "run.ps1"
@@ -82,7 +84,7 @@ $removed=$REMOVED
         '''    $env:SPS_CLONE_PROFILE=$null
     Write-Record "$d\\integrity-done.json"''',
     )
-    if mode in ("save", "restart"):
+    if mode in ("save", "restart", "uninstall"):
         tpl = "B19" if mode == "save" else "B17"
         files = render(tpl)
         for name in ("settings.py", "integrity.py"):
@@ -135,3 +137,34 @@ $removed=$REMOVED
         if mode == "direct":
             replace(r, "    $phase=0", "    $phase=6")
             replace(r, "phases=$phase", "phases=($phase-6)")
+
+    if source:
+        replace(
+            "settings.py",
+            "                missing_keys.append(",
+            """                if group == 'globalInt':
+                    import time
+                    pap('probe',action='call',script='StorageUtil',function='debug_AllObjIntKeys',args=[None])
+                    live=out.pop('probe')['returned']
+                    prefix='slarousedcreatures.armorslots.'
+                    with (out_dir/'slot-counts.jsonl').open('a') as log:
+                        print(json.dumps(dict(time=time.time(),label=label,slot=query.lower().startswith(prefix),
+                            count=sum(k.lower().startswith(prefix) for k in live),present=query.lower() in {k.lower() for k in live})),file=log)
+                missing_keys.append(""",
+        )
+        replace(
+            "integrity.py",
+            "    settings.capture(port,api,unwrap,out_dir,'initial')",
+            """    settings.capture(port,api,unwrap,out_dir,'initial')
+    time.sleep(12)
+    settings.capture(port,api,unwrap,out_dir,'settled')""",
+        )
+        replace(
+            r,
+            "    $env:SPS_CLONE_PROFILE=$null",
+            r"""    $null=Update-Lease
+    $null=Get-ValidatedProbe $sess
+    python -B -m startup.suite.harness.soak $sess.port $sess.game_pid $d $slot 9 probe
+    if($LASTEXITCODE){throw "Restart lookup failed"}
+    $env:SPS_CLONE_PROFILE=$null""",
+        )

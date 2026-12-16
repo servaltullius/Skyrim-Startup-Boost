@@ -7,9 +7,9 @@ import sys
 import time
 
 
-def run(port, pid, out, slot, phase, journey=False):
+def run(port, pid, out, slot, phase, journey=False, probe=False):
     sys.path.insert(0, str(out.parent.resolve()))
-    from integrity import api, unwrap, wait_world_ready, wait_save_files_stable, SAVES_DIR
+    from integrity import api, unwrap, wait_world_ready, SAVES_DIR
 
     if SAVES_DIR.parent.name != "SPS Suite QA " + slot.removeprefix("SPS_Isolated_"):
         raise RuntimeError("Not an isolated session")
@@ -131,12 +131,20 @@ def run(port, pid, out, slot, phase, journey=False):
         if any((SAVES_DIR / (name + ext)).exists() for ext in (".ess", ".skse")):
             raise RuntimeError("Slot collision")
         call("game", action="save", name=name)
+        from integrity import wait_save_files_stable
+
         sizes = wait_save_files_stable(name)
         record("save", slot=name, sizes=sizes)
         reload(name)
 
     kind = phase % 10
     initial = details()
+    if probe:
+        from .recheck import recheck
+
+        recheck(call, record)
+        details()
+        return
     if kind == 0:
         move()
         journal()
@@ -250,4 +258,5 @@ if __name__ == "__main__":
         sys.argv[4],
         int(sys.argv[5]),
         sys.argv[6:] == ["journey"],
+        sys.argv[6:] == ["probe"],
     )
