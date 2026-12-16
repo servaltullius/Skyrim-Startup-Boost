@@ -33,7 +33,7 @@ namespace startup::suite {
             return candidate == runtime;
         }
 #ifdef STARTUP_UNIVERSAL
-        constexpr REL::Version version{1, 2, 1, 12};
+        constexpr REL::Version version{1, 2, 1, 13};
         static_assert(moduleCount == 19);
 #elif defined(STARTUP_SCENE_REGISTRY)
         constexpr REL::Version version{1, 2, 1, 10};
@@ -192,6 +192,25 @@ namespace startup::suite {
             auto start = [m](Module id, auto callback) {
                 if (canStart(id)) invokeModule(id, callback, m);
             };
+            // In MO2, a virtual plugin may be enumerated after physical DLLs.
+            // Install before their DataLoaded listeners can consume the work.
+#ifdef STARTUP_UNIVERSAL
+            const bool earlyListeners = REL::Module::IsSE();
+#else
+            constexpr bool earlyListeners = false;
+#endif
+            auto armListeners = [&] {
+#ifdef STARTUP_OAR_TRIAL
+                if (config.allows(Module::OarProjects)) invokeModule(Module::OarProjects, OarProjects::start);
+#endif
+                if (config.allows(Module::KidIndex)) invokeModule(Module::KidIndex, KidIndex::start);
+#ifdef STARTUP_QUERY_TRIAL
+                if (config.allows(Module::KidQueries)) invokeModule(Module::KidQueries, KidQueries::start);
+#endif
+#ifdef STARTUP_PHASE3
+                start(Module::WheelerPixels, WheelerPixels::onEvent);
+#endif
+            };
             switch (m->type) {
             case Bus::kPostLoad:
                 if (config.allows(Module::CompassWait)) invokeModule(Module::CompassWait, CompassWait::finish);
@@ -236,6 +255,7 @@ namespace startup::suite {
 #ifdef STARTUP_FILE_TRIAL
                 if (config.allows(Module::PluginFiles)) invokeModule(Module::PluginFiles, PluginFiles::input);
 #endif
+                if (earlyListeners) armListeners();
                 run(Module::ActiveStartup, ActiveStartup::onInputLoaded);
                 if (config.allows(Module::Placement)) {
                     canStart(Module::Placement); // Always release an existing main-thread placement.
@@ -282,16 +302,7 @@ namespace startup::suite {
                 if (config.allows(Module::DynamicCastCache))
                     invokeModule(Module::DynamicCastCache, DynamicCastCache::finish);
 #endif
-#ifdef STARTUP_OAR_TRIAL
-                if (config.allows(Module::OarProjects)) invokeModule(Module::OarProjects, OarProjects::start);
-#endif
-                if (config.allows(Module::KidIndex)) invokeModule(Module::KidIndex, KidIndex::start);
-#ifdef STARTUP_QUERY_TRIAL
-                if (config.allows(Module::KidQueries)) invokeModule(Module::KidQueries, KidQueries::start);
-#endif
-#ifdef STARTUP_PHASE3
-                start(Module::WheelerPixels, WheelerPixels::onEvent);
-#endif
+                if (!earlyListeners) armListeners();
                 run(Module::FontCache, FontCache::onDataLoaded);
                 if (d3dStarted) invokeModule(Module::D3DCache, D3DCache::onDataLoaded, m);
                 run(Module::VMSync, VMSync::onDataLoaded);

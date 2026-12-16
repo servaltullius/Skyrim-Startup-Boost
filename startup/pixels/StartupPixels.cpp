@@ -43,7 +43,8 @@ namespace {
         Image nativeImage{};
         Line nativeLine{};
     } session;
-    std::atomic_bool active{};
+    enum class Phase { off, idle, busy, draining, done };
+    std::atomic<Phase> phase{Phase::off};
     std::atomic_uint32_t foreign{};
 #if defined(STARTUP_PREPARE)
     startup::ready::Client pending{"StartupPixels"};
@@ -51,14 +52,29 @@ namespace {
     SKSE::Trampoline bridge{"StartupPixels"};
 #endif
 
-    bool ours() noexcept {
-        if (!active.load(std::memory_order_acquire)) return false;
-        if (GetCurrentThreadId()!=session.loader) {
-            foreign.fetch_add(1,std::memory_order_relaxed);
-            return false;
+    void finishPixels() noexcept;
+    // Claim the scratch storage before touching the loader ID or counters.
+    // Menu entry closes admission. An in-flight callback owns the final cleanup.
+    struct PixelCall {
+        bool entered{};
+        bool ours() noexcept {
+            auto idle = Phase::idle;
+            if (!phase.compare_exchange_strong(idle, Phase::busy)) return false;
+            entered = true;
+            const auto thread = GetCurrentThreadId();
+            if (!session.loader) session.loader = thread;
+            if (thread != session.loader) {
+                foreign.fetch_add(1,std::memory_order_relaxed);
+                return false;
+            }
+            return !session.disabled;
         }
-        return !session.disabled;
-    }
+        ~PixelCall() {
+            if (!entered) return;
+            auto busy = Phase::busy;
+            if (!phase.compare_exchange_strong(busy, Phase::idle)) finishPixels();
+        }
+    };
     template<class Native,class Candidate>
     void apply(Byte* output,std::size_t pixels,Stats& s,bool sample,Native original,Candidate vectorized) {
         ++s.calls;
@@ -93,7 +109,8 @@ namespace {
     }
     void convert(Byte* output,int w,int h,int pitch) {
         auto original=[&]{session.nativeImage(output,w,h,pitch);};
-        if (!ours()) return original();
+        PixelCall call;
+        if (!call.ours()) return original();
         if (!output || !acceptable(w,h,pitch) || pitch!=w*4 || std::uint64_t(w)*h>4194304) {
             ++images.skip;
             return original();
@@ -103,7 +120,8 @@ namespace {
     }
     void shade(Byte* output,int count,Byte* cov,int x,int y,float tx,float ty,float scale,void* paint) {
         auto original=[&]{session.nativeLine(output,count,cov,x,y,tx,ty,scale,paint);};
-        if (!ours()) return original();
+        PixelCall call;
+        if (!call.ours()) return original();
         const auto* data=static_cast<const Byte*>(paint);
         // Only plain colors. The renderer retains gradient transforms and stop interpolation.
         if (!output || !cov || !data || *data!=1 || count<=0 || count>8192) {
@@ -120,21 +138,33 @@ namespace {
         SKSE::log::info("{} {} {} {} {} {} {} {} {}",key,s.calls,s.pixels,s.compared,s.fast,
                         s.failed,s.mismatch,s.skip,s.ns);
     }
+    void finishPixels() noexcept {
+        try {
+            report("PIXIMAGE1",images);
+            report("PIXLINE1",lines);
+            SKSE::log::info("PIXEND1 {} {}",session.disabled,foreign.load());
+        } catch (...) { OutputDebugStringA("StartupPixels: shutdown statistics unavailable\n"); }
+        std::vector<Byte>{}.swap(session.scratch);
+        std::vector<std::uint32_t>{}.swap(session.rows.occupied);
+        phase.store(Phase::done);
+    }
     struct Menu final:RE::BSTEventSink<RE::MenuOpenCloseEvent> {
         RE::BSEventNotifyControl ProcessEvent(const RE::MenuOpenCloseEvent* e,
             RE::BSTEventSource<RE::MenuOpenCloseEvent>*) override {
-            if (e && e->opening && e->menuName==RE::MainMenu::MENU_NAME && active.exchange(false)) {
-                report("PIXIMAGE1",images);
-                report("PIXLINE1",lines);
-                SKSE::log::info("PIXEND1 {} {}",session.disabled,foreign.load());
-                std::vector<Byte>{}.swap(session.scratch);
-                std::vector<std::uint32_t>{}.swap(session.rows.occupied);
+            if (e && e->opening && e->menuName==RE::MainMenu::MENU_NAME) {
+                auto current = phase.load();
+                while (current == Phase::idle || current == Phase::busy) {
+                    if (phase.compare_exchange_weak(current, Phase::draining)) {
+                        if (current == Phase::idle) finishPixels();
+                        break;
+                    }
+                }
             }
             return RE::BSEventNotifyControl::kContinue;
         }
     } menu;
 
-    bool install(bool preparing=false) {
+    bool install(bool preparing=false, bool deferredOwner=false) {
         auto* ui=preparing ? nullptr : RE::UI::GetSingleton();
         if (session.nativeImage || (!preparing && !ui)) return false;
 #ifdef STARTUP_SUITE_MODULE
@@ -174,7 +204,7 @@ namespace {
             return false;
         }
 #endif
-        session.loader=GetCurrentThreadId();
+        session.loader=deferredOwner ? 0 : GetCurrentThreadId();
         session.nativeImage=reinterpret_cast<Image>(base+imageEntry);
         session.nativeLine=reinterpret_cast<Line>(base+lineEntry);
         session.audit=verify;
@@ -183,7 +213,7 @@ namespace {
         ui->AddEventSink(&menu);
         SKSE::log::info("PIX1 {} {} {}",GetCurrentProcessId(),session.loader,session.audit);
         SKSE::log::info("STARTUPLINK1 {} {} {}",GetCurrentProcessId(),local,bridge.allocated_size());
-        active.store(true,std::memory_order_release);
+        phase.store(Phase::idle);
         return true;
     }
     void onMessage(SKSE::MessagingInterface::Message* m) {
@@ -196,12 +226,17 @@ namespace {
             return;
         }
 #endif
-        if (m->type==Bus::kDataLoaded) {
+        if (m->type==Bus::kDataLoaded
+#ifdef STARTUP_UNIVERSAL
+            || (m->type==Bus::kInputLoaded && REL::Module::IsSE())
+#endif
+        ) {
             try {
-                if (!install()) SKSE::log::warn("StartupPixels idle: mode, identity, order or call conflict");
+                if (!install(false, m->type==Bus::kInputLoaded)) SKSE::log::warn("StartupPixels idle: mode, identity, order or call conflict");
             } catch (...) { SKSE::log::warn("Could not activate StartupPixels"); }
         } else if (m->type==Bus::kPostLoadGame) {
-            SKSE::log::info("PIXSAVE1 {} {} {}",active.load(),images.fast,lines.fast);
+            if (phase.load() == Phase::done)
+                SKSE::log::info("PIXSAVE1 {} {} {}",false,images.fast,lines.fast);
         }
     }
 }

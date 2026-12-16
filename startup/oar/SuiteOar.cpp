@@ -3,6 +3,9 @@
 #include "../suite/SuiteMinHook.h"
 #include "../combo/MatchModule.h"
 #include "ProjectIndex.h"
+#ifdef STARTUP_UNIVERSAL
+#include "OarExit.h"
+#endif
 #include <intrin.h>
 #ifdef STARTUP_OAR_FCL_TRIAL
 #include "ProjectBatch.h"
@@ -408,6 +411,10 @@ namespace startup::suite::OarProjects {
             return MH_CreateHook(targets[i],reinterpret_cast<void*>(callback),
                 reinterpret_cast<void**>(&orig))==MH_OK;
         };
+#ifdef STARTUP_UNIVERSAL
+        if (REL::Module::IsSE())
+            SKSE::log::info("OAR_EXIT installed={}", OarExit::install(image));
+#endif
         audit=settings().audit(Module::OarProjects);
         installed=SuiteMinHook::initialize()==MH_OK && hook(0,0x19f320,onLoad,load) &&
             hook(1,0x18d500,create,build) && hook(2,0x1dc260,append,add) &&

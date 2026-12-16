@@ -6,10 +6,38 @@ from unittest.mock import patch
 from startup.suite import package_suite as pkg
 from startup.suite import package_nexus as nexus
 from startup.suite.options import package_universal as full
-from startup.suite.harness.check_exit import check_exit
+from startup.suite.harness.check_exit import check_exit, check_oar_exit
 
 
 class ExitEvidenceTests(unittest.TestCase):
+    def test_project_teardown_must_follow_engine_shutdown(self):
+        with TemporaryDirectory() as folder:
+            run = Path(folder)
+            logs = run / 'result' / 'logs'
+            logs.mkdir(parents=True)
+            for name in ('before.json', 'restored.json'):
+                (run / name).write_text('{"original":"digest"}')
+            (run / 'status.txt').write_text('exit code=0\n')
+            (run / 'owned').write_text('22')
+            (run / 'gameplay.txt').write_text(
+                'verified=22 mainMenu=True\ncell=0x00032AE7\nreload=0x00032AE7')
+            (logs / 'skse64.log').write_text('init complete')
+            (logs / 'ActiveStartupSuite.log').write_text(
+                'SUITE_INIT1 disabled=0 pid=22 modules=19 ini_audit=0\n'
+                'OAR_EXIT installed=true\nOAR_PROJECTS installed=true\nOAR_BATCH_START installed=1\n'
+                'OAR_BATCH projects=2 submods=24 different=0\n'
+                'OAR_DISCOVERY dirs=5 expected=1 observed=1 matches=true\n'
+                'OAR_DONE disable=0\nSUITE_MENU1 pid=22')
+            exit_log = logs / 'ActiveStartupSuite.exit.log'
+            events = ['OAR exit armed', 'dummy created', 'dummy created', 'scene manager live',
+                      'dummy detached', 'dummy detached', 'engine stopped', 'retired project']
+            exit_log.write_text('\n'.join(events))
+            check_oar_exit(run, menu_preload=True, reload=True)
+            for bad in (events[:-1], events[:4] + events[5:], events[:-2] + events[-2:][::-1]):
+                exit_log.write_text('\n'.join(bad))
+                with self.assertRaises(ValueError):
+                    check_oar_exit(run, menu_preload=True, reload=True)
+
     def test_zero_exit_with_crash_report_fails(self):
         with TemporaryDirectory() as folder:
             run = Path(folder)
