@@ -33,7 +33,7 @@ namespace startup::suite {
             return candidate == runtime;
         }
 #ifdef STARTUP_UNIVERSAL
-        constexpr REL::Version version{1, 2, 1, 13};
+        constexpr REL::Version version{1, 2, 1, 14};
         static_assert(moduleCount == 19);
 #elif defined(STARTUP_SCENE_REGISTRY)
         constexpr REL::Version version{1, 2, 1, 10};

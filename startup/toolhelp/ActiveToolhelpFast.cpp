@@ -26,7 +26,14 @@ namespace {
             return g_original.create(flags, pid);
         }
         const HANDLE h = g_original.create(flags, pid);
-        if (!validHandle(h)) return h;
+        if (!validHandle(h)) {
+#ifdef STARTUP_SUITE_MODULE
+            const auto error=GetLastError();
+            startup::suite::lastSnapshotFailure=error;
+            SetLastError(error);
+#endif
+            return h;
+        }
         const DWORD savedErr = GetLastError();
         g_cache->stats.snapsTotal.fetch_add(1, std::memory_order_relaxed);
         g_cache->insert(h);

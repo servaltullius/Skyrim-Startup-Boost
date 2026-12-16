@@ -3,6 +3,7 @@
 #include "../suite/SuiteMinHook.h"
 #include "../combo/MatchModule.h"
 #include "Completion.h"
+#include "Install.h"
 #include <intrin.h>
 
 namespace startup::suite::FclCompletion {
@@ -33,16 +34,26 @@ namespace startup::suite::FclCompletion {
         auto same=[](std::size_t first,std::size_t end,std::string_view hash) {
             return modules::sha256(StartupShaders::View{reinterpret_cast<const StartupShaders::Byte*>(image+first),end-first})==hash;
         };
-        if (!image ||
-            !same(0x32a60,0x335ee,"C4912F2B3C1E17BA65B16F8456011D5824F82282A38014F8B2AD4A9BD52117D3") ||
-            !same(0x1b920,0x1b9fa,"82C59603E93B7778B9EEBF7BCA5746F10F9934D58570A3D5E25129B7AB5DFAE8")) {
+        auto verify=[&] {
+            return image &&
+                same(0x32a60,0x335ee,"C4912F2B3C1E17BA65B16F8456011D5824F82282A38014F8B2AD4A9BD52117D3") &&
+                same(0x1b920,0x1b9fa,"82C59603E93B7778B9EEBF7BCA5746F10F9934D58570A3D5E25129B7AB5DFAE8");
+        };
+        if (!verify()) {
             SKSE::log::info("FCL_COMPLETION skipped=absent_or_unsupported");
             return;
         }
         target[0]=reinterpret_cast<void*>(image+0x1b920);
-        installed=SuiteMinHook::initialize()==MH_OK &&
-            MH_CreateHook(target[0],reinterpret_cast<void*>(sample),reinterpret_cast<void**>(&clockNow))==MH_OK &&
-            SuiteMinHook::enableTargets(target)==MH_OK;
+        const auto init=SuiteMinHook::initialize();
+        if (init!=MH_OK) SKSE::log::warn("FCL_INSTALL stage=init status={}",int(init));
+        installed=init==MH_OK && installClock(target, [] {
+            return MH_CreateHook(target[0],reinterpret_cast<void*>(sample),reinterpret_cast<void**>(&clockNow));
+        }, [&] {
+            return verify() && same(0x2db70,0x2e177,"E6473D2FB035237D55798E372ABED46FD7B51A40268C373E4B503E86D87DB836");
+        }, [](int pass,const HookAttempt& trace,MH_STATUS status) {
+            SKSE::log::info("FCL_INSTALL attempt={} stage={} status={} rollback={} snapshotError={}",
+                pass,trace.stage,int(status),int(trace.rollback),trace.snapshotError);
+        });
         SKSE::log::info("FCL_COMPLETION installed={} audit={}",int(installed),int(settings().audit(Module::FclCompletion)));
     }
     void finish() {

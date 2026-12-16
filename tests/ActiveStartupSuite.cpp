@@ -20,9 +20,13 @@ namespace {
     void* failAfter{};
     bool prefixApplied{};
     bool disablePrefix{};
-    unsigned failRecovery{}, applyAttempts{};
+    unsigned failRecovery{}, applyAttempts{}, failSnapshots{};
     MH_STATUS applyWithFault() {
         ++applyAttempts;
+        if (failSnapshots) {
+            --failSnapshots;
+            return MH_ERROR_MEMORY_ALLOC;
+        }
         if (auto target = std::exchange(failAfter, nullptr)) {
             prefixApplied = (disablePrefix ? MH_DisableHook(target) : MH_EnableHook(target)) == MH_OK;
             return MH_ERROR_MEMORY_PROTECT;
@@ -37,6 +41,7 @@ namespace {
 #define MH_ApplyQueued applyWithFault
 #include "../startup/suite/SuiteMinHook.h"
 #undef MH_ApplyQueued
+#include "../startup/progress/Install.h"
 
 namespace {
     using namespace startup::suite;
@@ -489,6 +494,29 @@ namespace {
         CHECK(Hooks::disableTargets(both) == MH_OK);
         CHECK(callA(1) == 19 && callB(1) == 27);
         std::puts("PASS partial disable: prefix re-enabled, suffix intact, retry succeeded");
+        disablePrefix=false;
+        auto retry=[&](bool valid, unsigned failures, unsigned expectedCreates, unsigned expectedAttempts) {
+            unsigned creates{}, attempts{};
+            const bool ok=FclCompletion::installClock(onlyB, [&] {
+                return ++creates<=failures ? MH_ERROR_MEMORY_ALLOC : MH_OK;
+            }, [&]{return valid;}, [&](int, const HookAttempt&, MH_STATUS){ ++attempts; });
+            CHECK(creates==expectedCreates && attempts==expectedAttempts);
+            return ok;
+        };
+        CHECK(Hooks::enableTargets(onlyC)==MH_OK);
+        failSnapshots=1;
+        CHECK(retry(true,0,1,2) && callB(1)==227 && callC(1)==338);
+        CHECK(Hooks::disableTargets(onlyB)==MH_OK);
+        failSnapshots=1;
+        CHECK(!retry(false,0,1,2) && callB(1)==27);
+        CHECK(!retry(true,2,2,2) && callB(1)==27);
+        CHECK(retry(true,1,2,2) && callB(1)==227);
+        CHECK(Hooks::disableTargets(onlyB)==MH_OK);
+        failAfter=second;
+        failRecovery=1;
+        CHECK(!retry(true,0,1,1));
+        CHECK(Hooks::disableTargets(onlyC)==MH_OK && callB(1)==27 && callC(1)==38);
+        std::puts("PASS FCL transient creation/activation, changed target, persistent failure and failed rollback");
     }
 }
 
