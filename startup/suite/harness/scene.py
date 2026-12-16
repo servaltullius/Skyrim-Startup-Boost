@@ -13,7 +13,9 @@ OLD = {
 }
 
 
-def prepare(tag, folder, dll_sha, enabled, resave=False, personal=False, prior=None, reload=None):
+def prepare(
+    tag, folder, dll_sha, enabled, resave=False, personal=False, prior=None, reload=None, stock=False
+):
     if not re.fullmatch(r"B[1-9][0-9]+", tag):
         raise ValueError("Expected a numbered trial")
     dst = Path(".local") / ("opt2p1" + tag)
@@ -22,6 +24,16 @@ def prepare(tag, folder, dll_sha, enabled, resave=False, personal=False, prior=N
     if enabled:
         original = original.replace(b"[General]", b"[General]\r\nSceneRegistry=1", 1)
     files = render(template)
+    if stock:
+        if enabled or personal:
+            raise ValueError("Stock run cannot enable overrides")
+        archive = render("A9")
+        for name in ("round.ps1", "run.ps1"):
+            files[Path(name)] = archive[Path(name)].replace(b"'A9'", ("'" + tag + "'").encode())
+        key = Path("run.ps1")
+        lines = files[key].splitlines(keepends=True)
+        assert sum(b"vfs.ps1" in x and b" install" in x for x in lines) == 1
+        files[key] = b"".join(x for x in lines if not (b"vfs.ps1" in x and b" install" in x))
     for path, data in files.items():
         if path.parent == Path("."):
             data = data.replace(("opt2p1" + template).encode(), ("opt2p1" + tag).encode())
@@ -42,6 +54,12 @@ def prepare(tag, folder, dll_sha, enabled, resave=False, personal=False, prior=N
     elif prior:
         raise ValueError("Receipt without personal override")
     protect(files, tag, resave, reload)
+    if stock:
+        key = Path("round.ps1")
+        files[key] = files[key].replace(
+            b"if($match.Count -ne 1 -or (Get-Digest $match[0].FileName) -ne $files[$n])",
+            b"if($match.Count -eq 0){continue}; if($match.Count -gt 0)",
+        )
     for ext, (prev, size) in OLD.items():
         data = (folder / ("ActiveStartupSuite." + ext)).read_bytes()
         sha = hashlib.sha256(data).hexdigest().upper()
@@ -82,6 +100,7 @@ if __name__ == "__main__":
     p.add_argument("--enabled", action="store_true")
     p.add_argument("--resave", action="store_true")
     p.add_argument("--personal", action="store_true")
+    p.add_argument("--stock", action="store_true")
     p.add_argument("--prior")
     p.add_argument("--reload")
     print(prepare(**vars(p.parse_args())))

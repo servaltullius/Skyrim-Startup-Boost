@@ -5,7 +5,7 @@ param(
     [Parameter(Mandatory)][string]$Suite,
     [Parameter(Mandatory)][string]$DllSha,
     [Parameter(Mandatory)][string]$BuildRoot,
-    [switch]$Enabled, [switch]$Resave, [switch]$Personal, [string]$Prior, [string]$Reload
+    [switch]$Stock, [switch]$Enabled, [switch]$Resave, [switch]$Personal, [string]$Prior, [string]$Reload
 )
 $ErrorActionPreference='Stop'
 $dev="$HOME/.agents/skills/skyrim-devbench/scripts/session.ps1"
@@ -31,6 +31,7 @@ foreach ($ext in 'ess','skse') {
         (Test-Path -LiteralPath "$profileDir/saves/SPS_Settings_$Trial.$ext")) {throw 'Save input or output conflict'}
 }
 $options=@()
+if ($Stock) { $options+='--stock' }
 if ($Personal) { $options+='--personal' }
 if ($Prior) { $options+=@('--prior',$Prior) }
 if ($Reload) { $options+=@('--reload',$Reload) }
