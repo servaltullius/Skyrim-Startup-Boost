@@ -5,7 +5,7 @@ param(
     [Parameter(Mandatory)][string]$Suite,
     [Parameter(Mandatory)][string]$DllSha,
     [Parameter(Mandatory)][string]$BuildRoot,
-    [switch]$Enabled, [switch]$Resave
+    [switch]$Enabled, [switch]$Resave, [switch]$Personal, [string]$Prior, [string]$Reload
 )
 $ErrorActionPreference='Stop'
 $dev="$HOME/.agents/skills/skyrim-devbench/scripts/session.ps1"
@@ -13,6 +13,7 @@ $paths=powershell.exe -NoProfile -File $dev Paths | ConvertFrom-Json
 if ($LASTEXITCODE -or !$paths.mo2_root -or !$paths.test_profile) {throw 'Unknown instance'}
 $env:SPS_HARNESS_MO2=$paths.mo2_root
 $env:SPS_HARNESS_PROFILE=$paths.test_profile
+$env:SPS_HARNESS_BACKUP=Join-Path $BuildRoot 'gate2-recovery/saves'
 $env:SPS_HARNESS_SUITE=(Resolve-Path -LiteralPath $Suite).Path
 $env:SPS_HARNESS_LAUNCHER=(Resolve-Path "$BuildRoot/moAlways/build/modorganizer/ModOrganizer.exe").Path
 $env:SPS_HARNESS_USVFS=(Resolve-Path "$BuildRoot/usvfsOptional2p1/candidate").Path
@@ -30,6 +31,9 @@ foreach ($ext in 'ess','skse') {
         (Test-Path -LiteralPath "$profileDir/saves/SPS_Settings_$Trial.$ext")) {throw 'Save input or output conflict'}
 }
 $options=@()
+if ($Personal) { $options+='--personal' }
+if ($Prior) { $options+=@('--prior',$Prior) }
+if ($Reload) { $options+=@('--reload',$Reload) }
 if ($Enabled) { $options+='--enabled' }
 if ($Resave) { $options+='--resave' }
 python -B -m startup.suite.harness.scene $Trial $env:SPS_HARNESS_SUITE $DllSha @options

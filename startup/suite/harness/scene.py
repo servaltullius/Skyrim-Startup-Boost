@@ -13,7 +13,7 @@ OLD = {
 }
 
 
-def prepare(tag, folder, dll_sha, enabled, resave=False):
+def prepare(tag, folder, dll_sha, enabled, resave=False, personal=False, prior=None, reload=None):
     if not re.fullmatch(r"B[1-9][0-9]+", tag):
         raise ValueError("Expected a numbered trial")
     dst = Path(".local") / ("opt2p1" + tag)
@@ -22,6 +22,22 @@ def prepare(tag, folder, dll_sha, enabled, resave=False):
     if enabled:
         original = original.replace(b"[General]", b"[General]\r\nSceneRegistry=1", 1)
     files = render(template)
+    for path, data in files.items():
+        if path.parent == Path("."):
+            data = data.replace(("opt2p1" + template).encode(), ("opt2p1" + tag).encode())
+            data = data.replace(("SPS_Settings_" + template).encode(), ("SPS_Settings_" + tag).encode())
+            data = data.replace(("-Name " + template + " ").encode(), ("-Name " + tag + " ").encode())
+            data = data.replace(("'" + template + "'").encode(), ("'" + tag + "'").encode())
+            files[path] = data
+    from .protect import protect
+
+    if personal:
+        from .overlay import overlay
+
+        overlay(files, folder, prior)
+    elif prior:
+        raise ValueError("Receipt without personal override")
+    protect(files, tag, resave, reload)
     for ext, (prev, size) in OLD.items():
         data = (folder / ("ActiveStartupSuite." + ext)).read_bytes()
         sha = hashlib.sha256(data).hexdigest().upper()
@@ -35,11 +51,6 @@ def prepare(tag, folder, dll_sha, enabled, resave=False):
             files[Path(name)] = body.replace(prev.encode(), sha.encode())
     dst.mkdir(exist_ok=False)
     for path, data in files.items():
-        if path.parent == Path("."):
-            data = data.replace(("opt2p1" + template).encode(), ("opt2p1" + tag).encode())
-            data = data.replace(("SPS_Settings_" + template).encode(), ("SPS_Settings_" + tag).encode())
-            data = data.replace(("-Name " + template + " ").encode(), ("-Name " + tag + " ").encode())
-            data = data.replace(("'" + template + "'").encode(), ("'" + tag + "'").encode())
         if path.name == "round.ps1":
             data = data.replace(
                 b"foreach($ln in @($suiteLog))", b"foreach($ln in @($suiteLog,'SexLabUtil.log'))"
@@ -66,4 +77,7 @@ if __name__ == "__main__":
     p.add_argument("dll_sha")
     p.add_argument("--enabled", action="store_true")
     p.add_argument("--resave", action="store_true")
+    p.add_argument("--personal", action="store_true")
+    p.add_argument("--prior")
+    p.add_argument("--reload")
     print(prepare(**vars(p.parse_args())))
