@@ -1,6 +1,6 @@
 """Package ActiveStartupSuite as a deterministic MO2/Vortex Data-root ZIP.
 
-Use --beta1 before build or verify for the integrated Beta 1 release candidate.
+Select --beta1 or --beta2 before build or verify for an integrated beta candidate.
 
 build   check the pinned DLL and INI, then write the ZIP under SkyrimStartup/dist in the build root
         and record its receipt in verification/suitePhase2/package.json
@@ -31,6 +31,9 @@ REPO_INI = SUITE / 'ActiveStartupSuite.ini'
 DIST = Path(os.environ.get('SKYRIM_BUILD_ROOT') or 'G:/skyrim-build') / 'SkyrimStartup/dist'
 RECEIPT = ROOT / 'verification/suitePhase2/package.json'
 
+BETA2_INI = SUITE / 'Beta2.ini'
+BETA2_RECEIPT = ROOT / 'verification/suiteBeta2/package.json'
+BETA2_VERSION = '1.2.0-beta.2'
 BETA_INI = SUITE / 'Beta1.ini'
 BETA_RECEIPT = ROOT / 'verification/suiteBeta1/package.json'
 NAME = 'ActiveStartupSuite'
@@ -98,6 +101,13 @@ BETA = Payload(
     dll=Pin(927232, 'B7C055FD3A95BBE06752A713355B420932ACA714AB2D6CC4C7EA8AB1933854D4'),
     ini=Pin(865, 'A4220A5C845DC4FA75F26FC174DD20282FE35DE8211E9C0EF19CB84DD7FD554D'),
     version=BETA_VERSION,
+)
+
+
+BETA2 = Payload(
+    dll=Pin(973312, 'A9C031FA4F7F9F32D3C90F73F7F833BF525B9EDDD955137BFE6F4ABCC5CFD6E9'),
+    ini=Pin(971, '49D232FD9EDC3E04052A284FB686E2EF223ABD382861B31D9B2FF7D64DD96AB2'),
+    version=BETA2_VERSION,
 )
 
 
@@ -368,6 +378,10 @@ def notices(version=VERSION):
     rule = '=' * 80
     title = f'{NAME} {version} - third-party notices'
     header = NOTICES_HEADER.replace(_TITLE + '\n' + '=' * len(_TITLE), title + '\n' + '=' * len(title), 1)
+    if version == BETA2_VERSION:
+        header = header.replace('package was linked on 2026-12-15.', 'package was linked on 2026-12-16.')
+        header = header.replace('startup/trace/build-msvc.ps1, startup/BuildRoot.ps1,',
+                                'startup/kid/KidLoops.asm, startup/trace/build-msvc.ps1, startup/BuildRoot.ps1,')
     parts = [header.encode()]
     for letter, title, file in SECTIONS:
         body = texts[file]
@@ -376,7 +390,7 @@ def notices(version=VERSION):
 
 
 def readme(version=VERSION):
-    path = DOCS / ('Beta1.md' if version == BETA_VERSION else 'README.md')
+    path = DOCS / {BETA_VERSION: 'Beta1.md', BETA2_VERSION: 'Beta2.md'}.get(version, 'README.md')
     require(path.is_file(), f'missing {path}')
     return check_document(text_bytes(path.read_bytes()), str(path))
 
@@ -564,7 +578,14 @@ def verify_archive(body, payload=Payload(), repo_ini=REPO_INI):
     files = read_archive(body)
     exports = check_dll(files[DLL_ENTRY], payload.dll)
     check_ini(files[INI_ENTRY], payload.ini, repo_ini)
-    if payload.version == BETA_VERSION:
+    if payload.version == BETA2_VERSION:
+        require(tuple(exports) == EXPORTS, 'Beta 2 must export exactly the three SKSE symbols')
+        for section in ('GlobalLocations', 'MasterSize', 'SourceLists', 'SourceTrial', 'Ahead', 'Wheeler',
+                        'DiscoverRoots', 'OverlapStudy', 'LoaderStudy', 'RootTrial', 'AttrTrial', 'EngineTrial',
+                        'PluginFiles', 'DynamicCastCache'):
+            require(all(section.encode(enc) not in files[DLL_ENTRY] for enc in ('ascii', 'utf-16le')),
+                    f'Unexpected experimental module {section}')
+    if payload.version in (BETA_VERSION, BETA2_VERSION):
         # Compiler source locations and the CodeView PDB name can disclose
         # local project names even if no other files are shipped.
         require(not has_build_path(files[DLL_ENTRY]), 'beta DLL contains an absolute build path')
@@ -653,27 +674,43 @@ def verify_file(path, payload=Payload(), repo_ini=REPO_INI):
 
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    cli.add_argument('--beta1', action='store_true', help='use Beta 1 pins, documentation and build directory')
+    releases = cli.add_mutually_exclusive_group()
+    releases.add_argument('--beta2', action='store_true', help='use Beta 2 pins, documentation and build directory')
+    releases.add_argument('--beta1', action='store_true', help='use Beta 1 pins, documentation and build directory')
     commands = cli.add_subparsers(dest='command', required=True)
     make = commands.add_parser('build', help='package the pinned build outputs')
     make.add_argument('--build-dir', type=Path)
     make.add_argument('--dist', type=Path, default=DIST)
     make.add_argument('--receipt', type=Path)
     check = commands.add_parser('verify', help='verify an existing archive')
-    check.add_argument('archive', type=Path)
+    check.add_argument('archive', type=Path, nargs='?', help='default: ZIP named by the release receipt')
     args = cli.parse_args(argv)
-    payload, ini = (BETA, BETA_INI) if args.beta1 else (Payload(), REPO_INI)
+    if args.beta2:
+        payload, ini, receipt, subdir = BETA2, BETA2_INI, BETA2_RECEIPT, 'beta2'
+    elif args.beta1:
+        payload, ini, receipt, subdir = BETA, BETA_INI, BETA_RECEIPT, 'beta1'
+    else:
+        payload, ini, receipt, subdir = Payload(), REPO_INI, RECEIPT, None
     try:
         if args.command == 'build':
             directory = default_build_dir()
-            if args.beta1:
-                directory = directory.parents[3] / 'beta1' / 'SkyrimStartup/native/windows/x64/releasedbg'
-            receipt = args.receipt or (BETA_RECEIPT if args.beta1 else RECEIPT)
+            if subdir:
+                directory = directory.parents[3] / subdir / 'SkyrimStartup/native/windows/x64/releasedbg'
+            receipt = args.receipt or receipt
             target, result = build(args.build_dir or directory, args.dist, receipt, payload, ini)
             result = dict(path=str(target), **result)
         else:
-            result = verify_file(args.archive, payload, ini)
-    except (OSError, PackageError) as exc:
+            if args.archive is None:
+                record = json.loads(receipt.read_bytes())
+                require(isinstance(record, dict) and isinstance(record.get('archive'), str), 'Invalid receipt')
+                filename = record['archive']
+                require(re.fullmatch(re.escape(f'{NAME}-AE1170-v{payload.version}-') + r'[0-9A-F]{10}\.zip', filename),
+                        'Invalid release receipt')
+                result = verify_file(DIST / filename, payload, ini)
+                require(result['sha256'] == record.get('sha256'), 'Receipt SHA-256 mismatch')
+            else:
+                result = verify_file(args.archive, payload, ini)
+    except (OSError, PackageError, json.JSONDecodeError) as exc:
         print(f'FAIL {exc}', file=sys.stderr)
         return 1
     print(json.dumps(result, indent=2, ensure_ascii=False))

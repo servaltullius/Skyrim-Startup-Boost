@@ -80,22 +80,31 @@ def engine_metrics(lines, one, verify, locations, master):
     return result
 
 
-def measure(text, pid, enabled, audit, verify=None, engine=None):
+def measure(text, pid, enabled, audit, verify=None, engine=None, *, release=False):
     combo = verify is not None
     lines = [s.split('] ')[-1] for s in text.splitlines()]
     version = '1-2-1-5' if engine is not None else '1-2-1-4' if combo else '1-2-1-3'
+    if release:
+        require(combo and engine is None and not audit, 'Incompatible release checks')
+        version = '1-2-1-6' if enabled else '1-2-0-6'
+        require(not re.search(r'\] (?:SOURCE_|MASTER_|LOCATION_|PIXIMAGE|PIXLINE|PIXEND|OVERLAP_)', text),
+                'Experimental activity in release')
     require(lines[0] == 'ActiveStartupSuite v'+version and 'callback_failed' not in text, 'Unexpected suite')
 
     def one(tag):
         row, = counters(lines, tag)
         return row
 
-    init, data, menu, source, index, cache = map(one, (
-        'SUITE_INIT1', 'SUITE_DATA1', 'SUITE_MENU1', 'SOURCE_DONE', 'KID_DONE', 'D3DEND1'))
-    require(init['modules'] == 15+(3 if combo else 2)*enabled+sum(engine or ()) and data['trampoline'] == 120 and data['menu'] == 1
+    init, data, menu, index, cache = map(one, (
+        'SUITE_INIT1', 'SUITE_DATA1', 'SUITE_MENU1', 'KID_DONE', 'D3DEND1'))
+    expected = (13 if release else 15) + (3 if combo else 2)*enabled + sum(engine or ())
+    require(init['modules'] == expected and data['trampoline'] == 120 and data['menu'] == 1
             and init['pid'] == data['pid'] == menu['pid'] == pid, 'Wrong PID, modules or trampoline')
-    require(source['digest'] == 9095302068080396876 and not source['different'] and not source['disable']
-            and 'OAR_DONE disable=0' in lines, 'Source lists or OAR changed')
+    require('OAR_DONE disable=0' in lines, 'OAR failed')
+    if not release:
+        source = one('SOURCE_DONE')
+        require(source['digest'] == 9095302068080396876 and not source['different'] and not source['disable'],
+                'Source lists changed')
     require(cache['hits'] == cache['compile']+cache['compile2'] == 118 and
             not any(cache[k] for k in ('native','bypass','failed','ioErrors','outstanding')), 'Cold shader cache')
     require(index['items'] == 91436 and index['total'] == 271716103 and
@@ -152,8 +161,8 @@ def components(text, projects=17):
                 updates_s=round(sum(updates[:2]), 3), submod_ms=[round(v*1000) for v in updates])
 
 
-def summarize(folder, *, combo=False, engine=False):
-    combo = combo or engine
+def summarize(folder, *, combo=False, engine=False, release=None):
+    combo = combo or engine or release is not None
     session = load(folder/'session.json')
     pid = session['game_pid']
     skse, hashes = archive(folder, datetime.fromisoformat(session['game']).timestamp(), LOGS+(FCL,))
@@ -165,9 +174,22 @@ def summarize(folder, *, combo=False, engine=False):
                 'Staging drift')
     refs = [folder.parent.parent/f'suiteQueryRef{i}/B1' for i in (1, 2)]
     ini = (folder.parent/'staging/ActiveStartupSuite.ini').read_bytes()
-    parse = engine_settings if engine else combo_settings if combo else settings
-    flags = parse(ini,(refs[0].parent/'staging/ActiveStartupSuite.ini').read_bytes())
-    result = measure(log(folder, 'ActiveStartupSuite'), pid, *flags)
+    if release is not None:
+        from startup.suite import package_suite as pkg
+        require(not engine and release in ('Cold', 'Verify', 'A1', 'B1', 'B2', 'A2'), 'Unknown release trial')
+        enabled = not release.startswith('A')
+        candidate = pkg.BETA2 if enabled else pkg.BETA
+        expected = (pkg.BETA2_INI if enabled else pkg.BETA_INI).read_bytes()
+        pkg.check_pin(expected, candidate.ini, 'Release INI')
+        if release == 'Verify':
+            expected = expected.replace(b'VerifyEnd=0', b'VerifyEnd=1')
+        require(ini == expected and deploy['payload']['ActiveStartupSuite.dll'] == candidate.dll.sha256,
+                'Unexpected release DLL or settings')
+        flags = int(enabled), 0, int(release == 'Verify')
+    else:
+        parse = engine_settings if engine else combo_settings if combo else settings
+        flags = parse(ini,(refs[0].parent/'staging/ActiveStartupSuite.ini').read_bytes())
+    result = measure(log(folder, 'ActiveStartupSuite'), pid, *flags, release=release is not None)
     if engine:
         probe = deploy['payload']['ActiveStartupSuite.dll'] == '23A892B0C847B2AFB9B0F5464B59397FB30575E296A6ED19827C2A0D6D623632'
         if 'locations' in result:
@@ -197,7 +219,7 @@ def summarize(folder, *, combo=False, engine=False):
     observed = groups(text)
     reference = groups(log(refs[0], OAR))
     projects = 17
-    if engine:
+    if engine or release is not None:
         from startup.engine.combat import INDOOR
         if load(folder/'world.json')['save'] == INDOOR:
             # Save120 loads different animation projects. Keep the Riverwood
@@ -213,8 +235,12 @@ def summarize(folder, *, combo=False, engine=False):
     require(observed == reference and observed['projects'].total() == projects, 'OAR drift')
     window = outcome(log(folder,FCL))
     ref = Path(__file__).resolve().parents[2]/'verification/progress/comparison.json'
-    require(window['fast'] == 0 and window['coverage'] == load(ref)['runs'][0]['window']['coverage'],
-            'FCL cache or warning drift')
+    coverage = load(ref)['runs'][0]['window']['coverage']
+    if release == 'Cold':
+        counts = coverage['counts']
+        require(counts['generated'] == 0 and counts['cache-hits'] == 1889, 'Changed warm reference')
+        counts['generated'], counts['cache-hits'] = counts['cache-hits'], 0
+    require(window['fast'] == 0 and window['coverage'] == coverage, 'FCL cache or warning drift')
     return dict(result, logs=hashes, kid_matches=matches, kid_rows=dist.total(), listeners=len(order),
                 evidence={k:dict(count=v.total(),sha256=digest(v)) for k,v in observed.items()},
                 window=window, **components(text, projects))

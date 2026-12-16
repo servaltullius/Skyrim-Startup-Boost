@@ -133,10 +133,16 @@ int main() {
         CHECK(!x.agrees(y));
         std::puts("PASS adjacent loose node, exact inputs, two error classes, expiry and no directory reuse");
     }
+#endif
+#if defined(STARTUP_ENGINE_TRIAL) || defined(STARTUP_BETA2)
     for (unsigned mask=0;mask<32;++mask) {
         std::string ini;
         constexpr Module all[]{Module::KidQueries,Module::OarBatch,Module::FclCompletion,
+#ifdef STARTUP_BETA2
+                               Module::KidIndex,Module::OarProjects};
+#else
                                Module::GlobalLocations,Module::MasterSize};
+#endif
         for (unsigned i=0;i<5;++i)
             ini+="["+std::string(moduleNames[static_cast<std::size_t>(all[i])])+"]\nEnabled="+
                  std::to_string((mask>>i)&1)+"\nAudit=1\n";
@@ -145,7 +151,7 @@ int main() {
         for (unsigned i=0;i<5;++i)
             CHECK(result.config.allows(all[i])==bool(mask&(1u<<i)) && result.config.audit(all[i]));
     }
-    std::puts("PASS 32 independent EngineTrial toggle combinations");
+    std::puts("PASS 32 independent toggle combinations");
 #endif
     for (unsigned mask=0;mask<8;++mask) {
         std::string ini;

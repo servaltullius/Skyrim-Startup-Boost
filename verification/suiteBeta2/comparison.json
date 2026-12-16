@@ -1,0 +1,1735 @@
+{
+  "runs": [
+    {
+      "references": [
+        2
+      ],
+      "high_heel": 503,
+      "dll": "A9C031FA4F7F9F32D3C90F73F7F833BF525B9EDDD955137BFE6F4ABCC5CFD6E9",
+      "ini": "49D232FD9EDC3E04052A284FB686E2EF223ABD382861B31D9B2FF7D64DD96AB2",
+      "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-16T06:13:39.6171630+09:00",
+      "end": "2026-12-16T06:17:04.3246400+09:00",
+      "cpu": 42,
+      "menu_s": 109.347,
+      "load_s": 20.06,
+      "live": {
+        "mode": "fast",
+        "trampoline": 120,
+        "cache_hits": 118,
+        "projects": [
+          {
+            "names": 28513,
+            "lists": 1054,
+            "rows": 21496,
+            "paths": 4151123903550133127,
+            "order": 15054730080556749714
+          },
+          {
+            "names": 29016,
+            "lists": 1049,
+            "rows": 22064,
+            "paths": 14355051208833276934,
+            "order": 15595754149449419318
+          }
+        ],
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "sequence": 14075626345114394813,
+            "requests": 16403836259939940944,
+            "members": 2580536021350220905,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "sequence": 3240802451899263016,
+            "requests": 15887553846659630558,
+            "members": 2141185259902905764,
+            "verified": 23436
+          }
+        ],
+        "orders": [
+          {
+            "lists": 1054,
+            "updates": 29512,
+            "stationary": 26350,
+            "checked": 51,
+            "different": 0
+          },
+          {
+            "lists": 2103,
+            "updates": 59933,
+            "stationary": 53624,
+            "checked": 104,
+            "different": 0
+          }
+        ],
+        "batch": [
+          {
+            "projects": 1,
+            "submods": 3150,
+            "visits": 3150,
+            "skipped": 3122,
+            "bypassed": 3290588,
+            "proven": 26350,
+            "different": 0
+          },
+          {
+            "projects": 2,
+            "submods": 3324,
+            "visits": 6462,
+            "skipped": 6405,
+            "bypassed": 6734395,
+            "proven": 53624,
+            "different": 0
+          }
+        ],
+        "registration": {
+          "gets": 205,
+          "get_ns": 74500,
+          "adds": 205,
+          "add_ns": 113179600,
+          "waits": 205,
+          "wait_ns": 34200,
+          "disable": 0
+        },
+        "completion": {
+          "skipped": 1,
+          "polls": 1,
+          "joined": 1,
+          "disable": 0
+        },
+        "index": {
+          "items": 91436,
+          "candidates": 28404998,
+          "total": 271716103,
+          "accepted": 853173,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": {
+          "queries": 48141,
+          "total": 366139223,
+          "candidates": 14398133,
+          "checks": 878,
+          "different": 0,
+          "roots": 25764,
+          "visits": 1358873,
+          "hits": 889100,
+          "verified": 14018,
+          "lookup_us": 81421,
+          "reference_us": 18631,
+          "deps_us": 7951
+        },
+        "extra": {
+          "paths": 367,
+          "used": 367,
+          "path_checks": 131,
+          "path_us": 125,
+          "path_ref_us": 214245,
+          "words": 3719,
+          "indexed": 3718,
+          "observed": 184,
+          "probes": 5982,
+          "word_us": 1232,
+          "word_ref_us": 10933
+        },
+        "fcl_s": 15.481581,
+        "fcl_bounds_ms": [
+          15480.5442,
+          15482.7087
+        ],
+        "oar_s": 4.740993,
+        "oar_bounds_ms": [
+          4739.9361,
+          4742.0584
+        ],
+        "kid_s": 2.497423,
+        "kid_bounds_ms": [
+          2496.3646,
+          2498.5038
+        ],
+        "lookup_s": 0.642965,
+        "distribution_s": 1.173439,
+        "combined_s": 22.719997,
+        "logs": {
+          "ActiveStartupSuite": "C7A2A7A5248C0C3391F11227964B76C6EB42DAEE3024C200BA1D31AE52ABD5A4",
+          "skse64": "568D43500253213F0CBD38B63D5D22862D3D185BB5609069D52035E96404BF5A",
+          "LoadAccel": "C2CCC03228287C23732B988F9C48302F6E564931423FD35C6F701D2C8A1F4A10",
+          "Modex": "21558FAE9798BF886E70C05388416CAABD500A9B2036172B272E2A7DD52A203E",
+          "po3_KeywordItemDistributor": "4EC831E94E169CD2B67CD0A89EBC792B4AFD9F725B0FED7D54401B14BDBCE1D5",
+          "OpenAnimationReplacer": "30A9E28A89817B1BBC7228B6B6A54181F64F878A0D012D03119FE55FF9A76A71",
+          "FasterCellLookup": "DCA1FB9A6E4794C104458C15FB08D1EE6DA6529BF7B91B3A6DB4233AE29784B5"
+        },
+        "kid_matches": [
+          2
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "evidence": {
+          "projects": {
+            "count": 7,
+            "sha256": "a8c7d02d24bd3e8fd2d12a3aff1e9993438f970214511c9ebb77e9842b30a015"
+          },
+          "duplicates": {
+            "count": 4,
+            "sha256": "e7a82d1038e60df5e89e14286a3b8ea882a302ee8bc463fbe012002db56c82da"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          }
+        },
+        "window": {
+          "fast": 0,
+          "elapsed": 15481,
+          "post": 15481,
+          "coverage": {
+            "files": 1264,
+            "worlds": 126,
+            "threads": 15,
+            "counts": {
+              "generated": 1889,
+              "cache-hits": 0,
+              "OFST-intact": 89,
+              "plugin-OFST-replaced": 90,
+              "empty-worlds": 435,
+              "no-bounds": 7,
+              "identity-failed": 0,
+              "verify-mismatch": 9,
+              "scan-failed": 0
+            },
+            "warnings": 10,
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8"
+          }
+        },
+        "first_s": 3.131,
+        "second_s": 0.134,
+        "third_s": 0.199,
+        "adding_s": 0.116,
+        "updates_s": 0.025,
+        "submod_ms": [
+          10,
+          15,
+          0,
+          0,
+          0,
+          34,
+          0
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true,
+      "tag": "Cold",
+      "mo_to_game": 16.939,
+      "game_to_input": 19.641762,
+      "input_to_data": 29.695,
+      "data_to_ready": 43.071238,
+      "background_cores": 0.73,
+      "cell_offsets": {
+        "fcl": {
+          "files": 2428,
+          "sha256": "fc289d33e3dbf27e663fbe2d77a3dd8abfe22e97a2145c36c6737ffbbb90ffeb"
+        },
+        "stock": {
+          "files": 1785,
+          "sha256": "bb76c21431dfbdfb714cfc3c3786fdd50729050a5e12c056eecbc1e468256316"
+        }
+      },
+      "generated": {
+        "fcl": {
+          "files": 2324,
+          "sha256": "3c3d38d8ad92bd831a0fdd797ce0898e9ea0cee2159840d8e8514e0458b289c7"
+        }
+      },
+      "save": "Save120 / Dragonsreach",
+      "fingerprints": {
+        "inventory": {
+          "count": 248,
+          "sha256": "a262496fde6b59c012ba3c64809febb501b1fa45d7300e3b4b91df37c9999271"
+        },
+        "quests": {
+          "count": 127,
+          "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+        },
+        "mcm": {
+          "count": 109,
+          "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+        },
+        "skyui": {
+          "count": 12,
+          "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+        },
+        "player": {
+          "count": 1,
+          "sha256": "e642889d7e3bb6fe76e4e9a86f87d612da011ac2e5081f8dd6464a2e249873a0"
+        },
+        "difficulty": {
+          "count": 1,
+          "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+        }
+      },
+      "journal_open": true,
+      "journal_close": true,
+      "observation_s": 35,
+      "combat_samples": 0,
+      "hostile_samples": 0,
+      "max_hostile_actors": 0,
+      "fcl_load_ms": 19106,
+      "observations_sha256": "21bd517f759a44946016f19dedd06a861fec46c2b36eaab93f1ec41eaf53a938"
+    },
+    {
+      "references": [
+        1
+      ],
+      "high_heel": 499,
+      "dll": "A9C031FA4F7F9F32D3C90F73F7F833BF525B9EDDD955137BFE6F4ABCC5CFD6E9",
+      "ini": "B46D75F41F984F12752DC5D181807F24AC9BCA8841086E815AC7BD204EDCE37E",
+      "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-16T06:17:35.0315584+09:00",
+      "end": "2026-12-16T06:20:39.2419218+09:00",
+      "cpu": 33,
+      "menu_s": 87.855,
+      "load_s": 25.929,
+      "live": {
+        "mode": "verify",
+        "trampoline": 120,
+        "cache_hits": 118,
+        "projects": [
+          {
+            "names": 28513,
+            "lists": 1054,
+            "rows": 21496,
+            "paths": 8403399081931256956,
+            "order": 62474821113223828
+          },
+          {
+            "names": 29016,
+            "lists": 1049,
+            "rows": 22064,
+            "paths": 16441348082584240233,
+            "order": 17827842361946457630
+          }
+        ],
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "sequence": 10198178458437680863,
+            "requests": 16403836259939940944,
+            "members": 2580536021350220905,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "sequence": 2578061877552983042,
+            "requests": 15887553846659630558,
+            "members": 2141185259902905764,
+            "verified": 23436
+          }
+        ],
+        "orders": [
+          {
+            "lists": 1054,
+            "updates": 29512,
+            "stationary": 26350,
+            "checked": 51,
+            "different": 0
+          },
+          {
+            "lists": 2103,
+            "updates": 59933,
+            "stationary": 53624,
+            "checked": 104,
+            "different": 0
+          }
+        ],
+        "batch": [
+          {
+            "projects": 1,
+            "submods": 3150,
+            "visits": 3150,
+            "skipped": 3122,
+            "bypassed": 3290588,
+            "proven": 26350,
+            "different": 0
+          },
+          {
+            "projects": 2,
+            "submods": 3324,
+            "visits": 6462,
+            "skipped": 6405,
+            "bypassed": 6734395,
+            "proven": 53624,
+            "different": 0
+          }
+        ],
+        "registration": {
+          "gets": 205,
+          "get_ns": 67200,
+          "adds": 205,
+          "add_ns": 104869100,
+          "waits": 205,
+          "wait_ns": 29100,
+          "disable": 0
+        },
+        "completion": {
+          "skipped": 1,
+          "polls": 1,
+          "joined": 1,
+          "disable": 0
+        },
+        "index": {
+          "items": 91436,
+          "candidates": 28404994,
+          "total": 271716103,
+          "accepted": 853169,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": {
+          "queries": 48141,
+          "total": 366139223,
+          "candidates": 14398133,
+          "checks": 878,
+          "different": 0,
+          "roots": 25764,
+          "visits": 1293612,
+          "hits": 824779,
+          "verified": 13013,
+          "lookup_us": 73651,
+          "reference_us": 17580,
+          "deps_us": 7454
+        },
+        "extra": {
+          "paths": 367,
+          "used": 367,
+          "path_checks": 131,
+          "path_us": 105,
+          "path_ref_us": 210479,
+          "words": 3719,
+          "indexed": 3718,
+          "observed": 184,
+          "probes": 5982,
+          "word_us": 1073,
+          "word_ref_us": 10290
+        },
+        "end": [
+          {
+            "lists": 1054,
+            "rows": 21496,
+            "ties": 1204,
+            "order_diff": 0,
+            "flag_diff": 0,
+            "invalid": 0,
+            "ns": 781100
+          },
+          {
+            "lists": 2103,
+            "rows": 43560,
+            "ties": 2609,
+            "order_diff": 0,
+            "flag_diff": 0,
+            "invalid": 0,
+            "ns": 1023500
+          }
+        ],
+        "fcl_s": 0.334504,
+        "fcl_bounds_ms": [
+          333.4337,
+          335.5949
+        ],
+        "oar_s": 4.338669,
+        "oar_bounds_ms": [
+          4337.6464,
+          4339.7955
+        ],
+        "kid_s": 2.280165,
+        "kid_bounds_ms": [
+          2279.1062,
+          2281.2155
+        ],
+        "lookup_s": 0.602544,
+        "distribution_s": 1.019062,
+        "combined_s": 6.953338,
+        "logs": {
+          "ActiveStartupSuite": "E8D786E008E554E00D8552A5DB1CB818FDC4D0204DCEB8AC813EC29353543720",
+          "skse64": "62166A55B332040F19AB2392FD0557DCB3EFF70E2CBAC6FFA2384115BFF3D348",
+          "LoadAccel": "1EB5E477F01A88DD5BA496EE6A914D5718CDF419E455BD0CD854E0BE5D54ABC1",
+          "Modex": "F94BC99088BD458AA37A2F90E0975ABE92D5FF825E0DE17328C84758C33B0D47",
+          "po3_KeywordItemDistributor": "AFD8C45FEC787B6DD6D1886DACB1370F1DBA79FEA266311DD9E5F98B744AFD8B",
+          "OpenAnimationReplacer": "84B631A1BAFAE3B44052528092AAE112B29CA21F721601EF8FC9B41CFB9AC748",
+          "FasterCellLookup": "8CAF12DF1D2F71D3CB07FCC6A1FBA833811C8BEFA742DEDA72445161BF174E5A"
+        },
+        "kid_matches": [
+          1
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "evidence": {
+          "projects": {
+            "count": 17,
+            "sha256": "845299a021d5a42eab8bdccba92208932bc934be89eed72df976a3ac12cc9a33"
+          },
+          "duplicates": {
+            "count": 9,
+            "sha256": "5af58c11918e421bd50cb960b3d01139b0e28ab3158a38bafe04b58776b47773"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          }
+        },
+        "window": {
+          "fast": 0,
+          "elapsed": 334,
+          "post": 335,
+          "coverage": {
+            "files": 1264,
+            "worlds": 126,
+            "threads": 15,
+            "counts": {
+              "generated": 0,
+              "cache-hits": 1889,
+              "OFST-intact": 89,
+              "plugin-OFST-replaced": 90,
+              "empty-worlds": 435,
+              "no-bounds": 7,
+              "identity-failed": 0,
+              "verify-mismatch": 9,
+              "scan-failed": 0
+            },
+            "warnings": 10,
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8"
+          }
+        },
+        "first_s": 3.018,
+        "second_s": 0.12,
+        "third_s": 0.156,
+        "adding_s": 0.107,
+        "updates_s": 0.022,
+        "submod_ms": [
+          9,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          37
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true,
+      "tag": "Verify",
+      "mo_to_game": 16.241,
+      "game_to_input": 18.161933,
+      "input_to_data": 27.94,
+      "data_to_ready": 25.512067,
+      "background_cores": 0.88,
+      "cell_offsets": {
+        "fcl": {
+          "files": 2428,
+          "sha256": "fc289d33e3dbf27e663fbe2d77a3dd8abfe22e97a2145c36c6737ffbbb90ffeb"
+        },
+        "stock": {
+          "files": 1785,
+          "sha256": "bb76c21431dfbdfb714cfc3c3786fdd50729050a5e12c056eecbc1e468256316"
+        }
+      },
+      "generated": {},
+      "save": "TN_autotest_base",
+      "fingerprints": {
+        "inventory": {
+          "count": 248,
+          "sha256": "66303262981ece04be382e2b966c533ce9b9f01a2e30efcf9a0ea2e5108a649b"
+        },
+        "quests": {
+          "count": 127,
+          "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+        },
+        "mcm": {
+          "count": 109,
+          "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+        },
+        "skyui": {
+          "count": 12,
+          "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+        },
+        "player": {
+          "count": 1,
+          "sha256": "d5d5927c4eea991ffe511835747ef5d57fee9a5c881accb88178bc32ad063aba"
+        },
+        "difficulty": {
+          "count": 1,
+          "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+        }
+      },
+      "journal_open": true,
+      "journal_close": true,
+      "observation_s": 35,
+      "combat_samples": 0,
+      "hostile_samples": 36,
+      "max_hostile_actors": 8,
+      "fcl_load_ms": 25023,
+      "observations_sha256": "a9b29153e06f7f07a305be3ad8b6bc6e236157efedb6396ef36a97e561f7ec11"
+    },
+    {
+      "references": [
+        1
+      ],
+      "high_heel": 499,
+      "dll": "B7C055FD3A95BBE06752A713355B420932ACA714AB2D6CC4C7EA8AB1933854D4",
+      "ini": "A4220A5C845DC4FA75F26FC174DD20282FE35DE8211E9C0EF19CB84DD7FD554D",
+      "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-16T06:21:11.2561271+09:00",
+      "end": "2026-12-16T06:24:06.9299454+09:00",
+      "cpu": 34,
+      "menu_s": 88.533,
+      "load_s": 17.363,
+      "live": {
+        "mode": "control",
+        "trampoline": 120,
+        "cache_hits": 118,
+        "projects": [
+          {
+            "names": 28513,
+            "lists": 1054,
+            "rows": 21496,
+            "paths": 127312499925686534,
+            "order": 11007011590196276302
+          },
+          {
+            "names": 29016,
+            "lists": 1049,
+            "rows": 22064,
+            "paths": 11803189248143098844,
+            "order": 8069111927474917698
+          }
+        ],
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "sequence": 1825382286966646007,
+            "requests": 16403836259939940944,
+            "members": 2580536021350220905,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "sequence": 3147147470839495870,
+            "requests": 15887553846659630558,
+            "members": 2141185259902905764,
+            "verified": 23436
+          }
+        ],
+        "orders": [
+          {
+            "lists": 1054,
+            "updates": 3320100,
+            "stationary": 3316938,
+            "checked": 6478,
+            "different": 0
+          },
+          {
+            "lists": 2103,
+            "updates": 6794328,
+            "stationary": 6788019,
+            "checked": 13257,
+            "different": 0
+          }
+        ],
+        "index": {
+          "items": 91436,
+          "candidates": 46052107,
+          "total": 271716103,
+          "accepted": 853169,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": null,
+        "fcl_s": 0.947106,
+        "fcl_bounds_ms": [
+          946.0383,
+          948.111
+        ],
+        "oar_s": 4.903878,
+        "oar_bounds_ms": [
+          4902.8288,
+          4904.9328
+        ],
+        "kid_s": 4.796769,
+        "kid_bounds_ms": [
+          4795.6776,
+          4797.7893
+        ],
+        "lookup_s": 2.403357,
+        "distribution_s": 1.781348,
+        "combined_s": 10.647753,
+        "logs": {
+          "ActiveStartupSuite": "6E9B1795B094A0C893C705BD14F272AFADA0AF6C4200DB263080A5A7484F6B35",
+          "skse64": "4E7728828D90FB488806D405D6D2EB55F2461A99E4C7282DB3CE67351EF1DCAA",
+          "LoadAccel": "AAFB9111DE66CEA1E125847F9A54BAEC0406834C41595AE6D508506FDACF551B",
+          "Modex": "B70A9EBFB936ABCA1BACB89FDD1488AC718170AD343650253968CCA48C3987BB",
+          "po3_KeywordItemDistributor": "9BBB11C1F8654338EB8B02D48E7968B3DDE190EFE7D018260C3D64E0673C9DF0",
+          "OpenAnimationReplacer": "CADE07020A60FEF7AC740B0BF69E5E16CEFAF79F31BFF62320009B96780E4B62",
+          "FasterCellLookup": "1FA90276F20B1AC62002F015C9906C08C899F577AB8F2E6F0558FD248508F1CE"
+        },
+        "kid_matches": [
+          1
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "evidence": {
+          "projects": {
+            "count": 7,
+            "sha256": "a8c7d02d24bd3e8fd2d12a3aff1e9993438f970214511c9ebb77e9842b30a015"
+          },
+          "duplicates": {
+            "count": 4,
+            "sha256": "e7a82d1038e60df5e89e14286a3b8ea882a302ee8bc463fbe012002db56c82da"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          }
+        },
+        "window": {
+          "fast": 0,
+          "elapsed": 947,
+          "post": 947,
+          "coverage": {
+            "files": 1264,
+            "worlds": 126,
+            "threads": 15,
+            "counts": {
+              "generated": 0,
+              "cache-hits": 1889,
+              "OFST-intact": 89,
+              "plugin-OFST-replaced": 90,
+              "empty-worlds": 435,
+              "no-bounds": 7,
+              "identity-failed": 0,
+              "verify-mismatch": 9,
+              "scan-failed": 0
+            },
+            "warnings": 10,
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8"
+          }
+        },
+        "first_s": 2.757,
+        "second_s": 0.347,
+        "third_s": 0.656,
+        "adding_s": 0.105,
+        "updates_s": 0.751,
+        "submod_ms": [
+          234,
+          517,
+          0,
+          0,
+          0,
+          35,
+          0
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true,
+      "tag": "A1",
+      "mo_to_game": 16.169,
+      "game_to_input": 17.249589,
+      "input_to_data": 26.53,
+      "data_to_ready": 28.584411,
+      "background_cores": 0.42,
+      "cell_offsets": {
+        "fcl": {
+          "files": 2428,
+          "sha256": "fc289d33e3dbf27e663fbe2d77a3dd8abfe22e97a2145c36c6737ffbbb90ffeb"
+        },
+        "stock": {
+          "files": 1785,
+          "sha256": "bb76c21431dfbdfb714cfc3c3786fdd50729050a5e12c056eecbc1e468256316"
+        }
+      },
+      "generated": {},
+      "save": "Save120 / Dragonsreach",
+      "fingerprints": {
+        "inventory": {
+          "count": 248,
+          "sha256": "a262496fde6b59c012ba3c64809febb501b1fa45d7300e3b4b91df37c9999271"
+        },
+        "quests": {
+          "count": 127,
+          "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+        },
+        "mcm": {
+          "count": 109,
+          "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+        },
+        "skyui": {
+          "count": 12,
+          "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+        },
+        "player": {
+          "count": 1,
+          "sha256": "e642889d7e3bb6fe76e4e9a86f87d612da011ac2e5081f8dd6464a2e249873a0"
+        },
+        "difficulty": {
+          "count": 1,
+          "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+        }
+      },
+      "journal_open": true,
+      "journal_close": true,
+      "observation_s": 35,
+      "combat_samples": 0,
+      "hostile_samples": 0,
+      "max_hostile_actors": 0,
+      "fcl_load_ms": 16809,
+      "observations_sha256": "22f3b2691950c144b67f3e586423276e0ab5fba429d710fab78168c92957c1aa"
+    },
+    {
+      "references": [
+        1
+      ],
+      "high_heel": 499,
+      "dll": "A9C031FA4F7F9F32D3C90F73F7F833BF525B9EDDD955137BFE6F4ABCC5CFD6E9",
+      "ini": "49D232FD9EDC3E04052A284FB686E2EF223ABD382861B31D9B2FF7D64DD96AB2",
+      "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-16T06:24:24.4625157+09:00",
+      "end": "2026-12-16T06:27:17.4779243+09:00",
+      "cpu": 15,
+      "menu_s": 83.806,
+      "load_s": 18.712,
+      "live": {
+        "mode": "fast",
+        "trampoline": 120,
+        "cache_hits": 118,
+        "projects": [
+          {
+            "names": 28513,
+            "lists": 1054,
+            "rows": 21496,
+            "paths": 11894143614640047003,
+            "order": 3861209051177236236
+          },
+          {
+            "names": 29016,
+            "lists": 1049,
+            "rows": 22064,
+            "paths": 11691754533630839409,
+            "order": 11523148331366994634
+          }
+        ],
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "sequence": 2626477058429355399,
+            "requests": 16403836259939940944,
+            "members": 2580536021350220905,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "sequence": 2699632951231590018,
+            "requests": 15887553846659630558,
+            "members": 2141185259902905764,
+            "verified": 23436
+          }
+        ],
+        "orders": [
+          {
+            "lists": 1054,
+            "updates": 29512,
+            "stationary": 26350,
+            "checked": 51,
+            "different": 0
+          },
+          {
+            "lists": 2103,
+            "updates": 59933,
+            "stationary": 53624,
+            "checked": 104,
+            "different": 0
+          }
+        ],
+        "batch": [
+          {
+            "projects": 1,
+            "submods": 3150,
+            "visits": 3150,
+            "skipped": 3122,
+            "bypassed": 3290588,
+            "proven": 26350,
+            "different": 0
+          },
+          {
+            "projects": 2,
+            "submods": 3324,
+            "visits": 6462,
+            "skipped": 6405,
+            "bypassed": 6734395,
+            "proven": 53624,
+            "different": 0
+          }
+        ],
+        "registration": {
+          "gets": 205,
+          "get_ns": 60500,
+          "adds": 205,
+          "add_ns": 102478300,
+          "waits": 205,
+          "wait_ns": 27900,
+          "disable": 0
+        },
+        "completion": {
+          "skipped": 1,
+          "polls": 1,
+          "joined": 1,
+          "disable": 0
+        },
+        "index": {
+          "items": 91436,
+          "candidates": 28404994,
+          "total": 271716103,
+          "accepted": 853169,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": {
+          "queries": 48141,
+          "total": 366139223,
+          "candidates": 14398133,
+          "checks": 878,
+          "different": 0,
+          "roots": 25764,
+          "visits": 1313885,
+          "hits": 842399,
+          "verified": 13288,
+          "lookup_us": 72777,
+          "reference_us": 16812,
+          "deps_us": 7263
+        },
+        "extra": {
+          "paths": 367,
+          "used": 367,
+          "path_checks": 131,
+          "path_us": 94,
+          "path_ref_us": 209948,
+          "words": 3719,
+          "indexed": 3718,
+          "observed": 184,
+          "probes": 5982,
+          "word_us": 1081,
+          "word_ref_us": 10204
+        },
+        "fcl_s": 0.328078,
+        "fcl_bounds_ms": [
+          327.0474,
+          329.1389
+        ],
+        "oar_s": 4.014608,
+        "oar_bounds_ms": [
+          4013.4845,
+          4015.7433
+        ],
+        "kid_s": 2.108427,
+        "kid_bounds_ms": [
+          2107.3723,
+          2109.4557
+        ],
+        "lookup_s": 0.605304,
+        "distribution_s": 0.895183,
+        "combined_s": 6.451113,
+        "logs": {
+          "ActiveStartupSuite": "76C2E15DDF37FBD8B37A216A5B5494E423B9877D47ED50CB2539DC991E2B07E5",
+          "skse64": "DA9F5CF730B53F2BDE95CA26207011452B01065B5086839B4C36AAFCC18B9010",
+          "LoadAccel": "AB609192442F56FFAECB06F50AC7C75B3C27482BE631C2F1D0EA350BF6734816",
+          "Modex": "FDF378E51F5270EBE4902FE53070ED96E5DB3353408C63D727793CAE2D40DEEE",
+          "po3_KeywordItemDistributor": "6DD61EC3CFAF36531606F885F33FF2A4F9A957DD1A6DA27CE70F67ABBADA0118",
+          "OpenAnimationReplacer": "DA201D46D2EF2F46C2B8604366EE68C3DD072EA18D6D16FC049AEEA6B955BC5D",
+          "FasterCellLookup": "8C60DF3562D55CC586B29CD55FD38E408745BE6BBDB80F2FAB8C7405E92462CF"
+        },
+        "kid_matches": [
+          1
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "evidence": {
+          "projects": {
+            "count": 7,
+            "sha256": "a8c7d02d24bd3e8fd2d12a3aff1e9993438f970214511c9ebb77e9842b30a015"
+          },
+          "duplicates": {
+            "count": 4,
+            "sha256": "e7a82d1038e60df5e89e14286a3b8ea882a302ee8bc463fbe012002db56c82da"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          }
+        },
+        "window": {
+          "fast": 0,
+          "elapsed": 327,
+          "post": 327,
+          "coverage": {
+            "files": 1264,
+            "worlds": 126,
+            "threads": 15,
+            "counts": {
+              "generated": 0,
+              "cache-hits": 1889,
+              "OFST-intact": 89,
+              "plugin-OFST-replaced": 90,
+              "empty-worlds": 435,
+              "no-bounds": 7,
+              "identity-failed": 0,
+              "verify-mismatch": 9,
+              "scan-failed": 0
+            },
+            "warnings": 10,
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8"
+          }
+        },
+        "first_s": 2.668,
+        "second_s": 0.141,
+        "third_s": 0.15,
+        "adding_s": 0.105,
+        "updates_s": 0.021,
+        "submod_ms": [
+          8,
+          13,
+          0,
+          0,
+          0,
+          39,
+          0
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true,
+      "tag": "B1",
+      "mo_to_game": 15.646,
+      "game_to_input": 17.517611,
+      "input_to_data": 26.378,
+      "data_to_ready": 24.264389,
+      "background_cores": 0.45,
+      "cell_offsets": {
+        "fcl": {
+          "files": 2428,
+          "sha256": "fc289d33e3dbf27e663fbe2d77a3dd8abfe22e97a2145c36c6737ffbbb90ffeb"
+        },
+        "stock": {
+          "files": 1785,
+          "sha256": "bb76c21431dfbdfb714cfc3c3786fdd50729050a5e12c056eecbc1e468256316"
+        }
+      },
+      "generated": {},
+      "save": "Save120 / Dragonsreach",
+      "fingerprints": {
+        "inventory": {
+          "count": 248,
+          "sha256": "a262496fde6b59c012ba3c64809febb501b1fa45d7300e3b4b91df37c9999271"
+        },
+        "quests": {
+          "count": 127,
+          "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+        },
+        "mcm": {
+          "count": 109,
+          "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+        },
+        "skyui": {
+          "count": 12,
+          "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+        },
+        "player": {
+          "count": 1,
+          "sha256": "e642889d7e3bb6fe76e4e9a86f87d612da011ac2e5081f8dd6464a2e249873a0"
+        },
+        "difficulty": {
+          "count": 1,
+          "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+        }
+      },
+      "journal_open": true,
+      "journal_close": true,
+      "observation_s": 35,
+      "combat_samples": 0,
+      "hostile_samples": 0,
+      "max_hostile_actors": 0,
+      "fcl_load_ms": 18155,
+      "observations_sha256": "82c157cb52200548bfc38e4b2a03fd5690d5e4fd8ab7f9be03bfca2987645b05"
+    },
+    {
+      "references": [
+        1
+      ],
+      "high_heel": 499,
+      "dll": "A9C031FA4F7F9F32D3C90F73F7F833BF525B9EDDD955137BFE6F4ABCC5CFD6E9",
+      "ini": "49D232FD9EDC3E04052A284FB686E2EF223ABD382861B31D9B2FF7D64DD96AB2",
+      "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-16T06:27:35.2946918+09:00",
+      "end": "2026-12-16T06:30:23.5151126+09:00",
+      "cpu": 61,
+      "menu_s": 82.213,
+      "load_s": 17.589,
+      "live": {
+        "mode": "fast",
+        "trampoline": 120,
+        "cache_hits": 118,
+        "projects": [
+          {
+            "names": 28513,
+            "lists": 1054,
+            "rows": 21496,
+            "paths": 2026432888886211935,
+            "order": 12367758418975682418
+          },
+          {
+            "names": 29016,
+            "lists": 1049,
+            "rows": 22064,
+            "paths": 6294074652539671657,
+            "order": 3359823351505469836
+          }
+        ],
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "sequence": 14498352098465507667,
+            "requests": 16403836259939940944,
+            "members": 2580536021350220905,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "sequence": 17887492139227480158,
+            "requests": 15887553846659630558,
+            "members": 2141185259902905764,
+            "verified": 23436
+          }
+        ],
+        "orders": [
+          {
+            "lists": 1054,
+            "updates": 29512,
+            "stationary": 26350,
+            "checked": 51,
+            "different": 0
+          },
+          {
+            "lists": 2103,
+            "updates": 59933,
+            "stationary": 53624,
+            "checked": 104,
+            "different": 0
+          }
+        ],
+        "batch": [
+          {
+            "projects": 1,
+            "submods": 3150,
+            "visits": 3150,
+            "skipped": 3122,
+            "bypassed": 3290588,
+            "proven": 26350,
+            "different": 0
+          },
+          {
+            "projects": 2,
+            "submods": 3324,
+            "visits": 6462,
+            "skipped": 6405,
+            "bypassed": 6734395,
+            "proven": 53624,
+            "different": 0
+          }
+        ],
+        "registration": {
+          "gets": 205,
+          "get_ns": 68300,
+          "adds": 205,
+          "add_ns": 104297300,
+          "waits": 205,
+          "wait_ns": 32200,
+          "disable": 0
+        },
+        "completion": {
+          "skipped": 1,
+          "polls": 1,
+          "joined": 1,
+          "disable": 0
+        },
+        "index": {
+          "items": 91436,
+          "candidates": 28404994,
+          "total": 271716103,
+          "accepted": 853169,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": {
+          "queries": 48141,
+          "total": 366139223,
+          "candidates": 14398133,
+          "checks": 878,
+          "different": 0,
+          "roots": 25764,
+          "visits": 1304156,
+          "hits": 835446,
+          "verified": 13179,
+          "lookup_us": 75387,
+          "reference_us": 17224,
+          "deps_us": 7342
+        },
+        "extra": {
+          "paths": 367,
+          "used": 367,
+          "path_checks": 131,
+          "path_us": 100,
+          "path_ref_us": 212335,
+          "words": 3719,
+          "indexed": 3718,
+          "observed": 184,
+          "probes": 5982,
+          "word_us": 1130,
+          "word_ref_us": 10297
+        },
+        "fcl_s": 0.318954,
+        "fcl_bounds_ms": [
+          317.8979,
+          320.0588
+        ],
+        "oar_s": 4.00102,
+        "oar_bounds_ms": [
+          3999.9583,
+          4002.087
+        ],
+        "kid_s": 2.221801,
+        "kid_bounds_ms": [
+          2220.7902,
+          2223.0004
+        ],
+        "lookup_s": 0.614014,
+        "distribution_s": 0.998519,
+        "combined_s": 6.541775,
+        "logs": {
+          "ActiveStartupSuite": "23A4068D9D13E98033DCD5DC7908FC2B7E20F4587235F481B7A3661DC572531B",
+          "skse64": "02D2052F316D26E73EBB4D75BD8BFDD7A05C979B306D541F56D44B3F7E627421",
+          "LoadAccel": "C6C14F6343D7024345A6B11F01ED3C779781F667DD611A99F91CA71FDE95A39B",
+          "Modex": "61B8C541BEF35E2B80ACF7589DE838D292A11F15BCEF449068A5CB92B4B89ABA",
+          "po3_KeywordItemDistributor": "4B4EB1925B0A3677CBA1F5CAAAECFC7C5CB5BF4FD9E51F36689A549A3E66730A",
+          "OpenAnimationReplacer": "2DBF1B7DBB9CCA945D545FCB50463EC3FC3A7AE92396528E663F6371BEE7AF0E",
+          "FasterCellLookup": "CEF20AED969AF0FB3B2B7D750AD50F14926582AA3E748122AC068F52D2E35CF6"
+        },
+        "kid_matches": [
+          1
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "evidence": {
+          "projects": {
+            "count": 7,
+            "sha256": "a8c7d02d24bd3e8fd2d12a3aff1e9993438f970214511c9ebb77e9842b30a015"
+          },
+          "duplicates": {
+            "count": 4,
+            "sha256": "e7a82d1038e60df5e89e14286a3b8ea882a302ee8bc463fbe012002db56c82da"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          }
+        },
+        "window": {
+          "fast": 0,
+          "elapsed": 319,
+          "post": 319,
+          "coverage": {
+            "files": 1264,
+            "worlds": 126,
+            "threads": 15,
+            "counts": {
+              "generated": 0,
+              "cache-hits": 1889,
+              "OFST-intact": 89,
+              "plugin-OFST-replaced": 90,
+              "empty-worlds": 435,
+              "no-bounds": 7,
+              "identity-failed": 0,
+              "verify-mismatch": 9,
+              "scan-failed": 0
+            },
+            "warnings": 10,
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8"
+          }
+        },
+        "first_s": 2.711,
+        "second_s": 0.122,
+        "third_s": 0.146,
+        "adding_s": 0.106,
+        "updates_s": 0.022,
+        "submod_ms": [
+          9,
+          13,
+          0,
+          0,
+          0,
+          33,
+          0
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true,
+      "tag": "B2",
+      "mo_to_game": 15.112,
+      "game_to_input": 16.763608,
+      "input_to_data": 25.714,
+      "data_to_ready": 24.623392,
+      "background_cores": 0.52,
+      "cell_offsets": {
+        "fcl": {
+          "files": 2428,
+          "sha256": "fc289d33e3dbf27e663fbe2d77a3dd8abfe22e97a2145c36c6737ffbbb90ffeb"
+        },
+        "stock": {
+          "files": 1785,
+          "sha256": "bb76c21431dfbdfb714cfc3c3786fdd50729050a5e12c056eecbc1e468256316"
+        }
+      },
+      "generated": {},
+      "save": "Save120 / Dragonsreach",
+      "fingerprints": {
+        "inventory": {
+          "count": 248,
+          "sha256": "a262496fde6b59c012ba3c64809febb501b1fa45d7300e3b4b91df37c9999271"
+        },
+        "quests": {
+          "count": 127,
+          "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+        },
+        "mcm": {
+          "count": 109,
+          "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+        },
+        "skyui": {
+          "count": 12,
+          "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+        },
+        "player": {
+          "count": 1,
+          "sha256": "e642889d7e3bb6fe76e4e9a86f87d612da011ac2e5081f8dd6464a2e249873a0"
+        },
+        "difficulty": {
+          "count": 1,
+          "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+        }
+      },
+      "journal_open": true,
+      "journal_close": true,
+      "observation_s": 35,
+      "combat_samples": 0,
+      "hostile_samples": 0,
+      "max_hostile_actors": 0,
+      "fcl_load_ms": 16707,
+      "observations_sha256": "98240fc357ed5ece7ce2c2918f85c359270392146385d7ac5ca2eba8de040724"
+    },
+    {
+      "references": [
+        1
+      ],
+      "high_heel": 499,
+      "dll": "B7C055FD3A95BBE06752A713355B420932ACA714AB2D6CC4C7EA8AB1933854D4",
+      "ini": "A4220A5C845DC4FA75F26FC174DD20282FE35DE8211E9C0EF19CB84DD7FD554D",
+      "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0",
+      "caches": {
+        "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+        "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+      },
+      "start": "2026-12-16T06:30:41.2162793+09:00",
+      "end": "2026-12-16T06:33:34.7665571+09:00",
+      "cpu": 11,
+      "menu_s": 85.745,
+      "load_s": 17.058,
+      "live": {
+        "mode": "control",
+        "trampoline": 120,
+        "cache_hits": 118,
+        "projects": [
+          {
+            "names": 28513,
+            "lists": 1054,
+            "rows": 21496,
+            "paths": 10817993749553230530,
+            "order": 17193547228439120112
+          },
+          {
+            "names": 29016,
+            "lists": 1049,
+            "rows": 22064,
+            "paths": 12221566228859854676,
+            "order": 9023352449087159352
+          }
+        ],
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "sequence": 15312500649172181293,
+            "requests": 16403836259939940944,
+            "members": 2580536021350220905,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "sequence": 14531598830215136818,
+            "requests": 15887553846659630558,
+            "members": 2141185259902905764,
+            "verified": 23436
+          }
+        ],
+        "orders": [
+          {
+            "lists": 1054,
+            "updates": 3320100,
+            "stationary": 3316938,
+            "checked": 6478,
+            "different": 0
+          },
+          {
+            "lists": 2103,
+            "updates": 6794328,
+            "stationary": 6788019,
+            "checked": 13257,
+            "different": 0
+          }
+        ],
+        "index": {
+          "items": 91436,
+          "candidates": 46052107,
+          "total": 271716103,
+          "accepted": 853169,
+          "missed": 0,
+          "fallback": 0,
+          "disable": 0
+        },
+        "query": null,
+        "fcl_s": 0.939042,
+        "fcl_bounds_ms": [
+          937.9831,
+          940.1414
+        ],
+        "oar_s": 4.620331,
+        "oar_bounds_ms": [
+          4619.295,
+          4621.4348
+        ],
+        "kid_s": 4.833823,
+        "kid_bounds_ms": [
+          4832.7711,
+          4834.9252
+        ],
+        "lookup_s": 2.487654,
+        "distribution_s": 1.747922,
+        "combined_s": 10.393196,
+        "logs": {
+          "ActiveStartupSuite": "A29E5E62CA5660DCCF5BDB37DC94AA20341211B66629AF2549970311CA13786C",
+          "skse64": "9A79196AD020A1723FBC7D4BB96F8C942D601FAE7962AF697C720A37C9C080D0",
+          "LoadAccel": "F19F446820C295DA61B3AF4755D92217A3979E5798F61C188DE097F1C8E942D2",
+          "Modex": "C904CED3C906A0B37108829BF0CCB7DC90CB95215DF402C6A0E46E5B99E842F7",
+          "po3_KeywordItemDistributor": "48EFBE67F64F7EBDCAA5B8392F8760C2C9026558C50B221DD3B3C7333DD3436F",
+          "OpenAnimationReplacer": "64E6419D33A6DA666F6290C263E71303BDF984D23595802DCB84DFC2DEFE7063",
+          "FasterCellLookup": "39AEC4EA2C50DE5472FD48B99035E5BA6AD7C9C2D968AE8FD70F29917372B962"
+        },
+        "kid_matches": [
+          1
+        ],
+        "kid_rows": 5786,
+        "listeners": 282,
+        "evidence": {
+          "projects": {
+            "count": 7,
+            "sha256": "a8c7d02d24bd3e8fd2d12a3aff1e9993438f970214511c9ebb77e9842b30a015"
+          },
+          "duplicates": {
+            "count": 4,
+            "sha256": "e7a82d1038e60df5e89e14286a3b8ea882a302ee8bc463fbe012002db56c82da"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          }
+        },
+        "window": {
+          "fast": 0,
+          "elapsed": 938,
+          "post": 939,
+          "coverage": {
+            "files": 1264,
+            "worlds": 126,
+            "threads": 15,
+            "counts": {
+              "generated": 0,
+              "cache-hits": 1889,
+              "OFST-intact": 89,
+              "plugin-OFST-replaced": 90,
+              "empty-worlds": 435,
+              "no-bounds": 7,
+              "identity-failed": 0,
+              "verify-mismatch": 9,
+              "scan-failed": 0
+            },
+            "warnings": 10,
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8"
+          }
+        },
+        "first_s": 2.493,
+        "second_s": 0.341,
+        "third_s": 0.654,
+        "adding_s": 0.103,
+        "updates_s": 0.752,
+        "submod_ms": [
+          234,
+          518,
+          0,
+          0,
+          0,
+          34,
+          0
+        ]
+      },
+      "saves": 355,
+      "screenshots": 288,
+      "lock_after": false,
+      "exact_ini": true,
+      "new_crashes": 0,
+      "deployment_absent": true,
+      "tag": "A2",
+      "mo_to_game": 15.369,
+      "game_to_input": 16.817831,
+      "input_to_data": 25.486,
+      "data_to_ready": 28.072169,
+      "background_cores": 1.01,
+      "cell_offsets": {
+        "fcl": {
+          "files": 2428,
+          "sha256": "fc289d33e3dbf27e663fbe2d77a3dd8abfe22e97a2145c36c6737ffbbb90ffeb"
+        },
+        "stock": {
+          "files": 1785,
+          "sha256": "bb76c21431dfbdfb714cfc3c3786fdd50729050a5e12c056eecbc1e468256316"
+        }
+      },
+      "generated": {},
+      "save": "Save120 / Dragonsreach",
+      "fingerprints": {
+        "inventory": {
+          "count": 248,
+          "sha256": "a262496fde6b59c012ba3c64809febb501b1fa45d7300e3b4b91df37c9999271"
+        },
+        "quests": {
+          "count": 127,
+          "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+        },
+        "mcm": {
+          "count": 109,
+          "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+        },
+        "skyui": {
+          "count": 12,
+          "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+        },
+        "player": {
+          "count": 1,
+          "sha256": "e642889d7e3bb6fe76e4e9a86f87d612da011ac2e5081f8dd6464a2e249873a0"
+        },
+        "difficulty": {
+          "count": 1,
+          "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+        }
+      },
+      "journal_open": true,
+      "journal_close": true,
+      "observation_s": 35,
+      "combat_samples": 0,
+      "hostile_samples": 0,
+      "max_hostile_actors": 0,
+      "fcl_load_ms": 16458,
+      "observations_sha256": "d0bc5ad88cf21946c36a275f2433615fde11b6c5f00daac862854ce8636371e8"
+    }
+  ],
+  "beta2_minus_beta1": {
+    "mo_to_game": {
+      "beta1": 15.769,
+      "beta2": 15.379,
+      "delta": -0.39,
+      "pair1": -0.523,
+      "pair2": -0.257
+    },
+    "game_to_input": {
+      "beta1": 17.03371,
+      "beta2": 17.14061,
+      "delta": 0.106899,
+      "pair1": 0.268022,
+      "pair2": -0.054223
+    },
+    "input_to_data": {
+      "beta1": 26.008,
+      "beta2": 26.046,
+      "delta": 0.038,
+      "pair1": -0.152,
+      "pair2": 0.228
+    },
+    "data_to_ready": {
+      "beta1": 28.32829,
+      "beta2": 24.443891,
+      "delta": -3.884399,
+      "pair1": -4.320022,
+      "pair2": -3.448777
+    },
+    "menu_s": {
+      "beta1": 87.139,
+      "beta2": 83.0095,
+      "delta": -4.1295,
+      "pair1": -4.727,
+      "pair2": -3.532
+    },
+    "kid_s": {
+      "beta1": 4.815296,
+      "beta2": 2.165114,
+      "delta": -2.650182,
+      "pair1": -2.688342,
+      "pair2": -2.612022
+    },
+    "oar_s": {
+      "beta1": 4.762104,
+      "beta2": 4.007814,
+      "delta": -0.754291,
+      "pair1": -0.88927,
+      "pair2": -0.619311
+    },
+    "fcl_s": {
+      "beta1": 0.943074,
+      "beta2": 0.323516,
+      "delta": -0.619558,
+      "pair1": -0.619028,
+      "pair2": -0.620088
+    },
+    "combined_s": {
+      "beta1": 10.520474,
+      "beta2": 6.496444,
+      "delta": -4.02403,
+      "pair1": -4.19664,
+      "pair2": -3.851421
+    },
+    "load_s": {
+      "beta1": 17.2105,
+      "beta2": 18.1505,
+      "delta": 0.94,
+      "pair1": 1.349,
+      "pair2": 0.531
+    }
+  }
+}

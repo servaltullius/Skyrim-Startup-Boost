@@ -16,7 +16,11 @@ namespace startup::suite {
     namespace {
         constexpr char name[] = "ActiveStartupSuite";
         constexpr auto runtime = SKSE::RUNTIME_SSE_1_6_1170;
-#ifdef STARTUP_ROOT_TRIAL
+#ifdef STARTUP_BETA2
+        constexpr REL::Version version{1, 2, 1, 6};
+        static_assert(version.pack() == REL::Version{1, 2, 1, 5}.pack() + 1);
+        static_assert(moduleCount == 16);
+#elif defined(STARTUP_ROOT_TRIAL)
         // SKSE packs the fourth component into four bits. Carry study 16
         // into the next patch instead of advertising 1.2.0.0 again.
         constexpr REL::Version version{1, 2, 1, 0};

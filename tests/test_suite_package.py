@@ -1,5 +1,6 @@
 """ActiveStartupSuite packager: determinism, PE checks, rejections and the real archive."""
 from contextlib import redirect_stderr, redirect_stdout
+import configparser
 import io
 import json
 import os
@@ -172,6 +173,50 @@ class BetaPackage(Fixture):
         self.assertIn(suite.BETA_VERSION.encode(), files[suite.NOTICES_ENTRY])
         self.assertEqual(suite.digest(files[suite.INI_ENTRY]), suite.BETA.ini.sha256)
 
+    def test_beta2_defaults_and_identity(self):
+        config = configparser.ConfigParser()
+        config.read(suite.BETA_INI, encoding='ascii')
+        before = {section: dict(config[section]) for section in config}
+        config.read(suite.BETA2_INI, encoding='ascii')
+        self.assertEqual({k:dict(config[k]) for k in before}, before)
+        self.assertEqual(set(config)-set(before), {'KidTrial','FclCompletion','OarBatch'})
+        isolated = configparser.ConfigParser()
+        isolated.read(suite.BETA2_INI, encoding='ascii')
+        self.assertEqual(dict(isolated), dict(config))
+        self.assertEqual(len(isolated.sections()), 17)
+        for section in isolated.sections():
+            self.assertTrue(isolated.getboolean(section, 'Enabled'))
+            self.assertFalse(isolated.getboolean(section, 'Audit', fallback=False))
+        self.assertFalse(isolated.getboolean('OarBatch', 'VerifyEnd'))
+        suite.check_pin(suite.BETA2_INI.read_bytes(), suite.BETA2.ini, 'Beta2.ini')
+        self.assertNotEqual(suite.BETA.dll, suite.BETA2.dll)
+        self.assertNotEqual(suite.BETA_RECEIPT, suite.BETA2_RECEIPT)
+
+    def test_beta2_package_isolated_and_reproducible(self):
+        fake, ini = self.stage(ini=suite.BETA2_INI.read_bytes())
+        candidate = suite.Payload(fake.dll, fake.ini, suite.BETA2_VERSION)
+        target, receipt = self.build(candidate, ini)
+        self.assertIn('v1.2.0-beta.2-', target.name)
+        self.assertEqual(target.read_bytes(), suite.assemble(self.build_dir, candidate, ini)[0])
+        files = suite.read_archive(target.read_bytes())
+        self.assertEqual(set(files), set(suite.ENTRIES))
+        self.assertIn(b'Beta 2', files[suite.README_ENTRY])
+        self.assertIn(b'KidLoops.asm', files[suite.NOTICES_ENTRY])
+        self.assertIn(b'MinHook', files[suite.NOTICES_ENTRY])
+        self.assertEqual(suite.verify_file(target, candidate, ini)['sha256'], receipt['sha256'])
+        with self.assertRaises(suite.PackageError):
+            suite.verify_file(target, suite.Payload(fake.dll, fake.ini, suite.BETA_VERSION), ini)
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            suite.main(['--beta1', '--beta2', 'verify', str(target)])
+
+    def test_beta2_rejects_experiments_and_extra_exports(self):
+        for dll in (make_pe(extra=b'GlobalLocations'), make_pe(extra=b'WheelerPixels'),
+                    make_pe(extra=b'MasterSize'), make_pe(extra='OverlapStudy'.encode('utf-16le')),
+                    make_pe(exports=suite.EXPORTS+('Unexpected',))):
+            fake, ini = self.stage(dll=dll, ini=suite.BETA2_INI.read_bytes())
+            with self.assertRaises(suite.PackageError):
+                self.build(suite.Payload(fake.dll, fake.ini, suite.BETA2_VERSION), ini)
+
     def test_beta_rejects_build_paths(self):
         for encoding in ('utf-8', 'utf-16-le'):
             self.assertFalse(suite.has_build_path('https://example.org/project\0'.encode(encoding)))
@@ -179,6 +224,34 @@ class BetaPackage(Fixture):
             payload, ini = self.stage(dll=dll, ini=suite.BETA_INI.read_bytes())
             with self.assertRaisesRegex(suite.PackageError, 'absolute build path'):
                 self.build(suite.Payload(payload.dll, payload.ini, suite.BETA_VERSION), ini)
+
+
+class Beta2Release(unittest.TestCase):
+    def test_release_receipt_and_default_cli(self):
+        record = json.loads(suite.BETA2_RECEIPT.read_bytes())
+        self.assertEqual(record['version'], suite.BETA2_VERSION)
+        self.assertEqual(record['dll']['sha256'], suite.BETA2.dll.sha256)
+        self.assertEqual(record['ini']['sha256'], suite.BETA2.ini.sha256)
+        path = suite.DIST / record['archive']
+        if not path.is_file():
+            self.skipTest('local release archive absent')
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            self.assertEqual(suite.main(['--beta2', 'verify']), 0)
+        self.assertEqual(json.loads(out.getvalue())['sha256'], record['sha256'])
+        with self.assertRaises(suite.PackageError):
+            suite.verify_file(path, suite.BETA, suite.BETA_INI)
+
+    def test_beta2_replay_order_and_world(self):
+        from startup.suite.compare_beta2 import compare, REPORT
+        record = json.loads(REPORT.read_bytes())
+        rows = record['runs']
+        self.assertEqual(compare(rows), record)
+        with self.assertRaises(ValueError):
+            compare(rows[::-1])
+        rows[3]['fingerprints']['player']['sha256'] = ''
+        with self.assertRaises(ValueError):
+            compare(rows)
 
 
 class Determinism(Fixture):

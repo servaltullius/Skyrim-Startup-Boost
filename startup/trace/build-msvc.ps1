@@ -55,6 +55,7 @@ param(
     [switch]$TestStartupSuite,
     [switch]$OarTrial,
     [switch]$Beta1,
+    [switch]$Beta2,
     [switch]$Phase3,
     [switch]$QueryTrial,
     [switch]$LoaderStudy,
@@ -105,6 +106,14 @@ function Restore-SuiteFixtures($Fixtures) {
     return $failed
 }
 
+if ($Beta2) {
+    foreach ($entry in $PSBoundParameters.GetEnumerator()) {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','Beta2') {
+            throw 'Beta2 excludes other build modes and experiments.'
+        }
+    }
+    $Beta1 = $true  # shared release sources, compiler flags and path maps
+}
 if ($EngineTrial) {
     if ($ComboTrial) { throw 'EngineTrial already includes ComboTrial.' }
     $ComboTrial = $true
@@ -132,7 +141,7 @@ if ($CastTrial -and !$OarTrial) { throw 'Use CastTrial with OarTrial and a separ
 if ($TestStartupSuite -and !$ActiveStartupSuite) { throw 'Use TestStartupSuite with ActiveStartupSuite.' }
 if ($ActiveStartupSuite) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Phase3','QueryTrial','LoaderStudy','OverlapStudy','RootTrial','AttrTrial','KidTrial','OarFclTrial','ComboTrial','EngineTrial') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Beta2','Phase3','QueryTrial','LoaderStudy','OverlapStudy','RootTrial','AttrTrial','KidTrial','OarFclTrial','ComboTrial','EngineTrial') {
             throw 'Select the integrated startup suite only.'
         }
     }
@@ -460,6 +469,10 @@ try {
     if ($RootTrial) { $compile += '/DSTARTUP_ROOT_TRIAL=1' }
     if ($OverlapStudy) { $compile += '/DSTARTUP_OVERLAP_STUDY=1' }
     if ($EngineTrial) { $compile += '/DSTARTUP_ENGINE_TRIAL=1' }
+    if ($Beta2) {
+        $compile += '/DSTARTUP_BETA2=1'
+        $ComboTrial = $true
+    }
     if ($ComboTrial) {
         $compile += '/DSTARTUP_COMBO_TRIAL=1'
         $OarFclTrial = $KidTrial = $true
@@ -771,7 +784,7 @@ try {
         if ($ActiveStartupSuite) { Write-Output "PASS export $item" }
     }
     if ($ActiveStartupSuite) {
-        $iniSource = if ($Beta1) { '.\startup\suite\Beta1.ini' } else { '.\startup\suite\ActiveStartupSuite.ini' }
+        $iniSource = if ($Beta2) { '.\startup\suite\Beta2.ini' } elseif ($Beta1) { '.\startup\suite\Beta1.ini' } else { '.\startup\suite\ActiveStartupSuite.ini' }
         Copy-Item -LiteralPath $iniSource -Destination "$base.ini"
         if ($OarTrial -and !$Beta1) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[OarProjects]`r`nEnabled=1`r`nAudit=0" }
         if ($Phase3) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "DiscoverRoots=1`r`n`r`n[WheelerPixels]`r`nEnabled=1`r`nAudit=0" }
@@ -779,9 +792,9 @@ try {
         if ($SourceTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[SourceLists]`r`nEnabled=1`r`nAudit=0" }
         if ($AttrTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[AttrTrial]`r`nEnabled=0`r`nAudit=0" }
         if ($RootTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[RootTrial]`r`nEnabled=0`r`nAudit=0" }
-        if ($OarFclTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[FclCompletion]`r`nEnabled=0`r`nAudit=0`r`n`r`n[OarBatch]`r`nEnabled=0`r`nAudit=0" }
-        if ($ComboTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "VerifyEnd=0" }
-        if ($KidTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[KidTrial]`r`nEnabled=0`r`nAudit=0" }
+        if ($OarFclTrial -and !$Beta2) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[FclCompletion]`r`nEnabled=0`r`nAudit=0`r`n`r`n[OarBatch]`r`nEnabled=0`r`nAudit=0" }
+        if ($ComboTrial -and !$Beta2) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "VerifyEnd=0" }
+        if ($KidTrial -and !$Beta2) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[KidTrial]`r`nEnabled=0`r`nAudit=0" }
         if ($EngineTrial) {
             foreach ($section in 'GlobalLocations','MasterSize') {
                 Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[$section]`r`nEnabled=0`r`nAudit=0"

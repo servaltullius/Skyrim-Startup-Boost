@@ -1,0 +1,101 @@
+{
+  "archive": "ActiveStartupSuite-AE1170-v1.2.0-beta.2-9D0814117C.zip",
+  "size": 417177,
+  "sha256": "9D0814117C402FFD3997C2AB63D278EA9E45BFBD5AEE93E6C08937A77A4FDDB0",
+  "manifest": "773C509F1AF5F5ACF28F68BB6865F37829A5122EE9272482DA48D9E6BD15568F",
+  "name": "ActiveStartupSuite",
+  "version": "1.2.0-beta.2",
+  "runtime": "1.6.1170",
+  "skse": "2.2.8",
+  "entries": [
+    {
+      "path": "Docs/ActiveStartupSuite/README.md",
+      "size": 19355,
+      "sha256": "B9C7823A37C8895D418A05198A65C15FA1138AED8553E9B2B9A80EC668DAB3D4"
+    },
+    {
+      "path": "Docs/ActiveStartupSuite/THIRD_PARTY_NOTICES.txt",
+      "size": 49550,
+      "sha256": "D799A7E00B84A055CB50811A1F745EBBA09520868D173DE232CE64F009518604"
+    },
+    {
+      "path": "Docs/ActiveStartupSuite/manifest.json",
+      "size": 855,
+      "sha256": "773C509F1AF5F5ACF28F68BB6865F37829A5122EE9272482DA48D9E6BD15568F"
+    },
+    {
+      "path": "SKSE/Plugins/ActiveStartupSuite.dll",
+      "size": 973312,
+      "sha256": "A9C031FA4F7F9F32D3C90F73F7F833BF525B9EDDD955137BFE6F4ABCC5CFD6E9"
+    },
+    {
+      "path": "SKSE/Plugins/ActiveStartupSuite.ini",
+      "size": 971,
+      "sha256": "49D232FD9EDC3E04052A284FB686E2EF223ABD382861B31D9B2FF7D64DD96AB2"
+    }
+  ],
+  "dll": {
+    "source": "G:\\skyrim-build\\SkyrimStartup\\beta2\\SkyrimStartup\\native\\windows\\x64\\releasedbg\\ActiveStartupSuite.dll",
+    "size": 973312,
+    "sha256": "A9C031FA4F7F9F32D3C90F73F7F833BF525B9EDDD955137BFE6F4ABCC5CFD6E9",
+    "machine": "x64",
+    "exports": [
+      "SKSEPlugin_Load",
+      "SKSEPlugin_Query",
+      "SKSEPlugin_Version"
+    ],
+    "forbidden_strings_absent": [
+      ".fast",
+      ".audit",
+      "StartupScan"
+    ]
+  },
+  "ini": {
+    "source": "G:\\skyrim-build\\SkyrimStartup\\beta2\\SkyrimStartup\\native\\windows\\x64\\releasedbg\\ActiveStartupSuite.ini",
+    "size": 971,
+    "sha256": "49D232FD9EDC3E04052A284FB686E2EF223ABD382861B31D9B2FF7D64DD96AB2",
+    "repository": "startup/suite/Beta2.ini",
+    "repository_equal": true
+  },
+  "licenses": [
+    {
+      "component": "CommonLibSSE-NG",
+      "file": "startup/suite/docs/licenses/CommonLibSSE-NG-COPYING.txt",
+      "sha256": "F817886EE6BB65ED3098A7987B1E9781653D15C71F85589CE0D2AF663C66D373"
+    },
+    {
+      "component": "CommonLibSSE-NG",
+      "file": "startup/suite/docs/licenses/CommonLibSSE-NG-EXCEPTIONS.md",
+      "sha256": "649272D176502CE31CD1314810F4B27035BF08417B4F09C6A2971D13EA4A7ABA"
+    },
+    {
+      "component": "CommonLibSSE-NG",
+      "file": "startup/suite/docs/licenses/CommonLibSSE-NG-LICENSE-MIT.txt",
+      "sha256": "F8F983D0D1E2BB361F117487465F21F5F4047ACCA3610F7ABA3482D524C83CE4"
+    },
+    {
+      "component": "MinHook",
+      "file": "startup/suite/docs/licenses/MinHook-LICENSE.txt",
+      "sha256": "D5C2224982B0B95A16B098A561335FA93F3EAF4D0AA964B7843EDB986DF78DC8"
+    },
+    {
+      "component": "spdlog",
+      "file": "startup/suite/docs/licenses/spdlog-LICENSE.txt",
+      "sha256": "334D9489BED5E2C83623466B81621E6A3883A8A87DE8B4751D6FAA2B57B5444F"
+    }
+  ],
+  "zip": {
+    "timestamp": "2026-12-15 00:00:00",
+    "method": "deflate",
+    "level": 9,
+    "order": "sorted",
+    "create_system": 0,
+    "external_attr": "0x20",
+    "extra_fields": false,
+    "comment": false,
+    "max_entry_size": 4194304,
+    "max_total_size": 8388608,
+    "python": "3.13.7",
+    "zlib": "1.3.1"
+  }
+}

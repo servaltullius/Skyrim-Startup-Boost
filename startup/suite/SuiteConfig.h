@@ -100,7 +100,7 @@ namespace startup::suite {
 #ifdef STARTUP_COMBO_TRIAL
         bool verifyEnd{};
 #endif
-#ifdef STARTUP_OAR_FCL_TRIAL
+#if defined(STARTUP_OAR_FCL_TRIAL) && !defined(STARTUP_BETA2)
         Config() noexcept {
 #ifdef STARTUP_KID_TRIAL
             modules[static_cast<std::size_t>(Module::KidQueries)].enabled = false;

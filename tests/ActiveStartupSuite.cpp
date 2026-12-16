@@ -88,7 +88,7 @@ namespace {
                 continue;
             }
 #endif
-#ifdef STARTUP_QUERY_TRIAL
+#if defined(STARTUP_QUERY_TRIAL) && !defined(STARTUP_BETA2)
             if (id == Module::KidQueries) {
                 CHECK(!cfg.allows(id) && !cfg.audit(id));
                 continue;
@@ -106,7 +106,7 @@ namespace {
                 continue;
             }
 #endif
-#ifdef STARTUP_OAR_FCL_TRIAL
+#if defined(STARTUP_OAR_FCL_TRIAL) && !defined(STARTUP_BETA2)
             if (id == Module::FclCompletion || id == Module::OarBatch) {
                 CHECK(!cfg.allows(id) && !cfg.audit(id));
                 continue;
@@ -118,7 +118,10 @@ namespace {
 
     void configTests() {
         checkDefaults(parseConfig("").config);
-#ifdef STARTUP_KID_TRIAL
+#ifdef STARTUP_BETA2
+        CHECK(parseConfig("[KidTrial]\nEnabled=maybe").invalidValues == 1);
+        checkDefaults(parseConfig("[GlobalLocations]\nEnabled=1\n[MasterSize]\nEnabled=1").config);
+#elif defined(STARTUP_KID_TRIAL)
         CHECK(!parseConfig("[KidIndex]\nEnabled=1\n[KidTrial]\nAudit=1").config.allows(Module::KidQueries));
         const auto invalid = parseConfig("[KidTrial]\nEnabled=maybe");
         CHECK(invalid.invalidValues == 1 && !invalid.config.allows(Module::KidQueries));
@@ -144,10 +147,13 @@ namespace {
 #endif
         const fs::path source{__FILE__};
         auto ini = source.parent_path().parent_path() / L"startup/suite/ActiveStartupSuite.ini";
+#ifdef STARTUP_BETA2
+        ini.replace_filename("Beta2.ini");
+#endif
         // MSVC without /FC can emit a relative __FILE__. A standalone rerun
         // outside the source tree uses the copy shipped beside the built DLL.
         if (source.is_relative() && !fs::is_regular_file(source))
-            ini = imagePath(nullptr).parent_path() / ini.filename();
+            ini = imagePath(nullptr).parent_path() / L"ActiveStartupSuite.ini";
         const auto shipped = readConfig(ini);
         CHECK(shipped.status == ReadStatus::ok && !shipped.invalidValues);
         checkDefaults(shipped.config);

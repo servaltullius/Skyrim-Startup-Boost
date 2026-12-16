@@ -36,6 +36,19 @@ def suite(enabled=1, verify=1):
     return ''.join('[I] '+row+'\n' for row in lines)
 
 
+class ReleaseMeasurements(unittest.TestCase):
+    def test_beta2_has_no_phase3_dependencies(self):
+        text = suite().replace('1-2-1-4', '1-2-1-6').replace('modules=18', 'modules=16')
+        with self.assertRaises(ValueError):
+            measure(text, 1, 1, 0, 1, release=True)
+        clean = '\n'.join(line for line in text.splitlines() if 'SOURCE_DONE' not in line)
+        self.assertEqual(measure(clean, 1, 1, 0, 1, release=True)['mode'], 'verify')
+        for broken in (clean.replace('joined=1', 'joined=0'), clean.replace('modules=16', 'modules=18'),
+                       clean.replace('order_diff=0', 'order_diff=1'), clean.replace('flag_diff=0', 'flag_diff=1')):
+            with self.assertRaises(ValueError):
+                measure(broken, 1, 1, 0, 1, release=True)
+
+
 class ComboTrial(unittest.TestCase):
     def test_settings(self):
         ini = (b'base\n[FclCompletion]\nEnabled=1\nAudit=0\n[OarBatch]\nEnabled=1\nAudit=0\n'
