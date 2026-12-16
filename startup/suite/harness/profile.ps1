@@ -21,6 +21,9 @@ function Start-ProfileCopy {
     Add-AbsentRecord $modDir 'core-copy' 'Move original trial mod to held after exit'
     python -B -m startup.suite.harness.clone $pf $clone "$env:SPS_HARNESS_BACKUP" $t $modName $slot
     if($LASTEXITCODE){throw 'Copy verification failed'}
+    Write-Record "$t/owned-clone.json" @{path=$clone;created=(Get-Item -LiteralPath $clone).CreationTimeUtc.Ticks}
+    $new=New-Item -ItemType Directory -Path $modDir -ErrorAction Stop
+    Write-Record "$t/owned-mod.json" @{path=$modDir;created=$new.CreationTimeUtc.Ticks}
     $null=New-Item -ItemType Directory -Path $dest
     foreach($n in $files.Keys){
         if(Test-Path -LiteralPath "$root/overwrite/SKSE/Plugins/$n"){throw 'Overwrite conflict'}
@@ -37,6 +40,13 @@ function Start-ProfileCopy {
         Confirm-Mode $false
     }
 }
+function Assert-TrialFolder([string]$path,[string]$owner) {
+    $entry=Get-Item -LiteralPath $path -Force
+    $proof=Read-Record "$t/owned-$owner.json"
+    if($entry.LinkType -or !$entry.PSIsContainer -or $proof.path -cne $path -or $proof.created -ne $entry.CreationTimeUtc.Ticks){
+        throw "Not a verified trial directory: $owner"
+    }
+}
 function Stop-ProfileCopy {
     Assert-Idle
     if(Test-Path "$t/diagnostic-backup.json"){
@@ -45,11 +55,11 @@ function Stop-ProfileCopy {
         if($LASTEXITCODE){throw 'Diagnostic recovery failed'}
     }
     if(Test-Path -LiteralPath $modDir){
-        if((Get-Item $modDir).LinkType){throw 'Mod replaced'}
+        Assert-TrialFolder $modDir 'mod'
         [IO.Directory]::Move($modDir,"$held/installed-mod")
     }
     if(Test-Path -LiteralPath $clone){
-        if((Get-Item $clone).LinkType){throw 'Profile replaced'}
+        Assert-TrialFolder $clone 'clone'
         [IO.Directory]::Move($clone,"$held/profile")
     }
     if((Test-Path $modDir) -or (Test-Path $clone)){throw 'Temporary profile or mod remained'}
