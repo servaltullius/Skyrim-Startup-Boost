@@ -1,10 +1,12 @@
-# Skyrim Startup Boost – SKSE 1.2.1.10 Test 1
+# Skyrim Startup Boost – SKSE | Test 4 and legacy Test 1
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
 
 ## Corresponding source
 
-Get **Source code (zip)** for the tag and **Boost-Dependencies-1.2.1.10.zip** from [the same release](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.1.10-test.1). Extract the dependency ZIP into the directory containing this file. Preserve the hidden `.local` directory. Neither archive is for installation in MO2.
+For **Test 4 (1.2.1.14)** use **Boost-1.2.1.14-Sources.zip** plus the dependency archive below. Follow the Test 4 section after preparing the build library. GitHub’s automatic tag archives refer to the original Test 1.
+
+For **Test 1 only**, get **Source code (zip)** for the tag and **Boost-Dependencies-1.2.1.10.zip** from [the same release](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.1.10-test.1). Extract the dependency ZIP into the directory containing this file. Preserve the hidden `.local` directory. Neither archive is for installation in MO2.
 
 - `lib/commonlibsse-ng` contains CommonLibSSE-NG v12.1.0 at 8ffc2b74af015f837de53cc02b0cb470a15678e4. The license, exceptions and attribution are included. The build generates a changed Trampoline.cpp with [prepare-optional.ps1](startup/combo/prepare-optional.ps1). See the notices inside the MO2 ZIP.
 - `lib/minhook-1.3.4` and `lib/spdlog-1.16.0` contain source and licenses. The xmake build uses the pinned packages, with compiled spdlog, std_format and wchar enabled. Skyrim VR is disabled. DirectXMath 2024.02 and DirectXTK 24.2.0 are fetched by xmake.
@@ -25,9 +27,9 @@ Pair ActiveStartupSuite.dll with [NexusTrial.ini](startup/suite/NexusTrial.ini) 
 
 The public history masks one local test slot name. Historical commit identifiers in benchmark records refer to the development repository. Local saves, crash dumps, logs, PDBs and personal builds are not distributed.
 
-## Test 3 · one SKSE plugin for Steam 1.5.97 and 1.6.1170
+## Test 4 · one SKSE plugin for Steam 1.5.97 and 1.6.1170
 
-Use the universal checkout (Boost-1.2.1.13-Sources.zip) with the same dependency archive. The Test 1 tag alone lacks these changes. Use a clean output directory with the dependency library in $lib from above.
+Use the universal checkout (Boost-1.2.1.14-Sources.zip) with the same dependency archive. The Test 1 tag alone lacks these changes. Use a clean output directory with the dependency library in $lib from above.
 
 ```powershell
 $dual = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))

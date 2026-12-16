@@ -4,7 +4,7 @@
 
 ## 받을 파일
 
-- Full 파일 하나에 본체 설치 ZIP과 두 옵션을 적용하는 BoostManager.exe가 있습니다. 두 버전 모두 같은 Test 3 본체를 사용합니다. Test 1·2 본체는 체크 해제한 뒤 교체하세요. 옵션 관리자는 검증된 Test 1 그대로이므로 화면에는 TEST 01이 표시됩니다. 이미 5/5라면 다시 적용하지 마세요.
+- Full 파일 하나에 본체 설치 ZIP과 두 옵션을 적용하는 BoostManager.exe가 있습니다. 두 버전 모두 같은 Test 4 본체를 사용합니다. Test 1·2·3 본체는 체크 해제한 뒤 교체하세요. 옵션 관리자는 검증된 Test 1 그대로이므로 화면에는 TEST 01이 표시됩니다. 이미 5/5라면 다시 적용하지 마세요.
 - USVFS 또는 MO2 단독 파일은 해당 옵션만 고르는 경우에 사용합니다. 본체는 따로 설치합니다. Full과 단독판을 중복 실행하지 마세요.
 - 이 압축 전체를 MO2에 설치하지 마세요. Sources와 Dependencies는 개발용입니다.
 
@@ -26,7 +26,7 @@
 
 ## Sources
 
-본체 소스는 Boost-1.2.1.13-Sources.zip과 Boost-Dependencies-1.2.1.10.zip을 함께 사용하세요. 기존 Test 1 태그는 옵션과 의존성용입니다.
+본체 소스는 Boost-1.2.1.14-Sources.zip과 Boost-Dependencies-1.2.1.10.zip을 함께 사용하세요. 기존 Test 1 태그는 옵션과 의존성용입니다.
 
 [Release and corresponding sources](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.1.10-test.1). The two option source archives are MO2-Refresh-Sources-B431433C54.zip and USVFS-2P.1-Sources-CDA6FB205B.zip. BoostManager source and generated pins are in Docs/Manager. Build with the x64 .NET Framework C# compiler using the included build_options.py and the pinned candidate binaries. See NOTICE.md and the included licenses. Original BoostManager code is GPL-3.0-or-later. External components retain their licenses.
 

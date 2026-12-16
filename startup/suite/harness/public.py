@@ -173,11 +173,12 @@ $removed=$REMOVED
     $env:SPS_CLONE_PROFILE=$null""",
         )
 
-    if full:
+    if mode == 'save':
         # Keep the first observation. A second read distinguishes delayed
         # StorageUtil lookups from values missing in the co-save itself.
         capture = "    settings.capture(port,api,unwrap,out_dir,'reloaded')"
         replace("integrity.py", capture, capture + "\n    time.sleep(12)\n" + capture.replace("'reloaded'", "'settled'"))
+    if full:
         replace(r, "$script:useCandidate=$false", "$script:useCandidate=$true")
         replace(
             run,
