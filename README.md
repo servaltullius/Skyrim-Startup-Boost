@@ -5,9 +5,11 @@ Shortens startup to the main menu in large Skyrim mod lists. The internal plugin
 
 [Download Test 1](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.1.10-test.1) · [설치·제거 및 주의사항](startup/suite/docs/Boost.md) · [검증 기록](verification/suitePhase3/RESULTS.md#통합판-안정성-및-제거-후-재로드) · [Build and license](BUILD-BOOST.md)
 
-**MO2에서는 이름이 `-MO2.zip`으로 끝나는 파일만 설치하세요.** 기존 MO2·USVFS와 원본 모드는 유지합니다. 복제 프로필과 백업한 세이브에서만 시험하세요. 연속 로드 후 강제 이동 시 설치·제거 양쪽에서 충돌한 사례가 있습니다. 원인은 미확정입니다.
+[전체 적용·옵션 안내](startup/suite/options/Options.md) · [MO2 및 USVFS 소스 고지](startup/suite/docs/OptionalSources.md)
 
-Use a cloned profile and copies of paired ESS and SKSE saves. Back up logs before each run. Repeated loads followed by a forced transfer to Riverwood produced crashes with and without the plugin. Stop on the first fault. See the release notes before testing.
+조건이 맞는 소규모 시험 환경에는 Boost-Full-Test1.zip을 권장합니다. MO2 외부에서 압축을 풀고 BoostManager.exe로 두 옵션을 적용하세요. MO2에는 내부의 Skyrim-Startup-Boost-SKSE…-MO2.zip만 설치합니다. 지원하지 않는 환경에서는 기존 기본판만 사용하세요.
+
+Use copies of paired ESS and SKSE saves. The Full option changes all profiles sharing the selected MO2 installation. Use the included manager to restore before updating MO2. Crashes after repeated loads and a forced transition remain unresolved. Back up logs before each run. Stop on the first fault.
 
 ## 개발 기록
 
