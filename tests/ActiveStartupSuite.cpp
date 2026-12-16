@@ -419,7 +419,8 @@ namespace {
     __declspec(noinline) int unbound(int x) { return x * 41 + 8; }
     Function originalA{}, originalB{}, originalC{};
     int hookA(int x) { return originalA(x) + 100; }
-    int hookB(int x) { return originalB(x) + 200; }
+    std::atomic_bool activeB{true};
+    int hookB(int x) { return originalB(x) + (activeB.load() ? 200 : 0); }
     int hookC(int x) { return originalC(x) + 300; }
     void* bindTarget(Function target, Function hook, Function& original) {
         auto address = reinterpret_cast<void*>(target);
@@ -497,11 +498,12 @@ namespace {
         disablePrefix=false;
         auto retry=[&](bool valid, unsigned failures, unsigned expectedCreates, unsigned expectedAttempts) {
             unsigned creates{}, attempts{};
-            const bool ok=FclCompletion::installClock(onlyB, [&] {
+            activeB=false;
+            FclCompletion::installClock(onlyB, activeB, [&] {
                 return ++creates<=failures ? MH_ERROR_MEMORY_ALLOC : MH_OK;
             }, [&]{return valid;}, [&](int, const HookAttempt&, MH_STATUS){ ++attempts; });
             CHECK(creates==expectedCreates && attempts==expectedAttempts);
-            return ok;
+            return activeB.load();
         };
         CHECK(Hooks::enableTargets(onlyC)==MH_OK);
         failSnapshots=1;
@@ -514,8 +516,18 @@ namespace {
         CHECK(Hooks::disableTargets(onlyB)==MH_OK);
         failAfter=second;
         failRecovery=1;
-        CHECK(!retry(true,0,1,1));
+        CHECK(!retry(true,0,1,1) && prefixApplied && callB(1)==27);
         CHECK(Hooks::disableTargets(onlyC)==MH_OK && callB(1)==27 && callC(1)==38);
+        bool reported{};
+        try {
+            FclCompletion::installClock(onlyB,activeB,[]{ return MH_OK; },[]{ return true; },
+                [](int,const HookAttempt&,MH_STATUS){ throw std::runtime_error("diagnostic failure"); });
+        } catch (const std::runtime_error&) { reported=true; }
+        CHECK(reported && activeB.load() && callB(1)==227);
+        CHECK(activeB.exchange(false) && callB(1)==27 && Hooks::disableTargets(onlyB)==MH_OK);
+        activeB=true;
+        CHECK(callB(1)==27);
+        std::puts("PASS FCL ownership survives diagnostic failure and gates partially active hooks");
         std::puts("PASS FCL transient creation/activation, changed target, persistent failure and failed rollback");
     }
 }

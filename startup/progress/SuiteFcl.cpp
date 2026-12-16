@@ -12,12 +12,12 @@ namespace startup::suite::FclCompletion {
         std::int64_t* (*clockNow)(std::int64_t*){};
         std::array<void*,1> target{};
         Completion stats;
-        bool installed{};
+        std::atomic_bool installed{};
 
         std::int64_t* sample(std::int64_t* value) {
             const auto site=reinterpret_cast<std::uintptr_t>(_ReturnAddress())-image;
             auto* result=clockNow(value);
-            if (result!=value || (site!=0x2e04f && site!=0x2e069 && site!=0x332e5)) return result;
+            if (!installed.load(std::memory_order_acquire) || result!=value || (site!=0x2e04f && site!=0x2e069 && site!=0x332e5)) return result;
             const auto id=*reinterpret_cast<const DWORD*>(image+0xba848);
             const auto stopped=*reinterpret_cast<const volatile unsigned char*>(image+0xba96e)==0;
             const auto cleared=site==0x332e5 && !id && !*reinterpret_cast<const HANDLE*>(image+0xba840);
@@ -46,7 +46,7 @@ namespace startup::suite::FclCompletion {
         target[0]=reinterpret_cast<void*>(image+0x1b920);
         const auto init=SuiteMinHook::initialize();
         if (init!=MH_OK) SKSE::log::warn("FCL_INSTALL stage=init status={}",int(init));
-        installed=init==MH_OK && installClock(target, [] {
+        if (init==MH_OK) installClock(target, installed, [] {
             return MH_CreateHook(target[0],reinterpret_cast<void*>(sample),reinterpret_cast<void**>(&clockNow));
         }, [&] {
             return verify() && same(0x2db70,0x2e177,"E6473D2FB035237D55798E372ABED46FD7B51A40268C373E4B503E86D87DB836");
@@ -54,10 +54,10 @@ namespace startup::suite::FclCompletion {
             SKSE::log::info("FCL_INSTALL attempt={} stage={} status={} rollback={} snapshotError={}",
                 pass,trace.stage,int(status),int(trace.rollback),trace.snapshotError);
         });
-        SKSE::log::info("FCL_COMPLETION installed={} audit={}",int(installed),int(settings().audit(Module::FclCompletion)));
+        SKSE::log::info("FCL_COMPLETION installed={} audit={}",int(installed.load()),int(settings().audit(Module::FclCompletion)));
     }
     void finish() {
-        if (!installed) return;
+        if (!installed.exchange(false)) return;
         const auto status=SuiteMinHook::disableTargets(target);
         SKSE::log::info("FCL_DONE skipped={} polls={} joined={} disable={}",
             stats.skipped.load(),stats.polls.load(),stats.joined.load(),int(status));

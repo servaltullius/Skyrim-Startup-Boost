@@ -174,6 +174,10 @@ $removed=$REMOVED
         )
 
     if full:
+        # Keep the first observation. A second read distinguishes delayed
+        # StorageUtil lookups from values missing in the co-save itself.
+        capture = "    settings.capture(port,api,unwrap,out_dir,'reloaded')"
+        replace("integrity.py", capture, capture + "\n    time.sleep(12)\n" + capture.replace("'reloaded'", "'settled'"))
         replace(r, "$script:useCandidate=$false", "$script:useCandidate=$true")
         replace(
             run,

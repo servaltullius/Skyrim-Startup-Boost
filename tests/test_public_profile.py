@@ -110,7 +110,10 @@ class TestIsolatedProfile(unittest.TestCase):
                 body.index('launcher.ps1" $name restore'), body.index('vfs.ps1" $name restore')
             )
             self.assertIn("$script:useCandidate=$true", (d / "round.ps1").read_text())
-            self.assertIn("SPS_Settings_B93", (d / "integrity.py").read_text())
+            probe = (d / "integrity.py").read_text()
+            self.assertIn("SPS_Settings_B93", probe)
+            self.assertLess(probe.index("out_dir,'reloaded'"), probe.index("out_dir,'settled'"))
+            compile(probe, "integrity.py", "exec")
 
     def test_direct_modes(self):
         import contextlib
