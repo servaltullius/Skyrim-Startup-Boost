@@ -2,13 +2,12 @@
 
 import json
 import math
-import os
 from pathlib import Path
 import sys
 import time
 
 
-def run(port, pid, out, slot, phase):
+def run(port, pid, out, slot, phase, journey=False):
     sys.path.insert(0, str(out.parent.resolve()))
     from integrity import api, unwrap, wait_world_ready, wait_save_files_stable, SAVES_DIR
 
@@ -142,11 +141,15 @@ def run(port, pid, out, slot, phase):
         move()
         journal()
         save()
+    elif journey and kind == 1 and phase > 1:
+        reload(slot + "_Play_1")
     elif kind == 1:
         console("coc Whiterun")
         time.sleep(7)
         record("outside", cell=details()["cell"]["formId"])
         move()
+        if journey:
+            save()
     elif kind == 2:
         before = details()
         result = call(
@@ -172,6 +175,8 @@ def run(port, pid, out, slot, phase):
         journal()
         if not actor("IsInCombat"):
             save()
+    elif journey and kind == 4:
+        reload(slot)
     elif kind == 4:
         console("coc WhiterunDragonsreach")
         time.sleep(8)
@@ -179,6 +184,9 @@ def run(port, pid, out, slot, phase):
     elif kind == 5:
         reload(slot)
         move()
+    elif journey and kind == 6:
+        move()
+        journal()
     elif kind == 6:
         console("coc Riverwood")
         time.sleep(30)
@@ -187,7 +195,7 @@ def run(port, pid, out, slot, phase):
         if dest["cell"]["formId"] == initial["cell"]["formId"]:
             raise RuntimeError("Transition not confirmed")
     elif kind == 7:
-        if phase == 7:
+        if phase == 7 and not journey:
             console("player.placeatme 00023ABE 1")
             for _ in range(8):
                 time.sleep(2)
@@ -197,6 +205,12 @@ def run(port, pid, out, slot, phase):
                 if actor("IsInCombat"):
                     move()
         reload(slot)
+    elif journey and kind == 9:
+        from .recheck import recheck
+
+        reload(slot)
+        time.sleep(35)
+        recheck(call, record)
     elif kind == 8 and phase == 8:
         save()
         console("player.kill")
@@ -229,4 +243,11 @@ def run(port, pid, out, slot, phase):
 
 
 if __name__ == "__main__":
-    run(int(sys.argv[1]), int(sys.argv[2]), Path(sys.argv[3]), sys.argv[4], int(sys.argv[5]))
+    run(
+        int(sys.argv[1]),
+        int(sys.argv[2]),
+        Path(sys.argv[3]),
+        sys.argv[4],
+        int(sys.argv[5]),
+        sys.argv[6:] == ["journey"],
+    )

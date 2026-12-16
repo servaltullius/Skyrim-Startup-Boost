@@ -69,9 +69,10 @@ class TestIsolatedProfile(unittest.TestCase):
         with contextlib.chdir(self.d):
             Path(".local").mkdir()
             scripts = prepare(
-                "B99", self.e, hashlib.sha256(b"fixture").hexdigest(), False, stock=True, public="soak"
+                "B99", self.e, hashlib.sha256(b"fixture").hexdigest(), False, stock=True, public="journey"
             ).resolve()
         with patch.dict(os.environ, SPS_HARNESS_MO2=str(self.d), SPS_CLONE_PROFILE="SPS Suite QA B99"):
+            self.assertIn("$slot $phase journey", (scripts / "round.ps1").read_text())
             env = runpy.run_path(str(scripts / "integrity.py"))
             for key in ("wait_save_files_stable", "wait_world_ready", "api", "unwrap"):
                 self.assertTrue(callable(env[key]))
