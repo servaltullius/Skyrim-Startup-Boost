@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import hashlib
+import os
 import json
 import shutil
 import sys
@@ -53,6 +54,22 @@ def mirror(action, trial, archive, roots):
         raise ValueError(action)
     index = json.loads(manifest.read_bytes())
     restored = []
+    changed = {}
+    if "fg" in roots:
+        for f in roots["fg"].glob("nr_fg-*.dmp"):
+            if (
+                "fg/" + f.name in index
+                or not f.with_suffix(".log").is_file()
+                or "fg/" + f.with_suffix(".log").name in index
+            ):
+                continue
+            fp = digest(f)
+            stored = trial / "held" / f.name
+            if stored.exists():
+                raise ValueError("Archive collision")
+            f.rename(stored)
+            if digest(stored) != fp:
+                raise ValueError("Dump archive changed")
     for key, (sha, stamp, size) in index.items():
         label, relative = key.split("/", 1)
         base = roots[label]
@@ -61,6 +78,12 @@ def mirror(action, trial, archive, roots):
         if not p.resolve().is_relative_to(base.resolve()):
             raise ValueError("Outside root")
         if p.exists():
+            if p.stat().st_mtime_ns != stamp or p.stat().st_size != size:
+                updated = digest(p)
+                if updated != sha:
+                    if digest(archive / sha) != sha:
+                        raise ValueError("Original diagnostic copy lost")
+                    changed[key] = updated
             continue
         q = archive / sha
         if digest(q) != sha:
@@ -68,7 +91,6 @@ def mirror(action, trial, archive, roots):
         p.parent.mkdir(exist_ok=True, parents=True)
         with q.open("rb") as src, p.open("xb") as dst:
             shutil.copyfileobj(src, dst)
-        import os
 
         os.utime(p, ns=(stamp, stamp))
         if digest(p) != sha or p.stat().st_mtime_ns != stamp:
@@ -76,6 +98,7 @@ def mirror(action, trial, archive, roots):
         restored.append(key)
     with (trial / "diagnostics-restored.json").open("x") as output:
         json.dump(restored, output)
+    (trial / "diagnostic-updated.json").write_text(json.dumps(changed))
     print("Diagnostics recovered", len(restored))
 
 

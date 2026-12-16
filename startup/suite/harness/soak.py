@@ -181,9 +181,11 @@ def run(port, pid, out, slot, phase):
         move()
     elif kind == 6:
         console("coc Riverwood")
-        time.sleep(9)
-        details()
-        move()
+        time.sleep(30)
+        dest = details()
+        record("arrived", cell=dest["cell"]["formId"])
+        if dest["cell"]["formId"] == initial["cell"]["formId"]:
+            raise RuntimeError("Transition not confirmed")
     elif kind == 7:
         if phase == 7:
             console("player.placeatme 00023ABE 1")
@@ -219,7 +221,7 @@ def run(port, pid, out, slot, phase):
             raise RuntimeError("Frame stall")
         last = now
         details()
-        if time.monotonic() - started > 45 and not (out / f"move-{phase}.ok").exists():
+        if kind != 6 and time.monotonic() - started > 45 and not (out / f"move-{phase}.ok").exists():
             move()
             (out / f"move-{phase}.ok").touch()
     record("segment", elapsed=round(time.monotonic() - started, 2), frame=last)

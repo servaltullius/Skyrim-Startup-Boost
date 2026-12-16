@@ -14,9 +14,9 @@ def isolate(d, tag, mode, source):
             raise ValueError((name, a))
         p.write_bytes(s.replace(a, b).encode())
 
-    long = mode in ("soak", "control-play")
-    removed = mode in ("removed", "control-play")
-    if mode not in ("save", "restart", "soak", "removed", "control-play"):
+    long = mode in ("soak", "control-play", "direct")
+    removed = mode in ("removed", "control-play", "direct")
+    if mode not in ("save", "restart", "soak", "removed", "control-play", "direct"):
         raise ValueError(mode)
     if (mode == "restart") != bool(source) or (source and not re.fullmatch("B[1-9][0-9]+", source)):
         raise ValueError("Restart requires a verified previous slot")
@@ -129,3 +129,7 @@ $removed=$REMOVED
 
         if removed:
             replace(r, "while([datetime]::UtcNow -lt $end)", "while($phase -lt 7)")
+
+        if mode == "direct":
+            replace(r, "    $phase=0", "    $phase=6")
+            replace(r, "phases=$phase", "phases=($phase-6)")
