@@ -182,7 +182,7 @@ def trial(i):
     deploy = read("B1/deployment")
     winners = read("B1/winners")
     require(deploy["stock_usvfs"] and deploy["stock_rootbuilder"], "Unexpected root")
-    on = i in (47, 48, 50, 53, 55)
+    on = i in (47, 48, 50, 53, 55, 56)
     require(deploy["payload"] == (PAYLOAD if on else {}), "Deployment mismatch")
     if on:
         name = "ActiveStartupSuite.dll"
@@ -203,7 +203,14 @@ def trial(i):
         and read("saves-before")["files"] == s["files"],
         "Restore mismatch",
     )
-    if (p / "clone.json").exists():
+    if i >= 47:
+        clone = read("clone")
+        require(
+            clone["profile"] == f"SPS Suite QA B{i}"
+            and clone["mod"] == f"ActiveStartupSuite QA B{i}"
+            and (p / "held/profile").is_dir(),
+            "Temporary profile not archived",
+        )
         require(read("global-before") == read("global-after"), "Profile changed")
     snap = read("restored")
     require(
@@ -226,6 +233,33 @@ def trial(i):
         lost = len(exception["missing_tullius"]) + int(bool(exception["missing_skse"]))
     elif incident:
         require(read("recovery")["exit"] == "unexpected", "Unexpected incident type")
+    if incident:
+        ini = read("recovery-exception")["mo_ini"] if i == 50 else read("recovery")["ini"]
+        require(
+            ini["only_counter"]
+            and ini["delta"] == 0
+            and read("invariants-before") == read("invariants-after"),
+            "Incident configuration drift",
+        )
+        removed = read("B1/restore")["deployment"]
+        if on:
+            require(
+                len(removed) == 2
+                and all(x["in_recycle_bin"] for x in removed)
+                and {x["sha256"] for x in removed} == set(PAYLOAD.values())
+                and (p / "held/installed-mod").is_dir(),
+                "Missing removal evidence",
+            )
+        else:
+            archive = p / "held/removed-mod/SKSE/Plugins"
+            require(
+                not removed
+                and all(
+                    hashlib.sha256((archive / n).read_bytes()).hexdigest().upper() == sha
+                    for n, sha in PAYLOAD.items()
+                ),
+                "Missing removed package",
+            )
     if not incident:
         f = read("final")
         require(
@@ -277,7 +311,7 @@ if __name__ == "__main__":
             dict(
                 payload=PAYLOAD,
                 settings=settings(),
-                runs={f"B{i}": trial(i) for i in [45, 46, 47, 48, 50, 51, 52, 53, 54, 55]},
+                runs={f"B{i}": trial(i) for i in [45, 46, 47, 48, 50, 51, 52, 53, 54, 55, 56]},
             ),
             indent=2,
         )
