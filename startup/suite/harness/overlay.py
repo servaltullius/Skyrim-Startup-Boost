@@ -17,11 +17,30 @@ PINS = {
 }
 
 
+OAR = {
+    "OpenAnimationReplacer.dll": "3935B6603A17E1FADC33FAE125720B77BDF175C3EE97C1E7D0BEBA10B0780478",
+    "OARStartup.fastAhead": MARK,
+    "OARStartup.fastSort": MARK,
+}
+
+
+def payload(folder):
+    if any((folder / name).exists() for name in OAR):
+        return PINS | OAR
+    return PINS
+
+
 def overlay(files, folder, prior):
+    expected_files = payload(folder)
+    originals = STOCK.copy()
+    if "OpenAnimationReplacer.dll" in expected_files:
+        originals["openanimationreplacer.dll"] = (
+            "A433CF83AF7878DCAD14177FD6FF209FBE5DBA5059741F18B4DF82E24400AF4E"
+        )
     if prior and not re.fullmatch(r"B[1-9][0-9]+", prior):
         raise ValueError("Invalid prior run")
     pins = {}
-    for name, expected in PINS.items():
+    for name, expected in expected_files.items():
         raw = (folder / name).read_bytes()
         if hashlib.sha256(raw).hexdigest().upper() != expected:
             raise ValueError("Override identity drift: " + name)
@@ -39,7 +58,7 @@ def overlay(files, folder, prior):
         "check.py",
         "    present = sorted(forbidden.intersection(prov))",
         f"""
-    originals = {STOCK!r}
+    originals = {originals!r}
     for name, expected in originals.items():
         assert len(prov[name])==1 and prov[name][0]['sha256']==expected, name
         assert not (ROOT/'overwrite/SKSE/Plugins'/name).exists()
@@ -48,7 +67,8 @@ def overlay(files, folder, prior):
     edit(
         "common.ps1",
         "$files=[ordered]@{",
-        "$files=[ordered]@{" + "".join(f"\n    '{name}'='{sha}'" for name, sha in PINS.items()),
+        "$files=[ordered]@{"
+        + "".join(f"\n    '{name}'='{sha}'" for name, sha in expected_files.items()),
     )
     # The Modex receipt is produced by the previous run. Back up the user's log
     # and restore it on exit, including failed runs, exactly as for the loader.

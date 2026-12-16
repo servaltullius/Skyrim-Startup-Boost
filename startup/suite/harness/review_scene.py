@@ -49,17 +49,27 @@ def replay(tag, folder):
         for f in folder.glob("ActiveStartupSuite.*")
         if f.suffix in (".dll", ".ini")
     }
-    require(len(expected)==2, "Missing Suite pair")
-    if (folder/"Modex.dll").is_file():
-        from .overlay import PINS
-        expected.update(PINS)
-        winners=load(p/"winners.json")
-        require({k:v["sha256"] for k,v in winners.items()} == {k:v for k,v in expected.items() if k.endswith(".dll")},"Loaded module drift")
+    require(len(expected) == 2, "Missing Suite pair")
+    if (folder / "Modex.dll").is_file():
+        from .overlay import payload
+
+        expected.update(payload(folder))
+        winners = load(p / "winners.json")
+        require(
+            {k: v["sha256"] for k, v in winners.items()}
+            == {k: v for k, v in expected.items() if k.endswith(".dll")},
+            "Loaded module drift",
+        )
     require(load(p / "deployment.json")["payload"] == expected, "Deployment drift")
-    original=(Path(__file__).parents[1]/"NexusTrial.ini").read_bytes()
-    data=(folder / "ActiveStartupSuite.ini").read_bytes()
-    enabled=data==original.replace(b"[General]",b"[General]\r\nSceneRegistry=1",1)
-    require(enabled or data==original,"Unrecognized INI")
+    original = (Path(__file__).parents[1] / "NexusTrial.ini").read_bytes()
+    data = (folder / "ActiveStartupSuite.ini").read_bytes()
+    ahead = "OpenAnimationReplacer.dll" in expected
+    if ahead:
+        from startup.mo2native.hybrid_inputs import disable_oar
+
+        original = disable_oar(original)
+    enabled = data == original.replace(b"[General]", b"[General]\r\nSceneRegistry=1", 1)
+    require(enabled or data == original, "Unrecognized INI")
     restored(d)
     status = load(d / "session-after.json")
     require(not status["locked"] and not status["running"], "Unreleased session")
@@ -80,7 +90,7 @@ def replay(tag, folder):
     log = (p / "logs/ActiveStartupSuite.log").read_text("utf8")
     counts = guard(log, enabled)
     require(
-        "modules=19" in log
+        ("modules=17" if ahead else "modules=19") in log
         and "SUITE_MENU1" in log
         and "callback_failed" not in log
         and "missed=0 fallback=0 disable=0" in log,

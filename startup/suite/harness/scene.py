@@ -35,6 +35,10 @@ def prepare(tag, folder, dll_sha, enabled, resave=False, personal=False, prior=N
         from .overlay import overlay
 
         overlay(files, folder, prior)
+        if (folder / "OpenAnimationReplacer.dll").exists():
+            from startup.mo2native.hybrid_inputs import disable_oar
+
+            original = disable_oar(original)
     elif prior:
         raise ValueError("Receipt without personal override")
     protect(files, tag, resave, reload)

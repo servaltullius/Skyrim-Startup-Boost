@@ -52,6 +52,54 @@ def protect(files, template, resave, reload):
             "k for k in live if live[k]!=end[k]",
             "k for k in live.keys() | end.keys() if live.get(k)!=end.get(k)",
         )
+    if resave or reload:
+        # Preserve raw enumeration in -settings.json. Pin the typed lookup sample
+        # to the original spellings, separately testing every changed spelling.
+        reference = reload or template
+        edit(
+            "settings.py",
+            "            ordered=sorted(names or [])",
+            """
+            from pathlib import Path
+            ordered=sorted(names or [])
+            ref=Path(".local/opt2p1REFERENCE/B1/initial-settings.json")
+            original=sorted(json.loads(ref.read_text())[group]["returned"] or [])
+            raw={key.lower():key for key in ordered}
+            if len(raw)!=len(ordered) or sorted(raw)!=sorted(key.lower() for key in original):
+                raise ValueError("Missing, extra or ambiguous StorageUtil key")
+            for key in original:
+                other=raw[key.lower()]
+                if key==other:
+                    continue
+                if not key.isascii() or not other.isascii():
+                    raise ValueError("Unexpected non-ASCII change")
+                values=[]
+                for query in (key,other):
+                    pap('sample',action='call',script='StorageUtil',function='Get'+kind+'Value',args=[who,query,missing])
+                    values.append(out.pop('sample')['returned'])
+                if missing in values or values[0]!=values[1]:
+                    raise ValueError("StorageUtil case changed a lookup")
+            ordered=original""".replace("REFERENCE", reference),
+        )
+        edit(
+            "settings.py",
+            "            for name in sample:",
+            """
+            # Compare all mixed-case global keys across save, reload and restart.
+            sample=sorted(set(sample)|{k for k in original if owner=='global' and k!=k.lower()})
+            extras={}
+            for name in sample:""",
+        )
+        edit(
+            "settings.py",
+            "                checks[group]['values'][digest(name)]=digest(value)",
+            """
+                extras[digest(name)]=digest(value)
+            checks[group]['expanded']=extras
+            subset=ordered if len(ordered)<12 else [ordered[i*(len(ordered)-1)//11] for i in range(12)]
+            checks[group]['values']={digest(name):extras[digest(name)] for name in subset}
+            checks[group]['case_aliases']=sum(k!=raw[k.lower()] for k in original)""",
+        )
     arg = " " + slot if slot else ""
     edit(
         "init.ps1",

@@ -28,9 +28,10 @@ def proof(text, pid, prior):
     proof = fields(text, 'CellProof1')
     cert = parse_log(text)
     warm = int(prior is not None)
+    age = prior['age']+1 if warm else 0
     require(proof['pid']==pid and proof['mode']==2 and proof['published']==1 and
             proof['full']==1-warm and proof['matching']==scan['fast']==warm and
-            proof['age']==cert['age']==warm and proof['reuse']==proof['extra']==warm and
+            proof['age']==cert['age']==age and proof['reuse']==proof['extra']==warm and
             not (proof['changed'] or proof['mismatch'] or scan['errors']), 'Modex mode')
     require(scan['sequence']==cert['sequence'] and scan['map']==cert['map'] and
             proof['entries']==scan['opened']==scan['used']+scan['checked']==4262 and
@@ -38,23 +39,23 @@ def proof(text, pid, prior):
             and scan['records']==195011 and (warm or scan['records']==scan['compared']),
             'Modex coverage')
     if warm:
-        require(cert==dict(prior,age=1), 'Modex receipt chain')
+        require(cert==dict(prior,age=age), 'Modex receipt chain')
     return dict(checked=scan['checked'], used=scan['used'], compared=scan['compared'],
                 reused=proof['reuse'], age=cert['age'], sequence=cert['sequence'], map=cert['map'])
 
 
-def pglite(p, pid):
+def pglite(p, pid, *, original_path=None, thread=None):
     import win32crypt
     raw = win32crypt.CryptUnprotectData((p/'logs/PGLite.log.dpapi').read_bytes(),
                                        None,None,None,0)[1]
     meta = load(p/'logs.json')['PGLite.log']
     require(meta['current'] and digest(raw)==meta['sha256'], 'PGLite log')
     text = raw.decode('utf8').replace('\r\n','\n')
-    original = (p.parent/'backup/PGLite.log').read_bytes()
+    original = (original_path or p.parent/'backup/PGLite.log').read_bytes()
     baseline = load(p.parent.parent/'opt2p1C11/B1/logs.json')['PGLite.log']
     require(digest(original)==baseline['sha256'] and output(text)==output(original.decode('utf8')),
             'PGLite output or errors changed')
-    tid = load(p/'arrival.json')['tid']
+    tid = thread if thread is not None else load(p/'arrival.json')['tid']
     order = row(text,'OrderP2',P)
     require(order['pid']==pid and order['ordered']==order['prepared']==order['fast']==1
             and not (order['different'] or order['audit']) and order['count']==93865
