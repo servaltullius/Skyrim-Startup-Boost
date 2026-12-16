@@ -789,6 +789,14 @@ class Documents(unittest.TestCase):
         self.assertEqual(len(modules), 12)
         header = (suite.SUITE / 'SuiteModules.h').read_text(encoding='utf-8')
         aliases = header.split('legacyFiles[]{', 1)[1].split('};', 1)[0]
+        trial, = re.findall(r'#ifdef STARTUP_NEXUS_TRIAL(.*?)#endif', aliases, flags=re.S)
+        extra_plugins = re.findall(r'L"([\w.]+\.dll)"', trial)
+        self.assertCountEqual(extra_plugins, ['FasterSaveAndStartupLoading.dll', 'PluginFileMap.dll',
+                                              'EnableParentIndex.dll', 'AsyncShaderStartup.dll'])
+        trial_doc = (suite.DOCS / 'NexusTrial.md').read_text(encoding='utf-8')
+        for plugin in extra_plugins:
+            self.assertIn(plugin, trial_doc)
+        aliases = re.sub(r'#ifdef STARTUP_NEXUS_TRIAL.*?#endif', '', aliases, flags=re.S)
         stable = re.sub(r'#ifdef STARTUP_PHASE3.*?#endif', '', aliases, flags=re.S)
         legacy = re.findall(r'L"([\w.]+\.dll)"', stable)
         extras = set(re.findall(r'L"([\w.]+\.dll)"', aliases)) - set(legacy)

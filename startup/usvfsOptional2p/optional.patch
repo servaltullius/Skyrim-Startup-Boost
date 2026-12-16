@@ -1,0 +1,720 @@
+diff --git a/include/usvfs/usvfs_version.h b/include/usvfs/usvfs_version.h
+index 03e0cf0..7772a8b 100644
+--- a/include/usvfs/usvfs_version.h
++++ b/include/usvfs/usvfs_version.h
+@@ -1,3 +1,4 @@
++// Modified 2026-12-16 by SkyrimStartup contributors (GPL-3.0-or-later).
+ #pragma once
+ 
+ #define USVFS_VERSION_MAJOR 0
+@@ -5,8 +6,8 @@
+ #define USVFS_VERSION_BUILD 7
+ #define USVFS_VERSION_REVISION 2
+ 
+-#define USVFS_BUILD_STRING ""
+-#define USVFS_BUILD_WSTRING L""
++#define USVFS_BUILD_STRING "-pr99-alpha.9-opt.2p.1"
++#define USVFS_BUILD_WSTRING L"-pr99-alpha.9-opt.2p.1"
+ 
+ #ifndef USVFS_STRINGIFY
+ #define USVFS_STRINGIFY(x) USVFS_STRINGIFY_HELPER(x)
+diff --git a/src/shared/directory_tree.h b/src/shared/directory_tree.h
+index f82187f..278a03c 100644
+--- a/src/shared/directory_tree.h
++++ b/src/shared/directory_tree.h
+@@ -1,3 +1,4 @@
++// Modified 2026-12-16 by SkyrimStartup contributors (GPL-3.0-or-later).
+ /*
+ Userspace Virtual Filesystem
+ 
+@@ -155,6 +156,8 @@ struct mutable_pair
+ 
+   mutable_pair(Alloc alloc) : first(T1(alloc)), second(T2(alloc)) {}
+ 
++  mutable_pair(T1&& f, const T2& s) : first(std::move(f)), second(s) {}
++
+   mutable_pair(const T1& f, const T2& s) : first(f), second(s) {}
+ 
+   mutable_pair(const std::pair<T1, T2>& p) : first(p.first), second(p.second) {}
+@@ -248,6 +251,13 @@ public:
+         m_Nodes(allocator), m_Flags(flags)
+   {}
+ 
++  // Construct the target string once in the destination segment.
++  DirectoryTree(std::string_view name, TreeFlags flags, const NodePtrT& parent,
++                const char* target, const VoidAllocatorT& allocator)
++      : m_Parent(parent), m_Name(name.begin(), name.end(), allocator),
++        m_Data(target, allocator), m_Nodes(allocator), m_Flags(flags)
++  {}
++
+   ~DirectoryTree() { m_Nodes.clear(); }
+ 
+   /**
+@@ -324,11 +334,22 @@ public:
+    * @param path the path to look up
+    * @return a pointer to the node or a null ptr
+    */
+-  NodePtrT findNode(const fs::path& path)
++#if defined(USVFS_LOOKUP_TRIAL)
++  NodePtrT originalLookup(const fs::path& path)
+   {
+     fs::path::iterator iter = path.begin();
+     return findNode(path, iter);
+   }
++  const NodePtrT originalLookup(const fs::path& path) const
++  {
++    fs::path::iterator iter = path.begin();
++    return findNode(path, iter);
++  }
++#endif
++  NodePtrT findNode(const fs::path& path)
++  {
++    return lookupDrivePath(path);
++  }
+ 
+   /**
+    * @brief find a node by its path
+@@ -337,8 +358,7 @@ public:
+    */
+   const NodePtrT findNode(const fs::path& path) const
+   {
+-    fs::path::iterator iter = path.begin();
+-    return findNode(path, iter);
++    return lookupDrivePath(path);
+   }
+ 
+   /**
+@@ -524,6 +544,28 @@ public:
+     }
+   }
+ 
++  // Convert each absolute drive path once, keeping comparison and ownership
++  // unchanged. Other root syntaxes retain the original Boost path traversal.
++  NodePtrT lookupDrivePath(const fs::path& path) const
++  {
++    const auto& p = path.native();
++    if (p.size() < 3 || p[1] != L':' || (p[2] != L'\\' && p[2] != L'/') ||
++        !((p[0] >= L'A' && p[0] <= L'Z') || (p[0] >= L'a' && p[0] <= L'z'))) {
++      fs::path::iterator iter = path.begin();
++      return findNode(path, iter);
++    }
++    DecomposablePath parts(path.string());
++    const NodeT* current = this;
++    for (;;) {
++      const auto it = current->m_Nodes.find(parts.current());
++      if (it == current->m_Nodes.end())
++        return {};
++      if (!parts.next())
++        return it->second;
++      current = it->second.get().get();
++    }
++  }
++
+   NodePtrT findNode(const fs::path& name, fs::path::iterator& iter)
+   {
+     std::string l = iter->string();
+diff --git a/src/shared/tree_container.h b/src/shared/tree_container.h
+index 7b4bb89..73d7852 100644
+--- a/src/shared/tree_container.h
++++ b/src/shared/tree_container.h
+@@ -1,3 +1,4 @@
++// Modified 2026-12-16 by SkyrimStartup contributors (GPL-3.0-or-later).
+ #pragma once
+ 
+ #include "directory_tree.h"
+@@ -205,6 +206,65 @@ public:
+     }
+   }
+ 
++  // Grow while the tree is still small. An estimate is only a hint; the
++  // ordinary allocation retry remains authoritative, including on x86.
++  void prepareBatch(uint64_t bytes)
++  {
++    moveToCurrentBlock();
++    if (m_SHM->get_size() < 4 * 1024 * 1024)
++      return;
++    while (m_SHM->get_free_memory() < bytes && m_SHM->get_size() < 256 * 1024 * 1024) {
++      try {
++        createNewBlock();
++      } catch (const std::exception&) {
++        m_TreeMeta->outdated = false;
++        break;
++      }
++    }
++  }
++
++  // A cursor never owns a reference into an unmapped segment.
++  struct ParentCursor
++  {
++    TreeT* node = nullptr;
++    size_t generation = 0;
++  };
++
++  void addChild(ParentCursor& parent, const fs::path& directory, const std::string& name,
++                const char* target, TreeFlags flags, bool overwrite)
++  {
++    for (;;) {
++      if (!parent.node || parent.generation != m_Generation) {
++        parent.node = get()->findNode(directory).get().get();
++        parent.generation = m_Generation;
++        if (!parent.node)
++          throw std::runtime_error("missing batch parent");
++      }
++      try {
++        auto& nodes = parent.node->m_Nodes;
++        const auto alloc = allocator();
++        auto hint = nodes.lower_bound(name);
++        if (hint != nodes.end() && !typename TreeT::CILess{}(name, hint->first)) {
++          if (overwrite) {
++            hint->second->m_Data = typename TreeT::DataT(target, alloc);
++            hint->second->m_Flags = flags;
++          }
++          return;
++        }
++        auto* manager = alloc.get_segment_manager();
++        auto* node = manager->construct<TreeT>(bi::anonymous_instance)(
++            std::string_view(name), flags, typename TreeT::NodePtrT(), target, manager);
++        auto ptr = createSubPtr(node);
++        node->m_Self = ptr;
++        node->m_Parent = parent.node->m_Self;
++        nodes.emplace_hint(hint, StringT(name.c_str(), alloc), ptr);
++        return;
++      } catch (const bi::bad_alloc&) {
++        reassign();
++      }
++    }
++  }
++
+   void getBuffer(void*& buffer, size_t& bufferSize) const
+   {
+     buffer     = m_SHM->get_address();
+@@ -228,6 +288,7 @@ private:
+   std::string m_SHMName;
+   std::unique_ptr<SharedMemoryT> m_SHM;
+   TreeMeta* m_TreeMeta;
++  size_t m_Generation = 0;
+ 
+   typename TreeT::DataT createEmpty()
+   {
+@@ -257,16 +318,18 @@ private:
+                                    bool overwrite, unsigned int flags,
+                                    const VoidAllocatorT& allocator)
+   {
+-    if (!path.peekNext()) {
+-      typename TreeT::NodePtrT newNode = base->node(path.current());
++    // Keep the current view while advancing the cursor once.
++    const auto component = path.current();
++    if (!path.next()) {
++      typename TreeT::NodePtrT newNode = base->node(component);
+ 
+       if (!newNode) {
+         // last name component, should be the filename
+-        TreeT* node       = createSubNode(allocator, path.current(), flags, data);
++        TreeT* node       = createSubNode(allocator, component, flags, data);
+         newNode           = createSubPtr(node);
+         newNode->m_Self   = typename TreeT::WeakPtrT(newNode);
+         newNode->m_Parent = base->m_Self;
+-        base->set(StringT(path.current(), allocator), newNode);
++        base->set(StringT(component, allocator), newNode);
+         return newNode;
+       } else if (overwrite) {
+         newNode->m_Data  = createData<typename TreeT::DataT, T>(data, allocator);
+@@ -278,20 +341,18 @@ private:
+       }
+     } else {
+       // not last component, continue search in child node
+-      auto subNode = base->m_Nodes.find(path.current());
++      auto subNode = base->m_Nodes.find(component);
+ 
+       if (subNode == base->m_Nodes.end()) {
+         typename TreeT::NodePtrT newNode = createSubPtr(createSubNode(
+-            allocator, path.current(), FLAG_DIRECTORY | FLAG_DUMMY, createEmpty()));
++            allocator, component, FLAG_DIRECTORY | FLAG_DUMMY, createEmpty()));
+ 
+         subNode =
+-            base->m_Nodes.emplace(StringT(path.current(), allocator), newNode).first;
++            base->m_Nodes.emplace(StringT(component, allocator), newNode).first;
+         subNode->second->m_Self   = typename TreeT::WeakPtrT(subNode->second);
+         subNode->second->m_Parent = base->m_Self;
+       }
+ 
+-      path.next();
+-
+       return addNode(subNode->second.get().get(), path, data, overwrite, flags,
+                      allocator);
+     }
+@@ -402,6 +463,7 @@ private:
+       }
+       m_SHMName  = SHMName;
+       m_TreeMeta = res.first;
++      ++m_Generation;
+     } catch (...) {
+       m_SHM = std::move(oldSHM);
+       throw;
+@@ -531,7 +593,17 @@ private:
+     const std::string nextName = followupName(m_SHMName);
+     spdlog::get("usvfs")->info("creating {0}", nextName);
+ 
+-    SharedMemoryT* shm = createSHM(nextName, m_SHM->get_size() * 2);
++    // Preserve the 4 MiB start. Only reserve extra after proven pressure.
++    // The 32-bit address space and small (inverse) segments use stock doubling.
++    const size_t bytes = m_SHM->get_size();
++    constexpr size_t MiB = 1024 * 1024;
++    SharedMemoryT* shm = nullptr;
++    if (sizeof(void*) == 8 && bytes >= 4 * MiB && bytes < 64 * MiB) {
++      shm = createSHM(nextName, bytes * 4);
++    }
++    if (!shm) {
++      shm = createSHM(nextName, bytes * 2);
++    }
+ 
+     if (!shm) {
+       // this shouldn't happen
+diff --git a/src/usvfs_dll/usvfs.cpp b/src/usvfs_dll/usvfs.cpp
+index 3ba3685..b91cf79 100644
+--- a/src/usvfs_dll/usvfs.cpp
++++ b/src/usvfs_dll/usvfs.cpp
+@@ -1,3 +1,4 @@
++// Modified 2026-12-16 by SkyrimStartup contributors (GPL-3.0-or-later).
+ /*
+ Userspace Virtual Filesystem
+ 
+@@ -38,6 +39,7 @@ along with usvfs. If not, see <http://www.gnu.org/licenses/>.
+ // that they're not completely compatible
+ #include <filesystem>
+ #include <mutex>
++#include <atomic>
+ 
+ namespace bfs = boost::filesystem;
+ namespace ush = usvfs::shared;
+@@ -244,8 +246,15 @@ void SetLogLevel(LogLevel level)
+   spdlog::get("hooks")->set_level(ConvertLogLevel(level));
+ }
+ 
++// All controller access to the queue and its context is serialized by
++// connectionMutex. Never schedule or wait for background work from DllMain.
++static bool flushPendingLinks(bool parallel = true);
++static void resetMappings();
++
+ void WINAPI usvfsUpdateParameters(usvfsParameters* p)
+ {
++  std::unique_lock controller(connectionMutex);
++  if (!flushPendingLinks()) return;
+   spdlog::get("usvfs")->info("updating parameters:\n"
+                              " . debugMode: {}\n"
+                              " . log level: {}\n"
+@@ -492,12 +501,18 @@ void __cdecl InitHooks(LPVOID parameters, size_t)
+ 
+ void WINAPI usvfsGetCurrentVFSName(char* buffer, size_t size)
+ {
++  std::unique_lock controller(connectionMutex);
++  if (!flushPendingLinks()) return;
+   ush::strncpy_sz(buffer, context->callParameters().currentSHMName, size);
+ }
+ 
+ BOOL WINAPI usvfsCreateVFS(const usvfsParameters* p)
+ {
+-  usvfs::HookContext::remove(p->instanceName);
++  {
++    std::unique_lock controller(connectionMutex);
++    if (!flushPendingLinks(false)) resetMappings();
++    usvfs::HookContext::remove(p->instanceName);
++  }
+   return usvfsConnectVFS(p);
+ }
+ 
+@@ -519,6 +534,7 @@ static bool disconnectLocked(bool canWaitForHooks)
+   }
+ 
+   if (context != nullptr) {
++    if (!flushPendingLinks(false)) resetMappings();
+     delete context;
+     context = nullptr;
+     spdlog::get("usvfs")->debug("vfs unloaded");
+@@ -564,6 +580,8 @@ void WINAPI usvfsDisconnectVFS()
+ 
+ BOOL WINAPI usvfsGetVFSProcessList(size_t* count, LPDWORD processIDs)
+ {
++  std::unique_lock controller(connectionMutex);
++  if (!flushPendingLinks()) return FALSE;
+   if (count == nullptr) {
+     SetLastError(ERROR_INVALID_PARAMETER);
+     return FALSE;
+@@ -579,6 +597,8 @@ BOOL WINAPI usvfsGetVFSProcessList(size_t* count, LPDWORD processIDs)
+ 
+ BOOL WINAPI usvfsGetVFSProcessList2(size_t* count, DWORD** buffer)
+ {
++  std::unique_lock controller(connectionMutex);
++  if (!flushPendingLinks()) return FALSE;
+   if (!count || !buffer) {
+     SetLastError(ERROR_INVALID_PARAMETER);
+     return FALSE;
+@@ -607,8 +627,9 @@ BOOL WINAPI usvfsGetVFSProcessList2(size_t* count, DWORD** buffer)
+ 
+ void WINAPI usvfsClearVirtualMappings()
+ {
+-  context->redirectionTable()->clear();
+-  context->inverseTable()->clear();
++  std::unique_lock controller(connectionMutex);
++  // Clearing supersedes all deferred work, including a failed batch.
++  resetMappings();
+ }
+ 
+ /// ensure the specified path exists. If a physical path of the same name
+@@ -698,6 +719,8 @@ static bool fileNameInSkipDirectories(const std::string& directoryNameUtf8,
+ BOOL WINAPI usvfsVirtualLinkFile(LPCWSTR source, LPCWSTR destination,
+                                  unsigned int flags)
+ {
++  std::unique_lock controller(connectionMutex);
++  if (!flushPendingLinks()) return FALSE;
+   // TODO difference between winapi and ntdll api regarding system32 vs syswow64
+   // (and other windows links?)
+   try {
+@@ -760,7 +783,7 @@ static usvfs::shared::TreeFlags convertRedirectionFlags(unsigned int flags)
+   return result;
+ }
+ 
+-BOOL WINAPI usvfsVirtualLinkDirectoryStatic(LPCWSTR source, LPCWSTR destination,
++static BOOL linkDirectorySync(LPCWSTR source, LPCWSTR destination,
+                                             unsigned int flags)
+ {
+   // TODO change notification not yet implemented
+@@ -813,7 +836,7 @@ BOOL WINAPI usvfsVirtualLinkDirectoryStatic(LPCWSTR source, LPCWSTR destination,
+               continue;
+             }
+ 
+-            usvfsVirtualLinkDirectoryStatic((sourceW + file.fileName).c_str(),
++            linkDirectorySync((sourceW + file.fileName).c_str(),
+                                             (destinationW + file.fileName).c_str(),
+                                             flags);
+           }
+@@ -862,6 +885,246 @@ BOOL WINAPI usvfsVirtualLinkDirectoryStatic(LPCWSTR source, LPCWSTR destination,
+   }
+ }
+ 
++namespace
++{
++struct Entry
++{
++  std::string name;
++  bool directory;
++  std::vector<Entry> children;
++};
++
++struct Link
++{
++  std::wstring source;
++  std::wstring destination;
++  std::wstring key;
++  unsigned flags;
++  std::vector<Entry> entries;
++  uint64_t bytes = 0;
++  bool scanned = false;
++};
++
++std::vector<Link> pending;
++std::wstring confirmedParent;
++bool batchFailed = false;
++
++void discardLinks()
++{
++  pending.clear();
++  confirmedParent.clear();
++}
++
++// An exception can leave a partially populated tree. Never publish it or
++// silently continue after a void API encountered the failure. A controller
++// can always clear, recreate or disconnect without replaying the bad input.
++bool failBatch()
++{
++  discardLinks();
++  batchFailed = true;
++  SetLastError(ERROR_INVALID_DATA);
++  return false;
++}
++
++struct Batch
++{
++  const std::vector<std::string> dirs;
++  const std::vector<std::string> suffixes;
++  std::atomic<size_t> next{0};
++
++  void scan(const std::wstring& path, std::vector<Entry>& entries,
++            size_t prefixBytes, uint64_t& bytes) const
++  {
++    for (const auto& file : winapi::ex::wide::quickFindFiles(
++             ush::toWin32Path(path).c_str(), L"*")) {
++      const bool dir = (file.attributes & FILE_ATTRIBUTE_DIRECTORY) != 0;
++      if (dir && (file.fileName == L"." || file.fileName == L".."))
++        continue;
++      auto name = ush::string_cast<std::string>(file.fileName.c_str(), ush::CodePage::UTF8);
++      if (dir ? fileNameInSkipDirectories(name, dirs) : fileNameInSkipSuffixes(name, suffixes))
++        continue;
++      const auto length = prefixBytes + name.size();
++      bytes += 312 + length + 2 * name.size();
++      entries.push_back({std::move(name), dir, {}});
++      if (dir)
++        scan(path + L"\\" + file.fileName, entries.back().children, length + 1, bytes);
++    }
++  }
++
++  static void CALLBACK worker(PTP_CALLBACK_INSTANCE, void* ptr, PTP_WORK) noexcept
++  {
++    auto& batch = *static_cast<Batch*>(ptr);
++    for (;;) {
++      auto index = batch.next.fetch_add(1, std::memory_order_relaxed);
++      if (index >= pending.size())
++        break;
++      auto& op = pending[index];
++      op.entries.clear();
++      op.scanned = false;
++      op.bytes = 0;
++      try {
++        batch.scan(op.source, op.entries,
++                   ush::string_cast<std::string>(op.source, ush::CodePage::UTF8).size()+1,
++                   op.bytes);
++        op.scanned = true;
++      } catch (...) {
++        // Discard this partial scan. Retry just this operation synchronously
++        // at its original position, including alpha.9's error handling.
++        op.entries.clear();
++      }
++    }
++  }
++};
++
++// Reuse alpha.9's own node allocator, lookup, overwrite and inverse rules.
++// Never keep a shared_ptr across a call that can move the tree.
++void emitEntries(const std::wstring& source, const std::wstring& dest,
++                 const std::wstring& key, const std::vector<Entry>& entries,
++                 ush::TreeFlags flags)
++{
++  auto& table = context->redirectionTable();
++  usvfs::RedirectionTreeContainer::ParentCursor parent;
++  const bfs::path path(key);
++  const auto prefix = ush::string_cast<std::string>(source, ush::CodePage::UTF8) + "\\";
++  for (const auto& e : entries) {
++    if (e.directory) {
++      const auto name = ush::string_cast<std::wstring>(e.name, ush::CodePage::UTF8);
++      const auto child = key + L"\\" + name;
++      const auto childSource = source + L"\\" + name;
++      // alpha.9 normalizes the full destination before adding each directory.
++      // An 8.3 alias or a trailing dot/space can change even the parent key.
++      if (treeKeyOfLinkPath(child.c_str()) != child) {
++        unsigned originalFlags = LINKFLAG_RECURSIVE;
++        if (flags & ush::FLAG_CREATETARGET) originalFlags |= LINKFLAG_CREATETARGET;
++        if (!linkDirectorySync(childSource.c_str(), child.c_str(), originalFlags))
++          throw std::runtime_error("normalized directory link failed");
++        continue;
++      }
++      table.addChild(parent, path, e.name, (prefix + e.name + "\\").c_str(),
++                     flags | ush::FLAG_DIRECTORY, (flags & ush::FLAG_CREATETARGET) != 0);
++      emitEntries(childSource, child, child, e.children, flags);
++    } else {
++      table.addChild(parent, path, e.name, (prefix + e.name).c_str(), 0, true);
++      if (shouldAddToInverseTree(e.name)) {
++        const auto target = ush::string_cast<std::string>(dest, ush::CodePage::UTF8);
++        context->inverseTable().addFile(bfs::path(treeKeyOfLinkPath(source.c_str())) / e.name,
++                                         usvfs::RedirectionDataLocal(target + "\\" + e.name), true);
++      }
++    }
++  }
++}
++}  // namespace
++
++static void resetMappings()
++{
++  discardLinks();
++  context->redirectionTable()->clear();
++  context->inverseTable()->clear();
++  batchFailed = false;
++}
++
++static bool flushPendingLinks(bool parallel)
++{
++  if (batchFailed) {
++    SetLastError(ERROR_INVALID_DATA);
++    return false;
++  }
++  if (pending.empty()) return true;
++  try {
++    auto now = [] { LARGE_INTEGER n; QueryPerformanceCounter(&n); return n.QuadPart; };
++    const auto begin = now();
++    Batch batch{context->skipDirectories(), context->skipFileSuffixes()};
++    // The calling thread participates. No task survives this scope, even on
++    // allocation errors. Disconnect and reconnect always drain on the caller.
++    auto work = parallel && pending.size() > 1
++                    ? CreateThreadpoolWork(Batch::worker, &batch, nullptr) : nullptr;
++    if (work) {
++      const auto workers = std::min<size_t>(pending.size(), 16);
++      for (size_t i = 1; i < workers; ++i)
++        SubmitThreadpoolWork(work);
++    }
++    Batch::worker(nullptr, &batch, nullptr);
++    if (work) {
++      WaitForThreadpoolWorkCallbacks(work, FALSE);
++      CloseThreadpoolWork(work);
++    }
++    const auto scanned = now();
++    uint64_t bytes = 0;
++    for (const auto& op : pending)
++      bytes += op.bytes;
++    auto& table = context->redirectionTable();
++    table.prepareBatch(bytes);
++    for (const auto& op : pending) {
++      if (!op.scanned) {
++        spdlog::get("usvfs")->warn("bulk scan failed, retrying synchronously");
++        if (!linkDirectorySync(op.source.c_str(), op.destination.c_str(), op.flags))
++          return failBatch();
++        continue;
++      }
++      const auto flags = convertRedirectionFlags(op.flags);
++      const auto source = ush::string_cast<std::string>(op.source, ush::CodePage::UTF8);
++      table.addDirectory(op.key, usvfs::RedirectionDataLocal(source + "\\"),
++                         flags | ush::FLAG_DIRECTORY, (flags & ush::FLAG_CREATETARGET) != 0);
++      emitEntries(op.source, op.destination, op.key, op.entries, flags);
++    }
++    context->updateParameters();
++    const auto inserted = now();
++    const auto count = pending.size();
++    discardLinks();
++    if (count > 1) {
++      LARGE_INTEGER hz; QueryPerformanceFrequency(&hz);
++      spdlog::get("usvfs")->info("parallel bulk link: {} dirs scan={} ms insert={} ms free={} ms",
++          count, (scanned - begin) * 1000 / hz.QuadPart,
++          (inserted - scanned) * 1000 / hz.QuadPart,
++          (now() - inserted) * 1000 / hz.QuadPart);
++    }
++    return true;
++  } catch (const std::exception& e) {
++    spdlog::get("usvfs")->error("bulk link failed: {}", e.what());
++    return failBatch();
++  }
++}
++
++BOOL WINAPI usvfsVirtualLinkDirectoryStatic(LPCWSTR source, LPCWSTR destination,
++                                            unsigned int flags)
++{
++  std::unique_lock controller(connectionMutex);
++  try {
++    if (!source || !destination) {
++      if (!flushPendingLinks()) return FALSE;
++      SetLastError(ERROR_INVALID_PARAMETER);
++      return FALSE;
++    }
++    const auto attrs = GetFileAttributesW(ush::toWin32Path(source).c_str());
++    if ((flags & ~LINKFLAG_CREATETARGET) != LINKFLAG_RECURSIVE ||
++        attrs == INVALID_FILE_ATTRIBUTES || !(attrs & FILE_ATTRIBUTE_DIRECTORY) ||
++        !bfs::path(source).is_absolute() || !bfs::path(destination).is_absolute()) {
++      if (!flushPendingLinks()) return FALSE;
++      return linkDirectorySync(source, destination, flags);
++    }
++    const auto key = treeKeyOfLinkPath(destination);
++    const auto parent = bfs::path(key).parent_path().wstring();
++    // A successful assertion materializes every component in the tree.
++    // Within a batch links can overwrite data but never erase that path.
++    // A different parent may depend on an earlier, still unscanned root.
++    if (pending.empty() || confirmedParent != parent) {
++      if (!flushPendingLinks()) return FALSE;
++      if (!assertPathExists(context->redirectionTable(), key.c_str())) {
++        SetLastError(ERROR_PATH_NOT_FOUND);
++        return FALSE;
++      }
++      confirmedParent = parent;
++    }
++    pending.push_back({source, destination, key, flags});
++    return TRUE;
++  } catch (const std::exception& e) {
++    spdlog::get("usvfs")->error("failed to queue directory: {}", e.what());
++    SetLastError(ERROR_INVALID_DATA);
++    return FALSE;
++  }
++}
++
++
+ BOOL WINAPI usvfsCreateProcessHooked(LPCWSTR lpApplicationName, LPWSTR lpCommandLine,
+                                      LPSECURITY_ATTRIBUTES lpProcessAttributes,
+                                      LPSECURITY_ATTRIBUTES lpThreadAttributes,
+@@ -870,6 +1133,8 @@ BOOL WINAPI usvfsCreateProcessHooked(LPCWSTR lpApplicationName, LPWSTR lpCommand
+                                      LPSTARTUPINFOW lpStartupInfo,
+                                      LPPROCESS_INFORMATION lpProcessInformation)
+ {
++  std::unique_lock controller(connectionMutex);
++  if (!flushPendingLinks()) return FALSE;
+   BOOL susp   = dwCreationFlags & CREATE_SUSPENDED;
+   DWORD flags = dwCreationFlags | CREATE_SUSPENDED;
+ 
+@@ -908,6 +1173,8 @@ BOOL WINAPI usvfsCreateProcessHooked(LPCWSTR lpApplicationName, LPWSTR lpCommand
+ 
+ BOOL WINAPI usvfsCreateVFSDump(LPSTR buffer, size_t* size)
+ {
++  std::unique_lock controller(connectionMutex);
++  if (!flushPendingLinks()) return FALSE;
+   assert(size != nullptr);
+   std::ostringstream output;
+   usvfs::shared::dumpTree(output, *context->redirectionTable().get());
+@@ -922,46 +1189,64 @@ BOOL WINAPI usvfsCreateVFSDump(LPSTR buffer, size_t* size)
+ 
+ VOID WINAPI usvfsBlacklistExecutable(LPCWSTR executableName)
+ {
++  std::unique_lock controller(connectionMutex);
++  if (!flushPendingLinks()) return;
+   context->blacklistExecutable(executableName);
+ }
+ 
+ VOID WINAPI usvfsClearExecutableBlacklist()
+ {
++  std::unique_lock controller(connectionMutex);
++  if (!flushPendingLinks()) return;
+   context->clearExecutableBlacklist();
+ }
+ 
+ VOID WINAPI usvfsAddSkipFileSuffix(LPCWSTR fileSuffix)
+ {
++  std::unique_lock controller(connectionMutex);
++  if (!flushPendingLinks()) return;
+   context->addSkipFileSuffix(fileSuffix);
+ }
+ 
+ VOID WINAPI usvfsClearSkipFileSuffixes()
+ {
++  std::unique_lock controller(connectionMutex);
++  if (!flushPendingLinks()) return;
+   context->clearSkipFileSuffixes();
+ }
+ 
+ VOID WINAPI usvfsAddSkipDirectory(LPCWSTR directory)
+ {
++  std::unique_lock controller(connectionMutex);
++  if (!flushPendingLinks()) return;
+   context->addSkipDirectory(directory);
+ }
+ 
+ VOID WINAPI usvfsClearSkipDirectories()
+ {
++  std::unique_lock controller(connectionMutex);
++  if (!flushPendingLinks()) return;
+   context->clearSkipDirectories();
+ }
+ 
+ VOID WINAPI usvfsForceLoadLibrary(LPCWSTR processName, LPCWSTR libraryPath)
+ {
++  std::unique_lock controller(connectionMutex);
++  if (!flushPendingLinks()) return;
+   context->forceLoadLibrary(processName, libraryPath);
+ }
+ 
+ VOID WINAPI usvfsClearLibraryForceLoads()
+ {
++  std::unique_lock controller(connectionMutex);
++  if (!flushPendingLinks()) return;
+   context->clearLibraryForceLoads();
+ }
+ 
+ VOID WINAPI usvfsPrintDebugInfo()
+ {
++  std::unique_lock controller(connectionMutex);
++  if (!flushPendingLinks()) return;
+   spdlog::get("usvfs")->warn("===== debug {} =====",
+                              context->redirectionTable().shmName());
+   void* buffer      = nullptr;

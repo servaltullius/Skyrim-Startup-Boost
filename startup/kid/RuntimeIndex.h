@@ -40,6 +40,16 @@ namespace startup::suite::KidIndex {
         bool simple;
 #ifdef STARTUP_KID_TRIAL
         Special special{};
+        // A direct form/editor-ID producer may run after a substring consumer.
+        // Preselect only the consumer. The native predicate still sees the
+        // original keywords and runs exactly once in KID order.
+        std::vector<Keyword*> directOutputs;
+        template<class M,class K>
+        void anticipate(const M& map,K key,Mask& result) const {
+            if (auto it=map.find(key);it!=map.end())
+                for(auto i:it->second) if (auto kw=directOutputs[i])
+                    patterns.scan(kw->formEditorID.c_str(),result);
+        }
         std::unordered_map<std::string,Ids> models;
 #endif
 
@@ -154,6 +164,14 @@ namespace startup::suite::KidIndex {
             base(rules.size()),indirect(rules.size()),type(kind),simple(ascii) {
 #ifdef STARTUP_KID_TRIAL
             special=check;
+            if (special) {
+                directOutputs.resize(rules.size());
+                for (std::size_t i=0;i<rules.size();++i) {
+                    const auto& f=rules[i].filters;
+                    if (!f.any.empty() || !f.exclude.empty() || f.match.size()+f.all.size()!=1) continue;
+                    directOutputs[i]=rules[i].keyword;
+                }
+            }
 #endif
             for(std::size_t i=0;i<rules.size();++i) rule(rules[i].filters,i);
             patterns.build();
@@ -181,8 +199,15 @@ namespace startup::suite::KidIndex {
                 if (linked) include(exact,linked,result);
             }
 #endif
+#ifdef STARTUP_KID_TRIAL
+            if (special) anticipate(exact,form,result);
+#endif
             if (!names.empty()) {
-                include(names,folded(edid),result);
+                const auto editor=folded(edid);
+                include(names,editor,result);
+#ifdef STARTUP_KID_TRIAL
+                if (special) anticipate(names,editor,result);
+#endif
                 include(names,folded(name),result);
             }
             patterns.scan(edid,result);

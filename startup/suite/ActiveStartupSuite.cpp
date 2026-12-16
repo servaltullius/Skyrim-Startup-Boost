@@ -12,11 +12,24 @@
 
 namespace startup::suite {
     namespace FontCache { void rollbackOnLegacyConflict(); }
+#ifdef STARTUP_NEXUS_TRIAL
+    namespace Nexus {
+        void load(const void*);
+        void dispatch(std::uint32_t);
+        void graphics(Message*);
+    }
+#endif
 
     namespace {
         constexpr char name[] = "ActiveStartupSuite";
         constexpr auto runtime = SKSE::RUNTIME_SSE_1_6_1170;
-#ifdef STARTUP_BETA2
+#ifdef STARTUP_PIPELINE_TRIAL
+        constexpr REL::Version version{1, 2, 1, 8};
+        static_assert(moduleCount == 19);
+#elif defined(STARTUP_NEXUS_TRIAL)
+        constexpr REL::Version version{1, 2, 1, 9};
+        static_assert(moduleCount == 19);
+#elif defined(STARTUP_BETA2)
         constexpr REL::Version version{1, 2, 1, 6};
         static_assert(version.pack() == REL::Version{1, 2, 1, 5}.pack() + 1);
         static_assert(moduleCount == 16);
@@ -147,6 +160,14 @@ namespace startup::suite {
 
         void listen(Message* m) {
             if (!m) return;
+#ifdef STARTUP_NEXUS_TRIAL
+            if (m->type == Bus::kPostPostLoad) {
+                canStart(Module::DataLoader);
+                canStart(Module::AsyncGraphics);
+            }
+            if (config.allows(Module::DataLoader)) invokeModule(Module::DataLoader, Nexus::dispatch, m->type);
+            if (config.allows(Module::AsyncGraphics)) invokeModule(Module::AsyncGraphics, Nexus::graphics, m);
+#endif
             auto run = [m](Module id, auto callback) {
                 if (config.allows(id)) invokeModule(id, callback, m);
             };
@@ -334,6 +355,9 @@ namespace startup::suite {
                 GetCurrentProcessId(), std::count_if(config.modules.begin(), config.modules.end(),
                     [](const auto& module) { return module.enabled; }),
                 int(config.audit(Module::IniCache)), int(config.extended));
+#ifdef STARTUP_NEXUS_TRIAL
+            if (config.allows(Module::DataLoader)) invokeModule(Module::DataLoader, Nexus::load, skse);
+#endif
             if (config.allows(Module::CompassWait)) invokeModule(Module::CompassWait, CompassWait::start);
             if (config.allows(Module::ActiveStartup)) invokeModule(Module::ActiveStartup, ActiveStartup::onLoad);
             if (config.allows(Module::ToolhelpFast)) invokeModule(Module::ToolhelpFast, ToolhelpFast::onLoad);

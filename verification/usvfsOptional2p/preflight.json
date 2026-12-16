@@ -1,0 +1,48 @@
+{
+  "source_tag": "ea3437b8a99acb39129d6c5b231f341d8e692618",
+  "archive": "ED04F2C012BFE1F37849876F530AF08BF039906D08CC6F9D3273466E9660D8AC",
+  "files": {
+    "FasterSaveAndStartupLoading.dll": "54DF659ADC51F31AE47CB95C13B890F2ECF89A178AB85092CE3CFA0719DC7D66",
+    "FasterSaveAndStartupLoading.ini": "872870A2C2FAAC9A0184DDF24228BA031B7ECA0C4CDA2D6605FE669227ECB160"
+  },
+  "rc_sources": {
+    "startup\\schedule\\ActiveStartup.cpp": "D69B7EE188E3251B72F598ED3261B60333401339CD45AB14179237293A05BFA9",
+    "startup\\toolhelp\\ActiveToolhelpFast.cpp": "AEC49E5AE53EF9A5803F3856F992D68F81BBA5A6C86B9BE21852CDEF6A2926D1",
+    "startup\\children\\ChildWalk.cpp": "8A74BDC83E67FE95CA97E198F36ABF78F7A72C9787030E0A1C447498AD509F7C",
+    "startup\\resolve\\StartupForms.cpp": "3FA889DCCE63DBD634DE3D70B452D331D6662CE2B2090566BA10AFCEB96B35AC",
+    "startup\\schedule\\StartupSchedule.cpp": "9B5054802A8F01BF18A67D8CB5A7DB456933C73865664A300F8F374394109677",
+    "startup\\wait\\StartupWait.cpp": "79E09D2FA8B5AC1204B1597F7C912B42AF53FDC289022603EC597C3A70AC8C12",
+    "startup\\shaders\\StartupD3DCache.cpp": "9CCDDBC8E9BAEB30068DD0B838782D372E7EC3B05AEC8883E900207871F1D482",
+    "startup\\fonts\\StartupFontCache.cpp": "7D57F7617A570C2B9460C7964A289AAD897527632F4297190A18F8788B849757",
+    "startup\\vmsync\\StartupVMSync.cpp": "6A6B9C2D1CD4996AD8CBCEC29AA42698EB8041EB81AA33E2F0ADBB2A03D9520C",
+    "startup\\trace\\IniTrial.cpp": "76830C8896C1826C65782317407EBA35222FB789EAB88A044AEF46510DFA7105",
+    "startup\\kid\\SuiteKid.cpp": "803A4A6B73D490FF29F32B574B8827D3CEB2D5009504FF00CCCAC3D50D8856CA",
+    "startup\\compass\\SuiteCompass.cpp": "326C687828F36126DE012D7E670A7950432480CB76DFE0C6809EC6951E86AA99",
+    "startup\\progress\\SuiteFcl.cpp": "468636A3AD581668D94F4203C02D3596B06B5C9A05258778A531B5C7C47DE9C0",
+    "startup\\oar\\SuiteOar.cpp": "3B8035F62F80D51303B41465994ABB0487EFB60CC8723C2280F4CEF047CA1E90"
+  },
+  "enabled": {
+    "PluginFileMap": 1,
+    "EnableParentIndex": 0,
+    "BSStringPoolFast": 1,
+    "DynamicCastCache": 1,
+    "ModListIndex": 1,
+    "SourceListFastMiss": 1,
+    "LargeRefErase": 1,
+    "AudioFileFoundFast": 1,
+    "IniSettingGetFast": 1,
+    "EsmBgPrefetch": 1
+  },
+  "reference_log": "DC246C95C3F3A63B64E453EEB2F59DB28E5C91B10C4817C761DC16D8F0E5FB49",
+  "reference_sites": [
+    "[PluginFileMap] installed: 28 stdio import slots patched atomically (14 non-stream imports allowlisted); first 4096 reads verified against UCRT, then 1 in 256",
+    "[DynamicCastCache] installed: patched VCRUNTIME140.dll!__RTDynamicCast (4096-slot TLS cache, exe-vtable guarded, KeepActiveInGame=0)",
+    "[AudioFileFoundFast] installed: sink +0x552060 (open +0xD0A100, rewrite +0xD094F0, alias +0xD0A6D0, streamRefOff +0x10)",
+    "[ModListIndex] installed: CheckMasters=1 (+0x1C6D40), AddFiles +0x1B8C00, LookupMod=1 (+0x1B8180), ResolveMasters=1 (+0x1C6430)",
+    "[SourceListFastMiss] installed: InternAppend +0x1DCAB0 (ctor +0x1DD000, append +0xCC6890, table +0x20FBB68)",
+    "[LargeRefErase] installed: Remove +0x28B310, Append +0x28B0E0, LoadRNAM +0x28A7E0, Clear +0x28B380, HashU32 +0xCC83E0",
+    "[IniSettingGetFast] installed: GetSetting +0x367270 (listOff +0x118)",
+    "[BSStringPoolFast] installed: CI +0xCEE1F0, CS +0xCECA70, Insert +0xCEDE10, Alloc +0xCEDEE0, Release +0xCED9A0 (freeSite +0xCEDB0C), CRC16 +0x19A65C0"
+  ],
+  "reference_note": "Earlier 2.0.1 trace for target names only. The live C logs and RC SHA checks are authoritative."
+}

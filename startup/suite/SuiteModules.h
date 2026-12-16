@@ -8,6 +8,12 @@ namespace startup::suite {
         const wchar_t* filename;
     };
     inline constexpr LegacyFile legacyFiles[]{
+#ifdef STARTUP_NEXUS_TRIAL
+        {Module::DataLoader, L"FasterSaveAndStartupLoading.dll"},
+        {Module::DataLoader, L"PluginFileMap.dll"},
+        {Module::DataLoader, L"EnableParentIndex.dll"},
+        {Module::AsyncGraphics, L"AsyncShaderStartup.dll"},
+#endif
 #ifdef STARTUP_PHASE3
         {Module::WheelerPixels, L"SkyrimStartupPixels.dll"},
         {Module::WheelerPixels, L"SkyrimStartupPixelsLocal.dll"},

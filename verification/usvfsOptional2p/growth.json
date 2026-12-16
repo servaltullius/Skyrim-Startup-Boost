@@ -1,0 +1,472 @@
+{
+  "warmup": [
+    {
+      "policy": "double",
+      "full": {
+        "ops": 326778,
+        "mib": 4,
+        "unique": 280818,
+        "reported": 561635,
+        "capacity": 268435456,
+        "growth": 6,
+        "growth_ops_ms": 863.894,
+        "build_ms": 2310.522
+      },
+      "boundary": {
+        "mib": [
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "used": 73430672,
+        "files": 160768,
+        "ms": 898.181,
+        "reader": {
+          "bits": 32,
+          "capacity": 134217728,
+          "lookups": 160768
+        }
+      },
+      "small": {
+        "mib": [
+          4,
+          8,
+          16,
+          32
+        ],
+        "used": 21090768,
+        "files": 46080,
+        "ms": 216.811,
+        "reader": {
+          "bits": 32,
+          "capacity": 33554432,
+          "lookups": 46080
+        }
+      }
+    },
+    {
+      "policy": "hybrid",
+      "full": {
+        "ops": 326778,
+        "mib": 4,
+        "unique": 280818,
+        "reported": 561635,
+        "capacity": 268435456,
+        "growth": 4,
+        "growth_ops_ms": 744.245,
+        "build_ms": 2249.339
+      },
+      "boundary": {
+        "mib": [
+          4,
+          16,
+          64,
+          128
+        ],
+        "used": 73435720,
+        "files": 160768,
+        "ms": 776.097,
+        "reader": {
+          "bits": 32,
+          "capacity": 134217728,
+          "lookups": 160768
+        }
+      },
+      "small": {
+        "mib": [
+          4,
+          16,
+          64
+        ],
+        "used": 21092040,
+        "files": 46080,
+        "ms": 213.048,
+        "reader": {
+          "bits": 32,
+          "capacity": 67108864,
+          "lookups": 46080
+        }
+      }
+    }
+  ],
+  "warm": [
+    {
+      "policy": "double",
+      "full": {
+        "ops": 326778,
+        "mib": 4,
+        "unique": 280818,
+        "reported": 561635,
+        "capacity": 268435456,
+        "growth": 6,
+        "growth_ops_ms": 950.31,
+        "build_ms": 2467.882
+      },
+      "boundary": {
+        "mib": [
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "used": 73430672,
+        "files": 160768,
+        "ms": 892.987,
+        "reader": {
+          "bits": 32,
+          "capacity": 134217728,
+          "lookups": 160768
+        }
+      },
+      "small": {
+        "mib": [
+          4,
+          8,
+          16,
+          32
+        ],
+        "used": 21090768,
+        "files": 46080,
+        "ms": 216.591,
+        "reader": {
+          "bits": 32,
+          "capacity": 33554432,
+          "lookups": 46080
+        }
+      }
+    },
+    {
+      "policy": "hybrid",
+      "full": {
+        "ops": 326778,
+        "mib": 4,
+        "unique": 280818,
+        "reported": 561635,
+        "capacity": 268435456,
+        "growth": 4,
+        "growth_ops_ms": 728.498,
+        "build_ms": 2178.518
+      },
+      "boundary": {
+        "mib": [
+          4,
+          16,
+          64,
+          128
+        ],
+        "used": 73435720,
+        "files": 160768,
+        "ms": 733.015,
+        "reader": {
+          "bits": 32,
+          "capacity": 134217728,
+          "lookups": 160768
+        }
+      },
+      "small": {
+        "mib": [
+          4,
+          16,
+          64
+        ],
+        "used": 21092040,
+        "files": 46080,
+        "ms": 195.254,
+        "reader": {
+          "bits": 32,
+          "capacity": 67108864,
+          "lookups": 46080
+        }
+      }
+    },
+    {
+      "policy": "hybrid",
+      "full": {
+        "ops": 326778,
+        "mib": 4,
+        "unique": 280818,
+        "reported": 561635,
+        "capacity": 268435456,
+        "growth": 4,
+        "growth_ops_ms": 753.405,
+        "build_ms": 2238.269
+      },
+      "boundary": {
+        "mib": [
+          4,
+          16,
+          64,
+          128
+        ],
+        "used": 73435720,
+        "files": 160768,
+        "ms": 790.808,
+        "reader": {
+          "bits": 32,
+          "capacity": 134217728,
+          "lookups": 160768
+        }
+      },
+      "small": {
+        "mib": [
+          4,
+          16,
+          64
+        ],
+        "used": 21092040,
+        "files": 46080,
+        "ms": 220.488,
+        "reader": {
+          "bits": 32,
+          "capacity": 67108864,
+          "lookups": 46080
+        }
+      }
+    },
+    {
+      "policy": "double",
+      "full": {
+        "ops": 326778,
+        "mib": 4,
+        "unique": 280818,
+        "reported": 561635,
+        "capacity": 268435456,
+        "growth": 6,
+        "growth_ops_ms": 924.494,
+        "build_ms": 2371.054
+      },
+      "boundary": {
+        "mib": [
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "used": 73430672,
+        "files": 160768,
+        "ms": 860.63,
+        "reader": {
+          "bits": 32,
+          "capacity": 134217728,
+          "lookups": 160768
+        }
+      },
+      "small": {
+        "mib": [
+          4,
+          8,
+          16,
+          32
+        ],
+        "used": 21090768,
+        "files": 46080,
+        "ms": 291.682,
+        "reader": {
+          "bits": 32,
+          "capacity": 33554432,
+          "lookups": 46080
+        }
+      }
+    },
+    {
+      "policy": "double",
+      "full": {
+        "ops": 326778,
+        "mib": 4,
+        "unique": 280818,
+        "reported": 561635,
+        "capacity": 268435456,
+        "growth": 6,
+        "growth_ops_ms": 898.013,
+        "build_ms": 2400.758
+      },
+      "boundary": {
+        "mib": [
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "used": 73430672,
+        "files": 160768,
+        "ms": 876.157,
+        "reader": {
+          "bits": 32,
+          "capacity": 134217728,
+          "lookups": 160768
+        }
+      },
+      "small": {
+        "mib": [
+          4,
+          8,
+          16,
+          32
+        ],
+        "used": 21090768,
+        "files": 46080,
+        "ms": 266.067,
+        "reader": {
+          "bits": 32,
+          "capacity": 33554432,
+          "lookups": 46080
+        }
+      }
+    },
+    {
+      "policy": "hybrid",
+      "full": {
+        "ops": 326778,
+        "mib": 4,
+        "unique": 280818,
+        "reported": 561635,
+        "capacity": 268435456,
+        "growth": 4,
+        "growth_ops_ms": 912.505,
+        "build_ms": 2468.166
+      },
+      "boundary": {
+        "mib": [
+          4,
+          16,
+          64,
+          128
+        ],
+        "used": 73435720,
+        "files": 160768,
+        "ms": 708.023,
+        "reader": {
+          "bits": 32,
+          "capacity": 134217728,
+          "lookups": 160768
+        }
+      },
+      "small": {
+        "mib": [
+          4,
+          16,
+          64
+        ],
+        "used": 21092040,
+        "files": 46080,
+        "ms": 173.77,
+        "reader": {
+          "bits": 32,
+          "capacity": 67108864,
+          "lookups": 46080
+        }
+      }
+    },
+    {
+      "policy": "hybrid",
+      "full": {
+        "ops": 326778,
+        "mib": 4,
+        "unique": 280818,
+        "reported": 561635,
+        "capacity": 268435456,
+        "growth": 4,
+        "growth_ops_ms": 648.313,
+        "build_ms": 1915.481
+      },
+      "boundary": {
+        "mib": [
+          4,
+          16,
+          64,
+          128
+        ],
+        "used": 73435720,
+        "files": 160768,
+        "ms": 767.595,
+        "reader": {
+          "bits": 32,
+          "capacity": 134217728,
+          "lookups": 160768
+        }
+      },
+      "small": {
+        "mib": [
+          4,
+          16,
+          64
+        ],
+        "used": 21092040,
+        "files": 46080,
+        "ms": 193.047,
+        "reader": {
+          "bits": 32,
+          "capacity": 67108864,
+          "lookups": 46080
+        }
+      }
+    },
+    {
+      "policy": "double",
+      "full": {
+        "ops": 326778,
+        "mib": 4,
+        "unique": 280818,
+        "reported": 561635,
+        "capacity": 268435456,
+        "growth": 6,
+        "growth_ops_ms": 860.789,
+        "build_ms": 2278.01
+      },
+      "boundary": {
+        "mib": [
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "used": 73430672,
+        "files": 160768,
+        "ms": 834.332,
+        "reader": {
+          "bits": 32,
+          "capacity": 134217728,
+          "lookups": 160768
+        }
+      },
+      "small": {
+        "mib": [
+          4,
+          8,
+          16,
+          32
+        ],
+        "used": 21090768,
+        "files": 46080,
+        "ms": 192.157,
+        "reader": {
+          "bits": 32,
+          "capacity": 33554432,
+          "lookups": 46080
+        }
+      }
+    }
+  ],
+  "median": {
+    "double": {
+      "full_ms": 2385.906,
+      "boundary_ms": 868.3935
+    },
+    "hybrid": {
+      "full_ms": 2208.3935,
+      "boundary_ms": 750.3050000000001
+    }
+  },
+  "sha256": "70656f2e767b242910bc45369c9e1ce1b457a636e91a5790203ae884d86b779e"
+}

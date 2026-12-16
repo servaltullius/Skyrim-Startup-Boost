@@ -1,0 +1,400 @@
+{
+  "usvfs_proxy_x64.exe": {
+    "stock": {
+      "sha256": "996622D4DEA22E8CD9EA0437B63942BB70D2567FACCC9ED47462ABDD2D929E94",
+      "machine": "0x8664",
+      "version": "0.5.7.2-pr99-alpha.9",
+      "count": 0,
+      "exports_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+      "subsystem": 3,
+      "linker": "14.44",
+      "imports_sha256": "158B2FB47497A9AA00B3AC6A5837B5D5DF81F1F76530227CFE7DF52179A2ECC7",
+      "imports": {
+        "api-ms-win-crt-environment-l1-1-0.dll": 1,
+        "api-ms-win-crt-heap-l1-1-0.dll": 6,
+        "api-ms-win-crt-locale-l1-1-0.dll": 2,
+        "api-ms-win-crt-math-l1-1-0.dll": 8,
+        "api-ms-win-crt-runtime-l1-1-0.dll": 21,
+        "api-ms-win-crt-stdio-l1-1-0.dll": 5,
+        "api-ms-win-crt-string-l1-1-0.dll": 8,
+        "api-ms-win-crt-time-l1-1-0.dll": 4,
+        "msvcp140.dll": 128,
+        "vcruntime140.dll": 16,
+        "vcruntime140_1.dll": 1
+      }
+    },
+    "candidate": {
+      "sha256": "81C2B41C011F9F8C8AC5945349BD74FF1940783264DA3F11D8B5F50ED2B7955F",
+      "machine": "0x8664",
+      "version": "0.5.7.2-pr99-alpha.9-opt.2p",
+      "count": 0,
+      "exports_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+      "subsystem": 3,
+      "linker": "14.44",
+      "imports_sha256": "158B2FB47497A9AA00B3AC6A5837B5D5DF81F1F76530227CFE7DF52179A2ECC7",
+      "imports": {
+        "api-ms-win-crt-environment-l1-1-0.dll": 1,
+        "api-ms-win-crt-heap-l1-1-0.dll": 6,
+        "api-ms-win-crt-locale-l1-1-0.dll": 2,
+        "api-ms-win-crt-math-l1-1-0.dll": 8,
+        "api-ms-win-crt-runtime-l1-1-0.dll": 21,
+        "api-ms-win-crt-stdio-l1-1-0.dll": 5,
+        "api-ms-win-crt-string-l1-1-0.dll": 8,
+        "api-ms-win-crt-time-l1-1-0.dll": 4,
+        "msvcp140.dll": 128,
+        "vcruntime140.dll": 16,
+        "vcruntime140_1.dll": 1
+      }
+    },
+    "runtime": {
+      "added": [],
+      "removed": [],
+      "checked": {
+        "v143": {
+          "msvcp140.dll": {
+            "version": "14.44.35211.0",
+            "sha256": "0F885B509A685D2BBFA652FED26B5FB31D88FBDAB0A978C641D1C7B8AA460AA9",
+            "checked": 128,
+            "missing": 0
+          },
+          "vcruntime140.dll": {
+            "version": "14.44.35211.0",
+            "sha256": "D5E4D9A3E835FA679450145D6A7D94E36573A509317111904D9B3712C30D9066",
+            "checked": 16,
+            "missing": 0
+          },
+          "vcruntime140_1.dll": {
+            "version": "14.44.35211.0",
+            "sha256": "1F2D41C4AA5DB0BC33EBF7B66D72943A817D7CE6CBE880502A9403823633093F",
+            "checked": 1,
+            "missing": 0
+          }
+        },
+        "PG Patcher": {
+          "msvcp140.dll": {
+            "version": "14.44.35211.0",
+            "sha256": "0F885B509A685D2BBFA652FED26B5FB31D88FBDAB0A978C641D1C7B8AA460AA9",
+            "checked": 128,
+            "missing": 0
+          },
+          "vcruntime140.dll": {
+            "version": "14.44.35211.0",
+            "sha256": "D5E4D9A3E835FA679450145D6A7D94E36573A509317111904D9B3712C30D9066",
+            "checked": 16,
+            "missing": 0
+          },
+          "vcruntime140_1.dll": {
+            "version": "14.44.35211.0",
+            "sha256": "1F2D41C4AA5DB0BC33EBF7B66D72943A817D7CE6CBE880502A9403823633093F",
+            "checked": 1,
+            "missing": 0
+          }
+        },
+        "SSE-AT": {
+          "msvcp140.dll": {
+            "version": "14.44.35211.0",
+            "sha256": "0F885B509A685D2BBFA652FED26B5FB31D88FBDAB0A978C641D1C7B8AA460AA9",
+            "checked": 128,
+            "missing": 0
+          },
+          "vcruntime140.dll": {
+            "version": "14.44.35208.0",
+            "sha256": "6479A96FC774F47D75545F86B84F0A8EE76936C948088C4258A6FA2B67ED0FBF",
+            "checked": 16,
+            "missing": 0
+          },
+          "vcruntime140_1.dll": {
+            "version": "14.44.35208.0",
+            "sha256": "9D5339860BDAFD3AC4C3DBAFA985370EBC21BFCE23BAB4E0BED381008272D27B",
+            "checked": 1,
+            "missing": 0
+          }
+        }
+      }
+    }
+  },
+  "usvfs_proxy_x86.exe": {
+    "stock": {
+      "sha256": "7393C8F90C9F492A4E249CB5A5BFBD8EA5AC83AB24435C8C0EB3CC8D2C0EDBA3",
+      "machine": "0x14c",
+      "version": "0.5.7.2-pr99-alpha.9",
+      "count": 0,
+      "exports_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+      "subsystem": 3,
+      "linker": "14.44",
+      "imports_sha256": "402799B955D90AA50D66A5A637688232362881A2E9F4FA60DB46F24EF1CB203A",
+      "imports": {
+        "api-ms-win-crt-environment-l1-1-0.dll": 1,
+        "api-ms-win-crt-heap-l1-1-0.dll": 6,
+        "api-ms-win-crt-locale-l1-1-0.dll": 2,
+        "api-ms-win-crt-math-l1-1-0.dll": 8,
+        "api-ms-win-crt-runtime-l1-1-0.dll": 22,
+        "api-ms-win-crt-stdio-l1-1-0.dll": 5,
+        "api-ms-win-crt-string-l1-1-0.dll": 4,
+        "api-ms-win-crt-time-l1-1-0.dll": 4,
+        "msvcp140.dll": 128,
+        "vcruntime140.dll": 16
+      }
+    },
+    "candidate": {
+      "sha256": "12B424192B1563FF70B5F47B7DE87B2D76466C68F1985C0F1209E453479AED79",
+      "machine": "0x14c",
+      "version": "0.5.7.2-pr99-alpha.9-opt.2p",
+      "count": 0,
+      "exports_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+      "subsystem": 3,
+      "linker": "14.44",
+      "imports_sha256": "402799B955D90AA50D66A5A637688232362881A2E9F4FA60DB46F24EF1CB203A",
+      "imports": {
+        "api-ms-win-crt-environment-l1-1-0.dll": 1,
+        "api-ms-win-crt-heap-l1-1-0.dll": 6,
+        "api-ms-win-crt-locale-l1-1-0.dll": 2,
+        "api-ms-win-crt-math-l1-1-0.dll": 8,
+        "api-ms-win-crt-runtime-l1-1-0.dll": 22,
+        "api-ms-win-crt-stdio-l1-1-0.dll": 5,
+        "api-ms-win-crt-string-l1-1-0.dll": 4,
+        "api-ms-win-crt-time-l1-1-0.dll": 4,
+        "msvcp140.dll": 128,
+        "vcruntime140.dll": 16
+      }
+    },
+    "runtime": {
+      "added": [],
+      "removed": [],
+      "checked": {
+        "v143": {
+          "msvcp140.dll": {
+            "version": "14.44.35211.0",
+            "sha256": "97E71A3C697FB1AB3AF777DB39009E4602525E8C3AFF0837ECC7031CBA188165",
+            "checked": 128,
+            "missing": 0
+          },
+          "vcruntime140.dll": {
+            "version": "14.44.35211.0",
+            "sha256": "A9D7732A3C3DE09F0601A7FA2555093DCB49F08E2FC62A86091461F0F38393ED",
+            "checked": 16,
+            "missing": 0
+          }
+        }
+      }
+    }
+  },
+  "usvfs_x64.dll": {
+    "stock": {
+      "sha256": "46A8E02B9CBD61467B7838EA742AD8D8BA048CBAF50F03CAF867665A20790CC1",
+      "machine": "0x8664",
+      "version": "0.5.7.2-pr99-alpha.9",
+      "count": 132,
+      "exports_sha256": "F61234EEBDF04E112191E379E3796ED38594EF8DE819CCB7C68E40AE441CCECB",
+      "subsystem": 3,
+      "linker": "14.44",
+      "imports_sha256": "C298E922202C1718C57FB9931D0D37FEA4B2E08CF582448838039FF508C45C2A",
+      "imports": {
+        "api-ms-win-crt-environment-l1-1-0.dll": 1,
+        "api-ms-win-crt-heap-l1-1-0.dll": 5,
+        "api-ms-win-crt-locale-l1-1-0.dll": 2,
+        "api-ms-win-crt-math-l1-1-0.dll": 8,
+        "api-ms-win-crt-runtime-l1-1-0.dll": 15,
+        "api-ms-win-crt-stdio-l1-1-0.dll": 9,
+        "api-ms-win-crt-string-l1-1-0.dll": 17,
+        "api-ms-win-crt-time-l1-1-0.dll": 4,
+        "msvcp140.dll": 142,
+        "vcruntime140.dll": 22,
+        "vcruntime140_1.dll": 1
+      }
+    },
+    "candidate": {
+      "sha256": "E5E619EBEAD4731C0C3F7D17D57C95B12EDCBBF005B5879254825D3CA065460E",
+      "machine": "0x8664",
+      "version": "0.5.7.2-pr99-alpha.9-opt.2p",
+      "count": 132,
+      "exports_sha256": "F61234EEBDF04E112191E379E3796ED38594EF8DE819CCB7C68E40AE441CCECB",
+      "subsystem": 3,
+      "linker": "14.44",
+      "imports_sha256": "7C8B7C83822E8DE41C0CE49CFC8F058D1C2FD2170584A07D39B955407EB824D9",
+      "imports": {
+        "api-ms-win-crt-environment-l1-1-0.dll": 1,
+        "api-ms-win-crt-heap-l1-1-0.dll": 5,
+        "api-ms-win-crt-locale-l1-1-0.dll": 2,
+        "api-ms-win-crt-math-l1-1-0.dll": 8,
+        "api-ms-win-crt-runtime-l1-1-0.dll": 15,
+        "api-ms-win-crt-stdio-l1-1-0.dll": 9,
+        "api-ms-win-crt-string-l1-1-0.dll": 15,
+        "api-ms-win-crt-time-l1-1-0.dll": 4,
+        "msvcp140.dll": 142,
+        "vcruntime140.dll": 19,
+        "vcruntime140_1.dll": 1
+      }
+    },
+    "runtime": {
+      "added": [],
+      "removed": [
+        [
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "strcat_s"
+        ],
+        [
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "strcpy_s"
+        ],
+        [
+          "vcruntime140.dll",
+          "__C_specific_handler_noexcept"
+        ],
+        [
+          "vcruntime140.dll",
+          "__vcrt_GetModuleFileNameW"
+        ],
+        [
+          "vcruntime140.dll",
+          "__vcrt_LoadLibraryExW"
+        ]
+      ],
+      "checked": {
+        "v143": {
+          "msvcp140.dll": {
+            "version": "14.44.35211.0",
+            "sha256": "0F885B509A685D2BBFA652FED26B5FB31D88FBDAB0A978C641D1C7B8AA460AA9",
+            "checked": 142,
+            "missing": 0
+          },
+          "vcruntime140.dll": {
+            "version": "14.44.35211.0",
+            "sha256": "D5E4D9A3E835FA679450145D6A7D94E36573A509317111904D9B3712C30D9066",
+            "checked": 19,
+            "missing": 0
+          },
+          "vcruntime140_1.dll": {
+            "version": "14.44.35211.0",
+            "sha256": "1F2D41C4AA5DB0BC33EBF7B66D72943A817D7CE6CBE880502A9403823633093F",
+            "checked": 1,
+            "missing": 0
+          }
+        },
+        "PG Patcher": {
+          "msvcp140.dll": {
+            "version": "14.44.35211.0",
+            "sha256": "0F885B509A685D2BBFA652FED26B5FB31D88FBDAB0A978C641D1C7B8AA460AA9",
+            "checked": 142,
+            "missing": 0
+          },
+          "vcruntime140.dll": {
+            "version": "14.44.35211.0",
+            "sha256": "D5E4D9A3E835FA679450145D6A7D94E36573A509317111904D9B3712C30D9066",
+            "checked": 19,
+            "missing": 0
+          },
+          "vcruntime140_1.dll": {
+            "version": "14.44.35211.0",
+            "sha256": "1F2D41C4AA5DB0BC33EBF7B66D72943A817D7CE6CBE880502A9403823633093F",
+            "checked": 1,
+            "missing": 0
+          }
+        },
+        "SSE-AT": {
+          "msvcp140.dll": {
+            "version": "14.44.35211.0",
+            "sha256": "0F885B509A685D2BBFA652FED26B5FB31D88FBDAB0A978C641D1C7B8AA460AA9",
+            "checked": 142,
+            "missing": 0
+          },
+          "vcruntime140.dll": {
+            "version": "14.44.35208.0",
+            "sha256": "6479A96FC774F47D75545F86B84F0A8EE76936C948088C4258A6FA2B67ED0FBF",
+            "checked": 19,
+            "missing": 0
+          },
+          "vcruntime140_1.dll": {
+            "version": "14.44.35208.0",
+            "sha256": "9D5339860BDAFD3AC4C3DBAFA985370EBC21BFCE23BAB4E0BED381008272D27B",
+            "checked": 1,
+            "missing": 0
+          }
+        }
+      }
+    }
+  },
+  "usvfs_x86.dll": {
+    "stock": {
+      "sha256": "39A60B09340E10A68E9AE57F68C0715AAF356B72B2F13D0618D9F311CE633060",
+      "machine": "0x14c",
+      "version": "0.5.7.2-pr99-alpha.9",
+      "count": 132,
+      "exports_sha256": "38F5EC0ABDEC847AB508FF56673985E2ECA9B9C849CEE8930E853A28066D666E",
+      "subsystem": 3,
+      "linker": "14.44",
+      "imports_sha256": "2D28D5BFF1B61D25C3158273B648CCDCBB1307DB53B35A2AE1C98EFF0018FD2F",
+      "imports": {
+        "api-ms-win-crt-environment-l1-1-0.dll": 1,
+        "api-ms-win-crt-heap-l1-1-0.dll": 5,
+        "api-ms-win-crt-locale-l1-1-0.dll": 2,
+        "api-ms-win-crt-math-l1-1-0.dll": 8,
+        "api-ms-win-crt-runtime-l1-1-0.dll": 15,
+        "api-ms-win-crt-stdio-l1-1-0.dll": 9,
+        "api-ms-win-crt-string-l1-1-0.dll": 13,
+        "api-ms-win-crt-time-l1-1-0.dll": 4,
+        "msvcp140.dll": 142,
+        "vcruntime140.dll": 21
+      }
+    },
+    "candidate": {
+      "sha256": "4C469E2C5F044BDFD07EB3CB28C05543FE736422F293ADD25514D341CCDD63D6",
+      "machine": "0x14c",
+      "version": "0.5.7.2-pr99-alpha.9-opt.2p",
+      "count": 132,
+      "exports_sha256": "38F5EC0ABDEC847AB508FF56673985E2ECA9B9C849CEE8930E853A28066D666E",
+      "subsystem": 3,
+      "linker": "14.44",
+      "imports_sha256": "0D0CFABE718CF8BFCCC798350D7D6616DA2933ACD4DD4BA1F7B5DAC5DCC1DCD0",
+      "imports": {
+        "api-ms-win-crt-environment-l1-1-0.dll": 1,
+        "api-ms-win-crt-heap-l1-1-0.dll": 5,
+        "api-ms-win-crt-locale-l1-1-0.dll": 2,
+        "api-ms-win-crt-math-l1-1-0.dll": 8,
+        "api-ms-win-crt-runtime-l1-1-0.dll": 15,
+        "api-ms-win-crt-stdio-l1-1-0.dll": 9,
+        "api-ms-win-crt-string-l1-1-0.dll": 11,
+        "api-ms-win-crt-time-l1-1-0.dll": 4,
+        "msvcp140.dll": 142,
+        "vcruntime140.dll": 19
+      }
+    },
+    "runtime": {
+      "added": [],
+      "removed": [
+        [
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "strcat_s"
+        ],
+        [
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "strcpy_s"
+        ],
+        [
+          "vcruntime140.dll",
+          "__vcrt_GetModuleFileNameW"
+        ],
+        [
+          "vcruntime140.dll",
+          "__vcrt_LoadLibraryExW"
+        ]
+      ],
+      "checked": {
+        "v143": {
+          "msvcp140.dll": {
+            "version": "14.44.35211.0",
+            "sha256": "97E71A3C697FB1AB3AF777DB39009E4602525E8C3AFF0837ECC7031CBA188165",
+            "checked": 142,
+            "missing": 0
+          },
+          "vcruntime140.dll": {
+            "version": "14.44.35211.0",
+            "sha256": "A9D7732A3C3DE09F0601A7FA2555093DCB49F08E2FC62A86091461F0F38393ED",
+            "checked": 19,
+            "missing": 0
+          }
+        }
+      }
+    }
+  }
+}

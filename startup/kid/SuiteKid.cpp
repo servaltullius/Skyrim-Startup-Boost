@@ -21,6 +21,14 @@ namespace startup::suite::KidIndex {
         std::atomic<bool> active{};
         bool audit{},installed{};
         std::atomic_uint64_t items{},attempts{},candidates{},misses{},fallbacks{},accepted{};
+        // Only the exhaustive native-predicate audit collects per-rule data.
+        struct Evidence {
+            std::string label;
+            std::uint32_t initial{}, tested{}, finalMask{}, passed{};
+            std::uint64_t acceptedIds{}, testedIds{};
+        };
+        std::unordered_map<const Rule*,std::vector<Evidence>> evidence;
+        std::mutex evidenceMutex;
         struct Group {
             const Rule* first;
             std::size_t size;
@@ -188,9 +196,16 @@ namespace startup::suite::KidIndex {
             std::vector<Keyword*> added;
             Ids matched;
             std::size_t tested{};
+            std::optional<Mask> initial;
+            std::optional<Mask> visited;
+            if (audit) {
+                initial=mask;
+                visited.emplace(rules.size());
+            }
             auto visit=[&](std::size_t i) {
                 const bool selected=mask.contains(i);
                 tested+=selected;
+                if (visited && selected) visited->mark(i);
 #ifdef STARTUP_KID_TRIAL
                 if (previous) baseline+=previous->contains(i);
 #endif
@@ -208,6 +223,25 @@ namespace startup::suite::KidIndex {
             // Its result wins even if the candidate mask would have skipped it.
             if (audit) for(std::size_t i=0;i<rules.size();++i) visit(i);
             else mask.ordered(visit);
+            if (audit) {
+                const std::lock_guard guard(evidenceMutex);
+                auto [it,inserted]=evidence.try_emplace(rules.data(),rules.size());
+                auto& rows=it->second;
+                if (inserted) for (std::size_t i=0;i<rules.size();++i) {
+                    if (auto kw=rules[i].keyword) rows[i].label=kw->formEditorID.c_str();
+                }
+                auto id=std::uint64_t(form->GetFormID())+1;
+                id=(id^(id>>30))*0xbf58476d1ce4e5b9ULL;
+                id=(id^(id>>27))*0x94d049bb133111ebULL;
+                id^=id>>31;
+                mask.ordered([&](std::size_t i) {
+                    auto& row=rows[i];
+                    ++row.finalMask;
+                    row.initial+=initial->contains(i);
+                    if (visited->contains(i)) { ++row.tested; row.testedIds+=id; }
+                });
+                for (auto i:matched) { ++rows[i].passed; rows[i].acceptedIds+=id; }
+            }
             if (!added.empty()) {
                 reinterpret_cast<bool(*)(RE::BGSKeywordForm*,const std::vector<Keyword*>&)>(
                     image+0x9df80)(keywords,added);
@@ -304,6 +338,20 @@ namespace startup::suite::KidIndex {
 #endif
         SKSE::log::info("KID_GROUPS count={} byte_compatible={}",groups.size(),
             std::count_if(groups.begin(),groups.end(),[](const Group& g){return g.simple;}));
+        if (audit) {
+            const std::lock_guard rowsGuard(evidenceMutex);
+            for (const auto& group:groups) {
+                const auto found=evidence.find(group.first);
+                if (found==evidence.end()) continue;
+                for (std::size_t i=0;i<found->second.size();++i) {
+                    const auto& e=found->second[i];
+                    SKSE::log::info("KID_RULE kind={} at={} initial={} tested={} final={} passed={} selectedIds={} acceptedIds={} keyword={}",
+                        static_cast<unsigned>(group.kind),i,e.initial,e.tested,e.finalMask,e.passed,
+                        e.testedIds,e.acceptedIds,e.label);
+                }
+            }
+            evidence.clear();
+        }
         groups.clear();
         SKSE::log::info("KID_DONE items={} candidates={} total={} accepted={} missed={} fallback={} disable={}",
             items.load(),candidates.load(),attempts.load(),accepted.load(),misses.load(),fallbacks.load(),int(status));

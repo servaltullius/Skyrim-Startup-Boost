@@ -25,6 +25,9 @@ namespace startup::suite {
 #endif
 #ifdef STARTUP_PHASE3
         WheelerPixels,
+#ifdef STARTUP_NEXUS_TRIAL
+        DataLoader, AsyncGraphics,
+#endif
 #endif
 #ifdef STARTUP_QUERY_TRIAL
         KidQueries,
@@ -60,6 +63,9 @@ namespace startup::suite {
 #endif
 #ifdef STARTUP_PHASE3
         "WheelerPixels",
+#ifdef STARTUP_NEXUS_TRIAL
+        "DataLoader", "AsyncGraphics",
+#endif
 #endif
 #ifdef STARTUP_KID_TRIAL
         "KidTrial",

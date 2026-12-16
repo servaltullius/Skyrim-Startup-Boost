@@ -57,6 +57,9 @@ namespace {
 #endif
 #ifdef STARTUP_PHASE3
         "WheelerPixels",
+#ifdef STARTUP_NEXUS_TRIAL
+        "DataLoader", "AsyncGraphics",
+#endif
 #endif
 #ifdef STARTUP_KID_TRIAL
         "KidTrial",
@@ -360,7 +363,13 @@ namespace {
 #ifdef STARTUP_PHASE3
         expect(Module::WheelerPixels, {L"SkyrimStartupPixels.dll", L"SkyrimStartupPixelsLocal.dll",
                                        L"SkyrimStartupPixelsPrepared.dll"});
+#ifdef STARTUP_NEXUS_TRIAL
+        expect(Module::DataLoader, {L"FasterSaveAndStartupLoading.dll", L"PluginFileMap.dll", L"EnableParentIndex.dll"});
+        expect(Module::AsyncGraphics, {L"AsyncShaderStartup.dll"});
+        CHECK(std::size(legacyFiles) == 28);
+#else
         CHECK(std::size(legacyFiles) == 24);
+#endif
         std::puts("PASS Wheeler standalone variants and existing legacy DLL aliases");
 #else
         CHECK(std::size(legacyFiles) == 21);

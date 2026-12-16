@@ -56,6 +56,8 @@ param(
     [switch]$OarTrial,
     [switch]$Beta1,
     [switch]$Beta2,
+    [switch]$NexusTrial,
+    [switch]$PipelineTrial,
     [switch]$Phase3,
     [switch]$QueryTrial,
     [switch]$LoaderStudy,
@@ -106,9 +108,14 @@ function Restore-SuiteFixtures($Fixtures) {
     return $failed
 }
 
+if ($PipelineTrial -and !$NexusTrial) { throw 'PipelineTrial requires NexusTrial.' }
+if ($NexusTrial) {
+    if ($Beta2) { throw 'Choose NexusTrial or Beta2.' }
+    $Beta2 = $true
+}
 if ($Beta2) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','Beta2') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','Beta2','NexusTrial','PipelineTrial') {
             throw 'Beta2 excludes other build modes and experiments.'
         }
     }
@@ -141,7 +148,7 @@ if ($CastTrial -and !$OarTrial) { throw 'Use CastTrial with OarTrial and a separ
 if ($TestStartupSuite -and !$ActiveStartupSuite) { throw 'Use TestStartupSuite with ActiveStartupSuite.' }
 if ($ActiveStartupSuite) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Beta2','Phase3','QueryTrial','LoaderStudy','OverlapStudy','RootTrial','AttrTrial','KidTrial','OarFclTrial','ComboTrial','EngineTrial') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Beta2','NexusTrial','PipelineTrial','Phase3','QueryTrial','LoaderStudy','OverlapStudy','RootTrial','AttrTrial','KidTrial','OarFclTrial','ComboTrial','EngineTrial') {
             throw 'Select the integrated startup suite only.'
         }
     }
@@ -480,6 +487,11 @@ try {
     if ($OarFclTrial) { $compile += '/DSTARTUP_OAR_FCL_TRIAL=1' }
     if ($KidTrial) { $compile += '/DSTARTUP_KID_TRIAL=1','/DSTARTUP_QUERY_TRIAL=1' }
     if ($QueryTrial) { $compile += '/DSTARTUP_QUERY_TRIAL=1' }
+    if ($NexusTrial) {
+        $Phase3 = $true
+        $compile += '/DSTARTUP_NEXUS_TRIAL=1'
+        if ($PipelineTrial) { $compile += '/DSTARTUP_PIPELINE_TRIAL=1' }
+    }
     if ($Phase3) { $compile += '/DSTARTUP_PHASE3=1' }
     if ($OarTrial) { $compile += '/DSTARTUP_OAR_TRIAL=1' }
     if ($CastTrial) { $compile += '/DSTARTUP_CAST_TRIAL=1' }
@@ -716,10 +728,25 @@ try {
         if ($CastTrial) { $suiteSources += '.\startup\cast\SuiteCast.cpp' }
         if ($SourceTrial) { $suiteSources += '.\startup\sources\SuiteSources.cpp' }
         if ($FileTrial) { $suiteSources += '.\startup\pluginfiles\SuiteFiles.cpp' }
+        if ($NexusTrial) {
+            $vendor = Join-Path $out 'nexus-sources'
+            python -B -m startup.suite.nexus_sources $vendor
+            if ($LASTEXITCODE) { throw 'Nexus dependency verification failed' }
+            $moduleFlags += "/pathmap:$vendor=thirdparty"
+            $suiteSources += '.\startup\suite\NexusGraphics.cpp'
+            $suiteSources += @(Get-ChildItem -LiteralPath $vendor -Recurse -Filter '*.cpp' -File |
+                Sort-Object FullName | Select-Object -ExpandProperty FullName)
+        }
         foreach ($file in $suiteSources) {
             $unit = [IO.Path]::GetFileNameWithoutExtension($file)
             $obj = "$base.$unit.obj"
             $flags = $moduleFlags + "/Fo$obj"
+            if ($NexusTrial -and ($unit -eq 'NexusGraphics' -or $file.StartsWith("$vendor\"))) {
+                # Both upstream projects use common/logger.h and common/detour.h.
+                $component = if ($file.StartsWith("$vendor\loader\")) { 'loader' } else { 'graphics' }
+                $flags = @($flags | Where-Object { $_ -notin '/DNOMINMAX','/DWIN32_LEAN_AND_MEAN' })
+                $flags += "/I$vendor\$component"
+            }
             if ($unit -eq 'StartupSchedule') { $flags += '/DSTARTUP_PLACEMENT=1' }
             if ($unit -eq 'IniTrial') { $flags += '/DINI_FAST=1','/DSTARTUP_TRAIN_INI=1' }
             cl.exe @flags $file
@@ -784,10 +811,10 @@ try {
         if ($ActiveStartupSuite) { Write-Output "PASS export $item" }
     }
     if ($ActiveStartupSuite) {
-        $iniSource = if ($Beta2) { '.\startup\suite\Beta2.ini' } elseif ($Beta1) { '.\startup\suite\Beta1.ini' } else { '.\startup\suite\ActiveStartupSuite.ini' }
+        $iniSource = if ($NexusTrial) { '.\startup\suite\NexusTrial.ini' } elseif ($Beta2) { '.\startup\suite\Beta2.ini' } elseif ($Beta1) { '.\startup\suite\Beta1.ini' } else { '.\startup\suite\ActiveStartupSuite.ini' }
         Copy-Item -LiteralPath $iniSource -Destination "$base.ini"
         if ($OarTrial -and !$Beta1) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[OarProjects]`r`nEnabled=1`r`nAudit=0" }
-        if ($Phase3) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "DiscoverRoots=1`r`n`r`n[WheelerPixels]`r`nEnabled=1`r`nAudit=0" }
+        if (!$NexusTrial -and $Phase3) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "DiscoverRoots=1`r`n`r`n[WheelerPixels]`r`nEnabled=1`r`nAudit=0" }
         if ($CastTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[DynamicCastCache]`r`nEnabled=1`r`nAudit=0" }
         if ($SourceTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[SourceLists]`r`nEnabled=1`r`nAudit=0" }
         if ($AttrTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[AttrTrial]`r`nEnabled=0`r`nAudit=0" }

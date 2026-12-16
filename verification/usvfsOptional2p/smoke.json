@@ -1,0 +1,174 @@
+{
+  "rows": [
+    {
+      "tool": "PGPatcher.exe",
+      "arch": "x64",
+      "sha256": "3356A7C8D54832C8BEB2DE7201F867933DE345DC41EA6842152EAE7CA61FB2E3",
+      "vfs": {
+        "sha256": "4331EACD30A8B75269458F6843B9E1D282F86457084D42251B8CA19E45FC0DE7",
+        "version": "0.5.7.2-pr99-alpha.9-opt.2p",
+        "batches": [
+          {
+            "roots": 4407,
+            "scan_ms": 597,
+            "insert_ms": 871,
+            "free_ms": 18
+          }
+        ],
+        "attached_nodes": [
+          1,
+          562377
+        ],
+        "process_count": 2,
+        "probe_misses": 0
+      },
+      "exit_code": -1,
+      "msvcp140_local": "14.44.35211.0",
+      "runtime_sha256": "0F885B509A685D2BBFA652FED26B5FB31D88FBDAB0A978C641D1C7B8AA460AA9",
+      "outcome": "launcher cancelled before patching"
+    },
+    {
+      "tool": "SSE-AT.exe",
+      "arch": "x64",
+      "sha256": "2A3EB50B4A27FF9467AB55825EB8E13E48CA8BC828F410424B163E9D6340A62C",
+      "vfs": {
+        "sha256": "2E2DAAE5CF8EB5A7BA8CD830CC8384CD5538F7F8555E6E81C5CC2124C6886E2F",
+        "version": "0.5.7.2-pr99-alpha.9-opt.2p",
+        "batches": [
+          {
+            "roots": 4407,
+            "scan_ms": 635,
+            "insert_ms": 870,
+            "free_ms": 18
+          }
+        ],
+        "attached_nodes": [
+          1,
+          562377
+        ],
+        "process_count": 2,
+        "probe_misses": 0
+      },
+      "exit_code": 1,
+      "msvcp140_local": "14.44.35211.0",
+      "runtime_sha256": "0F885B509A685D2BBFA652FED26B5FB31D88FBDAB0A978C641D1C7B8AA460AA9",
+      "outcome": "InstanceNotFoundError: The mod instance Portable > Default could not be found!"
+    },
+    {
+      "tool": "SSEEdit.exe",
+      "arch": "x86",
+      "sha256": "CCB7CA9E6D826868B186B0B9A0FC012AFFB3FDC9688250583353E6D84E6A2545",
+      "vfs": {
+        "sha256": "97AE19A363740F7DB63FD01A1670660578B43FF5EBEF6B6B072BAF3114E292A0",
+        "version": "0.5.7.2-pr99-alpha.9-opt.2p",
+        "batches": [
+          {
+            "roots": 4407,
+            "scan_ms": 649,
+            "insert_ms": 930,
+            "free_ms": 23
+          }
+        ],
+        "attached_nodes": [
+          1,
+          562377
+        ],
+        "process_count": 2,
+        "probe_misses": 0
+      },
+      "exit_code": 0,
+      "exception_codes": [
+        "8001010D"
+      ],
+      "uia_event": false,
+      "outcome": "closed Module Selection"
+    },
+    {
+      "tool": "SSEEdit64.exe",
+      "arch": "x64",
+      "sha256": "659FADDD8DC061A9D2EDDD20DE925821B87E377284CE179F4538FF78BB2420CD",
+      "vfs": {
+        "sha256": "52BE2624D83EA9F128BEC9DD9B4BA3C562339330459E73EC8B59B26DFBFABE63",
+        "version": "0.5.7.2-pr99-alpha.9-opt.2p",
+        "batches": [
+          {
+            "roots": 4407,
+            "scan_ms": 601,
+            "insert_ms": 917,
+            "free_ms": 21
+          }
+        ],
+        "attached_nodes": [
+          1,
+          562377
+        ],
+        "process_count": 2,
+        "probe_misses": 0
+      },
+      "exit_code": 0,
+      "exception_codes": [
+        "8001010D"
+      ],
+      "uia_event": true,
+      "outcome": "closed Module Selection"
+    },
+    {
+      "tool": "SSE-AT.exe",
+      "arch": "x64",
+      "sha256": "2A3EB50B4A27FF9467AB55825EB8E13E48CA8BC828F410424B163E9D6340A62C",
+      "vfs": {
+        "sha256": "CF78FB0057D254A898A4237651B6243012DFF359119D8717C763CB64C03D6EC6",
+        "version": "0.5.7.2-pr99-alpha.9",
+        "batches": [],
+        "attached_nodes": [
+          1,
+          562377
+        ],
+        "process_count": 2,
+        "probe_misses": 0
+      },
+      "exit_code": 1,
+      "msvcp140_local": "14.44.35211.0",
+      "runtime_sha256": "0F885B509A685D2BBFA652FED26B5FB31D88FBDAB0A978C641D1C7B8AA460AA9",
+      "outcome": "InstanceNotFoundError: The mod instance Portable > Default could not be found!"
+    },
+    {
+      "tool": "PGPatcher.exe",
+      "arch": "x64",
+      "sha256": "3356A7C8D54832C8BEB2DE7201F867933DE345DC41EA6842152EAE7CA61FB2E3",
+      "vfs": {
+        "sha256": "A08D00E3052466C1A8341FB1D7215B99E80994EEC1BBD14E3939B9A40F2BBA5E",
+        "version": "0.5.7.2-pr99-alpha.9",
+        "batches": [],
+        "attached_nodes": [
+          1,
+          562377
+        ],
+        "process_count": 2,
+        "probe_misses": 0
+      },
+      "exit_code": -1,
+      "msvcp140_local": "14.44.35211.0",
+      "runtime_sha256": "0F885B509A685D2BBFA652FED26B5FB31D88FBDAB0A978C641D1C7B8AA460AA9",
+      "outcome": "launcher cancelled before patching"
+    }
+  ],
+  "settings_restored": true,
+  "protected_state": {
+    "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0",
+    "caches": {
+      "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+      "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+    },
+    "saves": 355,
+    "screenshots": 288,
+    "exact_ini": true,
+    "locked": false,
+    "restored_four": true
+  },
+  "protected_files": 15875,
+  "translator_error_logs": [
+    "12DAFE873B664A0D8E5074157C06B8146B69E0E35E45D629DBAB84747032384E",
+    "4AC0E81E9EF1619F63F2B68AF2301D9F1BB5349EB80689C7A081EE1B95400556"
+  ]
+}

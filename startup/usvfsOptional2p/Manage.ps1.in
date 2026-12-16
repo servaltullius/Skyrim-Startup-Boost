@@ -1,0 +1,98 @@
+#requires -Version 7.0
+param([Parameter(Mandatory)][string]$Root,
+      [ValidateSet('Status','Install','Restore')][string]$Action='Status')
+$ErrorActionPreference='Stop'
+Set-StrictMode -Version Latest
+$stock = @{
+@STOCK@
+}
+$trial = @{
+@TRIAL@
+}
+function Assert-RegularItem($Path) {
+    $item=Get-Item -LiteralPath $Path -Force
+    if ($item.LinkType -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw "Linked path refused: $Path"
+    }
+    return $item.FullName
+}
+function Get-VerifiedHash($Path) {
+    (Get-FileHash -LiteralPath (Assert-RegularItem $Path) -Algorithm SHA256).Hash
+}
+function Assert-Set($Folder,$Expected) {
+    $null=Assert-RegularItem $Folder
+    foreach($name in $stock.Keys) {
+        if ((Get-VerifiedHash "$Folder/$name") -ne $Expected[$name]) { throw "Mismatch: $Folder/$name" }
+    }
+}
+function Assert-Closed {
+    if (Get-Process -Name ModOrganizer,SkyrimSE,skse64_loader,usvfs_proxy*,*Edit,CreationKit,LOOT -ErrorAction SilentlyContinue) {
+        throw 'Close MO2, games and tools first.'
+    }
+}
+$Root=Assert-RegularItem $Root
+$backup="$Root/USVFS-backup-alpha9"
+if (!$stock.ContainsKey("ModOrganizer.exe") -and (Get-VerifiedHash "$Root/ModOrganizer.exe") -ne '442B354A8F34754DA0048654C44D27F51628FEBA54CE46C3187CF58D6C43E622') {
+    throw 'Unsupported MO2 build'
+}
+$mutex=[Threading.Mutex]::new($false,'Local\ActiveStartupSuite-USVFS-2P1')
+$locked=$false
+try {
+    $locked=$mutex.WaitOne(0)
+    if (!$locked) { throw 'Another operation is running' }
+    $before=@{}
+    foreach($name in $stock.Keys) {
+        $h=Get-VerifiedHash "$Root/$name"
+        if ($h -notin $stock[$name],$trial[$name]) { throw "Unknown file: $name" }
+        $before[$name]=$h
+    }
+    $count=@($stock.Keys | Where-Object { $before[$_] -eq $trial[$_] }).Count
+    if ($Action -eq 'Status') { "Optimized files: $count/$($stock.Count)"; return }
+    Assert-Closed
+    if ($Action -eq 'Restore' -and !$count) { 'Already stock'; return }
+    if ($Action -eq 'Install') {
+        Assert-Set "$PSScriptRoot/manual" $trial
+        if ($count -and $count -ne $stock.Count) { throw 'Mixed versions. Restore first.' }
+        if (!$count -and !(Test-Path -LiteralPath $backup)) {
+            New-Item -ItemType Directory -Path $backup | Out-Null
+            foreach($name in $stock.Keys) { [IO.File]::Copy("$Root/$name","$backup/$name") }
+        }
+        $source="$PSScriptRoot/manual"
+        $expected=$trial
+    } else {
+        $source=$backup
+        $expected=$stock
+    }
+    Assert-Set $backup $stock
+    $changed=@()
+    try {
+        foreach($name in $stock.Keys) {
+            if ($before[$name] -eq $expected[$name]) { continue }
+            Assert-Closed
+            $dest="$Root/$name"
+            $stage="$Root/$name.$([Guid]::NewGuid()).tmp"
+            [IO.File]::Copy("$source/$name",$stage)
+            try {
+                if ((Get-VerifiedHash $stage) -ne $expected[$name] -or
+                    (Get-VerifiedHash $dest) -ne $before[$name]) { throw 'File changed' }
+                [IO.File]::Replace($stage,$dest,[System.Management.Automation.Language.NullString]::Value)
+                $changed+=$name
+            } finally { if ([IO.File]::Exists($stage)) { [IO.File]::Delete($stage) } }
+        }
+        Assert-Set $Root $expected
+    } catch {
+        if ($Action -eq 'Install') {
+            foreach($name in $changed) {
+                if ((Get-VerifiedHash "$Root/$name") -eq $trial[$name]) {
+                    [IO.File]::Copy("$backup/$name","$Root/$name",$true)
+                }
+            }
+            Assert-Set $Root $stock
+        }
+        throw
+    }
+    "$Action verified ($($stock.Count)/$($stock.Count))"
+} finally {
+    if ($locked) { $mutex.ReleaseMutex() }
+    $mutex.Dispose()
+}

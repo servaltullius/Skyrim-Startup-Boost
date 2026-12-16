@@ -1,0 +1,276 @@
+{
+  "trees": [
+    {
+      "arch": "x64",
+      "version": "stock",
+      "ops": 326778,
+      "mib": 4,
+      "unique": 280818,
+      "reported": 561635,
+      "capacity": 268435456,
+      "growth": 6,
+      "growth_ops_ms": 1414.004,
+      "build_ms": 3044.155,
+      "sha256": "70656f2e767b242910bc45369c9e1ce1b457a636e91a5790203ae884d86b779e"
+    },
+    {
+      "arch": "x64",
+      "version": "candidate",
+      "ops": 326778,
+      "mib": 4,
+      "unique": 280818,
+      "reported": 561635,
+      "capacity": 268435456,
+      "growth": 4,
+      "growth_ops_ms": 637.228,
+      "build_ms": 1932.637,
+      "sha256": "70656f2e767b242910bc45369c9e1ce1b457a636e91a5790203ae884d86b779e"
+    },
+    {
+      "arch": "x86",
+      "version": "stock",
+      "ops": 326778,
+      "mib": 4,
+      "unique": 280818,
+      "reported": 561635,
+      "capacity": 268435456,
+      "growth": 6,
+      "growth_ops_ms": 3329.771,
+      "build_ms": 6738.47,
+      "sha256": "70656f2e767b242910bc45369c9e1ce1b457a636e91a5790203ae884d86b779e"
+    },
+    {
+      "arch": "x86",
+      "version": "candidate",
+      "ops": 326778,
+      "mib": 4,
+      "unique": 280818,
+      "reported": 561635,
+      "capacity": 268435456,
+      "growth": 6,
+      "growth_ops_ms": 1746.3,
+      "build_ms": 4459.824,
+      "sha256": "70656f2e767b242910bc45369c9e1ce1b457a636e91a5790203ae884d86b779e"
+    }
+  ],
+  "controllers": {
+    "x64": {
+      "warmup": [
+        {
+          "arch": "x64",
+          "arm": "installed",
+          "ms": 7060.92,
+          "bytes": 43183657,
+          "sha256": "73d1e7cabab928dfa616f1ba64d48bcc9139b667bf6670afc946222571b445a0"
+        },
+        {
+          "arch": "x64",
+          "arm": "previous",
+          "ms": 6590.02,
+          "bytes": 43183657,
+          "sha256": "73d1e7cabab928dfa616f1ba64d48bcc9139b667bf6670afc946222571b445a0"
+        },
+        {
+          "arch": "x64",
+          "arm": "candidate",
+          "ms": 1439.15,
+          "bytes": 43183657,
+          "sha256": "73d1e7cabab928dfa616f1ba64d48bcc9139b667bf6670afc946222571b445a0",
+          "scan_ms": 524,
+          "insert_ms": 848,
+          "free_ms": 28
+        }
+      ],
+      "warm": [
+        {
+          "arch": "x64",
+          "arm": "installed",
+          "ms": 6827.2,
+          "bytes": 43183657,
+          "sha256": "73d1e7cabab928dfa616f1ba64d48bcc9139b667bf6670afc946222571b445a0"
+        },
+        {
+          "arch": "x64",
+          "arm": "previous",
+          "ms": 6494.72,
+          "bytes": 43183657,
+          "sha256": "73d1e7cabab928dfa616f1ba64d48bcc9139b667bf6670afc946222571b445a0"
+        },
+        {
+          "arch": "x64",
+          "arm": "candidate",
+          "ms": 1460.34,
+          "bytes": 43183657,
+          "sha256": "73d1e7cabab928dfa616f1ba64d48bcc9139b667bf6670afc946222571b445a0",
+          "scan_ms": 521,
+          "insert_ms": 874,
+          "free_ms": 27
+        },
+        {
+          "arch": "x64",
+          "arm": "candidate",
+          "ms": 1554.6,
+          "bytes": 43183657,
+          "sha256": "73d1e7cabab928dfa616f1ba64d48bcc9139b667bf6670afc946222571b445a0",
+          "scan_ms": 611,
+          "insert_ms": 878,
+          "free_ms": 26
+        },
+        {
+          "arch": "x64",
+          "arm": "previous",
+          "ms": 6605.29,
+          "bytes": 43183657,
+          "sha256": "73d1e7cabab928dfa616f1ba64d48bcc9139b667bf6670afc946222571b445a0"
+        },
+        {
+          "arch": "x64",
+          "arm": "installed",
+          "ms": 6816.74,
+          "bytes": 43183657,
+          "sha256": "73d1e7cabab928dfa616f1ba64d48bcc9139b667bf6670afc946222571b445a0"
+        }
+      ],
+      "historical": [
+        {
+          "arch": "x64",
+          "arm": "installed",
+          "ms": 7202.13,
+          "bytes": 43183576,
+          "sha256": "1b896e6a39e6d26078dcf599b9d3545a511f1eef6d39cd31ed0e9681a68ed1fc"
+        },
+        {
+          "arch": "x64",
+          "arm": "previous",
+          "ms": 6398.74,
+          "bytes": 43183576,
+          "sha256": "1b896e6a39e6d26078dcf599b9d3545a511f1eef6d39cd31ed0e9681a68ed1fc"
+        },
+        {
+          "arch": "x64",
+          "arm": "candidate",
+          "ms": 1370.12,
+          "bytes": 43183576,
+          "sha256": "1b896e6a39e6d26078dcf599b9d3545a511f1eef6d39cd31ed0e9681a68ed1fc",
+          "scan_ms": 504,
+          "insert_ms": 804,
+          "free_ms": 25
+        }
+      ],
+      "median_ms": {
+        "installed": 6821.969999999999,
+        "previous": 6550.005,
+        "candidate": 1507.4699999999998
+      }
+    },
+    "x86": {
+      "warmup": [
+        {
+          "arch": "x86",
+          "arm": "installed",
+          "ms": 10766.2,
+          "bytes": 43183657,
+          "sha256": "73d1e7cabab928dfa616f1ba64d48bcc9139b667bf6670afc946222571b445a0"
+        },
+        {
+          "arch": "x86",
+          "arm": "previous",
+          "ms": 10248.3,
+          "bytes": 43183657,
+          "sha256": "73d1e7cabab928dfa616f1ba64d48bcc9139b667bf6670afc946222571b445a0"
+        },
+        {
+          "arch": "x86",
+          "arm": "candidate",
+          "ms": 2321.34,
+          "bytes": 43183657,
+          "sha256": "73d1e7cabab928dfa616f1ba64d48bcc9139b667bf6670afc946222571b445a0",
+          "scan_ms": 578,
+          "insert_ms": 1678,
+          "free_ms": 22
+        }
+      ],
+      "warm": [
+        {
+          "arch": "x86",
+          "arm": "installed",
+          "ms": 10167.2,
+          "bytes": 43183657,
+          "sha256": "73d1e7cabab928dfa616f1ba64d48bcc9139b667bf6670afc946222571b445a0"
+        },
+        {
+          "arch": "x86",
+          "arm": "previous",
+          "ms": 10390.6,
+          "bytes": 43183657,
+          "sha256": "73d1e7cabab928dfa616f1ba64d48bcc9139b667bf6670afc946222571b445a0"
+        },
+        {
+          "arch": "x86",
+          "arm": "candidate",
+          "ms": 2244.82,
+          "bytes": 43183657,
+          "sha256": "73d1e7cabab928dfa616f1ba64d48bcc9139b667bf6670afc946222571b445a0",
+          "scan_ms": 601,
+          "insert_ms": 1580,
+          "free_ms": 21
+        },
+        {
+          "arch": "x86",
+          "arm": "candidate",
+          "ms": 2232.33,
+          "bytes": 43183657,
+          "sha256": "73d1e7cabab928dfa616f1ba64d48bcc9139b667bf6670afc946222571b445a0",
+          "scan_ms": 590,
+          "insert_ms": 1571,
+          "free_ms": 19
+        },
+        {
+          "arch": "x86",
+          "arm": "previous",
+          "ms": 9233.77,
+          "bytes": 43183657,
+          "sha256": "73d1e7cabab928dfa616f1ba64d48bcc9139b667bf6670afc946222571b445a0"
+        },
+        {
+          "arch": "x86",
+          "arm": "installed",
+          "ms": 10528.9,
+          "bytes": 43183657,
+          "sha256": "73d1e7cabab928dfa616f1ba64d48bcc9139b667bf6670afc946222571b445a0"
+        }
+      ],
+      "historical": [
+        {
+          "arch": "x86",
+          "arm": "installed",
+          "ms": 11741.0,
+          "bytes": 43183576,
+          "sha256": "1b896e6a39e6d26078dcf599b9d3545a511f1eef6d39cd31ed0e9681a68ed1fc"
+        },
+        {
+          "arch": "x86",
+          "arm": "previous",
+          "ms": 10349.0,
+          "bytes": 43183576,
+          "sha256": "1b896e6a39e6d26078dcf599b9d3545a511f1eef6d39cd31ed0e9681a68ed1fc"
+        },
+        {
+          "arch": "x86",
+          "arm": "candidate",
+          "ms": 2250.8,
+          "bytes": 43183576,
+          "sha256": "1b896e6a39e6d26078dcf599b9d3545a511f1eef6d39cd31ed0e9681a68ed1fc",
+          "scan_ms": 497,
+          "insert_ms": 1686,
+          "free_ms": 25
+        }
+      ],
+      "median_ms": {
+        "installed": 10348.05,
+        "previous": 9812.185000000001,
+        "candidate": 2238.575
+      }
+    }
+  }
+}

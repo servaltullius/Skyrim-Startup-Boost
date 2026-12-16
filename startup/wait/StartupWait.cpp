@@ -43,7 +43,13 @@ namespace {
         }
         ++calls;
         const auto last=GetLastError();
-        const auto why=MsgWaitForMultipleObjectsEx(0,nullptr,1,QS_ALLINPUT,MWMO_INPUTAVAILABLE);
+        // Only lengthen idle waits. Pending UI input still wakes the owner immediately.
+#ifdef STARTUP_PIPELINE_TRIAL
+        constexpr DWORD timeout = 4;
+#else
+        constexpr DWORD timeout = 1;
+#endif
+        const auto why=MsgWaitForMultipleObjectsEx(0,nullptr,timeout,QS_ALLINPUT,MWMO_INPUTAVAILABLE);
         if (why==WAIT_TIMEOUT) ++timeouts;
         else if (why==WAIT_OBJECT_0) ++notified;
         else {

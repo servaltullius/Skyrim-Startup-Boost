@@ -1,0 +1,2091 @@
+{
+  "abccba": {
+    "data_to_ready": {
+      "A": 27.286994,
+      "B": 26.47741,
+      "B-A": -0.809584,
+      "C": 23.623185,
+      "C-A": -3.663809,
+      "C-B": -2.854225,
+      "pairs": {
+        "B-A": [
+          -1.768249,
+          0.149081
+        ],
+        "C-A": [
+          -5.07796,
+          -2.249659
+        ],
+        "C-B": [
+          -3.309711,
+          -2.39874
+        ]
+      }
+    },
+    "game_to_input": {
+      "A": 21.111006,
+      "B": 19.16209,
+      "B-A": -1.948916,
+      "C": 17.121816,
+      "C-A": -3.98919,
+      "C-B": -2.040274,
+      "pairs": {
+        "B-A": [
+          -4.036751,
+          0.138919
+        ],
+        "C-A": [
+          -5.98504,
+          -1.993341
+        ],
+        "C-B": [
+          -1.948289,
+          -2.13226
+        ]
+      }
+    },
+    "input_to_data": {
+      "A": 29.013,
+      "B": 27.551,
+      "B-A": -1.462,
+      "C": 19.101,
+      "C-A": -9.912,
+      "C-B": -8.45,
+      "pairs": {
+        "B-A": [
+          -3.554,
+          0.63
+        ],
+        "C-A": [
+          -11.935,
+          -7.889
+        ],
+        "C-B": [
+          -8.381,
+          -8.519
+        ]
+      }
+    },
+    "load_s": {
+      "A": 19.472,
+      "B": 19.3805,
+      "B-A": -0.0915,
+      "C": 17.9335,
+      "C-A": -1.5385,
+      "C-B": -1.447,
+      "pairs": {
+        "B-A": [
+          -1.4,
+          1.217
+        ],
+        "C-A": [
+          -1.969,
+          -1.108
+        ],
+        "C-B": [
+          -0.569,
+          -2.325
+        ]
+      }
+    },
+    "menu_s": {
+      "A": 95.07,
+      "B": 85.532,
+      "B-A": -9.538,
+      "C": 71.892,
+      "C-A": -23.178,
+      "C-B": -13.64,
+      "pairs": {
+        "B-A": [
+          -15.258,
+          -3.818
+        ],
+        "C-A": [
+          -29.415,
+          -16.941
+        ],
+        "C-B": [
+          -14.157,
+          -13.123
+        ]
+      }
+    },
+    "mo_to_game": {
+      "A": 17.659,
+      "B": 12.3415,
+      "B-A": -5.3175,
+      "C": 12.046,
+      "C-A": -5.613,
+      "C-B": -0.2955,
+      "pairs": {
+        "B-A": [
+          -5.899,
+          -4.736
+        ],
+        "C-A": [
+          -6.417,
+          -4.809
+        ],
+        "C-B": [
+          -0.518,
+          -0.073
+        ]
+      }
+    }
+  },
+  "combo": {
+    "ActiveStartupSuite.dll": "A9C031FA4F7F9F32D3C90F73F7F833BF525B9EDDD955137BFE6F4ABCC5CFD6E9",
+    "ActiveStartupSuite.ini": "49D232FD9EDC3E04052A284FB686E2EF223ABD382861B31D9B2FF7D64DD96AB2"
+  },
+  "gap20": 51.892,
+  "gap60": 11.892,
+  "kid_identical_across_runs": false,
+  "optional": {
+    "FasterSaveAndStartupLoading.dll": "54DF659ADC51F31AE47CB95C13B890F2ECF89A178AB85092CE3CFA0719DC7D66",
+    "FasterSaveAndStartupLoading.ini": "872870A2C2FAAC9A0184DDF24228BA031B7ECA0C4CDA2D6605FE669227ECB160"
+  },
+  "runs": [
+    {
+      "background_cores": 1.82,
+      "combat_samples": 0,
+      "commit_gib": 61.9754753112793,
+      "data_to_ready": 28.986116,
+      "end": "2026-12-16T10:54:35.2466632+09:00",
+      "game_to_input": 23.180884,
+      "high_heel": 499,
+      "hostile_samples": 0,
+      "input_to_data": 30.805,
+      "journal": [
+        true,
+        true
+      ],
+      "live": {
+        "adding_s": 0.109,
+        "batch": [
+          {
+            "bypassed": 3290588,
+            "different": 0,
+            "projects": 1,
+            "proven": 26350,
+            "skipped": 3122,
+            "submods": 3150,
+            "visits": 3150
+          },
+          {
+            "bypassed": 6734395,
+            "different": 0,
+            "projects": 2,
+            "proven": 53624,
+            "skipped": 6405,
+            "submods": 3324,
+            "visits": 6462
+          }
+        ],
+        "cache_hits": 118,
+        "combined_s": 7.728536,
+        "completion": {
+          "disable": 0,
+          "joined": 1,
+          "polls": 1,
+          "skipped": 1
+        },
+        "distribution_s": 0.878973,
+        "evidence": {
+          "duplicates": {
+            "count": 4,
+            "sha256": "e7a82d1038e60df5e89e14286a3b8ea882a302ee8bc463fbe012002db56c82da"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "projects": {
+            "count": 7,
+            "sha256": "a8c7d02d24bd3e8fd2d12a3aff1e9993438f970214511c9ebb77e9842b30a015"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          }
+        },
+        "extra": {
+          "indexed": 3718,
+          "observed": 184,
+          "path_checks": 131,
+          "path_ref_us": 230882,
+          "path_us": 158,
+          "paths": 367,
+          "probes": 5982,
+          "used": 367,
+          "word_ref_us": 12182,
+          "word_us": 1454,
+          "words": 3719
+        },
+        "fcl_bounds_ms": [
+          319.0994,
+          321.2049
+        ],
+        "fcl_s": 0.320143,
+        "first_s": 3.613,
+        "index": {
+          "accepted": 853169,
+          "candidates": 28404994,
+          "disable": 0,
+          "fallback": 0,
+          "items": 91436,
+          "missed": 0,
+          "total": 271716103
+        },
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "members": 2580536021350220905,
+            "requests": 16403836259939940944,
+            "sequence": 17734411911482554799,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "members": 2141185259902905764,
+            "requests": 15887553846659630558,
+            "sequence": 12278225162876951490,
+            "verified": 23436
+          }
+        ],
+        "kid_bounds_ms": [
+          2263.9317,
+          2266.1023
+        ],
+        "kid_matches": [
+          1
+        ],
+        "kid_rows": 5786,
+        "kid_s": 2.265044,
+        "listeners": 282,
+        "logs": {
+          "ActiveStartupSuite": "B56E047602E7F0810E162ACB2554D938AB216AD9DD3AD8D6F19FF4BCC6875D64",
+          "FasterCellLookup": "C2E36DA8927095116B1AE625B4F1D9D557D364E129165C5192131DF07E3E6C3A",
+          "LoadAccel": "AC16233D30B8EBCB2FD1C1F6E6678BC0558C1465FCBF3E39E782FC18844D85B5",
+          "Modex": "F5C10548D06139181E02507D08A5DD2A89DF851F32FA19DF471CF5DDEF2FE4AC",
+          "OpenAnimationReplacer": "48BDD2FFC9FB901307E2F7CB4B168C72EC886B9D07C678197180B15A0D3342DA",
+          "po3_KeywordItemDistributor": "18FF5A6FBAD2DE6EBC22F0C50E324A51065B0F6C5C939FEF96C2A47CAD7BB294",
+          "skse64": "E4FB44CE7D138615A92B459AB7C4D393D8278DF0B091E529C3ABD602345B4AE0"
+        },
+        "lookup_s": 0.71563,
+        "mode": "fast",
+        "oar_bounds_ms": [
+          5142.1898,
+          5144.4711
+        ],
+        "oar_s": 5.143349,
+        "orders": [
+          {
+            "checked": 51,
+            "different": 0,
+            "lists": 1054,
+            "stationary": 26350,
+            "updates": 29512
+          },
+          {
+            "checked": 104,
+            "different": 0,
+            "lists": 2103,
+            "stationary": 53624,
+            "updates": 59933
+          }
+        ],
+        "projects": [
+          {
+            "lists": 1054,
+            "names": 28513,
+            "order": 15898050676773434348,
+            "paths": 4159987984526675219,
+            "rows": 21496
+          },
+          {
+            "lists": 1049,
+            "names": 29016,
+            "order": 17789844480317291662,
+            "paths": 15038762823155971524,
+            "rows": 22064
+          }
+        ],
+        "query": {
+          "candidates": 14398133,
+          "checks": 878,
+          "deps_us": 9012,
+          "different": 0,
+          "hits": 845527,
+          "lookup_us": 89595,
+          "queries": 48141,
+          "reference_us": 19794,
+          "roots": 25764,
+          "total": 366139223,
+          "verified": 13337,
+          "visits": 1311570
+        },
+        "registration": {
+          "add_ns": 106319600,
+          "adds": 205,
+          "disable": 0,
+          "get_ns": 70900,
+          "gets": 205,
+          "wait_ns": 31600,
+          "waits": 205
+        },
+        "second_s": 0.123,
+        "submod_ms": [
+          9,
+          16,
+          0,
+          0,
+          0,
+          37,
+          0
+        ],
+        "third_s": 0.162,
+        "trampoline": 120,
+        "updates_s": 0.025,
+        "window": {
+          "coverage": {
+            "counts": {
+              "OFST-intact": 89,
+              "cache-hits": 1889,
+              "empty-worlds": 435,
+              "generated": 0,
+              "identity-failed": 0,
+              "no-bounds": 7,
+              "plugin-OFST-replaced": 90,
+              "scan-failed": 0,
+              "verify-mismatch": 9
+            },
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8",
+            "files": 1264,
+            "threads": 15,
+            "warnings": 10,
+            "worlds": 126
+          },
+          "elapsed": 319,
+          "fast": 0,
+          "post": 319
+        }
+      },
+      "load_s": 20.066,
+      "menu_s": 101.233,
+      "mo_to_game": 18.261,
+      "preflight_cores": [
+        1.82
+      ],
+      "ready_cores": 0.98,
+      "restoration": {
+        "caches": {
+          "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+          "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+        },
+        "cell_offsets": {
+          "fcl": {
+            "files": 2428,
+            "sha256": "fc289d33e3dbf27e663fbe2d77a3dd8abfe22e97a2145c36c6737ffbbb90ffeb"
+          },
+          "stock": {
+            "files": 1785,
+            "sha256": "bb76c21431dfbdfb714cfc3c3786fdd50729050a5e12c056eecbc1e468256316"
+          }
+        },
+        "exact_ini": true,
+        "locked": false,
+        "restored_four": true,
+        "saves": 355,
+        "screenshots": 288,
+        "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0"
+      },
+      "settle_s": 35,
+      "start": "2026-12-16T10:51:08.6479739+09:00",
+      "tag": "A1",
+      "vfs": {
+        "attached_nodes": [
+          1,
+          562381,
+          562381,
+          562381,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383
+        ],
+        "batches": [],
+        "probe_misses": 2,
+        "process_count": 15,
+        "sha256": "C92E7D87CE0E4AD5A2C425E29447101EDEB84310809A80454C6103CB90867647",
+        "version": "0.5.7.2-pr99-alpha.9"
+      },
+      "world": {
+        "difficulty": {
+          "count": 1,
+          "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+        },
+        "inventory": {
+          "count": 248,
+          "sha256": "a262496fde6b59c012ba3c64809febb501b1fa45d7300e3b4b91df37c9999271"
+        },
+        "mcm": {
+          "count": 109,
+          "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+        },
+        "player": {
+          "count": 1,
+          "sha256": "e642889d7e3bb6fe76e4e9a86f87d612da011ac2e5081f8dd6464a2e249873a0"
+        },
+        "quests": {
+          "count": 127,
+          "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+        },
+        "skyui": {
+          "count": 12,
+          "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+        }
+      }
+    },
+    {
+      "background_cores": 1.65,
+      "combat_samples": 0,
+      "commit_gib": 62.13357925415039,
+      "data_to_ready": 27.217867,
+      "end": "2026-12-16T10:58:25.8865532+09:00",
+      "game_to_input": 19.144133,
+      "high_heel": 499,
+      "hostile_samples": 0,
+      "input_to_data": 27.251,
+      "journal": [
+        true,
+        true
+      ],
+      "live": {
+        "adding_s": 0.113,
+        "batch": [
+          {
+            "bypassed": 3290588,
+            "different": 0,
+            "projects": 1,
+            "proven": 26350,
+            "skipped": 3122,
+            "submods": 3150,
+            "visits": 3150
+          },
+          {
+            "bypassed": 6734395,
+            "different": 0,
+            "projects": 2,
+            "proven": 53624,
+            "skipped": 6405,
+            "submods": 3324,
+            "visits": 6462
+          }
+        ],
+        "cache_hits": 118,
+        "combined_s": 7.236024,
+        "completion": {
+          "disable": 0,
+          "joined": 1,
+          "polls": 1,
+          "skipped": 1
+        },
+        "distribution_s": 1.031009,
+        "evidence": {
+          "duplicates": {
+            "count": 4,
+            "sha256": "e7a82d1038e60df5e89e14286a3b8ea882a302ee8bc463fbe012002db56c82da"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "projects": {
+            "count": 7,
+            "sha256": "a8c7d02d24bd3e8fd2d12a3aff1e9993438f970214511c9ebb77e9842b30a015"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          }
+        },
+        "extra": {
+          "indexed": 3718,
+          "observed": 184,
+          "path_checks": 131,
+          "path_ref_us": 214164,
+          "path_us": 123,
+          "paths": 367,
+          "probes": 5982,
+          "used": 367,
+          "word_ref_us": 10549,
+          "word_us": 1222,
+          "words": 3719
+        },
+        "fcl_bounds_ms": [
+          499.965,
+          505.4487
+        ],
+        "fcl_s": 0.50439,
+        "first_s": 2.992,
+        "index": {
+          "accepted": 853169,
+          "candidates": 28404994,
+          "disable": 0,
+          "fallback": 0,
+          "items": 91436,
+          "missed": 0,
+          "total": 271716103
+        },
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "members": 2580536021350220905,
+            "requests": 16403836259939940944,
+            "sequence": 17838430224407342265,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "members": 2141185259902905764,
+            "requests": 15887553846659630558,
+            "sequence": 11250875999718048460,
+            "verified": 23436
+          }
+        ],
+        "kid_bounds_ms": [
+          2329.0536,
+          2331.208
+        ],
+        "kid_matches": [
+          1
+        ],
+        "kid_rows": 5786,
+        "kid_s": 2.330126,
+        "listeners": 282,
+        "logs": {
+          "ActiveStartupSuite": "D3ED04C04945D47345AD9D10DF3BA9BF76767326961A092B98B58F73446C645F",
+          "FasterCellLookup": "C4C675C91269AA1C411850FC14482E3165EDAB9DCF74E28B832E4BED080A49FA",
+          "LoadAccel": "B469E4DD6AD2F9B30E8885DDDF10D067A958E68F821E032355368BD558D1CBA4",
+          "Modex": "BFDB8CD596C05056B0B6F17C53B977AC911E5C3D7E0EAE430EDF7F5984B7F958",
+          "OpenAnimationReplacer": "6E94E2547DAD033A226391E2CDC54F35C7CFAB489C86071A1DB1872C9C62E92E",
+          "po3_KeywordItemDistributor": "E1C405F14CEE0224A4940D0F062BB7C0EE2206677FD6D23CD1BB7EEA02EF42E4",
+          "skse64": "118C95CD1780038F64A4F5737DC8DB6E6080E6C5B85DDC38BECB9A6CB6977F48"
+        },
+        "lookup_s": 0.649104,
+        "mode": "fast",
+        "oar_bounds_ms": [
+          4400.3481,
+          4402.5657
+        ],
+        "oar_s": 4.401508,
+        "orders": [
+          {
+            "checked": 51,
+            "different": 0,
+            "lists": 1054,
+            "stationary": 26350,
+            "updates": 29512
+          },
+          {
+            "checked": 104,
+            "different": 0,
+            "lists": 2103,
+            "stationary": 53624,
+            "updates": 59933
+          }
+        ],
+        "projects": [
+          {
+            "lists": 1054,
+            "names": 28513,
+            "order": 8226754674526400964,
+            "paths": 15229637707909348129,
+            "rows": 21496
+          },
+          {
+            "lists": 1049,
+            "names": 29016,
+            "order": 14387653335111306498,
+            "paths": 17263149364741940480,
+            "rows": 22064
+          }
+        ],
+        "query": {
+          "candidates": 14398133,
+          "checks": 878,
+          "deps_us": 7970,
+          "different": 0,
+          "hits": 930643,
+          "lookup_us": 84660,
+          "queries": 48141,
+          "reference_us": 19695,
+          "roots": 25764,
+          "total": 366139223,
+          "verified": 14667,
+          "visits": 1416626
+        },
+        "registration": {
+          "add_ns": 110371600,
+          "adds": 205,
+          "disable": 0,
+          "get_ns": 75300,
+          "gets": 205,
+          "wait_ns": 35700,
+          "waits": 205
+        },
+        "second_s": 0.13,
+        "submod_ms": [
+          10,
+          14,
+          0,
+          0,
+          0,
+          37,
+          0
+        ],
+        "third_s": 0.166,
+        "trampoline": 120,
+        "updates_s": 0.024,
+        "window": {
+          "coverage": {
+            "counts": {
+              "OFST-intact": 89,
+              "cache-hits": 1889,
+              "empty-worlds": 435,
+              "generated": 0,
+              "identity-failed": 0,
+              "no-bounds": 7,
+              "plugin-OFST-replaced": 90,
+              "scan-failed": 0,
+              "verify-mismatch": 9
+            },
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8",
+            "files": 1264,
+            "threads": 15,
+            "warnings": 10,
+            "worlds": 126
+          },
+          "elapsed": 502,
+          "fast": 0,
+          "post": 502
+        }
+      },
+      "load_s": 18.666,
+      "menu_s": 85.975,
+      "mo_to_game": 12.362,
+      "preflight_cores": [
+        1.65
+      ],
+      "ready_cores": 1.6,
+      "restoration": {
+        "caches": {
+          "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+          "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+        },
+        "cell_offsets": {
+          "fcl": {
+            "files": 2428,
+            "sha256": "fc289d33e3dbf27e663fbe2d77a3dd8abfe22e97a2145c36c6737ffbbb90ffeb"
+          },
+          "stock": {
+            "files": 1785,
+            "sha256": "bb76c21431dfbdfb714cfc3c3786fdd50729050a5e12c056eecbc1e468256316"
+          }
+        },
+        "exact_ini": true,
+        "locked": false,
+        "restored_four": true,
+        "saves": 355,
+        "screenshots": 288,
+        "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0"
+      },
+      "settle_s": 35,
+      "start": "2026-12-16T10:55:16.5892903+09:00",
+      "tag": "B1",
+      "vfs": {
+        "attached_nodes": [
+          1,
+          562381,
+          562381,
+          562381,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383
+        ],
+        "batches": [
+          {
+            "free_ms": 19,
+            "insert_ms": 813,
+            "roots": 4407,
+            "scan_ms": 546
+          }
+        ],
+        "probe_misses": 2,
+        "process_count": 15,
+        "sha256": "D245E49FCC2BA94A3F42E252B7A04970DA2B8B8534C0A3A7AF9766539C2DDC64",
+        "version": "0.5.7.2-pr99-alpha.9-opt.2p"
+      },
+      "world": {
+        "difficulty": {
+          "count": 1,
+          "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+        },
+        "inventory": {
+          "count": 248,
+          "sha256": "a262496fde6b59c012ba3c64809febb501b1fa45d7300e3b4b91df37c9999271"
+        },
+        "mcm": {
+          "count": 109,
+          "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+        },
+        "player": {
+          "count": 1,
+          "sha256": "e642889d7e3bb6fe76e4e9a86f87d612da011ac2e5081f8dd6464a2e249873a0"
+        },
+        "quests": {
+          "count": 127,
+          "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+        },
+        "skyui": {
+          "count": 12,
+          "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+        }
+      }
+    },
+    {
+      "background_cores": 1.62,
+      "combat_samples": 0,
+      "commit_gib": 63.01972961425781,
+      "data_to_ready": 23.908156,
+      "end": "2026-12-16T11:02:03.2063146+09:00",
+      "game_to_input": 17.195844,
+      "high_heel": 503,
+      "hostile_samples": 0,
+      "input_to_data": 18.87,
+      "journal": [
+        true,
+        true
+      ],
+      "live": {
+        "adding_s": 0.105,
+        "batch": [
+          {
+            "bypassed": 3290588,
+            "different": 0,
+            "projects": 1,
+            "proven": 26350,
+            "skipped": 3122,
+            "submods": 3150,
+            "visits": 3150
+          },
+          {
+            "bypassed": 6734395,
+            "different": 0,
+            "projects": 2,
+            "proven": 53624,
+            "skipped": 6405,
+            "submods": 3324,
+            "visits": 6462
+          }
+        ],
+        "cache_hits": 118,
+        "combined_s": 5.945298,
+        "completion": {
+          "disable": 0,
+          "joined": 1,
+          "polls": 1,
+          "skipped": 1
+        },
+        "distribution_s": 0.841688,
+        "evidence": {
+          "duplicates": {
+            "count": 4,
+            "sha256": "e7a82d1038e60df5e89e14286a3b8ea882a302ee8bc463fbe012002db56c82da"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "projects": {
+            "count": 7,
+            "sha256": "a8c7d02d24bd3e8fd2d12a3aff1e9993438f970214511c9ebb77e9842b30a015"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          }
+        },
+        "extra": {
+          "indexed": 3718,
+          "observed": 184,
+          "path_checks": 131,
+          "path_ref_us": 208846,
+          "path_us": 111,
+          "paths": 367,
+          "probes": 5982,
+          "used": 367,
+          "word_ref_us": 10270,
+          "word_us": 1118,
+          "words": 3719
+        },
+        "fcl_bounds_ms": [
+          328.4896,
+          330.701
+        ],
+        "fcl_s": 0.329552,
+        "first_s": 2.752,
+        "fssal": {
+          "checks": 20152,
+          "dynamic_cast_hit_rate": 99.83,
+          "mapped": 4290,
+          "mismatches": 0,
+          "prefetch_mib": 1108.16,
+          "string_lookups": 4618564,
+          "summaries": {
+            "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+            "BSStringPoolFast": "on, CI 4550443 (hits 3171344, misses 1379099, fb 0), CS 68121 (hits 38179, misses 29942, fb 0), seeded 65536 buckets (2754 entries), releases 129231, missWalks 1, indexed 1310823/1420833 (128.0 MiB), checks 1652, MISMATCHES 0",
+            "DynamicCastCache": "on, hits ~12378112, misses 21490 (hitRate 99.83%), extVtBypass 4, checks 12218, MISMATCHES 0",
+            "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 1.365 s (budget 2048 MiB)",
+            "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+            "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240123, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+            "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+            "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+            "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0"
+          }
+        },
+        "index": {
+          "accepted": 853173,
+          "candidates": 28404998,
+          "disable": 0,
+          "fallback": 0,
+          "items": 91436,
+          "missed": 0,
+          "total": 271716103
+        },
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "members": 2580536021350220905,
+            "requests": 16403836259939940944,
+            "sequence": 4748632281704758929,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "members": 2141185259902905764,
+            "requests": 15887553846659630558,
+            "sequence": 8714543438512269068,
+            "verified": 23436
+          }
+        ],
+        "kid_bounds_ms": [
+          1928.4233,
+          1930.5725
+        ],
+        "kid_matches": [
+          2
+        ],
+        "kid_rows": 5786,
+        "kid_s": 1.929479,
+        "listeners": 283,
+        "logs": {
+          "ActiveStartupSuite": "25AA18F78AD761D76358248B5D71DB077E4FFECD67DB55E1F8643D1585924AA3",
+          "FasterCellLookup": "C86E3E6B2F56C40550C2FC825F4177A41F7092AABCF3A81025454E38AFD04DB5",
+          "FasterSaveAndStartupLoading": "FE01E9736FE34A016DC370CF22869C72A08949B986561A7452D60500FDE5E20A",
+          "LoadAccel": "BBC68FF779D257E36B6779794F2980685848BB35A6EC23EF5870BE9877350FBC",
+          "Modex": "C777AB7A288E0E115ADA7E62981860C7AB4AFE8B59E2E63F2AA0174A3C1A66D1",
+          "OpenAnimationReplacer": "7DB10CE78E2761B3BAAEC938FCEC0D37E9B30ACCC0E1EE10ABCB5E81CCB6C1AE",
+          "po3_KeywordItemDistributor": "19F769E2F9467C2ADD2CE41ACBB6A47D082904A8959BA4AA33FC533B4C7258D8",
+          "skse64": "4AA98021004512447A4D6FC2B83DB6CA60B4F5DE6DFDC63ACCD208E0BFB51FA9"
+        },
+        "lookup_s": 0.542848,
+        "mode": "fast",
+        "oar_bounds_ms": [
+          3685.2034,
+          3687.3276
+        ],
+        "oar_s": 3.686267,
+        "orders": [
+          {
+            "checked": 51,
+            "different": 0,
+            "lists": 1054,
+            "stationary": 26350,
+            "updates": 29512
+          },
+          {
+            "checked": 104,
+            "different": 0,
+            "lists": 2103,
+            "stationary": 53624,
+            "updates": 59933
+          }
+        ],
+        "projects": [
+          {
+            "lists": 1054,
+            "names": 28513,
+            "order": 7685624803003989700,
+            "paths": 6850624527174298570,
+            "rows": 21496
+          },
+          {
+            "lists": 1049,
+            "names": 29016,
+            "order": 15502067730169408272,
+            "paths": 9859800820518954444,
+            "rows": 22064
+          }
+        ],
+        "query": {
+          "candidates": 14398133,
+          "checks": 878,
+          "deps_us": 7106,
+          "different": 0,
+          "hits": 801714,
+          "lookup_us": 60702,
+          "queries": 48141,
+          "reference_us": 16458,
+          "roots": 25764,
+          "total": 366139223,
+          "verified": 12652,
+          "visits": 1260460
+        },
+        "registration": {
+          "add_ns": 103374000,
+          "adds": 205,
+          "disable": 0,
+          "get_ns": 65300,
+          "gets": 205,
+          "wait_ns": 30100,
+          "waits": 205
+        },
+        "second_s": 0.116,
+        "submod_ms": [
+          8,
+          14,
+          0,
+          0,
+          0,
+          32,
+          0
+        ],
+        "third_s": 0.157,
+        "trampoline": 120,
+        "updates_s": 0.022,
+        "window": {
+          "coverage": {
+            "counts": {
+              "OFST-intact": 89,
+              "cache-hits": 1889,
+              "empty-worlds": 435,
+              "generated": 0,
+              "identity-failed": 0,
+              "no-bounds": 7,
+              "plugin-OFST-replaced": 90,
+              "scan-failed": 0,
+              "verify-mismatch": 9
+            },
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8",
+            "files": 1264,
+            "threads": 15,
+            "warnings": 10,
+            "worlds": 126
+          },
+          "elapsed": 329,
+          "fast": 0,
+          "post": 329
+        }
+      },
+      "load_s": 18.097,
+      "menu_s": 71.818,
+      "mo_to_game": 11.844,
+      "preflight_cores": [
+        1.62
+      ],
+      "ready_cores": 1.1,
+      "restoration": {
+        "caches": {
+          "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+          "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+        },
+        "cell_offsets": {
+          "fcl": {
+            "files": 2428,
+            "sha256": "fc289d33e3dbf27e663fbe2d77a3dd8abfe22e97a2145c36c6737ffbbb90ffeb"
+          },
+          "stock": {
+            "files": 1785,
+            "sha256": "bb76c21431dfbdfb714cfc3c3786fdd50729050a5e12c056eecbc1e468256316"
+          }
+        },
+        "exact_ini": true,
+        "locked": false,
+        "restored_four": true,
+        "saves": 355,
+        "screenshots": 288,
+        "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0"
+      },
+      "settle_s": 35,
+      "start": "2026-12-16T10:59:06.6088137+09:00",
+      "tag": "C1",
+      "vfs": {
+        "attached_nodes": [
+          1,
+          562385,
+          562385,
+          562385,
+          562387,
+          562387,
+          562387,
+          562387,
+          562387,
+          562387,
+          562387,
+          562387,
+          562387,
+          562387,
+          562387
+        ],
+        "batches": [
+          {
+            "free_ms": 15,
+            "insert_ms": 760,
+            "roots": 4407,
+            "scan_ms": 515
+          }
+        ],
+        "probe_misses": 2,
+        "process_count": 15,
+        "sha256": "927BE33E7CF5738101390DD17C8654C5C4A37674FC90809C2A22F6B9C3AA2151",
+        "version": "0.5.7.2-pr99-alpha.9-opt.2p"
+      },
+      "world": {
+        "difficulty": {
+          "count": 1,
+          "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+        },
+        "inventory": {
+          "count": 248,
+          "sha256": "a262496fde6b59c012ba3c64809febb501b1fa45d7300e3b4b91df37c9999271"
+        },
+        "mcm": {
+          "count": 109,
+          "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+        },
+        "player": {
+          "count": 1,
+          "sha256": "e642889d7e3bb6fe76e4e9a86f87d612da011ac2e5081f8dd6464a2e249873a0"
+        },
+        "quests": {
+          "count": 127,
+          "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+        },
+        "skyui": {
+          "count": 12,
+          "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+        }
+      }
+    },
+    {
+      "background_cores": 0.46,
+      "combat_samples": 0,
+      "commit_gib": 63.252685546875,
+      "data_to_ready": 23.338213,
+      "end": "2026-12-16T11:05:34.9750693+09:00",
+      "game_to_input": 17.047787,
+      "high_heel": 503,
+      "hostile_samples": 0,
+      "input_to_data": 19.332,
+      "journal": [
+        true,
+        true
+      ],
+      "live": {
+        "adding_s": 0.106,
+        "batch": [
+          {
+            "bypassed": 3290588,
+            "different": 0,
+            "projects": 1,
+            "proven": 26350,
+            "skipped": 3122,
+            "submods": 3150,
+            "visits": 3150
+          },
+          {
+            "bypassed": 6734395,
+            "different": 0,
+            "projects": 2,
+            "proven": 53624,
+            "skipped": 6405,
+            "submods": 3324,
+            "visits": 6462
+          }
+        ],
+        "cache_hits": 118,
+        "combined_s": 6.107019,
+        "completion": {
+          "disable": 0,
+          "joined": 1,
+          "polls": 1,
+          "skipped": 1
+        },
+        "distribution_s": 0.879803,
+        "evidence": {
+          "duplicates": {
+            "count": 4,
+            "sha256": "e7a82d1038e60df5e89e14286a3b8ea882a302ee8bc463fbe012002db56c82da"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "projects": {
+            "count": 7,
+            "sha256": "a8c7d02d24bd3e8fd2d12a3aff1e9993438f970214511c9ebb77e9842b30a015"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          }
+        },
+        "extra": {
+          "indexed": 3718,
+          "observed": 184,
+          "path_checks": 131,
+          "path_ref_us": 219337,
+          "path_us": 108,
+          "paths": 367,
+          "probes": 5982,
+          "used": 367,
+          "word_ref_us": 12290,
+          "word_us": 1437,
+          "words": 3719
+        },
+        "fcl_bounds_ms": [
+          321.6691,
+          323.7737
+        ],
+        "fcl_s": 0.322711,
+        "first_s": 2.746,
+        "fssal": {
+          "checks": 20148,
+          "dynamic_cast_hit_rate": 99.83,
+          "mapped": 4290,
+          "mismatches": 0,
+          "prefetch_mib": 1108.16,
+          "string_lookups": 4618999,
+          "summaries": {
+            "AudioFileFoundFast": "on, calls 220622 (nonAudio 186325, audio 34297, fastAlias 34297, rewriteFb 0, fullFb 0), checks 279, MISMATCHES 0",
+            "BSStringPoolFast": "on, CI 4550878 (hits 3171776, misses 1379102, fb 0), CS 68121 (hits 38180, misses 29941, fb 0), seeded 65536 buckets (2754 entries), releases 129383, missWalks 1, indexed 1310673/1420683 (128.0 MiB), checks 1649, MISMATCHES 0",
+            "DynamicCastCache": "on, hits ~12378112, misses 21490 (hitRate 99.83%), extVtBypass 4, checks 12217, MISMATCHES 0",
+            "EsmBgPrefetch": "files 2708, 1108.16 MiB warmed in 1.466 s (budget 2048 MiB)",
+            "IniSettingGetFast": "on, calls 4199 (hits 4199, collections 2), checks 80, MISMATCHES 0",
+            "LargeRefErase": "on, calls 4258 (fast 4258), cellsTouched 33219, slotsCleared 52780, builds 37, appends 240299, rnamInv 0, clearInv 0, checks 80, MISMATCHES 0",
+            "ModListIndex": "CheckMasters(on: calls 4027, pairs 18837, hits 17352, misses 1485, unique 1485, checks 79, MISMATCHES 0); LookupMod(on: AddFiles 2, bypass 0, calls 143983, hits 139693, misses 4290, checks 626, MISMATCHES 0); ResolveMasters(on: calls 22385, fast 22385, fb 0, masters 104301, checks 145, MISMATCHES 0); rebuilds 13, incAppends 0",
+            "PluginFileMap": "on, files mapped 4290 (0.91 GiB), opens 4296 (mapped 4290, non-binary 0, 0-byte 0, failed 0), reads 177159 (0.76 GiB), seeks 62117, checks 4773, MISMATCHES 0, pageErrors 0, iatTamper 0, handedBack 0, openNow 4285",
+            "SourceListFastMiss": "on, calls 40142 (alreadyPresent 0, hits 2778, fastMisses 37364, fb 0, extSync 2732), tableCount 40096, checks 220, MISMATCHES 0"
+          }
+        },
+        "index": {
+          "accepted": 853173,
+          "candidates": 28404998,
+          "disable": 0,
+          "fallback": 0,
+          "items": 91436,
+          "missed": 0,
+          "total": 271716103
+        },
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "members": 2580536021350220905,
+            "requests": 16403836259939940944,
+            "sequence": 12373058923418612685,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "members": 2141185259902905764,
+            "requests": 15887553846659630558,
+            "sequence": 9404675048238123604,
+            "verified": 23436
+          }
+        ],
+        "kid_bounds_ms": [
+          2025.5017,
+          2027.7016
+        ],
+        "kid_matches": [
+          2
+        ],
+        "kid_rows": 5786,
+        "kid_s": 2.026583,
+        "listeners": 283,
+        "logs": {
+          "ActiveStartupSuite": "DE6C3D35118E30053D46546B7206CE37134E2984E4A57C12338EACF6D7A3D0BB",
+          "FasterCellLookup": "ED0A90C7EF94F9E2B5BDBBF9200876F2CA12A7CCCCEE7ED1092E1021EE55D25F",
+          "FasterSaveAndStartupLoading": "FF8D827F1D69CC7BA3178C3184F834C2D169D2F8E1955CB5BBE4E3C7669424AE",
+          "LoadAccel": "C4AB0ABB0610A56CF50967E813EC4338F82D6E3552BB882E0B08169655BCB6EA",
+          "Modex": "34ECBC9CDC63FDACDA639749531455C26C9582D0327AB2C25137B195529C657C",
+          "OpenAnimationReplacer": "031A2F9242243E3CBED5AF6FDB8AF993D9AF313A643F83A1AD72AA66230CBB4B",
+          "po3_KeywordItemDistributor": "760BDA53E3690F2D128BF2160F90E5FA18CA6C0283A12830040628DC9C196DE8",
+          "skse64": "DF51D1FB2A6C1CEC5109B09023F9DC44B75064A53D43D8459E48018D9B28E44E"
+        },
+        "lookup_s": 0.609106,
+        "mode": "fast",
+        "oar_bounds_ms": [
+          3756.4764,
+          3758.8453
+        ],
+        "oar_s": 3.757725,
+        "orders": [
+          {
+            "checked": 51,
+            "different": 0,
+            "lists": 1054,
+            "stationary": 26350,
+            "updates": 29512
+          },
+          {
+            "checked": 104,
+            "different": 0,
+            "lists": 2103,
+            "stationary": 53624,
+            "updates": 59933
+          }
+        ],
+        "projects": [
+          {
+            "lists": 1054,
+            "names": 28513,
+            "order": 12766550309203754004,
+            "paths": 15845284867473463485,
+            "rows": 21496
+          },
+          {
+            "lists": 1049,
+            "names": 29016,
+            "order": 12498793787530448368,
+            "paths": 17787832394003812734,
+            "rows": 22064
+          }
+        ],
+        "query": {
+          "candidates": 14398133,
+          "checks": 878,
+          "deps_us": 9792,
+          "different": 0,
+          "hits": 922992,
+          "lookup_us": 70049,
+          "queries": 48141,
+          "reference_us": 20211,
+          "roots": 25764,
+          "total": 366139223,
+          "verified": 14547,
+          "visits": 1404097
+        },
+        "registration": {
+          "add_ns": 104246100,
+          "adds": 205,
+          "disable": 0,
+          "get_ns": 65700,
+          "gets": 205,
+          "wait_ns": 29200,
+          "waits": 205
+        },
+        "second_s": 0.133,
+        "submod_ms": [
+          9,
+          13,
+          0,
+          0,
+          0,
+          38,
+          0
+        ],
+        "third_s": 0.151,
+        "trampoline": 120,
+        "updates_s": 0.022,
+        "window": {
+          "coverage": {
+            "counts": {
+              "OFST-intact": 89,
+              "cache-hits": 1889,
+              "empty-worlds": 435,
+              "generated": 0,
+              "identity-failed": 0,
+              "no-bounds": 7,
+              "plugin-OFST-replaced": 90,
+              "scan-failed": 0,
+              "verify-mismatch": 9
+            },
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8",
+            "files": 1264,
+            "threads": 15,
+            "warnings": 10,
+            "worlds": 126
+          },
+          "elapsed": 322,
+          "fast": 0,
+          "post": 322
+        }
+      },
+      "load_s": 17.77,
+      "menu_s": 71.966,
+      "mo_to_game": 12.248,
+      "preflight_cores": [
+        0.46
+      ],
+      "ready_cores": 0.45,
+      "restoration": {
+        "caches": {
+          "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+          "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+        },
+        "cell_offsets": {
+          "fcl": {
+            "files": 2428,
+            "sha256": "fc289d33e3dbf27e663fbe2d77a3dd8abfe22e97a2145c36c6737ffbbb90ffeb"
+          },
+          "stock": {
+            "files": 1785,
+            "sha256": "bb76c21431dfbdfb714cfc3c3786fdd50729050a5e12c056eecbc1e468256316"
+          }
+        },
+        "exact_ini": true,
+        "locked": false,
+        "restored_four": true,
+        "saves": 355,
+        "screenshots": 288,
+        "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0"
+      },
+      "settle_s": 35,
+      "start": "2026-12-16T11:02:42.9596788+09:00",
+      "tag": "C2",
+      "vfs": {
+        "attached_nodes": [
+          1,
+          562385,
+          562385,
+          562385,
+          562387,
+          562387,
+          562387,
+          562387,
+          562387,
+          562387,
+          562387,
+          562387,
+          562387,
+          562387,
+          562387
+        ],
+        "batches": [
+          {
+            "free_ms": 21,
+            "insert_ms": 823,
+            "roots": 4407,
+            "scan_ms": 483
+          }
+        ],
+        "probe_misses": 2,
+        "process_count": 15,
+        "sha256": "4259AEB00D4C6A788D7BC8554338B8CE1DA4201D1123A989DE4FED7FA44A597B",
+        "version": "0.5.7.2-pr99-alpha.9-opt.2p"
+      },
+      "world": {
+        "difficulty": {
+          "count": 1,
+          "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+        },
+        "inventory": {
+          "count": 248,
+          "sha256": "a262496fde6b59c012ba3c64809febb501b1fa45d7300e3b4b91df37c9999271"
+        },
+        "mcm": {
+          "count": 109,
+          "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+        },
+        "player": {
+          "count": 1,
+          "sha256": "e642889d7e3bb6fe76e4e9a86f87d612da011ac2e5081f8dd6464a2e249873a0"
+        },
+        "quests": {
+          "count": 127,
+          "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+        },
+        "skyui": {
+          "count": 12,
+          "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+        }
+      }
+    },
+    {
+      "background_cores": 1.47,
+      "combat_samples": 0,
+      "commit_gib": 62.726741790771484,
+      "data_to_ready": 25.736953,
+      "end": "2026-12-16T11:09:24.1213952+09:00",
+      "game_to_input": 19.180047,
+      "high_heel": 503,
+      "hostile_samples": 0,
+      "input_to_data": 27.851,
+      "journal": [
+        true,
+        true
+      ],
+      "live": {
+        "adding_s": 0.109,
+        "batch": [
+          {
+            "bypassed": 3290588,
+            "different": 0,
+            "projects": 1,
+            "proven": 26350,
+            "skipped": 3122,
+            "submods": 3150,
+            "visits": 3150
+          },
+          {
+            "bypassed": 6734395,
+            "different": 0,
+            "projects": 2,
+            "proven": 53624,
+            "skipped": 6405,
+            "submods": 3324,
+            "visits": 6462
+          }
+        ],
+        "cache_hits": 118,
+        "combined_s": 6.883679,
+        "completion": {
+          "disable": 0,
+          "joined": 1,
+          "polls": 1,
+          "skipped": 1
+        },
+        "distribution_s": 0.981213,
+        "evidence": {
+          "duplicates": {
+            "count": 4,
+            "sha256": "e7a82d1038e60df5e89e14286a3b8ea882a302ee8bc463fbe012002db56c82da"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "projects": {
+            "count": 7,
+            "sha256": "a8c7d02d24bd3e8fd2d12a3aff1e9993438f970214511c9ebb77e9842b30a015"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          }
+        },
+        "extra": {
+          "indexed": 3718,
+          "observed": 184,
+          "path_checks": 131,
+          "path_ref_us": 210546,
+          "path_us": 128,
+          "paths": 367,
+          "probes": 5982,
+          "used": 367,
+          "word_ref_us": 10380,
+          "word_us": 1179,
+          "words": 3719
+        },
+        "fcl_bounds_ms": [
+          337.0432,
+          339.2892
+        ],
+        "fcl_s": 0.338226,
+        "first_s": 2.955,
+        "index": {
+          "accepted": 853173,
+          "candidates": 28404996,
+          "disable": 0,
+          "fallback": 0,
+          "items": 91436,
+          "missed": 0,
+          "total": 271716103
+        },
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "members": 2580536021350220905,
+            "requests": 16403836259939940944,
+            "sequence": 11676827952699185235,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "members": 2141185259902905764,
+            "requests": 15887553846659630558,
+            "sequence": 7337765675669091062,
+            "verified": 23436
+          }
+        ],
+        "kid_bounds_ms": [
+          2246.1269,
+          2248.2017
+        ],
+        "kid_matches": [
+          2
+        ],
+        "kid_rows": 5786,
+        "kid_s": 2.247148,
+        "listeners": 282,
+        "logs": {
+          "ActiveStartupSuite": "2F5A46204B89AA8A38B32FF96948DD66752FF2B5F5C0A73CFBB27A2506B8B00B",
+          "FasterCellLookup": "301D47F5FBB57ABC0994597F22B5CEACF48E9C8410FCCE4764DA08E94BB6E44C",
+          "LoadAccel": "9EC46C0FBF9BAF065CEF6648DCF40CB53E89CE551BF32535AE1CE384C6588EC8",
+          "Modex": "1BB32554404B53862B0C9318B2C9A8F9E0F6F864EB1FE06CC4040415BE69DF33",
+          "OpenAnimationReplacer": "FE753575FA4B962E8DBA0CDC02CBEF74741B2707F978817D105913BD3AE35E7D",
+          "po3_KeywordItemDistributor": "E6E560807FFAD0E08AD2D67E564A1FFC299D8E6BCACD3C6AB900582B4E806DFF",
+          "skse64": "F48386E388785FC6F63F11A3B0E2E5BA956B56E8226AB85203F019B5301172F5"
+        },
+        "lookup_s": 0.619145,
+        "mode": "fast",
+        "oar_bounds_ms": [
+          4297.2648,
+          4299.3708
+        ],
+        "oar_s": 4.298305,
+        "orders": [
+          {
+            "checked": 51,
+            "different": 0,
+            "lists": 1054,
+            "stationary": 26350,
+            "updates": 29512
+          },
+          {
+            "checked": 104,
+            "different": 0,
+            "lists": 2103,
+            "stationary": 53624,
+            "updates": 59933
+          }
+        ],
+        "projects": [
+          {
+            "lists": 1054,
+            "names": 28513,
+            "order": 17416852325744783270,
+            "paths": 15021772298513056989,
+            "rows": 21496
+          },
+          {
+            "lists": 1049,
+            "names": 29016,
+            "order": 4526601854736018818,
+            "paths": 1359982875112655194,
+            "rows": 22064
+          }
+        ],
+        "query": {
+          "candidates": 14398133,
+          "checks": 878,
+          "deps_us": 7764,
+          "different": 0,
+          "hits": 902305,
+          "lookup_us": 75405,
+          "queries": 48141,
+          "reference_us": 16941,
+          "roots": 25764,
+          "total": 366139223,
+          "verified": 14224,
+          "visits": 1379326
+        },
+        "registration": {
+          "add_ns": 106225700,
+          "adds": 205,
+          "disable": 0,
+          "get_ns": 68700,
+          "gets": 205,
+          "wait_ns": 30100,
+          "waits": 205
+        },
+        "second_s": 0.124,
+        "submod_ms": [
+          9,
+          13,
+          0,
+          0,
+          0,
+          35,
+          0
+        ],
+        "third_s": 0.158,
+        "trampoline": 120,
+        "updates_s": 0.022,
+        "window": {
+          "coverage": {
+            "counts": {
+              "OFST-intact": 89,
+              "cache-hits": 1889,
+              "empty-worlds": 435,
+              "generated": 0,
+              "identity-failed": 0,
+              "no-bounds": 7,
+              "plugin-OFST-replaced": 90,
+              "scan-failed": 0,
+              "verify-mismatch": 9
+            },
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8",
+            "files": 1264,
+            "threads": 15,
+            "warnings": 10,
+            "worlds": 126
+          },
+          "elapsed": 338,
+          "fast": 0,
+          "post": 338
+        }
+      },
+      "load_s": 20.095,
+      "menu_s": 85.089,
+      "mo_to_game": 12.321,
+      "preflight_cores": [
+        1.47
+      ],
+      "ready_cores": 1.02,
+      "restoration": {
+        "caches": {
+          "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+          "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+        },
+        "cell_offsets": {
+          "fcl": {
+            "files": 2428,
+            "sha256": "fc289d33e3dbf27e663fbe2d77a3dd8abfe22e97a2145c36c6737ffbbb90ffeb"
+          },
+          "stock": {
+            "files": 1785,
+            "sha256": "bb76c21431dfbdfb714cfc3c3786fdd50729050a5e12c056eecbc1e468256316"
+          }
+        },
+        "exact_ini": true,
+        "locked": false,
+        "restored_four": true,
+        "saves": 355,
+        "screenshots": 288,
+        "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0"
+      },
+      "settle_s": 35,
+      "start": "2026-12-16T11:06:14.8073395+09:00",
+      "tag": "B2",
+      "vfs": {
+        "attached_nodes": [
+          1,
+          562381,
+          562381,
+          562381,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383
+        ],
+        "batches": [
+          {
+            "free_ms": 18,
+            "insert_ms": 823,
+            "roots": 4407,
+            "scan_ms": 529
+          }
+        ],
+        "probe_misses": 2,
+        "process_count": 15,
+        "sha256": "99D4535134439EFAE51FF610ACC628396A0E6A9F628B8D48018FE5C7C1D3C53E",
+        "version": "0.5.7.2-pr99-alpha.9-opt.2p"
+      },
+      "world": {
+        "difficulty": {
+          "count": 1,
+          "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+        },
+        "inventory": {
+          "count": 248,
+          "sha256": "a262496fde6b59c012ba3c64809febb501b1fa45d7300e3b4b91df37c9999271"
+        },
+        "mcm": {
+          "count": 109,
+          "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+        },
+        "player": {
+          "count": 1,
+          "sha256": "e642889d7e3bb6fe76e4e9a86f87d612da011ac2e5081f8dd6464a2e249873a0"
+        },
+        "quests": {
+          "count": 127,
+          "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+        },
+        "skyui": {
+          "count": 12,
+          "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+        }
+      }
+    },
+    {
+      "background_cores": 0.84,
+      "combat_samples": 0,
+      "commit_gib": 63.44586181640625,
+      "data_to_ready": 25.587872,
+      "end": "2026-12-16T11:13:39.7263141+09:00",
+      "game_to_input": 19.041128,
+      "high_heel": 499,
+      "hostile_samples": 0,
+      "input_to_data": 27.221,
+      "journal": [
+        true,
+        true
+      ],
+      "live": {
+        "adding_s": 0.109,
+        "batch": [
+          {
+            "bypassed": 3290588,
+            "different": 0,
+            "projects": 1,
+            "proven": 26350,
+            "skipped": 3122,
+            "submods": 3150,
+            "visits": 3150
+          },
+          {
+            "bypassed": 6734395,
+            "different": 0,
+            "projects": 2,
+            "proven": 53624,
+            "skipped": 6405,
+            "submods": 3324,
+            "visits": 6462
+          }
+        ],
+        "cache_hits": 118,
+        "combined_s": 6.799777,
+        "completion": {
+          "disable": 0,
+          "joined": 1,
+          "polls": 1,
+          "skipped": 1
+        },
+        "distribution_s": 0.980821,
+        "evidence": {
+          "duplicates": {
+            "count": 4,
+            "sha256": "e7a82d1038e60df5e89e14286a3b8ea882a302ee8bc463fbe012002db56c82da"
+          },
+          "errors": {
+            "count": 2,
+            "sha256": "07bddb790349b98216ddfbe3f36b3130a43ba93939f0669a69274dcbf1540283"
+          },
+          "flags": {
+            "count": 1434,
+            "sha256": "3d8ff190f639d67679a856d2f81c82625872b145347e2646382a1d68c05a8e1d"
+          },
+          "projects": {
+            "count": 7,
+            "sha256": "a8c7d02d24bd3e8fd2d12a3aff1e9993438f970214511c9ebb77e9842b30a015"
+          },
+          "warnings": {
+            "count": 102,
+            "sha256": "a4ef1b250f76810bfb1746745014ab812eeb139afdf0cc5929337c519f1f4ab7"
+          }
+        },
+        "extra": {
+          "indexed": 3718,
+          "observed": 184,
+          "path_checks": 131,
+          "path_ref_us": 209452,
+          "path_us": 102,
+          "paths": 367,
+          "probes": 5982,
+          "used": 367,
+          "word_ref_us": 10155,
+          "word_us": 1190,
+          "words": 3719
+        },
+        "fcl_bounds_ms": [
+          335.4271,
+          337.9933
+        ],
+        "fcl_s": 0.33649,
+        "first_s": 2.926,
+        "index": {
+          "accepted": 853169,
+          "candidates": 28404994,
+          "disable": 0,
+          "fallback": 0,
+          "items": 91436,
+          "missed": 0,
+          "total": 271716103
+        },
+        "inputs": [
+          {
+            "base": 3576350903010193813,
+            "members": 2580536021350220905,
+            "requests": 16403836259939940944,
+            "sequence": 10974844159058290913,
+            "verified": 22521
+          },
+          {
+            "base": 15528522768990090900,
+            "members": 2141185259902905764,
+            "requests": 15887553846659630558,
+            "sequence": 16783045272942530598,
+            "verified": 23436
+          }
+        ],
+        "kid_bounds_ms": [
+          2227.05,
+          2229.1926
+        ],
+        "kid_matches": [
+          1
+        ],
+        "kid_rows": 5786,
+        "kid_s": 2.228115,
+        "listeners": 282,
+        "logs": {
+          "ActiveStartupSuite": "9E59FBC570FC89CD8B8A3909A96E4146C4A9B0AAACEDAA00323C79EC9F5B8CAE",
+          "FasterCellLookup": "1D6AFB8F3A422311DB347554BEEACA558276069B5D70EA0770C8E5099BC73922",
+          "LoadAccel": "9A35741931519009E1DE7CA009D16778B21F770CB027F4618477B0B17BF06AAA",
+          "Modex": "EA54E616B2D4D689023DCAC1773EBB3D4F5773B8B4E9738D58AE2C2A7AD21AB1",
+          "OpenAnimationReplacer": "620DDA8B950516619A5EDE895B3E783814E1135BEFFADDA9546DDA6C88AFE952",
+          "po3_KeywordItemDistributor": "3E75A24161DE069CDDA3916B4F069DBB1A8F9CE3BEEAF144931FC9B40FFF8CF6",
+          "skse64": "EE51F4B410553B1BC00CEB6C86D7E3BFCA31A155E7B5F574C18D567EBC977583"
+        },
+        "lookup_s": 0.612833,
+        "mode": "fast",
+        "oar_bounds_ms": [
+          4234.0624,
+          4236.2316
+        ],
+        "oar_s": 4.235172,
+        "orders": [
+          {
+            "checked": 51,
+            "different": 0,
+            "lists": 1054,
+            "stationary": 26350,
+            "updates": 29512
+          },
+          {
+            "checked": 104,
+            "different": 0,
+            "lists": 2103,
+            "stationary": 53624,
+            "updates": 59933
+          }
+        ],
+        "projects": [
+          {
+            "lists": 1054,
+            "names": 28513,
+            "order": 16798748982497486658,
+            "paths": 1059979121046258627,
+            "rows": 21496
+          },
+          {
+            "lists": 1049,
+            "names": 29016,
+            "order": 15083332892357471024,
+            "paths": 10674559059809147696,
+            "rows": 22064
+          }
+        ],
+        "query": {
+          "candidates": 14398133,
+          "checks": 878,
+          "deps_us": 7564,
+          "different": 0,
+          "hits": 825724,
+          "lookup_us": 75418,
+          "queries": 48141,
+          "reference_us": 16610,
+          "roots": 25764,
+          "total": 366139223,
+          "verified": 13027,
+          "visits": 1288869
+        },
+        "registration": {
+          "add_ns": 106693000,
+          "adds": 205,
+          "disable": 0,
+          "get_ns": 66300,
+          "gets": 205,
+          "wait_ns": 30500,
+          "waits": 205
+        },
+        "second_s": 0.114,
+        "submod_ms": [
+          9,
+          13,
+          0,
+          0,
+          0,
+          32,
+          0
+        ],
+        "third_s": 0.153,
+        "trampoline": 120,
+        "updates_s": 0.022,
+        "window": {
+          "coverage": {
+            "counts": {
+              "OFST-intact": 89,
+              "cache-hits": 1889,
+              "empty-worlds": 435,
+              "generated": 0,
+              "identity-failed": 0,
+              "no-bounds": 7,
+              "plugin-OFST-replaced": 90,
+              "scan-failed": 0,
+              "verify-mismatch": 9
+            },
+            "details": "746c2453550889a994350cf66ea0553ba82ccf52ce4afbfa39bef2debc4e93d8",
+            "files": 1264,
+            "threads": 15,
+            "warnings": 10,
+            "worlds": 126
+          },
+          "elapsed": 336,
+          "fast": 0,
+          "post": 336
+        }
+      },
+      "load_s": 18.878,
+      "menu_s": 88.907,
+      "mo_to_game": 17.057,
+      "preflight_cores": [
+        0.84
+      ],
+      "ready_cores": 0.88,
+      "restoration": {
+        "caches": {
+          "d3d": "1B1BE87DFFA8433414BBF1C68CC5D12027E14AB04600B0FC47381C29E9ED2B9E",
+          "fonts": "2579B79CBB244D26CC69B5849DAA7D62204D7A91F9C55DC6A9C2BC6FC5919118"
+        },
+        "cell_offsets": {
+          "fcl": {
+            "files": 2428,
+            "sha256": "fc289d33e3dbf27e663fbe2d77a3dd8abfe22e97a2145c36c6737ffbbb90ffeb"
+          },
+          "stock": {
+            "files": 1785,
+            "sha256": "bb76c21431dfbdfb714cfc3c3786fdd50729050a5e12c056eecbc1e468256316"
+          }
+        },
+        "exact_ini": true,
+        "locked": false,
+        "restored_four": true,
+        "saves": 355,
+        "screenshots": 288,
+        "snapshot": "E736AE8F5A5B77AE3C430D1D3231B2CE1FCE1BC9A08DDF10CF8539A1CDFB61A0"
+      },
+      "settle_s": 35,
+      "start": "2026-12-16T11:10:26.1962592+09:00",
+      "tag": "A2",
+      "vfs": {
+        "attached_nodes": [
+          1,
+          562381,
+          562381,
+          562381,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383,
+          562383
+        ],
+        "batches": [],
+        "probe_misses": 2,
+        "process_count": 15,
+        "sha256": "1654CE9BBC82480ABE6206FA1920B6B32E465DEB900656A301FAA29291F73FCF",
+        "version": "0.5.7.2-pr99-alpha.9"
+      },
+      "world": {
+        "difficulty": {
+          "count": 1,
+          "sha256": "6a3266ae70e7604bafe1ced885beda0fb1265d229529f3457594fb0d0a473873"
+        },
+        "inventory": {
+          "count": 248,
+          "sha256": "a262496fde6b59c012ba3c64809febb501b1fa45d7300e3b4b91df37c9999271"
+        },
+        "mcm": {
+          "count": 109,
+          "sha256": "484841aa1be82a0fb38b123b5f826f28c391a5fb783ba8d3b0db4d3ada269528"
+        },
+        "player": {
+          "count": 1,
+          "sha256": "e642889d7e3bb6fe76e4e9a86f87d612da011ac2e5081f8dd6464a2e249873a0"
+        },
+        "quests": {
+          "count": 127,
+          "sha256": "14fe3b1236ff1fba01fc61a69b87e71535feded876182e292d876a72e86057b6"
+        },
+        "skyui": {
+          "count": 12,
+          "sha256": "3f52ae925c69410040324ec8f1a5ea3ee3eb4f5cc85ec00e319bd584d26e78e7"
+        }
+      }
+    }
+  ],
+  "same_world_indoor": true,
+  "save": "Save120 / Dragonsreach"
+}

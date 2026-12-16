@@ -37,6 +37,28 @@ int main() {
     rules[5].filters.match={&kw};
     rules[6].filters.match={std::string("a.nif")};
     auto special=[](const std::string& s){return s=="AV" || s=="ARCHETYPE";};
+    // Both consumer slots must be preselected even if KID puts their
+    // producer last. Preselection must not inject the keyword itself.
+    for (bool reverse : {false,true}) {
+        RE::BGSKeyword derived{{F::Keyword,5},"DerivedToken"};
+        std::vector<Rule> chain(4);
+        chain[0].filters.any={"Token"};
+        chain[1].filters.any={"Token"};
+        chain[2].filters.match={std::string("ItemID")};
+        chain[2].keyword=&derived;
+        chain[3].filters.match={&derived};
+        if (reverse) std::swap(chain[0],chain[2]);
+        const Index anticipate(chain,F::Weapon,true,special);
+        auto selected=anticipate.start(&item,"ItemID","","",&empty,false);
+        CHECK(selected.contains(0) && selected.contains(1) && selected.contains(2));
+        CHECK(!selected.contains(3));
+        CHECK(!anticipate.start(&item,"Other","","",&empty,false).contains(1));
+        auto& producer=chain[reverse ? 0 : 2];
+        producer.filters.match={&item};
+        CHECK(Index(chain,F::Weapon,true,special).start(&item,"","","",&empty,false).contains(1));
+        producer.filters.exclude={&other};
+        CHECK(!Index(chain,F::Weapon,true,special).start(&item,"","","",&empty,false).contains(1));
+    }
     const Index index(rules,F::Weapon,true,special);
     CHECK(Index(rules,F::Weapon,false,special).start(&item,"","","",&empty,false).contains(2));
     auto run=[&]{
