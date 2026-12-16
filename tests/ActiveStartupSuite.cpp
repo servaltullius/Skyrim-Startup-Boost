@@ -1,3 +1,7 @@
+#ifdef STARTUP_SCENE_REGISTRY
+#include "../startup/suite/SceneAssignments.h"
+#include <thread>
+#endif
 #include "../startup/suite/SuiteModules.h"
 #include "KidIndexFixture.h"
 #ifdef STARTUP_QUERY_TRIAL
@@ -120,6 +124,32 @@ namespace {
     }
 
     void configTests() {
+#ifdef STARTUP_SCENE_REGISTRY
+        CHECK(!parseConfig("").config.sceneRegistry);
+        CHECK(!parseConfig("[General]\nSceneRegistry=bad").config.sceneRegistry);
+        CHECK(parseConfig("[General]\nSceneRegistry=1").config.sceneRegistry);
+        SceneRegistry::Registry reg;
+        unsigned value{}, arrivals{};
+        std::array<std::thread, 8> threads;
+        for (auto& t : threads) t = std::thread([&] {
+            SceneRegistry::Worker package;
+            for (int i = 0; i < 500; ++i) {
+                SceneRegistry::Result out{};
+                auto* result = reg.assign(package, &out, [&] {
+                    out.node = &value;
+                    out.inserted = arrivals++ == 0;
+                    return &out;
+                });
+                auto& destination = *static_cast<unsigned*>(result->node);
+                auto old = destination;
+                std::this_thread::yield();
+                destination = old + 1;
+            }
+        });
+        for (auto& t : threads) t.join();
+        CHECK(value == 4000 && reg.inserted == 1 && reg.existing == 3999 && !reg.invalid);
+        std::puts("PASS SceneRegistry default off + shared-node caller assignment");
+#endif
         checkDefaults(parseConfig("").config);
 #ifdef STARTUP_BETA2
         CHECK(parseConfig("[KidTrial]\nEnabled=maybe").invalidValues == 1);

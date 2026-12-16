@@ -1,6 +1,9 @@
 #include "PCH.h"
 #include "SuiteModules.h"
 #include "SuiteMinHook.h"
+#ifdef STARTUP_SCENE_REGISTRY
+#include "SceneRegistry.h"
+#endif
 #ifdef STARTUP_OVERLAP_STUDY
 #include "../walkcache/OverlapStudy.h"
 #endif
@@ -23,7 +26,10 @@ namespace startup::suite {
     namespace {
         constexpr char name[] = "ActiveStartupSuite";
         constexpr auto runtime = SKSE::RUNTIME_SSE_1_6_1170;
-#ifdef STARTUP_PIPELINE_TRIAL
+#ifdef STARTUP_SCENE_REGISTRY
+        constexpr REL::Version version{1, 2, 1, 10};
+        static_assert(moduleCount == 19);
+#elif defined(STARTUP_PIPELINE_TRIAL)
         constexpr REL::Version version{1, 2, 1, 8};
         static_assert(moduleCount == 19);
 #elif defined(STARTUP_NEXUS_TRIAL)
@@ -129,6 +135,9 @@ namespace startup::suite {
 #ifdef STARTUP_OAR_TRIAL
             if (config.allows(Module::OarProjects)) invokeModule(Module::OarProjects, OarProjects::finish);
 #endif
+#ifdef STARTUP_SCENE_REGISTRY
+            SceneRegistry::finish();
+#endif
             SKSE::log::info("SUITE_MENU1 pid={}", GetCurrentProcessId());
         }
 
@@ -199,6 +208,9 @@ namespace startup::suite {
 #endif
                 break;
             case Bus::kInputLoaded:
+#ifdef STARTUP_SCENE_REGISTRY
+                if (config.sceneRegistry) SceneRegistry::start();
+#endif
 #ifdef STARTUP_ENGINE_TRIAL
                 if (config.allows(Module::MasterSize)) invokeModule(Module::MasterSize, MasterSize::start);
 #endif

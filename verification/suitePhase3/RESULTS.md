@@ -1125,3 +1125,19 @@ Python 검사 744건 통과. 최종 압축에서 저장 주의 문구를 한영 
 검증 기준 760356ef90d59efd271357f5f17ecabc74823c77. 1.2.1.9에서 SceneRegistry 시안은 제외했다. Python 744개 통과, 전체 압축 재생성 및 repeat.json, settings.json, kid-order.json 재계산 결과가 원본과 바이트 단위로 일치했다. [실행 하니스와 외부 입력](../../startup/suite/harness/README.md)은 별도 보존한다. 이전 nexus7은 다른 곳에서 복사한 obj와 디버그 정보가 어긋나 LNK1103으로 실패했다. 다음 빌드는 비어 있는 별도 출력 폴더에서 소스를 전부 컴파일한다.
 
 원본 A9는 메뉴 146.724초였다. HrongarREF의 두 소유자 기록이 모두 없고 FarengarSecretFireREF는 HeelsFix 11개와 HeightSizeFix 5개였다. Save120 원본에는 이 두 NPC의 해당 기록이 없었다. 최적화 없이도 관측된 차이이므로 설정 초기화의 증거로 보지 않는다. 자세만으로 원인을 설명할 수 없으며 외형 정상 여부는 별도다. 저장 완료 후 업스케일러의 새 덤프 1개 때문에 자동 복구 검사가 중단돼 그 파일을 로컬 시험 자료로 보존했다. 후속 보호 스냅샷의 변경·추가 0건, check.py after 및 세이브 355개, INI 원본, Root Builder 정리를 확인하고 공용 잠금을 해제했다. session-after.json이 있으며 통상 절차의 final.json은 없다.
+
+## G1 장면 등록 동시 쓰기 원인 후보 차단
+
+[실게임 지표](scene.json) · [등록 코드](../../startup/suite/SceneRegistry.h) · [동시 대입 보호](../../startup/suite/SceneAssignments.h) · [회귀 검사](../../tests/test_scene_gate.py)
+
+1.2.1.10 로컬 후보는 G0 174895e 대비 별도 옵션이다. 빈 gate1에서 MSVC x64로 startup/trace/build-msvc.ps1 -ActiveStartupSuite -TestStartupSuite -NexusTrial -SceneRegistryTrial -BuildRoot <새 빌드 루트> -PrebuiltLibDir <SDK 라이브러리 경로> 실행. 프로젝트 obj 재사용 없음. 네이티브 PASS 32개(내보내기 확인 포함), 동시 8개 스레드 4,000회 동일 노드 대입과 기본 off 검사 통과. 빌드 중 G0 하니스와 문서 커밋이 있었고 빌드 전후 변경된 네이티브 입력 6개 SHA-256은 같았다. 실게임 전후 work checkpoint 대조도 일치했다. G1용 DLL은 5A714A4E33A947BFACB4FA367BF071CA6C632FACF40E8471DEAFB960C565EA2A. 대응 PDB와 build.log는 개발 빌드 루트 gate1에 보관.
+
+지정 명령 llvm-objdump -d --no-show-raw-insn --start-address=0x1800db52f --stop-address=0x1800db54c SexLabUtil.dll로 재검증했다. 호출부 0xDB540에서 0xD30C0 호출, 이어서 반환 슬롯의 노드를 읽고 +0x28에 Scene 포인터 대입. PDB 모듈 23에서 삽입 함수 크기 453, 패키지 람다 2168. 삽입 함수에서 반환 슬롯 +8에 0과 1을 각각 쓰는 분기를 확인했다. DLL, 두 함수와 호출부 구간이 모두 맞아야 작동한다. 원본 DLL은 변경하지 않았다.
+
+독립 원인 조사에서 이전 CPU 점유와 초기화 경로는 장면 맵 손상 가설에 부합하나 인과는 미확정이다. 독립 설계 검토에서 같은 키의 대입 경쟁을 지적해 맵 삽입은 공통 잠금으로, 동일 노드 대입은 별도 잠금으로 보호했다. 원본 대입이 완료된 뒤 다음 삽입 진입 또는 패키지 반환에서 해제한다. 패키지 람다는 잠금 수명만 관리하며 전체 파싱을 직렬화하지 않는다. 병렬 구간에 다른 읽기 경로가 없다는 전제와 중복 키의 최종 소유자는 일반화할 수 없다. 기존 키가 하나라도 관측되면 이 프로필 판정을 보류한다.
+
+재현은 저장소 루트에서 startup/suite/harness/RunScene.ps1 -Trial <빈 B번호> -Suite <DLL과 INI 폴더> -DllSha <위 SHA> -BuildRoot <SkyrimStartup 경로> 실행. B23은 기본 INI, B24는 같은 DLL과 General 섹션 직후 SceneRegistry=1 추가 및 -Enabled 사용. python -B -m startup.suite.harness.review_scene <회차> <폴더>로 확인한다. B24 최초 호출은 외부 루프가 문자열을 개별 인자로 전달해 실행 전 중단됐다. 옵션을 직접 넘겨 정상 실행했다.
+
+B23 비활성 1,222.515ms, B24 활성 1,183.031ms. A9 원본 1,233.255ms. 각각 1회라 -39.484ms를 개선으로 확정하지 않는다. 37개 패키지와 37개 YAML 파일명이 A9와 같고 장면 1,472개, 분류 147,916개였다. B24 inserted 1472, existing 0, invalid 0, outside 0, 정상 해제. 두 실행 모두 기존 Save120 첫 로드, 35초 관찰과 일지 왕복, 설정 표본 유지, 기존 세이브 변경·잔여 파일·신규 충돌 0건과 잠금 해제 확인. 메뉴 80.258/60.101초는 G2 5회에 포함하지 않는다. 전자는 데이터 단계 이후 대기가 길었으며 원인 미상이다. 정지 재현이나 장기 안정성, 세이브 재시작 검증 완료로 해석하지 않는다.
+
+Python 전체 검사 749건 통과.

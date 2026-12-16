@@ -57,6 +57,7 @@ param(
     [switch]$Beta1,
     [switch]$Beta2,
     [switch]$NexusTrial,
+    [switch]$SceneRegistryTrial,
     [switch]$PipelineTrial,
     [switch]$Phase3,
     [switch]$QueryTrial,
@@ -108,6 +109,7 @@ function Restore-SuiteFixtures($Fixtures) {
     return $failed
 }
 
+if ($SceneRegistryTrial -and (!$NexusTrial -or $PipelineTrial)) { throw 'SceneRegistryTrial requires NexusTrial alone.' }
 if ($PipelineTrial -and !$NexusTrial) { throw 'PipelineTrial requires NexusTrial.' }
 if ($NexusTrial) {
     if ($Beta2) { throw 'Choose NexusTrial or Beta2.' }
@@ -115,7 +117,7 @@ if ($NexusTrial) {
 }
 if ($Beta2) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','Beta2','NexusTrial','PipelineTrial') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','Beta2','NexusTrial','SceneRegistryTrial','PipelineTrial') {
             throw 'Beta2 excludes other build modes and experiments.'
         }
     }
@@ -148,7 +150,7 @@ if ($CastTrial -and !$OarTrial) { throw 'Use CastTrial with OarTrial and a separ
 if ($TestStartupSuite -and !$ActiveStartupSuite) { throw 'Use TestStartupSuite with ActiveStartupSuite.' }
 if ($ActiveStartupSuite) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Beta2','NexusTrial','PipelineTrial','Phase3','QueryTrial','LoaderStudy','OverlapStudy','RootTrial','AttrTrial','KidTrial','OarFclTrial','ComboTrial','EngineTrial') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Beta2','NexusTrial','SceneRegistryTrial','PipelineTrial','Phase3','QueryTrial','LoaderStudy','OverlapStudy','RootTrial','AttrTrial','KidTrial','OarFclTrial','ComboTrial','EngineTrial') {
             throw 'Select the integrated startup suite only.'
         }
     }
@@ -490,6 +492,7 @@ try {
     if ($NexusTrial) {
         $Phase3 = $true
         $compile += '/DSTARTUP_NEXUS_TRIAL=1'
+        if ($SceneRegistryTrial) { $compile += '/DSTARTUP_SCENE_REGISTRY=1' }
         if ($PipelineTrial) { $compile += '/DSTARTUP_PIPELINE_TRIAL=1' }
     }
     if ($Phase3) { $compile += '/DSTARTUP_PHASE3=1' }

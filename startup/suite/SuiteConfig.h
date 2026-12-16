@@ -95,6 +95,9 @@ namespace startup::suite {
         };
         bool enabled{true};
         bool extended{true};
+#ifdef STARTUP_SCENE_REGISTRY
+        bool sceneRegistry{};
+#endif
 #ifdef STARTUP_BETA1
         bool reuseFileAttributes{true};
         bool auditFileAttributes{};
@@ -198,6 +201,9 @@ namespace startup::suite {
             const auto key = trim(line.substr(0, eq));
             bool* field{};
             if (general && equalKey(key, "Enabled")) field = &cfg.enabled;
+#ifdef STARTUP_SCENE_REGISTRY
+            if (general && equalKey(key, "SceneRegistry")) field = &cfg.sceneRegistry;
+#endif
             if (section < moduleCount) {
                 if (equalKey(key, "Enabled")) field = &cfg.modules[section].enabled;
                 if (equalKey(key, "Audit")) field = &cfg.modules[section].audit;
