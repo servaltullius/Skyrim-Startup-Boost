@@ -1,4 +1,4 @@
-// Skyrim AE 1.6.1170 only. Serialize TESQuest::aliases replacement against
+// Serialize TESQuest::aliases replacement against
 // BSVMLoadTask readers (races A/B), and order ClearBoundInfo after pending
 // work for the same VM handle (race C). The non-REFR formFlags |= 0x400000
 // write retains vanilla behavior. This is not a general form-data lock.
@@ -105,26 +105,51 @@ namespace {
         return g_origLoad(quest, file);
     }
 
-    constexpr std::uintptr_t kLoadVMAD = 0x1e0f80;
-    constexpr std::uintptr_t kConstruct = 0x1bbaa0;
-    constexpr std::uintptr_t kLoadFile = 0x1bb6c0;
-    constexpr std::uintptr_t kClearBound = 0x141d920;
-    constexpr std::uintptr_t kTaskTable = 0x1780e18;
-    constexpr std::uintptr_t kDtor = 0x1e20c0;
-    constexpr std::uintptr_t kRun = 0x1e2a00;
-    constexpr std::uintptr_t kFinish = 0x1e2620;
-    constexpr std::uintptr_t kQuestTable = 0x17e6a40;
-    constexpr std::uintptr_t kClearData = 0x3c7390;
-    constexpr std::uintptr_t kLoad = 0x3c7910;
-    constexpr std::uintptr_t kBackgroundVM = 0x1fd5f28;
-    constexpr std::uintptr_t kDataHandler = 0x20f6320;
+    struct Symbol { std::uint32_t id; std::uint32_t rva; };
+    struct VmLayout {
+        Symbol loadVMAD, construct, loadFile, clearBound;
+        Symbol taskTable, dtor, run, finish, questTable, clearData, load;
+        Symbol backgroundVM, dataHandler;
+        std::uint32_t addSite, clearSite, constructSite, syncCheck;
+        Word addBytes, clearBytes, constructBytes;
+        std::array<Byte, 15> syncBytes;
+    };
 
-    constexpr std::uintptr_t kAddSite = kLoadVMAD + 0x1c8;
-    constexpr std::uintptr_t kClearSite = kConstruct + 0x2e6;
-    constexpr std::uintptr_t kConstructSite = kLoadFile + 0x271;
-    constexpr Word kAddBytes{0xff, 0x90, 0x88, 0x00, 0x00, 0x00, 0xe9, 0x8b};
-    constexpr Word kClearBytes{0xe8, 0x95, 0x1b, 0x26, 0x01, 0x48, 0x8b, 0xcb};
-    constexpr Word kConstructBytes{0xe8, 0x6a, 0x01, 0x00, 0x00, 0x84, 0xc0, 0x75};
+    constexpr VmLayout kAe1170{
+        {14654, 0x1e0f80}, {13763, 0x1bbaa0}, {13760, 0x1bb6c0}, {104183, 0x141d920},
+        {187916, 0x1780e18}, {14696, 0x1e20c0}, {14711, 0x1e2a00}, {14708, 0x1e2620},
+        {195890, 0x17e6a40}, {24968, 0x3c7390}, {24971, 0x3c7910},
+        {359275, 0x1fd5f28}, {400269, 0x20f6320},
+        0x1e1148, 0x1bbd86, 0x1bb931, 0x1e108d,
+        {0xff, 0x90, 0x88, 0x00, 0x00, 0x00, 0xe9, 0x8b},
+        {0xe8, 0x95, 0x1b, 0x26, 0x01, 0x48, 0x8b, 0xcb},
+        {0xe8, 0x6a, 0x01, 0x00, 0x00, 0x84, 0xc0, 0x75},
+        {0x80, 0x3d, 0x94, 0x4e, 0xdf, 0x01, 0x00, 0x0f, 0x84, 0xb9, 0x00, 0x00, 0x00, 0x48, 0x8b}
+    };
+
+#ifdef STARTUP_UNIVERSAL
+    // Steam SE: the LoadVMAD queue path calls the same IOManager slot and stores
+    // the VM handle at task+0x30. The BSVMLoadTask and TESQuest slots match AE.
+    constexpr VmLayout kSe1597{
+        {14496, 0x195070}, {13654, 0x1703f0}, {13652, 0x1700e0}, {97378, 0x122d8e0},
+        {231476, 0x153cac0}, {14522, 0x196360}, {14536, 0x196740}, {14534, 0x1965d0},
+        {242059, 0x15a1c98}, {24452, 0x36e4e0}, {24455, 0x36e780},
+        {501022, 0x1db2ef8}, {514141, 0x1ebe428},
+        0x19525b, 0x1706db, 0x17027d, 0x19519e,
+        {0xff, 0x90, 0x88, 0x00, 0x00, 0x00, 0xe9, 0x8c},
+        {0xe8, 0x00, 0xd2, 0x0b, 0x01, 0x48, 0x8b, 0xcf},
+        {0xe8, 0x6e, 0x01, 0x00, 0x00, 0x84, 0xc0, 0x75},
+        {0x80, 0x3d, 0x53, 0xdd, 0xc1, 0x01, 0x00, 0x0f, 0x84, 0xbb, 0x00, 0x00, 0x00, 0x48, 0x8b}
+    };
+#endif
+
+    const VmLayout* layout(REL::Version version) noexcept {
+        if (version == kRuntime) return &kAe1170;
+#ifdef STARTUP_UNIVERSAL
+        if (version == SKSE::RUNTIME_SSE_1_5_97) return &kSe1597;
+#endif
+        return nullptr;
+    }
 
     struct InstallState {
         std::uint32_t error{};  // Address Library ID, site RVA or setup stage.
@@ -145,13 +170,10 @@ namespace {
         return site + 5 + rel == target;
     }
 
-    bool verify(std::uintptr_t base, InstallState& state) {
-        struct Symbol { std::uint32_t id; std::uintptr_t rva; };
-        constexpr Symbol symbols[]{
-            {359275, kBackgroundVM}, {400269, kDataHandler},
-            {14654, kLoadVMAD}, {13763, kConstruct}, {13760, kLoadFile}, {104183, kClearBound},
-            {187916, kTaskTable}, {14696, kDtor}, {14711, kRun},
-            {195890, kQuestTable}, {24968, kClearData}, {24971, kLoad}
+    bool verify(std::uintptr_t base, const VmLayout& vm, InstallState& state) {
+        const Symbol symbols[]{
+            vm.backgroundVM, vm.dataHandler, vm.loadVMAD, vm.construct, vm.loadFile, vm.clearBound,
+            vm.taskTable, vm.dtor, vm.run, vm.finish, vm.questTable, vm.clearData, vm.load
         };
         for (const auto& sym : symbols) {
             const auto address = REL::ID(sym.id).address();
@@ -159,17 +181,17 @@ namespace {
                 state.error = sym.id;
                 return false;
             }
-            if (sym.rva == kBackgroundVM) state.bgVm = *reinterpret_cast<const Byte*>(address);
+            if (sym.rva == vm.backgroundVM.rva) state.bgVm = *reinterpret_cast<const Byte*>(address);
         }
-        if (!matches(base + kAddSite, kAddBytes)) state.error = kAddSite;
-        else if (!checkCall(base + kClearSite, kClearBytes, base + kClearBound)) state.error = kClearSite;
-        else if (!checkCall(base + kConstructSite, kConstructBytes, base + kConstruct)) state.error = kConstructSite;
+        if (!matches(base + vm.addSite, vm.addBytes)) state.error = vm.addSite;
+        else if (!checkCall(base + vm.clearSite, vm.clearBytes, base + vm.clearBound.rva)) state.error = vm.clearSite;
+        else if (!checkCall(base + vm.constructSite, vm.constructBytes, base + vm.construct.rva)) state.error = vm.constructSite;
         if (state.error) return false;
 
         struct Slot { std::uint32_t rva; std::uintptr_t target; };
-        constexpr Slot slots[]{
-            {kTaskTable + 0 * 8, kDtor}, {kTaskTable + 1 * 8, kRun}, {kTaskTable + 6 * 8, kFinish},
-            {kQuestTable + 5 * 8, kClearData}, {kQuestTable + 6 * 8, kLoad}
+        const Slot slots[]{
+            {vm.taskTable.rva + 0 * 8, vm.dtor.rva}, {vm.taskTable.rva + 1 * 8, vm.run.rva}, {vm.taskTable.rva + 6 * 8, vm.finish.rva},
+            {vm.questTable.rva + 5 * 8, vm.clearData.rva}, {vm.questTable.rva + 6 * 8, vm.load.rva}
         };
         for (const auto& slot : slots) {
             const auto p = reinterpret_cast<const std::uintptr_t*>(base + slot.rva);
@@ -187,12 +209,12 @@ namespace {
         Byte construct[5]{};
     };
 
-    bool prepareCalls(std::uintptr_t base, Calls& calls) {
+    bool prepareCalls(std::uintptr_t base, const VmLayout& vm, Calls& calls) {
         struct Relay { std::uintptr_t site; std::uintptr_t target; Byte* call; };
         const Relay relays[]{
-            {base + kAddSite, reinterpret_cast<std::uintptr_t>(&onAddTask), calls.add},
-            {base + kClearSite, reinterpret_cast<std::uintptr_t>(&onClearBoundInfo), calls.clear},
-            {base + kConstructSite, reinterpret_cast<std::uintptr_t>(&onConstructObject), calls.construct}
+            {base + vm.addSite, reinterpret_cast<std::uintptr_t>(&onAddTask), calls.add},
+            {base + vm.clearSite, reinterpret_cast<std::uintptr_t>(&onClearBoundInfo), calls.clear},
+            {base + vm.constructSite, reinterpret_cast<std::uintptr_t>(&onConstructObject), calls.construct}
         };
         // Allocate all three FF 25 [rip+0] + absolute target stubs together.
         constexpr std::size_t size = 14 * std::size(relays);
@@ -215,23 +237,23 @@ namespace {
         return FlushInstructionCache(GetCurrentProcess(), block, size) != FALSE;
     }
 
-    void tryFallback(std::uintptr_t base, InstallState& state) noexcept {
+    void tryFallback(std::uintptr_t base, const VmLayout& vm, InstallState& state) noexcept {
         if (state.rollbackFailedMask) return;
-        constexpr Byte expected[]{
-            0x80, 0x3d, 0x94, 0x4e, 0xdf, 0x01, 0x00,
-            0x0f, 0x84, 0xb9, 0x00, 0x00, 0x00, 0x48, 0x8b
-        };
-        if (!matches(base + 0x1e108d, expected)) return;
-        // Preserve the cmp and branch to the existing synchronous path at +0x1e1153.
-        constexpr Byte jump[]{0xe9, 0xba, 0x00, 0x00, 0x00, 0x90};
+        if (!matches(base + vm.syncCheck, vm.syncBytes)) return;
+        // Preserve the CMP and the native JE destination when making the branch unconditional.
         Word branch{};
-        std::memcpy(branch.data(), expected + 7, branch.size());
-        TextPatchSite fallback{base + 0x1e1094, branch, jump};
+        std::memcpy(branch.data(), vm.syncBytes.data() + 7, branch.size());
+        std::int32_t rel{};
+        std::memcpy(&rel, branch.data() + 2, sizeof(rel));
+        ++rel;  // JMP rel32 is one byte shorter than JE rel32.
+        Byte jump[]{0xe9, 0, 0, 0, 0, 0x90};
+        std::memcpy(jump + 1, &rel, sizeof(rel));
+        TextPatchSite fallback{base + vm.syncCheck + 7, branch, jump};
         state.fallbackSync = fallback.install();
         if (!state.fallbackSync && !fallback.rollback()) state.rollbackFailedMask |= 1u << 7;
     }
 
-    void install(InstallState& state) noexcept {
+    void install(const VmLayout& vm, InstallState& state) noexcept {
         try {
             g_coord = new (std::nothrow) VmSyncCoordinator();
             if (!g_coord) {
@@ -248,13 +270,13 @@ namespace {
         Calls calls;
         try {
             base = REL::Module::get().base();
-            if (!verify(base, state)) {
-                tryFallback(base, state);
+            if (!verify(base, vm, state)) {
+                tryFallback(base, vm, state);
                 return;
             }
-            if (!prepareCalls(base, calls)) {
+            if (!prepareCalls(base, vm, calls)) {
                 state.error = 3;
-                tryFallback(base, state);
+                tryFallback(base, vm, state);
                 return;
             }
         } catch (...) {
@@ -262,33 +284,33 @@ namespace {
             return;
         }
 
-        g_origTaskDtor = reinterpret_cast<TaskDtorFn>(base + kDtor);
-        g_origTaskRun = reinterpret_cast<TaskFn>(base + kRun);
-        g_origTaskFinish = reinterpret_cast<TaskFn>(base + kFinish);
-        g_origClearBoundInfo = reinterpret_cast<ClearBoundInfoFn>(base + kClearBound);
-        g_origConstructObject = reinterpret_cast<ConstructObjectFn>(base + kConstruct);
-        g_origClearData = reinterpret_cast<ClearDataFn>(base + kClearData);
-        g_origLoad = reinterpret_cast<LoadFn>(base + kLoad);
+        g_origTaskDtor = reinterpret_cast<TaskDtorFn>(base + vm.dtor.rva);
+        g_origTaskRun = reinterpret_cast<TaskFn>(base + vm.run.rva);
+        g_origTaskFinish = reinterpret_cast<TaskFn>(base + vm.finish.rva);
+        g_origClearBoundInfo = reinterpret_cast<ClearBoundInfoFn>(base + vm.clearBound.rva);
+        g_origConstructObject = reinterpret_cast<ConstructObjectFn>(base + vm.construct.rva);
+        g_origClearData = reinterpret_cast<ClearDataFn>(base + vm.clearData.rva);
+        g_origLoad = reinterpret_cast<LoadFn>(base + vm.load.rva);
         g_coord->armed.store(false, std::memory_order_release);
 
         // kPostPostLoad precedes file loading and execution of these unaligned
         // call sites. CAS guards against changes between verification and write.
         TextPatchSite code[]{
-            {base + kAddSite, kAddBytes, calls.add},
-            {base + kClearSite, kClearBytes, calls.clear},
-            {base + kConstructSite, kConstructBytes, calls.construct}
+            {base + vm.addSite, vm.addBytes, calls.add},
+            {base + vm.clearSite, vm.clearBytes, calls.clear},
+            {base + vm.constructSite, vm.constructBytes, calls.construct}
         };
         VtablePatchSite slots[]{
-            {base + kTaskTable + 0 * 8, base + kDtor, reinterpret_cast<std::uintptr_t>(&onTaskDtor)},
-            {base + kTaskTable + 1 * 8, base + kRun, reinterpret_cast<std::uintptr_t>(&onTaskRun)},
-            {base + kQuestTable + 5 * 8, base + kClearData, reinterpret_cast<std::uintptr_t>(&onClearData)},
-            {base + kQuestTable + 6 * 8, base + kLoad, reinterpret_cast<std::uintptr_t>(&onLoad)}
+            {base + vm.taskTable.rva + 0 * 8, base + vm.dtor.rva, reinterpret_cast<std::uintptr_t>(&onTaskDtor)},
+            {base + vm.taskTable.rva + 1 * 8, base + vm.run.rva, reinterpret_cast<std::uintptr_t>(&onTaskRun)},
+            {base + vm.questTable.rva + 5 * 8, base + vm.clearData.rva, reinterpret_cast<std::uintptr_t>(&onClearData)},
+            {base + vm.questTable.rva + 6 * 8, base + vm.load.rva, reinterpret_cast<std::uintptr_t>(&onLoad)}
         };
         const auto result = installSites(code, slots);
         if (result.failedSite) {
             state.error = 10 + result.failedSite;
             state.rollbackFailedMask = result.rollbackFailedMask;
-            if (!state.rollbackFailedMask) tryFallback(base, state);
+            if (!state.rollbackFailedMask) tryFallback(base, vm, state);
             return;
         }
         g_coord->active.store(true, std::memory_order_release);
@@ -301,7 +323,8 @@ namespace {
             static std::atomic_flag attempted{};
             if (attempted.test_and_set()) return;
             InstallState state;
-            install(state);
+            if (const auto* vm = layout(REL::Module::get().version())) install(*vm, state);
+            else state.error = 5;
             const int armed = int(g_coord && g_coord->armed.load(std::memory_order_acquire));
             try {
                 constexpr auto format = "VMSYNC_INIT1 pid={} armed={} fallbackSync={} rollbackFailed={} error={} bgVm={}";

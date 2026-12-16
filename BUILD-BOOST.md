@@ -24,3 +24,18 @@ $lib = Join-Path $build.FullName 'SkyrimStartup/native/windows/x64/releasedbg'
 Pair ActiveStartupSuite.dll with [NexusTrial.ini](startup/suite/NexusTrial.ini) renamed ActiveStartupSuite.ini. SceneRegistry is compiled but off in this configuration. No external MO2 tools or replacement files are needed. The package command `python -B -m startup.suite.package_nexus <pair-directory> --boost` accepts only the exact game-tested hashes. A new build needs separate verification. The build recipe does not promise byte-identical recompilation.
 
 The public history masks one local test slot name. Historical commit identifiers in benchmark records refer to the development repository. Local saves, crash dumps, logs, PDBs and personal builds are not distributed.
+
+## Test 2 · one SKSE plugin for Steam 1.5.97 and 1.6.1170
+
+Use the universal checkout (Boost-1.2.1.12-Sources.zip) with the same dependency archive. The Test 1 tag alone lacks these changes. Use a clean output directory with the dependency library in $lib from above.
+
+```powershell
+$dual = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
+./startup/trace/build-msvc.ps1 -ActiveStartupSuite -TestStartupSuite -NexusTrial -Universal -BuildRoot $dual.FullName -PrebuiltLibDir $lib
+$out = Join-Path $dual.FullName 'SkyrimStartup/native/windows/x64/releasedbg'
+python -B tests/check_universal_exports.py "$out/ActiveStartupSuite.dll" "<AE Test 1 directory>/ActiveStartupSuite.dll"
+python -B -m startup.suite.package_nexus $out --universal
+python -B -m startup.suite.options.package_universal "<Boost-Full-Test1.zip>" "<universal MO2 ZIP>"
+```
+
+The Universal build has one runtime-checked entry point and the same 19 configured modules on both runtimes. The private SceneRegistry experiment is outside that set and is not compiled. The archive manifest lists runtime and SKSE versions in corresponding order. Only pinned inputs are accepted. Rebuilds can have different digests and require verification before repinning. Full reuses the existing manager and its embedded third-party binaries unchanged. See the [universal guide](startup/suite/docs/Universal.md).

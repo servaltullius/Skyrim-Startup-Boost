@@ -78,6 +78,24 @@ namespace {
     Ini* within{};
     bool (*readOne)(Ini*, Setting*);
     void (*readAll)(Ini*);
+    constexpr std::size_t readOneSlot = 4;
+    constexpr std::size_t readAllSlot = 9;
+
+#ifdef STARTUP_UNIVERSAL
+    bool matchesSEIniTable(std::uintptr_t table)
+    {
+        const auto& module = REL::Module::get();
+        if (module.version() != SKSE::RUNTIME_SSE_1_5_97) return true;
+
+        // The SE INISettingCollection vtable (ID 230108) has these native
+        // entries at the same slots used by CommonLib on AE.
+        const auto base = module.base();
+        if (table != base + 0x15310C8) return false;
+        const auto* entries = reinterpret_cast<const std::uintptr_t*>(table);
+        return entries[readOneSlot] == base + 0xD38310 &&
+               entries[readAllSlot] == base + 0x14F700;
+    }
+#endif
 
     std::string_view file(const Ini& ini)
     {
@@ -310,12 +328,18 @@ namespace {
         static bool started{};
         if (message->type==Bus::kPostPostLoad && !started) {
             started=true;
+            REL::Relocation<std::uintptr_t> table{Ini::VTABLE[0]};
+#ifdef STARTUP_UNIVERSAL
+            if (!matchesSEIniTable(table.address())) {
+                SKSE::log::warn("IniCache idle: unexpected 1.5.97 setting collection vtable or read function");
+                return;
+            }
+#endif
 #ifdef STARTUP_TRAIN_INI
             trial.start();
 #endif
-            REL::Relocation<std::uintptr_t> table{Ini::VTABLE[0]};
-            readAll=reinterpret_cast<decltype(readAll)>(table.write_vfunc(9,all));
-            readOne=reinterpret_cast<decltype(readOne)>(table.write_vfunc(4,one));
+            readAll=reinterpret_cast<decltype(readAll)>(table.write_vfunc(readAllSlot,all));
+            readOne=reinterpret_cast<decltype(readOne)>(table.write_vfunc(readOneSlot,one));
             owner.store(GetCurrentThreadId());
         } else if (message->type==Bus::kInputLoaded && owner.exchange(0)) {
             try { dump(); } catch (...) { SKSE::log::error("INI report failed"); }

@@ -41,6 +41,7 @@ constexpr auto runtime=SKSE::RUNTIME_SSE_1_6_1170;
 constexpr REL::Version version{0,1,0,0};
 using Start=bool(*)(RE::BSThread*,std::uint32_t,const char*);
 Start original{};
+const char* initThreadLabel{};
 Snapshot before;
 Slots scores{};
 bool ranked{},enabled{},installed{};
@@ -169,7 +170,7 @@ bool launch(RE::BSThread* thread,std::uint32_t size,const char* label) {
     const bool result=original(thread,size,label);
     const auto last=GetLastError();
     if(result && thread && size==0x20000 && owner==GetCurrentThreadId() &&
-       reinterpret_cast<std::uintptr_t>(label)==REL::Module::get().base()+0x1896938 &&
+       label==initThreadLabel &&
        !ready.load(std::memory_order_acquire)){
         observe(thread,stamp);
         ready.store(true,std::memory_order_release);
@@ -183,19 +184,38 @@ Cycles block(std::uintptr_t at,unsigned n){
     return h;
 }
 bool install(){
-    const auto base=REL::Module::get().base();
-    const auto init=REL::ID(36548).address();
-    const auto routine=REL::ID(68261).address();
-    if(init!=base+0x641190 || routine!=base+0xcc9f10)return false;
-    const auto call=init+1025;
-    if(block(call-24,32)!=0x46530f579ce48a4bull ||
-       block(routine,112)!=0x04639ed09c04d06cull ||
-       block(routine+112,120)!=0x3af6dfc683652331ull ||
-       *reinterpret_cast<const unsigned char*>(call)!=0xe8 ||
-       std::memcmp(reinterpret_cast<const void*>(base+0x1896938),"TESInitThread",14)!=0)return false;
+    const auto& module=REL::Module::get();
+    const auto base=module.base();
+    std::uintptr_t routine{}, call{}, label{};
+#ifdef STARTUP_UNIVERSAL
+    if(module.version()==SKSE::RUNTIME_SSE_1_5_97){
+        const auto init=REL::ID(35549).address();
+        routine=REL::ID(67003).address();
+        if(init!=base+0x5aec80 || routine!=base+0xc07de0)return false;
+        call=init+0x3e8;
+        label=base+0x164dd58;
+        if(block(call-24,32)!=0xc10fda922bfcf261ull ||
+           block(routine,112)!=0x369a20f83839f9ccull ||
+           block(routine+112,116)!=0x654628e0839bd7e8ull)return false;
+    }else
+#endif
+    {
+        if(module.version()!=runtime)return false;
+        const auto init=REL::ID(36548).address();
+        routine=REL::ID(68261).address();
+        if(init!=base+0x641190 || routine!=base+0xcc9f10)return false;
+        call=init+1025;
+        label=base+0x1896938;
+        if(block(call-24,32)!=0x46530f579ce48a4bull ||
+           block(routine,112)!=0x04639ed09c04d06cull ||
+           block(routine+112,120)!=0x3af6dfc683652331ull)return false;
+    }
+    if(*reinterpret_cast<const unsigned char*>(call)!=0xe8 ||
+       std::memcmp(reinterpret_cast<const void*>(label),"TESInitThread",14)!=0)return false;
     std::int32_t offset{};
     std::memcpy(&offset,reinterpret_cast<const void*>(call+1),4);
     if(call+5+offset!=routine)return false;
+    initThreadLabel=reinterpret_cast<const char*>(label);
     original=reinterpret_cast<Start>(routine);
 #ifndef STARTUP_SUITE_MODULE
     SKSE::AllocTrampoline(64);

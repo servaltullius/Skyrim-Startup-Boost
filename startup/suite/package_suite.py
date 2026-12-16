@@ -399,9 +399,9 @@ MANIFEST_KEYS = frozenset(('schema', 'name', 'version', 'runtime', 'skse', 'inst
 MANIFEST_ROW_KEYS = frozenset(('path', 'size', 'sha256'))
 
 
-def manifest(files, version=VERSION):
+def manifest(files, version=VERSION, *, runtime=RUNTIME, skse=SKSE_VERSION):
     rows = [dict(path=name, size=len(data), sha256=digest(data)) for name, data in sorted(files.items())]
-    doc = dict(schema=1, name=NAME, version=version, runtime=RUNTIME, skse=SKSE_VERSION, install_root='Data',
+    doc = dict(schema=1, name=NAME, version=version, runtime=runtime, skse=skse, install_root='Data',
                files=rows)
     return (json.dumps(doc, indent=2) + '\n').encode()
 
@@ -537,7 +537,7 @@ def read_archive(body):
             for info, start in zip(infos, starts)}
 
 
-def check_manifest(files, version=VERSION):
+def check_manifest(files, version=VERSION, *, runtime=RUNTIME, skse=SKSE_VERSION):
     try:
         doc = json.loads(files[MANIFEST_ENTRY])
     except (ValueError, RecursionError) as exc:  # includes UnicodeDecodeError and JSONDecodeError
@@ -545,7 +545,7 @@ def check_manifest(files, version=VERSION):
     require(isinstance(doc, dict), 'manifest is not an object')
     require(set(doc) == MANIFEST_KEYS, f'manifest keys {sorted(doc)} != {sorted(MANIFEST_KEYS)}')
     require(is_int(doc['schema']) and doc['schema'] == 1, f'manifest schema {doc["schema"]!r} is not the integer 1')
-    expected = dict(name=NAME, version=version, runtime=RUNTIME, skse=SKSE_VERSION, install_root='Data')
+    expected = dict(name=NAME, version=version, runtime=runtime, skse=skse, install_root='Data')
     require({key: doc[key] for key in expected} == expected, 'manifest header mismatch')
     rows = doc['files']
     require(isinstance(rows, list) and all(isinstance(row, dict) and set(row) == MANIFEST_ROW_KEYS for row in rows),

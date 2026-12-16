@@ -28,14 +28,29 @@ namespace {
 #else
     constexpr REL::Version version{0,1,2,0};
 #endif
-    constexpr char supported[]="8A1CD86768551F7F353C1F53E84F8C7D1C3EE5E33C2FAD8487B0F2B2C4BA8AE6";
-    constexpr char functionHash[]="529202AD4763EEA354CEE89D198BC432B6079CC244234032309B8980D16B4874";
-    constexpr std::uint32_t resolver=0xab720;
-    // Validated E8 call instructions in the SPELL, ENCH and SCROLL rule loops.
-    constexpr std::uint32_t callers[]={
-        0xe20c7,0xe22a7,0xe2318,0xe2397,0xe29b3,0xe2bf9,0xe2ed5,0xe3a06,0xe3bd5,
-        0xecee9,0xed349,0xed3c9,0xed48b,0xed559,0xed7c1,0xed99a,0xedb81,
-        0x12a9d9,0x12abc6,0x12ad09,0x12ad89,0x12b5d1,0x12b815,0x12baf7,0x12bd09,0x12bed7};
+    struct SkyPatcherBuild {
+        std::string_view fileHash;
+        std::string_view functionHash;
+        std::uint32_t resolver;
+        // Direct calls in the SPELL, ENCH and SCROLL rule loops, in RVA order.
+        std::array<std::uint32_t, 26> callers;
+    };
+    constexpr SkyPatcherBuild aeBuild{
+        "8A1CD86768551F7F353C1F53E84F8C7D1C3EE5E33C2FAD8487B0F2B2C4BA8AE6",
+        "529202AD4763EEA354CEE89D198BC432B6079CC244234032309B8980D16B4874",
+        0xab720,
+        {0xe20c7,0xe22a7,0xe2318,0xe2397,0xe29b3,0xe2bf9,0xe2ed5,0xe3a06,0xe3bd5,
+         0xecee9,0xed349,0xed3c9,0xed48b,0xed559,0xed7c1,0xed99a,0xedb81,
+         0x12a9d9,0x12abc6,0x12ad09,0x12ad89,0x12b5d1,0x12b815,0x12baf7,0x12bd09,0x12bed7}};
+#ifdef STARTUP_UNIVERSAL
+    constexpr SkyPatcherBuild seBuild{
+        "9BBEBB54672EE3327A27462EA3627E4A30F336BE8C7B83E8D711A0AC1FC054E4",
+        "298E8CB581D120AADF46F6D400D6AD87D732795BF396F1F061CF4253F5F705EF",
+        0xab650,
+        {0xe1ff7,0xe21d7,0xe2248,0xe22c7,0xe28e3,0xe2b29,0xe2e05,0xe3936,0xe3b05,
+         0xece19,0xed279,0xed2f9,0xed3bb,0xed489,0xed6f1,0xed8ca,0xedab1,
+         0x12a909,0x12aaf6,0x12ac39,0x12acb9,0x12b501,0x12b745,0x12ba27,0x12bc39,0x12be07}};
+#endif
     static_assert(sizeof(std::string)==32);
     Resolve native{};
 #if defined(STARTUP_PREPARE)
@@ -123,7 +138,14 @@ namespace {
         const bool fast=std::filesystem::exists(L"Data\\SKSE\\Plugins\\SkyrimStartupForms.fast");
         if (verify==fast || native) return false;
 #endif
-        const auto base=startup::modules::confirmed(L"SkyPatcher.dll",supported,resolver,1070,functionHash);
+#ifdef STARTUP_UNIVERSAL
+        const auto& build = REL::Module::get().version() == SKSE::RUNTIME_SSE_1_5_97 ? seBuild : aeBuild;
+#else
+        const auto& build = aeBuild;
+#endif
+        const auto resolver = build.resolver;
+        const auto& callers = build.callers;
+        const auto base=startup::modules::confirmed(L"SkyPatcher.dll",build.fileHash,resolver,1070,build.functionHash);
         if (!base) return false;
         for (auto a:callers)
             if (!startup::modules::directCall(base+a,base+resolver)) return false;

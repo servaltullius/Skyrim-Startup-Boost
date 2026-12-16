@@ -1,4 +1,4 @@
-// Steam 1.6.1170 only. Profile the EnableParent path during data loading.
+// Profile the EnableParent path during data loading.
 // Default and .audit always call the engine. .fast is for an isolated trial.
 #include "PCH.h"
 #include <RE/E/ExtraEnableStateChildren.h>
@@ -46,10 +46,9 @@ namespace {
     std::uint64_t since(Clock::time_point t) {
         return std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-t).count();
     }
-    // ExtraDataList's AE lock follows BaseExtraList. The native getter also
-    // takes a read lock, as it does inside the original writer.
+    // The native getter also takes a read lock, as it does inside the original writer.
     RE::BSReadWriteLock& lockFor(Extra* p) {
-        return *reinterpret_cast<RE::BSReadWriteLock*>(reinterpret_cast<std::uintptr_t>(p)+0x18);
+        return REL::RelocateMemberIfNewer<RE::BSReadWriteLock>(SKSE::RUNTIME_SSE_1_6_629,p,0x10,0x18);
     }
     Node* headOf(Children* c) {
         if (!c || c->children.empty()) return nullptr;
@@ -115,7 +114,7 @@ namespace {
                         inserted=false;
                     }
                     // Nothing can change between search and prepend while the
-                    // AE list write lock is held. Only verified misses qualify.
+                    // list write lock is held. Only verified misses qualify.
                     if (mode==Mode::fast && decision==Result::absent && count>=256 &&
                         order.room() && !disabled.load()) {
                         info->children.push_front(*id);
@@ -163,15 +162,41 @@ namespace {
     }
 
 
-    bool install() {
-        const auto fn=REL::ID(11749).address();
-        const auto call=REL::ID(11596).address()+1339;
-        auto* bytes=reinterpret_cast<const unsigned char*>(fn);
+    std::uint64_t block(std::uintptr_t address,unsigned length) noexcept {
+        const auto* bytes=reinterpret_cast<const unsigned char*>(address);
         std::uint64_t hash=0xcbf29ce484222325ull;
-        for (unsigned i=0;i<400;++i) hash=(hash^bytes[i])*0x100000001b3ull;
+        for (unsigned i=0;i<length;++i) hash=(hash^bytes[i])*0x100000001b3ull;
+        return hash;
+    }
+
+    bool install() {
+        const auto& module=REL::Module::get();
+        const auto image=module.base();
+        std::uintptr_t fn{}, call{};
+        bool compatible{};
+#ifdef STARTUP_UNIVERSAL
+        if (module.version()==SKSE::RUNTIME_SSE_1_5_97) {
+            fn=REL::ID(11603).address();
+            call=REL::ID(11450).address()+0x552;
+            // The SE caller likewise passes the parent's ExtraDataList and the child's handle.
+            compatible=fn==image+0x115220 && call==image+0x10bc92 &&
+                block(fn,0x1a6)==0x460169590bc44c40ull &&
+                block(call-10,32)==0x006eaeed444737f1ull;
+        } else
+#endif
+        if (module.version()==runtime) {
+            fn=REL::ID(11749).address();
+            call=REL::ID(11596).address()+1339;
+            compatible=fn==image+0x1603b0 && call==image+0x1585fb &&
+                block(fn,400)==0xc4be98e3d74a45c5ull;
+        }
+        if (!compatible) {
+            SKSE::log::warn("ChildWalk inactive: unexpected runtime or plugin conflict");
+            return false;
+        }
         std::int32_t relative{};
         std::memcpy(&relative,reinterpret_cast<void*>(call+1),sizeof(relative));
-        if (hash!=0xc4be98e3d74a45c5ull || *reinterpret_cast<unsigned char*>(call)!=0xe8 ||
+        if (*reinterpret_cast<const unsigned char*>(call)!=0xe8 ||
             call+5+relative!=fn) {
             SKSE::log::warn("ChildWalk inactive: unexpected runtime or plugin conflict");
             return false;

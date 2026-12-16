@@ -560,6 +560,17 @@ namespace {
         }
         Word mismatch = original;
         ++mismatch.back();
+        // SE 1.5.97 construct call starts three bytes before a cache-line boundary.
+        auto* split = mem + 61;
+        CHECK(VirtualProtect(split, 8, PAGE_EXECUTE_READWRITE, &old));
+        std::memcpy(split, original.data(), original.size());
+        CHECK(VirtualProtect(split, 8, PAGE_EXECUTE_READ, &old));
+        const auto splitAddress = reinterpret_cast<std::uintptr_t>(split);
+        TextPatchSite se{splitAddress, original, std::span{call}.first(5)};
+        TextPatchSite reject{splitAddress, mismatch, std::span{call}.first(5)};
+        CHECK(!reject.install() && se.install() && !std::memcmp(split, call, 5));
+        CHECK(se.rollback() && !std::memcmp(split, original.data(), original.size()));
+        CHECK(protection(split) == PAGE_EXECUTE_READ);
         TextPatchSite wrong{addr, mismatch, call};
         TextPatchSite empty{addr, original, {}};
         TextPatchSite full{addr, original, original};

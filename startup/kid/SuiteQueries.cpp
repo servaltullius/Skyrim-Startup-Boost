@@ -1,7 +1,7 @@
 #include "PCH.h"
 #include "../suite/SuiteModules.h"
 #include "../suite/SuiteMinHook.h"
-#include "../combo/MatchModule.h"
+#include "KidLayout.h"
 #include "QueryCandidates.h"
 #include <chrono>
 #ifdef STARTUP_KID_TRIAL
@@ -65,7 +65,7 @@ namespace startup::suite::KidQueries {
             std::string result;
             bool usable{};
             try {
-                usable = kidtrial::sanitize(value, result, reinterpret_cast<int(*)(int)>(kidBase + 0xcd510));
+                usable = kidtrial::sanitize(value, result, reinterpret_cast<int(*)(int)>(kidBase + kid34::layout().upper.offset));
             } catch (...) { w->failed = true; }
             ++w->paths;
             w->pathUsed += usable;
@@ -84,8 +84,8 @@ namespace startup::suite::KidQueries {
 
         extern "C" const kidtrial::Row* KidSelect(const std::string& word) noexcept {
             using Row = kidtrial::Row;
-            const auto first = *reinterpret_cast<const Row* const*>(kidBase + 0x17f450);
-            const auto last = *reinterpret_cast<const Row* const*>(kidBase + 0x17f458);
+            const auto first = *reinterpret_cast<const Row* const*>(kidBase + kid34::layout().rows);
+            const auto last = *reinterpret_cast<const Row* const*>(kidBase + kid34::layout().rows + sizeof(void*));
             auto* w = current;
             if (!w || w->failed) return first;
             const auto start = Clock::now();
@@ -194,22 +194,14 @@ namespace startup::suite::KidQueries {
 
     void start() {
         // KID 3.4.0.1. Check all three entry points before changing any of them.
-        const auto image = modules::confirmed(L"po3_KeywordItemDistributor.dll",
-            "E7526B84193E04CAB0B73735698311A36C0851C3726C7EF6CF57E2C6AA2065CE", 0x9ac00, 3270,
-            "858690D95112E64013AB62405A760DDDD958C96A9FC71E2C6CB9FF75B04F9346");
-        auto same = [&](std::size_t offset, std::size_t size, std::string_view digest) {
-            return modules::sha256(StartupShaders::View{
-                reinterpret_cast<const StartupShaders::Byte*>(image + offset), size}) == digest;
-        };
-        if (!image || !same(0x5a8a0, 394, "6E2322EE9B765E56638636BD5ADACB95A7FF108223D23D4CA1B232EBF11CAB33")
-                   || !same(0x904a0, 595, "370325D0B50054795F230399C5A8BEF913169BF3E0EABC0E4D64980B4942F1E6")) {
+        const auto& build = kid34::layout();
+        const auto image = build.confirm(build.handler);
+        if (!image || !build.lookup.matches(image) || !build.depends.matches(image)) {
             SKSE::log::info("QUERY_START skipped=absent_or_unsupported");
             return;
         }
 #ifdef STARTUP_KID_TRIAL
-        if (!same(0x46f80, 0x4743d-0x46f80, "19D42141C1F51F9E801CCED38E9D7293562EB304E7CA00C31185AC4808599B20")
-            || !same(0xcd510, 0x2c, "AA3CD213223C9B521C698A2EA9A499879F8FAEF9F2C1FE252E275B5F2A9FA2DE")
-            || !same(0x7b520, 0x8de10-0x7b520, "09FC59839B943743EFB22EF58ECB543F3DCC3527B52E32E830F1D0A3096B2874")) {
+        if (!build.path.matches(image) || !build.upper.matches(image) || !build.loops.matches(image)) {
             SKSE::log::info("QUERY_START skipped=unsupported_trial");
             return;
         }
@@ -220,10 +212,10 @@ namespace startup::suite::KidQueries {
             return MH_CreateHook(targets[i], reinterpret_cast<void*>(callback),
                                  reinterpret_cast<void**>(&original)) == MH_OK;
         };
-        installed = SuiteMinHook::initialize() == MH_OK && bind(0, 0x9ac00, receive, handler)
-            && bind(1, 0x5a8a0, lookup, findKeyword) && bind(2, 0x904a0, depends, dependsOn)
+        installed = SuiteMinHook::initialize() == MH_OK && bind(0, build.handler.offset, receive, handler)
+            && bind(1, build.lookup.offset, lookup, findKeyword) && bind(2, build.depends.offset, depends, dependsOn)
 #ifdef STARTUP_KID_TRIAL
-            && bind(3, 0x46f80, sanitize, originalPath)
+            && bind(3, build.path.offset, sanitize, originalPath)
             && [&] {
                 for (unsigned i = 0; i < std::size(KidLoops); ++i) {
                     const auto rva = i ? 0x7c9b0 + (i - 1) * 0x1030 : 0x7b520;

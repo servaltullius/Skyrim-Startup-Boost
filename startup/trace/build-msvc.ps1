@@ -57,6 +57,7 @@ param(
     [switch]$Beta1,
     [switch]$Beta2,
     [switch]$NexusTrial,
+    [switch]$Universal,
     [switch]$SceneRegistryTrial,
     [switch]$PipelineTrial,
     [switch]$Phase3,
@@ -109,6 +110,7 @@ function Restore-SuiteFixtures($Fixtures) {
     return $failed
 }
 
+if ($Universal -and (!$NexusTrial -or $SceneRegistryTrial -or $PipelineTrial)) { throw 'Universal requires NexusTrial alone.' }
 if ($SceneRegistryTrial -and (!$NexusTrial -or $PipelineTrial)) { throw 'SceneRegistryTrial requires NexusTrial alone.' }
 if ($PipelineTrial -and !$NexusTrial) { throw 'PipelineTrial requires NexusTrial.' }
 if ($NexusTrial) {
@@ -117,7 +119,7 @@ if ($NexusTrial) {
 }
 if ($Beta2) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','Beta2','NexusTrial','SceneRegistryTrial','PipelineTrial') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','Beta2','NexusTrial','Universal','SceneRegistryTrial','PipelineTrial') {
             throw 'Beta2 excludes other build modes and experiments.'
         }
     }
@@ -150,7 +152,7 @@ if ($CastTrial -and !$OarTrial) { throw 'Use CastTrial with OarTrial and a separ
 if ($TestStartupSuite -and !$ActiveStartupSuite) { throw 'Use TestStartupSuite with ActiveStartupSuite.' }
 if ($ActiveStartupSuite) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Beta2','NexusTrial','SceneRegistryTrial','PipelineTrial','Phase3','QueryTrial','LoaderStudy','OverlapStudy','RootTrial','AttrTrial','KidTrial','OarFclTrial','ComboTrial','EngineTrial') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Beta2','NexusTrial','Universal','SceneRegistryTrial','PipelineTrial','Phase3','QueryTrial','LoaderStudy','OverlapStudy','RootTrial','AttrTrial','KidTrial','OarFclTrial','ComboTrial','EngineTrial') {
             throw 'Select the integrated startup suite only.'
         }
     }
@@ -492,6 +494,7 @@ try {
     if ($NexusTrial) {
         $Phase3 = $true
         $compile += '/DSTARTUP_NEXUS_TRIAL=1'
+        if ($Universal) { $compile += '/DSTARTUP_UNIVERSAL=1' }
         if ($SceneRegistryTrial) { $compile += '/DSTARTUP_SCENE_REGISTRY=1' }
         if ($PipelineTrial) { $compile += '/DSTARTUP_PIPELINE_TRIAL=1' }
     }
@@ -528,6 +531,15 @@ try {
             cl.exe @flags
             if ($LASTEXITCODE) { throw 'MinHook hde64 compile failed' }
             $testFlags=@($compile | Where-Object { $_ -ne $source -and $_ -ne "/Fo$base.obj" })
+            if ($Universal) {
+                cl.exe @testFlags "/Fo$test.Universal.obj" "tests\Universal.cpp"
+                if ($LASTEXITCODE) { throw 'Universal policy test compilation failed' }
+                $policyLink = @('/nologo','/machine:x64',"/out:$test.Universal.exe","$test.Universal.obj") + $sdkFlags.Library
+                link.exe @policyLink
+                if ($LASTEXITCODE) { throw 'Universal policy test link failed' }
+                & "$test.Universal.exe"
+                if ($LASTEXITCODE) { throw 'Universal policy test failed' }
+            }
             cl.exe @testFlags "/Fo$test.obj" "tests\$stem.cpp"
             if ($LASTEXITCODE) { throw "$stem test compilation failed" }
             $testLink=@('/nologo','/machine:x64',"/out:$test.exe","$test.obj",$hde) + $mhObj + $sdkFlags.Library
@@ -814,7 +826,7 @@ try {
         if ($ActiveStartupSuite) { Write-Output "PASS export $item" }
     }
     if ($ActiveStartupSuite) {
-        $iniSource = if ($NexusTrial) { '.\startup\suite\NexusTrial.ini' } elseif ($Beta2) { '.\startup\suite\Beta2.ini' } elseif ($Beta1) { '.\startup\suite\Beta1.ini' } else { '.\startup\suite\ActiveStartupSuite.ini' }
+        $iniSource = if ($Universal) { '.\startup\suite\Universal.ini' } elseif ($NexusTrial) { '.\startup\suite\NexusTrial.ini' } elseif ($Beta2) { '.\startup\suite\Beta2.ini' } elseif ($Beta1) { '.\startup\suite\Beta1.ini' } else { '.\startup\suite\ActiveStartupSuite.ini' }
         Copy-Item -LiteralPath $iniSource -Destination "$base.ini"
         if ($OarTrial -and !$Beta1) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[OarProjects]`r`nEnabled=1`r`nAudit=0" }
         if (!$NexusTrial -and $Phase3) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "DiscoverRoots=1`r`n`r`n[WheelerPixels]`r`nEnabled=1`r`nAudit=0" }

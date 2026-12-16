@@ -26,7 +26,16 @@ namespace startup::suite {
     namespace {
         constexpr char name[] = "ActiveStartupSuite";
         constexpr auto runtime = SKSE::RUNTIME_SSE_1_6_1170;
-#ifdef STARTUP_SCENE_REGISTRY
+        constexpr bool supports(REL::Version candidate) {
+#ifdef STARTUP_UNIVERSAL
+            if (candidate == SKSE::RUNTIME_SSE_1_5_97) return true;
+#endif
+            return candidate == runtime;
+        }
+#ifdef STARTUP_UNIVERSAL
+        constexpr REL::Version version{1, 2, 1, 12};
+        static_assert(moduleCount == 19);
+#elif defined(STARTUP_SCENE_REGISTRY)
         constexpr REL::Version version{1, 2, 1, 10};
         static_assert(moduleCount == 19);
 #elif defined(STARTUP_PIPELINE_TRIAL)
@@ -388,18 +397,22 @@ SKSE_PLUGIN_VERSION = [] {
     SKSE::PluginVersionData v{};
     v.PluginName(startup::suite::name);
     v.PluginVersion(startup::suite::version);
+#ifdef STARTUP_UNIVERSAL
+    v.CompatibleVersions({SKSE::RUNTIME_SSE_1_5_97, startup::suite::runtime});
+#else
     v.CompatibleVersions({startup::suite::runtime});
+#endif
     return v;
 }();
 
 SKSE_PLUGIN_QUERY(const SKSE::QueryInterface* skse, SKSE::PluginInfo* info) {
     using namespace startup::suite;
-    if (!skse || !info || skse->IsEditor() || skse->RuntimeVersion() != runtime) return false;
+    if (!skse || !info || skse->IsEditor() || !supports(skse->RuntimeVersion())) return false;
     *info = {SKSE::PluginInfo::kVersion, name, version.pack()};
     return true;
 }
 
 SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* skse) {
-    if (!skse || skse->IsEditor() || skse->RuntimeVersion() != startup::suite::runtime) return false;
+    if (!skse || skse->IsEditor() || !startup::suite::supports(skse->RuntimeVersion())) return false;
     return startup::suite::load(skse);
 }

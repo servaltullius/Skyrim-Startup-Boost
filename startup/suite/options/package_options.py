@@ -5,7 +5,7 @@ from startup.suite import package_suite as pkg
 from startup.suite.package_nexus import BOOST
 d=Path(sys.argv[1])
 src=d/'sources'
-core=next((d.parents[1]/'dist').glob('*Boost*MO2.zip'))
+core=d.parents[1]/'dist'/f'Skyrim-Startup-Boost-SKSE-AE1170-{BOOST}-MO2.zip'
 assert pkg.digest(core.read_bytes())=="A892B0E49D00F6A8B1AA65116C8776BF75159AA80522AE3BF298E9EF3233F695"
 pkg.check_manifest(pkg.read_archive(core.read_bytes()),BOOST)
 for kind in ('Full','USVFS','MO2'):

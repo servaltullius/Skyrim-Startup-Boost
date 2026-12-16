@@ -68,19 +68,42 @@ namespace {
     }
 
     bool install() {
-        // Steam AE 1.6.1170, Address Library. Refuse other layouts and altered calls.
-        const auto base=REL::ID(36548).address();
-        if (base!=REL::Module::get().base()+0x641190) return false;
-        const auto call=base+1044;
-        if (block(call)!=0x4d4fbee1a1db0bd3ull ||
-            block(base+1103)!=0xf5c7f19df80e6a0bull ||
-            block(base+1163)!=0xa752f8c30e22d472ull) return false;
+        const auto& module=REL::Module::get();
+        const auto image=module.base();
+        std::uintptr_t call{}, sleepSlot{};
+#ifdef STARTUP_UNIVERSAL
+        if (module.version()==SKSE::RUNTIME_SSE_1_5_97) {
+            // SE calls a separate TESInitThread message pump immediately after starting the worker.
+            const auto pump=REL::ID(35632).address();
+            if (pump!=image+0x5b8620 ||
+                block(pump+0x17)!=0x088c8f09972ba92cfull ||
+                block(pump+0x52)!=0x4acea33fc550cdd1ull ||
+                block(pump+0x8b)!=0x2174e099927e07ffull) return false;
+            const auto dispatch=image+0x5af071;
+            const auto* dispatchBytes=reinterpret_cast<const unsigned char*>(dispatch);
+            std::int32_t displacement{};
+            std::memcpy(&displacement,dispatchBytes+1,sizeof(displacement));
+            if (dispatchBytes[0]!=0xe8 || dispatch+5+displacement!=pump) return false;
+            call=pump+0x17;
+            sleepSlot=image+0x1509500;
+        } else
+#endif
+        {
+            if (module.version()!=runtime) return false;
+            const auto init=REL::ID(36548).address();
+            if (init!=image+0x641190) return false;
+            call=init+1044;
+            if (block(call)!=0x4d4fbee1a1db0bd3ull ||
+                block(init+1103)!=0xf5c7f19df80e6a0bull ||
+                block(init+1163)!=0xa752f8c30e22d472ull) return false;
+            sleepSlot=image+0x174f4c0;
+        }
         const auto p=reinterpret_cast<const unsigned char*>(call);
         if (p[0]!=0xff || p[1]!=0x15) return false;
         std::int32_t delta{};
         std::memcpy(&delta,p+2,sizeof(delta));
         const auto slot=call+6+delta;
-        if (slot!=REL::Module::get().base()+0x174f4c0) return false;
+        if (slot!=sleepSlot) return false;
         auto actual=*reinterpret_cast<decltype(&Sleep) const*>(slot);
         if (actual!=&Sleep) return false;
         if (!enabled) return true;

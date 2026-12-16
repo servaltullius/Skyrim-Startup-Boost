@@ -147,6 +147,9 @@ namespace {
             plain(folder, true);
         }
         Path file = folder / L"fonts-v1.bin";
+#ifdef STARTUP_UNIVERSAL
+        if (REL::Module::get().version() == SKSE::RUNTIME_SSE_1_5_97) file = folder / L"fonts-se1597-v1.bin";
+#endif
         if (std::filesystem::exists(file)) plain(file, false);
         return file;
     }
@@ -167,7 +170,7 @@ namespace {
     }
 
     void onComputeBound(void* shape, float* outRect) {
-        // Reproduce overwritten MOVUPS xmmword ptr [RBP-0x51], XMM0 (zeroing 16B).
+        // Reproduce the displaced MOVUPS that zeroed the 16-byte output rectangle.
         std::memset(outRect, 0, 16);
         auto* s = session;
         if (!s) {
@@ -593,27 +596,67 @@ namespace {
         return true;
     }
 
+    struct FontFunction { uint32_t id, rva, length; uint64_t hash; };
+    struct FontLayout {
+        FontFunction shapeParser, shapeRead, fontRead, streamCtor, fontLoader, pathAlloc;
+        FontFunction streamReadBytes, streamSetPos, streamDtor, pathShrink;
+        uint32_t fontSite, shapeSite, boundsSite;
+        std::array<Byte, 7> boundsBytes;
+    };
+
+    constexpr FontLayout kAe1170{
+        {88270, 0x1102360, 3180, 0x0de39f5ce9129e9cull},
+        {88271, 0x1102fd0, 45,   0x36fb06370b348b93ull},
+        {88846, 0x1136940, 4069, 0x275a277f9a1c5b78ull},
+        {85164, 0x1052210, 199,  0xb0a14ef77daf2dbcull},
+        {87619, 0x10e0310}, {88175, 0x10ff300},
+        {85198, 0x1053c40}, {85202, 0x1054060}, {85166, 0x10522f0}, {88275, 0x1103d90},
+        0x10e0422, 0x11372ff, 0x1137341, {0x0f, 0x11, 0x45, 0xaf, 0xff, 0x50, 0x28}
+    };
+
+#ifdef STARTUP_UNIVERSAL
+    // The SE GFxStream and loader keep the field layout used by the hooks.
+    // The DefineFont3 shape loop and its following bounds call use SE stack offsets.
+    constexpr FontLayout kSe1597{
+        {86118, 0x10148b0, 3077, 0xd1a9992f1517f24aull},
+        {86119, 0x10154c0, 45,   0x78c39d77b8859633ull},
+        {86754, 0x10400a0, 4053, 0xe0a3441e989284c0ull},
+        {83217, 0xf709f0, 203,   0x18d7378dae3f5127ull},
+        {83061, 0xf6a6b0, 475,   0x579c85837d9577adull},
+        {86039, 0x1011ba0, 165,  0xa5a3f37ca57f41a5ull},
+        {83249, 0xf72350, 66,    0xd422cc2b4b21d87bull},
+        {83253, 0xf72790, 113,   0x19601bb4fe2669e1ull},
+        {83218, 0xf70ad0, 83,    0x5676adbe5d1c1bb9ull},
+        {86123, 0x1016370, 128,  0x8003eafb1240c610ull},
+        0xf6a835, 0x1040aa8, 0x1040ae5, {0x0f, 0x11, 0x45, 0xdf, 0xff, 0x50, 0x28}
+    };
+#endif
+
     bool attachHooks(Session& s) {
-        const auto base = REL::Module::get().base();
-        struct Check { uint64_t id; uint32_t rva; uint32_t len; uint64_t hash; };
-        constexpr Check checks[] = {
-            {88270, 0x1102360, 3180, 0x0de39f5ce9129e9cull},
-            {88271, 0x1102fd0, 45,   0x36fb06370b348b93ull},
-            {88846, 0x1136940, 4069, 0x275a277f9a1c5b78ull},
-            {85164, 0x1052210, 199,  0xb0a14ef77daf2dbcull},
+        const auto& module = REL::Module::get();
+        const auto version = module.version();
+        const FontLayout* layout = nullptr;
+        if (version == kRuntime) layout = &kAe1170;
+#ifdef STARTUP_UNIVERSAL
+        if (version == SKSE::RUNTIME_SSE_1_5_97) layout = &kSe1597;
+#endif
+        if (!layout) {
+            s.error = 1;
+            return false;
+        }
+        const auto& font = *layout;
+        const auto base = module.base();
+        const FontFunction checks[] = {
+            font.shapeParser, font.shapeRead, font.fontRead, font.streamCtor, font.fontLoader, font.pathAlloc,
+            font.streamReadBytes, font.streamSetPos, font.streamDtor, font.pathShrink
         };
         for (const auto& c : checks) {
             const auto addr = REL::ID(c.id).address();
             if (addr != base + c.rva ||
-                fnv1a({reinterpret_cast<const Byte*>(addr), c.len}) != c.hash) {
-                s.error = static_cast<uint32_t>(c.id);
+                (c.length && fnv1a({reinterpret_cast<const Byte*>(addr), c.length}) != c.hash)) {
+                s.error = c.id;
                 return false;
             }
-        }
-        if (REL::ID(87619).address() != base + 0x10e0310 ||
-            REL::ID(88175).address() != base + 0x10ff300) {
-            s.error = 87619;
-            return false;
         }
 
         auto checkCall = [](uintptr_t site, uintptr_t target) noexcept {
@@ -624,29 +667,28 @@ namespace {
             return site + 5 + rel == target;
         };
 
-        const uintptr_t siteFont = base + 0x10e0422;
-        const uintptr_t siteShape = base + 0x11372ff;
-        const uintptr_t siteBound = base + 0x1137341;
+        const uintptr_t siteFont = base + font.fontSite;
+        const uintptr_t siteShape = base + font.shapeSite;
+        const uintptr_t siteBound = base + font.boundsSite;
 
-        if (!checkCall(siteFont, base + 0x1136940) ||
-            !checkCall(siteShape, base + 0x1102fd0)) {
+        if (!checkCall(siteFont, base + font.fontRead.rva) ||
+            !checkCall(siteShape, base + font.shapeRead.rva)) {
             s.error = 2;
             return false;
         }
-        constexpr Byte expectBound[7] = {0x0f, 0x11, 0x45, 0xaf, 0xff, 0x50, 0x28};
-        if (std::memcmp(reinterpret_cast<const void*>(siteBound), expectBound, sizeof(expectBound)) != 0) {
+        if (std::memcmp(reinterpret_cast<const void*>(siteBound), font.boundsBytes.data(), font.boundsBytes.size()) != 0) {
             s.error = 3;
             return false;
         }
 
-        s.origFontRead = reinterpret_cast<FontReadFn>(base + 0x1136940);
-        s.origShapeRead = reinterpret_cast<ShapeReadWrapFn>(base + 0x1102fd0);
-        s.streamReadBytes = reinterpret_cast<StreamReadBytesFn>(base + 0x1053c40);
-        s.streamSetPos = reinterpret_cast<StreamSetPosFn>(base + 0x1054060);
-        s.inMemStreamCtor = reinterpret_cast<InMemStreamCtorFn>(base + 0x1052210);
-        s.streamDtor = reinterpret_cast<StreamDtorFn>(base + 0x10522f0);
-        s.pathAlloc = reinterpret_cast<PathAllocFn>(base + 0x10ff300);
-        s.pathShrink = reinterpret_cast<PathShrinkFn>(base + 0x1103d90);
+        s.origFontRead = reinterpret_cast<FontReadFn>(base + font.fontRead.rva);
+        s.origShapeRead = reinterpret_cast<ShapeReadWrapFn>(base + font.shapeRead.rva);
+        s.streamReadBytes = reinterpret_cast<StreamReadBytesFn>(base + font.streamReadBytes.rva);
+        s.streamSetPos = reinterpret_cast<StreamSetPosFn>(base + font.streamSetPos.rva);
+        s.inMemStreamCtor = reinterpret_cast<InMemStreamCtorFn>(base + font.streamCtor.rva);
+        s.streamDtor = reinterpret_cast<StreamDtorFn>(base + font.streamDtor.rva);
+        s.pathAlloc = reinterpret_cast<PathAllocFn>(base + font.pathAlloc.rva);
+        s.pathShrink = reinterpret_cast<PathShrinkFn>(base + font.pathShrink.rva);
 
         // Pre-allocate all trampoline stubs BEFORE modifying any executable .text bytes.
         auto& tramp = SKSE::GetTrampoline();

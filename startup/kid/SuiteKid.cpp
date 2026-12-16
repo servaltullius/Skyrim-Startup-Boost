@@ -1,7 +1,7 @@
 #include "PCH.h"
 #include "../suite/SuiteModules.h"
 #include "../suite/SuiteMinHook.h"
-#include "../combo/MatchModule.h"
+#include "KidLayout.h"
 #include "RuntimeIndex.h"
 #include <intrin.h>
 
@@ -57,14 +57,14 @@ namespace startup::suite::KidIndex {
                 reinterpret_cast<Find>(image+rva)(nullptr,&it,&value);
                 return it!=*reinterpret_cast<const void* const*>(image+end);
             };
-            return contains(0x52640,0x17f170) || contains(0x52830,0x17f1a8);
+            return contains(0x52640,kid34::layout().firstEnd) || contains(0x52830,kid34::layout().secondEnd);
         }
 
         auto nanos(Clock::time_point from) {
             return std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-from).count();
         }
         std::shared_ptr<const Index> quick(std::span<const Rule> rules,RE::FormType kind) {
-            thread_local const bool ascii=Index::compatible(reinterpret_cast<int(*)(int)>(image+0xcd53c));
+            thread_local const bool ascii=Index::compatible(reinterpret_cast<int(*)(int)>(image+kid34::layout().lower.offset));
             // Groups own immutable indices until finish. A weak TLS entry
             // cannot keep game pointers alive after this startup window.
             struct Last {
@@ -98,7 +98,7 @@ namespace startup::suite::KidIndex {
             // KID links its own CRT. The suite's LC_CTYPE cannot describe
             // KID's byte comparisons. Test its actual mapping per worker.
             thread_local const bool ascii=Index::compatible(
-                reinterpret_cast<int(*)(int)>(image+0xcd53c));
+                reinterpret_cast<int(*)(int)>(image+kid34::layout().lower.offset));
 #ifdef STARTUP_KID_TRIAL
             const auto before=trial ? Clock::now() : Clock::time_point{};
 #endif
@@ -244,7 +244,7 @@ namespace startup::suite::KidIndex {
             }
             if (!added.empty()) {
                 reinterpret_cast<bool(*)(RE::BGSKeywordForm*,const std::vector<Keyword*>&)>(
-                    image+0x9df80)(keywords,added);
+                    image+kid34::layout().addKeywords.offset)(keywords,added);
                 for (auto i:matched) ++rules[i].count;
             }
 #ifdef STARTUP_KID_TRIAL
@@ -287,27 +287,18 @@ namespace startup::suite::KidIndex {
     }
     void start() {
         using namespace startup::modules;
-        image=confirmed(L"po3_KeywordItemDistributor.dll",
-            "E7526B84193E04CAB0B73735698311A36C0851C3726C7EF6CF57E2C6AA2065CE",0x10070,0x4356,
-            "8F877AA1DBD4B86D083660F52CB7E3EC9803681DEF6B76AFCD6F494C98D59CFA");
-        auto same=[](std::size_t first,std::size_t last,std::string_view digest){
-            return modules::sha256(StartupShaders::View{reinterpret_cast<const StartupShaders::Byte*>(image+first),last-first})==digest;
-        };
-        if(!image || !same(0x7ed0,0x7f65,"003DE8B6CADDB52ED875BE608F3E846B0B4D10E5266B8A5953488F2682ED493A") ||
-           !same(0x17340,0x17e90,"2260C82AA5E0A572E2625E3654D1E5C7A770ED979A8DBCA3C1D7DC9D9ABC7BFD") ||
-           !same(0x47450,0x4807e,"64F8551B433048FB7D923557A5BC3FDF034C409D2FCFC94A6AE699633A730245") ||
-           !same(0xcd53c,0xcd566,"8AEE708FF7E3A23186DEF655C9D9AD59F043676F33E171EF0304216F8AA3B86E") ||
-           !same(0x155c0,0x15744,"AFF83C6585E8681D6266D693649E921F8253D8FA5F962D536CBCF84A11826E39") ||
-           !same(0x9df80,0x9e13f,"E328EF83A5D0E2CCF0375EEBA3CF3F895B72987C43DFE6EAA71BD6B9E6F31664")) {
+        const auto& build = kid34::layout();
+        image = build.confirm(build.distribute);
+        if (!image || !build.magic.matches(image) || !build.workers.matches(image) ||
+            !build.item.matches(image) || !build.lower.matches(image) ||
+            !build.destroy.matches(image) || !build.addKeywords.matches(image)) {
             SKSE::log::info("KID_INDEX skipped=absent_or_unsupported");
             return;
         }
         audit=settings().audit(Module::KidIndex);
 #ifdef STARTUP_KID_TRIAL
         if (settings().allows(Module::KidQueries)) {
-            trial=same(0x48910,0x4931d,"4D1F8A66ED4DBBC9686145751FD9D3EA5E94289B2D83905063398CD94A4794CF") &&
-                same(0x52640,0x52a20,"8711DB0BB145EAEF728FDE370374FC728ABBBE92B4496F64C8F0B9F5339CA61D") &&
-                same(0x5680,0x572e,"BA5E7A1A422F35A1A9CB53C1F25DDAC8F6DBD019D010F00F80B65008064572F0");
+            trial = build.filter.matches(image) && build.special.matches(image) && build.search.matches(image);
             audit=audit || settings().audit(Module::KidQueries);
             SKSE::log::info("KID_TRIAL active={} audit={}",int(trial),int(audit));
         }

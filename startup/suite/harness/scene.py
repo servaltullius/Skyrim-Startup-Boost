@@ -32,6 +32,13 @@ def prepare(
     dst = Path(".local") / ("opt2p1" + tag)
     template = "B19" if resave else "B17"
     original = (Path(__file__).parents[1] / "NexusTrial.ini").read_bytes()
+    if public and not (enabled or personal):
+        unified = (Path(__file__).parents[1] / "Universal.ini").read_bytes()
+        candidate = folder / "ActiveStartupSuite.ini"
+        if candidate.is_file() and candidate.read_bytes() == unified:
+            if unified.splitlines()[1:] != original.splitlines()[1:]:
+                raise ValueError("Unexpected universal settings drift")
+            original = unified
     if enabled:
         original = original.replace(b"[General]", b"[General]\r\nSceneRegistry=1", 1)
     files = render(template)
