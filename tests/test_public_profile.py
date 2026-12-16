@@ -58,6 +58,20 @@ class TestIsolatedProfile(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit(self.source, self.e, self.d / "game/SKSE")
 
+    def test_soak_import(self):
+        from startup.suite.harness.scene import prepare
+        import hashlib, runpy, contextlib
+        (self.e/"ActiveStartupSuite.dll").write_bytes(b"fixture")
+        (self.e/"ActiveStartupSuite.ini").write_bytes(Path("startup/suite/NexusTrial.ini").read_bytes())
+        with contextlib.chdir(self.d):
+            Path(".local").mkdir()
+            scripts=prepare("B99",self.e,hashlib.sha256(b"fixture").hexdigest(),False,stock=True,public="soak").resolve()
+        with patch.dict(os.environ,SPS_HARNESS_MO2=str(self.d),SPS_CLONE_PROFILE="SPS Suite QA B99"):
+            env=runpy.run_path(str(scripts/"integrity.py"))
+            for key in ("wait_save_files_stable","wait_world_ready","api","unwrap"):
+                self.assertTrue(callable(env[key]))
+            self.assertEqual(env["SAVES_DIR"].parent.name,"SPS Suite QA B99")
+
     def test_missing(self):
         data = dict(MCM, **{k: dict(count=1, keys="0" * 64, values={"a": "b"}) for k in GROUPS})
         for name in ("missing", "alias_mismatch"):

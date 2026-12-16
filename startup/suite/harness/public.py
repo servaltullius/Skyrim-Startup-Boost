@@ -106,6 +106,9 @@ $removed=$REMOVED
         replace(r, "$env:SPS_HARNESS_SAVE,'35'", "$slot,'35'")
     replace("integrity.py", 'os.environ["SPS_HARNESS_PROFILE"]', 'os.environ["SPS_CLONE_PROFILE"]')
     if long:
+        saved = render("B19")[Path("integrity.py")].decode()
+        helper = saved[saved.index("def wait_save_files_stable("):saved.index('if __name__ == "__main__":')]
+        replace("integrity.py", 'if __name__ == "__main__":', helper + 'if __name__ == "__main__":')
         replace(
             r,
             "    $env:SPS_CLONE_PROFILE=$null",
