@@ -85,6 +85,33 @@ class TestIsolatedProfile(unittest.TestCase):
                 self.assertTrue(callable(env[key]))
             self.assertEqual(env["SAVES_DIR"].parent.name, "SPS Suite QA B99")
 
+    def test_full(self):
+        import contextlib
+        import hashlib
+        from startup.suite.harness.scene import prepare
+
+        (self.e / "ActiveStartupSuite.dll").write_bytes(b"fixture")
+        (self.e / "ActiveStartupSuite.ini").write_bytes(
+            Path("startup/suite/NexusTrial.ini").read_bytes()
+        )
+        with contextlib.chdir(self.d):
+            Path(".local").mkdir()
+            d = prepare(
+                "B93",
+                self.e,
+                hashlib.sha256(b"fixture").hexdigest(),
+                False,
+                stock=True,
+                public="full-save",
+            )
+            body = (d / "run.ps1").read_text()
+            self.assertLess(body.index("Start-ProfileCopy"), body.index('vfs.ps1" $name install'))
+            self.assertLess(
+                body.index('launcher.ps1" $name restore'), body.index('vfs.ps1" $name restore')
+            )
+            self.assertIn("$script:useCandidate=$true", (d / "round.ps1").read_text())
+            self.assertIn("SPS_Settings_B93", (d / "integrity.py").read_text())
+
     def test_direct_modes(self):
         import contextlib
         import hashlib

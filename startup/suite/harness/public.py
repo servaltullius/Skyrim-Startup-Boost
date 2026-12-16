@@ -14,6 +14,9 @@ def isolate(d, tag, mode, source):
             raise ValueError((name, a))
         p.write_bytes(s.replace(a, b).encode())
 
+    full = mode == "full-save"
+    if full:
+        mode = "save"
     direct = mode in ("direct", "direct-installed")
     long = direct or mode in ("soak", "journey", "control-play")
     removed = mode in ("removed", "uninstall", "control-play", "direct")
@@ -168,4 +171,46 @@ $removed=$REMOVED
     python -B -m startup.suite.harness.soak $sess.port $sess.game_pid $d $slot 9 probe
     if($LASTEXITCODE){throw "Restart lookup failed"}
     $env:SPS_CLONE_PROFILE=$null""",
+        )
+
+    if full:
+        replace(r, "$script:useCandidate=$false", "$script:useCandidate=$true")
+        replace(
+            run,
+            '        & "$folder/round.ps1"',
+            '''        & "$PSScriptRoot/support/vfs.ps1" $name install
+        & "$PSScriptRoot/support/launcher.ps1" $name install
+        & "$folder/round.ps1"''',
+        )
+        replace(
+            run,
+            "        $failed=!",
+            """        if(Test-Path "$folder/launcher/initial.json"){& "$PSScriptRoot/support/launcher.ps1" $name restore}
+        $failed=!""",
+        )
+        replace(
+            r,
+            "    $launch=powershell.exe",
+            r"""    Confirm-Stock
+    $moHash=Get-Digest "$root/ModOrganizer.exe"
+    if($moHash -ne (Read-Record "$t/support/identity.json").built_sha256){throw 'Wrong launcher'}
+    Write-Record "$d/full.json" @{launcher=$moHash;usvfs='2P.1'}
+    $launch=powershell.exe""",
+        )
+        replace(
+            "support/vfs.ps1",
+            r"""-or (Get-Digest "$bin\$n") -ne $idMap[$n].candidate.sha256){throw 'Changed backup or candidate'}""",
+            r"""-or ($Action -eq 'install' -and (Get-Digest "$bin\$n") -ne $idMap[$n].candidate.sha256)){throw 'Changed backup or candidate'}""",
+        )
+        replace(
+            "support/vfs.ps1",
+            r"""            [IO.File]::Copy("$from\$n","$root\$n",$true)""",
+            r"""            $stage="$t/$Action-$n.tmp"
+            $want=if($useCandidate){$idMap[$n].candidate.sha256}else{$idMap[$n].stock.sha256}
+            $old=if($useCandidate){$idMap[$n].stock.sha256}else{$idMap[$n].candidate.sha256}
+            [IO.File]::Copy("$from\$n",$stage,$false)
+            Assert-Idle
+            if((Get-Digest $stage) -ne $want -or (Get-Digest "$root\$n") -ne $old){throw 'VFS drift'}
+            [IO.File]::Replace($stage,"$root\$n","$t/$Action-$n.prior")
+            if((Get-Digest "$t/$Action-$n.prior") -ne $old){throw 'VFS replaced unexpected file'}""",
         )
