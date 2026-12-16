@@ -41,6 +41,14 @@ def guard(log, enabled):
     return counts
 
 
+def low_load(launch, ready):
+    samples = (launch, ready)
+    require(all(s["seconds"] >= 3 and 0 <= s["background_cores"] <= s["logical_cores"] for s in samples),
+            "Incomplete CPU sample")
+    require(launch["within_two_cores"] is (launch["background_cores"] <= 2), "Launch gate drift")
+    return all(s["background_cores"] <= 2 for s in samples)
+
+
 def replay(tag, folder):
     d = Path(".local/opt2p1" + tag)
     p = d / "B1"
@@ -74,8 +82,7 @@ def replay(tag, folder):
     status = load(d / "session-after.json")
     require(not status["locked"] and not status["running"], "Unreleased session")
     require(
-        load(p / "bgload-launch.json")["within_two_cores"]
-        and load(p / "bgload-ready.json")["background_cores"] <= 2,
+        low_load(load(p / "bgload-launch.json"), load(p / "bgload-ready.json")),
         "Load gate",
     )
     world = load(p / "world.json")

@@ -20,7 +20,7 @@ from startup.usvfsOptional2p.compare import (
     verify_indoor,
 )
 from .pair import verify
-from .review_scene import guard
+from .review_scene import guard, low_load
 
 ROOT = Path(".local")
 
@@ -61,6 +61,8 @@ def collect():
             registry=guard(log(p, "ActiveStartupSuite"), True),
             kid=ordered(p),
         )
+        row["low_load"] = low_load(load(p / "bgload-launch.json"), load(p / "bgload-ready.json"))
+        require(row["low_load"] == (i != 34), "Historical CPU classification changed")
         if i != 34:
             world = load(p / "world.json")
             verify_indoor(world)
