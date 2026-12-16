@@ -1,4 +1,19 @@
-# Skyrim 시작 시간 개선 실험
+# Skyrim Startup Boost – SKSE
+
+**Early test · Steam 1.6.1170 / SKSE64 2.2.8 / MO2**
+Shortens startup to the main menu in large Skyrim mod lists. The internal plugin name remains ActiveStartupSuite.
+
+[Download Test 1](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.1.10-test.1) · [설치·제거 및 주의사항](startup/suite/docs/Boost.md) · [검증 기록](verification/suitePhase3/RESULTS.md#통합판-안정성-및-제거-후-재로드) · [Build and license](BUILD-BOOST.md)
+
+**MO2에서는 이름이 `-MO2.zip`으로 끝나는 파일만 설치하세요.** 기존 MO2·USVFS와 원본 모드는 유지합니다. 복제 프로필과 백업한 세이브에서만 시험하세요. 연속 로드 후 강제 이동 시 설치·제거 양쪽에서 충돌한 사례가 있습니다. 원인은 미확정입니다.
+
+Use a cloned profile and copies of paired ESS and SKSE saves. Back up logs before each run. Repeated loads followed by a forced transfer to Riverwood produced crashes with and without the plugin. Stop on the first fault. See the release notes before testing.
+
+## 개발 기록
+
+아래에는 과거 실험과 개인용 구성이 포함됩니다. 설치 안내는 위 링크를 사용하세요.
+
+## Skyrim 시작 시간 개선 실험
 
 ## 넥서스 1차 베타 후보 · ActiveStartupSuite 1.2.0 Beta 1
 

@@ -1,0 +1,26 @@
+# Skyrim Startup Boost – SKSE 1.2.1.10 Test 1
+
+Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
+
+## Corresponding source
+
+Get **Source code (zip)** for the tag and **Boost-Dependencies-1.2.1.10.zip** from [the same release](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.1.10-test.1). Extract the dependency ZIP into the directory containing this file. Preserve the hidden `.local` directory. Neither archive is for installation in MO2.
+
+- `lib/commonlibsse-ng` contains CommonLibSSE-NG v12.1.0 at 8ffc2b74af015f837de53cc02b0cb470a15678e4. The license, exceptions and attribution are included. The build generates a changed Trampoline.cpp with [prepare-optional.ps1](startup/combo/prepare-optional.ps1). See the notices inside the MO2 ZIP.
+- `lib/minhook-1.3.4` and `lib/spdlog-1.16.0` contain source and licenses. The xmake build uses the pinned packages, with compiled spdlog, std_format and wchar enabled. Skyrim VR is disabled. DirectXMath 2024.02 and DirectXTK 24.2.0 are fetched by xmake.
+- `.local/audit8` contains the exact MIT inputs used from [FasterSaveAndStartupLoading](https://github.com/theosw/FasterSaveAndStartupLoading/tree/ea3437b8a99acb39129d6c5b231f341d8e692618) and [AsyncShaderStartup](https://github.com/theosw/AsyncShaderStartup/tree/c78fc8a330ae57151c9b6b77999f63d71e4e093e). [nexus_sources.py](startup/suite/nexus_sources.py) checks their fingerprints and generates the integrated adapters without modifying upstream files.
+
+## Build
+
+Use Windows x64, PowerShell 7, Visual Studio 2026 MSVC 14.50 x64 developer environment with Windows SDK, xmake 3 and Python 3.13. Use a clean, short source path. Unset COMMONLIB_PREBUILT. Run from the source root. The initial build prepares the native library. Do not install the unrelated CRC target.
+
+```powershell
+$build = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
+./build.ps1 -BuildRoot $build.FullName -Configure -SkipPackage
+$lib = Join-Path $build.FullName 'SkyrimStartup/native/windows/x64/releasedbg'
+./startup/trace/build-msvc.ps1 -ActiveStartupSuite -TestStartupSuite -NexusTrial -SceneRegistryTrial -BuildRoot $build.FullName -PrebuiltLibDir $lib
+```
+
+Pair ActiveStartupSuite.dll with [NexusTrial.ini](startup/suite/NexusTrial.ini) renamed ActiveStartupSuite.ini. SceneRegistry is compiled but off in this configuration. No external MO2 tools or replacement files are needed. The package command `python -B -m startup.suite.package_nexus <pair-directory> --boost` accepts only the exact game-tested hashes. A new build needs separate verification. The build recipe does not promise byte-identical recompilation.
+
+The public history masks one local test slot name. Historical commit identifiers in benchmark records refer to the development repository. Local saves, crash dumps, logs, PDBs and personal builds are not distributed.
