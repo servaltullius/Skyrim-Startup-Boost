@@ -1,0 +1,228 @@
+"""Run one bounded active-play segment inside a verified, disposable MO2 profile."""
+
+import json
+import math
+import os
+from pathlib import Path
+import sys
+import time
+
+
+def run(port, pid, out, slot, phase):
+    sys.path.insert(0, str(out.parent.resolve()))
+    from integrity import api, unwrap, wait_world_ready, wait_save_files_stable, SAVES_DIR
+
+    if SAVES_DIR.parent.name != "SPS Suite QA " + slot.removeprefix("SPS_Isolated_"):
+        raise RuntimeError("Not an isolated session")
+    events = out / "play.jsonl"
+    started = time.monotonic()
+
+    def record(action, **data):
+        with events.open("a", encoding="utf8") as f:
+            f.write(json.dumps(dict(time=time.time(), phase=phase, action=action, **data)) + "\n")
+
+    def call(tool, **body):
+        reply = api(port, tool, body, timeout=20)
+        if not reply.get("ok"):
+            record(
+                "failed",
+                tool=tool,
+                operation=body.get("function", body.get("action")),
+                status=reply.get("status"),
+            )
+            raise RuntimeError((tool, body.get("action"), reply.get("status")))
+        return unwrap(reply)
+
+    def state():
+        info = call("inspect", kind="state")
+        if info["pid"] != pid:
+            raise RuntimeError("Wrong process")
+        return info
+
+    def ready():
+        wait_world_ready(port, 90)
+        st = state()
+        menus = call("menu", action="list")
+        if (
+            menus["messageBoxOpen"]
+            or "Loading Menu" in menus["openMenus"]
+            or "HUD Menu" not in menus["openMenus"]
+        ):
+            raise RuntimeError("Player unavailable")
+        return st
+
+    def actor(fn):
+        return call(
+            "papyrus", action="call", script="Actor", function=fn, self={"form": "0x14"}, timeoutMs=9000
+        )["returned"]
+
+    def details():
+        st = ready()
+        sc = call("inspect", kind="scene")
+        vm = call("inspect", kind="vm")
+        hp = call("inspect", kind="player")["actorValues"]["health"]["current"]
+        record(
+            "world",
+            frame=st["frame"],
+            cell=sc["cell"]["formId"],
+            exterior=bool(sc.get("worldspace")),
+            health=hp,
+            combat=actor("IsInCombat"),
+            overstressed=vm.get("overstressed"),
+            frozen=vm.get("frozenStacks"),
+            stacks=vm.get("runningStacks"),
+        )
+        return sc
+
+    def reload(name):
+        if not name.startswith("SPS_"):
+            raise RuntimeError("Non-test save")
+        state()
+        call("game", action="load", name=name)
+        time.sleep(5)
+        ready()
+        record("reload", slot=name, cell=details()["cell"]["formId"])
+
+    def move():
+        ready()
+        a = call("inspect", kind="scene")
+        settings = call("sps_input", action="capabilities")
+        if not settings["ready"] or settings["busy"] or settings["pid"] != pid:
+            raise RuntimeError("Input busy")
+        key = ("w", "s", "a", "d")[phase % 4]
+        call(
+            "sps_input",
+            action="sequence",
+            events=[
+                dict(action="look", dx=85, durationMs=250),
+                dict(action="down", key=key),
+                dict(action="wait", durationMs=700),
+                dict(action="up", key=key),
+            ],
+        )
+        time.sleep(2)
+        if call("sps_input", action="status")["held"]:
+            raise RuntimeError("Input still held")
+        b = call("inspect", kind="scene")
+        record("move", distance=round(math.dist(a["position"], b["position"]), 2))
+
+    def console(command):
+        ready()
+        call("console", command=command)
+
+    def journal():
+        ready()
+        call("menu", action="open", name="Journal Menu")
+        time.sleep(2)
+        opened = "Journal Menu" in call("menu", action="list")["openMenus"]
+        if opened:
+            call("menu", action="close", name="Journal Menu")
+        time.sleep(1)
+        record(
+            "journal",
+            opened=opened,
+            closed="Journal Menu" not in call("menu", action="list")["openMenus"],
+        )
+
+    def save():
+        name = f"{slot}_Play_{phase}"
+        ready()
+        if any((SAVES_DIR / (name + ext)).exists() for ext in (".ess", ".skse")):
+            raise RuntimeError("Slot collision")
+        call("game", action="save", name=name)
+        sizes = wait_save_files_stable(name)
+        record("save", slot=name, sizes=sizes)
+        reload(name)
+
+    kind = phase % 10
+    initial = details()
+    if kind == 0:
+        move()
+        journal()
+        save()
+    elif kind == 1:
+        console("coc Whiterun")
+        time.sleep(7)
+        record("outside", cell=details()["cell"]["formId"])
+        move()
+    elif kind == 2:
+        before = details()
+        result = call(
+            "papyrus",
+            action="call",
+            script="Game",
+            function="FastTravel",
+            args=[{"form": "0x000162A4"}],
+            timeoutMs=10000,
+        )
+        time.sleep(10)
+        after = details()
+        record(
+            "travel",
+            called=result["called"],
+            before=before["cell"]["formId"],
+            after=after["cell"]["formId"],
+            distance=round(math.dist(before["position"], after["position"])),
+            days=[before.get("daysPassed"), after.get("daysPassed")],
+        )
+    elif kind == 3:
+        move()
+        journal()
+        if not actor("IsInCombat"):
+            save()
+    elif kind == 4:
+        console("coc WhiterunDragonsreach")
+        time.sleep(8)
+        record("inside", cell=details()["cell"]["formId"])
+    elif kind == 5:
+        reload(slot)
+        move()
+    elif kind == 6:
+        console("coc Riverwood")
+        time.sleep(9)
+        details()
+        move()
+    elif kind == 7:
+        if phase == 7:
+            console("player.placeatme 00023ABE 1")
+            for _ in range(8):
+                time.sleep(2)
+                if actor("IsDead"):
+                    break
+                details()
+                if actor("IsInCombat"):
+                    move()
+        reload(slot)
+    elif kind == 8 and phase == 8:
+        save()
+        console("player.kill")
+        death = False
+        for _ in range(16):
+            time.sleep(0.4)
+            if actor("IsDead"):
+                death = True
+                break
+        record("death", observed=death)
+        time.sleep(14)
+        ready()
+        reload(slot)
+    else:
+        move()
+        journal()
+    last = state()["frame"]
+    while time.monotonic() - started < 96:
+        time.sleep(10)
+        now = ready()["frame"]
+        if now <= last:
+            raise RuntimeError("Frame stall")
+        last = now
+        details()
+        if time.monotonic() - started > 45 and not (out / f"move-{phase}.ok").exists():
+            move()
+            (out / f"move-{phase}.ok").touch()
+    record("segment", elapsed=round(time.monotonic() - started, 2), frame=last)
+    print("PLAY", phase, last, flush=True)
+
+
+if __name__ == "__main__":
+    run(int(sys.argv[1]), int(sys.argv[2]), Path(sys.argv[3]), sys.argv[4], int(sys.argv[5]))
