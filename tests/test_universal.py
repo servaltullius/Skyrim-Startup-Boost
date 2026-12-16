@@ -1,9 +1,28 @@
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 from startup.suite import package_suite as pkg
 from startup.suite import package_nexus as nexus
 from startup.suite.options import package_universal as full
+from startup.suite.harness.check_exit import check_exit
+
+
+class ExitEvidenceTests(unittest.TestCase):
+    def test_zero_exit_with_crash_report_fails(self):
+        with TemporaryDirectory() as folder:
+            run = Path(folder)
+            logs = run / 'result' / 'logs'
+            logs.mkdir(parents=True)
+            (logs / 'skse64.log').write_text('init complete')
+            for name in ('before.json', 'restored.json'):
+                (run / name).write_text('{"original":"digest"}')
+            (run / 'status.txt').write_text('exit code=0\n')
+            check_exit(run)
+            (logs / 'crash-test.log').write_text('EXCEPTION_ACCESS_VIOLATION')
+            with self.assertRaisesRegex(ValueError, 'New crash evidence'):
+                check_exit(run)
 
 class UniversalPackageTests(unittest.TestCase):
     def test_full_requires_both_verified_archives(self):
