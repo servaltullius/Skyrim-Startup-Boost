@@ -1,0 +1,106 @@
+from pathlib import Path
+import sys, os, json, hashlib, shutil, gzip, stat
+from collections import Counter
+R=Path(os.environ["SPS_HARNESS_MO2"])
+L=Path(os.environ['LOCALAPPDATA'])/'Skyrim Special Edition'
+B=Path(__file__).parent
+P=Path("profiles") / os.environ["SPS_HARNESS_PROFILE"]
+d=Path(sys.argv[2]).resolve()
+tools=d.name.endswith('Smoke')
+roots={'mods':R/'mods','overwrite':R/'overwrite','profile':R/P,'logs':R/'logs','local':L}
+if tools:
+ for key in ('SSEEdit (4.1.5)','PG Patcher','SSE-AT'): roots[key]=R/'TOOLS'/key
+known=set(json.loads(Path(os.environ["SPS_HARNESS_AUDIT"]).read_text(encoding='utf8'))['changed'])
+known.update(json.loads(Path(os.environ["SPS_HARNESS_AUDIT"]).read_text(encoding='utf8'))['removed'])
+def digest(p):
+ with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def meta(p):
+ s=p.stat()
+ return [s.st_size,s.st_mtime_ns]
+def bad(e):
+ raise e
+def walk(base,key):
+ with os.scandir(base) as entries:
+  for f in entries:
+   if f.is_symlink() or f.is_junction():raise ValueError(f.path)
+   if f.is_dir(follow_symlinks=False):
+    yield from walk(f.path,key+f.name+'/')
+   else:
+    info=f.stat(follow_symlinks=False)
+    yield key+f.name,f.path,[info.st_size,info.st_mtime_ns]
+def files():
+ for k,base in roots.items():
+  if base.resolve()!=base:raise ValueError(base)
+  yield from walk(base,k+'/')
+def mutable(key,p):
+ k,rel=key.split('/',1)
+ if k in ('mods','overwrite'):
+  return (key.endswith('/SkyrimDiag_WER_LocalDumps_Hint.txt') or key.replace('/',chr(92)) in known or '/nr_fg-' in key or
+          (os.path.splitext(rel)[1].lower() in ('.yaml','.yml','.ini','.json','.toml','.xml','.log','.cfg','.sqlite','.localstorage','.localstorage-wal','.localstorage-shm') and ('skse/' in rel.lower() or k=='overwrite')))
+ if k=='profile':return '/' not in rel
+ return True
+def dest(key):
+ k,rel=key.split('/',1)
+ p=roots[k]/rel
+ assert p.resolve().is_relative_to(roots[k]) and not p.is_symlink()
+ return p
+def backup(key):
+ return d/'backup/extra'/hashlib.sha256(key.encode()).hexdigest()
+def write(path,obj):
+ path.write_text(json.dumps(obj,ensure_ascii=False,indent=1),encoding='utf8')
+def statmap():
+ return {k:row for k,p,row in files()}
+def run():
+ mode=sys.argv[1]
+ index=d/'before.gz'
+ if mode=='before':
+  (d/'backup/extra').mkdir()
+  before={}
+  for k,p,row in files():
+   if mutable(k,p):
+    p=Path(p)
+    q=backup(k)
+    shutil.copy2(p,q)
+    row.append(digest(q))
+    if meta(p)!=row[:2] or meta(q)!=row[:2] or row[2]!=digest(p):raise ValueError('Backup drift '+k)
+   before[k]=row
+  if len(before['local/Plugins.sseviewsettings'])!=3:raise ValueError('missing settings')
+  with gzip.open(index,'xt',encoding='utf8',compresslevel=1) as out:json.dump(before,out,ensure_ascii=False)
+  print('Backup',len(before),sum(len(v)==3 for v in before.values()),flush=True)
+  write(d/'register.json',[dict(path=str(dest(k)),backup=str(backup(k))) for k,v in before.items() if len(v)==3 and
+         (k=='local/Plugins.sseviewsettings' or (tools and k in ['PG Patcher/cfg/settings.json','PG Patcher/log/PGPatcher.log','SSE-AT/data/user/config.json','SSEEdit (4.1.5)/SSEEdit_log.txt','SSEEdit (4.1.5)/SSEEditException.log','SSEEdit (4.1.5)/SSEEdit64Exception.log']))])
+  return
+ with gzip.open(index,'rt',encoding='utf8') as f:before=json.load(f)
+ now=statmap()
+ delta={k:[v,now.get(k)] for k,v in before.items() if v[:2]!=now.get(k) or (len(v)==3 and digest(dest(k))!=v[2])}
+ added={k:now[k] for k in now.keys()-before.keys()}
+ print(mode,'diff',Counter(k.split('/')[0] for k in delta),'added',list(added)[:8],flush=True)
+ write(d/(mode+'.json'),dict(total=len(now),changed=delta,added=added,protected=sum(len(v)==3 for v in before.values())))
+ if mode=='restored':
+  if delta or added:raise ValueError('remaining changes')
+  return
+ if mode!='natural':raise ValueError(mode)
+ extra=[]
+ for k,v in added.items():
+  p=dest(k)
+  if not (k.startswith('logs/usvfs-') or (k.startswith('overwrite/UpscalerBasePlugin/Apex Neural Rendering FG/dlssg/nr_fg-') and k.endswith('.log')) or (tools and k.startswith(('SSE-AT/data/logs/','PG Patcher/log/')) and k.endswith('.log'))): continue
+  q=d/'held'/hashlib.sha256(k.encode()).hexdigest()
+  shutil.copy2(p,q)
+  if digest(q)!=digest(p):raise ValueError(k)
+  extra.append(dict(path=str(p),backup=str(q)))
+ write(d/'newlogs.json',extra)
+ for k,(v,expected) in delta.items():
+  p=dest(k)
+  if len(v)!=3:print('NO COPY',k);continue
+  q=backup(k)
+  if digest(q)!=v[2] or (meta(p) if p.exists() else None)!=expected:raise ValueError('Race '+k)
+  if p.exists() and digest(p)!=v[2]:
+   held=d/'held'/q.name
+   shutil.copy2(p,held)
+   if digest(held)!=digest(p):raise ValueError('Copy failed '+k)
+  if not p.exists() or digest(p)!=v[2]:shutil.copy2(q,p)
+  else:os.utime(p,ns=(p.stat().st_atime_ns,v[1]))
+  if digest(p)!=v[2] or meta(p)!=v[:2]:raise ValueError('Restore drift '+k)
+run()
+
+

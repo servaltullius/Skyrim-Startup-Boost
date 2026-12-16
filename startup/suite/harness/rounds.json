@@ -1,0 +1,555 @@
+{
+  "A7": {
+    "bgload.ps1": {
+      "original_sha256": "1630ffb7cdaa0e09df086f2ad2c458e5c9516612a05c1268af821e0011bd2741",
+      "rendered_sha256": "d0610f0202ab5d8192feb8c4ce0e7739f889c7cc714052daa12aa1d813ba3ad5",
+      "edits": []
+    },
+    "check.py": {
+      "original_sha256": "1831e435f21ec19259679f22319f03cd5b160d9e8d726851dc08a185a62eff7e",
+      "rendered_sha256": "ab2106aa92763ae80bda1b2ec2432292bdb76370e6ca234a10c0936a2ed8ef84",
+      "edits": []
+    },
+    "common.ps1": {
+      "original_sha256": "cfb4ed2da56eade0d86e0cc30f2a80cc9842f01f6040aea367ecb897bdc747d9",
+      "rendered_sha256": "5d704eecf9f1f58f80214da6460529f5ae20aff4eefcc53bbac48a00c2270603",
+      "edits": []
+    },
+    "finish.ps1": {
+      "original_sha256": "4c1e86720dced9fb2f381a23f15a0c4761821501f0dc3eb8747287142efd4005",
+      "rendered_sha256": "54fa3d90aeb19f6a64fd7d7f03af1626d63e05fde5f99ab6c3d4537f92c66999",
+      "edits": []
+    },
+    "init.ps1": {
+      "original_sha256": "ffeef6a858468b76231e840e8017aad5e742226e8fa036a24905a2d603255452",
+      "rendered_sha256": "93d66dc10e779d87ad435e9c759e3f3d076b92b637707faa7f38572137bcb83e",
+      "edits": []
+    },
+    "integrity.py": {
+      "original_sha256": "110f521dac76f4fa5b89da8745a00e6eb828b2da394e6de49d29ed83dd765823",
+      "rendered_sha256": "29c0c653b7093537439b04e64b06e378ccb42f6ecb746db62ee7ac0ddbd69525",
+      "edits": []
+    },
+    "round.ps1": {
+      "original_sha256": "c68d4dc0137c37638ccb468de5291bfcfaf0048585488cef80e671c79a69dd16",
+      "rendered_sha256": "6c4b8802d3cfd8c21c488b23e8de86b88c0853e97288ac922c86469d316b9850",
+      "edits": [
+        [
+          4,
+          5,
+          "$script:useCandidate=$false\n"
+        ],
+        [
+          7,
+          8,
+          "$custom=$false\n"
+        ],
+        [
+          29,
+          30,
+          "    if($custom -and $index -eq 0){\n"
+        ],
+        [
+          222,
+          223,
+          "    python -B -X utf8 -c \"import sys;from pathlib import Path;from datetime import datetime;from startup.oar.capture_oarfcl import archive, LOGS,FCL,load,encode;p=Path(sys.argv[1]);skse,h=archive(p,datetime.fromisoformat(load(p/'session.json')['game']).timestamp(),tuple(x for x in LOGS if x!='ActiveStartupSuite')+(FCL,));(p/'hashes.json').write_bytes(encode(h))\" $d\n"
+        ]
+      ]
+    },
+    "settings.py": {
+      "original_sha256": "56a055475707959c65eaf5f725e104a5735d1046c0c5df06693805dd46071d1f",
+      "rendered_sha256": "6b8ca4640b7e9636563e93c3b1cf884df61bb0f0743e935e651152a71e894cd7",
+      "edits": []
+    },
+    "run.ps1": {
+      "original_sha256": "5a70b4fc1474e46cf3a853be9316479ccabb7b0c77e444afd98970903fdd0a0f",
+      "rendered_sha256": "d68e1e9dafd332b7240e0ab38a21e6429bb26ca39054033f1c7dbe7e0fd4711e",
+      "edits": [
+        [
+          16,
+          17,
+          ""
+        ],
+        [
+          19,
+          20,
+          ""
+        ]
+      ]
+    }
+  },
+  "A8": {
+    "bgload.ps1": {
+      "original_sha256": "1630ffb7cdaa0e09df086f2ad2c458e5c9516612a05c1268af821e0011bd2741",
+      "rendered_sha256": "d0610f0202ab5d8192feb8c4ce0e7739f889c7cc714052daa12aa1d813ba3ad5",
+      "edits": []
+    },
+    "check.py": {
+      "original_sha256": "1831e435f21ec19259679f22319f03cd5b160d9e8d726851dc08a185a62eff7e",
+      "rendered_sha256": "ab2106aa92763ae80bda1b2ec2432292bdb76370e6ca234a10c0936a2ed8ef84",
+      "edits": []
+    },
+    "common.ps1": {
+      "original_sha256": "24fe676f2f27f953ae42c1d8b2bf653c8d37db5c92eeacf521a3137ccb7d2d20",
+      "rendered_sha256": "f55f1e685afeb9383edb19f0b68a077aa3736b1e933baae3e0467732334e9f14",
+      "edits": []
+    },
+    "finish.ps1": {
+      "original_sha256": "a5a6ded0834ecfc70e46201e87a445e32c5dea44c2b99549aa27d742efccce13",
+      "rendered_sha256": "633f6795f452a9abc831c9e736144ed0edf3a895a93e5b193dd01f2ba1c6ca4d",
+      "edits": []
+    },
+    "init.ps1": {
+      "original_sha256": "2fb64a0133236ed11d9f68e1dc3b7e17725427e425fb040c7bc7d1b50b1100ee",
+      "rendered_sha256": "faeaede7724bc7366da0e55783c0da2e9ec04635641d3b19f69f256aa3610260",
+      "edits": []
+    },
+    "integrity.py": {
+      "original_sha256": "a2e627a2be8096dc4818588650d77397bf78d2c297fe9f69243b1e06553ab8c5",
+      "rendered_sha256": "c75d3d7f442c4ee781d944bc6ee24ec6739537ccd0300dac08d02961727a0d17",
+      "edits": []
+    },
+    "round.ps1": {
+      "original_sha256": "c68d4dc0137c37638ccb468de5291bfcfaf0048585488cef80e671c79a69dd16",
+      "rendered_sha256": "6c4b8802d3cfd8c21c488b23e8de86b88c0853e97288ac922c86469d316b9850",
+      "edits": [
+        [
+          4,
+          5,
+          "$script:useCandidate=$false\n"
+        ],
+        [
+          7,
+          8,
+          "$custom=$false\n"
+        ],
+        [
+          29,
+          30,
+          "    if($custom -and $index -eq 0){\n"
+        ],
+        [
+          222,
+          223,
+          "    python -B -X utf8 -c \"import sys;from pathlib import Path;from datetime import datetime;from startup.oar.capture_oarfcl import archive, LOGS,FCL,load,encode;p=Path(sys.argv[1]);skse,h=archive(p,datetime.fromisoformat(load(p/'session.json')['game']).timestamp(),tuple(x for x in LOGS if x!='ActiveStartupSuite')+(FCL,));(p/'hashes.json').write_bytes(encode(h))\" $d\n"
+        ]
+      ]
+    },
+    "settings.py": {
+      "original_sha256": "56a055475707959c65eaf5f725e104a5735d1046c0c5df06693805dd46071d1f",
+      "rendered_sha256": "6b8ca4640b7e9636563e93c3b1cf884df61bb0f0743e935e651152a71e894cd7",
+      "edits": []
+    },
+    "run.ps1": {
+      "original_sha256": "88021c71fe4c84d2c66e8d5e8886bed50df9cfdb2322394c82ed32f6d8349cf8",
+      "rendered_sha256": "ad96d98b870e000d039acaeac0ab60b79c4a8c55194a4eee95c5a9a717fdde49",
+      "edits": [
+        [
+          16,
+          17,
+          ""
+        ],
+        [
+          19,
+          20,
+          ""
+        ]
+      ]
+    }
+  },
+  "A9": {
+    "bgload.ps1": {
+      "original_sha256": "1630ffb7cdaa0e09df086f2ad2c458e5c9516612a05c1268af821e0011bd2741",
+      "rendered_sha256": "d0610f0202ab5d8192feb8c4ce0e7739f889c7cc714052daa12aa1d813ba3ad5",
+      "edits": []
+    },
+    "check.py": {
+      "original_sha256": "1831e435f21ec19259679f22319f03cd5b160d9e8d726851dc08a185a62eff7e",
+      "rendered_sha256": "ab2106aa92763ae80bda1b2ec2432292bdb76370e6ca234a10c0936a2ed8ef84",
+      "edits": []
+    },
+    "common.ps1": {
+      "original_sha256": "bd353a1c8fe184bfa761259eadc2f1824bdacbdfeab75be66096292b3520b154",
+      "rendered_sha256": "c3fc0440dfdf6b1f3dc07de342941540d705e2fbc7baa3f1eac4749374823602",
+      "edits": []
+    },
+    "finish.ps1": {
+      "original_sha256": "fb5f03913e2b6099c2cbaafcc7b48b75148b9619a652004cb4556fe913e6c4ac",
+      "rendered_sha256": "38c5652348e476638d73dfa16e608686afbe30f6ca0bc13dc2316e1820f53e3c",
+      "edits": []
+    },
+    "init.ps1": {
+      "original_sha256": "1d2135551c5ee7a9dc2336a1ee0c01f86d044a00ee53de26bcd9baaf628265e6",
+      "rendered_sha256": "238dcf979c9dfb92576da9d693ee9a128bf8412768384eacaf0415041f50edc3",
+      "edits": []
+    },
+    "integrity.py": {
+      "original_sha256": "f85c115b47be3d68e23ea2a86feba9936f48cfdccb1692b11d7d5ace0d3b9f90",
+      "rendered_sha256": "79dbf4bf831d698e1e060274fcb0ba764a7eeea0d52ddc506cd693595a7ab349",
+      "edits": [
+        [
+          159,
+          159,
+          "\n    def capture_posture(label):\n        refs=call('inspect',dict(kind='refs',formType='Actor',radius=8192,limit=1000))\n        report={}\n        for ref in refs['refs']:\n            fid=ref['formId']\n            if int(fid,16) not in (0x1A678,0x1A67E,0x1A677,0x1A683,0x1A68A):continue\n            v=dict(pos=ref['position'],loaded=ref['actor']['loaded3D'])\n            for fn in ['GetSitState','GetSleepState']:\n                q=api(port,'papyrus',dict(action='call',script='Actor',function=fn,self={'form':fid}),timeout=6)\n                v[fn]=unwrap(q).get('returned') if q['ok'] else None\n            report[fid]=v\n        (out_dir/(label+'.json')).write_text(json.dumps(report))\n    capture_posture('pre')\n"
+        ],
+        [
+          171,
+          171,
+          "    capture_posture('post')\n"
+        ]
+      ]
+    },
+    "round.ps1": {
+      "original_sha256": "c68d4dc0137c37638ccb468de5291bfcfaf0048585488cef80e671c79a69dd16",
+      "rendered_sha256": "6c4b8802d3cfd8c21c488b23e8de86b88c0853e97288ac922c86469d316b9850",
+      "edits": [
+        [
+          4,
+          5,
+          "$script:useCandidate=$false\n"
+        ],
+        [
+          7,
+          8,
+          "$custom=$false\n"
+        ],
+        [
+          29,
+          30,
+          "    if($custom -and $index -eq 0){\n"
+        ],
+        [
+          222,
+          223,
+          "    python -B -X utf8 -c \"import sys;from pathlib import Path;from datetime import datetime;from startup.oar.capture_oarfcl import archive, LOGS,FCL,load,encode;p=Path(sys.argv[1]);skse,h=archive(p,datetime.fromisoformat(load(p/'session.json')['game']).timestamp(),tuple(x for x in LOGS if x!='ActiveStartupSuite')+(FCL,));(p/'hashes.json').write_bytes(encode(h))\" $d\n"
+        ]
+      ]
+    },
+    "settings.py": {
+      "original_sha256": "56a055475707959c65eaf5f725e104a5735d1046c0c5df06693805dd46071d1f",
+      "rendered_sha256": "6b8ca4640b7e9636563e93c3b1cf884df61bb0f0743e935e651152a71e894cd7",
+      "edits": []
+    },
+    "run.ps1": {
+      "original_sha256": "48cbad111be5216bb27bd9ae9a16d1c5afddc472682eb07d405606e60a119ef5",
+      "rendered_sha256": "426da6918099bf255b5841ace23edc3d495a9a5b5c6384a0fdc1dd4494a4664c",
+      "edits": [
+        [
+          16,
+          17,
+          ""
+        ],
+        [
+          19,
+          20,
+          ""
+        ]
+      ]
+    }
+  },
+  "B17": {
+    "bgload.ps1": {
+      "original_sha256": "1630ffb7cdaa0e09df086f2ad2c458e5c9516612a05c1268af821e0011bd2741",
+      "rendered_sha256": "d0610f0202ab5d8192feb8c4ce0e7739f889c7cc714052daa12aa1d813ba3ad5",
+      "edits": []
+    },
+    "check.py": {
+      "original_sha256": "1831e435f21ec19259679f22319f03cd5b160d9e8d726851dc08a185a62eff7e",
+      "rendered_sha256": "ab2106aa92763ae80bda1b2ec2432292bdb76370e6ca234a10c0936a2ed8ef84",
+      "edits": []
+    },
+    "common.ps1": {
+      "original_sha256": "827cd09884b05eee3e4abdf7d1843c03e038b1986200726a3d03122508bcaca8",
+      "rendered_sha256": "1dccdab29c0022357e8c15eead6582b4aba0399df0559414b0969b7a71b66970",
+      "edits": [
+        [
+          28,
+          29,
+          "$saveFiles=@()\n"
+        ]
+      ]
+    },
+    "finish.ps1": {
+      "original_sha256": "8c7448d539fc87b63b15995211aa53517a7288871d9ce1ccbc185e0ded13c65f",
+      "rendered_sha256": "1335f38a6c99031621f412b78c8d5c60a4fef9a34fbda95313b193a2879806e2",
+      "edits": []
+    },
+    "init.ps1": {
+      "original_sha256": "d2bc73fbe0ea5e01a09e900070911fa2546d5b76a5a0e3a7a989cd0c3b165030",
+      "rendered_sha256": "6d50dfaf7c68f2ff5b4e4e3fcd941651daf7c7ddee1fe7377fb9e1e82e88a62d",
+      "edits": []
+    },
+    "integrity.py": {
+      "original_sha256": "d4f6f78465bf4ec2dda4e52485d418f997c6b339d0e6643515bdf8cf9f6d7c3a",
+      "rendered_sha256": "cac6fdaffe8936f46705d37545f8d91eac2ff3ef10832df546ee9294786545cc",
+      "edits": [
+        [
+          156,
+          197,
+          ""
+        ]
+      ]
+    },
+    "round.ps1": {
+      "original_sha256": "56deebb2b8eb3f91d742399311bfb7fa469fb7a5794acbec2c5e362f7176ee4f",
+      "rendered_sha256": "c02d7dd8b2193ab6ba07e79b1c67e935ecb47fdb2744071d01667f5730485b8a",
+      "edits": []
+    },
+    "settings.py": {
+      "original_sha256": "56a055475707959c65eaf5f725e104a5735d1046c0c5df06693805dd46071d1f",
+      "rendered_sha256": "6b8ca4640b7e9636563e93c3b1cf884df61bb0f0743e935e651152a71e894cd7",
+      "edits": []
+    },
+    "run.ps1": {
+      "original_sha256": "68c8701eb42cadfba9137b2c9c0ddba94ffc977c5b4658a89307c050677c3737",
+      "rendered_sha256": "7f6ea3ca982dca9dda098b81da399bfe2ccac97b058ed88aa177f8ef47245a47",
+      "edits": []
+    }
+  },
+  "B18": {
+    "bgload.ps1": {
+      "original_sha256": "1630ffb7cdaa0e09df086f2ad2c458e5c9516612a05c1268af821e0011bd2741",
+      "rendered_sha256": "d0610f0202ab5d8192feb8c4ce0e7739f889c7cc714052daa12aa1d813ba3ad5",
+      "edits": []
+    },
+    "check.py": {
+      "original_sha256": "1831e435f21ec19259679f22319f03cd5b160d9e8d726851dc08a185a62eff7e",
+      "rendered_sha256": "ab2106aa92763ae80bda1b2ec2432292bdb76370e6ca234a10c0936a2ed8ef84",
+      "edits": []
+    },
+    "common.ps1": {
+      "original_sha256": "b8c5cccdce00b73895c007f3fb1790df66bd2d61205407b783217d344e157daa",
+      "rendered_sha256": "d0a88689e331993a497488b8aff60e9332fcc74aa96df5a7e910be8954ec02fa",
+      "edits": [
+        [
+          28,
+          29,
+          "$saveFiles=@()\n"
+        ]
+      ]
+    },
+    "finish.ps1": {
+      "original_sha256": "57fc410289707b6bdd41745fd0974c9e5fe0d8e1fa1294427fad6bece9c3fdb4",
+      "rendered_sha256": "a5e64c999c0eaed48dec936865b48b25456d78a55edc788cd1eb93db8538b3d5",
+      "edits": []
+    },
+    "init.ps1": {
+      "original_sha256": "46ab331cadcdeeda5fe94927f8d389f836be74aa48a1ce42d067d1e7b0a1207f",
+      "rendered_sha256": "c111832e2bf6ba49e85cbf8ee9efaf1b107e885a02f256e57e9b29362c0dfb58",
+      "edits": []
+    },
+    "integrity.py": {
+      "original_sha256": "d4f6f78465bf4ec2dda4e52485d418f997c6b339d0e6643515bdf8cf9f6d7c3a",
+      "rendered_sha256": "cac6fdaffe8936f46705d37545f8d91eac2ff3ef10832df546ee9294786545cc",
+      "edits": [
+        [
+          156,
+          197,
+          ""
+        ]
+      ]
+    },
+    "round.ps1": {
+      "original_sha256": "56deebb2b8eb3f91d742399311bfb7fa469fb7a5794acbec2c5e362f7176ee4f",
+      "rendered_sha256": "c02d7dd8b2193ab6ba07e79b1c67e935ecb47fdb2744071d01667f5730485b8a",
+      "edits": []
+    },
+    "settings.py": {
+      "original_sha256": "56a055475707959c65eaf5f725e104a5735d1046c0c5df06693805dd46071d1f",
+      "rendered_sha256": "6b8ca4640b7e9636563e93c3b1cf884df61bb0f0743e935e651152a71e894cd7",
+      "edits": []
+    },
+    "run.ps1": {
+      "original_sha256": "42af9f52ffc1bb3ae0a36134fc6f79932368998b5888c67a453046f28b87a1a3",
+      "rendered_sha256": "6e9daf9677ace70f4adae612a03d9e7e6c77be979b5e32944a324daa43049c8c",
+      "edits": []
+    }
+  },
+  "B19": {
+    "bgload.ps1": {
+      "original_sha256": "1630ffb7cdaa0e09df086f2ad2c458e5c9516612a05c1268af821e0011bd2741",
+      "rendered_sha256": "d0610f0202ab5d8192feb8c4ce0e7739f889c7cc714052daa12aa1d813ba3ad5",
+      "edits": []
+    },
+    "check.py": {
+      "original_sha256": "1831e435f21ec19259679f22319f03cd5b160d9e8d726851dc08a185a62eff7e",
+      "rendered_sha256": "ab2106aa92763ae80bda1b2ec2432292bdb76370e6ca234a10c0936a2ed8ef84",
+      "edits": []
+    },
+    "common.ps1": {
+      "original_sha256": "9e3e42b2dcc788c9e3c9dd5dbc05a05c24d7f69979df0c721b17543531b6daa8",
+      "rendered_sha256": "1cb94c38a9d3425237ef816078f3ad7ee018ba51fa1398bd84b960a244cae822",
+      "edits": []
+    },
+    "finish.ps1": {
+      "original_sha256": "c6c87752c4b21dd4d401e242bcd996ccc37e821bbcbe78ab532a6c5da8a6eaa6",
+      "rendered_sha256": "e3d2031791a49dd6358269105cceafeedfbda977efb642d35e9421929392d6be",
+      "edits": []
+    },
+    "init.ps1": {
+      "original_sha256": "7c16a87619e3eb88ad10d308b6676fa12ce0fc5e1d1cc253836caa09c6a317b1",
+      "rendered_sha256": "16625d463994478d0e81555aad5d510c118c4265000280e3a31869ab2a2a751a",
+      "edits": []
+    },
+    "integrity.py": {
+      "original_sha256": "15d99be6671766f46e4aaa7bcdbf119ffd4a51f0a8592b9895f88914389e95ca",
+      "rendered_sha256": "5b1f9ad6c2ebf31614a9bbe0340b0ef169b64ffec9f5e5f7fdcbd1b1d3996b2d",
+      "edits": []
+    },
+    "round.ps1": {
+      "original_sha256": "56deebb2b8eb3f91d742399311bfb7fa469fb7a5794acbec2c5e362f7176ee4f",
+      "rendered_sha256": "c02d7dd8b2193ab6ba07e79b1c67e935ecb47fdb2744071d01667f5730485b8a",
+      "edits": []
+    },
+    "settings.py": {
+      "original_sha256": "56a055475707959c65eaf5f725e104a5735d1046c0c5df06693805dd46071d1f",
+      "rendered_sha256": "6b8ca4640b7e9636563e93c3b1cf884df61bb0f0743e935e651152a71e894cd7",
+      "edits": []
+    },
+    "run.ps1": {
+      "original_sha256": "afd6896b46b6aca7de786c8794e3ea46f4aa24f4e49576897ac1cf80be440da8",
+      "rendered_sha256": "f3e41d76900f9a67e7e2ec1f343901aa36e34d7cb15518a4109a63513e5fef74",
+      "edits": []
+    }
+  },
+  "B20": {
+    "bgload.ps1": {
+      "original_sha256": "1630ffb7cdaa0e09df086f2ad2c458e5c9516612a05c1268af821e0011bd2741",
+      "rendered_sha256": "d0610f0202ab5d8192feb8c4ce0e7739f889c7cc714052daa12aa1d813ba3ad5",
+      "edits": []
+    },
+    "check.py": {
+      "original_sha256": "90590c7d799ba467eb2f98d68a59616b98529d16d98fa390dd17f4b12759440b",
+      "rendered_sha256": "86816508fe062f7105f3daea3852b283ff48d6fc7abb3415f90d0286745a7f01",
+      "edits": [
+        [
+          10,
+          11,
+          "    \"ActiveStartupSuite.ini\": (\"D73B5FF1B66CF4AB9050C561436EDC0A26B70D82EC886C6B07265BE0B169C213\", 1126),\n"
+        ]
+      ]
+    },
+    "common.ps1": {
+      "original_sha256": "9405c725e0384f9d2ab3af223179cd0b21f5c4ed8beecdde742fda89bfad0cdd",
+      "rendered_sha256": "1227e6914850bbb66fa698d68177b9e925a6736e40e51b014201a16f0be1ef5c",
+      "edits": [
+        [
+          20,
+          21,
+          "    'ActiveStartupSuite.ini'='D73B5FF1B66CF4AB9050C561436EDC0A26B70D82EC886C6B07265BE0B169C213'\n"
+        ],
+        [
+          28,
+          29,
+          "$saveFiles=@()\n"
+        ]
+      ]
+    },
+    "finish.ps1": {
+      "original_sha256": "8d82f53d38e6c337f623ce7b0a50fce6c8b4c0ee7581ccb94150c255ed6f6295",
+      "rendered_sha256": "50c333671fbaf0696336f8642e92e0b80cc304b9fe7b11ce28f327e6ce50b736",
+      "edits": []
+    },
+    "init.ps1": {
+      "original_sha256": "216a7e1d05645093810cfd57d041954837af4763079db00ff84182664af6bee9",
+      "rendered_sha256": "5659a5c77828eed72cb497892b02d030a1fe85d4c14bcf9ab194196325d2b71a",
+      "edits": []
+    },
+    "integrity.py": {
+      "original_sha256": "d4f6f78465bf4ec2dda4e52485d418f997c6b339d0e6643515bdf8cf9f6d7c3a",
+      "rendered_sha256": "cac6fdaffe8936f46705d37545f8d91eac2ff3ef10832df546ee9294786545cc",
+      "edits": [
+        [
+          156,
+          197,
+          ""
+        ]
+      ]
+    },
+    "round.ps1": {
+      "original_sha256": "56deebb2b8eb3f91d742399311bfb7fa469fb7a5794acbec2c5e362f7176ee4f",
+      "rendered_sha256": "c02d7dd8b2193ab6ba07e79b1c67e935ecb47fdb2744071d01667f5730485b8a",
+      "edits": []
+    },
+    "settings.py": {
+      "original_sha256": "56a055475707959c65eaf5f725e104a5735d1046c0c5df06693805dd46071d1f",
+      "rendered_sha256": "6b8ca4640b7e9636563e93c3b1cf884df61bb0f0743e935e651152a71e894cd7",
+      "edits": []
+    },
+    "run.ps1": {
+      "original_sha256": "ad1e3b518b3f26bec62b9931c61df2ccccc465c160f813a6082a0fa74d665a00",
+      "rendered_sha256": "51c5f45574c6674067fc2d4763700c0d79126fe66575267f5c4c2fd557922a57",
+      "edits": []
+    }
+  },
+  "B21": {
+    "bgload.ps1": {
+      "original_sha256": "1630ffb7cdaa0e09df086f2ad2c458e5c9516612a05c1268af821e0011bd2741",
+      "rendered_sha256": "d0610f0202ab5d8192feb8c4ce0e7739f889c7cc714052daa12aa1d813ba3ad5",
+      "edits": []
+    },
+    "check.py": {
+      "original_sha256": "90590c7d799ba467eb2f98d68a59616b98529d16d98fa390dd17f4b12759440b",
+      "rendered_sha256": "86816508fe062f7105f3daea3852b283ff48d6fc7abb3415f90d0286745a7f01",
+      "edits": [
+        [
+          10,
+          11,
+          "    \"ActiveStartupSuite.ini\": (\"D73B5FF1B66CF4AB9050C561436EDC0A26B70D82EC886C6B07265BE0B169C213\", 1126),\n"
+        ]
+      ]
+    },
+    "common.ps1": {
+      "original_sha256": "5e8e541c2a1c1adfcba5248dd933d25f2c0271127107c07b1600b1d5c2c7e4fd",
+      "rendered_sha256": "e8945db536fd165cd754ee9d0dd8c03f8a29e39808916187874a0d4a420c2b4a",
+      "edits": [
+        [
+          20,
+          21,
+          "    'ActiveStartupSuite.ini'='D73B5FF1B66CF4AB9050C561436EDC0A26B70D82EC886C6B07265BE0B169C213'\n"
+        ],
+        [
+          28,
+          29,
+          "$saveFiles=@()\n"
+        ]
+      ]
+    },
+    "finish.ps1": {
+      "original_sha256": "695398be36f9b3da571d2073008d5e3eab63f5ce544968e4fcb639721adf5bb1",
+      "rendered_sha256": "14cef094efc452955a1fb9183397686b402f92c8eba65babbc68b255429e2fa2",
+      "edits": []
+    },
+    "init.ps1": {
+      "original_sha256": "f82ac883c8cf83f9b316445c19bc57ed9658a9b6552bd885c220931f17c529b8",
+      "rendered_sha256": "483839734fe8a5934121206cb89ba157d6631701076f48b25fd1fda1711d1432",
+      "edits": []
+    },
+    "integrity.py": {
+      "original_sha256": "d4f6f78465bf4ec2dda4e52485d418f997c6b339d0e6643515bdf8cf9f6d7c3a",
+      "rendered_sha256": "cac6fdaffe8936f46705d37545f8d91eac2ff3ef10832df546ee9294786545cc",
+      "edits": [
+        [
+          156,
+          197,
+          ""
+        ]
+      ]
+    },
+    "round.ps1": {
+      "original_sha256": "56deebb2b8eb3f91d742399311bfb7fa469fb7a5794acbec2c5e362f7176ee4f",
+      "rendered_sha256": "c02d7dd8b2193ab6ba07e79b1c67e935ecb47fdb2744071d01667f5730485b8a",
+      "edits": []
+    },
+    "settings.py": {
+      "original_sha256": "56a055475707959c65eaf5f725e104a5735d1046c0c5df06693805dd46071d1f",
+      "rendered_sha256": "6b8ca4640b7e9636563e93c3b1cf884df61bb0f0743e935e651152a71e894cd7",
+      "edits": []
+    },
+    "run.ps1": {
+      "original_sha256": "4c8a48e87bf8be094a77fd0b4cd4b3d9bdb83d8f6844b25e664a90b2be060cdd",
+      "rendered_sha256": "074fc1dc4f2af8585c3c9da0175955243eb82f5cc3076c32e37ab8182a9187f4",
+      "edits": []
+    }
+  }
+}

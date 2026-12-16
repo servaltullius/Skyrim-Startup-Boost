@@ -1119,3 +1119,9 @@ python -B -m startup.suite.compare_settings <프로필의saves경로>
 ```
 
 Python 검사 744건 통과. 최종 압축에서 저장 주의 문구를 한영 안내에 추가하고 격리 설치·복구를 다시 통과했다.
+
+## G0 검증본과 시험 하니스
+
+검증 기준 760356ef90d59efd271357f5f17ecabc74823c77. 1.2.1.9에서 SceneRegistry 시안은 제외했다. Python 744개 통과, 전체 압축 재생성 및 repeat.json, settings.json, kid-order.json 재계산 결과가 원본과 바이트 단위로 일치했다. [실행 하니스와 외부 입력](../../startup/suite/harness/README.md)은 별도 보존한다. 이전 nexus7은 다른 곳에서 복사한 obj와 디버그 정보가 어긋나 LNK1103으로 실패했다. 다음 빌드는 비어 있는 별도 출력 폴더에서 소스를 전부 컴파일한다.
+
+원본 A9는 메뉴 146.724초였다. HrongarREF의 두 소유자 기록이 모두 없고 FarengarSecretFireREF는 HeelsFix 11개와 HeightSizeFix 5개였다. Save120 원본에는 이 두 NPC의 해당 기록이 없었다. 최적화 없이도 관측된 차이이므로 설정 초기화의 증거로 보지 않는다. 자세만으로 원인을 설명할 수 없으며 외형 정상 여부는 별도다. 저장 완료 후 업스케일러의 새 덤프 1개 때문에 자동 복구 검사가 중단돼 그 파일을 로컬 시험 자료로 보존했다. 후속 보호 스냅샷의 변경·추가 0건, check.py after 및 세이브 355개, INI 원본, Root Builder 정리를 확인하고 공용 잠금을 해제했다. session-after.json이 있으며 통상 절차의 final.json은 없다.
