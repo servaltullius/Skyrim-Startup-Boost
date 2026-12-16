@@ -108,7 +108,9 @@ def run(port, pid, out, slot, phase):
 
     def console(command):
         ready()
+        record("console_request", command=command)
         call("console", command=command)
+        record("console_response", command=command)
 
     def journal():
         ready()

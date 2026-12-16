@@ -14,9 +14,9 @@ def isolate(d, tag, mode, source):
             raise ValueError((name, a))
         p.write_bytes(s.replace(a, b).encode())
 
-    long = mode == "soak"
-    removed = mode == "removed"
-    if mode not in ("save", "restart", "soak", "removed"):
+    long = mode in ("soak", "control-play")
+    removed = mode in ("removed", "control-play")
+    if mode not in ("save", "restart", "soak", "removed", "control-play"):
         raise ValueError(mode)
     if (mode == "restart") != bool(source) or (source and not re.fullmatch("B[1-9][0-9]+", source)):
         raise ValueError("Restart requires a verified previous slot")
@@ -107,7 +107,9 @@ $removed=$REMOVED
     replace("integrity.py", 'os.environ["SPS_HARNESS_PROFILE"]', 'os.environ["SPS_CLONE_PROFILE"]')
     if long:
         saved = render("B19")[Path("integrity.py")].decode()
-        helper = saved[saved.index("def wait_save_files_stable("):saved.index('if __name__ == "__main__":')]
+        helper = saved[
+            saved.index("def wait_save_files_stable(") : saved.index('if __name__ == "__main__":')
+        ]
         replace("integrity.py", 'if __name__ == "__main__":', helper + 'if __name__ == "__main__":')
         replace(
             r,
@@ -124,3 +126,6 @@ $removed=$REMOVED
     Write-Record "$d/soak-ok.json" @{phases=$phase;seconds=3600+([datetime]::UtcNow-$end).TotalSeconds}
     $env:SPS_CLONE_PROFILE=$null""",
         )
+
+        if removed:
+            replace(r, "while([datetime]::UtcNow -lt $end)", "while($phase -lt 7)")

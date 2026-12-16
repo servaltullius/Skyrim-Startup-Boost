@@ -11,6 +11,12 @@ function Start-ProfileCopy {
     }
     python -B -m startup.suite.harness.clone audit $pf $t $logdir
     if($LASTEXITCODE){throw 'Global checks failed'}
+    $archive=Join-Path (Split-Path $env:SPS_HARNESS_BACKUP) 'diagnostics'
+    python -B -m startup.suite.harness.diagnostics before $t $archive $root $logdir
+    if($LASTEXITCODE){throw 'Diagnostic archive failed'}
+    foreach($path in @($logdir,$tullius,"$root/overwrite/UpscalerBasePlugin/Apex Neural Rendering FG/dlssg","$root/logs")){
+        Add-TrialRecord $path "$t/diagnostic-backup.json" "Recover rotated logs from $archive"
+    }
     Add-AbsentRecord $clone 'profile-copy' 'Move isolated session to held after exit'
     Add-AbsentRecord $modDir 'core-copy' 'Move original trial mod to held after exit'
     python -B -m startup.suite.harness.clone $pf $clone "$env:SPS_HARNESS_BACKUP" $t $modName $slot
@@ -33,6 +39,11 @@ function Start-ProfileCopy {
 }
 function Stop-ProfileCopy {
     Assert-Idle
+    if(Test-Path "$t/diagnostic-backup.json"){
+        $archive=Join-Path (Split-Path $env:SPS_HARNESS_BACKUP) 'diagnostics'
+        python -B -m startup.suite.harness.diagnostics recover $t $archive $root $logdir
+        if($LASTEXITCODE){throw 'Diagnostic recovery failed'}
+    }
     if(Test-Path -LiteralPath $modDir){
         if((Get-Item $modDir).LinkType){throw 'Mod replaced'}
         [IO.Directory]::Move($modDir,"$held/installed-mod")
