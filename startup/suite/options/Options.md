@@ -1,10 +1,10 @@
 # Skyrim Startup Boost – SKSE · MO2 옵션
 
-**일치하는 전용 환경에서만 전체 적용 권장.** Steam Skyrim 1.5.97 + SKSE64 2.0.20 또는 1.6.1170 + SKSE64 2.2.8, 해당 게임 버전의 Address Library, Windows x64, .NET Framework 4.8, VC++ x64 14.50 이상 및 USVFS용 x86 14.44 이상이 필요합니다. MO2 2.5.2와 USVFS 0.5.7.2-pr99-alpha.9의 시험 빌드와 파일이 다르면 기본판만 사용하세요. 버전 표시가 같아도 파일이 다를 수 있습니다. 최신판을 다운그레이드하지 마세요.
+**MO2 2.5.2(공식 USVFS 또는 USVFS 0.5.7.2-pr99-alpha.9)에서 Full·USVFS·MO2 옵션을 쓸 수 있습니다.** 다른 MO2 버전이나 수정된 파일은 기본판만 쓰고 ‘세부 정보 복사’로 보고하세요. Steam Skyrim 1.5.97 + SKSE64 2.0.20 또는 1.6.1170 + SKSE64 2.2.8, 해당 게임 버전의 Address Library, Windows x64, .NET Framework 4.8, VC++ x64 14.50 이상 및 USVFS용 x86 14.44 이상이 필요합니다.
 
 ## 받을 파일
 
-- Full 파일 하나에 본체 설치 ZIP과 두 옵션을 적용하는 BoostManager.exe가 있습니다. 두 버전 모두 같은 Test 4 본체를 사용합니다. Test 1·2·3 본체는 체크 해제한 뒤 교체하세요. 옵션 관리자는 검증된 Test 1 그대로이므로 화면에는 TEST 01이 표시됩니다. 이미 5/5라면 다시 적용하지 마세요.
+- Full 파일 하나에 Test 4 본체 설치 ZIP과 두 옵션을 적용하는 BoostManager.exe가 있습니다. Test 1·2·3 본체는 체크 해제한 뒤 교체하세요. Test 5 관리자에서 Test 4 옵션이 5/5로 표시되면 그대로 사용하거나 ‘원본 복구’를 누를 수 있습니다.
 - USVFS 또는 MO2 단독 파일은 해당 옵션만 고르는 경우에 사용합니다. 본체는 따로 설치합니다. Full과 단독판을 중복 실행하지 마세요.
 - 이 압축 전체를 MO2에 설치하지 마세요. Sources와 Dependencies는 개발용입니다.
 

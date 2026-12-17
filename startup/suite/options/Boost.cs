@@ -4,15 +4,16 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Security.Cryptography;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows.Forms;
 
-// Generated Pins contains names and SHA-256 pairs. The application never executes the payload.
+// Generated Pins identifies the supported originals and the embedded replacements.
 public sealed class Boost {
+    const string BackupFolder = "SkyrimStartupBoost.backup-v1";
     readonly string root, backup;
-    static readonly string[] names = Pins.Files.Keys.ToArray();
+    static readonly string[] names = Pins.Trial.Keys.ToArray();
     public static string Hash(string path) {
         Check(path);
         using (var stream = File.OpenRead(path))
@@ -21,10 +22,10 @@ public sealed class Boost {
     }
     static void Check(string path) {
         if ((File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0)
-            throw new IOException("연결된 경로는 지원하지 않습니다. 실제 경로를 선택하세요. " + path);
+            throw new IOException("연결된 경로는 지원하지 않습니다. 실제 경로를 선택하세요. " + Path.GetFileName(path));
     }
     static void Expect(string path, string sha) {
-        if (Hash(path) != sha) throw new IOException("파일 불일치 / File mismatch: " + path);
+        if (Hash(path) != sha) throw new IOException("파일 불일치 / File mismatch: " + Path.GetFileName(path));
     }
     public Boost(string exe) {
         var path = Path.GetFullPath(exe);
@@ -33,30 +34,60 @@ public sealed class Boost {
             throw new IOException("로컬 디스크의 ModOrganizer.exe를 선택하세요.");
         root = Path.GetDirectoryName(path);
         for (var d = new DirectoryInfo(root); d != null; d = d.Parent) Check(d.FullName);
-        backup = Path.Combine(root,"SkyrimStartupBoost.backup-v1");
+        backup = Path.Combine(root,BackupFolder);
     }
     string Target(string n) { return Path.Combine(root,n); }
     string Saved(string n) { return Path.Combine(backup,n); }
     static bool Selected(string n) { return Pins.Selected.Contains(n); }
+    static bool IsOriginal(string n, string hash) { return Pins.Originals[n].Contains(hash); }
+    IOException Unsupported(string n, string file, string hash) {
+        var version = FileVersionInfo.GetVersionInfo(file).FileVersion;
+        var labels = Pins.Originals[n].Select(h => Pins.OriginalNames[h]).Distinct();
+        return new IOException("지원하지 않는 파일입니다. 기본판만 사용하세요. / Unsupported: " + n +
+            "\nSHA-256: " + hash +
+            "\n버전 / Version: " + (String.IsNullOrWhiteSpace(version) ? "없음 / None" : version) +
+            "\n지원 원본 / Supported originals: " + String.Join(", ", labels) +
+            (file == Saved(n) ? "\n원본 백업 / Original backup: " + BackupFolder + "\\" + n : ""));
+    }
+    string OriginalBackup(string n) {
+        if (!File.Exists(Saved(n))) throw new IOException("원본 백업이 없습니다. / Missing backup: " + n);
+        Check(backup);
+        var hash = Hash(Saved(n));
+        if (!IsOriginal(n,hash)) throw Unsupported(n,Saved(n),hash);
+        return hash;
+    }
     public int Inspect() {
+        bool olderBackups;
+        return Inspect(out olderBackups);
+    }
+    internal int Inspect(out bool olderBackups) {
         if (Directory.Exists(backup)) Check(backup);
+        olderBackups=false;
         int count=0;
         foreach(var n in Pins.Selected) {
             var hash=Hash(Target(n));
-            if (hash == Pins.Files[n][1]) {
-                if(!File.Exists(Saved(n))) throw new IOException("원본 백업이 없습니다. / Missing backup: "+n); Expect(Saved(n),Pins.Files[n][0]); count++;
-            } else if (hash != Pins.Files[n][0]) {
-                throw new IOException("지원하지 않는 파일입니다. 기본판만 사용하세요. / Unsupported: " + n);
-            } else if (Selected(n) && File.Exists(Saved(n))) Expect(Saved(n),hash);
+            if (hash == Pins.Trial[n]) {
+                OriginalBackup(n);
+                count++;
+            } else if (!IsOriginal(n,hash)) {
+                throw Unsupported(n,Target(n),hash);
+            } else if (File.Exists(Saved(n))) {
+                olderBackups |= Hash(Saved(n)) != hash;
+            }
         }
         return count;
     }
     public void CheckOther() {
         var others = names.Where(n=>!Selected(n)).ToArray();
-        foreach(var n in others) if(!Pins.Files[n].Contains(Hash(Target(n)))) throw new IOException("다른 옵션 파일 변경 / Other file changed: "+n);
-        int optimized = others.Count(n=>Hash(Target(n))==Pins.Files[n][1]);
-        if(optimized>0 && optimized!=others.Length) throw new IOException("다른 옵션을 먼저 복구하세요. / Restore the other option first.");
-        foreach(var n in others) if(Hash(Target(n))==Pins.Files[n][1]) Expect(Saved(n),Pins.Files[n][0]);
+        var optimized = new List<string>();
+        foreach (var n in others) {
+            var hash = Hash(Target(n));
+            if (hash == Pins.Trial[n]) optimized.Add(n);
+            else if (!IsOriginal(n,hash)) throw Unsupported(n,Target(n),hash);
+        }
+        if (optimized.Count > 0 && optimized.Count != others.Length)
+            throw new IOException("다른 옵션을 먼저 복구하세요. / Restore the other option first.");
+        foreach (var n in optimized) OriginalBackup(n);
     }
     public void CanInstall() {
         CheckOther();
@@ -84,23 +115,49 @@ public sealed class Boost {
         }
     }
     string Temp() { Check(backup); return Saved(Guid.NewGuid().ToString("N")+".tmp"); }
+    static void DeleteTemp(string path) {
+        if (!File.Exists(path)) return;
+        Check(path);
+        var attributes=File.GetAttributes(path);
+        if ((attributes & FileAttributes.ReadOnly)!=0)
+            File.SetAttributes(path,attributes & ~FileAttributes.ReadOnly);
+        File.Delete(path);
+    }
     void Prepare(string n) {
-        string real=Target(n), save=Saved(n), stock=Pins.Files[n][0];
-        if (!File.Exists(save)) {
-            string temp=Temp();
-            File.Copy(real,temp);
-            try { Expect(temp,stock); File.Move(temp,save); }
-            finally { if(File.Exists(temp)) File.Delete(temp); }
+        string real=Target(n), save=Saved(n), stock=Hash(real);
+        if (!IsOriginal(n,stock)) throw Unsupported(n,real,stock);
+        if (File.Exists(save)) {
+            string savedHash=Hash(save);
+            if (savedHash==stock) return;
+            string prefix=save+"."+savedHash.Substring(0,12)+".previous";
+            string archive=prefix;
+            for (int suffix=2; File.Exists(archive) || Directory.Exists(archive); suffix++)
+                archive=prefix+suffix;
+            File.Move(save,archive);
         }
-        Expect(save,stock);
+        string temp=Temp();
+        try {
+            File.Copy(real,temp);
+            File.SetAttributes(temp,FileAttributes.Normal);
+            Expect(temp,stock);
+            File.Move(temp,save);
+        } finally { DeleteTemp(temp); }
     }
     void Switch(string n, bool install) {
-        string dest=Target(n), before=Pins.Files[n][install?0:1], after=Pins.Files[n][install?1:0];
-        if(Hash(dest)==after) return;
-        Expect(dest,before);
-        Expect(Saved(n),Pins.Files[n][0]);
+        string dest=Target(n), before=Hash(dest), trial=Pins.Trial[n], after;
+        if (install) {
+            if (!IsOriginal(n,before)) throw Unsupported(n,dest,before);
+            if (OriginalBackup(n)!=before)
+                throw new IOException("원본 백업이 현재 파일과 일치하지 않습니다. / Backup does not match current file: " + n);
+            after=trial;
+        } else {
+            if (IsOriginal(n,before)) return;
+            if (before != trial) throw Unsupported(n,dest,before);
+            after=OriginalBackup(n);
+        }
         var stage=Temp();
         var previous=Temp();
+        bool replacedAndVerified=false;
         try {
             if (install) {
                 using (var input=typeof(Boost).Assembly.GetManifestResourceStream(n))
@@ -108,14 +165,18 @@ public sealed class Boost {
                     input.CopyTo(output); output.Flush(true);
                 }
             } else File.Copy(Saved(n),stage);
+            File.SetAttributes(stage,FileAttributes.Normal);
             Expect(stage,after);
             Idle();
             Expect(dest,before);
             File.Replace(stage,dest,previous);
             Expect(previous,before);
             Expect(dest,after);
-            File.Delete(previous);
-        } finally { if(File.Exists(stage)) File.Delete(stage); }
+            replacedAndVerified=true;
+        } finally {
+            DeleteTemp(stage);
+            if (replacedAndVerified) DeleteTemp(previous);
+        }
     }
     public void Apply(bool install) {
         using(var mutex=new Mutex(false,@"Local\ActiveStartupSuite-USVFS-2P1")) {
@@ -150,6 +211,7 @@ public sealed class Boost {
 public sealed class Manager : Form {
     TextBox path = new TextBox();
     Label message=new Label();
+    LinkLabel copyDetails=new LinkLabel();
     Button install=new Button(), restore=new Button(), browse=new Button(), inspect=new Button();
     static readonly bool ko=System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName=="ko" || System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName=="ko";
     static string T(string kr,string en) { return ko?kr:en; }
@@ -194,7 +256,7 @@ public sealed class Manager : Form {
         StartPosition=FormStartPosition.CenterScreen;
         FormBorderStyle=FormBorderStyle.FixedDialog; MaximizeBox=false;
         BackColor=Ink;ForeColor=Paper;
-        Add(new Label{Font=Face(13,true),ForeColor=Gold},"SKYRIM STARTUP BOOST     /     TEST  01",30,20,379,23);
+        Add(new Label{Font=Face(13,true),ForeColor=Gold},"SKYRIM STARTUP BOOST     /     "+Pins.Release,30,20,379,23);
         Add(new Label{Font=Face(26,true)},Pins.Title,28,45,396,48);
         Add(new Label{Font=Face(15,true)},T("설치할 MO2","MO2 installation"),30,124,298,26);
         Add(new Label{ForeColor=Color.LightGray,TextAlign=ContentAlignment.MiddleRight},T("모든 프로필에 적용됩니다","Affects all profiles"),347,121,334,27);
@@ -208,11 +270,21 @@ public sealed class Manager : Form {
         Add(heading,T("실행 전 확인","Before you start"),30,229,460,32);
         counter.TextAlign=ContentAlignment.MiddleRight;counter.Font=Face(16,true);
         Add(counter,"",502,225,177,33);
+        copyDetails.TextAlign=ContentAlignment.MiddleRight;
+        copyDetails.LinkColor=Color.LightSalmon;copyDetails.ActiveLinkColor=Gold;
+        copyDetails.Visible=false;
+        Add(copyDetails,T("세부 정보 복사","Copy details"),502,225,177,33);
+        copyDetails.LinkClicked+=delegate{
+            try { Clipboard.SetDataObject(ErrorDetails(),true,10,100); }
+            catch (System.Runtime.InteropServices.ExternalException) {
+                MessageBox.Show(this,T("클립보드를 사용할 수 없습니다. 다시 시도하세요.","Clipboard unavailable. Try again."),Text);
+            }
+        };
         message.ForeColor=Color.FromArgb(211,214,220);message.AutoEllipsis=true;
-        Add(message,T("MO2와 게임, 외부 도구를 모두 종료하세요.\n선택한 폴더에서 파일 호환성을 확인한 뒤 적용할 수 있습니다.","Close MO2, games and external tools.\nSelect ModOrganizer.exe to check compatibility before applying."),30,267,647,55);
-        Add(install,T("옵션 적용","Apply options"),32,334,218,45);
-        Add(restore,T("원본 복구","Restore originals"),262,334,215,45);
-        Add(inspect,T("다시 확인","Check again"),489,334,193,45);
+        Add(message,T("MO2와 게임, 외부 도구를 모두 종료하세요.\n선택한 폴더에서 파일 호환성을 확인한 뒤 적용할 수 있습니다.","Close MO2, games and external tools.\nSelect ModOrganizer.exe to check compatibility before applying."),30,263,647,80);
+        Add(install,T("옵션 적용","Apply options"),32,345,218,45);
+        Add(restore,T("원본 복구","Restore originals"),262,345,215,45);
+        Add(inspect,T("다시 확인","Check again"),489,345,193,45);
         Add(new Label{ForeColor=Color.FromArgb(198,202,211),Font=Face(14)},T("원본 백업    MO2 폴더 안의 SkyrimStartupBoost.backup-v1\n본체는 -MO2.zip만 MO2에서 설치·제거하세요. 모드 목록과 세이브는 변경하지 않습니다.","Backup folder    SkyrimStartupBoost.backup-v1 in MO2\nInstall the core -MO2.zip separately in MO2. Your mod list and saves stay unchanged."),30,414,658,62);
         install.Enabled=restore.Enabled=inspect.Enabled=false;
         Highlight(browse);
@@ -228,17 +300,40 @@ public sealed class Manager : Form {
         restore.Click+=delegate{Run(false);};
     }
     void SelectPath(string file){path.Text=file;tips.SetToolTip(path,file); path.SelectionStart=path.Text.Length; path.ScrollToCaret(); CheckState();}
+    string ErrorDetails() { return Text+"\n"+Pins.Release+"\n"+message.Text; }
+    static string WithoutPaths(string details) {
+        // .NET I/O errors may quote absolute paths. Retain the leaf and surrounding text.
+        return Regex.Replace(details, @"(?:[A-Za-z]:[\\/]|\\\\)[^\r\n]+", match => {
+            var value = match.Value;
+            var quote = match.Index > 0 ? details[match.Index-1] : '\0';
+            var end = quote == '\'' || quote == '"' ? value.LastIndexOf(quote) : -1;
+            var file = end < 0 ? value : value.Substring(0,end);
+            return file.Substring(file.LastIndexOfAny(new[]{'\\','/'})+1) +
+                (end < 0 ? "" : value.Substring(end));
+        });
+    }
+    void ShowError(string details) {
+        Highlight(restore.Enabled?restore:browse);
+        counter.Visible=false;
+        heading.Text=restore.Enabled?T("다른 옵션 확인 필요","Check other option"):T("적용할 수 없습니다","Cannot apply");
+        heading.ForeColor=Color.LightSalmon;
+        message.Text=WithoutPaths(details);
+        tips.SetToolTip(message,message.Text);
+        copyDetails.Visible=true;
+    }
     void CheckState() {
         install.Enabled=restore.Enabled=false;
         inspect.Enabled=true;
         try {
             var app=new Boost(path.Text);
-            int n=app.Inspect();
+            bool olderBackups;
+            int n=app.Inspect(out olderBackups);
             restore.Enabled=n>0;
             if(n==0) app.CanInstall();
             else app.CheckOther();
             install.Enabled=n==0;
             Highlight(n==0?install:restore);
+            copyDetails.Visible=false;counter.Visible=true;
             counter.Text=n+" / "+Pins.Selected.Length+T("  적용","  installed");
             heading.Text=n==0?T("설치 가능","Ready to apply"):n==Pins.Selected.Length?T("설치 완료","Installed"):T("복구 필요","Recovery required");
             heading.ForeColor=Gold;tips.SetToolTip(message,"");
@@ -246,17 +341,21 @@ public sealed class Manager : Form {
                 (n==0?T("원본 확인 완료. 적용하면 원본을 자동 백업합니다.","Original files verified. Automatic backup on apply."):
                 n==Pins.Selected.Length?T("옵션 적용 완료. 백업 확인 완료. 본체는 MO2에서 확인하세요.","Options installed. Backup verified. Check core in MO2."):
                 T("일부만 적용되었습니다. 실행 전 원본 복구를 누르세요.","Mixed state. Restore before launching."));
-        } catch(Exception ex){
-            Highlight(restore.Enabled?restore:browse);counter.Text="";heading.Text=restore.Enabled?T("다른 옵션 확인 필요","Check other option"):T("적용할 수 없습니다","Cannot apply");
-            heading.ForeColor=Color.LightSalmon;message.Text=ex.Message;tips.SetToolTip(message,ex.Message);
-        }
+            if (olderBackups)
+                message.Text+="\n"+T("이전 백업은 적용할 때 보관용 이름으로 옮겨집니다.","Older backups are kept under a new name when applying.");
+        } catch(Exception ex){ ShowError(ex.Message); }
     }
     void Run(bool apply) {
         if(MessageBox.Show(this,(apply?install.Text:restore.Text)+" — "+Pins.Title+"\n"+path.Text+"\n"+
           T("이 MO2의 모든 프로필에 영향을 줍니다. 계속할까요?","Affects all profiles in this MO2. Continue?"),Text,MessageBoxButtons.OKCancel,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)!=DialogResult.OK)return;
-        try { new Boost(path.Text).Apply(apply); }
-        catch(Exception e){MessageBox.Show(this,e.Message,Text,MessageBoxButtons.OK,MessageBoxIcon.Error);}
-        CheckState();
+        try {
+            new Boost(path.Text).Apply(apply);
+            CheckState();
+        } catch(Exception e) {
+            MessageBox.Show(this,WithoutPaths(e.Message),Text,MessageBoxButtons.OK,MessageBoxIcon.Error);
+            CheckState();
+            ShowError(e.Message);
+        }
     }
     [STAThread] public static void Main(){Application.EnableVisualStyles();Application.Run(new Manager());}
 }
