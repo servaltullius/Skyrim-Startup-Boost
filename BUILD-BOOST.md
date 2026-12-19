@@ -1,8 +1,27 @@
-# Skyrim Startup Boost – SKSE | Test 4 and legacy Test 1
+# Skyrim Startup Boost – SKSE | Test 6 and previous test releases
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
 
-## Corresponding source
+## Test 6 · 1.2.3.1
+
+Use the public source archive of tag `v1.2.3.1-test.6` and `Boost-Dependencies-1.2.3.1.zip` from the matching [release](https://github.com/servaltullius/Skyrim-Startup-Boost/releases). Extract the dependency archive into the source root, preserving `.local`. The dependency ZIP SHA-256 is `19b4c857ad3edfb7685a91a6872fce144eed72f36e4671a5d745fc6f95e74605`. Never install the dependency ZIP in MO2.
+
+Use a fresh short local path and the same VS 2026 x64, PowerShell 7, xmake 3, Python 3.13 and Windows SDK environment described below. Unset COMMONLIB_PREBUILT and COMMONLIBSSE_ROOT. Run these commands from the source root in an x64 developer PowerShell.
+
+```powershell
+$root = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
+$base = New-Item -ItemType Directory -Path (Join-Path $root.FullName 'prereq')
+$test = New-Item -ItemType Directory -Path (Join-Path $root.FullName 'test6')
+./build.ps1 -BuildRoot $base.FullName -Configure -SkipPackage
+$lib = Join-Path $base.FullName 'SkyrimStartup/native/windows/x64/releasedbg'
+./startup/suite/build-test6.ps1 -BuildRoot $test.FullName -PrebuiltLibDir $lib
+```
+
+[The wrapper](startup/suite/build-test6.ps1) builds cellz.lib from the inflate subset of zlib 1.3.1 with the dynamic MSVC runtime before running the integrated tests and building the DLL. It expects a fresh .local/test6 directory. The dependency archive extends the Test 1 dependencies with those zlib sources and two NanoSVG headers from Wheeler snapshot d4f55ddcf4f39a1b3876e46770230bdb16a6ab23 with CRLF line endings. Their notices are [included](startup/suite/docs/licenses/Test6-images-and-zlib.txt).
+
+Use the resulting DLL and INI together. Only the [measured pair](verification/suitePhase3/full1231.json) can be packaged with `python -B -m startup.suite.package_nexus <pair-directory> --test6`. Different compiler and linker output requires separate verification. The package contains the SKSE mod alone. No external manager build or modified upstream DLL is needed.
+
+## Previous releases · corresponding source
 
 For **Test 4 (1.2.1.14)** use **Boost-1.2.1.14-Sources.zip** plus the dependency archive below. Follow the Test 4 section after preparing the build library. GitHub’s automatic tag archives refer to the original Test 1.
 
@@ -26,6 +45,17 @@ $lib = Join-Path $build.FullName 'SkyrimStartup/native/windows/x64/releasedbg'
 Pair ActiveStartupSuite.dll with [NexusTrial.ini](startup/suite/NexusTrial.ini) renamed ActiveStartupSuite.ini. SceneRegistry is compiled but off in this configuration. No external MO2 tools or replacement files are needed. The package command `python -B -m startup.suite.package_nexus <pair-directory> --boost` accepts only the exact game-tested hashes. A new build needs separate verification. The build recipe does not promise byte-identical recompilation.
 
 The public history masks one local test slot name. Historical commit identifiers in benchmark records refer to the development repository. Local saves, crash dumps, logs, PDBs and personal builds are not distributed.
+
+## Development build · integrated RaceSwapper check
+
+From this checkout, use the build library prepared above and a fresh output folder outside the source tree. This is the 1.2.2.0 experiment with both the model check and archive prefetch.
+
+```powershell
+$trial = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
+./startup/trace/build-msvc.ps1 -ActiveStartupSuite -TestStartupSuite -NexusTrial -Universal -RaceProbeTrial -ArchiveTrial -BuildRoot $trial.FullName -PrebuiltLibDir $lib
+```
+
+Keep the generated ActiveStartupSuite.dll and ActiveStartupSuite.ini together. The DLL contains the model check. No separately patched RaceSwapper DLL or private symbols are required. On Steam 1.6.1170, the check requires both PGLite and RaceSwapper and a single recognizable existence test. Unsupported patterns keep the original file access. The check stays inactive on 1.5.97. In an isolated profile set Audit=1 in [RaceModelProbe] to compare the original file opens, then Audit=0 to measure acceleration. See the [later measurements](verification/suitePhase3/full1231.json). Public Test 5 package pins remain unchanged.
 
 ## Test 4 · one SKSE plugin for Steam 1.5.97 and 1.6.1170
 

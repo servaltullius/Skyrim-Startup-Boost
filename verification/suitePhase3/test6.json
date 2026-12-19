@@ -1,0 +1,99 @@
+{
+  "version": "1.2.3.1-test.6",
+  "runtime": "1.6.1170",
+  "skse": "2.2.8",
+  "machine_count": 1,
+  "order": "fixed",
+  "runs": [
+    {
+      "tag": "T181",
+      "case": "off",
+      "mo_to_ready_s": 272.288,
+      "mo_to_game_s": 18.2505,
+      "start_cpu": 1.6818,
+      "menu_cpu": 1.6312,
+      "exit": 0,
+      "restored": true,
+      "first_load_s": 19.5901,
+      "world_matches": 6,
+      "kid_rows": 5786,
+      "highheel": "499/24611",
+      "kid_vs_off": 0
+    },
+    {
+      "tag": "T182",
+      "case": "core",
+      "mo_to_ready_s": 97.2738,
+      "mo_to_game_s": 15.6548,
+      "start_cpu": 1.4187,
+      "menu_cpu": 1.8747,
+      "exit": 0,
+      "restored": true,
+      "active": 8,
+      "different": 0,
+      "first_load_s": 20.6661,
+      "world_matches": 6,
+      "verified_resaves": 2,
+      "kid_rows": 5786,
+      "highheel": "499/24611",
+      "kid_vs_off": 0
+    },
+    {
+      "tag": "T183",
+      "case": "full",
+      "mo_to_ready_s": 61.0409,
+      "mo_to_game_s": 7.9474,
+      "start_cpu": 1.5027,
+      "menu_cpu": 1.8809,
+      "exit": 0,
+      "restored": true,
+      "active": 8,
+      "different": 0,
+      "first_load_s": 21.3945,
+      "world_matches": 6,
+      "kid_rows": 5786,
+      "highheel": "499/24611",
+      "kid_vs_off": 0
+    },
+    {
+      "tag": "T184",
+      "case": "absent",
+      "mo_to_ready_s": 63.4236,
+      "mo_to_game_s": 7.3723,
+      "start_cpu": 1.6404,
+      "menu_cpu": 5.2111,
+      "exit": 0,
+      "restored": true,
+      "compatibility_replayed": true,
+      "active": 7,
+      "different": 0,
+      "modex": "native",
+      "kid_rows": 5786,
+      "highheel": "499/24611",
+      "kid_vs_off": 0
+    }
+  ],
+  "release_pair_sha256": {
+    "ActiveStartupSuite.dll": "fc7523f30157d5c67afd2513d8caf2f9645ad7ba495b1b5fc0f97062d95cb24c",
+    "ActiveStartupSuite.ini": "9de97cdb021700d6136008a085fc3662b3a909550d86813acec521e3d616d733"
+  },
+  "zip_sha256": {
+    "Boost-Dependencies-1.2.3.1.zip": "19b4c857ad3edfb7685a91a6872fce144eed72f36e4671a5d745fc6f95e74605",
+    "Skyrim-Startup-Boost-SKSE-1.2.3.1-test.6-MO2.zip": "f1dbadd279fa86d27fe0c1d5f91571ef672fdc229417338b7c62c4f6c3f3151d"
+  },
+  "validation": {
+    "native_pass": 45,
+    "local_python_pass": 905,
+    "public_subset_pass": 210,
+    "public_subset_skip": 2,
+    "public_discovery_errors": 15,
+    "public_discovery_skipped": 15,
+    "first_rebuild_dll": "fa2a1750277dafc3c39ea80053738efbee3725df5138de2b0af7ea28c86bcd46",
+    "source_files_checked": 89,
+    "zlib_code_objects_matched": 7,
+    "original_commonlib_relink_text_matches": true,
+    "fresh_commonlib_relink_text_matches": false,
+    "original_commonlib_relink_sha256": "e57e62457ddae8642e16e97ea83a238b869ebc430b9b7b0861be53f43e369fb2",
+    "fresh_commonlib_relink_sha256": "91a28cbfb3fc79830cc2a7612e756483d2b5ebe0ba0d90e89a4ac2a52f738003"
+  }
+}

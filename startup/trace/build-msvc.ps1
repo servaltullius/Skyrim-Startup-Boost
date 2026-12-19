@@ -978,10 +978,10 @@ try {
         if ($ActiveStartupSuite) { Write-Output "PASS export $item" }
     }
     if ($ActiveStartupSuite) {
-        $iniSource = if ($Universal) { '.\startup\suite\Universal.ini' } elseif ($NexusTrial) { '.\startup\suite\NexusTrial.ini' } elseif ($Beta2) { '.\startup\suite\Beta2.ini' } elseif ($Beta1) { '.\startup\suite\Beta1.ini' } else { '.\startup\suite\ActiveStartupSuite.ini' }
+        $iniSource = if ($LiveWalkTrial) { '.\startup\suite\Test6.ini' } elseif ($Universal) { '.\startup\suite\Universal.ini' } elseif ($NexusTrial) { '.\startup\suite\NexusTrial.ini' } elseif ($Beta2) { '.\startup\suite\Beta2.ini' } elseif ($Beta1) { '.\startup\suite\Beta1.ini' } else { '.\startup\suite\ActiveStartupSuite.ini' }
         Copy-Item -LiteralPath $iniSource -Destination "$base.ini"
-        if ($ArchiveTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[ArchivePrefetch]`r`nEnabled=1" }
-        if ($RaceProbeTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[RaceModelProbe]`r`nEnabled=1`r`nAudit=0" }
+        if ($ArchiveTrial -and !$LiveWalkTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[ArchivePrefetch]`r`nEnabled=1" }
+        if ($RaceProbeTrial -and !$LiveWalkTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[RaceModelProbe]`r`nEnabled=1`r`nAudit=0" }
         if ($OarTrial -and !$Beta1) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[OarProjects]`r`nEnabled=1`r`nAudit=0" }
         if (!$NexusTrial -and $Phase3) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "DiscoverRoots=1`r`n`r`n[WheelerPixels]`r`nEnabled=1`r`nAudit=0" }
         if ($CastTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[DynamicCastCache]`r`nEnabled=1`r`nAudit=0" }

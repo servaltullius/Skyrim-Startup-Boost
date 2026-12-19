@@ -46,7 +46,7 @@ ADAPTERS = ("SkyPatcherForms", "KidIndex", "CompassWait", "OarProjects", "KidTri
             "FclCompletion", "OarBatch", "WheelerPixels", "RaceModelProbe")
 ARC_INI = b"\r\n[ArchivePrefetch]\r\nEnabled=1\r\n"
 ARCHIVE_SCANS = ("read", "embedded", "both")
-MODES = (NO_ADAPTERS, "installed", "no-discovery", "candidate", "rdf-installed", *RDF_STOCK_MODES, *FULL_ARCHIVE)
+MODES = (NO_ADAPTERS, "release-off", "release-no-modex", "installed", "no-discovery", "candidate", "rdf-installed", *RDF_STOCK_MODES, *FULL_ARCHIVE)
 INSTALLED = {
     "ActiveStartupSuite.dll": "1d56dbfdf33c3142f87ac63f98a9dd285c7310ccdcc810f57c2e9f79498a0e53",
     "ActiveStartupSuite.ini": "147a008b171a45a58a49c24dd7cf5a8e07d7ae028a995c311ac5e79f95fbf23c",
@@ -231,8 +231,17 @@ def provider(profile, root, name):
     winners.append(root / "Stock Game/Data")
     for n in PAIR:
         paths = [base.name for base in winners if (base / "SKSE/Plugins" / n).exists()]
-        require(paths == [name], "Unexpected suite providers")
-    return {f: sha(exact(root / "mods" / name / "SKSE/Plugins" / f)) for f in PAIR}
+        require(paths == ([] if name is None else [name]), "Unexpected suite providers")
+    return {} if name is None else {f: sha(exact(root / "mods" / name / "SKSE/Plugins" / f)) for f in PAIR}
+
+
+def without_modex(data):
+    name = b"Modex - A Mod Explorer Menu (AddItemMenu)"
+    rows = data.splitlines(keepends=True)
+    matches = [i for i, s in enumerate(rows) if s.rstrip(b"\r\n")[1:].strip().lower() == name.lower()]
+    require(len(matches) == 1 and rows[matches[0]].rstrip(b"\r\n") == b"+" + name, "Expected one active Modex")
+    rows[matches[0]] = b"-" + rows[matches[0]][1:]
+    return b"".join(rows)
 
 
 def stock_rdf_order(data, mode=None):
@@ -501,11 +510,21 @@ def prepare_overlay(dest, source, candidate, mode, name_scan=None, archive_scan=
             expected += ARC_INI + RDF_INI
         elif mode in RDF_TRIAL:
             expected += RDF_INI
-        require((candidate / PAIR[1]).read_bytes() == expected, "Candidate INI drift")
+        supplied = (candidate / PAIR[1]).read_bytes()
+        # A Test 6 build now ships the full INI. Reconstruct the audit base
+        # before applying individual switches, just as for a live Full source.
+        if supplied != expected:
+            require((mode == "rdf-full-audit" or (mode == "rdf-full" and live_walk)) and
+                    sha(candidate / PAIR[1]) == FULL_PAIRS[FULL1231][PAIR[1]] and
+                    supplied == (HERE.parent / "Test6.ini").read_bytes(), "Candidate INI drift")
     dest.mkdir(parents=True)
+    if mode == "release-off":
+        return {}
     for name in PAIR:
         copy_file((candidate or source) / name, dest / name)
     ini = dest / PAIR[1]
+    if candidate and supplied != expected:
+        ini.write_bytes(expected)
     data = ini.read_bytes()
     if mode == NO_ADAPTERS:
         ini.write_bytes(without_adapters(data))
@@ -712,6 +731,9 @@ class Trial:
             audit(self.src, d, LOGS)
             base = suite_name(self.src)
             profile_copy(self.src, d / "profile", base, self.profile, INDOOR, SLOT)
+            if mode == "release-no-modex":
+                order = d / "profile/modlist.txt"
+                order.write_bytes(without_modex(order.read_bytes()))
             if mode in RDF_STOCK_MODES:
                 order = d / "profile/modlist.txt"
                 order.write_bytes(stock_rdf_order(order.read_bytes(), mode))
@@ -785,7 +807,8 @@ class Trial:
                 "PGLite cache missing or changed")
         for name, target in (("profile", self.clone), ("mod", self.overlay)):
             require(dirs_id(target) == plan["owners"][name], "QA folder replaced")
-        require(provider(self.clone, self.root, self.profile) == plan["suite"], "QA overlay drift")
+        winner = None if plan["mode"] == "release-off" else self.profile
+        require(provider(self.clone, self.root, winner) == plan["suite"], "QA overlay drift")
         require(verify_pair(self.src, self.clone, INDOOR, SLOT) == plan["pair"], "Save drift")
         for n in ("plugins.txt", "loadorder.txt", "settings.ini", "skyrim.ini", "skyrimprefs.ini", "skyrimcustom.ini"):
             require(sha(self.src / n) == sha(self.clone / n), "Clone settings changed")
@@ -796,6 +819,8 @@ class Trial:
         require(copied == before["files"], "Clone save set differs")
         original = (self.src / "modlist.txt").read_bytes()
         expected = original.replace(("+" + suite_name(self.src)).encode(), ("+" + self.profile).encode(), 1)
+        if plan["mode"] == "release-no-modex":
+            expected = without_modex(expected)
         if plan["mode"] in RDF_STOCK_MODES:
             expected = stock_rdf_order(expected, plan["mode"])
             require(verify_rdf(self.root, self.clone, plan["mode"]) == read(self.d / "stock.json")["hash"],
@@ -875,9 +900,16 @@ class Trial:
                     "Review unknown write: " + key)
             restore_file(path, [prior[2], prior[1]], b, observed, d / "held" / name)
         for key, observed in delta["added"].items():
-            require(key.startswith(("logs/usvfs-", "overwrite/UpscalerBasePlugin/Apex Neural Rendering FG/dlssg/nr_fg-"))
-                    and key.endswith(".log"), "Review new runtime file: " + key)
             path = exact(self.root / key)
+            # Stock USVFS may put the freshly generated frame-generation log
+            # under its provider. Only accept a new, session-dated log.
+            stock_log = ((d / "switch.json").is_file() and
+                         re.fullmatch(r"mods/[^/\\:]+/UpscalerBasePlugin/Apex Neural Rendering FG/"
+                                      r"dlssg/nr_fg-\d{8}-\d{6}\.log", key) and
+                         path.is_relative_to(self.root / "mods") and
+                         read(d / "launch.json")["mo"] <= observed[1] / 1e9 <= (d / "clear.json").stat().st_mtime)
+            require(stock_log or (key.startswith(("logs/usvfs-", "overwrite/UpscalerBasePlugin/Apex Neural Rendering FG/dlssg/nr_fg-"))
+                    and key.endswith(".log")), "Review new runtime file: " + key)
             dest = d / "held" / hashlib.sha256(key.encode()).hexdigest()
             if path.exists():
                 require(path.is_relative_to(self.root) and observed_file(path) == observed, "Unexpected log change")
@@ -942,6 +974,9 @@ class Trial:
     def recover(self):
         d = self.d
         self.own()
+        if (d / "switch.json").is_file():
+            from .release_control import restore
+            restore(self)
         plan = read(d / "plan.json")
         require(not (d / "starting.json").exists() or (d / "launch.json").exists(),
                 "Interrupted launch, verify process and RootBuilder evidence before recovery")
@@ -1131,6 +1166,16 @@ class Trial:
             p = LOGS / (name + ".log")
             if p.exists() and p.stat().st_mtime >= created:
                 (logs / p.name).write_bytes(p.read_bytes())
+        if read(d / "plan.json")["mode"] == "release-off":
+            loaded = subprocess.check_output(["powershell.exe", "-NoProfile", "-Command",
+                       f"$ErrorActionPreference='Stop'; (Get-Process -Id {game.pid}).Modules | "
+                       "Select-Object -ExpandProperty ModuleName"]).decode(errors="replace").lower().splitlines()
+            require("skyrimse.exe" in loaded and PAIR[0].lower() not in loaded
+                    and not (logs / "ActiveStartupSuite.log").exists(), "Unexpected Boost in off run")
+            require((logs / "po3_KeywordItemDistributor.log").is_file(), "Expected KID control log")
+            record(d / "winner.json", {})
+            record(d / "metrics.json", {"cpu": background()})
+            return
         evidence = menu_metrics.extract(logs, game.pid)
         clock = datetime.fromtimestamp(created).strftime("%H:%M:%S.%f")
         times = {k: elapsed(clock, evidence[k]) for k in ("closed", "poll", "suite_init", "suite_menu")}
@@ -1319,6 +1364,7 @@ class Trial:
         try:
             plan = read(d / "plan.json")
             mode = plan["mode"]
+            require(not mode.startswith("release-"), "Use the release comparison runner")
             name_scan = plan.get("name_scan")
             name_reference = None
             scan = plan.get("archive_scan")

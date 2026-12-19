@@ -1,19 +1,20 @@
 # Skyrim Startup Boost – SKSE
 
-**Early test · Steam 1.6.1170 / SKSE64 2.2.8 / MO2**
-Shortens startup to the main menu in large Skyrim mod lists. The internal plugin name remains ActiveStartupSuite.
+**1.2.3.1 Test 6 · Steam 1.6.1170 / SKSE64 2.2.8 / MO2**
 
-[Download Test 1](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.1.10-test.1) · [설치·제거 및 주의사항](startup/suite/docs/Boost.md) · [검증 기록](verification/suitePhase3/RESULTS.md#통합판-안정성-및-제거-후-재로드) · [Build and license](BUILD-BOOST.md)
+[Releases](https://github.com/servaltullius/Skyrim-Startup-Boost/releases) · [설치와 복구 / Installation](startup/suite/docs/Test6.md) · [빌드 / Build](BUILD-BOOST.md) · [이전 Test 5](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.1.14-test.5)
 
-[전체 적용·옵션 안내](startup/suite/options/Options.md) · [MO2 및 USVFS 소스 고지](startup/suite/docs/OptionalSources.md)
+Test 6의 설치 파일은 **Skyrim-Startup-Boost-SKSE-1.2.3.1-test.6-MO2.zip**입니다. 기존 본체를 끄고 복제 프로필에 새 모드로 설치하세요. 기존 설정과 병합하지 마세요. 별도 MO2·USVFS 교체가 필요 없습니다. 이전 Full 옵션은 공유하는 모든 프로필에 영향을 주며 해당 관리자에서 복구합니다.
 
-조건이 맞는 소규모 시험 환경에는 Boost-Full-Test1.zip을 권장합니다. MO2 외부에서 압축을 풀고 BoostManager.exe로 두 옵션을 적용하세요. MO2에는 내부의 Skyrim-Startup-Boost-SKSE…-MO2.zip만 설치합니다. 지원하지 않는 환경에서는 기존 기본판만 사용하세요.
+Use the matching Address Library, VC++ x64 14.50+ and paired save backups. The internal name is ActiveStartupSuite. Install the SKSE ZIP as a new MO2 mod. Source and dependency archives are for developers. Test 6 targets Steam 1.6.1170. It is unverified in-game on 1.5.97 and will not load on 1.7.104, GOG or VR.
 
-Use copies of paired ESS and SKSE saves. The Full option changes all profiles sharing the selected MO2 installation. Use the included manager to restore before updating MO2. Crashes after repeated loads and a forced transition remain unresolved. Back up logs before each run. Stop on the first fault.
+공식 MO2 2.5.2 및 USVFS를 사용한 한 PC의 [실측](verification/suitePhase3/test6.json)에서 미사용 272.288초, 본체 단독 97.274초였습니다. 각 1회 결과이며 첫 세이브 로드는 19.590초에서 20.666초로 늘었습니다.
+
+외부 모드가 없거나 업데이트로 코드 구조가 바뀌면 일부 연동이 꺼질 수 있습니다. 원본을 변경하거나 낮은 버전으로 교체할 필요가 없습니다. [실측 19회](verification/suitePhase3/full1231.json) 중 8회가 60초 미만이었습니다. 이 결과는 별도 MO2 옵션이 적용된 한 PC의 기록이며 성능을 보장하지 않습니다. 기존 반복 로드·강제 이동 충돌과 KID 집계 편차를 유의하세요. 이상이 생기면 시험을 중단하고 로그를 보존하세요.
 
 ## 개발 기록
 
-아래에는 과거 실험과 개인용 구성이 포함됩니다. 설치 안내는 위 링크를 사용하세요.
+아래는 과거 실험과 개인용 구성에 대한 기록입니다. 현재 설치 안내는 위 링크를 사용하세요.
 
 ## Skyrim 시작 시간 개선 실험
 
