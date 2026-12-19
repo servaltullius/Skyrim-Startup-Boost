@@ -184,7 +184,10 @@ namespace startup::suite::OarProjects {
 
 #ifdef STARTUP_PHASE3
     void prepare() {
-        if (!GetModuleHandleW(L"OpenAnimationReplacer.dll")) return;
+        if (!supportedImage()) {
+            SKSE::log::info("OAR_DISCOVERY skipped=absent_or_unsupported");
+            return;
+        }
         auto& work = pending();
         std::scoped_lock lock(work.mutex);
         if (!work.task.valid()) work.task = std::async(std::launch::async, [] {

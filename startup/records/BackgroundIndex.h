@@ -93,7 +93,10 @@ inline void collect(const fs::path& base, Pending& pending) noexcept {
             bool ascii = true;
             for (auto c : leaf) if (c > 126) { ascii = false; break; }
             if (!ascii) continue;
-            auto filename = key(std::string(leaf.begin(),leaf.end()));
+            std::string narrow;
+            narrow.reserve(leaf.size());
+            for (auto c : leaf) narrow.push_back(static_cast<char>(c));
+            auto filename = key(narrow);
             if (filename.empty() || e.is_symlink() || !e.is_regular_file()) continue;
             if (++set->scanned > 8192 || set->bytes >= (4ULL << 30) || accounted > (192ULL << 20)) break;
             if (set->files.contains(filename)) return; // ambiguous case folding

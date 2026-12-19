@@ -38,7 +38,7 @@ class LoaderClock:
         self.api.CloseHandle(self.handle)
 
 
-def capture(logdir, session, output):
+def capture(logdir, session, output, *, timeout_sec=180, cancel=None):
     pid = session["game_pid"]
     start = datetime.fromisoformat(session["game"]).timestamp()
     log = logdir / "skse64.log"
@@ -53,7 +53,7 @@ def capture(logdir, session, output):
     utc = time_ns()
     last_try = begin
     next_check = begin
-    end = begin + 180_000_000_000
+    end = begin + timeout_sec * 1_000_000_000
     closed = False
     try:
         with log.open("rb", buffering=0) as src:
@@ -71,6 +71,8 @@ def capture(logdir, session, output):
                     break
                 last_try = before
                 if after >= next_check:
+                    if cancel is not None and cancel.is_set():
+                        break
                     next_check = after + 150_000_000
                     if not cpu and accel.exists() and accel.stat().st_mtime >= start:
                         found = re.search(rb"first call [^\r\n]*?thread (\d+),", accel.read_bytes())

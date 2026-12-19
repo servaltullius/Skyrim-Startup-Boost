@@ -51,6 +51,19 @@ class NexusTrialTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             sources(source, Path('event.flag'), always=True)
 
+    def test_early_plugin_reads_retain_one_shot_and_budget(self):
+        if not (sources.ROOT/'.local/audit8/FasterSaveAndStartupLoading/src').exists():
+            self.skipTest('private loader source absent')
+        files = sources.source_files('loader')
+        sources.prepare_loader(files)
+        worker = files['esm_bg_prefetch/esm_bg_prefetch.cpp']
+        self.assertEqual(1, worker.count(b'g_started.exchange(true'))
+        self.assertIn(b'totalBytes < budgetBytes', worker)
+        self.assertIn(b'retain ? FILE_ATTRIBUTE_NORMAL : FILE_FLAG_SEQUENTIAL_SCAN', worker)
+        self.assertIn(b'retain ? THREAD_PRIORITY_BELOW_NORMAL : THREAD_MODE_BACKGROUND_BEGIN', worker)
+        with self.assertRaises(ValueError):
+            sources.prepare_loader(files)
+
     def test_manager_embeds_all_pairs(self):
         import json
         from startup.usvfsOptional2p.package import EVIDENCE, render_manager

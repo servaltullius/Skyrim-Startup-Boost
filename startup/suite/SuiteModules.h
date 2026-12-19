@@ -97,12 +97,65 @@ namespace startup::suite {
 #ifdef STARTUP_OAR_TRIAL
         if (cfg.allows(Module::OarProjects)) return true;
 #endif
+#ifdef STARTUP_RACE_PROBE
+        if (cfg.allows(Module::RaceModelProbe)) return true;
+#endif
+#ifdef STARTUP_ARCHIVE_TRIAL
+        if (cfg.allows(Module::ArchivePrefetch)) return true;
+#endif
+#ifdef STARTUP_LIVE_WALK
+        if (cfg.allows(Module::LiveWalk)) return true;
+#endif
+#ifdef STARTUP_MENU_FACES
+        if (cfg.allows(Module::MenuFaces)) return true;
+#endif
+#ifdef STARTUP_IMAGE_TRIAL
+        if (cfg.allows(Module::Images)) return true;
+#endif
+#ifdef STARTUP_PG_RULES
+        if (cfg.allows(Module::PgRules)) return true;
+#endif
+#ifdef STARTUP_MODEX_CELLS
+        if (cfg.allows(Module::ModexCells)) return true;
+#endif
+#ifdef STARTUP_OAR_NAME_SCAN
+        if (cfg.allows(Module::OarNameScan)) return true;
+#elif defined(STARTUP_OAR_LENGTH)
+        if (cfg.allows(Module::OarStringLength)) return true;
+#endif
         return cfg.allows(Module::InitWait) || cfg.allows(Module::Placement) ||
                cfg.allows(Module::SkyPatcherForms) || cfg.allows(Module::KidIndex);
     }
 
 #ifdef STARTUP_SUITE_MODULE
     const Config& settings() noexcept;
+#ifdef STARTUP_ARCHIVE_TRIAL
+    namespace ArchivePrefetch { void start(); void cancel(); void finish(); }
+#endif
+#ifdef STARTUP_LIVE_WALK
+    namespace LiveWalk { void start(); void inputLoaded(); void finish(); }
+#endif
+#ifdef STARTUP_MENU_FACES
+    namespace MenuFaces { void start(); void finish(); }
+#endif
+#ifdef STARTUP_IMAGE_TRIAL
+    namespace Images { void start(); void finish(); }
+#endif
+#ifdef STARTUP_PG_RULES
+    namespace PgRules { void start(); void finish(); }
+#endif
+#ifdef STARTUP_MODEX_CELLS
+    namespace ModexCells { void begin(); void start(); void finish(); }
+#endif
+#ifdef STARTUP_OAR_NAME_SCAN
+    namespace OarNameScan { void start(); void finish(); }
+    namespace OarProjects { bool usesProjectHooks() noexcept; }
+#elif defined(STARTUP_OAR_LENGTH)
+    namespace OarStringLength { void start(); void finish(); }
+#endif
+#ifdef STARTUP_RACE_PROBE
+    namespace RaceModelProbe { void start(); void finish(); }
+#endif
 #ifdef STARTUP_ENGINE_TRIAL
     namespace MasterSize { void start(); void finish(); }
     namespace GlobalLocations { void start(); void finish(); }
@@ -116,7 +169,7 @@ namespace startup::suite {
     namespace KidIndex { void start(); void finish(); }
     namespace CompassWait { void start(); void finish(); }
 #ifdef STARTUP_PHASE3
-    namespace OarProjects { void prepare(); }
+    namespace OarProjects { std::uintptr_t supportedImage(); void prepare(); }
 #endif
 #ifdef STARTUP_OAR_TRIAL
     namespace OarProjects { void start(); void finish(); }

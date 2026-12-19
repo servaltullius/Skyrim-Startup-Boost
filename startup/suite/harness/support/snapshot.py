@@ -1,6 +1,7 @@
 from pathlib import Path
 import sys, os, json, hashlib, shutil, gzip, stat
 from collections import Counter
+from pg_cache import SMART_TALK, classification
 R=Path(os.environ["SPS_HARNESS_MO2"])
 L=Path(os.environ['LOCALAPPDATA'])/'Skyrim Special Edition'
 B=Path(__file__).parent
@@ -35,7 +36,7 @@ def files():
 def mutable(key,p):
  k,rel=key.split('/',1)
  if k in ('mods','overwrite'):
-  return (key.endswith('/SkyrimDiag_WER_LocalDumps_Hint.txt') or key.replace('/',chr(92)) in known or '/nr_fg-' in key or
+  return (classification(key) or rel.lower().endswith('/interface/simpleime/simpleime.toml') or key.endswith('/SkyrimDiag_WER_LocalDumps_Hint.txt') or key.replace('/',chr(92)) in known or '/nr_fg-' in key or
           (os.path.splitext(rel)[1].lower() in ('.yaml','.yml','.ini','.json','.toml','.xml','.log','.cfg','.sqlite','.localstorage','.localstorage-wal','.localstorage-shm') and ('skse/' in rel.lower() or k=='overwrite')))
  if k=='profile':return '/' not in rel
  return True
@@ -67,14 +68,28 @@ def run():
   if len(before['local/Plugins.sseviewsettings'])!=3:raise ValueError('missing settings')
   with gzip.open(index,'xt',encoding='utf8',compresslevel=1) as out:json.dump(before,out,ensure_ascii=False)
   print('Backup',len(before),sum(len(v)==3 for v in before.values()),flush=True)
+  write(d/'classification.json',{k:[v[2],v[1]] for k,v in before.items() if classification(k)})
   write(d/'register.json',[dict(path=str(dest(k)),backup=str(backup(k))) for k,v in before.items() if len(v)==3 and
-         (k=='local/Plugins.sseviewsettings' or (tools and k in ['PG Patcher/cfg/settings.json','PG Patcher/log/PGPatcher.log','SSE-AT/data/user/config.json','SSEEdit (4.1.5)/SSEEdit_log.txt','SSEEdit (4.1.5)/SSEEditException.log','SSEEdit (4.1.5)/SSEEdit64Exception.log']))])
+         (classification(k) or k==SMART_TALK or k=='local/Plugins.sseviewsettings' or (tools and k in ['PG Patcher/cfg/settings.json','PG Patcher/log/PGPatcher.log','SSE-AT/data/user/config.json','SSEEdit (4.1.5)/SSEEdit_log.txt','SSEEdit (4.1.5)/SSEEditException.log','SSEEdit (4.1.5)/SSEEdit64Exception.log']))])
   return
  with gzip.open(index,'rt',encoding='utf8') as f:before=json.load(f)
  now=statmap()
  delta={k:[v,now.get(k)] for k,v in before.items() if v[:2]!=now.get(k) or (len(v)==3 and digest(dest(k))!=v[2])}
  added={k:now[k] for k in now.keys()-before.keys()}
  print(mode,'diff',Counter(k.split('/')[0] for k in delta),'added',list(added)[:8],flush=True)
+ if mode=='inspect':
+  def observe(k,row):
+   if not row:return None
+   p=dest(k)
+   first=p.stat()
+   value=digest(p)
+   last=p.stat()
+   if [last.st_size,last.st_mtime_ns]!=row or first.st_ino!=last.st_ino:raise ValueError('Race '+k)
+   return [*row,value,last.st_ino]
+  with (d/'inspect.json').open('x',encoding='utf8') as log:
+   json.dump(dict(changed={k:[v,observe(k,x)] for k,(v,x) in delta.items()},
+                  added={k:observe(k,x) for k,x in added.items()}),log)
+  return
  write(d/(mode+'.json'),dict(total=len(now),changed=delta,added=added,protected=sum(len(v)==3 for v in before.values())))
  if mode=='restored':
   if delta or added:raise ValueError('remaining changes')

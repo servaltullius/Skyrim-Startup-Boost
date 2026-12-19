@@ -58,6 +58,22 @@ param(
     [switch]$Beta2,
     [switch]$NexusTrial,
     [switch]$Universal,
+    [switch]$RaceProbeTrial,
+    [switch]$ArchiveTrial,
+    [switch]$OarLengthTrial,
+    [switch]$OarNameTrial,
+    [switch]$ModexCellTrial,
+    [switch]$PgRuleTrial,
+    [switch]$LiveWalkTrial,
+    [string]$WalkTestImage,
+    [switch]$MenuFaceTrial,
+    [string]$MenuTestImage,
+    [switch]$ImageTrial,
+    [string]$ImageRoot,
+    [string[]]$ImageTestFiles,
+    [string]$PgTestImage,
+    [string]$ModexTestImage,
+    [string[]]$OarTestImages,
     [switch]$SceneRegistryTrial,
     [switch]$PipelineTrial,
     [switch]$Phase3,
@@ -110,6 +126,32 @@ function Restore-SuiteFixtures($Fixtures) {
     return $failed
 }
 
+if ($LiveWalkTrial -and !$MenuFaceTrial) { throw 'LiveWalkTrial needs MenuFaceTrial.' }
+if ($MenuFaceTrial -and !$ImageTrial) { throw 'MenuFaceTrial needs ImageTrial.' }
+if ($ImageTrial) {
+    if (!$PgRuleTrial -or !$ImageRoot) { throw 'ImageTrial needs PgRuleTrial and external NanoSVG headers.' }
+    $ImageRoot = (Resolve-Path -LiteralPath $ImageRoot).ProviderPath
+    if ((Get-FileHash -LiteralPath "$ImageRoot\nanosvg.h").Hash -ne 'E1858FE42CB869109208A3D1BC8202F51617F6A88A95CBB2F9E20E24D151B75D' -or
+        (Get-FileHash -LiteralPath "$ImageRoot\nanosvgrast.h").Hash -ne 'BA13345F9E18B030229F28FADB1D7D28E56613E0D867271CA3E79BEEBF025775') {
+        throw 'Use the Wheeler PDB matched NanoSVG headers.'
+    }
+}
+if ($PgRuleTrial -and !$ModexCellTrial) { throw 'PgRuleTrial needs ModexCellTrial.' }
+if ($ModexCellTrial -and (!$OarNameTrial -or !$CompressionRoot -or
+    !(Test-Path -LiteralPath "$CompressionRoot\zlib\zlib.h" -PathType Leaf) -or
+    !(Test-Path -LiteralPath "$CompressionRoot\cmake-out\cellz.lib" -PathType Leaf))) {
+    throw 'ModexCellTrial needs OarNameTrial and the external cellz library.'
+}
+if ($OarNameTrial -and (!$ArchiveTrial -or $OarLengthTrial)) { throw 'OarNameTrial needs ArchiveTrial, without OarLengthTrial.' }
+if ($OarTestImages) {
+    if (!$OarNameTrial -or !$TestStartupSuite -or $OarTestImages.Count -ne 2) {
+        throw 'OarTestImages needs OarNameTrial, TestStartupSuite and two local OAR images (BX, DI).'
+    }
+    $OarTestImages = @($OarTestImages | ForEach-Object { (Resolve-Path -LiteralPath $_ -ErrorAction Stop).Path })
+}
+if ($OarLengthTrial -and !$ArchiveTrial) { throw 'OarLengthTrial requires ArchiveTrial.' }
+if ($ArchiveTrial -and !$RaceProbeTrial) { throw 'ArchiveTrial requires RaceProbeTrial.' }
+if ($RaceProbeTrial -and !$Universal) { throw 'RaceProbeTrial requires Universal.' }
 if ($Universal -and (!$NexusTrial -or $SceneRegistryTrial -or $PipelineTrial)) { throw 'Universal requires NexusTrial alone.' }
 if ($SceneRegistryTrial -and (!$NexusTrial -or $PipelineTrial)) { throw 'SceneRegistryTrial requires NexusTrial alone.' }
 if ($PipelineTrial -and !$NexusTrial) { throw 'PipelineTrial requires NexusTrial.' }
@@ -119,7 +161,7 @@ if ($NexusTrial) {
 }
 if ($Beta2) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','Beta2','NexusTrial','Universal','SceneRegistryTrial','PipelineTrial') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','Beta2','NexusTrial','Universal','RaceProbeTrial','ArchiveTrial','OarLengthTrial','OarNameTrial','ModexCellTrial','PgRuleTrial','LiveWalkTrial','MenuFaceTrial','ImageTrial','SceneRegistryTrial','PipelineTrial') {
             throw 'Beta2 excludes other build modes and experiments.'
         }
     }
@@ -152,7 +194,7 @@ if ($CastTrial -and !$OarTrial) { throw 'Use CastTrial with OarTrial and a separ
 if ($TestStartupSuite -and !$ActiveStartupSuite) { throw 'Use TestStartupSuite with ActiveStartupSuite.' }
 if ($ActiveStartupSuite) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Beta2','NexusTrial','Universal','SceneRegistryTrial','PipelineTrial','Phase3','QueryTrial','LoaderStudy','OverlapStudy','RootTrial','AttrTrial','KidTrial','OarFclTrial','ComboTrial','EngineTrial') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Beta2','NexusTrial','Universal','RaceProbeTrial','ArchiveTrial','OarLengthTrial','OarNameTrial','ModexCellTrial','PgRuleTrial','LiveWalkTrial','MenuFaceTrial','ImageTrial','SceneRegistryTrial','PipelineTrial','Phase3','QueryTrial','LoaderStudy','OverlapStudy','RootTrial','AttrTrial','KidTrial','OarFclTrial','ComboTrial','EngineTrial') {
             throw 'Select the integrated startup suite only.'
         }
     }
@@ -467,7 +509,7 @@ try {
     if ($StartupComplement) { $compile += '/DSTARTUP_COMPLEMENT=1' }
     if ($EarlyCore) { $compile += '/DSTARTUP_EARLY_CORE=1' }
     if ($StartupFileCost) { $compile += '/DSTARTUP_FILECOST=1' }
-    if ($StartupBlocks) { $compile += "/I$CompressionRoot\zlib" }
+    if ($StartupBlocks -or $ModexCellTrial) { $compile += "/I$CompressionRoot\zlib" }
     $compile += $sdkFlags.Include
     if ($Beta1) {
         # Keep source locations useful without embedding checkout or user paths.
@@ -495,6 +537,15 @@ try {
         $Phase3 = $true
         $compile += '/DSTARTUP_NEXUS_TRIAL=1'
         if ($Universal) { $compile += '/DSTARTUP_UNIVERSAL=1' }
+        if ($RaceProbeTrial) { $compile += '/DSTARTUP_RACE_PROBE=1' }
+        if ($ArchiveTrial) { $compile += '/DSTARTUP_ARCHIVE_TRIAL=1' }
+        if ($LiveWalkTrial) { $compile += '/DSTARTUP_LIVE_WALK=1' }
+        if ($MenuFaceTrial) { $compile += '/DSTARTUP_MENU_FACES=1' }
+        if ($ImageTrial) { $compile += '/DSTARTUP_IMAGE_TRIAL=1' }
+        if ($PgRuleTrial) { $compile += '/DSTARTUP_PG_RULES=1' }
+        if ($ModexCellTrial) { $compile += '/DSTARTUP_MODEX_CELLS=1' }
+        if ($OarNameTrial) { $compile += '/DSTARTUP_OAR_NAME_SCAN=1' }
+        if ($OarLengthTrial) { $compile += '/DSTARTUP_OAR_LENGTH=1' }
         if ($SceneRegistryTrial) { $compile += '/DSTARTUP_SCENE_REGISTRY=1' }
         if ($PipelineTrial) { $compile += '/DSTARTUP_PIPELINE_TRIAL=1' }
     }
@@ -507,6 +558,7 @@ try {
         $mh=Find-StartupHeader 'MinHook.h'
         $mhSrc=Join-Path $mh.Directory.Parent.FullName 'src'
         $compile+="/I$($mh.DirectoryName)"
+        if ($RaceProbeTrial) { $compile += "/I$mhSrc\hde" }
         $mhObj=@()
         foreach ($unit in 'buffer','hook','trampoline') {
             $o="$base.$unit.obj"
@@ -514,6 +566,10 @@ try {
             cl.exe @flags
             if ($LASTEXITCODE) { throw "MinHook $unit compile failed" }
             $mhObj+=$o
+        }
+        if ($OarNameTrial) {
+            ml64.exe /nologo /c "/Fo$base.NameScan.obj" .\startup\oar\NameScan.asm
+            if ($LASTEXITCODE) { throw 'OAR name assembly failed' }
         }
         if ($KidTrial) {
             ml64.exe /nologo /c "/Fo$base.KidLoops.obj" .\startup\kid\KidLoops.asm
@@ -531,6 +587,89 @@ try {
             cl.exe @flags
             if ($LASTEXITCODE) { throw 'MinHook hde64 compile failed' }
             $testFlags=@($compile | Where-Object { $_ -ne $source -and $_ -ne "/Fo$base.obj" })
+            if ($OarNameTrial) {
+                if ($ImageTrial) {
+                    cl.exe @testFlags /W4 /WX "/Fo$test.Icons.obj" "tests\PreparedIcons.cpp"
+                    if ($LASTEXITCODE) { throw 'Icon test compilation failed' }
+                    cl.exe @testFlags "/external:I$ImageRoot" /D_CRT_SECURE_NO_WARNINGS "/Fo$test.Render.obj" "startup\pixels\RenderIcon.cpp"
+                    if ($LASTEXITCODE) { throw 'Icon renderer compilation failed' }
+                    link.exe /nologo /machine:x64 "/out:$test.Icons.exe" "$test.Icons.obj" "$test.Render.obj" @($sdkFlags.Library)
+                    if ($LASTEXITCODE) { throw 'Icon test link failed' }
+                    & "$test.Icons.exe"
+                    if ($LASTEXITCODE) { throw 'Icon test failed' }
+                    if ($ImageTestFiles) {
+                        cl.exe @testFlags /W4 /WX "/Fo$test.ImageSite.obj" "tests\ImageSite.cpp"
+                        if ($LASTEXITCODE) { throw 'Image site test compilation failed' }
+                        link.exe /nologo /machine:x64 "/out:$test.ImageSite.exe" "$test.ImageSite.obj" @($sdkFlags.Library)
+                        if ($LASTEXITCODE) { throw 'Image site test link failed' }
+                        & "$test.ImageSite.exe" @ImageTestFiles
+                        if ($LASTEXITCODE) { throw 'Image site test failed' }
+                    }
+                }
+                if ($LiveWalkTrial -and $WalkTestImage) {
+                    cl.exe @testFlags /W4 /WX "/Fo$test.Walk.obj" "tests\LiveWalk.cpp"
+                    if ($LASTEXITCODE) { throw 'Live walk test compilation failed' }
+                    link.exe /nologo /machine:x64 "/out:$test.Walk.exe" "$test.Walk.obj" @($sdkFlags.Library)
+                    if ($LASTEXITCODE) { throw 'Live walk test link failed' }
+                    & "$test.Walk.exe" $WalkTestImage
+                    if ($LASTEXITCODE) { throw 'Live walk test failed' }
+                }
+                if ($MenuFaceTrial -and $MenuTestImage) {
+                    cl.exe @testFlags /W4 /WX "/I$CompressionRoot\zlib" "/Fo$test.Menu.obj" "tests\MenuSite.cpp"
+                    if ($LASTEXITCODE) { throw 'Menu face test compilation failed' }
+                    link.exe /nologo /machine:x64 "/out:$test.Menu.exe" "$test.Menu.obj" "$CompressionRoot\cmake-out\cellz.lib" @($sdkFlags.Library)
+                    if ($LASTEXITCODE) { throw 'Menu face test link failed' }
+                    & "$test.Menu.exe" $MenuTestImage
+                    if ($LASTEXITCODE) { throw 'Menu face test failed' }
+                }
+                if ($PgRuleTrial -and $PgTestImage) {
+                    cl.exe @testFlags /W4 /WX "/Fo$test.Pg.obj" "tests\PgRules.cpp"
+                    if ($LASTEXITCODE) { throw 'PGLite rules compilation failed' }
+                    link.exe /nologo /machine:x64 "/out:$test.Pg.exe" "$test.Pg.obj" @($sdkFlags.Library)
+                    if ($LASTEXITCODE) { throw 'PGLite rules link failed' }
+                    & "$test.Pg.exe" $PgTestImage
+                    if ($LASTEXITCODE) { throw "PGLite rule test failed: $LASTEXITCODE" }
+                }
+                if ($ModexCellTrial -and $ModexTestImage) {
+                    cl.exe @testFlags /W4 /WX "/Fo$test.Modex.obj" "tests\ModexSite.cpp"
+                    if ($LASTEXITCODE) { throw 'Modex site compilation failed' }
+                    link.exe /nologo /machine:x64 "/out:$test.Modex.exe" "$test.Modex.obj" @($sdkFlags.Library)
+                    if ($LASTEXITCODE) { throw 'Modex site link failed' }
+                    & "$test.Modex.exe" $ModexTestImage
+                    if ($LASTEXITCODE) { throw "Modex site test failed: $LASTEXITCODE" }
+                }
+                cl.exe @testFlags /W4 /WX "/Fo$test.Refresh.obj" "tests\OarRefresh.cpp"
+                if ($LASTEXITCODE) { throw 'OAR refresh test compilation failed' }
+                link.exe /nologo /machine:x64 "/out:$test.Refresh.exe" "$test.Refresh.obj" @($sdkFlags.Library)
+                if ($LASTEXITCODE) { throw 'OAR refresh test link failed' }
+                if ($OarTestImages) { & "$test.Refresh.exe" $OarTestImages[1] }
+                else { & "$test.Refresh.exe" }
+                if ($LASTEXITCODE) { throw 'OAR refresh test failed' }
+                if ($OarTestImages) {
+                    cl.exe @testFlags /W4 /WX "/Fo$test.NameSite.obj" "tests\OarNameSite.cpp"
+                    if ($LASTEXITCODE) { throw 'OAR name site test compilation failed' }
+                    link.exe /nologo /machine:x64 "/out:$test.NameSite.exe" "$test.NameSite.obj" $hde @($sdkFlags.Library)
+                    if ($LASTEXITCODE) { throw 'OAR name site test link failed' }
+                    & "$test.NameSite.exe" @OarTestImages
+                    if ($LASTEXITCODE) { throw 'OAR name recognition test failed' }
+                }
+                ml64.exe /nologo /c "/Fo$base.NameCaller.obj" .\tests\OarNameCaller.asm
+                if ($LASTEXITCODE) { throw 'OAR name test assembly failed' }
+                cl.exe @testFlags /W4 /WX "/Fo$test.NameFrame.obj" "tests\OarNameFrame.cpp"
+                if ($LASTEXITCODE) { throw 'OAR name frame test compilation failed' }
+                link.exe /nologo /machine:x64 "/out:$test.NameFrame.exe" "$test.NameFrame.obj" "$base.NameScan.obj" "$base.NameCaller.obj" @($sdkFlags.Library)
+                if ($LASTEXITCODE) { throw 'OAR name frame test link failed' }
+                & "$test.NameFrame.exe"
+                if ($LASTEXITCODE) { throw 'OAR name frame test failed' }
+                cl.exe @testFlags /W4 /WX "/Fo$test.NameAttach.obj" "tests\OarNameAttach.cpp"
+                if ($LASTEXITCODE) { throw 'OAR name session test compilation failed' }
+                $attachLink = @('/nologo','/machine:x64',"/out:$test.NameAttach.exe","$test.NameAttach.obj",
+                    "$base.NameScan.obj","$base.NameCaller.obj",$hde) + $mhObj + $sdkFlags.Library
+                link.exe @attachLink
+                if ($LASTEXITCODE) { throw 'OAR name session test link failed' }
+                & "$test.NameAttach.exe"
+                if ($LASTEXITCODE) { throw 'OAR name session test failed' }
+            }
             if ($Universal) {
                 cl.exe @testFlags "/Fo$test.Universal.obj" "tests\Universal.cpp"
                 if ($LASTEXITCODE) { throw 'Universal policy test compilation failed' }
@@ -752,6 +891,18 @@ try {
             $suiteSources += @(Get-ChildItem -LiteralPath $vendor -Recurse -Filter '*.cpp' -File |
                 Sort-Object FullName | Select-Object -ExpandProperty FullName)
         }
+        if ($RaceProbeTrial) { $suiteSources += '.\startup\suite\RaceModelProbe.cpp' }
+        if ($OarNameTrial) {
+            $suiteSources += '.\startup\oar\OarNameScan.cpp'
+            if ($LiveWalkTrial) { $suiteSources += '.\startup\walkcache\LiveWalk.cpp' }
+            if ($MenuFaceTrial) { $suiteSources += '.\startup\fonts\MenuFaces.cpp' }
+            if ($ImageTrial) { $suiteSources += '.\startup\pixels\Images.cpp','.\startup\pixels\RenderIcon.cpp' }
+            if ($PgRuleTrial) { $suiteSources += '.\startup\patterns\PgRules.cpp' }
+            if ($ModexCellTrial) { $suiteSources += '.\startup\records\ModexCells.cpp' }
+            $objects += "$base.NameScan.obj"
+        }
+        if ($OarLengthTrial) { $suiteSources += '.\startup\oar\OarStringLength.cpp' }
+        if ($ArchiveTrial) { $suiteSources += '.\startup\bsaindex\ArchivePrefetch.cpp' }
         foreach ($file in $suiteSources) {
             $unit = [IO.Path]::GetFileNameWithoutExtension($file)
             $obj = "$base.$unit.obj"
@@ -762,6 +913,7 @@ try {
                 $flags = @($flags | Where-Object { $_ -notin '/DNOMINMAX','/DWIN32_LEAN_AND_MEAN' })
                 $flags += "/I$vendor\$component"
             }
+            if ($unit -eq 'RenderIcon') { $flags += "/external:I$ImageRoot",'/D_CRT_SECURE_NO_WARNINGS' }
             if ($unit -eq 'StartupSchedule') { $flags += '/DSTARTUP_PLACEMENT=1' }
             if ($unit -eq 'IniTrial') { $flags += '/DINI_FAST=1','/DSTARTUP_TRAIN_INI=1' }
             cl.exe @flags $file
@@ -779,7 +931,7 @@ try {
     if ($Beta1) { $libs += '/PDBALTPATH:%_PDB%' }
     $libs += $sdkFlags.Library
     if ($StartupD3DCache -or $ActiveToolhelpFast -or $ActiveStartupSuite) { $libs += $mhObj }
-    if ($StartupBlocks) { $libs += "$CompressionRoot\cmake-out\cellz.lib" }
+    if ($StartupBlocks -or $ModexCellTrial) { $libs += "$CompressionRoot\cmake-out\cellz.lib" }
     if ($StartupForms -or $StartupPixels -or $StartupPacing -or $ActiveStartupSuite) {
         # Compile a separate, checked library object for the three optional
         # integrations. No dependency checkout or other DLL is modified.
@@ -828,6 +980,8 @@ try {
     if ($ActiveStartupSuite) {
         $iniSource = if ($Universal) { '.\startup\suite\Universal.ini' } elseif ($NexusTrial) { '.\startup\suite\NexusTrial.ini' } elseif ($Beta2) { '.\startup\suite\Beta2.ini' } elseif ($Beta1) { '.\startup\suite\Beta1.ini' } else { '.\startup\suite\ActiveStartupSuite.ini' }
         Copy-Item -LiteralPath $iniSource -Destination "$base.ini"
+        if ($ArchiveTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[ArchivePrefetch]`r`nEnabled=1" }
+        if ($RaceProbeTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[RaceModelProbe]`r`nEnabled=1`r`nAudit=0" }
         if ($OarTrial -and !$Beta1) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[OarProjects]`r`nEnabled=1`r`nAudit=0" }
         if (!$NexusTrial -and $Phase3) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "DiscoverRoots=1`r`n`r`n[WheelerPixels]`r`nEnabled=1`r`nAudit=0" }
         if ($CastTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[DynamicCastCache]`r`nEnabled=1`r`nAudit=0" }

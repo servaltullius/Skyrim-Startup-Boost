@@ -44,6 +44,32 @@ namespace startup::suite {
 #ifdef STARTUP_ENGINE_TRIAL
         GlobalLocations, MasterSize,
 #endif
+#ifdef STARTUP_RACE_PROBE
+        RaceModelProbe,
+#endif
+#ifdef STARTUP_ARCHIVE_TRIAL
+        ArchivePrefetch,
+#endif
+#ifdef STARTUP_LIVE_WALK
+        LiveWalk,
+#endif
+#ifdef STARTUP_MENU_FACES
+        MenuFaces,
+#endif
+#ifdef STARTUP_IMAGE_TRIAL
+        Images,
+#endif
+#ifdef STARTUP_PG_RULES
+        PgRules,
+#endif
+#ifdef STARTUP_MODEX_CELLS
+        ModexCells,
+#endif
+#ifdef STARTUP_OAR_NAME_SCAN
+        OarNameScan,
+#elif defined(STARTUP_OAR_LENGTH)
+        OarStringLength,
+#endif
         Count
     };
     inline constexpr std::string_view moduleNames[]{
@@ -84,6 +110,32 @@ namespace startup::suite {
 #ifdef STARTUP_ENGINE_TRIAL
         "GlobalLocations", "MasterSize",
 #endif
+#ifdef STARTUP_RACE_PROBE
+        "RaceModelProbe",
+#endif
+#ifdef STARTUP_ARCHIVE_TRIAL
+        "ArchivePrefetch",
+#endif
+#ifdef STARTUP_LIVE_WALK
+        "LiveWalk",
+#endif
+#ifdef STARTUP_MENU_FACES
+        "MenuFaces",
+#endif
+#ifdef STARTUP_IMAGE_TRIAL
+        "Images",
+#endif
+#ifdef STARTUP_PG_RULES
+        "PgRules",
+#endif
+#ifdef STARTUP_MODEX_CELLS
+        "ModexCells",
+#endif
+#ifdef STARTUP_OAR_NAME_SCAN
+        "OarNameScan",
+#elif defined(STARTUP_OAR_LENGTH)
+        "OarStringLength",
+#endif
     };
     inline constexpr auto moduleCount = std::size(moduleNames);
     static_assert(moduleCount == static_cast<std::size_t>(Module::Count));
@@ -95,6 +147,10 @@ namespace startup::suite {
         };
         bool enabled{true};
         bool extended{true};
+#ifdef STARTUP_ARCHIVE_TRIAL
+        bool readArchivePages{};
+        bool embeddedHeaders{};
+#endif
 #ifdef STARTUP_SCENE_REGISTRY
         bool sceneRegistry{};
 #endif
@@ -136,6 +192,34 @@ namespace startup::suite {
         bool mappedReads{};
 #endif
 
+#ifdef STARTUP_RACE_PROBE
+        Config() noexcept {
+            modules[static_cast<std::size_t>(Module::RaceModelProbe)].enabled = false;
+#ifdef STARTUP_ARCHIVE_TRIAL
+            modules[static_cast<std::size_t>(Module::ArchivePrefetch)].enabled = false;
+#endif
+#ifdef STARTUP_LIVE_WALK
+            modules[static_cast<std::size_t>(Module::LiveWalk)].enabled = false;
+#endif
+#ifdef STARTUP_MENU_FACES
+            modules[static_cast<std::size_t>(Module::MenuFaces)].enabled = false;
+#endif
+#ifdef STARTUP_IMAGE_TRIAL
+            modules[static_cast<std::size_t>(Module::Images)].enabled = false;
+#endif
+#ifdef STARTUP_PG_RULES
+            modules[static_cast<std::size_t>(Module::PgRules)].enabled = false;
+#endif
+#ifdef STARTUP_MODEX_CELLS
+            modules[static_cast<std::size_t>(Module::ModexCells)].enabled = false;
+#endif
+#ifdef STARTUP_OAR_NAME_SCAN
+            modules[static_cast<std::size_t>(Module::OarNameScan)].enabled = false;
+#elif defined(STARTUP_OAR_LENGTH)
+            modules[static_cast<std::size_t>(Module::OarStringLength)].enabled = false;
+#endif
+        }
+#endif
         bool allows(Module id) const noexcept {
             return enabled && modules[static_cast<std::size_t>(id)].enabled;
         }
@@ -207,6 +291,12 @@ namespace startup::suite {
             if (section < moduleCount) {
                 if (equalKey(key, "Enabled")) field = &cfg.modules[section].enabled;
                 if (equalKey(key, "Audit")) field = &cfg.modules[section].audit;
+#ifdef STARTUP_ARCHIVE_TRIAL
+                if (section == static_cast<std::size_t>(Module::ArchivePrefetch)) {
+                    if (equalKey(key, "ReadPages")) field = &cfg.readArchivePages;
+                    if (equalKey(key, "EmbeddedHeaders")) field = &cfg.embeddedHeaders;
+                }
+#endif
 #ifdef STARTUP_COMBO_TRIAL
                 if (section == static_cast<std::size_t>(Module::OarBatch) && equalKey(key, "VerifyEnd"))
                     field = &cfg.verifyEnd;

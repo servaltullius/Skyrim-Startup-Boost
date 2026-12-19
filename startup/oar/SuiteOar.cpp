@@ -374,15 +374,21 @@ namespace startup::suite::OarProjects {
         }
     }
 
-    void start() {
+    static auto verifyAt(Address base) {
+        return [base](std::size_t first,std::size_t end,std::string_view hash) {
+            return modules::sha256(StartupShaders::View{reinterpret_cast<const StartupShaders::Byte*>(base+first),end-first})==hash;
+        };
+    }
+
+    // InputLoaded and DataLoaded can see different modules or modified code.
+    // Do not publish or reuse the result of the speculative check.
+    Address supportedImage() {
         using namespace startup::modules;
-        image=confirmed(L"OpenAnimationReplacer.dll",
+        const auto base=confirmed(L"OpenAnimationReplacer.dll",
             "A433CF83AF7878DCAD14177FD6FF209FBE5DBA5059741F18B4DF82E24400AF4E",0x19f320,0x19f4bf-0x19f320,
             "1D06ED6153FF009B5AE8E078727E1F1FCFF3554B6D8404E317350C8A3F49409F");
-        auto same=[](std::size_t first,std::size_t end,std::string_view hash) {
-            return modules::sha256(StartupShaders::View{reinterpret_cast<const StartupShaders::Byte*>(image+first),end-first})==hash;
-        };
-        if(!image ||
+        const auto same = verifyAt(base);
+        if(!base ||
            !same(0x18d500,0x18ea3b,"E7996A57E46FA599F78476CBD951B4952E335AB02FA0A6740C8F96E867759FB3") ||
            !same(0x1dc260,0x1dc611,"26748CCC9916BC3AEFFC74681D57A8E61690FC07063EB7F4F7547F2A904C7A69") ||
            !same(0x1d3290,0x1d38e9,"0F9E7258F12C141FD95BADBB6BE01A3D030EF1113125F81E7C21C26BB20D0052") ||
@@ -402,7 +408,18 @@ namespace startup::suite::OarProjects {
            !same(0x1dbb80,0x1dbbeb,"11975CC66A12715B9B399F9BED36BA1CB9F50F94297C2616A904D1CDA0D85EA8") ||
            !same(0x1cff90,0x1d03ca,"D8402300FA67F4E24CBB1ADE7572DCD75E9CF38437C886C0484BF918ECABB31C") ||
            !same(0x1dbff0,0x1dc10b,"F4BA517D8AFFC55693DDF3A251EA30630BBD2A13F5F51C20FE7AF12BBA0E8E3E") ||
-           !same(0x1dc110,0x1dc22b,"3FBB91C211296243C5DEFE5445E50A57A5831019F33876F64B58DC7E5E91A3AE")) {
+           !same(0x1dc110,0x1dc22b,"3FBB91C211296243C5DEFE5445E50A57A5831019F33876F64B58DC7E5E91A3AE")) return 0;
+        return base;
+    }
+
+#ifdef STARTUP_OAR_NAME_SCAN
+    // Called on the same SKSE delivery thread after armListeners. Do not
+    // rehash code already changed by the legacy hooks.
+    bool usesProjectHooks() noexcept { return installed || image!=0; }
+#endif
+    void start() {
+        image = supportedImage();
+        if (!image) {
             SKSE::log::info("OAR_PROJECTS skipped=absent_or_unsupported");
             return;
         }
@@ -421,7 +438,7 @@ namespace startup::suite::OarProjects {
             hook(3,0x1cc070,update,refresh) && hook(4,0x1a3670,finalPass,finalize) &&
             SuiteMinHook::enableTargets(targets)==MH_OK;
 #ifdef STARTUP_OAR_FCL_TRIAL
-        if (installed && settings().allows(Module::OarBatch)) startBatch(same);
+        if (installed && settings().allows(Module::OarBatch)) startBatch(verifyAt(image));
 #endif
         enabled=installed;
         SKSE::log::info("OAR_PROJECTS installed={} audit={}",installed,audit);

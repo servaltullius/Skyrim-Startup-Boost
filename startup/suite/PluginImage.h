@@ -1,0 +1,98 @@
+#pragma once
+#include <Windows.h>
+#include <algorithm>
+#include <cstdint>
+#include <cstring>
+#include <span>
+#include <string_view>
+
+namespace startup::suite {
+    // Validate the in-process SKSE plugin before looking at code or constants.
+    struct PluginImage {
+        using Index = std::size_t;
+        using Bytes = std::span<const unsigned char>;
+        struct Region {
+            Index begin{}, end{};
+            bool contains(Index at, Index length) const {
+                return begin && at >= begin && at < end && length <= end - at;
+            }
+        };
+        Bytes data;
+        Region code, constants;
+        std::span<const RUNTIME_FUNCTION> functions;
+        std::uintptr_t base;
+
+        template<class T> T read(Index pos) const {
+            T result{};
+            if (pos < data.size() && sizeof(T) <= data.size() - pos)
+                std::memcpy(&result, data.data() + pos, sizeof(T));
+            return result;
+        }
+        Index relative(Index next) const {
+            return next + read<std::int32_t>(next - 4);
+        }
+        bool is(Index pos, std::initializer_list<unsigned char> bytes) const {
+            return code.contains(pos, bytes.size()) &&
+                std::equal(bytes.begin(), bytes.end(), data.data() + pos);
+        }
+        bool literal(Index ref, std::string_view text) const {
+            const auto dest = relative(ref + 7);
+            return constants.contains(dest, text.size()+1) && !data[dest+text.size()] &&
+                std::memcmp(data.data()+dest, text.data(), text.size()) == 0;
+        }
+        bool functionStart(Index pos, Index length) const {
+            for (const auto& row : functions)
+                if (row.BeginAddress == pos) return row.EndAddress == pos + length;
+            return false;
+        }
+
+        static bool readable(const void* address, std::size_t size, HMODULE image) {
+            MEMORY_BASIC_INFORMATION info{};
+            if (!size || !VirtualQuery(address,&info,sizeof(info)) || info.AllocationBase != image ||
+                info.State != MEM_COMMIT || info.Type != MEM_IMAGE ||
+                (info.Protect & (PAGE_NOACCESS | PAGE_GUARD))) return false;
+            const auto offset = reinterpret_cast<std::uintptr_t>(address) -
+                                reinterpret_cast<std::uintptr_t>(info.BaseAddress);
+            return offset < info.RegionSize && size <= info.RegionSize-offset;
+        }
+
+        static PluginImage mapped(HMODULE mod) {
+            if (!mod) return {};
+            auto base = reinterpret_cast<const unsigned char*>(mod);
+            if (!readable(base,sizeof(IMAGE_DOS_HEADER),mod)) return {};
+            const auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(base);
+            if (dos->e_magic != IMAGE_DOS_SIGNATURE || dos->e_lfanew <= 0 || dos->e_lfanew > 4096) return {};
+            const auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS64*>(base+dos->e_lfanew);
+            if (!readable(nt,sizeof(*nt),mod) || nt->Signature != IMAGE_NT_SIGNATURE ||
+                nt->FileHeader.Machine != IMAGE_FILE_MACHINE_AMD64 ||
+                nt->OptionalHeader.Magic != IMAGE_NT_OPTIONAL_HDR64_MAGIC ||
+                nt->FileHeader.SizeOfOptionalHeader != sizeof(IMAGE_OPTIONAL_HEADER64) ||
+                nt->OptionalHeader.NumberOfRvaAndSizes <= IMAGE_DIRECTORY_ENTRY_EXCEPTION) return {};
+            const auto size = nt->OptionalHeader.SizeOfImage;
+            const auto sections = IMAGE_FIRST_SECTION(nt);
+            const auto count = nt->FileHeader.NumberOfSections;
+            if (!size || size > 256u*1024*1024 || count>96 ||
+                !readable(sections,count*sizeof(*sections),mod)) return {};
+            auto mapped = [&](std::size_t at, std::size_t len) {
+                return at < size && len <= size-at && readable(base+at,len,mod);
+            };
+            const auto& dir = nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_EXCEPTION];
+            if (!mapped(dir.VirtualAddress,dir.Size) || dir.Size % sizeof(RUNTIME_FUNCTION)) return {};
+            PluginImage image{{base,size},{},{},
+                {reinterpret_cast<const RUNTIME_FUNCTION*>(base+dir.VirtualAddress),dir.Size/sizeof(RUNTIME_FUNCTION)},
+                reinterpret_cast<std::uintptr_t>(base)};
+            for (unsigned i=0; i<count; ++i) {
+                const auto& s = sections[i];
+                const bool text = !std::memcmp(s.Name,".text\0\0",8);
+                if (!text && std::memcmp(s.Name,".rdata\0",8)) continue;
+                auto& region = text ? image.code : image.constants;
+                if (region.begin || !mapped(s.VirtualAddress,s.Misc.VirtualSize) ||
+                    bool(s.Characteristics & IMAGE_SCN_MEM_EXECUTE)!=text ||
+                    (s.Characteristics & IMAGE_SCN_MEM_WRITE)) return {};
+                region={s.VirtualAddress,s.VirtualAddress+s.Misc.VirtualSize};
+            }
+            if (!image.code.begin || !image.constants.begin) return {};
+            return image;
+        }
+    };
+}

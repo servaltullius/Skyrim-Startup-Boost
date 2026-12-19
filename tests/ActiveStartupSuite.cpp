@@ -87,6 +87,32 @@ namespace {
 #ifdef STARTUP_ENGINE_TRIAL
         "GlobalLocations", "MasterSize",
 #endif
+#ifdef STARTUP_RACE_PROBE
+        "RaceModelProbe",
+#endif
+#ifdef STARTUP_ARCHIVE_TRIAL
+        "ArchivePrefetch",
+#endif
+#ifdef STARTUP_LIVE_WALK
+        "LiveWalk",
+#endif
+#ifdef STARTUP_MENU_FACES
+        "MenuFaces",
+#endif
+#ifdef STARTUP_IMAGE_TRIAL
+        "Images",
+#endif
+#ifdef STARTUP_PG_RULES
+        "PgRules",
+#endif
+#ifdef STARTUP_MODEX_CELLS
+        "ModexCells",
+#endif
+#ifdef STARTUP_OAR_NAME_SCAN
+        "OarNameScan",
+#elif defined(STARTUP_OAR_LENGTH)
+        "OarStringLength",
+#endif
     };
     static_assert(std::size(sections) == moduleCount);
 
@@ -94,6 +120,36 @@ namespace {
         CHECK(cfg.enabled && cfg.extended);
         for (std::size_t i = 0; i < moduleCount; ++i) {
             const auto id = static_cast<Module>(i);
+#ifdef STARTUP_RACE_PROBE
+            if (id == Module::RaceModelProbe
+#ifdef STARTUP_ARCHIVE_TRIAL
+                || id == Module::ArchivePrefetch
+#endif
+#ifdef STARTUP_LIVE_WALK
+                || id == Module::LiveWalk
+#endif
+#ifdef STARTUP_MENU_FACES
+                || id == Module::MenuFaces
+#endif
+#ifdef STARTUP_IMAGE_TRIAL
+                || id == Module::Images
+#endif
+#ifdef STARTUP_PG_RULES
+                || id == Module::PgRules
+#endif
+#ifdef STARTUP_MODEX_CELLS
+                || id == Module::ModexCells
+#endif
+#ifdef STARTUP_OAR_NAME_SCAN
+                || id == Module::OarNameScan
+#elif defined(STARTUP_OAR_LENGTH)
+                || id == Module::OarStringLength
+#endif
+            ) {
+                CHECK(!cfg.allows(id) && !cfg.audit(id));
+                continue;
+            }
+#endif
 #ifdef STARTUP_ENGINE_TRIAL
             if (id == Module::MasterSize || id == Module::GlobalLocations) {
                 CHECK(!cfg.allows(id) && !cfg.audit(id));
@@ -240,8 +296,34 @@ namespace {
             const auto disabled = parseConfig(text + "[GENERAL]\nEnabled=0\n").config;
             CHECK(!needsMenu(disabled));
             bool trialMenu=false;
+#ifdef STARTUP_RACE_PROBE
+            trialMenu=one==Module::RaceModelProbe;
+#ifdef STARTUP_ARCHIVE_TRIAL
+            trialMenu=trialMenu || one==Module::ArchivePrefetch;
+#endif
+#ifdef STARTUP_LIVE_WALK
+            trialMenu=trialMenu || one==Module::LiveWalk;
+#endif
+#ifdef STARTUP_MENU_FACES
+            trialMenu=trialMenu || one==Module::MenuFaces;
+#endif
+#ifdef STARTUP_IMAGE_TRIAL
+            trialMenu=trialMenu || one==Module::Images;
+#endif
+#ifdef STARTUP_PG_RULES
+            trialMenu=trialMenu || one==Module::PgRules;
+#endif
+#ifdef STARTUP_MODEX_CELLS
+            trialMenu=trialMenu || one==Module::ModexCells;
+#endif
+#ifdef STARTUP_OAR_NAME_SCAN
+            trialMenu=trialMenu || one==Module::OarNameScan;
+#elif defined(STARTUP_OAR_LENGTH)
+            trialMenu=trialMenu || one==Module::OarStringLength;
+#endif
+#endif
 #ifdef STARTUP_OAR_TRIAL
-            trialMenu=one==Module::OarProjects;
+            trialMenu=trialMenu || one==Module::OarProjects;
 #endif
 #ifdef STARTUP_QUERY_TRIAL
             trialMenu=trialMenu || one==Module::KidQueries;

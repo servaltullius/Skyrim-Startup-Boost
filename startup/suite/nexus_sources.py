@@ -49,6 +49,10 @@ namespace startup::suite::Nexus {
         plo::epi::Install(skse, g_cfg.epi);
         g_listenerOk = true;
     }
+    void preparePlugins() {
+        if (!g_listenerOk) return;
+        plo::prefetch::OnInputLoaded(true);
+    }
     void dispatch(std::uint32_t type) {
         if (!g_listenerOk) return;
         plo::skse::SKSEMessage msg{"SKSE", type, 0, nullptr};
@@ -69,6 +73,35 @@ namespace startup::suite::Nexus {
 """
 
 
+def prepare_loader(files):
+    """Move only the Full build's read hints forward. Keep the original one-shot
+    guard, memory budget, input event fallback and read-only file selection.
+    """
+    stem = 'esm_bg_prefetch/esm_bg_prefetch.'
+    header, worker = stem+'h', stem+'cpp'
+    changes = [
+        (header, 'void OnInputLoaded();', 'void OnInputLoaded(bool early = false);'),
+        (worker, 'void OnInputLoaded()', 'void OnInputLoaded(bool early)'),
+        (worker, 'bool includeBsas = true;', 'bool includeBsas = true;\n            bool early = false;'),
+        (worker, 'budgetBytes, g_cfg.includeCoreBsas };', 'budgetBytes, g_cfg.includeCoreBsas, early };'),
+        (worker, 'const bool includeBsas = p->includeBsas;',
+         'const bool includeBsas = p->includeBsas;\n                const bool retain = p->early;'),
+        # Background mode lowers page priority too. These pages must survive
+        # through the directory walk until the engine maps the same plugin.
+        (worker, 'SetThreadPriority(GetCurrentThread(), THREAD_MODE_BACKGROUND_BEGIN);',
+         'SetThreadPriority(GetCurrentThread(), retain ? THREAD_PRIORITY_BELOW_NORMAL : THREAD_MODE_BACKGROUND_BEGIN);'),
+        (worker, 'OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr',
+         'OPEN_EXISTING, retain ? FILE_ATTRIBUTE_NORMAL : FILE_FLAG_SEQUENTIAL_SCAN, nullptr'),
+        (worker, 'SetThreadPriority(GetCurrentThread(), THREAD_MODE_BACKGROUND_END);',
+         'if (!retain) SetThreadPriority(GetCurrentThread(), THREAD_MODE_BACKGROUND_END);\n'
+         '                else Log("[FullPrefetch] complete files=%llu", static_cast<unsigned long long>(totalFiles));'),
+    ]
+    for path, old, replacement in changes:
+        if files[path].count(old.encode()) != 1:
+            raise ValueError('Unexpected prefetch implementation: '+path)
+        files[path] = files[path].replace(old.encode(), replacement.encode())
+
+
 def generate(out):
     expected = set()
     for name in PROJECTS:
@@ -85,6 +118,7 @@ def generate(out):
             files[worker] = files[worker].replace(original, original+b'\n#ifdef STARTUP_PIPELINE_TRIAL\n'
                 b'                Log("Pipeline1 complete files=%llu", static_cast<unsigned long long>(totalFiles));\n'
                 b'#endif\n')
+            prepare_loader(files)
         for rel, data in files.items():
             target = out/name/rel
             target.parent.mkdir(parents=True,exist_ok=True)

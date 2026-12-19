@@ -84,7 +84,7 @@ def read_exact(stream, n):
     return data
 
 
-def census(stream, length):
+def census(stream, length, *, compressed_pages=None):
     header = read_exact(stream, HEADER.size)
     magic, ver, start, flags, nd, nf, ld, lf, _ = HEADER.unpack(header)
     require(magic == b'BSA\0' and ver in (103, 104, 105), 'format')
@@ -139,6 +139,11 @@ def census(stream, length):
     for k, pages in groups.items():
         counts[k + '_extra_pages'] = len(pages)
     counts['table_pages'] = (end + 4095) // 4096
+    # Expose only fully validated, exact SSE offsets. Embedded names have
+    # variable lengths, so the census can only give a lower bound for them.
+    if (compressed_pages is not None and ver == 105 and start == HEADER.size
+            and (flags & 3) == 3 and not flags & ~0xbf and not has_embedded):
+        compressed_pages.update(groups['compressed_only'])
     return f'{ver}/0x{flags:04X}', counts, hashlib.sha256(table).digest()
 
 

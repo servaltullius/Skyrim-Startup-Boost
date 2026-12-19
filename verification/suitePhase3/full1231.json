@@ -1,0 +1,923 @@
+{
+  "version": "1.2.3.1",
+  "suite": {
+    "ActiveStartupSuite.dll": "fc7523f30157d5c67afd2513d8caf2f9645ad7ba495b1b5fc0f97062d95cb24c",
+    "ActiveStartupSuite.ini": "9de97cdb021700d6136008a085fc3662b3a909550d86813acec521e3d616d733"
+  },
+  "reference": "T041",
+  "best": 5,
+  "streak": 5,
+  "distribution": {
+    "count": 19,
+    "under60": 8,
+    "avg": 62.1173,
+    "best": 58.4571,
+    "worst": 75.9285,
+    "stdev": 4.9516
+  },
+  "inventory": {
+    "tag": "T180",
+    "files": 30662,
+    "bytes": 1955002294,
+    "empty": 9,
+    "shallow": 14,
+    "shadowed": 415,
+    "expected": 30671,
+    "signature": "c2073fd2957d06f983026d401286d44f038c91e87f62034fda758f80fdfa0b83",
+    "reported": 30671,
+    "count_matches": true
+  },
+  "runs": [
+    {
+      "tag": "T146",
+      "stage": "diagnostic",
+      "settings": null,
+      "menu": 169.9396,
+      "oar_cache_ms": 58220,
+      "wait_ms": 29341,
+      "phases": {
+        "init_input": 18.457,
+        "input_data": 22.35,
+        "data_menu": 117.601
+      },
+      "hkx": null
+    },
+    {
+      "tag": "T147",
+      "stage": "diagnostic",
+      "settings": "audit",
+      "menu": 92.1686,
+      "oar_cache_ms": 11792,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 19.032,
+        "input_data": 21.69,
+        "data_menu": 42.086
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 13531,
+        "pending": 0
+      }
+    },
+    {
+      "tag": "T148",
+      "stage": "diagnostic",
+      "settings": "on",
+      "menu": 64.86,
+      "oar_cache_ms": 11574,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 14.08,
+        "input_data": 22.287,
+        "data_menu": 18.37
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 8156,
+        "pending": 0
+      }
+    },
+    {
+      "tag": "T149",
+      "stage": "formal",
+      "settings": "on",
+      "menu": 59.4685,
+      "oar_cache_ms": 9193,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 13.11,
+        "input_data": 18.361,
+        "data_menu": 18.772
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 7860,
+        "pending": 0
+      },
+      "first_load": 20.5775,
+      "under60": true,
+      "group": "d8bb543e5a1cf6b4f9b1521e61bf9a5f0e041f01b74d87cf348d348764f367da",
+      "low_load": true,
+      "launch_cpu": 0.6851,
+      "menu_cpu": 1.1701,
+      "oar_hashes": 30671,
+      "world": 6,
+      "compat": 8,
+      "different": 0,
+      "kid": 5786,
+      "exit": 0,
+      "early_sec": 0.56,
+      "early_opened": 2709
+    },
+    {
+      "tag": "T150",
+      "stage": "formal",
+      "settings": "on",
+      "menu": 61.7369,
+      "oar_cache_ms": 9843,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 13.504,
+        "input_data": 19.652,
+        "data_menu": 19.136
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 8109,
+        "pending": 0
+      },
+      "first_load": 21.6978,
+      "under60": false,
+      "group": "d8bb543e5a1cf6b4f9b1521e61bf9a5f0e041f01b74d87cf348d348764f367da",
+      "low_load": true,
+      "launch_cpu": 1.7268,
+      "menu_cpu": 1.2574,
+      "oar_hashes": 30671,
+      "world": 6,
+      "compat": 8,
+      "different": 0,
+      "kid": 5786,
+      "exit": 0,
+      "early_sec": 0.57,
+      "early_opened": 2709
+    },
+    {
+      "tag": "T151",
+      "stage": "formal",
+      "settings": "on",
+      "menu": 63.0475,
+      "oar_cache_ms": 10644,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 14.439,
+        "input_data": 19.949,
+        "data_menu": 18.925
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 8578,
+        "pending": 0
+      },
+      "first_load": 20.8248,
+      "under60": false,
+      "group": "d8bb543e5a1cf6b4f9b1521e61bf9a5f0e041f01b74d87cf348d348764f367da",
+      "low_load": true,
+      "launch_cpu": 0.6917,
+      "menu_cpu": 1.3441,
+      "oar_hashes": 30671,
+      "world": 6,
+      "compat": 8,
+      "different": 0,
+      "kid": 5786,
+      "exit": 0,
+      "early_sec": 0.589,
+      "early_opened": 2709
+    },
+    {
+      "tag": "T152",
+      "stage": "formal",
+      "settings": "on",
+      "menu": 63.4065,
+      "oar_cache_ms": 10563,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 14.293,
+        "input_data": 19.853,
+        "data_menu": 19.742
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 8672,
+        "pending": 0
+      },
+      "first_load": 21.3474,
+      "under60": false,
+      "group": "d8bb543e5a1cf6b4f9b1521e61bf9a5f0e041f01b74d87cf348d348764f367da",
+      "low_load": false,
+      "launch_cpu": 0.4966,
+      "menu_cpu": 2.1677,
+      "oar_hashes": 30671,
+      "world": 6,
+      "compat": 8,
+      "different": 0,
+      "kid": 5786,
+      "exit": 0,
+      "early_sec": 0.598,
+      "early_opened": 2709
+    },
+    {
+      "tag": "T153",
+      "stage": "formal",
+      "settings": "on",
+      "menu": 61.1164,
+      "oar_cache_ms": 9468,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 13.288,
+        "input_data": 18.735,
+        "data_menu": 19.244
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 8047,
+        "pending": 0
+      },
+      "first_load": 22.3115,
+      "under60": false,
+      "group": "d8bb543e5a1cf6b4f9b1521e61bf9a5f0e041f01b74d87cf348d348764f367da",
+      "low_load": true,
+      "launch_cpu": 1.1703,
+      "menu_cpu": 1.2741,
+      "oar_hashes": 30671,
+      "world": 6,
+      "compat": 8,
+      "different": 0,
+      "kid": 5786,
+      "exit": 0,
+      "early_sec": 0.565,
+      "early_opened": 2709
+    },
+    {
+      "tag": "T154",
+      "stage": "formal",
+      "settings": "on",
+      "menu": 60.6539,
+      "oar_cache_ms": 9620,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 12.985,
+        "input_data": 19.082,
+        "data_menu": 18.95
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 7672,
+        "pending": 0
+      },
+      "first_load": 20.2973,
+      "under60": false,
+      "group": "d8bb543e5a1cf6b4f9b1521e61bf9a5f0e041f01b74d87cf348d348764f367da",
+      "low_load": true,
+      "launch_cpu": 0.5511,
+      "menu_cpu": 1.9106,
+      "oar_hashes": 30671,
+      "world": 6,
+      "compat": 8,
+      "different": 0,
+      "kid": 5786,
+      "exit": 0,
+      "early_sec": 0.554,
+      "early_opened": 2709
+    },
+    {
+      "tag": "T155",
+      "stage": "diagnostic",
+      "settings": null,
+      "menu": 165.7293,
+      "oar_cache_ms": 59324,
+      "wait_ms": 34070,
+      "phases": {
+        "init_input": 15.962,
+        "input_data": 19.371,
+        "data_menu": 120.902
+      },
+      "hkx": null
+    },
+    {
+      "tag": "T156",
+      "stage": "diagnostic",
+      "settings": "audit",
+      "menu": 95.936,
+      "oar_cache_ms": 8941,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 21.164,
+        "input_data": 18.525,
+        "data_menu": 42.639
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 13484,
+        "pending": 0
+      }
+    },
+    {
+      "tag": "T157",
+      "stage": "diagnostic",
+      "settings": "on",
+      "menu": 60.1056,
+      "oar_cache_ms": 9491,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 12.919,
+        "input_data": 18.55,
+        "data_menu": 19.1
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 7578,
+        "pending": 0
+      }
+    },
+    {
+      "tag": "T158",
+      "stage": "formal",
+      "settings": "on",
+      "menu": 61.4954,
+      "oar_cache_ms": 10956,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 13.965,
+        "input_data": 19.623,
+        "data_menu": 18.399
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 8485,
+        "pending": 0
+      },
+      "first_load": 20.8482,
+      "under60": false,
+      "group": "3096f246869d4454ce140fb48c59011549d12de5f2407eee7d5b4ddf4b52dc1e",
+      "low_load": true,
+      "launch_cpu": 0.9905,
+      "menu_cpu": 1.0689,
+      "oar_hashes": 30671,
+      "world": 6,
+      "compat": 8,
+      "different": 0,
+      "kid": 5786,
+      "exit": 0,
+      "early_sec": 0.607,
+      "early_opened": 2709
+    },
+    {
+      "tag": "T159",
+      "stage": "formal",
+      "settings": "on",
+      "menu": 75.9285,
+      "oar_cache_ms": 10389,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 13.138,
+        "input_data": 21.042,
+        "data_menu": 31.044
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 7781,
+        "pending": 0
+      },
+      "first_load": 25.8841,
+      "under60": false,
+      "group": "3096f246869d4454ce140fb48c59011549d12de5f2407eee7d5b4ddf4b52dc1e",
+      "low_load": false,
+      "launch_cpu": 0.5945,
+      "menu_cpu": 3.878,
+      "oar_hashes": 30671,
+      "world": 6,
+      "compat": 8,
+      "different": 0,
+      "kid": 5786,
+      "exit": 0,
+      "early_sec": 0.614,
+      "early_opened": 2709
+    },
+    {
+      "tag": "T160",
+      "stage": "formal",
+      "settings": "on",
+      "menu": 75.8158,
+      "oar_cache_ms": 9922,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 16.195,
+        "input_data": 22.402,
+        "data_menu": 26.555
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 10485,
+        "pending": 0
+      },
+      "first_load": 24.6478,
+      "under60": false,
+      "group": "3096f246869d4454ce140fb48c59011549d12de5f2407eee7d5b4ddf4b52dc1e",
+      "low_load": false,
+      "launch_cpu": 1.2519,
+      "menu_cpu": 10.9983,
+      "oar_hashes": 30671,
+      "world": 6,
+      "compat": 8,
+      "different": 0,
+      "kid": 5786,
+      "exit": 0,
+      "early_sec": 1.669,
+      "early_opened": 2709
+    },
+    {
+      "tag": "T161",
+      "stage": "formal",
+      "settings": "on",
+      "menu": 59.1626,
+      "oar_cache_ms": 9066,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 12.955,
+        "input_data": 18.864,
+        "data_menu": 18.618
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 7859,
+        "pending": 0
+      },
+      "first_load": 22.1029,
+      "under60": true,
+      "group": "3096f246869d4454ce140fb48c59011549d12de5f2407eee7d5b4ddf4b52dc1e",
+      "low_load": true,
+      "launch_cpu": 0.4726,
+      "menu_cpu": 1.1733,
+      "oar_hashes": 30671,
+      "world": 6,
+      "compat": 8,
+      "different": 0,
+      "kid": 5786,
+      "exit": 0,
+      "early_sec": 0.569,
+      "early_opened": 2709
+    },
+    {
+      "tag": "T162",
+      "stage": "formal",
+      "settings": "on",
+      "menu": 63.0557,
+      "oar_cache_ms": 9667,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 14.902,
+        "input_data": 19.175,
+        "data_menu": 18.789
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 9032,
+        "pending": 0
+      },
+      "first_load": 23.6411,
+      "under60": false,
+      "group": "3096f246869d4454ce140fb48c59011549d12de5f2407eee7d5b4ddf4b52dc1e",
+      "low_load": true,
+      "launch_cpu": 0.4881,
+      "menu_cpu": 0.8151,
+      "oar_hashes": 30671,
+      "world": 6,
+      "compat": 8,
+      "different": 0,
+      "kid": 5786,
+      "exit": 0,
+      "early_sec": 0.617,
+      "early_opened": 2709
+    },
+    {
+      "tag": "T163",
+      "stage": "formal",
+      "settings": "on",
+      "menu": 61.2014,
+      "oar_cache_ms": 9439,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 13.72,
+        "input_data": 18.829,
+        "data_menu": 18.996
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 8375,
+        "pending": 0
+      },
+      "first_load": 21.0223,
+      "under60": false,
+      "group": "3096f246869d4454ce140fb48c59011549d12de5f2407eee7d5b4ddf4b52dc1e",
+      "low_load": true,
+      "launch_cpu": 0.6565,
+      "menu_cpu": 1.1464,
+      "oar_hashes": 30671,
+      "world": 6,
+      "compat": 8,
+      "different": 0,
+      "kid": 5786,
+      "exit": 0,
+      "early_sec": 0.565,
+      "early_opened": 2709
+    },
+    {
+      "tag": "T165",
+      "stage": "diagnostic",
+      "settings": null,
+      "menu": 150.1932,
+      "oar_cache_ms": 36227,
+      "wait_ms": 9789,
+      "phases": {
+        "init_input": 19.832,
+        "input_data": 20.406,
+        "data_menu": 96.648
+      },
+      "hkx": null,
+      "rejected": true,
+      "reason": "watchdog-unresponsive",
+      "first_heartbeat_ms": 95157
+    },
+    {
+      "tag": "T166",
+      "stage": "diagnostic",
+      "settings": null,
+      "menu": 173.9238,
+      "oar_cache_ms": 59727,
+      "wait_ms": 35047,
+      "phases": {
+        "init_input": 18.311,
+        "input_data": 19.069,
+        "data_menu": 125.164
+      },
+      "hkx": null
+    },
+    {
+      "tag": "T167",
+      "stage": "diagnostic",
+      "settings": "audit",
+      "menu": 106.0842,
+      "oar_cache_ms": 10467,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 22.337,
+        "input_data": 20.115,
+        "data_menu": 52.274
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 16219,
+        "pending": 0
+      }
+    },
+    {
+      "tag": "T168",
+      "stage": "diagnostic",
+      "settings": "on",
+      "menu": 77.2827,
+      "oar_cache_ms": 13118,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 17.588,
+        "input_data": 25.916,
+        "data_menu": 23.554
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 11265,
+        "pending": 0
+      }
+    },
+    {
+      "tag": "T171",
+      "stage": "diagnostic",
+      "settings": null,
+      "menu": 170.3831,
+      "oar_cache_ms": 52552,
+      "wait_ms": 9741,
+      "phases": {
+        "init_input": 23.338,
+        "input_data": 37.111,
+        "data_menu": 97.02
+      },
+      "hkx": null
+    },
+    {
+      "tag": "T172",
+      "stage": "diagnostic",
+      "settings": "audit",
+      "menu": 81.3242,
+      "oar_cache_ms": 9243,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 16.299,
+        "input_data": 18.822,
+        "data_menu": 37.141
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 11469,
+        "pending": 0
+      }
+    },
+    {
+      "tag": "T173",
+      "stage": "diagnostic",
+      "settings": "on",
+      "menu": 74.2259,
+      "oar_cache_ms": 13762,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 14.838,
+        "input_data": 26.335,
+        "data_menu": 24.035
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 9797,
+        "pending": 0
+      }
+    },
+    {
+      "tag": "T174",
+      "stage": "formal",
+      "settings": "on",
+      "menu": 58.8786,
+      "oar_cache_ms": 8852,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 13.065,
+        "input_data": 18.601,
+        "data_menu": 18.388
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 8141,
+        "pending": 0
+      },
+      "first_load": 20.6756,
+      "under60": true,
+      "group": "1babbed3a78098f6876a9e185bb0285954e558ce371baa66815f423546cb8f8e",
+      "low_load": true,
+      "launch_cpu": 1.1264,
+      "menu_cpu": 0.4835,
+      "oar_hashes": 30671,
+      "world": 6,
+      "compat": 8,
+      "different": 0,
+      "kid": 5786,
+      "exit": 0,
+      "early_sec": 0.592,
+      "early_opened": 2709
+    },
+    {
+      "tag": "T175",
+      "stage": "formal",
+      "settings": "on",
+      "menu": 60.3911,
+      "oar_cache_ms": 10591,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 13.095,
+        "input_data": 19.592,
+        "data_menu": 18.428
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 8000,
+        "pending": 0
+      },
+      "first_load": 20.7285,
+      "under60": false,
+      "group": "1babbed3a78098f6876a9e185bb0285954e558ce371baa66815f423546cb8f8e",
+      "low_load": true,
+      "launch_cpu": 1.162,
+      "menu_cpu": 1.1059,
+      "oar_hashes": 30671,
+      "world": 6,
+      "compat": 8,
+      "different": 0,
+      "kid": 5786,
+      "exit": 0,
+      "early_sec": 0.54,
+      "early_opened": 2709
+    },
+    {
+      "tag": "T176",
+      "stage": "formal",
+      "settings": "on",
+      "menu": 58.6737,
+      "oar_cache_ms": 9007,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 13.091,
+        "input_data": 18.4,
+        "data_menu": 18.193
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 8031,
+        "pending": 0
+      },
+      "first_load": 20.7692,
+      "under60": true,
+      "group": "1babbed3a78098f6876a9e185bb0285954e558ce371baa66815f423546cb8f8e",
+      "low_load": true,
+      "launch_cpu": 0.7613,
+      "menu_cpu": 0.611,
+      "oar_hashes": 30671,
+      "world": 6,
+      "compat": 8,
+      "different": 0,
+      "kid": 5786,
+      "exit": 0,
+      "early_sec": 0.583,
+      "early_opened": 2709
+    },
+    {
+      "tag": "T177",
+      "stage": "formal",
+      "settings": "on",
+      "menu": 59.0348,
+      "oar_cache_ms": 9563,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 13.096,
+        "input_data": 18.534,
+        "data_menu": 18.14
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 8109,
+        "pending": 0
+      },
+      "first_load": 21.0757,
+      "under60": true,
+      "group": "1babbed3a78098f6876a9e185bb0285954e558ce371baa66815f423546cb8f8e",
+      "low_load": true,
+      "launch_cpu": 1.3076,
+      "menu_cpu": 1.241,
+      "oar_hashes": 30671,
+      "world": 6,
+      "compat": 8,
+      "different": 0,
+      "kid": 5786,
+      "exit": 0,
+      "early_sec": 0.565,
+      "early_opened": 2709
+    },
+    {
+      "tag": "T178",
+      "stage": "formal",
+      "settings": "on",
+      "menu": 58.9923,
+      "oar_cache_ms": 8878,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 12.589,
+        "input_data": 18.16,
+        "data_menu": 18.419
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 7735,
+        "pending": 0
+      },
+      "first_load": 20.8287,
+      "under60": true,
+      "group": "1babbed3a78098f6876a9e185bb0285954e558ce371baa66815f423546cb8f8e",
+      "low_load": true,
+      "launch_cpu": 1.6575,
+      "menu_cpu": 0.5698,
+      "oar_hashes": 30671,
+      "world": 6,
+      "compat": 8,
+      "different": 0,
+      "kid": 5786,
+      "exit": 0,
+      "early_sec": 0.537,
+      "early_opened": 2709
+    },
+    {
+      "tag": "T179",
+      "stage": "formal",
+      "settings": "on",
+      "menu": 58.4571,
+      "oar_cache_ms": 9121,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 12.345,
+        "input_data": 18.708,
+        "data_menu": 18.542
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 7656,
+        "pending": 0
+      },
+      "first_load": 21.0621,
+      "under60": true,
+      "group": "1babbed3a78098f6876a9e185bb0285954e558ce371baa66815f423546cb8f8e",
+      "low_load": true,
+      "launch_cpu": 0.8893,
+      "menu_cpu": 0.9333,
+      "oar_hashes": 30671,
+      "world": 6,
+      "compat": 8,
+      "different": 0,
+      "kid": 5786,
+      "exit": 0,
+      "early_sec": 0.616,
+      "early_opened": 2709
+    },
+    {
+      "tag": "T180",
+      "stage": "formal",
+      "settings": "on",
+      "menu": 59.7128,
+      "oar_cache_ms": 9547,
+      "wait_ms": 0,
+      "phases": {
+        "init_input": 13.075,
+        "input_data": 18.692,
+        "data_menu": 18.663
+      },
+      "hkx": {
+        "queued": 30662,
+        "done": 30662,
+        "bytes": 1955002294,
+        "ms": 8078,
+        "pending": 0
+      },
+      "first_load": 20.3215,
+      "under60": true,
+      "group": "1babbed3a78098f6876a9e185bb0285954e558ce371baa66815f423546cb8f8e",
+      "low_load": true,
+      "launch_cpu": 0.9085,
+      "menu_cpu": 0.8067,
+      "oar_hashes": 30671,
+      "world": 6,
+      "compat": 8,
+      "different": 0,
+      "kid": 5786,
+      "exit": 0,
+      "early_sec": 0.555,
+      "early_opened": 2709
+    }
+  ],
+  "archive_sha256": "e6bb3a1d08bb53b4df5da92166fe040f8a5d0c152f3c3ceae0d3be7f2d9db2cc",
+  "read_ahead_check": {
+    "plugins": 2706,
+    "plugin_bytes": 973343339,
+    "bsas": 3,
+    "bsa_bytes": 188668386,
+    "logged_mib": 1108.18,
+    "budget_mib": 2048,
+    "hkx_unqueued": 0,
+    "hkx_unread_bytes": 0,
+    "verified_runs": 19
+  }
+}

@@ -19,6 +19,7 @@ namespace startup::suite {
     namespace Nexus {
         void load(const void*);
         void dispatch(std::uint32_t);
+        void preparePlugins();
         void graphics(Message*);
     }
 #endif
@@ -32,7 +33,34 @@ namespace startup::suite {
 #endif
             return candidate == runtime;
         }
-#ifdef STARTUP_UNIVERSAL
+#ifdef STARTUP_LIVE_WALK
+        constexpr REL::Version version{1, 2, 3, 1};
+        static_assert(moduleCount == 27);
+#elif defined(STARTUP_MENU_FACES)
+        constexpr REL::Version version{1, 2, 2, 13};
+        static_assert(moduleCount == 26);
+#elif defined(STARTUP_IMAGE_TRIAL)
+        constexpr REL::Version version{1, 2, 2, 12};
+        static_assert(moduleCount == 25);
+#elif defined(STARTUP_PG_RULES)
+        constexpr REL::Version version{1, 2, 2, 11};
+        static_assert(moduleCount == 24);
+#elif defined(STARTUP_MODEX_CELLS)
+        constexpr REL::Version version{1, 2, 2, 9};
+        static_assert(moduleCount == 23);
+#elif defined(STARTUP_OAR_NAME_SCAN)
+        constexpr REL::Version version{1, 2, 2, 8};
+        static_assert(moduleCount == 22);
+#elif defined(STARTUP_OAR_LENGTH)
+        constexpr REL::Version version{1, 2, 2, 1};
+        static_assert(moduleCount == 22);
+#elif defined(STARTUP_ARCHIVE_TRIAL)
+        constexpr REL::Version version{1, 2, 2, 0};
+        static_assert(moduleCount == 21);
+#elif defined(STARTUP_RACE_PROBE)
+        constexpr REL::Version version{1, 2, 1, 15};
+        static_assert(moduleCount == 20);
+#elif defined(STARTUP_UNIVERSAL)
         constexpr REL::Version version{1, 2, 1, 14};
         static_assert(moduleCount == 19);
 #elif defined(STARTUP_SCENE_REGISTRY)
@@ -120,6 +148,32 @@ namespace startup::suite {
 
         void finishMenuModules() {
             if (!needsMenu(config) || menuDone.test_and_set()) return;
+#ifdef STARTUP_OAR_NAME_SCAN
+#ifdef STARTUP_MODEX_CELLS
+            if (config.allows(Module::ModexCells)) invokeModule(Module::ModexCells, ModexCells::finish);
+#endif
+#ifdef STARTUP_PG_RULES
+            if (config.allows(Module::PgRules)) invokeModule(Module::PgRules, PgRules::finish);
+#endif
+#ifdef STARTUP_LIVE_WALK
+            if (config.allows(Module::LiveWalk)) invokeModule(Module::LiveWalk, LiveWalk::finish);
+#endif
+#ifdef STARTUP_MENU_FACES
+            if (config.allows(Module::MenuFaces)) invokeModule(Module::MenuFaces, MenuFaces::finish);
+#endif
+#ifdef STARTUP_IMAGE_TRIAL
+            if (config.allows(Module::Images)) invokeModule(Module::Images, Images::finish);
+#endif
+            if (config.allows(Module::OarNameScan)) invokeModule(Module::OarNameScan, OarNameScan::finish);
+#elif defined(STARTUP_OAR_LENGTH)
+            if (config.allows(Module::OarStringLength)) invokeModule(Module::OarStringLength, OarStringLength::finish);
+#endif
+#ifdef STARTUP_ARCHIVE_TRIAL
+            if (config.allows(Module::ArchivePrefetch)) invokeModule(Module::ArchivePrefetch, ArchivePrefetch::finish);
+#endif
+#ifdef STARTUP_RACE_PROBE
+            if (config.allows(Module::RaceModelProbe)) invokeModule(Module::RaceModelProbe, RaceModelProbe::finish);
+#endif
 #ifdef STARTUP_ENGINE_TRIAL
             if (config.allows(Module::GlobalLocations)) invokeModule(Module::GlobalLocations, GlobalLocations::finish);
 #endif
@@ -213,6 +267,12 @@ namespace startup::suite {
             };
             switch (m->type) {
             case Bus::kPostLoad:
+#ifdef STARTUP_ARCHIVE_TRIAL
+                if (canStart(Module::ArchivePrefetch)) invokeModule(Module::ArchivePrefetch, ArchivePrefetch::start);
+#endif
+#ifdef STARTUP_RACE_PROBE
+                if (canStart(Module::RaceModelProbe)) invokeModule(Module::RaceModelProbe, RaceModelProbe::start);
+#endif
                 if (config.allows(Module::CompassWait)) invokeModule(Module::CompassWait, CompassWait::finish);
                 d3dStarted = canStart(Module::D3DCache);
                 if (d3dStarted) invokeModule(Module::D3DCache, D3DCache::onPostLoad, m);
@@ -231,11 +291,35 @@ namespace startup::suite {
                 }
                 start(Module::FontCache, FontCache::onPostPostLoad);
                 start(Module::VMSync, VMSync::onPostPostLoad);
+#ifdef STARTUP_LIVE_WALK
+                if (canStart(Module::LiveWalk)) {
+#ifdef STARTUP_NEXUS_TRIAL
+                    if (config.allows(Module::DataLoader) && REL::Module::IsAE())
+                        invokeModule(Module::DataLoader, Nexus::preparePlugins);
+#endif
+                    invokeModule(Module::LiveWalk, LiveWalk::start);
+                }
+#endif
+#ifdef STARTUP_MENU_FACES
+                if (canStart(Module::MenuFaces)) invokeModule(Module::MenuFaces, MenuFaces::start);
+#endif
 #ifdef STARTUP_FILE_TRIAL
                 if (config.allows(Module::PluginFiles)) invokeModule(Module::PluginFiles, PluginFiles::start);
 #endif
                 break;
             case Bus::kInputLoaded:
+#ifdef STARTUP_LIVE_WALK
+                if (config.allows(Module::LiveWalk)) invokeModule(Module::LiveWalk, LiveWalk::inputLoaded);
+#endif
+#ifdef STARTUP_MENU_FACES
+                if (config.allows(Module::MenuFaces)) invokeModule(Module::MenuFaces, MenuFaces::finish);
+#endif
+#ifdef STARTUP_MODEX_CELLS
+                if (canStart(Module::ModexCells)) invokeModule(Module::ModexCells, ModexCells::begin);
+#endif
+#ifdef STARTUP_ARCHIVE_TRIAL
+                if (config.allows(Module::ArchivePrefetch)) ArchivePrefetch::cancel();
+#endif
 #ifdef STARTUP_SCENE_REGISTRY
                 if (config.sceneRegistry) SceneRegistry::start();
 #endif
@@ -318,6 +402,20 @@ namespace startup::suite {
                         registered = true;
                     } else SKSE::log::warn("Startup menu event source unavailable");
                 }
+#ifdef STARTUP_OAR_NAME_SCAN
+#ifdef STARTUP_MODEX_CELLS
+                if (registered && canStart(Module::ModexCells)) invokeModule(Module::ModexCells, ModexCells::start);
+#endif
+#ifdef STARTUP_PG_RULES
+                if (registered && canStart(Module::PgRules)) invokeModule(Module::PgRules, PgRules::start);
+#endif
+#ifdef STARTUP_IMAGE_TRIAL
+                if (registered && canStart(Module::Images)) invokeModule(Module::Images, Images::start);
+#endif
+                if (registered && canStart(Module::OarNameScan)) invokeModule(Module::OarNameScan, OarNameScan::start);
+#elif defined(STARTUP_OAR_LENGTH)
+                if (registered && canStart(Module::OarStringLength)) invokeModule(Module::OarStringLength, OarStringLength::start);
+#endif
 #ifdef STARTUP_ATTR_TRIAL
                 if (registered && config.allows(Module::AttrTrial)) invokeModule(Module::AttrTrial, AttrTrial::start);
 #endif
