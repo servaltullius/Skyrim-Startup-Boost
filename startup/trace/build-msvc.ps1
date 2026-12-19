@@ -65,6 +65,7 @@ param(
     [switch]$ModexCellTrial,
     [switch]$PgRuleTrial,
     [switch]$LiveWalkTrial,
+    [switch]$Runtime170104,
     [string]$WalkTestImage,
     [switch]$MenuFaceTrial,
     [string]$MenuTestImage,
@@ -126,6 +127,7 @@ function Restore-SuiteFixtures($Fixtures) {
     return $failed
 }
 
+if ($Runtime170104 -and (!$LiveWalkTrial -or !$Universal)) { throw 'Runtime170104 requires the universal LiveWalk build.' }
 if ($LiveWalkTrial -and !$MenuFaceTrial) { throw 'LiveWalkTrial needs MenuFaceTrial.' }
 if ($MenuFaceTrial -and !$ImageTrial) { throw 'MenuFaceTrial needs ImageTrial.' }
 if ($ImageTrial) {
@@ -161,7 +163,7 @@ if ($NexusTrial) {
 }
 if ($Beta2) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','Beta2','NexusTrial','Universal','RaceProbeTrial','ArchiveTrial','OarLengthTrial','OarNameTrial','ModexCellTrial','PgRuleTrial','LiveWalkTrial','MenuFaceTrial','ImageTrial','SceneRegistryTrial','PipelineTrial') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','Beta2','NexusTrial','Universal','RaceProbeTrial','ArchiveTrial','OarLengthTrial','OarNameTrial','ModexCellTrial','PgRuleTrial','LiveWalkTrial','Runtime170104','MenuFaceTrial','ImageTrial','SceneRegistryTrial','PipelineTrial') {
             throw 'Beta2 excludes other build modes and experiments.'
         }
     }
@@ -194,7 +196,7 @@ if ($CastTrial -and !$OarTrial) { throw 'Use CastTrial with OarTrial and a separ
 if ($TestStartupSuite -and !$ActiveStartupSuite) { throw 'Use TestStartupSuite with ActiveStartupSuite.' }
 if ($ActiveStartupSuite) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Beta2','NexusTrial','Universal','RaceProbeTrial','ArchiveTrial','OarLengthTrial','OarNameTrial','ModexCellTrial','PgRuleTrial','LiveWalkTrial','MenuFaceTrial','ImageTrial','SceneRegistryTrial','PipelineTrial','Phase3','QueryTrial','LoaderStudy','OverlapStudy','RootTrial','AttrTrial','KidTrial','OarFclTrial','ComboTrial','EngineTrial') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Beta2','NexusTrial','Universal','RaceProbeTrial','ArchiveTrial','OarLengthTrial','OarNameTrial','ModexCellTrial','PgRuleTrial','LiveWalkTrial','Runtime170104','MenuFaceTrial','ImageTrial','SceneRegistryTrial','PipelineTrial','Phase3','QueryTrial','LoaderStudy','OverlapStudy','RootTrial','AttrTrial','KidTrial','OarFclTrial','ComboTrial','EngineTrial') {
             throw 'Select the integrated startup suite only.'
         }
     }
@@ -539,6 +541,7 @@ try {
         if ($Universal) { $compile += '/DSTARTUP_UNIVERSAL=1' }
         if ($RaceProbeTrial) { $compile += '/DSTARTUP_RACE_PROBE=1' }
         if ($ArchiveTrial) { $compile += '/DSTARTUP_ARCHIVE_TRIAL=1' }
+        if ($Runtime170104) { $compile += '/DSTARTUP_RUNTIME_170104=1' }
         if ($LiveWalkTrial) { $compile += '/DSTARTUP_LIVE_WALK=1' }
         if ($MenuFaceTrial) { $compile += '/DSTARTUP_MENU_FACES=1' }
         if ($ImageTrial) { $compile += '/DSTARTUP_IMAGE_TRIAL=1' }
@@ -979,7 +982,12 @@ try {
     }
     if ($ActiveStartupSuite) {
         $iniSource = if ($LiveWalkTrial) { '.\startup\suite\Test6.ini' } elseif ($Universal) { '.\startup\suite\Universal.ini' } elseif ($NexusTrial) { '.\startup\suite\NexusTrial.ini' } elseif ($Beta2) { '.\startup\suite\Beta2.ini' } elseif ($Beta1) { '.\startup\suite\Beta1.ini' } else { '.\startup\suite\ActiveStartupSuite.ini' }
-        Copy-Item -LiteralPath $iniSource -Destination "$base.ini"
+        if ($Runtime170104) {
+            $ini = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $iniSource).ProviderPath)
+            [IO.File]::WriteAllText("$base.ini", $ini.Replace('1.5.97 and 1.6.1170', '1.5.97, 1.6.1170 and 1.7.104'))
+        } else {
+            Copy-Item -LiteralPath $iniSource -Destination "$base.ini"
+        }
         if ($ArchiveTrial -and !$LiveWalkTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[ArchivePrefetch]`r`nEnabled=1" }
         if ($RaceProbeTrial -and !$LiveWalkTrial) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[RaceModelProbe]`r`nEnabled=1`r`nAudit=0" }
         if ($OarTrial -and !$Beta1) { Add-Content -LiteralPath "$base.ini" -Encoding ascii -Value "`r`n[OarProjects]`r`nEnabled=1`r`nAudit=0" }

@@ -13,9 +13,12 @@ ORDERED = '1.2.1.9-trial'
 BOOST = '1.2.1.10-test.1'
 UNIVERSAL = '1.2.1.14-test.4'
 TEST6 = '1.2.3.1-test.6'
+TEST7 = '1.2.3.2-test.7'
+TEST7_INI = '8CBC8B2402DB5076EA5D59B33D4C2A7888B60F72892D9985FE4D6F07F1C45D16'
 TEST6_INI = '9DE97CDB021700D6136008A085FC3662B3A909550D86813ACEC521E3D616D733'
 TEST6_LICENSE = 'D397CED2B9DB8F2493C47160192D3EAE874D2A8C6A43EAD95BCB4B7696BEAF76'
 BUILDS = {
+    TEST7: '361717BF3B843CEA0E940FE033C4267BD3361A9F671CE3838148338597847FC1',
     TEST6: 'FC7523F30157D5C67AFD2513D8CAF2F9645AD7BA495B1B5FC0F97062D95CB24C',
     UNIVERSAL: '1D56DBFDF33C3142F87AC63F98A9DD285C7310CCDCC810F57C2E9F79498A0E53',
     BOOST: '5A714A4E33A947BFACB4FA367BF071CA6C632FACF40E8471DEAFB960C565EA2A',
@@ -33,10 +36,15 @@ def assemble(folder, version=VERSION):
     pkg.require(not pkg.forbidden_strings(dll) and not pkg.forbidden_strings(ini), 'Unexpected marker')
     universal = version == UNIVERSAL
     target = dict(runtime=['1.5.97', '1.6.1170'], skse=['2.0.20', '2.2.8']) if universal else {}
-    config = 'Test6.ini' if version == TEST6 else 'Universal.ini' if universal else 'NexusTrial.ini'
-    pkg.require(ini==(pkg.SUITE/config).read_bytes(), 'Wrong trial configuration')
+    modern = version in (TEST6, TEST7)
+    config = 'Test6.ini' if modern else 'Universal.ini' if universal else 'NexusTrial.ini'
+    expected = (pkg.SUITE/config).read_bytes()
+    if version == TEST7:
+        target = dict(runtime=['1.5.97', '1.6.1170', '1.7.104'], skse=['2.0.20', '2.2.8', '2.3.1'])
+        expected = expected.replace(b'1.5.97 and 1.6.1170', b'1.5.97, 1.6.1170 and 1.7.104')
+    pkg.require(ini==expected, 'Wrong trial configuration')
     pkg.require(pkg.digest(dll)==BUILDS[version]
-                and pkg.digest(ini)==(TEST6_INI if version == TEST6 else
+                and pkg.digest(ini)==(TEST7_INI if version == TEST7 else TEST6_INI if version == TEST6 else
                    '147A008B171A45A58A49C24DD7CF5A8E07D7AE028A995C311AC5E79F95FBF23C' if universal else
                    '33D143D7422203973E3948CAD8BD0569EF831AB8B543BC8F5DD0CDBD38D5A493'),
                 'Build differs from the pinned pair')
@@ -44,7 +52,9 @@ def assemble(folder, version=VERSION):
     date = b'package was linked on 2026-12-15.'
     pkg.require(template.count(date) == 1, 'Link date marker drift')
     notices = template.replace(date, b'package was linked on 2026-12-17.' if universal else b'package was linked on 2026-12-16.')
-    if version == TEST6:
+    if version == TEST7:
+        notices = template.replace(date, b'package was linked on 2026-12-20.')
+    elif version == TEST6:
         notices = template.replace(date, b'package was linked on 2026-12-19.')
     notices = notices.replace(b'startup/trace/build-msvc.ps1, startup/BuildRoot.ps1,',
                               b'startup/kid/KidLoops.asm, startup/trace/build-msvc.ps1, startup/BuildRoot.ps1,')
@@ -63,8 +73,12 @@ def assemble(folder, version=VERSION):
         entries[pkg.README_ENTRY] = pkg.check_document(
             entries[pkg.README_ENTRY].replace(b'1.2.1.7',b'1.2.1.8')+
             b'\nPipeline trial: early ESM prefetch and 4 ms idle wait. Revert to 1.2.1.7 to disable both.\n','README')
-    if version == TEST6:
-        entries[pkg.README_ENTRY] = pkg.check_document((pkg.DOCS/'Test6.md').read_bytes(), 'README')
+    if modern:
+        readme = 'Test7.md' if version == TEST7 else 'Test6.md'
+        document = (pkg.DOCS/readme).read_bytes()
+        if version == TEST7:
+            document = document.replace(b'\r\n', b'\n')
+        entries[pkg.README_ENTRY] = pkg.check_document(document, 'README')
         extra = (pkg.LICENSE_DIR/'Test6-images-and-zlib.txt').read_bytes().replace(b'\r\n', b'\n')
         pkg.require(pkg.digest(extra) == TEST6_LICENSE, 'Test 6 notice drift')
         marker = b'startup/kid/KidLoops.asm,'
@@ -81,6 +95,11 @@ def assemble(folder, version=VERSION):
             b'   Follow BUILD-BOOST.md and startup/suite/build-test6.ps1.\n'
             b'   Original suite code is GPL-3.0-or-later. Third-party components\n'
             b'   retain their own licenses.\n\n') + notices[end:] + b'\n' + extra
+        if version == TEST7:
+            notices = notices.replace(b'Download the source archive for tag v1.2.3.1-test.6 and',
+                                      b'Use the accompanying Test 7 source and download')
+            notices = notices.replace(b'and startup/suite/build-test6.ps1.',
+                                      b'and run startup/suite/build-test6.ps1 with -Runtime170104.')
         entries[pkg.NOTICES_ENTRY] = pkg.check_document(notices, 'notices')
     if version in (BOOST, UNIVERSAL):
         entries[pkg.README_ENTRY] = pkg.check_document((pkg.DOCS/('Universal.md' if universal else 'Boost.md')).read_bytes(),'README')
@@ -118,12 +137,13 @@ if __name__=='__main__':
     mode.add_argument("--ordered",action="store_true")
     mode.add_argument("--boost",action="store_true")
     mode.add_argument("--test6",action="store_true")
+    mode.add_argument("--test7",action="store_true")
     mode.add_argument("--universal",action="store_true")
     args = parser.parse_args()
-    version = TEST6 if args.test6 else UNIVERSAL if args.universal else BOOST if args.boost else ORDERED if args.ordered else PIPELINE if args.pipeline else VERSION
+    version = TEST7 if args.test7 else TEST6 if args.test6 else UNIVERSAL if args.universal else BOOST if args.boost else ORDERED if args.ordered else PIPELINE if args.pipeline else VERSION
     body = assemble(args.folder,version)
     path = pkg.DIST/pkg.archive_name(body,version)
-    if args.universal or args.test6:
+    if args.universal or args.test6 or args.test7:
         path = pkg.DIST / f'Skyrim-Startup-Boost-SKSE-{version}-MO2.zip'
     if args.boost:
         path = pkg.DIST / f'Skyrim-Startup-Boost-SKSE-AE1170-{BOOST}-MO2.zip'

@@ -1,0 +1,133 @@
+"""Validate the isolated stock MO2 Test 7 fixture, including the actual loaded pair."""
+from datetime import datetime
+import hashlib
+import json
+from pathlib import Path
+import re
+
+from .check_exit import check_exit, check_oar_exit
+from ..package_nexus import BUILDS, TEST7, TEST7_INI
+
+RUNTIMES = {
+    'se': ('1.5.97', '2.0.20', '01050610', 27),
+    'prev': ('1.6.1170', '2.2.8', '01064920', 27),
+    'ae': ('1.7.104', '2.3.1', '01070680', 26),
+}
+
+
+def read(path):
+    return path.read_text(encoding='utf-8-sig')
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def check_runtime(run: Path, fixture: str):
+    version, skse, packed, modules = RUNTIMES[fixture]
+    check_exit(run)
+    restored = json.loads((run / 'restored.json').read_bytes())
+    require({'cache/startup-v1.bin', 'fonts/fonts-v1.bin'} <= restored.keys(), 'Shared cache coverage')
+    portable = run / 'MO2'
+    logs = run / 'result' / 'logs'
+    pid = read(run / 'owned').strip()
+    menu = json.loads((run / 'menu.json').read_bytes())
+    inputs = json.loads((run / 'inputs.json').read_bytes())
+    require(pid.isdecimal() and str(menu['processId']) == pid, 'Unowned menu')
+    require(not (run / 'dialog.json').exists() and not list(run.glob('*.dmp')) and
+            not list(portable.rglob('crash-*.log')), 'Modal or crash evidence')
+    overlay = portable / 'mods' / 'Startup Suite QA' / 'SKSE' / 'Plugins'
+    for name, digest, field in [('ActiveStartupSuite.dll', BUILDS[TEST7], 'candidateHash'),
+                                ('ActiveStartupSuite.ini', TEST7_INI, 'iniHash')]:
+        require(inputs[field] == digest == hashlib.sha256((overlay / name).read_bytes()).hexdigest().upper(),
+                'Unverified overlay file')
+    require(menu['hash'] == BUILDS[TEST7] and Path(menu['module']) ==
+            run.parent / 'MO2' / overlay.relative_to(portable) / 'ActiveStartupSuite.dll', 'Wrong loaded DLL')
+    options = inputs['options']
+    hashes = json.loads((Path(__file__).parents[1] / 'options/originals.json').read_bytes())['files']
+    official = {name: pins['mo2-2.5.2-official'] for name, pins in hashes.items()}
+    require({name: v['Hash'] for name, v in options.items()} == official, 'Unexpected MO2/USVFS')
+    for name, digest in official.items():
+        require(hashlib.sha256((portable / name).read_bytes()).hexdigest().upper() == digest, 'MO2 binary drift')
+    skse_log = read(logs / 'skse64.log')
+    require(f'version = {skse} {packed} ' in skse_log and
+            'ActiveStartupSuite 01020032) loaded correctly' in skse_log, 'SKSE runtime or plugin mismatch')
+    play = read(run / 'gameplay.txt').splitlines()
+    require(play == [f'verified={pid} mainMenu=True', 'cell=0x00032AE7', 'reload=0x00032AE7'],
+            'QASmoke not confirmed')
+    slot = f'BoostMoqaSE{pid}'
+    saves = portable / 'profiles' / f'Runtime {fixture} QA' / 'saves'
+    require(all((saves / f'{slot}.{ext}').stat().st_size > 0 for ext in ('ess', 'skse')), 'Empty save pair')
+    require(f"game load '{slot}'" in read(logs / 'devbench.log'), 'Missing actual load')
+    suite = read(logs / 'ActiveStartupSuite.log')
+    require(f'SUITE_INIT1 disabled=0 pid={pid} modules={modules} ' in suite and
+            f'SUITE_MENU1 pid={pid}' in suite, 'Missing suite event')
+    require(not re.search(r'\[E\]|callback_failed=1|different=[1-9]|selfRejected=[1-9]|auditMismatch=[1-9]', suite),
+            'Suite error or mismatch')
+    for pattern in (r'FONTEND1 .*armed=1 error=0', r'VMSYNC_INIT1 .*armed=1 .*error=0',
+                    r'IniLearn1 .*learned=[1-9]', r'Placement1 .*fast=1\b',
+                    r'InitWait1 .*fast=1 guard=1 .*errors=0', rf'CHILD1 {pid} 2\b',
+                    r'GRAPHICS_END queued=([1-9]\d*) compiled=\1 failed=0'):
+        require(re.search(pattern, suite), f'Unverified feature {pattern}')
+    loader = read(logs / 'ActiveStartupSuite.Loader.log')
+    mapped = re.search(r'\[PluginFileMap\] SUMMARY at kPostLoadGame: on, files mapped ([1-9]\d*) ', loader)
+    require(mapped and not re.search(r'(?:MISMATCHES|pageErrors|iatTamper) [1-9]', loader), 'Loader mismatch')
+    check_features(logs, suite, fixture)
+    if fixture == 'se':
+        check_oar_exit(run, menu_preload=True, reload=True, modules=modules)
+    start, ready = (datetime.fromisoformat(read(run / name).strip()) for name in ('start.utc', 'menu-ready.utc'))
+    elapsed = (ready - start).total_seconds()
+    require(0 < menu['menuSeconds'] <= elapsed, 'Inconsistent clocks')
+    windows = json.loads((run / 'windows.json').read_bytes())
+    require(windows.pop('pid') == int(pid), 'Wrong Windows event PID')
+    check_windows(windows, start, ready)
+    details = check_counters(suite, fixture)
+    return dict(runtime=version, skse=skse, menu_s=round(menu['menuSeconds'], 3), verified_menu_s=round(elapsed, 3),
+                mapped=int(mapped[1]), shaders=int(re.search(r'GRAPHICS_END queued=(\d+)', suite)[1]),
+                reload='0x00032AE7', exit=0, restored_files=len(restored), windows=windows, **details)
+
+
+def check_windows(evidence, start, ready):
+    since, restored, through = (datetime.fromisoformat(evidence[key])
+                                for key in ('from_utc', 'restored_utc', 'through_utc'))
+    require(since == start < ready < restored <= through, 'Incomplete Windows event window')
+    require(evidence['application_1000'] == evidence['wer_dumps'] == 0, 'Windows error evidence')
+
+
+def check_counters(suite, fixture):
+    def fields(name):
+        lines = re.findall(rf'\b{name} ([^\n]+)', suite)
+        require(len(lines) == 1, f'Missing or duplicate {name}')
+        return dict(re.findall(r'(\w+)=(\S+)', lines[0]))
+
+    schedule = fields('Schedule1')
+    require(schedule['error'] == '0' and schedule['armed'] == schedule['started'] == schedule['done'] == '1',
+            'Schedule failure')
+    place = fields('Placement1')
+    require(place['err'] == place['workererr'] == '0' and
+            place['chosen'] == place['during'] != '0' and place['before'] == place['restored'] and
+            place['workertarget'] == place['duringworker'] != '0', 'Placement failure')
+    font = fields('FONTEND1')
+    require(all(font[k] == '0' for k in ('fontsFallback', 'glyphsFallback', 'selfRejected', 'ioErrors')),
+            'Font fallback or I/O failure')
+    hits = int(font['fontsHit'])
+    require(hits > 0 or fixture == 'se', 'Font hits missing')
+    children = re.findall(r'\bCHILDEND1 ([^\n]+)', suite)
+    require(len(children) == 1, 'Missing or duplicate child summary')
+    cols = children[0].split()
+    require(len(cols) == 16 and int(cols[0]) > 0 and cols[7:10] == ['0', '0', 'false'], 'ChildWalk failure')
+    return dict(child_calls=int(cols[0]), child_direct=int(cols[6]), font_hits=hits)
+
+
+def check_features(logs: Path, suite: str, fixture: str):
+    if fixture == 'ae':
+        require('SUITE_RUNTIME version=1.7.104 address_library=5' in suite and
+                'module=RaceModelProbe native=runtime_170104' in suite, 'Missing 1.7.104 policy')
+    if fixture == 'se':
+        require(re.search(r'CNO_DONE skipped_waits=\d+ disable=0\b', suite) and
+                'CNO_EXIT installed=true' in suite and
+                read(logs / 'ActiveStartupSuite.compass.log').splitlines() == ['retired display object'] * 2,
+                'Missing Compass teardown')
+        require('KID_DONE items=1041 candidates=968 total=2082 accepted=968 missed=0 fallback=0' in suite,
+                'KID fixture mismatch')

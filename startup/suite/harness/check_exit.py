@@ -24,7 +24,7 @@ def check_exit(run: Path):
         raise ValueError('Restore mismatch')
 
 
-def check_oar_exit(run: Path, *, menu_preload: bool, reload: bool):
+def check_oar_exit(run: Path, *, menu_preload: bool, reload: bool, modules: int = 19):
     """Check the SE OAR fixture, not an arbitrary user's mod configuration."""
     check_exit(run)
     logs = run / 'result' / 'logs'
@@ -36,7 +36,7 @@ def check_oar_exit(run: Path, *, menu_preload: bool, reload: bool):
     if reload and play[-2:] != ['cell=0x00032AE7', 'reload=0x00032AE7']:
         raise ValueError('Missing QASmoke reload')
     if not all(token in suite for token in (
-            f'SUITE_INIT1 disabled=0 pid={pid} modules=19 ', f'SUITE_MENU1 pid={pid}',
+            f'SUITE_INIT1 disabled=0 pid={pid} modules={modules} ', f'SUITE_MENU1 pid={pid}',
             'OAR_EXIT installed=true', 'OAR_PROJECTS installed=true', 'OAR_BATCH_START installed=1',
             'OAR_DISCOVERY dirs=5 expected=1 observed=1 matches=true', 'OAR_DONE disable=0')):
         raise ValueError('Missing suite or OAR startup evidence')

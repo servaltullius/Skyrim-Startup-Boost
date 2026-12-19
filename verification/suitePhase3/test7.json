@@ -1,0 +1,354 @@
+{
+  "version": "1.2.3.2-test.7",
+  "status": "prerelease",
+  "machine_count": 1,
+  "mo2": "2.5.2 official",
+  "devbench": "1.41.0",
+  "start": "portable MO2 start request",
+  "menu_s": "first observed SUITE_MENU1 from owned game",
+  "verified_menu_s": "DevBench main menu confirmed with no loading menu or modal",
+  "suite": {
+    "ActiveStartupSuite.dll": "361717bf3b843cea0e940fe033c4267bd3361a9f671ce3838148338597847fc1",
+    "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+  },
+  "package_sha256": "e15106fac1f8b4ea6caaf89597fd733b47f78500154513e7b508f8eacc435468",
+  "options_sha256": {
+    "Boost-Full-Test7.zip": "6610efd8b8f568b35a786808bd3a33c8c175c2de503bb53edf9653396e63f54e",
+    "Boost-MO2-Test7.zip": "0e81939c5806ebe1a6dc5f4b084bbad2834783b9bb684292eed82a7ba1dbe5f2",
+    "Boost-USVFS-Test7.zip": "768df990009cb9f6ecf7987ee882e5f35e088e84cb6bd7f37941dfd9665d0ff0"
+  },
+  "fixtures": {
+    "se": {
+      "SkyrimSE.exe": "693e5a51ea2680119a68620bcf5080e81745549872b5d06bbd3f51131b67abab",
+      "skse64_loader.exe": "fecc9f5d9a8f19b5244d514dd2649feacdc4f0ca1ef89b390c571d861f4605fd",
+      "skse64_1_5_97.dll": "20627f8f5a16f868a0b59df5639c5d9a7ba25d1c0aae14b979b5a832c5ba1044",
+      "CompassNavigationOverhaul.dll": "4449723b381fa111fa8f21bfde4e899dce53001308f0cc1920c55033bf0f51ba",
+      "CrashLogger.dll": "408ab47c90081c863df5aa6442c6d7a78a206fabcda6493fa7f0296d20935644",
+      "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+      "dmenu.dll": "1c0210c500388fae145d4979f57cfd6192a3a64de25050c240f67cff5dd3c3f1",
+      "FasterCellLookup.dll": "d254a8040307e7eb54aa27496578c765ce26075042f65169281e629827f1eefd",
+      "InfinityUI.dll": "b4571cbd90c2d66ed0708353e83972282022379d6239bdbd4c40254bbb22e80d",
+      "msdia140.dll": "76d3f2ba59f3d2b46541a37c5127fc32b191c39684a272bd31a550a01972bdba",
+      "OpenAnimationReplacer.dll": "a433cf83af7878dcad14177fd6ff209fbe5dba5059741f18b4df82e24400af4e",
+      "po3_KeywordItemDistributor.dll": "ea433391eacf0c45f43bdae8b644cbb5476df87cc5d23e301313810d9715efd9",
+      "SkyPatcher.dll": "9bbebb54672ee3327a27462ea3627e4a30f336be8c7b83e8d711a0ac1fc054e4",
+      "wheeler.dll": "84c335ca9dc56e10354cc9d005dc7e547f4315eb0600b0ca7f19c36fbfe0923d",
+      "version-1-5-97-0.bin": "1d7530d001139ca58f462ea0210a8055868159057ba8b5ebc624fc5e9c4f5e9a"
+    },
+    "prev": {
+      "SkyrimSE.exe": "c434208894f07f604b852f29b8edc3a58c4de63de783373733e72b2b73f33be9",
+      "skse64_loader.exe": "1b13e68ed7b7d8c5d7cbdbda063e2cdb5fe610906b9f1ca205b0beda4f24e285",
+      "skse64_1_6_1170.dll": "e73ae8e69e2e2445cc42f6826ec3d6e2616fcb0d19169f00062863118b420e62",
+      "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+      "versionlib-1-6-1170-0.bin": "c4093c569a3c83b26587f4b9ea4c55de9ae6e73b84a2af9fb3fbd30e2fe0d452"
+    },
+    "ae": {
+      "SkyrimSE.exe": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+      "skse64_loader.exe": "cde6ae26e7340a59c72fc113e7e5534087db5a86b7cb833876d2d1d84a39dd59",
+      "skse64_1_7_104.dll": "d5158f8c61a2257138692940ed27048c40d6ff62676e64791bdc83d4549fb94e",
+      "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+      "versionlib-1-7-104-0.bin": "8aab3dd251d135b849bd983f86a4a205c920fa3e81f8e30c0e63ccfef9423842"
+    }
+  },
+  "diagnostics": [
+    {
+      "runtime": "1.5.97",
+      "variant": "Test 6",
+      "exit": -1073741819,
+      "restored": true,
+      "fault": "SkyrimSE.exe+0ECB107 via CompassNavigationOverhaul.dll+0056CA9",
+      "menu_s": 14.287
+    },
+    {
+      "runtime": "1.5.97",
+      "variant": "Test 6",
+      "exit": -1073741819,
+      "restored": true,
+      "fault": "SkyrimSE.exe+0ECB107 via CompassNavigationOverhaul.dll+0056CA9",
+      "menu_s": 12.277
+    },
+    {
+      "runtime": "1.5.97",
+      "variant": "off",
+      "exit": 1,
+      "restored": true,
+      "fault": "SkyrimSE.exe+0132BEF"
+    },
+    {
+      "runtime": "1.5.97",
+      "variant": "Test 6 without Compass",
+      "exit": 0,
+      "restored": true,
+      "fault": null,
+      "menu_s": 7.223
+    },
+    {
+      "runtime": "1.5.97",
+      "variant": "off without OAR",
+      "exit": -1073741819,
+      "restored": true,
+      "fault": "SkyrimSE.exe+0ECB107 via CompassNavigationOverhaul.dll+0056CA9"
+    }
+  ],
+  "runs": [
+    {
+      "runtime": "1.5.97",
+      "skse": "2.0.20",
+      "menu_s": 13.292,
+      "verified_menu_s": 17.635,
+      "mapped": 5,
+      "shaders": 12678,
+      "reload": "0x00032AE7",
+      "exit": 0,
+      "restored_files": 2352,
+      "windows": {
+        "from_utc": "2026-12-19T20:29:15.1993713Z",
+        "restored_utc": "2026-12-19T20:30:13.3260774Z",
+        "through_utc": "2026-12-19T20:48:08.5677117Z",
+        "application_1000": 0,
+        "wer_dumps": 0
+      },
+      "child_calls": 5017,
+      "child_direct": 0,
+      "font_hits": 0
+    },
+    {
+      "runtime": "1.7.104",
+      "skse": "2.3.1",
+      "menu_s": 8.25,
+      "verified_menu_s": 12.121,
+      "mapped": 80,
+      "shaders": 12684,
+      "reload": "0x00032AE7",
+      "exit": 0,
+      "restored_files": 2352,
+      "windows": {
+        "from_utc": "2026-12-19T20:30:27.7130584Z",
+        "restored_utc": "2026-12-19T20:31:20.5579773Z",
+        "through_utc": "2026-12-19T20:48:08.5677117Z",
+        "application_1000": 0,
+        "wer_dumps": 0
+      },
+      "child_calls": 6461,
+      "child_direct": 0,
+      "font_hits": 2
+    },
+    {
+      "runtime": "1.5.97",
+      "skse": "2.0.20",
+      "menu_s": 13.318,
+      "verified_menu_s": 17.547,
+      "mapped": 5,
+      "shaders": 12678,
+      "reload": "0x00032AE7",
+      "exit": 0,
+      "restored_files": 2352,
+      "windows": {
+        "from_utc": "2026-12-19T20:31:35.2173099Z",
+        "restored_utc": "2026-12-19T20:32:33.3678680Z",
+        "through_utc": "2026-12-19T20:48:08.5677117Z",
+        "application_1000": 0,
+        "wer_dumps": 0
+      },
+      "child_calls": 5017,
+      "child_direct": 0,
+      "font_hits": 0
+    },
+    {
+      "runtime": "1.6.1170",
+      "skse": "2.2.8",
+      "menu_s": 7.184,
+      "verified_menu_s": 11.297,
+      "mapped": 5,
+      "shaders": 12673,
+      "reload": "0x00032AE7",
+      "exit": 0,
+      "restored_files": 2352,
+      "windows": {
+        "from_utc": "2026-12-19T20:32:45.2298834Z",
+        "restored_utc": "2026-12-19T20:33:36.6050457Z",
+        "through_utc": "2026-12-19T20:48:08.5677117Z",
+        "application_1000": 0,
+        "wer_dumps": 0
+      },
+      "child_calls": 5033,
+      "child_direct": 0,
+      "font_hits": 10
+    },
+    {
+      "runtime": "1.7.104",
+      "skse": "2.3.1",
+      "menu_s": 8.186,
+      "verified_menu_s": 11.912,
+      "mapped": 80,
+      "shaders": 12684,
+      "reload": "0x00032AE7",
+      "exit": 0,
+      "restored_files": 2352,
+      "windows": {
+        "from_utc": "2026-12-19T20:33:47.3387419Z",
+        "restored_utc": "2026-12-19T20:34:39.7230312Z",
+        "through_utc": "2026-12-19T20:48:08.5677117Z",
+        "application_1000": 0,
+        "wer_dumps": 0
+      },
+      "child_calls": 6461,
+      "child_direct": 0,
+      "font_hits": 2
+    },
+    {
+      "runtime": "1.5.97",
+      "skse": "2.0.20",
+      "menu_s": 12.229,
+      "verified_menu_s": 16.904,
+      "mapped": 5,
+      "shaders": 12678,
+      "reload": "0x00032AE7",
+      "exit": 0,
+      "restored_files": 2352,
+      "windows": {
+        "from_utc": "2026-12-19T20:34:51.8421800Z",
+        "restored_utc": "2026-12-19T20:35:49.1081695Z",
+        "through_utc": "2026-12-19T20:48:08.5677117Z",
+        "application_1000": 0,
+        "wer_dumps": 0
+      },
+      "child_calls": 5017,
+      "child_direct": 0,
+      "font_hits": 0
+    },
+    {
+      "runtime": "1.7.104",
+      "skse": "2.3.1",
+      "menu_s": 8.156,
+      "verified_menu_s": 11.815,
+      "mapped": 80,
+      "shaders": 12684,
+      "reload": "0x00032AE7",
+      "exit": 0,
+      "restored_files": 2352,
+      "windows": {
+        "from_utc": "2026-12-19T20:36:00.3795684Z",
+        "restored_utc": "2026-12-19T20:36:53.5029638Z",
+        "through_utc": "2026-12-19T20:48:08.5677117Z",
+        "application_1000": 0,
+        "wer_dumps": 0
+      },
+      "child_calls": 6461,
+      "child_direct": 0,
+      "font_hits": 2
+    },
+    {
+      "runtime": "1.5.97",
+      "skse": "2.0.20",
+      "menu_s": 13.252,
+      "verified_menu_s": 17.165,
+      "mapped": 5,
+      "shaders": 12678,
+      "reload": "0x00032AE7",
+      "exit": 0,
+      "restored_files": 2352,
+      "windows": {
+        "from_utc": "2026-12-19T20:37:04.4560406Z",
+        "restored_utc": "2026-12-19T20:38:02.1673388Z",
+        "through_utc": "2026-12-19T20:48:08.5677117Z",
+        "application_1000": 0,
+        "wer_dumps": 0
+      },
+      "child_calls": 5017,
+      "child_direct": 0,
+      "font_hits": 0
+    },
+    {
+      "runtime": "1.7.104",
+      "skse": "2.3.1",
+      "menu_s": 8.166,
+      "verified_menu_s": 12.08,
+      "mapped": 80,
+      "shaders": 12684,
+      "reload": "0x00032AE7",
+      "exit": 0,
+      "restored_files": 2352,
+      "windows": {
+        "from_utc": "2026-12-19T20:38:14.3404538Z",
+        "restored_utc": "2026-12-19T20:39:07.0426107Z",
+        "through_utc": "2026-12-19T20:48:08.5677117Z",
+        "application_1000": 0,
+        "wer_dumps": 0
+      },
+      "child_calls": 6461,
+      "child_direct": 0,
+      "font_hits": 2
+    },
+    {
+      "runtime": "1.5.97",
+      "skse": "2.0.20",
+      "menu_s": 12.25,
+      "verified_menu_s": 16.948,
+      "mapped": 5,
+      "shaders": 12678,
+      "reload": "0x00032AE7",
+      "exit": 0,
+      "restored_files": 2352,
+      "windows": {
+        "from_utc": "2026-12-19T20:39:19.0647289Z",
+        "restored_utc": "2026-12-19T20:40:16.3638167Z",
+        "through_utc": "2026-12-19T20:48:08.5677117Z",
+        "application_1000": 0,
+        "wer_dumps": 0
+      },
+      "child_calls": 5017,
+      "child_direct": 0,
+      "font_hits": 0
+    },
+    {
+      "runtime": "1.7.104",
+      "skse": "2.3.1",
+      "menu_s": 8.171,
+      "verified_menu_s": 12.472,
+      "mapped": 80,
+      "shaders": 12684,
+      "reload": "0x00032AE7",
+      "exit": 0,
+      "restored_files": 2352,
+      "windows": {
+        "from_utc": "2026-12-19T20:40:28.0259035Z",
+        "restored_utc": "2026-12-19T20:41:21.3669628Z",
+        "through_utc": "2026-12-19T20:48:08.5677117Z",
+        "application_1000": 0,
+        "wer_dumps": 0
+      },
+      "child_calls": 6461,
+      "child_direct": 0,
+      "font_hits": 2
+    }
+  ],
+  "rebuild": {
+    "dll_sha256": "f0bae7cda8ec4d1bb94a9c822c7044d7942c4e1450a4905966281261ba4e8285",
+    "different_bytes": 24,
+    "ignored_fields": "COFF timestamp, debug directory timestamps and RSDS GUID only",
+    "ignored_offset_lengths": [
+      [
+        280,
+        4
+      ],
+      [
+        1322292,
+        4
+      ],
+      [
+        1356028,
+        16
+      ],
+      [
+        1322320,
+        4
+      ],
+      [
+        1322348,
+        4
+      ]
+    ],
+    "both_normalized_sha256": "1d8e2e4534869a27f2989aeafc57aaf6155bf4a5b106ee88c4e952ac36dcd4c0"
+  }
+}

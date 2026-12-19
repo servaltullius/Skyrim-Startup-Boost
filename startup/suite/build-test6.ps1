@@ -2,7 +2,8 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$BuildRoot,
-    [Parameter(Mandatory)][string]$PrebuiltLibDir
+    [Parameter(Mandatory)][string]$PrebuiltLibDir,
+    [switch]$Runtime170104
 )
 $ErrorActionPreference = 'Stop'
 $inputs = Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..\.local\test6')
@@ -35,6 +36,7 @@ $build = @{
     ImageTrial = $true
     MenuFaceTrial = $true
     LiveWalkTrial = $true
+    Runtime170104 = $Runtime170104
     ImageRoot = Join-Path $inputs.ProviderPath 'nanosvg'
     CompressionRoot = $inputs.ProviderPath
     PrebuiltLibDir = $PrebuiltLibDir

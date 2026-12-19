@@ -150,6 +150,9 @@ namespace {
 #ifdef STARTUP_UNIVERSAL
         if (REL::Module::get().version() == SKSE::RUNTIME_SSE_1_5_97) file = folder / L"fonts-se1597-v1.bin";
 #endif
+#ifdef STARTUP_RUNTIME_170104
+        if (REL::Module::get().version() == SKSE::RUNTIME_SSE_1_7_104) file = folder / L"fonts-170104-v1.bin";
+#endif
         if (std::filesystem::exists(file)) plain(file, false);
         return file;
     }
@@ -604,6 +607,22 @@ namespace {
         std::array<Byte, 7> boundsBytes;
     };
 
+#ifdef STARTUP_RUNTIME_170104
+    constexpr FontLayout kSteam104{
+        {88270, 0xe29810, 3180, 0x232f29d6cd541573ull},
+        {88271, 0xe2a480, 45,   0x36fb06370b348b93ull},
+        {88846, 0xe1b3a0, 4069, 0x4dd7f0e80f9689d9ull},
+        {85164, 0xd77e70, 199,  0x12cce373c61b32ddull},
+        {87619, 0xe0b610, 279,  0xf7194911d0abd5c4ull},
+        {88175, 0xe26770, 96,   0x7ceb6dbeba570173ull},
+        {85198, 0xd798a0, 66,   0x32217aa9874c5bf0ull},
+        {85202, 0xd79cc0, 113,  0x19601bb4fe2669e1ull},
+        {85166, 0xd77f50, 83,   0xf122db7b8c783870ull},
+        {88275, 0xe2b240, 128,  0xda83781311d48fa9ull},
+        0xe0b722, 0xe1bd5f, 0xe1bda1, {0x0f, 0x11, 0x45, 0xaf, 0xff, 0x50, 0x28}
+    };
+#endif
+
     constexpr FontLayout kAe1170{
         {88270, 0x1102360, 3180, 0x0de39f5ce9129e9cull},
         {88271, 0x1102fd0, 45,   0x36fb06370b348b93ull},
@@ -637,6 +656,9 @@ namespace {
         const auto version = module.version();
         const FontLayout* layout = nullptr;
         if (version == kRuntime) layout = &kAe1170;
+#ifdef STARTUP_RUNTIME_170104
+        if (version == SKSE::RUNTIME_SSE_1_7_104) layout = &kSteam104;
+#endif
 #ifdef STARTUP_UNIVERSAL
         if (version == SKSE::RUNTIME_SSE_1_5_97) layout = &kSe1597;
 #endif

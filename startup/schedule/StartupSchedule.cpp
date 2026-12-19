@@ -199,6 +199,18 @@ bool install(){
            block(routine+112,116)!=0x654628e0839bd7e8ull)return false;
     }else
 #endif
+#ifdef STARTUP_RUNTIME_170104
+    if(module.version()==SKSE::RUNTIME_SSE_1_7_104){
+        const auto init=REL::ID(36548).address();
+        routine=REL::ID(68261).address();
+        if(init!=base+0x653b40 || routine!=base+0xce40a0)return false;
+        call=init+1025;
+        label=base+0x19145e8;
+        if(block(call-24,32)!=0xf0e07ed80c48e834ull ||
+           block(routine,112)!=0xad9569b44677869dull ||
+           block(routine+112,120)!=0xae8dd58bedc92a3bull)return false;
+    }else
+#endif
     {
         if(module.version()!=runtime)return false;
         const auto init=REL::ID(36548).address();

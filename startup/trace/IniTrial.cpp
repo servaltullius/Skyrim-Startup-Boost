@@ -85,6 +85,14 @@ namespace {
     bool matchesSEIniTable(std::uintptr_t table)
     {
         const auto& module = REL::Module::get();
+#ifdef STARTUP_RUNTIME_170104
+        if (module.version() == SKSE::RUNTIME_SSE_1_7_104) {
+            const auto image = module.base();
+            if (table != image + 0x17EE3A0) return false;
+            const auto* slots = reinterpret_cast<const std::uintptr_t*>(table);
+            return slots[readOneSlot] == image + 0xFD0E10 && slots[readAllSlot] == image + 0x1924C0;
+        }
+#endif
         if (module.version() != SKSE::RUNTIME_SSE_1_5_97) return true;
 
         // The SE INISettingCollection vtable (ID 230108) has these native
@@ -331,7 +339,7 @@ namespace {
             REL::Relocation<std::uintptr_t> table{Ini::VTABLE[0]};
 #ifdef STARTUP_UNIVERSAL
             if (!matchesSEIniTable(table.address())) {
-                SKSE::log::warn("IniCache idle: unexpected 1.5.97 setting collection vtable or read function");
+                SKSE::log::warn("IniCache idle: unexpected setting collection vtable or read function");
                 return;
             }
 #endif

@@ -184,6 +184,15 @@ namespace {
                 block(call-10,32)==0x006eaeed444737f1ull;
         } else
 #endif
+#ifdef STARTUP_RUNTIME_170104
+        if (module.version()==SKSE::RUNTIME_SSE_1_7_104) {
+            fn=REL::ID(11749).address();
+            call=REL::ID(11596).address()+1339;
+            compatible=fn==image+0x165940 && call==image+0x15db8b &&
+                block(fn,400)==0x10f7f8add6bb5a3bull &&
+                block(call-10,32)==0xf7f9764a965b89b8ull;
+        } else
+#endif
         if (module.version()==runtime) {
             fn=REL::ID(11749).address();
             call=REL::ID(11596).address()+1339;

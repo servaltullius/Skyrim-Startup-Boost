@@ -1,12 +1,16 @@
 # Skyrim Startup Boost – SKSE
 
-**1.2.3.1 Test 6 · Steam 1.6.1170 / SKSE64 2.2.8 / MO2**
+**[1.2.3.2 Test 7 시험판 다운로드](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.2-test.7)** · Steam 1.5.97 / 1.6.1170 / 1.7.104 · SKSE64 2.0.20 / 2.2.8 / 2.3.1
 
-[Releases](https://github.com/servaltullius/Skyrim-Startup-Boost/releases) · [설치와 복구 / Installation](startup/suite/docs/Test6.md) · [빌드 / Build](BUILD-BOOST.md) · [이전 Test 5](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.1.14-test.5)
+- **전체 구성**은 **Boost-Full-Test7.zip** 하나입니다. 게임과 MO2 밖에 풀고 안의 **-MO2.zip**만 MO2에 설치하세요. 동봉된 BoostManager.exe(TEST 05)로 MO2 Refresh와 USVFS 2P.1을 적용합니다. 기존 옵션이 5/5면 본체만 교체하세요.
+- **본체만** 쓰려면 **Skyrim-Startup-Boost-SKSE-1.2.3.2-test.7-MO2.zip**을 설치하세요. 한 가지 옵션만 필요하면 MO2 또는 USVFS 단독 관리자를 별도로 받으세요. 옵션은 검증된 MO2 2.5.2 환경에서만 사용하며 같은 MO2의 모든 프로필에 영향을 줍니다.
+- 프로필과 ESS·SKSE 저장 쌍을 백업하고 복제 프로필에서 이전 본체를 끈 뒤 새 모드로 설치하세요. 1.7.104에서 Modex를 쓴다면 [ModexCells]의 Enabled를 0으로 두는 것을 권합니다.
 
-Test 6의 설치 파일은 **Skyrim-Startup-Boost-SKSE-1.2.3.1-test.6-MO2.zip**입니다. 기존 본체를 끄고 복제 프로필에 새 모드로 설치하세요. 기존 설정과 병합하지 마세요. 별도 MO2·USVFS 교체가 필요 없습니다. 이전 Full 옵션은 공유하는 모든 프로필에 영향을 주며 해당 관리자에서 복구합니다.
+[설치와 제한 사항 / Core](startup/suite/docs/Test7.md) · [옵션 설치와 복구 / Options](startup/suite/options/Options7.md) · [빌드 / Build](BUILD-BOOST.md) · [실측 / Results](verification/suitePhase3/RESULTS.md#1232-test-7-격리-검증)
 
-Use the matching Address Library, VC++ x64 14.50+ and paired save backups. The internal name is ActiveStartupSuite. Install the SKSE ZIP as a new MO2 mod. Source and dependency archives are for developers. Test 6 targets Steam 1.6.1170. It is unverified in-game on 1.5.97 and will not load on 1.7.104, GOG or VR.
+Use a matching Address Library, SKSE with scripts and VC++ x64 14.50+. Full includes both optional MO2 components and the same standalone SKSE ZIP. Extract Full outside the game and MO2, then install only the inner -MO2.zip via MO2. Restore the optional components before updating MO2. The 11 isolated save/reload and exit tests used stock MO2. Large-load-order performance and long-term stability may vary.
+
+### 이전 Test 6 실측
 
 공식 MO2 2.5.2 및 USVFS를 사용한 한 PC의 [실측](verification/suitePhase3/test6.json)에서 미사용 272.288초, 본체 단독 97.274초였습니다. 각 1회 결과이며 첫 세이브 로드는 19.590초에서 20.666초로 늘었습니다.
 

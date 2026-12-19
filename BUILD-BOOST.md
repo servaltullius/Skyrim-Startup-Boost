@@ -1,6 +1,14 @@
-# Skyrim Startup Boost – SKSE | Test 6 and previous test releases
+# Skyrim Startup Boost – SKSE | Test 7 and previous test releases
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
+
+## Test 7 · 1.2.3.2
+
+Use the current source and Test 6 dependency archive. Start with a fresh source directory, a fresh extraction of the dependencies there and a new build directory. Repeat this after any interrupted build. An existing `.local/test6/cmake-out` directory stops the wrapper even if the build output path is new. Follow the Test 6 steps below. Add `-Runtime170104` to the `build-test6.ps1` invocation. This selects the three Steam runtimes, the SE Compass exit guard and the Test 7 INI header. Omitting the switch selects the two-runtime build. The pinned CommonLib source implements Address Library V5.
+
+Run `python -B tests/check_universal_exports.py --runtime7 <Test7-DLL> <Test6-DLL>`. Use `python -B -m startup.suite.package_nexus <Test7-DLL-directory> --test7` to package the verified pair. See [installation and limitations](startup/suite/docs/Test7.md).
+
+For the full set, download Boost-Full-Test5.zip, Boost-USVFS-Test5.zip and Boost-MO2-Test5.zip from [Test 5](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.1.14-test.5) into one directory. Run `python -B -m startup.suite.options.package_test7 <Test7-DLL-directory> <Test5-downloads> <output-directory>`. This verifies the pinned pair and all three published archives. Full embeds the identical SKSE ZIP and retains the TEST 05 manager with its original sources, licenses and pins. The single-option archives omit the SKSE ZIP. Rerun after an interrupted write. If a different archive already exists, select a fresh output directory. The two option source archives and the Test 6 dependency ZIP are unchanged and included as separate Test 7 release assets. See [options and restore](startup/suite/options/Options7.md).
 
 ## Test 6 · 1.2.3.1
 

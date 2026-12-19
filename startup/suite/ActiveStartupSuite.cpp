@@ -27,13 +27,24 @@ namespace startup::suite {
     namespace {
         constexpr char name[] = "ActiveStartupSuite";
         constexpr auto runtime = SKSE::RUNTIME_SSE_1_6_1170;
+#ifdef STARTUP_RUNTIME_170104
+        constexpr auto steam104 = SKSE::RUNTIME_SSE_1_7_104;
+        static_assert(SKSE::PluginVersionData{}.versionIndependenceEx &
+                      SKSE::PluginVersionData::kVersionIndependentEx_AddressLibraryV5);
+#endif
         constexpr bool supports(REL::Version candidate) {
+#ifdef STARTUP_RUNTIME_170104
+            if (candidate == steam104) return true;
+#endif
 #ifdef STARTUP_UNIVERSAL
             if (candidate == SKSE::RUNTIME_SSE_1_5_97) return true;
 #endif
             return candidate == runtime;
         }
-#ifdef STARTUP_LIVE_WALK
+#ifdef STARTUP_RUNTIME_170104
+        constexpr REL::Version version{1, 2, 3, 2};
+        static_assert(moduleCount == 27);
+#elif defined(STARTUP_LIVE_WALK)
         constexpr REL::Version version{1, 2, 3, 1};
         static_assert(moduleCount == 27);
 #elif defined(STARTUP_MENU_FACES)
@@ -456,6 +467,16 @@ namespace startup::suite {
                 return true;
             }
             SKSE::Init(skse, {.logName = name, .trampoline = true, .trampolineSize = 512});
+#ifdef STARTUP_RUNTIME_170104
+            if (skse->RuntimeVersion() == steam104) {
+                // The RaceSwapper probe needs a verified game resource resolver ABI.
+                constexpr auto i = static_cast<std::size_t>(Module::RaceModelProbe);
+                if (config.modules[i].enabled)
+                    SKSE::log::info("SUITE_MODULE1 module={} native=runtime_170104", moduleNames[i]);
+                config.modules[i].enabled = false;
+                SKSE::log::info("SUITE_RUNTIME version=1.7.104 address_library=5");
+            }
+#endif
             const auto capacity = SKSE::GetTrampoline().capacity();
             if (capacity < 256) {
                 for (auto id : {Module::FontCache, Module::VMSync, Module::Placement, Module::InitWait, Module::ChildWalk})
@@ -506,7 +527,9 @@ SKSE_PLUGIN_VERSION = [] {
     SKSE::PluginVersionData v{};
     v.PluginName(startup::suite::name);
     v.PluginVersion(startup::suite::version);
-#ifdef STARTUP_UNIVERSAL
+#ifdef STARTUP_RUNTIME_170104
+    v.CompatibleVersions({SKSE::RUNTIME_SSE_1_5_97, startup::suite::runtime, startup::suite::steam104});
+#elif defined(STARTUP_UNIVERSAL)
     v.CompatibleVersions({SKSE::RUNTIME_SSE_1_5_97, startup::suite::runtime});
 #else
     v.CompatibleVersions({startup::suite::runtime});

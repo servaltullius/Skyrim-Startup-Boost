@@ -115,6 +115,20 @@ namespace {
         std::array<Byte, 15> syncBytes;
     };
 
+#ifdef STARTUP_RUNTIME_170104
+    constexpr VmLayout kSteam104{
+        {14654, 0x1e6640}, {13763, 0x1c1050}, {13760, 0x1c0c70}, {104183, 0x1489930},
+        {187916, 0x17fa298}, {14696, 0x1e7780}, {14711, 0x1e80c0}, {14708, 0x1e7ce0},
+        {195890, 0x1860910}, {24968, 0x3ce450}, {24971, 0x3ce9d0},
+        {359275, 0x2078f28}, {400269, 0x219ded8},
+        0x1e6808, 0x1c1336, 0x1c0ee1, 0x1e674d,
+        {0xff, 0x90, 0x88, 0x00, 0x00, 0x00, 0xe9, 0x8b},
+        {0xe8, 0xf5, 0x85, 0x2c, 0x01, 0x48, 0x8b, 0xcb},
+        {0xe8, 0x6a, 0x01, 0x00, 0x00, 0x84, 0xc0, 0x75},
+        {0x80, 0x3d, 0xd4, 0x27, 0xe9, 0x01, 0x00, 0x0f, 0x84, 0xb9, 0x00, 0x00, 0x00, 0x48, 0x8b}
+    };
+#endif
+
     constexpr VmLayout kAe1170{
         {14654, 0x1e0f80}, {13763, 0x1bbaa0}, {13760, 0x1bb6c0}, {104183, 0x141d920},
         {187916, 0x1780e18}, {14696, 0x1e20c0}, {14711, 0x1e2a00}, {14708, 0x1e2620},
@@ -145,6 +159,9 @@ namespace {
 
     const VmLayout* layout(REL::Version version) noexcept {
         if (version == kRuntime) return &kAe1170;
+#ifdef STARTUP_RUNTIME_170104
+        if (version == SKSE::RUNTIME_SSE_1_7_104) return &kSteam104;
+#endif
 #ifdef STARTUP_UNIVERSAL
         if (version == SKSE::RUNTIME_SSE_1_5_97) return &kSe1597;
 #endif

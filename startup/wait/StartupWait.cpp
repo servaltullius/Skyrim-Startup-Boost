@@ -88,6 +88,17 @@ namespace {
             sleepSlot=image+0x1509500;
         } else
 #endif
+#ifdef STARTUP_RUNTIME_170104
+        if (module.version()==SKSE::RUNTIME_SSE_1_7_104) {
+            const auto init=REL::ID(36548).address();
+            if (init!=image+0x653b40) return false;
+            call=init+1044;
+            if (block(call)!=0xdebf601e3e7888adull ||
+                block(init+1103)!=0xf18bcecb039a5691ull ||
+                block(init+1163)!=0x83ca2cc2f73fd8fcull) return false;
+            sleepSlot=image+0x17c8448;
+        } else
+#endif
         {
             if (module.version()!=runtime) return false;
             const auto init=REL::ID(36548).address();
