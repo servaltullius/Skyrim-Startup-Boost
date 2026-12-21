@@ -9,6 +9,7 @@ using System.Threading;
 public sealed class SetupPlan {
     public readonly string Exe,Ini,Profile;
     public readonly CoreInstall Core;
+    public readonly RunResults Report=new RunResults();
     public readonly int Mo,Us;
     public readonly string CoreError,OptionError,Busy,Stamp,Details,Log;
     public readonly bool UndoOptions;
@@ -96,7 +97,7 @@ public sealed class SetupPlan {
             var path=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
                         @"My Games\Skyrim Special Edition\SKSE\ActiveStartupSuite.log");
             bool warning;
-            Log=InspectLog(path,Core.InstalledAt,note,out warning,Core.Runtime);
+            Log=ReadLaunch(path,Core.InstalledAt,note,out warning,Core.Runtime,Report);
             LogWarning=warning;
         }
         Details=note.ToString();
@@ -113,12 +114,22 @@ public sealed class SetupPlan {
         }
     }
     static string InspectLog(string path,DateTime since,StringBuilder note,out bool warning,string runtime=null) {
+        return ReadLaunch(path,since,note,out warning,runtime,new RunResults());
+    }
+    public static string ReadLaunch(string path,DateTime since,StringBuilder note,out bool warning,string runtime,RunResults report) {
         warning=false;
+        report.Reset();
         var pending=T("확인 전 · SKSE로 메뉴까지 실행한 뒤 다시 확인하세요.","Pending · launch SKSE to the menu, then refresh.");
         try {
             if(!File.Exists(path) || File.GetLastWriteTimeUtc(path)<since)return pending;
             var stamp=File.GetLastWriteTime(path).ToString("MM-dd HH:mm")+" · ";
             var data=ReadReport(path);
+            // Disabled launches write this single line before SKSE creates its banner or PID.
+            if(data.Trim()=="SUITE_INIT1 disabled=1"){
+                warning=true;
+                return stamp+T("공용 로그에서 본체 꺼짐 · 실행 프로필과 INI를 확인하세요.",
+                    "Core disabled in the shared log. Check profile and INI.");
+            }
             int start=data.LastIndexOf("ActiveStartupSuite v",StringComparison.Ordinal);
             // The installer and core are pinned together. Never report a
             // previous release as a successful launch of the installed pair.
@@ -126,50 +137,22 @@ public sealed class SetupPlan {
             string versions=runtime==null?"(?:1-2-3-[45]|"+build+")":build;
             if(start<0 || !Regex.IsMatch(data.Substring(start),"^ActiveStartupSuite v"+versions+@"(\s|$)"))return pending;
             var last=data.Substring(start);
+            var game=Regex.Match(last,@"\bSUITE_RUNTIME version=([0-9.]+)\b");
+            if(runtime!=null && game.Success && game.Groups[1].Value!=runtime)
+                return T("다른 게임 버전의 기록 · 해당 프로필로 실행 후 다시 확인하세요.",
+                    "Different game version. Launch the selected profile and refresh.");
             var init=Regex.Match(last,@"SUITE_INIT1 disabled=(\d+) pid=(\d+)\b");
             if(!init.Success)return pending;
             if(init.Groups[1].Value!="0"){warning=true;return stamp+T("실행 설정에서 본체가 꺼져 있습니다.","Disabled at runtime.");}
             bool menu=Regex.IsMatch(last.Substring(init.Index),@"SUITE_MENU1 pid="+init.Groups[2].Value+@"\b");
             note.AppendLine().AppendLine(T("최근 실행 기록 · 프로필 공용 ","Last shared game log · ")+stamp+
                 (menu?T("메뉴 도달","Menu reached"):T("메뉴 미확인","No menu marker")));
-            int active=0,conversions=0,errors=0,missed=0;
-            var routes=new HashSet<string>();
-            bool kid=last.Contains("KID_INDEX installed=true audit=false") &&
-                Regex.IsMatch(last,@"KID_DONE .*accepted=[1-9]\d* missed=0 fallback=0 disable=0\b");
-            if(kid)note.AppendLine(T("KID    키워드 인덱스 작동 확인","KID    keyword index verified"));
-            if(Regex.IsMatch(last,@"KID_DONE .*(missed|disable)=[1-9]|callback_failed=1|\[E\]"))errors++;
-            foreach(string row in last.Split('\n')) {
-                if(!row.Contains("SUITE_COMPAT ") && !row.Contains("SUITE_TEXT "))continue;
-                var pairs=Regex.Matches(row,@"\b(feature|route|state|reason|checked|used|different|restored)=([a-zA-Z0-9_.-]+)")
-                    .Cast<Match>().GroupBy(m=>m.Groups[1].Value).ToDictionary(g=>g.Key,g=>g.Last().Groups[2].Value);
-                Func<string,string> get=k=>pairs.ContainsKey(k)?pairs[k]:"?";
-                bool text=row.Contains("SUITE_TEXT ");
-                string status=get("state"),why=get("reason");
-                bool bad=Regex.IsMatch(why,@"^(error|mismatch)$") || Regex.IsMatch(status,@"^(error|mismatch)$") ||
-                    Regex.IsMatch(get("different"),@"^[1-9]") || (text && get("restored")=="0");
-                bool used=status=="active" && get("different")=="0" && !bad && Regex.IsMatch(get("used"),@"^[1-9]") &&
-                    Regex.IsMatch(get("checked"),@"^[1-9]") && (text?get("restored")=="1":why=="applied");
-                if(bad)errors++;
-                if(!routes.Add((text?"TEXT ":"MOD ")+get("feature")))errors++;
-                if(used){if(text)conversions++;else active++;}
-                if(why=="hook")missed++;
-                var result=bad?T("오류 · 로그 보존","Error · keep logs"):used?T("가속 사용","Used"):
-                    status=="verified"?T("비교만 완료","Comparison only"):why=="missing"?T("대상 없음","Not installed"):
-                    status=="unused"?T("조건에 맞는 호출 없음","No eligible calls"):
-                    status=="unavailable"?T("연결 조건 불충족","Incompatible import"):
-                    why=="runtime"?T("이 게임 버전은 기본 처리","Original path on this game version"):
-                    why=="memory"?T("메모리 여유 부족 · 기본 처리","Insufficient memory · original path"):
-                    why=="worker"?T("작업 시작 실패 · 기본 처리","Worker failed · original path"):
-                    why=="unready"?T("준비되지 않음 · 기본 처리","Not ready · original path"):
-                    why=="hook"?T("연결 실패 · 기본 처리","Connection failed · original path"):
-                    why=="unsupported_or_unready"?T("미지원 또는 준비 안 됨 · 기본 처리","Unsupported or not ready · original path"):
-                    why=="unsupported"?T("미지원 · 기본 처리","Unsupported · original path"):
-                    status=="native"?T("기본 처리","Original path"):T("사용 미확인","Unconfirmed");
-                note.AppendLine((text?"TEXT ":"")+get("feature")+(text?"":" / "+get("route"))+"    "+result+
-                    "    "+status+(text?" · restored="+get("restored"):" · "+why)+"    used="+get("used")+" different="+get("different"));
+            // Exclude older launches and refuse a second initialization under one header.
+            if(Regex.Matches(last,@"\bSUITE_INIT1\b").Count!=1){
+                warning=true;return stamp+T("실행 기록이 겹칩니다. 게임 종료 후 다시 확인하세요.","Mixed launches. Close the game and refresh.");
             }
-            note.AppendLine(T("기록 없는 기능은 판단할 수 없습니다. TEXT는 일부 문자 변환만 표시합니다.",
-                "Unreported features are unknown. TEXT covers select conversions only."));
+            int errors=Regex.IsMatch(last,@"KID_DONE .*(missed|disable)=[1-9]|callback_failed=1|\[E\]")?1:0;
+            int suiteErrors=errors;
             // The loader has no PID. Require one start, the same date, runtime
             // and near-identical time. Never count rows from a previous session.
             var common=new HashSet<string>();
@@ -180,10 +163,15 @@ public sealed class SetupPlan {
                     var data2=ReadReport(loader);
                     var a=Regex.Match(data.Substring(0,start),@"(?m)^\[(\d\d:\d\d:\d\d\.\d{3})\][^\r\n]*\z");
                     var starts=Regex.Matches(data2,@"(?m)^\[(\d\d:\d\d:\d\d\.\d{3})\] FasterSaveAndStartupLoading [^\r\n]*?runtime (\d+\.\d+\.\d+\.\d+)(?: \(0x[0-9a-fA-F]+\))?,");
-                    if(a.Success && starts.Count==1 && (runtime==null || starts[0].Groups[2].Value==runtime+".0") &&
+                    if(a.Success && starts.Count==1 &&
                        Math.Abs((TimeSpan.Parse(a.Groups[1].Value,System.Globalization.CultureInfo.InvariantCulture)-
                            TimeSpan.Parse(starts[0].Groups[1].Value,System.Globalization.CultureInfo.InvariantCulture)).TotalSeconds)<1 &&
                        File.GetLastWriteTime(path).Date==File.GetLastWriteTime(loader).Date) {
+                        if(runtime!=null && starts[0].Groups[2].Value!=runtime+".0") {
+                            note.AppendLine(T("다른 게임 버전의 공용 로그입니다.","Shared log from a different runtime."));
+                            return T("다른 게임 버전의 기록 · 해당 프로필로 실행 후 다시 확인하세요.",
+                                "Different game version. Launch the selected profile and refresh.");
+                        }
                         note.AppendLine(T("공통 가속 · 시작 시각을 대조한 Loader 기록 ","Common acceleration · time-matched Loader log ")+starts[0].Groups[1].Value);
                         foreach(string row in data2.Substring(starts[0].Index).Split('\n')) {
                             if(Regex.IsMatch(row,@"\b(MISMATCHES|pageErrors|iatTamper) [1-9]"))errors++;
@@ -193,7 +181,7 @@ public sealed class SetupPlan {
                             bool bad=!seen.Add(id) || m.Groups[4].Value!="0" || Regex.IsMatch(row,@"(pageErrors|iatTamper) [1-9]");
                             bool used=!bad && m.Groups[2].Value=="on" && m.Groups[3].Value!="0" &&
                                 Regex.IsMatch(row,id=="PluginFileMap"?@"\breads [1-9]\d*\b":@"\bhits ~?[1-9]\d*\b");
-                            if(bad)errors++;
+                            if(bad){common.Remove(id);errors++;}
                             if(used)common.Add(id);
                             note.AppendLine(id+"    "+(bad?T("비교 오류","Error"):used?T("작동 확인","Verified"):T("미확인","Unconfirmed"))+
                                 "    checks="+m.Groups[3].Value+" different="+m.Groups[4].Value);
@@ -203,12 +191,30 @@ public sealed class SetupPlan {
             } catch(Exception){common.Clear();seen.Clear();}
             if(seen.Count<3)note.AppendLine(T("공통 가속 기록이 부족합니다. 같은 실행의 Loader 로그를 확인하세요.",
                 "Incomplete common counts. Check the Loader log from this launch."));
-            if(errors>0){warning=true;return stamp+T("오류 또는 비교 차이 · 저장을 멈추고 상세 결과를 확인하세요.","Difference or error · stop saving and check details.");}
+            bool commonError=errors>suiteErrors;
+            foreach(string row in last.Substring(init.Index).Split('\n'))
+                if(row.Contains("SUITE_COMPAT ") || row.Contains("SUITE_TEXT "))report.AddRecord(row,note);
+            report.Complete(last.Substring(init.Index),init.Groups[2].Value,note,last);
+            errors+=report.Failures;
+            note.AppendLine(T("기록 없는 기능은 판단할 수 없습니다. TEXT는 일부 문자 변환만 표시합니다.",
+                "Unreported features are unknown. TEXT covers select conversions only."));
+            report.Stamp=stamp.Substring(0,11);
+            report.Menu=menu;
+            report.Common=seen.Count==0?T("미확인","?"):seen.Count<3?
+                T(common.Count+"개 확인 · 일부 미확인",common.Count+" confirmed · incomplete"):common.Count+"/3";
+            report.Warning=errors>0;
+            if(errors>0){
+                warning=true;
+                report.WarningSource=commonError?T("공통 가속 오류","Common acceleration error"):
+                    report.Failures>0?T("모드 처리 오류","Mod processing error"):T("본체 로그 오류","Core log error");
+                note.AppendLine(report.WarningSource);
+                return stamp+T("오류 또는 비교 차이 · 저장을 멈추고 상세 결과를 확인하세요.","Difference or error · stop saving and check details.");
+            }
             if(!menu)return stamp+T("메뉴 미확인 · 게임을 종료한 뒤 다시 확인하세요.","No menu marker · refresh after exit.");
-            if(kid)active++;
-            string count=seen.Count==0?T("미확인","?"):common.Count+"/3";
+            int active=report.Active,conversions=report.Conversions,missed=report.Hooks;
+            string count=report.Common;
             return stamp+T("메뉴 도달 · 공통 "+count+" · 모드 전용 "+active+" · 문자 변환 "+conversions,
-                     "Menu · common "+count+" · mod-specific "+active+" · text "+conversions)+
+                     "Menu · common "+count+" · dedicated "+active+" · text "+conversions)+
                    (missed>0?T(" · 연결 실패 "+missed," · failed "+missed):"");
         } catch(Exception){return T("로그를 읽을 수 없습니다. 게임 종료 후 다시 확인하세요.","Log unreadable. Close the game and refresh.");}
     }

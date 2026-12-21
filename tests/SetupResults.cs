@@ -1,0 +1,124 @@
+// Compile with Framework64 csc /codepage:65001 /r:<Full setup EXE>.
+// Run beside that EXE with a new scratch directory as the only argument.
+using System;
+using System.IO;
+using System.Linq;
+using System.Text;
+using State=RunResults.State;
+
+static class SetupResultsTests {
+    static string log,summary;
+    static bool warning;
+    static int checks;
+    static void Require(bool ok,string why) {
+        checks++;
+        if(!ok)throw new Exception(why+" / "+summary);
+    }
+    static RunResults Read(string rows,bool menu=true) {
+        var report=new RunResults();
+        File.WriteAllText(log,"[10:15:01.001] [1] [I] ActiveStartupSuite v1-2-3-6\n"+
+            "SUITE_INIT1 disabled=0 pid=7401\n"+rows+"\nSUITE_MENU1 pid="+(menu?7401:5)+"\n");
+        summary=SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.6.1170",report);
+        return report;
+    }
+    static RunResults.Entry Get(this RunResults r,string name){return r.Rows.Single(row=>row.Id==name);}
+    public static void Main(string[] args){
+        if(args.Length!=1 || Directory.Exists(args[0]))throw new ArgumentException("New test directory required");
+        SetupIO.Korean=true;
+        Directory.CreateDirectory(args[0]);
+        log=Path.Combine(args[0],"ActiveStartupSuite.log");
+        const string kid="SUITE_COMPAT feature=KID route=plugin_filter state=active reason=applied checked=26 used=2058 different=0";
+        const string unused="SUITE_TEXT feature=KID state=unused checked=0 used=0 different=0 restored=1";
+        const string work="SUITE_TEXT feature=PhotoMode state=active checked=1 used=17 different=0 restored=1";
+        const string off="SUITE_COMPAT feature=PhotoMode route=wic_icons state=native reason=unsupported checked=0 used=0 different=0";
+        const string missing="SUITE_COMPAT feature=Wheeler route=svg state=native reason=missing checked=0 used=0 different=0";
+        const string none="SUITE_COMPAT feature=CRDW route=FindFirstFileA state=native reason=no_eligible_input checked=0 used=0 different=0";
+        const string compare="SUITE_COMPAT feature=MenuFonts route=swf state=verified reason=sample checked=1 used=0 different=0";
+        var r=Read(String.Join("\n",unused,work,kid,off,missing,none,compare));
+        Require(!warning && r.Menu && r.Active==1 && r.Conversions==1,"Independent counters");
+        var k=r.Get("KID");
+        Require(k.Status==State.Used && k.TextStatus==State.Idle && k.Uses==2058 && k.Guidance.Contains("정상 작동"),"Text obscures KID");
+        Require(r.Get("PhotoMode").Status==State.Off && r.Get("PhotoMode").TextStatus==State.Used &&
+                r.Get("PhotoMode").Guidance.Contains("문자 변환만"),"Text only");
+        Require(r.Get("Wheeler").Status==State.Missing && r.Get("CRDW").Status==State.Idle &&
+                r.Get("Modex").Status==State.Unknown && r.Get("MenuFonts").Status==State.Compared,"Distinct zero counts");
+        Require(r.Rows.First().Id=="PhotoMode","Exceptions first");
+        r=Read(none.Replace("native reason=no_eligible_input checked=0 used=0","active reason=unsupported_path checked=1 used=18")+"\n"+kid);
+        Require(r.Get("CRDW").Status==State.Partial && r.Active==1,"Partial processing");
+        Require(r.IssueTitle=="일부 적용 1건","Partial only, no zero counts");
+        r=Read(kid+"\n"+unused.Replace("unused","unavailable"));
+        Require(r.IssueTitle=="문자 변환 미적용 1건" && r.Get("KID").TextLabel=="미적용","Text unavailable");
+        r=Read(off+"\n"+kid.Replace("2058","bad"));
+        Require(r.IssueTitle.Contains("전용 미적용 1건") && r.IssueTitle.Contains("확인 필요 1건"),"Both issues visible");
+        r=Read(kid+"\n"+unused+"\n[E] x");
+        Require(r.Warning && r.IssueTitle.Contains("본체 로그 오류") && !r.Guidance(r.Get("KID")).Contains("정상"),"Global warning");
+        foreach(string bad in new[]{kid+"\n"+kid,kid.Replace("different=0","different=1"),kid+" checked=1",kid+"\nKID_FILTER workers=2 criteria=1 disable=1"}) {
+            r=Read(bad);
+            Require(warning && r.Get("KID").Status==State.Error && r.Active==0,"Invalid or duplicate evidence");
+        }
+        foreach(string bad in new[]{kid.Replace("checked=26","checked=0"),kid.Replace("used=2058","used=0"),kid.Replace("different=0",""),
+                                    kid.Replace("2058","2x"),kid.Replace("plugin_filter","future_filter")}) {
+            r=Read(bad);
+            Require(r.Get("KID").Status==State.Incomplete && r.Active==0,"Missing or inconsistent evidence");
+        }
+        r=Read(kid+"\n"+unused.Replace("restored=1","restored=0"));
+        Require(warning && r.Get("KID").TextStatus==State.Error && r.Get("KID").Failed,"Text cleanup failed");
+        const string start="KID_INDEX installed=true audit=false\n";
+        const string done="KID_DONE items=1042 candidates=968 total=2084 accepted=968 missed=0 fallback=0 disable=0";
+        r=Read(start+done);
+        Require(r.Get("KID").Uses==968 && r.Active==1,"Legacy index");
+        Require(r.Diagnostics().Contains("키워드 인덱스  ·  968회"),"Diagnostic index count");
+        r=Read(start.Replace("false","true")+done);
+        Require(r.Get("KID").Status==State.Compared && r.Active==0,"Legacy audit");
+        r=Read(start+done.Replace("fallback=0","fallback=1"));
+        Require(r.Get("KID").Status==State.Off && r.Active==0,"Legacy fallback");
+        Require(Read(start+done.Replace("missed=0","missed=1")).Get("KID").Failed && warning,"Legacy missed");
+        r=Read(start+"FCL_COMPLETION installed=1 audit=0\nCNO_WAIT installed=true\nRDF_PROBE skipped=absent");
+        Require(r.Get("KID").Status==State.Incomplete && r.Get("CNO").Status==State.Incomplete &&
+            r.Get("FCL").Status==State.Incomplete && r.Get("RDF").Status==State.Missing,"Registered without work");
+        r=Read("KID_INDEX skipped=absent_or_unsupported\nOAR_BATCH_START installed=1 audit=0\n"+
+            "OAR_BATCH projects=1 bypassed=7 different=0\nOAR_BATCH projects=2 bypassed=12 different=0\n"+
+            "OAR_DONE disable=0\nCNO_WAIT installed=true\nCNO_DONE skipped_waits=0 disable=0");
+        Require(r.Get("KID").Status==State.Unknown && r.Get("CNO").Status==State.Idle && r.Get("OARBatch").Uses==12,"Cumulative counters");
+        Require(r.Diagnostics().Contains("OAR · 일괄 처리") && r.Diagnostics().Contains("12회"),"Diagnostic auxiliary count");
+        r=Read("FORM1 7401 false 26\nFORMEND1 42 20 22 2 20 0 0 0 0 0 false 21 150\nRDF_PROBE installed=1 audit=false\n"+
+            "RDF_RESULT calls=18 hits=10 released=10 different=0 invalid=0\nFCL_COMPLETION installed=1 audit=0\nFCL_DONE skipped=1 disable=0");
+        Require(r.Get("SkyPatcher").Uses==20 && r.Get("RDF").Uses==10 && r.Get("FCL").Uses==1,"Auxiliary evidence");
+        Require(!Read(kid,false).Menu && summary.Contains("메뉴 미확인"),"Menu PID");
+        Require(!Read(kid+"\nSUITE_INIT1 disabled=0 pid=7402").Menu && warning,"Mixed runs");
+        Require(Read(kid+"\nActiveStartupSuite v1-2-3-6\nSUITE_INIT1 disabled=0 pid=7401\n"+none).Active==0,"Earlier launch leaked");
+        r=Read(kid+"\nSUITE_MODULE1 module=KidIndex callback_failed=1");
+        Require(warning && r.Get("KID").Failed && r.Active==0,"Failed callback overrides activity");
+        r=Read("SUITE_MODULE1 module=WheelerPixels skipped_legacy=1");
+        Require(r.Get("Wheeler").Status==State.Off && r.Get("Wheeler").Cause=="legacy","Existing plugin");
+        File.WriteAllText(log,"ActiveStartupSuite v1-2-3-6\nSUITE_MODULE1 module=RaceModelProbe native=runtime_170104\n"+
+            "SUITE_RUNTIME version=1.7.104 address_library=5\nSUITE_INIT1 disabled=0 pid=7401\nSUITE_MENU1 pid=7401\n");
+        r=new RunResults();
+        summary=SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.7.104",r);
+        Require(r.Menu && !warning && r.Get("RDF").Status==State.Off && r.Get("RDF").Cause=="runtime","Exclusion before initialization");
+        r=new RunResults();
+        summary=SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.6.1170",r);
+        Require(!r.Menu && summary.Contains("다른 게임 버전"),"Wrong game without loader");
+        File.WriteAllText(log,"SUITE_INIT1 disabled=1\r\n");
+        r=new RunResults();
+        summary=SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.6.1170",r);
+        Require(!r.Menu && warning && summary.Contains("본체 꺼짐"),"Disabled without banner");
+        r=Read(kid);
+        summary=SetupPlan.ReadLaunch(log,DateTime.MaxValue,new StringBuilder(),out warning,"1.6.1170",r);
+        Require(r.Active==0 && r.Diagnostics()=="" && !r.Menu,"Reused report, stale log");
+        SetupIO.Korean=false;
+        Require(Read(unused+"\n"+kid).Get("KID").TextLabel=="No work","English text");
+        SetupIO.Korean=true;
+        File.WriteAllText(Path.Combine(args[0],"ActiveStartupSuite.Loader.log"),
+            "[10:15:01.000] FasterSaveAndStartupLoading v1 runtime 1.5.97.0, start\n");
+        r=Read(kid);
+        Require(!r.Menu && r.Active==0 && summary.Contains("다른 게임 버전"),"Wrong runtime");
+        File.WriteAllText(Path.Combine(args[0],"ActiveStartupSuite.Loader.log"),
+            "[10:15:01.000] FasterSaveAndStartupLoading v1 runtime 1.6.1170.0, start\n"+
+            "[PluginFileMap] SUMMARY at kDataLoaded: on, reads 3, checks 1, MISMATCHES 1\n");
+        r=Read(kid+"\n"+unused);
+        Require(warning && r.Active==1 && r.WarningSource=="공통 가속 오류" &&
+            r.Guidance(r.Get("KID")).Contains("저장") && !r.Guidance(r.Get("KID")).Contains("정상"),"Common warning");
+        Console.WriteLine("PASS {0} result checks",checks);
+    }
+}

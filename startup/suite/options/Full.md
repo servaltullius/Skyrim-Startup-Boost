@@ -1,4 +1,6 @@
-# Skyrim Startup Boost · Full 1.2.3.6 RC 4
+# Skyrim Startup Boost · Full 1.2.3.6 RC 5 · 도우미 2
+
+**RC 4를 이미 설치했다면** RC 5를 새 폴더에 풀고 도우미만 실행하세요. 기존 모드 폴더와 백업은 유지하세요. 본체가 같아서 MO2의 모드 이름과 본체 표시에 RC 4가 남는 것이 정상입니다. 기존 프로필에서 설치나 복구를 다시 누를 필요가 없습니다.
 
 **처음이라면 Full ZIP을 게임과 MO2 밖에 풀고 `설치 시작 - Start Setup.exe`를 실행하세요.** 이전 BoostManager와 Manual 폴더는 열 필요가 없습니다. 실행 파일은 서명되지 않았습니다. Windows에서 경고가 뜨면 배포처와 ZIP의 SHA-256을 먼저 대조하세요. 확인이 어렵다면 실행하지 마세요. 전체 압축을 MO2에 넣으면 설치되지 않습니다.
 
@@ -18,21 +20,39 @@
 
 모드 업데이트 후에는 상세 결과에서 Modex / cell_stream, KID / plugin_filter 또는 KID 키워드 인덱스, PhotoMode / wic 또는 wic_icons를 확인하세요. TEXT는 문자 변환만 따로 집계합니다.
 
+## 모드별 가속 결과 읽기
+
+RC 4 본체와 공용 파일은 그대로입니다. 이미 설치한 경우 새 도우미만 열어 같은 MO2와 프로필을 확인하세요. 재설치할 필요가 없습니다. 결과 화면은 **모든 프로필이 공유하는 최근 실행**을 보여 줍니다. 메인 메뉴에 도달한 시각과 대상이 맞는지 확인하세요. 프로필을 바꾼 경우 **모드별 가속 보기**로 열 수 있습니다. **설치 상태 및 복구**로 돌아가면 대상과 기존 설정을 확인할 수 있습니다.
+
+| 전용 가속 | 해석 |
+|---|---|
+| 가속 사용 | 표시한 작업을 실제로 처리했습니다. 횟수는 단축 시간이 아닙니다. |
+| 대상 없음 | 이번 실행에 해당 작업이 없었습니다. 설정을 바꿀 필요가 없습니다. |
+| 미적용 | 모드의 원래 처리를 사용했습니다. 행을 선택해 사유와 조치를 확인하세요. |
+| 일부 적용 | 지원하는 작업만 가속했습니다. 나머지는 모드의 원래 처리를 사용했습니다. |
+| 비교만 | 결과만 대조했습니다. 가속 사용 횟수에서 제외합니다. |
+| 모드 미감지 / 확인 불가 | 미감지는 실행 중 해당 모드를 찾지 못한 경우입니다. 기록이 없거나 부재와 미지원을 구별할 수 없으면 확인 불가입니다. 체크박스를 켜면 이 항목도 보입니다. |
+| 확인 필요 / 오류 | 불완전한 기록은 시각과 로그를 다시 확인하세요. 오류 또는 비교 차이가 있으면 저장을 멈추고 기록을 보관하세요. |
+
+**문자 변환은 별도 기능입니다.** 예를 들어 KID의 전용 가속이 ‘가속 사용’이고 문자 변환이 ‘대상 없음’이면 필터는 작동했으며 변환 대상이 없었다는 뜻입니다. ‘—’는 별도 문자 변환 기록이 없다는 뜻입니다. 수치는 기능별로 집계하므로 OAR의 이름 검색과 정렬은 각각 표시합니다. 추가 연동은 기존 모드 전용 횟수와 구분합니다. 상세 기록에서 실제 사용·비교 횟수와 원래 사유를 볼 수 있습니다.
+
 ## 지원과 복구
 
 Windows x64, .NET Framework 4.8, VC++ x64 14.50 이상이 필요합니다. Steam 1.5.97 / 1.6.1170 / 1.7.104 각각에 SKSE64 2.0.20 / 2.2.8 / 2.3.1과 스크립트, 해당 Address Library(1.7.104는 V5)를 준비하세요. 검증한 파일만 지원하며 1.6.640·GOG·VR은 제외합니다. 로컬 고정 디스크에서 일반 폴더를 사용하세요. 연결 경로·일부 긴 경로·특수 배포 구성은 자동 설치가 제한됩니다. 공용 옵션은 MO2 2.5.2 공식판과 번들 USVFS 또는 0.5.7.2-pr99-alpha.9, VC++ x86 14.44 이상이 대상입니다.
 
 게임과 도구를 닫고 같은 EXE를 다시 실행합니다. 마지막으로 작업에 성공한 대상은 %LOCALAPPDATA%\SkyrimStartup\Setup-RC2.txt에 기록됩니다. **본체 되돌리기**는 선택한 프로필의 SkyrimStartupBoost-1236.restore 기록으로 Boost 체크 상태를 복원합니다. 다른 프로필도 쓰거나 원래 존재한 폴더, 외부로 지정한 모드 폴더는 보존할 수 있습니다. 복사·이동한 프로필은 복구 기록을 확인하고 그 프로필만 되돌립니다. 수정한 설치 폴더는 보존합니다. 이전판이 사라지거나 달라지면 다시 켜지 않고 결과를 알립니다. 이전판으로 돌아갈 계획이면 이전 모드와 백업을 보관하세요. **공용 파일 복구**는 MO2 옆 SkyrimStartupBoost.backup-v1의 원본을 사용합니다. 둘 다 설치했다면 두 복구를 각각 실행하고 결과를 확인하세요. 도우미는 세이브와 캐시를 다루지 않습니다. 필요하면 직접 보관한 사본으로 복원하세요.
 
-RC 2 또는 RC 3 도우미가 설치한 본체는 이전 모드 폴더와 복구 기록을 보관하세요. RC 4에서 본체를 되돌리면 변경되지 않은 이전판을 다시 켭니다. 공용 파일은 별도 복구 대상입니다.
+RC 2 또는 RC 3 도우미가 설치한 본체는 이전 모드 폴더와 복구 기록을 보관하세요. RC 5 도우미로 본체를 되돌리면 변경되지 않은 이전판을 다시 켭니다. 공용 파일은 별도 복구 대상입니다.
 
 직접 설치할 경우에만 Manual 아래의 -MO2.zip 하나를 사용하세요. [Core guide](Docs/RC4.md) · 공용 파일 라이선스는 Docs/NOTICE.md, 도우미 코드는 Docs/Manager에 있습니다.
 
 ## English
 
+Full RC 5 includes Setup 2 and the unchanged RC 4 core. The RC 4 name in MO2 is intentional. Keep your existing mod folder and restore records. Open the updated helper on the same profile without reinstalling. Check the timestamp of the shared log. The result view separates dedicated work from optional text conversion. **Active** means a recorded use, **No work** means no eligible input, and **Not applied** means original processing. **Partial** means only some work was accelerated. A comparison alone does not count as use. Show absent and unknown entries to distinguish missing modules from insufficient evidence. Select a row for guidance. **Setup and recovery** returns to the original controls.
+
 Extract Full outside MO2 and Skyrim. Back up the profile, matching .ess and .skse files and shared FontCache / D3DCache. Clone the profile with local saves. Close MO2, the game and other tools. Run **설치 시작 - Start Setup.exe**, choose English if needed, drag in ModOrganizer.exe, select the instance and profile and review the changes. **Install all** with Refresh enabled activates the core in this profile and changes MO2 and USVFS for **all instances, games, profiles and external tools** using that installation. Uncheck the shared option for core only. Do not install the outer ZIP into MO2 or install Manual a second time.
 
-The installer is unsigned. Verify the source and ZIP checksum before use. The core-only guide refers to manual installation. On 1.7.104 the recommended option installs the core and USVFS while keeping stock MO2. Enabling Refresh can delay menu opening. To switch from a previous full install, keep the core enabled, restore shared files, then select just USVFS and apply shared options. This affects all instances using the same MO2. The log separates common, mod-specific and text acceleration. Preserve original mods and backups. If backups are damaged or missing, ask your pack maintainer for matching originals before launching.
+The installer is unsigned. Verify the source and ZIP checksum before use. The core-only guide refers to manual installation. On 1.7.104 the recommended option installs the core and USVFS while keeping stock MO2. Enabling Refresh can delay menu opening. To switch from a previous full install, keep the core enabled, restore shared files, then select just USVFS and apply shared options. This affects all instances using the same MO2. The log separates common, dedicated and text acceleration. Preserve original mods and backups. If backups are damaged or missing, ask your pack maintainer for matching originals before launching.
 
 Requires Windows x64, .NET Framework 4.8, VC++ x64 14.50+, Steam 1.5.97 / 1.6.1170 / 1.7.104 with SKSE 2.0.20 / 2.2.8 / 2.3.1 respectively, matching scripts and Address Library (V5 for 1.7.104). Shared options require verified MO2 2.5.2, bundled USVFS or 0.5.7.2-pr99-alpha.9 and VC++ x86 14.44+. Do not downgrade. Unrecognized inputs, links or conflicting providers may prevent setup.
 

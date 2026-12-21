@@ -21,6 +21,15 @@ class FullSetupTests(unittest.TestCase):
         for part in ("본체 되돌리기", "공용 파일 복구", "Shared", "Manual"):
             self.assertIn(part, guide)
 
+    def test_helper_only_update(self):
+        self.assertEqual(full.FULL, "Boost-Full-1.2.3.6-rc.5.zip")
+        self.assertEqual(full.CORE, "Skyrim-Startup-Boost-SKSE-1.2.3.6-rc.4-MO2.zip")
+        self.assertTrue({"RunResults.cs", "SetupResultsUI.cs"} <= set(full.CS))
+        core = (full.SOURCE / "Setup.cs").read_text(encoding="utf8")
+        for marker in ("SKSE 1.2.3.6 RC 4", "SkyrimStartupBoost-1236.restore", "SSB-RC4-1"):
+            self.assertIn(marker, core)
+        self.assertIn("Full 1.2.3.6 RC 5", (full.SOURCE / "Full.md").read_text(encoding="utf8"))
+
     def test_core_substitution_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / full.CORE

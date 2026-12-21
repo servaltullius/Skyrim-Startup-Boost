@@ -1,0 +1,362 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+
+// A result is evidence from one launch, never an inference from an installed DLL.
+// Keep the text converter separate even when the dedicated route did not run.
+public sealed class RunResults {
+    public enum State { Error, Off, Partial, Incomplete, Used, Idle, Compared, Unknown, Missing }
+    public sealed class Entry {
+        public readonly string Id,Name;
+        public string Task;
+        public State Status=State.Unknown;
+        public State? TextStatus;
+        public string Reason,TextReason,Cause;
+        public long Uses,Checks,TextUses;
+        public bool Reported;
+        public readonly bool Extra;
+        public Entry(string id,string name,string task,bool extra=false) {
+            Id=id;Name=name;Task=task;Extra=extra;
+            Reason=T("전용 처리 기록 없음","No dedicated record");
+        }
+        public bool Important {get{return Status!=State.Missing && Status!=State.Unknown ||
+            TextStatus.HasValue && TextStatus!=State.Idle;}}
+        public bool Failed {get{return Status==State.Error || TextStatus==State.Error;}}
+        public string Evidence {
+            get {
+                if(Status==State.Used)return Task+"  ·  "+Times(Uses);
+                if(Status==State.Partial)return Task+"  ·  "+Times(Uses);
+                if(Status==State.Compared && Checks==0)return Task;
+                if(Status==State.Compared)return Task+"  ·  "+T("비교 ","checked ")+Times(Checks);
+                return Reason;
+            }
+        }
+        public string TextLabel {
+            get {return !TextStatus.HasValue?"—":TextStatus==State.Used?Times(TextUses):Caption(TextStatus.Value);}
+        }
+        public string Guidance {
+            get {
+                if(Failed)return T("저장을 멈추고 상세 기록과 게임 로그를 보관하세요.","Stop saving. Keep the details and game logs.");
+                if(Status==State.Off && TextStatus==State.Used)
+                    return T("전용 가속은 적용되지 않았고 문자 변환만 작동했습니다.","Only text conversion ran. Dedicated acceleration was not applied.");
+                if(Status==State.Partial)return T("일부 작업만 가속했습니다. 지원하지 않는 경로는 원래 처리를 사용합니다.",
+                    "Only some work ran faster. Unsupported paths use the original function.");
+                if(Status==State.Off) {
+                    if(Cause=="legacy")return T("기존 플러그인과 중복되지 않도록 이 기능을 건너뛰었습니다.",
+                        "Skipped to avoid duplicating an existing plugin.");
+                    if(Cause=="runtime_or_existing" || Cause=="absent_runtime_or_existing")
+                        return T("게임 버전 제한 또는 기존 처리와의 중복으로 건너뛰었습니다. 재설치할 필요가 없습니다.",
+                            "Skipped due to the game version or an existing route. No reinstall needed.");
+                    if(Cause=="runtime")return T("이 게임 버전에서는 원래 기능을 사용합니다. 재설치할 필요가 없습니다.",
+                        "Uses the original function on this game version. No reinstall is needed.");
+                    if(Cause=="memory" || Cause=="unready" || Cause=="worker")
+                        return T("이번에는 원래 처리를 사용했습니다. 다른 프로그램을 닫고 다음 실행에서 확인하세요.",
+                            "Used the original function. Close other programs and check the next run.");
+                    return T("원래 처리를 사용했습니다. 게임과 모드 버전을 확인하세요.",
+                        "Used the original function. Check game and mod versions.");
+                }
+                if(Status==State.Incomplete || Status==State.Unknown)
+                    return Reason+T(" · 모드 활성화와 실행 시각을 확인하세요."," · Check the enabled mod and log time.");
+                if(Status==State.Missing)return T("실행 중 모드가 감지되지 않았습니다. 사용 중이라면 MO2와 SKSE 로그를 확인하세요.",
+                    "Mod not detected during this run. If enabled, check MO2 and the SKSE log.");
+                if(Status==State.Idle)return T("이번 실행에는 처리할 작업이 없었습니다. 설정을 바꿀 필요가 없습니다.",
+                    "There was no eligible work in this run. No change is needed.");
+                if(Status==State.Compared)return T("원본과 비교만 했습니다. 실제 가속 사용 횟수에는 포함하지 않습니다.",
+                    "Compared with the original only. No accelerated work was counted.");
+                if(TextStatus==State.Idle)return T("전용 가속은 정상 작동했습니다. 별도 문자 변환이 필요한 작업은 없었습니다.",
+                    "Dedicated acceleration ran. No eligible text conversion was needed.");
+                if(TextStatus==State.Off || TextStatus==State.Incomplete)
+                    return T("전용 가속은 작동했습니다. 문자 변환은 별도입니다. ","Dedicated work ran. Text conversion is separate. ")+TextReason;
+                return T("실제 처리 횟수입니다. 횟수로 단축 시간을 알 수는 없습니다.",
+                    "Counted work during startup. Counts do not measure time saved.");
+            }
+        }
+    }
+    static string T(string ko,string en){return SetupIO.T(ko,en);}
+    static string Times(long n){return n.ToString("N0",System.Globalization.CultureInfo.InvariantCulture)+T("회","");}
+    public static string Caption(State state) {
+        switch(state) {
+        case State.Used:return T("가속 사용","Active");
+        case State.Idle:return T("대상 없음","No work");
+        case State.Missing:return T("모드 미감지","Not detected");
+        case State.Off:return T("미적용","Not applied");
+        case State.Partial:return T("일부 적용","Partial");
+        case State.Compared:return T("비교만","Compared only");
+        case State.Error:return T("오류","Error");
+        case State.Incomplete:return T("확인 필요","Check log");
+        default:return T("확인 불가","Unknown");
+        }
+    }
+    readonly List<Entry> items=new List<Entry>();
+    public IEnumerable<Entry> Rows { get {
+        return items.OrderBy(x=>x.Failed?-1:x.TextStatus==State.Off || x.TextStatus==State.Incomplete?
+            (int)State.Incomplete:(int)x.Status).ThenBy(x=>x.Extra);
+    }}
+    public string Stamp,Common,WarningSource;
+    public string IssueTitle {
+        get {
+            if(Warning)return WarningSource+T(" · 저장을 멈추고 로그를 보관하세요"," · Stop saving and keep logs");
+            var issues=new List<string>();
+            int off=items.Count(x=>x.Status==State.Off),partial=items.Count(x=>x.Status==State.Partial);
+            int text=items.Count(x=>x.TextStatus==State.Off);
+            int check=items.Count(x=>x.Status==State.Incomplete || x.TextStatus==State.Incomplete);
+            if(off>0)issues.Add(T("전용 미적용 "+off+"건","Not applied "+off));
+            if(partial>0)issues.Add(T("일부 적용 "+partial+"건","Partial "+partial));
+            if(text>0)issues.Add(T("문자 변환 미적용 "+text+"건","Text off "+text));
+            if(check>0)issues.Add(T("확인 필요 "+check+"건","Check log "+check));
+            return String.Join(" · ",issues);
+        }
+    }
+    public string Guidance(Entry item) {
+        return Warning?WarningSource+T(" · 저장을 멈추고 상세 기록과 게임 로그를 보관하세요.",
+            " · Stop saving. Keep the details and game logs."):item.Guidance;
+    }
+    // The clipboard includes older and supplementary routes, built only from
+    // known names, localized status strings and parsed counts. Never copy raw log lines.
+    public string Diagnostics() {
+        if(Stamp==null)return "";
+        var lines=new StringBuilder();
+        if(Warning)lines.AppendLine(WarningSource);
+        foreach(var item in Rows) {
+            lines.Append(item.Name+"    "+Caption(item.Status)+"    "+item.Evidence);
+            if(item.TextStatus.HasValue)lines.Append("    TEXT "+item.TextLabel);
+            lines.AppendLine();
+        }
+        return lines.ToString();
+    }
+    public bool Menu,Warning;
+    public int Active {get{return items.Count(x=>!x.Extra && x.Status==State.Used);}}
+    public int Conversions {get{return items.Count(x=>x.TextStatus==State.Used);}}
+    public int Failures,Hooks;
+    public RunResults(){Reset();}
+    internal void Reset(){
+        items.Clear();
+        Stamp=Common=WarningSource=null;
+        Menu=Warning=false;
+        Failures=Hooks=0;
+        items.Add(new Entry("Modex","Modex",T("셀 목록","Cell lists")));
+        items.Add(new Entry("KID","KID",T("플러그인 필터","Plugin filter")));
+        items.Add(new Entry("PhotoMode","Photo Mode",T("이미지 준비","Image preparation")));
+        items.Add(new Entry("CRDW","CRDW",T("파일 검색","File search")));
+        items.Add(new Entry("PGLite","PGLite",T("경로 판정","Path matching")));
+        items.Add(new Entry("MenuFonts","SKSE Menu Framework",T("메뉴 글꼴","Menu fonts")));
+        items.Add(new Entry("Wheeler","Wheeler",T("아이콘","Icons")));
+        items.Add(new Entry("OARRefresh",T("OAR · 정렬","OAR · sort"),T("목록 정렬","List sorting")));
+        items.Add(new Entry("OARNames",T("OAR · 이름","OAR · names"),T("이름 검색","Name matching")));
+    }
+    static string Explain(string why) {
+        switch(why) {
+        case "missing":return T("모드가 로드되지 않음","Mod not detected");
+        case "no_eligible_input":case "unused":return T("조건에 맞는 작업 없음","No eligible work");
+        case "runtime":return T("이 게임 버전은 미지원","Unsupported game version");
+        case "runtime_or_existing":case "absent_runtime_or_existing":return T("게임 버전 제한 또는 기존 처리 사용","Game version or existing route");
+        case "unsupported":case "no_unique_expression":return T("모드 구조 미지원","Unsupported mod layout");
+        case "unsupported_path":return T("지원하지 않는 경로","Unsupported path");
+        case "unsupported_or_unready":return T("미지원 또는 준비 지연","Unsupported or not ready");
+        case "memory":return T("사용 가능한 메모리 부족","Insufficient memory");
+        case "worker":return T("작업 시작 실패","Worker failed to start");
+        case "unready":return T("준비가 끝나지 않음","Not ready");
+        case "changed":return T("원본이 변경됨","Original changed");
+        case "imports":case "hook":case "unavailable":return T("가속 기능 연결 실패","Could not connect");
+        case "absent_or_unsupported":case "not_loaded_or_unsupported":
+            return T("모드 미감지 또는 미지원","Not detected or unsupported");
+        default:return null;
+        }
+    }
+    static readonly Dictionary<string,string> routes=new Dictionary<string,string>{
+        {"PGLite","PathMatchSpecW"},{"CRDW","FindFirstFileA"},{"Modex","cell_stream"},
+        {"Wheeler","svg"},{"PhotoMode","wic"},{"MenuFonts","swf"},{"OARNames","first_match"},
+        {"OARRefresh","sort"},{"KID","plugin_filter"}
+    };
+    static bool Count(string value,out long n) {
+        return long.TryParse(value,System.Globalization.NumberStyles.None,
+            System.Globalization.CultureInfo.InvariantCulture,out n);
+    }
+    public void AddRecord(string line,StringBuilder note) {
+        bool text=line.Contains("SUITE_TEXT ");
+        var fields=new Dictionary<string,string>();
+        bool repeated=false;
+        foreach(Match m in Regex.Matches(line,@"\b(feature|route|state|reason|checked|used|different|restored)=(\S+)")){
+            string key=m.Groups[1].Value;
+            string value=m.Groups[2].Value;
+            if(!Regex.IsMatch(value,@"^[a-zA-Z0-9_.-]{1,64}$"))value="?";
+            if(fields.ContainsKey(key))repeated=true;
+            fields[key]=value;
+        }
+        Func<string,string> get=k=>fields.ContainsKey(k)?fields[k]:"";
+        string id=get("feature"), state=get("state"),why=text?state:get("reason"),route=get("route");
+        var item=items.FirstOrDefault(x=>x.Id==id);
+        if(item==null){
+            if(get("different")!="0" || state=="error" || state=="mismatch" || (text && get("restored")=="0"))Failures++;
+            note.AppendLine(T("알 수 없는 기능 기록","Unknown feature record"));return;
+        }
+        long n,c,d;
+        bool counts=Count(get("used"),out n) & Count(get("checked"),out c) & Count(get("different"),out d);
+        bool supported=text?(id=="Modex" || id=="KID" || id=="PhotoMode"):
+            route==routes[id] || (id=="PhotoMode" && route=="wic_icons");
+        bool duplicate=text?item.TextStatus.HasValue:item.Reported;
+        bool error=duplicate || repeated || state=="error" || state=="mismatch" || d>0 ||
+                   why=="error" || why=="mismatch" || (text && get("restored")=="0");
+        string reason=Explain(why);
+        State verdict=State.Incomplete;
+        if(error) {
+            verdict=State.Error;Failures++;
+            reason=duplicate?T("중복된 실행 기록","Duplicate record"):d>0?T("원본과 결과가 다름","Result mismatch"):
+                T("처리 또는 복구 오류","Processing or restore error");
+        } else if(counts && supported && (!text || get("restored")=="1")) {
+            if(state=="active" && c>0 && n>0 && (text || why=="applied"))verdict=State.Used;
+            else if(state=="verified" && c>0 && n==0 && (text || why=="sample" || why=="audit"))verdict=State.Compared;
+            else if(!text && state=="active" && n>0 && c>0 && why=="unsupported_path")verdict=State.Partial;
+            else if(!text && state=="verified" && n==0 && c>0 && why=="unsupported_path")verdict=State.Off;
+            else if(n==0 && c==0) {
+                if(text && state=="unused" || !text && state=="native" && why=="no_eligible_input")verdict=State.Idle;
+                else if(text && state=="unavailable")verdict=State.Off;
+                else if(!text && state=="native" && why!="") {
+                    if(why=="missing")verdict=State.Missing;
+                    else if(why!="absent_or_unsupported" && why!="not_loaded_or_unsupported" && reason!=null)verdict=State.Off;
+                    if(why=="hook" || why=="imports")Hooks++;
+                }
+            }
+        }
+        if(verdict==State.Incomplete)reason=T("기록 형식 또는 수치 확인 필요","Check format or counts");
+        if(verdict==State.Used)reason=T("가속 사용","Active");
+        if(verdict==State.Compared)reason=T("원본과 비교만 수행","Comparison only");
+        if(text) {
+            item.TextStatus=verdict;item.TextUses=n;item.TextReason=reason;
+        } else {
+            if(id=="PhotoMode")item.Task=route=="wic_icons"?T("시작 아이콘","Startup icons"):T("오버레이","Overlays");
+            item.Cause=why;item.Reported=true;item.Status=verdict;item.Uses=n;item.Checks=c;item.Reason=reason;
+        }
+        // Only normalized identifiers and counters can reach the shareable summary.
+        string description=text && verdict==State.Idle?T("문자 변환 대상 없음","No eligible text"):Caption(verdict);
+        note.AppendLine((text?"TEXT ":"")+id+(text?"":" / "+route)+"    "+description+
+            "    "+state+(text?" · restored="+get("restored"):" · "+why)+
+            "    used="+get("used")+" different="+get("different")+" checked="+get("checked"));
+    }
+    static long Number(string line,string key) {
+        long n;
+        return Count(Regex.Match(line,@"\b"+key+@"=(\S+)").Groups[1].Value,out n)?n:-1;
+    }
+    void Problem(Entry item) {
+        item.Status=State.Error;item.Reason=T("오류 또는 기록 불일치","Error or conflicting records");Failures++;
+    }
+    static void Work(Entry item,long n,bool audit) {
+        if(n<0)return;
+        item.Status=audit?State.Compared:n>0?State.Used:State.Idle;
+        item.Uses=audit?0:n;
+        item.Reason=Explain("no_eligible_input");
+    }
+    static readonly Dictionary<string,string[]> Modules=new Dictionary<string,string[]> {
+        {"RaceModelProbe",new[]{"RDF"}},{"KidIndex",new[]{"KID"}},{"CompassWait",new[]{"CNO"}},
+        {"SkyPatcherForms",new[]{"SkyPatcher"}},{"FclCompletion",new[]{"FCL"}},
+        {"WheelerPixels",new[]{"Wheeler"}},{"ModexCells",new[]{"Modex"}},{"Images",new[]{"PhotoMode"}},
+        {"PgRules",new[]{"PGLite"}},{"MenuFaces",new[]{"MenuFonts"}},{"LiveWalk",new[]{"CRDW"}},
+        {"OarNameScan",new[]{"OARNames","OARRefresh"}},{"OarProjects",new[]{"OARBatch"}}
+    };
+    // These earlier integrations emit only start/finish records. Registration
+    // alone, including exit protection, does not prove any work took place.
+    public void Complete(string log,string pid,StringBuilder note,string launch) {
+        var records=log.Split('\n').Where(l=>Regex.IsMatch(l,@"\b(KID_INDEX|KID_DONE|KID_FILTER|OAR_BATCH_START|OAR_BATCH|OAR_DONE|RDF_PROBE|RDF_RESULT|FCL_COMPLETION|FCL_DONE|CNO_WAIT|CNO_DONE|FORM1|FORMEND1|StartupForms) ")).ToList();
+        Func<string,string[]> find=key=>records.Where(l=>Regex.IsMatch(l,@"\b"+key+" ")).ToArray();
+        Action<string,string,string,string,string,string> inspect=(id,name,task,start,end,count)=>{
+            bool kid=id=="KID",batch=id=="OARBatch",rdf=id=="RDF";
+            var a=find(start);var b=find(end);
+            var row=kid?items.First(x=>x.Id=="KID"):new Entry(id,name,task,true);
+            if(kid && row.Reported) {
+                if(b.Length>0 || a.Any(l=>l.Contains("installed=true")) ||
+                   find("KID_FILTER").Any(l=>Number(l,"disable")!=0))Problem(row);
+                return;
+            }
+            if(!kid)items.Add(row);
+            if(a.Length>1 || (!batch && b.Length>1)){Problem(row);return;}
+            if(a.Length==0){
+                if(b.Length>0){row.Status=State.Incomplete;row.Reason=T("시작 기록 없음","Missing start record");}
+                return;
+            }
+            string first=a[0];
+            string skipped=Regex.Match(first,@"skipped=(\w+)").Groups[1].Value;
+            if(skipped!=""){
+                row.Cause=skipped;row.Reason=Explain(skipped)??T("조건 확인 필요","Check requirements");
+                if(skipped=="absent"){row.Status=State.Missing;row.Reason=Explain("missing");}
+                else if(skipped=="runtime" || skipped=="hook" || skipped=="no_unique_expression")row.Status=State.Off;
+                return;
+            }
+            if(Regex.IsMatch(first,@"\binstalled=(false|0)\b")){
+                row.Status=State.Off;row.Reason=Explain("hook");Hooks++;return;
+            }
+            row.Status=State.Incomplete;row.Reason=T("완료 기록 없음","Missing completion record");
+            if(b.Length==0 || records.IndexOf(first)>=records.IndexOf(b[0]) || !Regex.IsMatch(first,@"\binstalled=(true|1)\b"))return;
+            bool audit=Regex.IsMatch(first,@"\baudit=(true|1)\b");
+            if(id!="CNO" && !audit && !Regex.IsMatch(first,@"\baudit=(false|0)\b"))return;
+            if(batch) {
+                var done=find("OAR_DONE");
+                if(done.Length!=1)return;
+                if(Number(done[0],"disable")!=0 || b.Any(l=>Number(l,"different")!=0)){Problem(row);return;}
+            } else if(rdf) {
+                if(Number(b[0],"different")!=0 || Number(b[0],"invalid")!=0){Problem(row);return;}
+                if(Number(b[0],"released")!=Number(b[0],"hits"))return;
+            } else if(Number(b[0],"disable")!=0 || kid && Number(b[0],"missed")!=0){Problem(row);return;}
+            if(kid) {
+                row.Task=T("키워드 인덱스","Keyword index");
+                if(Number(b[0],"fallback")!=0) {
+                    row.Status=State.Off;row.Reason=T("기본 처리로 복귀","Fell back to original");return;
+                }
+            }
+            long n=Number(b[b.Length-1],count);
+            if(n<0)return;
+            if(kid && (Number(b[0],"total")<n || Number(b[0],"candidates")<n)) {
+                row.Reason=T("필터 통계가 불완전함","Incomplete filter counters");return;
+            }
+            Work(row,n,audit);
+            if(kid && row.Status==State.Used)note.AppendLine(T("KID    키워드 인덱스 작동 확인","KID    keyword index verified"));
+            if(kid && !audit && n==0 && Number(b[0],"candidates")>0){
+                row.Status=State.Incomplete;row.Reason=T("채택된 항목 없음","No accepted items");
+            }
+        };
+        inspect("KID","KID","","KID_INDEX","KID_DONE","accepted");
+        inspect("CNO","Compass Navigation",T("대기 생략","Waits skipped"),"CNO_WAIT","CNO_DONE","skipped_waits");
+        inspect("FCL","Faster Cell Lookup",T("대기 생략","Waits skipped"),"FCL_COMPLETION","FCL_DONE","skipped");
+        inspect("RDF","RDF",T("모델 경로","Model paths"),"RDF_PROBE","RDF_RESULT","hits");
+        inspect("OARBatch",T("OAR · 일괄 처리","OAR · batch"),T("중복 작업 생략","Batch skips"),"OAR_BATCH_START","OAR_BATCH","bypassed");
+        var sky=new Entry("SkyPatcher","SkyPatcher",T("레코드 검색","Form lookups"),true);
+        items.Add(sky);
+        var opens=find("FORM1");var closes=find("FORMEND1");
+        if(opens.Length>1 || closes.Length>1)Problem(sky);
+        else if(opens.Length==1 && closes.Length==1 && Regex.IsMatch(opens[0],@"\bFORM1 "+pid+@" (true|false) \d+")) {
+            var match=Regex.Match(closes[0],@"\bFORMEND1 ((?:\d+ ){10})(true|false) \d+ \d+\s*$");
+            if(match.Success) {
+                var fields=match.Groups[1].Value.Split(' ');
+                long n;
+                if(fields[7]!="0" || fields[8]!="0" || match.Groups[2].Value!="false")Problem(sky);
+                else if(Count(fields[4],out n))Work(sky,n,opens[0].Contains(" true "));
+            }
+        } else if(opens.Length>0 || closes.Length>0){
+            sky.Status=State.Incomplete;sky.Reason=T("실행 기록이 불완전함","Incomplete record");
+        } else if(find("StartupForms").Any(l=>l.Contains("StartupForms idle:"))){
+            sky.Reason=T("미감지 또는 연결 조건 불충족","Absent or incompatible");
+        }
+        if(items.Where(x=>x.Id=="OARRefresh" || x.Id=="OARNames").All(x=>x.Status==State.Missing)) {
+            var batch=items.First(x=>x.Id=="OARBatch");
+            if(batch.Status==State.Unknown) {batch.Status=State.Missing;batch.Reason=Explain("missing");}
+        }
+        // Runtime exclusions and older plugins can be recorded before SUITE_INIT1.
+        foreach(Match marker in Regex.Matches(launch,@"\bSUITE_MODULE1 module=(\w+) (skipped_legacy=1|native=runtime_170104|callback_failed=1)\b")) {
+            string module=marker.Groups[1].Value;
+            string reason=marker.Groups[2].Value;
+            string[] ids;
+            if(!Modules.TryGetValue(module,out ids))continue;
+            foreach(var row in items.Where(x=>ids.Contains(x.Id))) {
+                if(reason=="callback_failed=1" || row.Status!=State.Unknown)Problem(row);
+                else {
+                    row.Status=State.Off;
+                    row.Cause=reason=="skipped_legacy=1"?"legacy":"runtime";
+                    row.Reason=row.Cause=="legacy"?T("기존 플러그인과 중복","Existing plugin"):Explain("runtime");
+                }
+                if(!row.Extra)note.AppendLine(row.Id+"    "+Caption(row.Status)+"    "+row.Evidence);
+            }
+        }
+        foreach(var item in items.Where(x=>x.Extra))note.AppendLine(item.Id+"    "+Caption(item.Status)+"    "+item.Evidence);
+    }
+}

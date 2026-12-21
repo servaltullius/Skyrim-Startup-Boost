@@ -1,0 +1,94 @@
+{
+  "runtime": "1.6.1170",
+  "skse": "2.2.8",
+  "mo2": "2.5.2-refresh",
+  "usvfs": "0.5.7.2-pr99-alpha.9-opt.2p.1",
+  "menu_only": true,
+  "helper_summary": "12-22 01:57 · 메뉴 도달 · 공통 3/3 · 모드 전용 3 · 문자 변환 2",
+  "dedicated": {
+    "Modex": {
+      "route": "cell_stream",
+      "image": "6ac520db-00315000",
+      "state": "active",
+      "reason": "applied",
+      "checked": 1,
+      "used": 7,
+      "different": 0
+    },
+    "PhotoMode": {
+      "route": "wic_icons",
+      "image": "6aa3dbe6-00401000",
+      "state": "active",
+      "reason": "applied",
+      "checked": 8,
+      "used": 129,
+      "different": 0
+    },
+    "KID": {
+      "route": "plugin_filter",
+      "image": "6b168387-001ba000",
+      "state": "active",
+      "reason": "applied",
+      "checked": 19,
+      "used": 2065,
+      "different": 0
+    }
+  },
+  "text": {
+    "Modex": {
+      "state": "active",
+      "checked": 7,
+      "used": 981,
+      "different": 0,
+      "restored": 1
+    },
+    "PhotoMode": {
+      "state": "active",
+      "checked": 4,
+      "used": 936,
+      "different": 0,
+      "restored": 1
+    },
+    "KID": {
+      "state": "unused",
+      "checked": 0,
+      "used": 0,
+      "different": 0,
+      "restored": 1
+    }
+  },
+  "common_at_data_loaded": {
+    "PluginFileMap": "active reads=16 checked=16 different=0",
+    "BSStringPoolFast": "active hits=605405 checked=604 different=0",
+    "DynamicCastCache": "active hits=905216 checked=975 different=0"
+  },
+  "mod_calls": {
+    "Modex": 7,
+    "PhotoMode": 129,
+    "KID": 2065
+  },
+  "evidence_sha256": {
+    "ActiveStartupSuite.Loader.log": "14061d6d91febd5f9fec5d4e8ceba8f420761fa2d346a2418a454d85c94d8c68",
+    "ActiveStartupSuite.log": "17bc2932ace0894e3855e3a4fb5119c27cd4d4004323707d79fee0833cc1e571",
+    "devbench.log": "7355d7683d2b396ca28ebe202f6ce5943bfb9657a8f7a09a7d920fa730fbe4cd",
+    "Modex.log": "9de4e883a1d89e9d68675645eee7a29c79ae4c967caac503696c9f838b076b0e",
+    "po3_KeywordItemDistributor.log": "7f9d5eea2d50ffc4169113853235976fd18abe4f5f6b3b3b68cc5b682fd70f74",
+    "po3_PhotoMode.log": "c3bd8faa81127fe236d13b8b2b155fd4c336768981799f4f413463b3497a77bb",
+    "skse64.log": "5aeff408faca443fc45dbf31743b93143a938feb2ab099bcbd5750ddd8e087e4"
+  },
+  "setup_rollback": true,
+  "restored_files": 2351,
+  "windows_errors": 0,
+  "dumps": 0,
+  "exit_code": 0,
+  "save_pair": false,
+  "full_archive": "Boost-Full-1.2.3.6-rc.5.zip",
+  "sha256": "bc22e2734e331e793aedb79aa4ce723bff38b87031f0ae2a3347f6f0c43f7373",
+  "helper_sha256": "eec2506a8e8766b4b4eebd1aa24fd3e4e1914ca2b759117ef3a78eb4ad4bdeb4",
+  "core_archive_sha256": "3df5b05db2e5fb2b2852484253cbb3c4a8f04f1b846040e0440d10b1db56bcbd",
+  "mod_versions": {
+    "KID": "5.0.1",
+    "Modex": "3.0.2",
+    "PhotoMode": "3.0.4"
+  }
+}

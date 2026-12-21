@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-public sealed class Manager : Form {
+public sealed partial class Manager : Form {
     static string T(string ko,string en){return SetupIO.T(ko,en);}
     static readonly Color Dark=Color.FromArgb(26,29,34), PanelInk=Color.FromArgb(39,43,50),
         Ink=Color.FromArgb(244,243,239), Muted=Color.FromArgb(191,199,211),
@@ -75,6 +75,7 @@ public sealed class Manager : Form {
             stock.Visible=plan!=null && plan.UndoOptions;
             details.Enabled=plan!=null;
             details.Visible=details.Enabled;
+            details.Text=HasResults?T("모드별 가속 보기","View acceleration"):T("상세 결과 보기","View details");
             instances.Visible=instances.Enabled;profiles.Visible=profiles.Enabled;
             choose.Visible=!instances.Enabled;chooseProfile.Visible=!profiles.Enabled;scope.Visible=!shared.Enabled;
             Actions();
@@ -125,7 +126,7 @@ public sealed class Manager : Form {
             }
         };
         Add(new Label(),"Skyrim Startup Boost",28,11,393,38,27,true);
-        var edition=new Label(); Add(edition,"FULL   /   1.2.3.6 RC 4      "+T("설치 및 복구","SETUP & RECOVERY"),30,48,392,24,13,true);
+        var edition=new Label(); Add(edition,"FULL   /   "+Pins.Release+"      "+T("도우미 2","SETUP 2"),30,48,392,24,13,true);
         edition.ForeColor=Gold;
         Add(language,T("English","한국어"),689,25,97,34,14);
         language.Click+=(s,e)=>{ReloadLanguage=true;Close();};
@@ -180,13 +181,14 @@ public sealed class Manager : Form {
         instances.SelectedIndexChanged+=(s,e)=>{if(!changing)SelectPath(exe,true,true);};
         profiles.SelectedIndexChanged+=(s,e)=>{if(!changing)SelectPath(exe,true,true,true);};
         shared.CheckedChanged+=(s,e)=>Actions();
-        details.Click+=(s,e)=>ShowReport();
-        go.Click+=(s,e)=>{if(exe==null)Browse();else if(plan.CanStart(shared.Checked))Run("install");else ShowReport();};
+        details.Click+=(s,e)=>{if(HasResults)ShowResults();else ShowReport();};
+        go.Click+=(s,e)=>{if(exe==null)Browse();else if(plan.CanStart(shared.Checked))Run("install");else if(HasResults && !plan.BackupProblem && plan.OptionError==null && plan.Busy==null)ShowResults();else ShowReport();};
         undo.Click+=(s,e)=>Run("restore-core");stock.Click+=(s,e)=>Run("restore-options");
         DragEnter+=(s,e)=>{if(!Working && e.Data.GetDataPresent(DataFormats.FileDrop))e.Effect=DragDropEffects.Copy;};
         DragDrop+=(s,e)=>{var list=e.Data.GetData(DataFormats.FileDrop) as string[];
             if(!Working && list!=null && list.Length==1)SelectPath(list[0]);};
         FormClosing+=(s,e)=>{if(Working)e.Cancel=true;};
+        BuildResults();
         using(var g=CreateGraphics()) {
             float scale=Math.Max(1,g.DpiX/96f);
             if(scale!=1)page.Scale(new SizeF(scale,scale));
@@ -204,6 +206,7 @@ public sealed class Manager : Form {
     static string Short(string s) {return s==null?"":s.Split('\n')[0].Trim();}
     public async void SelectPath(string file,bool preserve=false,bool instancePicked=false,bool profilePicked=false,string result=null) {
         if(Working)return;
+        CloseResults();
         if(!(System.Threading.SynchronizationContext.Current is WindowsFormsSynchronizationContext))
             System.Threading.SynchronizationContext.SetSynchronizationContext(new WindowsFormsSynchronizationContext());
         string selected=preserve?instances.SelectedItem as string:null;
@@ -254,6 +257,9 @@ public sealed class Manager : Form {
             for(int i=0;i<5;i++)Row(i,T("미확인","Unknown"),"—",Muted);
             shared.Checked=false;
         } finally {changing=false;SetBusy(false);}
+        if(HasResults && plan.Busy==null && plan.CoreError==null && plan.OptionError==null &&
+            error==null && outcome==null && !plan.BackupProblem && !plan.Core.Relocated &&
+            !instancePicked && !profilePicked)ShowResults();
     }
     void PaintPlan(string error,string result) {
         var c=plan.Core;
@@ -289,10 +295,12 @@ public sealed class Manager : Form {
         else if(plan.LogWarning)result=plan.Log;
         else if(c!=null && c.Relocated)result=T("복사·이동된 기록입니다. 복구 시 이 프로필만 변경합니다.",
             "Copied or moved record. Undo changes only this profile.");
+        else if(HasResults && result==null)result=T("최근 실행 결과가 있습니다. 다른 프로필과 공유하는 로그이므로 시각을 확인하세요.",
+            "Results available. Check the time because profiles share the same log.");
         LabelText(hint,plan.Busy??result??(active?T("선택한 프로필에서 SKSE로 실행한 후 ‘다시 확인’을 누르세요.",
             "Launch SKSE with this profile, then refresh here."):issue??T("아래 항목을 확인하세요.","Review the checks below.")),Muted);
         Row(0,issue!=null?wait:c!=null && c.Present?T("파일 확인","Verified"):T("설치 예정","Ready"),
-            issue!=null?Short(issue):T("RC 4 · 게임, SKSE, Address Library 확인","RC 4 · game, SKSE and Address Library checked"),
+            issue!=null?Short(issue):T("본체 RC 4 · 게임, SKSE, Address Library 확인","RC 4 core · game, SKSE and Address Library checked"),
             issue!=null?Warn:c!=null && c.Present?Good:Gold);
         Row(1,c==null?wait:c.Enabled?T("활성화","Enabled"):c.CanInstall?T("활성화 예정","Ready"):T("비활성","Off"),
             c==null?Short(issue):c.Manual!=null?T("수동 설치 · MO2에서 관리","Manual · managed in MO2"):
@@ -323,7 +331,7 @@ public sealed class Manager : Form {
             plan.LogWarning || blocked?Warn:Muted);
     }
     void ShowReport() {
-        string body="Skyrim Startup Boost · Full 1.2.3.6 RC 4\r\n"+
+        string body="Skyrim Startup Boost · Full "+Pins.Release+"\r\n"+
             String.Join("\r\n",Enumerable.Range(0,5).Select(i=>new[]{"SKSE","Profile","MO2","USVFS","SKSE log"}[i]+
                 "    "+badges[i].Text+"    "+captions[i].Text))+"\r\n\r\n"+plan.Details;
         using(var box=new Form{Text=T("상세 결과","Detailed results"),StartPosition=FormStartPosition.CenterParent,
@@ -337,7 +345,8 @@ public sealed class Manager : Form {
                     string safe=String.Join("\r\n",plan.Details.Split('\n').Where(x=>
                         Regex.IsMatch(x,@"^(ModOrganizer\.exe|usvfs_(proxy_)?x(86|64)\.(dll|exe))    .+    [A-F0-9]{64}\s*$") ||
                         ((x.Contains("    used=") || x.Contains("    checks=")) && x.Contains(" different=") && !x.Contains("\\"))));
-                    Clipboard.SetText("Full RC 4 · "+(plan.Core==null?"?":plan.Core.Runtime)+"\r\n"+
+                    safe+="\r\n"+plan.Report.Diagnostics();
+                    Clipboard.SetText("Full "+Pins.Release+" · "+(plan.Core==null?"?":plan.Core.Runtime)+"\r\n"+
                         String.Join(" / ",badges.Take(4).Select(b=>b.Text))+"\r\n"+plan.Log+"\r\n"+safe);
                     copy.Text=T("복사했습니다","Copied");
                 } catch(Exception err){copy.Text=err.Message;}
