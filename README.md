@@ -1,5 +1,19 @@
 # Skyrim Startup Boost – SKSE
 
+## 1.2.3.4 RC 2 · Full 베타
+
+**[Full ZIP 다운로드](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.4-rc.2/Boost-Full-1.2.3.4-rc.2.zip)** · [릴리스와 소스](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.4-rc.2) · [설치·복구 / Installation](startup/suite/options/Full.md) · [4K 시험 기록](verification/suitePhase3/RESULTS.md#rc-2-베타-실게임-검증)
+
+1. 복제 프로필과 세이브 사본을 준비하고 MO2와 게임을 닫으세요. Full을 게임·MO2 밖에 풀고 **설치 시작 - Start Setup.exe**를 실행합니다.
+2. ModOrganizer.exe와 인스턴스, 프로필을 확인합니다. 전체 설치는 그 프로필에 본체를 켜고, 이 MO2를 쓰는 다른 게임과 모든 프로필에 MO2 Refresh와 USVFS 2P.1을 적용합니다. 공용 옵션은 해제할 수 있습니다.
+3. **4/4**는 파일과 활성화 확인입니다. 같은 프로필로 SKSE를 실행한 뒤 **다시 확인**에서 최근 공용 로그와 가속별 결과를 확인하세요. 문제가 있으면 같은 도우미에서 본체와 공용 파일을 각각 복구합니다.
+
+Steam 1.5.97 / 1.6.1170 / 1.7.104용입니다. 해당 SKSE와 스크립트, Address Library, VC++ x64 14.50 이상, .NET Framework 4.8이 필요합니다. 공용 옵션은 확인한 MO2 2.5.2와 USVFS, VC++ x86 14.44 이상에서만 지원합니다. 1.6.640·GOG·VR은 지원하지 않습니다. 특수 구성은 자동 설치가 제한됩니다. [수동 설치용 본체](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.4-rc.2/Skyrim-Startup-Boost-SKSE-1.2.3.4-rc.2-MO2.zip)는 Full에도 들어 있습니다. 중복 설치하지 마세요.
+
+**Full beta for Steam.** Extract outside MO2, run Start Setup and confirm the instance and cloned profile. Shared options affect all profiles. Back up saves and caches. See [requirements and recovery](startup/suite/options/Full.md#english) and [known issues](startup/suite/docs/RC2.md#english).
+
+## 이전 배포판 · Test 7
+
 **[1.2.3.2 Test 7 시험판 다운로드](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.2-test.7)** · Steam 1.5.97 / 1.6.1170 / 1.7.104 · SKSE64 2.0.20 / 2.2.8 / 2.3.1
 
 - **전체 구성**은 **Boost-Full-Test7.zip** 하나입니다. 게임과 MO2 밖에 풀고 안의 **-MO2.zip**만 MO2에 설치하세요. 동봉된 BoostManager.exe(TEST 05)로 MO2 Refresh와 USVFS 2P.1을 적용합니다. 기존 옵션이 5/5면 본체만 교체하세요.

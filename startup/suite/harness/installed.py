@@ -639,8 +639,8 @@ def menu_route_result(log, *, relay_build=False):
             "Unverified menu font inputs, acceleration or restoration")
 
 
-def image_result(log, audit, *, dll=None):
-    """Evidence for this PC's 21 4K overlays, downscaled to QHD by Photo Mode."""
+def image_result(log, audit, *, dll=None, display="2560x1440"):
+    """Check native 4K decoding separately from the optional downscale to QHD."""
     from .compat import decisions, ROUTES, text_decisions
     if dll == RC2_DLL:
         require(not text_decisions(log), "Unexpected text path in the Full image comparison")
@@ -652,14 +652,18 @@ def image_result(log, audit, *, dll=None):
         verifying = audit and name in ("PhotoMode", "Wheeler")
         require(row["state"] == ("verified" if verifying else "active") and row["checked"]
                 and row["reason"] == ("audit" if verifying else "applied"), "Inactive route " + name)
-    counts = re.findall(r"\] PHOTO_RESIZE installed=1 native=0 checked=(\d+) used=(\d+) different=0 disable=0\b", log)
-    require(log.count("] PHOTO_RESIZE ") == 1 and counts == ([("21", "0")] if audit else [("1", "20")])
+    require(display in ("2560x1440", "3840x2160"), "Unsupported image trial resolution")
+    counts = ("21", "0") if audit else ("1", "20")
+    resize = ("1", *counts) if display == "2560x1440" else ("0", "0", "0")
+    actual = re.findall(r"\] PHOTO_RESIZE installed=([01]) native=0 checked=(\d+) used=(\d+) "
+                        r"different=0 disable=0\b", log)
+    require(log.count("] PHOTO_RESIZE ") == 1 and actual == [resize]
             and log.count("] IMAGE_RESULT ") == 1 and "] IMAGE_RESULT ready=1 other=0 disable=0" in log,
-            "Unverified QHD resize")
+            "Unexpected resize for " + display)
     sequence = re.findall(r"\] IMAGE_COUNTS part=photos native=0 eligible=21 used=(\d+) checked=(\d+) "
                           r"different=0 pixels=174182400 sequence=([0-9a-f]{16})\b", log)
-    require(len(sequence) == 1 and sequence[0][:2] == counts[0][::-1]
-            and (rows["PhotoMode"]["checked"], rows["PhotoMode"]["used"]) == tuple(map(int, counts[0])),
+    require(len(sequence) == 1 and sequence[0][:2] == counts[::-1]
+            and (rows["PhotoMode"]["checked"], rows["PhotoMode"]["used"]) == tuple(map(int, counts)),
             "Unverified Photo Mode input")
     icons = re.findall(r"\] IMAGE_COUNTS part=icons native=0 eligible=1890 used=(\d+) checked=(\d+) "
                        r"different=0 pixels=495516176 sequence=0675fff2623dba83\b", log)
@@ -842,7 +846,9 @@ class Trial:
 
     def prepare(self, mode, candidate, reference=None, name_scan=None, name_reference=None, archive_scan=None,
                 cell_scan=False, pg_rules=False, image_prep=False, menu_faces=False, live_walk=False,
-                *, direct_diagnostics=False):
+                *, direct_diagnostics=False, image_display="2560x1440"):
+        require(image_display == "2560x1440" or (mode in IMAGE_TRIALS and image_display == "3840x2160"),
+                "Unsupported image trial resolution")
         require(not direct_diagnostics or mode == "installed", "Direct diagnostics require the installed profile")
         if live_walk:
             oar_names.walk_options(name_scan, mode, menu_faces)
@@ -867,7 +873,9 @@ class Trial:
                     "Unverified image audit or different DLL")
             audit_log = (prior / "logs/ActiveStartupSuite.log").read_text("utf-8-sig")
             full_profile_result(audit_log, (prior / "logs/ActiveStartupSuite.Loader.log").read_text("utf-8-sig"))
-            compare = image_result(audit_log, True, dll=read(prior / "winner.json")[PAIR[0]])
+            from .series import display_mode
+            require(display_mode(prior) == image_display, "Image audit resolution changed")
+            compare = image_result(audit_log, True, dll=read(prior / "winner.json")[PAIR[0]], display=image_display)
         elif mode == "length-on":
             require(re.fullmatch(r"T[0-9]{3}", reference), "Invalid length audit")
         elif reference:
@@ -976,6 +984,7 @@ class Trial:
             owners = {"profile": dirs_id(d / "profile"), "mod": dirs_id(d / "mod")}
             record(d / "plan.json", dict(mode=mode, pair=pair, suite=proposed, owners=owners, name_scan=name_scan,
                                          direct_diagnostics=direct_diagnostics,
+                                         **({"image_display": image_display} if mode in IMAGE_TRIALS else {}),
                                          classification=read(d / "classification.json"),
                                          name_reference=name_reference, archive_scan=archive_scan, cell_scan=cell_scan, pg_rules=pg_rules,
                                          image_prep=image_prep, menu_faces=menu_faces, live_walk=live_walk,
@@ -1276,7 +1285,8 @@ class Trial:
             require(s["status"] == "connected" and all(s[k] == expected[k] for k in expected), "Session changed")
         return s
 
-    def api(self, tool, **body):
+    def api(self, /, tool, **body):
+        # Papyrus passes its script instance as a JSON field named "self".
         import http.client
         import psutil
         s = read(self.d / "session.json")
@@ -1478,7 +1488,8 @@ class Trial:
             full_profile_result(suite, (logs / "ActiveStartupSuite.Loader.log").read_text("utf-8-sig"),
                                 dll=plan["suite"][PAIR[0]])
         if plan["mode"] in IMAGE_TRIALS:
-            result = image_result(suite, plan["mode"] == "image-audit", dll=plan["suite"][PAIR[0]])
+            result = image_result(suite, plan["mode"] == "image-audit", dll=plan["suite"][PAIR[0]],
+                                  display=plan.get("image_display", "2560x1440"))
             if plan["mode"] == "image-trial":
                 require(result == read(d / "image-reference.json")["expected"], "Image inputs changed")
             record(d / "image-result.json", result)
@@ -1748,6 +1759,9 @@ class Trial:
                 if not was_restored(d, self.comparison):
                     self.preserve_recovery()
         require(was_restored(d, self.comparison), "Restoration incomplete")
+        if mode in IMAGE_TRIALS:
+            from .series import display_mode
+            require(display_mode(d) == plan.get("image_display", "2560x1440"), "Game resolution mismatch")
         require(not read(d / "crashes.json"), "New crash or freeze evidence")
         require(read(d / "exit.json") == {"pid": game.pid, "code": 0}, "Unverified or abnormal game exit")
         if ui is not None:

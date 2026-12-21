@@ -1,0 +1,235 @@
+﻿param(
+ [Parameter(Mandatory)][string]$Tool,
+ [Parameter(Mandatory)][string]$Root,
+ [Parameter(Mandatory)][string]$Stock,
+ [Parameter(Mandatory)][string]$Alpha,
+ [Parameter(Mandatory)][string]$Qt,
+ [Parameter(Mandatory)][string]$Games,
+ [Parameter(Mandatory)][string]$Test7,
+ [string]$Log,
+ [switch]$Screen
+)
+# Only synthetic, newly created instances. Never run a real MO2 or edit game files.
+$ErrorActionPreference='Stop'
+if(Test-Path -LiteralPath $Root){throw "existing fixture root: $Root"}
+$Root=[IO.Path]::GetFullPath($Root)
+$null=[IO.Directory]::CreateDirectory($Root)
+Add-Type -AssemblyName System.IO.Compression.FileSystem,System.Windows.Forms,System.Drawing
+$asm=[Reflection.Assembly]::LoadFile((Resolve-Path -LiteralPath $Tool).Path)
+$names=$asm.GetType('Pins').GetField('Selected').GetValue($null)
+$name=$asm.GetType('CoreInstall').GetField('Name').GetRawConstantValue()
+$plan=$asm.GetType('SetupPlan')
+$io=$asm.GetType('SetupIO')
+$io.GetField('Korean').SetValue($null,$true)
+$utf=New-Object Text.UTF8Encoding($false)
+$profile='시험 01'
+function Assert-Result($condition,$label){if(!$condition){throw $label}}
+function Write-Text($path,$s){[IO.File]::WriteAllText($path,$s,$utf)}
+function Read-Text($path){[IO.File]::ReadAllText($path,$utf)}
+function Test-Rejected([scriptblock]$action){
+ try{$null=& $action}catch{return}
+ throw 'unexpected acceptance'
+}
+function New-Plan {return [Activator]::CreateInstance($plan,[object[]]@($exe,$ini,$profile))}
+function Save-Preview($key,$korean){
+ if(!$Screen){return}
+ $io.GetField('Korean').SetValue($null,$korean)
+ [Windows.Forms.Application]::EnableVisualStyles()
+ $form=[Activator]::CreateInstance($asm.GetType('Manager'))
+ try{
+  $form.ShowInTaskbar=$false
+  $form.Opacity=0
+  $form.StartPosition='Manual'
+  $form.Location=New-Object Drawing.Point(-30000,-30000)
+  $form.Show()
+  [Windows.Forms.Application]::DoEvents()
+  if($key -ne 'start'){
+   $form.SelectPath($exe,$false,$false,$false,$null)
+   $watch=[Diagnostics.Stopwatch]::StartNew()
+   while($form.Working -and $watch.Elapsed.TotalSeconds -lt 25){
+    [Windows.Forms.Application]::DoEvents()
+    Start-Sleep -Milliseconds 10
+   }
+   Assert-Result ($form.Preview -and !$form.Working) 'UI inspection timed out'
+   Assert-Result ($form.Preview.Profile -eq $profile) 'UI profile mismatch'
+  }
+  [Windows.Forms.Application]::DoEvents()
+  $page=$form.Controls[0]
+  $page.Refresh()
+  $buttons=$page.Controls | Where-Object {$_ -is [Windows.Forms.Button] -and $_.Visible}
+  "$key buttons " + ($buttons.Text -join ', ')
+  if($key -eq 'ready'){Assert-Result ($buttons.Text -contains '전체 설치') 'wrong install action'}
+  if($key -eq 'applied'){Assert-Result ($buttons.Text -contains '공용 파일 복구' -and $buttons.Text -contains '결과와 원인 보기') 'wrong restore action'}
+  $bmp=New-Object Drawing.Bitmap($page.Width,$page.Height)
+  try{$page.DrawToBitmap($bmp,$page.ClientRectangle);$bmp.Save("$Root/$key.png",[Drawing.Imaging.ImageFormat]::Png)}
+  finally{$bmp.Dispose()}
+ }finally{$form.Dispose();$io.GetField('Korean').SetValue($null,$true)}
+}
+Save-Preview 'start' $true
+foreach($key in 'prev','se','ae'){
+ $dir="$Root\$key"
+ $exe="$dir\ModOrganizer.exe";$ini="$dir\ModOrganizer.ini"
+ $list="$dir\profiles\$profile\modlist.txt";$other="$dir\profiles\second\modlist.txt"
+ $journal="$dir\profiles\$profile\SkyrimStartupBoost-1234.restore"
+ $folder="$dir\mods\$name"
+ foreach($path in 'mods','profiles\second',"profiles\$profile",'overwrite','dlls'){
+  $null=[IO.Directory]::CreateDirectory("$dir\$path")
+ }
+ $source=if($key -eq 'ae'){$Alpha}else{$Stock}
+ foreach($n in $names){[IO.File]::Copy("$source\$n","$dir\$n")}
+ [IO.File]::Copy($Qt,"$dir\dlls\Qt6Core.dll")
+ $game=[IO.Path]::GetFullPath("$Games\$key").Replace('\','\\')
+ $data="[General]~gameName=Skyrim Special Edition~gamePath=@ByteArray($game)~selected_profile=@ByteArray(\xec\x8b\x9c\xed\x97\x98 01)~[Settings]~mod_directory=%BASE_DIR%/mods~"
+ Write-Text $ini ($data.Replace('~',[Environment]::NewLine))
+ $old="# Mod Organizer~+Other~*DLC: Dawnguard~-Disabled"
+ if($key -eq 'prev'){
+  [IO.Compression.ZipFile]::ExtractToDirectory($Test7,"$dir\mods\Old")
+  $old=[char]0xfeff+$old.Replace('+Other','+Other~+Old')
+ }
+ $old=$old.Replace('~',[Environment]::NewLine)
+ Write-Text $list $old;Write-Text $other '# other'
+ $original=(Get-FileHash -LiteralPath $list).Hash
+ $p=New-Plan
+ Assert-Result ($p.CanStart($true)) ("not ready "+$p.CoreError+" "+$p.OptionError+" "+$p.Busy)
+ if($key -eq 'prev'){
+  Save-Preview 'ready' $true
+  $iniText=Read-Text $ini
+  Write-Text $ini ($iniText.Replace('mod_directory=%BASE_DIR%/mods','mod_directory=%BASE_DIR%/missing'))
+  Assert-Result (!(New-Plan).CanStart($true)) 'redirected directory ignored'
+  Write-Text $ini $iniText
+  Write-Text $list ($old+'X')
+  Test-Rejected {$p.Execute('install',$true)}
+  Assert-Result (!(Test-Path $folder) -and !(Test-Path $journal)) 'preview drift'
+  Write-Text $list $old
+  $lock=[IO.File]::Open("$dir\usvfs_x86.dll",'Open','Read','Read')
+  try{Test-Rejected {$p.Execute('install',$true)}}finally{$lock.Dispose()}
+  Assert-Result (!(Test-Path $folder) -and !(Test-Path $journal) -and (Read-Text $list) -ceq $old) 'option rollback'
+  Assert-Result ((New-Plan).OfferOptions) 'option rollback incomplete'
+  $p=New-Plan
+ }
+ $null=$p.Execute('install',$true)
+ $p=New-Plan
+ Assert-Result ($p.Core.Active -and $p.Core.Exact -and $p.Core.Undo -and $p.Mo -eq 1 -and $p.Us -eq 4 -and $p.UndoOptions -and !$p.CanStart($true)) 'full install'
+ Assert-Result ((Read-Text $other) -eq '# other') 'other profile modified'
+ Test-Rejected {$p.Execute('install',$true)}
+ if($key -eq 'ae'){
+  $null=$p.Execute('restore-core',$false)
+  $p=New-Plan
+  Assert-Result ($p.CanStart($false) -and !$p.CanStart($true) -and $p.UndoOptions) 'existing 5/5 not recognized'
+  $null=$p.Execute('install',$false)
+  $p=New-Plan
+  Assert-Result ($p.Core.Active -and $p.UndoOptions) 'existing options changed'
+ }
+ if($key -eq 'prev'){
+  Assert-Result ((Read-Text $list).Contains('-Old')) 'previous still enabled'
+  Save-Preview 'applied' $true
+  Save-Preview 'english' $false
+  $backup="$dir\SkyrimStartupBoost.backup-v1\usvfs_x64.dll"
+  $bytes=[IO.File]::ReadAllBytes($backup)
+  Write-Text $backup 'bad'
+  $bad=New-Plan
+  Assert-Result (!$bad.UndoOptions -and $bad.OptionError) 'backup not blocked'
+  Test-Rejected {$bad.Execute('restore-options',$false)}
+  Save-Preview 'damaged' $true
+  [IO.File]::WriteAllBytes($backup,$bytes)
+  $receipt=Read-Text $journal
+  Write-Text $journal ($receipt+'!')
+  $bad=New-Plan
+  Assert-Result (!$bad.Core -and $bad.CoreError) 'corrupt journal not blocked'
+  Test-Rejected {$bad.Execute('restore-core',$false)}
+  Write-Text $journal $receipt
+  # A copied/renamed profile gets its own recovery, without taking ownership of shared files.
+  $activeHash=(Get-FileHash $list).Hash
+  $copy="$dir\profiles\복제"
+  $null=[IO.Directory]::CreateDirectory($copy)
+  [IO.File]::Copy($list,"$copy\modlist.txt")
+  [IO.File]::Copy($journal,"$copy\SkyrimStartupBoost-1234.restore")
+  $cloned=[Activator]::CreateInstance($plan,[object[]]@($exe,$ini,'복제'))
+  Assert-Result ($cloned.Core.Relocated -and $cloned.Core.Active) 'copied record'
+  $null=$cloned.Execute('restore-core',$false)
+  Assert-Result ((Get-FileHash "$copy\modlist.txt").Hash -eq $original -and
+   (Get-FileHash $list).Hash -eq $activeHash -and (Test-Path $folder)) 'clone rollback changed original'
+ }
+ $null=(New-Plan).Execute('restore-options',$false)
+ foreach($n in $names){
+  Assert-Result ((Get-FileHash "$source\$n").Hash -eq (Get-FileHash "$dir\$n").Hash) "restore $n"
+ }
+ $null=(New-Plan).Execute('restore-core',$false)
+ Assert-Result (!(Test-Path $folder) -and !(Test-Path $journal) -and (Get-FileHash -LiteralPath $list).Hash -eq $original) 'exact restore'
+ "PASS $key full install, activation, idempotence, byte-exact profile and 5 options restored"
+ if($key -eq 'prev'){
+  Write-Text "$dir\mods\Old\other.esp" 'other'
+  Assert-Result (!(New-Plan).CanStart($false)) 'multi-purpose previous mod accepted'
+  [IO.File]::Move("$dir\mods\Old\other.esp","$dir\other.esp")
+  $null=(New-Plan).Execute('install',$false)
+  $cfg="$folder\SKSE\Plugins\ActiveStartupSuite.ini"
+  $savedCfg=[IO.File]::ReadAllBytes($cfg)
+  Write-Text $cfg 'custom'
+  $modified=New-Plan
+  Assert-Result ($modified.Core.Undo -and $modified.Core.Changed -and !$modified.Core.Active) 'modified release not protected'
+  Save-Preview 'modified' $true
+  $null=$modified.Execute('restore-core',$false)
+  Assert-Result ((Read-Text $cfg) -eq 'custom' -and (Get-FileHash $list).Hash -eq $original) 'custom files damaged'
+  [IO.File]::WriteAllBytes($cfg,$savedCfg)
+  $null=(New-Plan).Execute('install',$false)
+  [IO.File]::Move("$dir\mods\Old\SKSE\Plugins\ActiveStartupSuite.dll","$dir\old.dll")
+  $unavailable=New-Plan
+  Assert-Result ($unavailable.Core.SkipPrevious) 'missing predecessor detected'
+  $null=$unavailable.Execute('restore-core',$false)
+  Assert-Result (!(Test-Path $journal) -and (Read-Text $list).Contains('-Old')) 'missing old file was enabled'
+  [IO.File]::Move("$dir\old.dll","$dir\mods\Old\SKSE\Plugins\ActiveStartupSuite.dll")
+  Write-Text $list $old
+  $null=(New-Plan).Execute('install',$false)
+  Write-Text $list ($old.Replace('+Old','-Old'))
+  $null=(New-Plan).Execute('restore-core',$false)
+  Assert-Result (!(Test-Path $journal) -and (Test-Path $folder) -and (New-Plan).Core.CanInstall) 'missing entry blocks reinstall'
+  Write-Text $list $old
+  'PASS copied profile, custom configuration, removed previous DLL and missing entry recovery'
+  $null=(New-Plan).Execute('install',$false)
+  Write-Text $list ((Read-Text $list).Replace('-Disabled','+Disabled'))
+  Write-Text $other "+$name"
+  $null=(New-Plan).Execute('restore-core',$false)
+  Assert-Result ((Read-Text $list) -ceq $old.Replace('-Disabled','+Disabled') -and (Test-Path $folder)) 'shared folder or unrelated edits lost'
+  Write-Text "$dir\overwrite\marker" 'x'
+  $null=[IO.Directory]::CreateDirectory("$dir\overwrite\SKSE\Plugins")
+  Write-Text "$dir\overwrite\SKSE\Plugins\ActiveStartupSuite.ini" 'x'
+  Assert-Result (!(New-Plan).CanStart($true)) 'split ini accepted'
+  'PASS old version switch, changed order, shared folder, conflicts, stale preview, rollback and damaged records'
+ }elseif($key -eq 'se'){
+  [IO.File]::Move("$dir\usvfs_x64.dll","$dir\keep.dll")
+  Write-Text "$dir\usvfs_x64.dll" 'unknown'
+  $p=New-Plan
+  Assert-Result ($p.CanStart($false) -and !$p.CanStart($true)) 'unsupported option isolation'
+  Save-Preview 'partial' $true
+  $null=$p.Execute('install',$false)
+  Assert-Result ((Read-Text "$dir\usvfs_x64.dll") -ceq 'unknown') 'unknown was replaced'
+  $null=(New-Plan).Execute('restore-core',$false)
+  $manual="$dir\mods\Manual RC2"
+  $stream=$asm.GetManifestResourceStream('Core.zip')
+  $manualZip=New-Object IO.Compression.ZipArchive($stream)
+  try{[IO.Compression.ZipFileExtensions]::ExtractToDirectory($manualZip,$manual)}
+  finally{$manualZip.Dispose();$stream.Dispose()}
+  Write-Text $list ("+Manual RC2"+[Environment]::NewLine+$old)
+  $p=New-Plan
+  Assert-Result ($p.Core.Active -and !$p.Core.Undo -and !$p.CanStart($false)) 'manual RC 2 duplicate'
+  Write-Text $list $old
+  Write-Text $ini ((Read-Text $ini).Replace('gamePath=@ByteArray(','gamePath=@ByteArray(Z:/missing/'))
+  Assert-Result (!(New-Plan).CanStart($false)) 'missing game'
+  'PASS unsupported shared file, core only, manual RC2 and missing game'
+ }
+}
+if($Log){
+ $buffer=New-Object Text.StringBuilder
+ $status=$plan::ReadLog($Log,[datetime]::MinValue,$buffer)
+ Assert-Result ($status.Contains('가속 8건') -and $buffer.ToString().Contains('OARNames')) "log $status"
+ Assert-Result ($buffer.ToString().Contains('PluginFileMap') -and $buffer.ToString().Contains('DynamicCastCache')) 'missing loader'
+ $test="$Root\log.txt"
+ Write-Text $test ((Read-Text $Log).Replace('different=0','different=1'))
+ Assert-Result ($plan::ReadLog($test,[datetime]::MinValue,$buffer).Contains('오류')) 'difference missed'
+ Write-Text $test ((Read-Text $Log)+[Environment]::NewLine+'SUITE_TEXT feature=Modex state=active checked=1 used=3 different=0 restored=0')
+ Assert-Result ($plan::ReadLog($test,[datetime]::MinValue,$buffer).Contains('오류')) 'text restoration missed'
+ Assert-Result ($plan::ReadLog($Log,[datetime]::MaxValue,$buffer).Contains('확인 전')) 'stale log'
+ Write-Text $test ((Read-Text $Log).Replace('reason=applied','reason=missing'))
+ Assert-Result ($plan::ReadLog($test,[datetime]::MinValue,$buffer).Contains('모드 연동 가속 0건')) 'missing target shown as accelerated'
+ 'PASS real menu, compatibility rows, stale log, mismatch'
+}

@@ -22,7 +22,7 @@ public sealed class Boost {
     }
     static void Check(string path) {
         if ((File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0)
-            throw new IOException("연결된 경로는 지원하지 않습니다. 실제 경로를 선택하세요. " + Path.GetFileName(path));
+            throw new IOException("연결된 경로는 지원하지 않습니다. / Select a non-linked path. " + Path.GetFileName(path));
     }
     static void Expect(string path, string sha) {
         if (Hash(path) != sha) throw new IOException("파일 불일치 / File mismatch: " + Path.GetFileName(path));
@@ -31,7 +31,7 @@ public sealed class Boost {
         var path = Path.GetFullPath(exe);
         if (!String.Equals(Path.GetFileName(path),"ModOrganizer.exe",StringComparison.OrdinalIgnoreCase)
             || path.StartsWith(@"\\") || new DriveInfo(Path.GetPathRoot(path)).DriveType != DriveType.Fixed)
-            throw new IOException("로컬 디스크의 ModOrganizer.exe를 선택하세요.");
+            throw new IOException("로컬 디스크의 ModOrganizer.exe를 선택하세요. / Select ModOrganizer.exe on a local drive.");
         root = Path.GetDirectoryName(path);
         for (var d = new DirectoryInfo(root); d != null; d = d.Parent) Check(d.FullName);
         backup = Path.Combine(root,BackupFolder);
@@ -93,17 +93,17 @@ public sealed class Boost {
         CheckOther();
         if (Pins.Selected.Contains("ModOrganizer.exe")) {
             Check(Target("dlls"));
-            if(File.Exists(Target("Qt6Core.dll"))) throw new IOException("별도 Qt6Core.dll 감지. 기본판을 사용하세요.");
+            if(File.Exists(Target("Qt6Core.dll"))) throw new IOException("별도 Qt6Core.dll 감지 · 본체만 사용하세요. / Extra Qt6Core.dll · use core only.");
             Expect(Target(@"dlls\Qt6Core.dll"),"009C9EC26DCF18236A9213E76C7EA51C51197B943B061387E415D8651EF2EC8A");
         }
         foreach(var arch in (Pins.Selected.Length==1 ? new[]{Environment.SystemDirectory} : new[]{Environment.SystemDirectory,Environment.GetFolderPath(Environment.SpecialFolder.SystemX86)})) {
             var version=FileVersionInfo.GetVersionInfo(Path.Combine(arch,"msvcp140.dll"));
             if (version.FileMajorPart!=14 || version.FileMinorPart<(arch==Environment.SystemDirectory?50:44)
                 || !File.Exists(Path.Combine(arch,"msvcp140_atomic_wait.dll")))
-                throw new IOException("Microsoft Visual C++ x64 14.50 / x86 14.44 이상을 확인하세요.");
+                throw new IOException("Microsoft Visual C++ x64 14.50 / x86 14.44 이상 필요 / or newer required.");
         }
     }
-    static void Idle() {
+    internal static void Idle() {
         int me=Process.GetCurrentProcess().Id;
         foreach(var p in Process.GetProcesses()) using(p) {
             if(p.Id==me) continue;
@@ -180,7 +180,7 @@ public sealed class Boost {
     }
     public void Apply(bool install) {
         using(var mutex=new Mutex(false,@"Local\ActiveStartupSuite-USVFS-2P1")) {
-            try { if(!mutex.WaitOne(0)) throw new IOException("다른 작업이 진행 중입니다."); }
+            try { if(!mutex.WaitOne(0)) throw new IOException("다른 작업이 진행 중입니다. / Another operation is in progress."); }
             catch(AbandonedMutexException) { /* ownership recovered, revalidate below */ }
             try {
                 Idle();
@@ -188,7 +188,7 @@ public sealed class Boost {
                 int expected=install ? Pins.Selected.Length : 0;
                 if(old==expected) return;
                 if (install) {
-                    if(old!=0) throw new IOException("일부만 적용됨. 원본 복구를 먼저 실행하세요.");
+                    if(old!=0) throw new IOException("일부만 적용됨. 원본 복구를 먼저 실행하세요. / Partial installation. Restore originals first.");
                     CanInstall();
                     Directory.CreateDirectory(backup);
                     Check(backup);
@@ -196,11 +196,11 @@ public sealed class Boost {
                 }
                 try {
                     foreach(var n in Pins.Selected) Switch(n,install);
-                    if(Inspect()!=expected) throw new IOException("상태 재확인 필요");
+                    if(Inspect()!=expected) throw new IOException("상태 재확인 필요 / Check the installation again.");
                 } catch(Exception fault) {
                     if(install) {
                         try { foreach(var n in Pins.Selected.Reverse()) Switch(n,false); }
-                        catch(Exception rollback) { throw new AggregateException("게임을 실행하지 말고 원본 복구를 다시 시도하세요. " + rollback.Message,fault,rollback); }
+                        catch(Exception rollback) { throw new AggregateException("게임을 실행하지 말고 원본 복구를 다시 시도하세요. / Retry restore before launching the game. " + rollback.Message,fault,rollback); }
                     }
                     throw;
                 }
@@ -208,6 +208,7 @@ public sealed class Boost {
         }
     }
 }
+#if !FULL_SETUP
 public sealed class Manager : Form {
     TextBox path = new TextBox();
     Label message=new Label();
@@ -359,3 +360,4 @@ public sealed class Manager : Form {
     }
     [STAThread] public static void Main(){Application.EnableVisualStyles();Application.Run(new Manager());}
 }
+#endif

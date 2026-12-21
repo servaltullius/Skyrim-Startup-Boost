@@ -128,6 +128,16 @@ class WindowStateTest(unittest.TestCase):
                     "different=0 pixels=174182400 sequence=07c88deee0f667e0\n"
                     "[I] IMAGE_RESULT ready=1 other=0 disable=0\n")
             self.assertEqual(installed.image_result(log, audit)["sequence"], "07c88deee0f667e0")
+            native_4k = log.replace(f"PHOTO_RESIZE installed=1 native=0 checked={checked} used={used}",
+                                    "PHOTO_RESIZE installed=0 native=0 checked=0 used=0")
+            self.assertEqual(installed.image_result(native_4k, audit, display="3840x2160"),
+                             installed.image_result(log, audit))
+            for invalid, display in ((native_4k, "2560x1440"), (log, "3840x2160"), (log, "1920x1080"),
+                                     (native_4k.replace("eligible=21", "eligible=20"), "3840x2160"),
+                                     (native_4k.replace("installed=0", "installed=1"), "3840x2160"),
+                                     (native_4k.replace("checked=0 used=0", "checked=1 used=0"), "3840x2160")):
+                with self.assertRaises(ValueError):
+                    installed.image_result(invalid, audit, display=display)
             for bad in (log + log, log.replace("different=0 disable", "different=1 disable"),
                         log.replace("native=0", "native=1"), log.replace("eligible=21", "eligible=20"),
                         log.replace("other=0", "other=1"), log.replace("PHOTO_RESIZE", "NO_RESIZE"),

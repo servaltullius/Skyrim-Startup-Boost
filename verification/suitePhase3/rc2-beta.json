@@ -1,0 +1,325 @@
+{
+  "version": "1.2.3.4-rc.2",
+  "status": "4K verification of RC 2, GitHub beta prerelease",
+  "evidence_date": "2026-12-21 KST",
+  "context": "One PC, Steam 1.6.1170, personal MO2 and USVFS, cloned local saves, 3840x2160 120 Hz, shortcut to SKSE, 4261 plugins",
+  "timing": "MO2 process start to input-ready menu. First load includes the known warning. Single trials, no performance guarantee.",
+  "suite": {
+    "ActiveStartupSuite.dll": "2dc5cf3c03edbb05d88c81a92d141b889e926d7a1666536502ee53dadea73dd9",
+    "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+  },
+  "archives": {
+    "Boost-1.2.3.4-rc.2-Sources.zip": "754a6c784988d4835b393ea60e384630b89d4d1302251439dd839ca794bdcaaa",
+    "Boost-Dependencies-1.2.3.1.zip": "19b4c857ad3edfb7685a91a6872fce144eed72f36e4671a5d745fc6f95e74605",
+    "Skyrim-Startup-Boost-SKSE-1.2.3.4-rc.2-MO2.zip": "94a171713cf4db097b70989d01cec66cafb325ca4ba1d9470411cf96b4f4a153"
+  },
+  "comparison": "B50 and B51 used different saves or conditions. T372 and T373 used their own new indoor save for the last reload with zero missing masters.",
+  "trials": {
+    "T368": {
+      "mode": "image-audit",
+      "mo_to_ready_s": 60.061,
+      "workload": {
+        "startup": {
+          "samples": 58,
+          "poe_samples": 0,
+          "poe_cpu_progress": false,
+          "compiler_samples": 0,
+          "min_free_GiB": 19.11,
+          "average_cpu_pct": 29.24,
+          "largest_gap_s": 1.07
+        },
+        "session": {
+          "samples": 63,
+          "poe_samples": 0,
+          "poe_cpu_progress": false,
+          "compiler_samples": 0,
+          "min_free_GiB": 19.11,
+          "average_cpu_pct": 27.77,
+          "largest_gap_s": 1.07
+        }
+      },
+      "kid_rows": 5786,
+      "high_heel": 499,
+      "restored_files": 355,
+      "runtime_diff": 0,
+      "exit": 0,
+      "faults": [],
+      "suite_log_sha256": "ab9e1a5ab17569b0fcc884e7829e10963ef669374628f6a157595760075e5889",
+      "active": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "OARRefresh",
+        "OARNames"
+      ]
+    },
+    "T369": {
+      "mode": "image-trial",
+      "mo_to_ready_s": 61.041,
+      "workload": {
+        "startup": {
+          "samples": 60,
+          "poe_samples": 0,
+          "poe_cpu_progress": false,
+          "compiler_samples": 0,
+          "min_free_GiB": 17.15,
+          "average_cpu_pct": 34.17,
+          "largest_gap_s": 1.11
+        },
+        "session": {
+          "samples": 126,
+          "poe_samples": 0,
+          "poe_cpu_progress": false,
+          "compiler_samples": 0,
+          "min_free_GiB": 14.14,
+          "average_cpu_pct": 29.91,
+          "largest_gap_s": 1.11
+        }
+      },
+      "kid_rows": 5786,
+      "high_heel": 499,
+      "restored_files": 355,
+      "runtime_diff": 0,
+      "exit": 0,
+      "faults": [],
+      "suite_log_sha256": "f1de959129412b9d435ac4a9a0961bff84740efac62cdfd829fa8be5a72789ec",
+      "active": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "first_load_s": 21.028,
+      "matched_world_signatures": 6,
+      "incomplete": "Test driver argument collision before movement. Excluded from route comparisons."
+    },
+    "T370": {
+      "mode": "image-trial",
+      "mo_to_ready_s": 58.978,
+      "workload": {
+        "startup": {
+          "samples": 57,
+          "poe_samples": 0,
+          "poe_cpu_progress": false,
+          "compiler_samples": 0,
+          "min_free_GiB": 18.27,
+          "average_cpu_pct": 32.37,
+          "largest_gap_s": 1.43
+        },
+        "session": {
+          "samples": 731,
+          "poe_samples": 0,
+          "poe_cpu_progress": false,
+          "compiler_samples": 0,
+          "min_free_GiB": 10.66,
+          "average_cpu_pct": 28.42,
+          "largest_gap_s": 1.43
+        }
+      },
+      "kid_rows": 5786,
+      "high_heel": 503,
+      "restored_files": 355,
+      "runtime_diff": 0,
+      "exit": 0,
+      "faults": [],
+      "suite_log_sha256": "4d2d5fbdb5627bca271e4db2114898eea283fd6ca70ab1d85bda7ec1dc487fe0",
+      "active": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "first_load_s": 20.5,
+      "matched_world_signatures": 6,
+      "incomplete": {
+        "segments": 5,
+        "play_save_pairs": 2,
+        "new_reload_success": 2,
+        "input_missing": 3,
+        "new_missing": 0,
+        "outcome": "In-game original reload returned to the main menu. No second prompt or final forced travel.",
+        "play_sha256": "4eec32f5d862e5808e31de29f7fa4b0917c851a5df68f501aa6c04d1988db839"
+      }
+    },
+    "T371": {
+      "mode": "release-off",
+      "mo_to_ready_s": 207.393,
+      "workload": {
+        "startup": {
+          "samples": 202,
+          "poe_samples": 0,
+          "poe_cpu_progress": false,
+          "compiler_samples": 0,
+          "min_free_GiB": 18.83,
+          "average_cpu_pct": 29.12,
+          "largest_gap_s": 1.07
+        },
+        "session": {
+          "samples": 879,
+          "poe_samples": 0,
+          "poe_cpu_progress": false,
+          "compiler_samples": 0,
+          "min_free_GiB": 11.63,
+          "average_cpu_pct": 28.7,
+          "largest_gap_s": 1.07
+        }
+      },
+      "kid_rows": 5786,
+      "high_heel": 503,
+      "restored_files": 355,
+      "runtime_diff": 0,
+      "exit": 0,
+      "faults": [
+        {
+          "module": "Save&LoadAcceleratorForSKSECosaves.dll",
+          "rva": "0x6a65",
+          "exception": "0xc0000005",
+          "access": "write",
+          "dump_sha256": "a804c40a7eab9dab2b2eb0eff0e218b8e065f6578f9ffc4056f1b240e37fce3b",
+          "log_sha256": "8e2a060589f06f9f86a810fa3078f662c697196040a7996f2ba222eb4b163033"
+        }
+      ],
+      "first_load_s": 21.14,
+      "matched_world_signatures": 6,
+      "incomplete": {
+        "segments": 5,
+        "play_save_pairs": 2,
+        "new_reload_success": 2,
+        "input_missing": 3,
+        "new_missing": 0,
+        "outcome": "In-game original reload returned to the main menu. No second prompt or final forced travel.",
+        "play_sha256": "7dbf01ab74c6dd82dbb0ce7a997c902296339c71bdc146aae8e53ab86366e8b1"
+      }
+    },
+    "T372": {
+      "mode": "release-off",
+      "mo_to_ready_s": 195.394,
+      "workload": {
+        "startup": {
+          "samples": 190,
+          "poe_samples": 0,
+          "poe_cpu_progress": false,
+          "compiler_samples": 0,
+          "min_free_GiB": 17.77,
+          "average_cpu_pct": 35.92,
+          "largest_gap_s": 1.14
+        },
+        "session": {
+          "samples": 969,
+          "poe_samples": 0,
+          "poe_cpu_progress": false,
+          "compiler_samples": 0,
+          "min_free_GiB": 9.81,
+          "average_cpu_pct": 34.49,
+          "largest_gap_s": 1.14
+        }
+      },
+      "kid_rows": 5786,
+      "high_heel": 499,
+      "restored_files": 355,
+      "runtime_diff": 0,
+      "exit": 0,
+      "faults": [],
+      "first_load_s": 21.612,
+      "matched_world_signatures": 6,
+      "route": {
+        "reload_indoor": "_Play_0",
+        "segments": 7,
+        "seconds": 730.5,
+        "journal_cycles": 2,
+        "play_save_pairs": 2,
+        "reloads": 3,
+        "travel_units": 34159,
+        "movement_samples": 10,
+        "moved_over_one_unit": 8,
+        "world_samples": 72,
+        "combat_samples": 0,
+        "vm_overstress": 1,
+        "max_frozen": 0,
+        "riverwood_after_request_s": 101.7,
+        "riverwood_after_arrival_samples": 7,
+        "play_sha256": "c272b7aea67fb677877de95d243924da05ee6a4671d1ee80544efa9cf789d38a"
+      }
+    },
+    "T373": {
+      "mode": "image-trial",
+      "mo_to_ready_s": 62.396,
+      "workload": {
+        "startup": {
+          "samples": 61,
+          "poe_samples": 0,
+          "poe_cpu_progress": false,
+          "compiler_samples": 0,
+          "min_free_GiB": 16.72,
+          "average_cpu_pct": 41.65,
+          "largest_gap_s": 1.54
+        },
+        "session": {
+          "samples": 839,
+          "poe_samples": 0,
+          "poe_cpu_progress": false,
+          "compiler_samples": 0,
+          "min_free_GiB": 10.87,
+          "average_cpu_pct": 38.18,
+          "largest_gap_s": 1.54
+        }
+      },
+      "kid_rows": 5786,
+      "high_heel": 503,
+      "restored_files": 355,
+      "runtime_diff": 0,
+      "exit": 0,
+      "faults": [],
+      "suite_log_sha256": "6bbfeff503e17aab03c6cd8050b631f141425162ad6d5ef6f6b61b8e83ed63a9",
+      "active": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "first_load_s": 21.533,
+      "matched_world_signatures": 6,
+      "route": {
+        "reload_indoor": "_Play_0",
+        "segments": 7,
+        "seconds": 730.2,
+        "journal_cycles": 2,
+        "play_save_pairs": 2,
+        "reloads": 3,
+        "travel_units": 34159,
+        "movement_samples": 10,
+        "moved_over_one_unit": 8,
+        "world_samples": 72,
+        "combat_samples": 0,
+        "vm_overstress": 0,
+        "max_frozen": 0,
+        "riverwood_after_request_s": 101.8,
+        "riverwood_after_arrival_samples": 7,
+        "play_sha256": "c9e8b698f34f8555adc96ced734f4292b4903d41560e2f3727f46807a1183407"
+      }
+    }
+  },
+  "cleanup": {
+    "duplicates_recycled": 2130,
+    "recycled_bytes": 12878035416
+  },
+  "checks": {
+    "python": 976,
+    "unsupported_runtime_rejection": true,
+    "poe2_observed": false
+  },
+  "release": "https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.4-rc.2"
+}

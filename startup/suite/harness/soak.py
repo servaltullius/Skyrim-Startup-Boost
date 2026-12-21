@@ -13,24 +13,39 @@ def run(port, pid, out, slot, phase, journey=False, probe=False):
 
     if SAVES_DIR.parent.name != "SPS Suite QA " + slot.removeprefix("SPS_Isolated_"):
         raise RuntimeError("Not an isolated session")
-    events = out / "play.jsonl"
-    started = time.monotonic()
 
-    def record(action, **data):
-        with events.open("a", encoding="utf8") as f:
-            f.write(json.dumps(dict(time=time.time(), phase=phase, action=action, **data)) + "\n")
+    def wait_save(name):
+        from integrity import wait_save_files_stable
+
+        return wait_save_files_stable(name)
 
     def call(tool, **body):
         reply = api(port, tool, body, timeout=20)
         if not reply.get("ok"):
-            record(
-                "failed",
+            log_event(
+                out, phase, "failed",
                 tool=tool,
                 operation=body.get("function", body.get("action")),
                 status=reply.get("status"),
             )
             raise RuntimeError((tool, body.get("action"), reply.get("status")))
         return unwrap(reply)
+
+    segment(pid, out, slot, phase, call, lambda: wait_world_ready(port, 90), SAVES_DIR,
+            wait_save, journey=journey, probe=probe)
+
+
+def log_event(out, phase, action, **data):
+    with (out / "play.jsonl").open("a", encoding="utf8") as f:
+        f.write(json.dumps(dict(time=time.time(), phase=phase, action=action, **data)) + "\n")
+
+
+def segment(pid, out, slot, phase, call, wait_ready, saves, wait_save, *, journey=False, probe=False):
+    """Share the original sequence between the historical and installed profile drivers."""
+    started = time.monotonic()
+
+    def record(action, **data):
+        log_event(out, phase, action, **data)
 
     def state():
         info = call("inspect", kind="state")
@@ -39,7 +54,7 @@ def run(port, pid, out, slot, phase, journey=False, probe=False):
         return info
 
     def ready():
-        wait_world_ready(port, 90)
+        wait_ready()
         st = state()
         menus = call("menu", action="list")
         if (
@@ -128,12 +143,10 @@ def run(port, pid, out, slot, phase, journey=False, probe=False):
     def save():
         name = f"{slot}_Play_{phase}"
         ready()
-        if any((SAVES_DIR / (name + ext)).exists() for ext in (".ess", ".skse")):
+        if any((saves / (name + ext)).exists() for ext in (".ess", ".skse")):
             raise RuntimeError("Slot collision")
         call("game", action="save", name=name)
-        from integrity import wait_save_files_stable
-
-        sizes = wait_save_files_stable(name)
+        sizes = wait_save(name)
         record("save", slot=name, sizes=sizes)
         reload(name)
 
