@@ -14,12 +14,17 @@ class Runtime7(unittest.TestCase):
         from startup.suite.harness import installed
         self.assertEqual(installed.RC1_DLL, pn.BUILDS[pn.RC1].lower())
         self.assertNotIn(installed.RC1_DLL, installed.PRIVATE_BUILDS)
+        self.assertEqual(installed.RC2_DLL, pn.BUILDS[pn.RC2].lower())
+        self.assertNotIn(installed.RC2_DLL, installed.PRIVATE_BUILDS)
+        self.assertNotEqual(installed.RC2_DLL, installed.RC1_DLL)
         with TemporaryDirectory() as tmp, patch.object(pkg, 'pe_exports', return_value=pkg.EXPORTS):
             folder = Path(tmp)
             (folder / 'ActiveStartupSuite.dll').write_bytes(b'LoaderWindow1')
             (folder / 'ActiveStartupSuite.ini').write_bytes(b'')
             with self.assertRaisesRegex(pkg.PackageError, 'experimental loader window'):
                 pn.assemble(folder, pn.RC1)
+            with self.assertRaisesRegex(pkg.PackageError, 'experimental loader window'):
+                pn.assemble(folder, pn.RC2)
 
     def test_pair_separation(self):
         base = (pkg.SUITE / 'Test6.ini').read_bytes()
@@ -33,9 +38,9 @@ class Runtime7(unittest.TestCase):
             folder = Path(tmp)
             (folder / 'ActiveStartupSuite.dll').write_bytes(b'wrong dll')
             for version, contents in ((pn.TEST7, base), (pn.TEST6, ini), (pn.TEST7, ini),
-                                      (pn.RC1, ini), (pn.RC1, base)):
+                                      (pn.RC1, ini), (pn.RC1, base), (pn.RC2, ini), (pn.RC2, base)):
                 (folder / 'ActiveStartupSuite.ini').write_bytes(contents)
-                reason = 'pinned pair' if contents == ini and version in (pn.TEST7, pn.RC1) else 'Wrong trial'
+                reason = 'pinned pair' if contents == ini and version in (pn.TEST7, pn.RC1, pn.RC2) else 'Wrong trial'
                 with self.assertRaisesRegex(pkg.PackageError, reason):
                     pn.assemble(folder, version)
 

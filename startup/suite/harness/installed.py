@@ -66,6 +66,7 @@ QHD_WINDOW_DLL = "fff468c7eeb6730a9463e1fff1d44556e265e73986a03f7cfe91489c89c6ed
 RELAY_BUILDS = (QHD_RELAY_DLL, QHD_WINDOW_DLL)
 PRIVATE_BUILDS = (QHD_DLL, QHD_FONTS_DLL, *RELAY_BUILDS)
 RC1_DLL = "b0c824538ad9d0e0fe14383cba0110f782832529838511e194c7bb211d19a375"
+RC2_DLL = "2dc5cf3c03edbb05d88c81a92d141b889e926d7a1666536502ee53dadea73dd9"
 FULL_PAIRS = {
     FULL14: FULL14_PAIR,
     FULL1232: {
@@ -601,6 +602,11 @@ def loader_window_result(suite):
 
 def full_profile_result(suite, loader, *, dll=None):
     """Check each outcome once, including the loader's separate DataLoader report."""
+    if dll == RC2_DLL:
+        from .compat import loader_decisions, text_decisions
+        require(not text_decisions(suite), "Unexpected alternative path in the specialized Full fixture")
+        require(all(row.startswith("active ") for row in loader_decisions(loader).values()),
+                "Incomplete Full loader evidence")
     lines = re.findall(r"\] \[(?:I|W)\] (.+)", suite)
     require(sum(bool(re.match(r"SUITE_INIT1 disabled=0 pid=\d+ modules=27\b", s)) for s in lines) == 1,
             "Expected all 27 Full settings")
@@ -613,7 +619,7 @@ def full_profile_result(suite, loader, *, dll=None):
             and "MISMATCHES 0, pageErrors 0, iatTamper 0," in mapped[0], "Invalid Full result DataLoader")
     if dll == QHD_WINDOW_DLL:
         loader_window_result(suite)
-    if dll == RC1_DLL:
+    if dll in (RC1_DLL, RC2_DLL):
         require("LoaderWindow1" not in suite, "Unexpected experimental loader window")
 
 
@@ -635,9 +641,11 @@ def menu_route_result(log, *, relay_build=False):
 
 def image_result(log, audit, *, dll=None):
     """Evidence for this PC's 21 4K overlays, downscaled to QHD by Photo Mode."""
-    from .compat import decisions, ROUTES
-    if dll in (QHD_FONTS_DLL, *RELAY_BUILDS, RC1_DLL) or "] MENU_FACE_ROUTE " in log:
-        menu_route_result(log, relay_build=dll in (*RELAY_BUILDS, RC1_DLL))
+    from .compat import decisions, ROUTES, text_decisions
+    if dll == RC2_DLL:
+        require(not text_decisions(log), "Unexpected text path in the Full image comparison")
+    if dll in (QHD_FONTS_DLL, *RELAY_BUILDS, RC1_DLL, RC2_DLL) or "] MENU_FACE_ROUTE " in log:
+        menu_route_result(log, relay_build=dll in (*RELAY_BUILDS, RC1_DLL, RC2_DLL))
     rows = decisions(log)
     require(rows.keys() == ROUTES.keys(), "Missing compatibility evidence")
     for name, row in rows.items():

@@ -347,6 +347,9 @@ namespace startup::suite::Images {
         }
         const Reader reader{{PluginImage::mapped(GetModuleHandleW(L"po3_PhotoMode.dll"))}};
         photo=reader.photo();
+#ifdef STARTUP_RUNTIME_170104
+        if (!photo) text::start(Module::Images);
+#endif
         wheel=Reader{{PluginImage::mapped(GetModuleHandleW(L"wheeler.dll"))}}.wheel();
         const bool hooks=(wheel || photo) && SuiteMinHook::initialize()==MH_OK;
         iconActive=hooks && installIcons();

@@ -16,6 +16,78 @@ def sample(audit=False):
 
 
 class SuiteCompatibility(unittest.TestCase):
+    def test_loader_update_report_only_counts_verified_startup(self):
+        log = ("[BSStringPoolFast] SUMMARY at kDataLoaded: on, CI (hits 10), CS (hits 2), checks 7, MISMATCHES 0\n"
+               "[PluginFileMap] SUMMARY at kDataLoaded: on, reads 2, checks 2, MISMATCHES 0, pageErrors 0, iatTamper 0\n"
+               "[DynamicCastCache] SUMMARY at kDataLoaded: on, hits ~21, checks 4, MISMATCHES 0\n"
+               "[DynamicCastCache] SUMMARY at kPostLoadGame: OFF, hits ~29, checks 9, MISMATCHES 0")
+        rows = compat.loader_decisions(log)
+        self.assertTrue(all(v.startswith("active ") for v in rows.values()))
+        self.assertIn("hits=12", rows["BSStringPoolFast"])
+        self.assertIn("hits=21", rows["DynamicCastCache"])
+        for old, new, status in (("reads 2", "reads 0", "unused"), ("checks 2", "checks 0", "unverified"),
+                                 ("iatTamper 0", "iatTamper 1", "error"), ("pageErrors 0", "", "incomplete"),
+                                 ("MISMATCHES 0", "MISMATCHES 9", "error"), ("on,", "OFF,", "inactive"),
+                                 ("kDataLoaded", "kSaveGame", "unreported")):
+            prior = log.replace(old, new)
+            self.assertTrue(compat.loader_decisions(prior)["PluginFileMap"].startswith(status))
+            report = list(compat.update_report("", loader=log, previous_loader=prior))
+            self.assertIn(status, report[-5])
+        with self.assertRaises(ValueError):
+            compat.loader_decisions(log + "\n" + log)
+
+    def test_rc2_full_rejects_text_even_if_unused(self):
+        row = "[I] SUITE_TEXT feature=Modex state=unused checked=0 used=0 different=0 restored=1"
+        with self.assertRaisesRegex(ValueError, "alternative path"):
+            installed.full_profile_result(row, "", dll=installed.RC2_DLL)
+        with self.assertRaisesRegex(ValueError, "text path"):
+            installed.image_result(row, False, dll=installed.RC2_DLL)
+        with self.assertRaisesRegex(ValueError, "loader evidence"):
+            installed.full_profile_result("", "", dll=installed.RC2_DLL)
+
+    def test_optional_text_route_is_separate_and_validated(self):
+        from startup.suite.harness.check_runtime import check_text_routes
+        row = ("[I] SUITE_TEXT feature=Modex state=active checked=3 used=5 "
+               "different=0 restored=1")
+        photo = row.replace("Modex", "PhotoMode")
+        check_text_routes("", "before")
+        check_text_routes(row, "after")
+        check_text_routes(row + "\n" + photo, "combined")
+        self.assertEqual({}, compat.decisions(row))
+        self.assertIn("text state=active", list(compat.update_report(row))[-1])
+        self.assertIn("text unreported was=active", list(compat.update_report("", row))[-1])
+        for bad in (row + "\n" + row, row.replace("active", "verified"), row.replace("used=5", "used=0"),
+                    row.replace("checked=3", "checked=0"), row.replace("different=0", "different=1"),
+                    row.replace("restored=1", "restored=0"), row.replace("Modex", "KID"), row[:-1]):
+            with self.assertRaises(ValueError):
+                compat.text_decisions(bad)
+        for state, fields in (("verified", "checked=2 used=0 different=0 restored=1"),
+                              ("unused", "checked=0 used=0 different=0 restored=1"),
+                              ("unavailable", "checked=0 used=0 different=0 restored=1"),
+                              ("mismatch", "checked=3 used=1 different=1 restored=1"),
+                              ("error", "checked=3 used=1 different=0 restored=0")):
+            line = f"[I] SUITE_TEXT feature=Modex state={state} {fields}"
+            self.assertEqual(compat.text_decisions(line)["Modex"]["state"], state)
+            with self.assertRaises(ValueError):
+                check_text_routes(line, "after")
+        for text, mode in ((row, "before"), (row, "combined"), ("", "after"), (photo, "after")):
+            with self.assertRaises(ValueError):
+                check_text_routes(text, mode)
+        with self.assertRaises(ValueError):
+            compat.check_full(sample() + "\n" + row, "on")
+
+    def test_updated_profile_needs_verified_shared_work(self):
+        from startup.suite.harness.check_runtime import check_shared_work
+        text = ("[BSStringPoolFast] SUMMARY at kDataLoaded: on, CI 30 (hits 23), checks 7, MISMATCHES 0\n"
+                "[PluginFileMap] SUMMARY at kPostLoadGame: on, reads 2, checks 2, MISMATCHES 0\n"
+                "[DynamicCastCache] SUMMARY at kPostLoadGame: OFF, hits ~21, checks 4, MISMATCHES 0")
+        check_shared_work(text)
+        for bad in (text.replace("reads 2", "reads 0"), text.replace("hits ~21", "hits ~0"),
+                    text.replace("checks 7", "checks 0"), text.replace("MISMATCHES 0", "MISMATCHES 1"),
+                    text.split("\n", 1)[1], text + "\n" + text):
+            with self.assertRaises(ValueError):
+                check_shared_work(bad)
+
     def test_release(self):
         for audit in (True, False):
             log = sample(audit)

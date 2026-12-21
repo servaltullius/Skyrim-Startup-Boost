@@ -6,10 +6,10 @@ from pathlib import Path
 import re
 
 from .check_exit import check_exit, check_oar_exit
-from .compat import ROUTES, decisions
-from ..package_nexus import BUILDS, RC1, TEST7, TEST7_INI
+from .compat import ROUTES, decisions, text_decisions
+from ..package_nexus import BUILDS, RC1, RC2, TEST7, TEST7_INI
 
-METADATA = {TEST7: "01020032", RC1: "01020033"}
+METADATA = {TEST7: "01020032", RC1: "01020033", RC2: "01020034"}
 
 RUNTIMES = {
     'se': ('1.5.97', '2.0.20', '01050610', 27),
@@ -29,7 +29,9 @@ def require(value, message):
 
 def check_runtime(run: Path, fixture: str, *, release=TEST7, mods=None):
     require(release in METADATA, "Unknown runtime build")
-    require(mods is None or (release == RC1 and fixture == 'prev' and mods in ('before', 'after')),
+    require(mods is None or (fixture == 'prev' and (
+            (release == RC1 and mods in ('before', 'after')) or
+            (release == RC2 and mods in ('before', 'after', 'combined')))),
             'Unexpected update profile')
     version, skse, packed, modules = RUNTIMES[fixture]
     check_exit(run)
@@ -79,11 +81,15 @@ def check_runtime(run: Path, fixture: str, *, release=TEST7, mods=None):
     loader = read(logs / 'ActiveStartupSuite.Loader.log')
     mapped = re.search(r'\[PluginFileMap\] SUMMARY at kPostLoadGame: on, files mapped ([1-9]\d*) ', loader)
     require(mapped and not re.search(r'(?:MISMATCHES|pageErrors|iatTamper) [1-9]', loader), 'Loader mismatch')
-    if release == RC1:
+    if release in (RC1, RC2):
         require('LoaderWindow1' not in suite, 'Experimental loader window in RC')
         check_rc_routes(suite, fixture, mods)
         if mods:
             check_mod_update(logs, overlay, mods)
+    if release == RC2:
+        check_text_routes(suite, mods)
+        if mods:
+            check_shared_work(loader)
     check_features(logs, suite, fixture)
     if fixture == 'se':
         check_oar_exit(run, menu_preload=True, reload=True, modules=modules)
@@ -144,14 +150,33 @@ def check_features(logs: Path, suite: str, fixture: str):
                 'KID fixture mismatch')
 
 
+def check_shared_work(loader):
+    """Require actual work in the engine even if an individual mod changes ABI."""
+    for name, stage, metric in (('BSStringPoolFast', 'DataLoaded', 'hits'),
+                                ('PluginFileMap', 'PostLoadGame', 'reads'),
+                                ('DynamicCastCache', 'PostLoadGame', 'hits')):
+        rows = re.findall(rf'\[{name}\] SUMMARY at k{stage}: ([^\n]+)', loader)
+        require(len(rows) == 1 and re.search(rf'\b{metric} ~?[1-9]\d*\b', rows[0]) and
+                re.search(r'\bchecks [1-9]\d*, MISMATCHES 0\b', rows[0]), f'No verified work for {name}')
+
+
+def check_text_routes(suite, mods):
+    rows = text_decisions(suite)
+    expected = {'Modex', 'PhotoMode'} if mods == 'combined' else {'Modex'} if mods == 'after' else set()
+    require(rows.keys() == expected, 'Unexpected or missing text integration')
+    for name, row in rows.items():
+        require(row['state'] == 'active' and row['checked'] and row['used'] and
+                row['restored'] and not row['different'], f'No verified text acceleration for {name}')
+
+
 def check_rc_routes(suite, fixture, mods=None):
     rows = decisions(suite)
     require(rows.keys() == ROUTES.keys(), 'Missing compatibility decision')
     for name, row in rows.items():
-        if name == 'Modex' and mods:
+        if (name == 'Modex' and mods) or (name == 'PhotoMode' and mods == 'combined'):
             expected = ('active', 'applied') if mods == 'before' else ('native', 'unsupported')
             require((row['state'], row['reason']) == expected and not row['image'].endswith('-00000000'),
-                    'Unexpected Modex update decision')
+                    f'Unexpected {name} update decision')
             continue
         se_reasons = {'Wheeler': 'runtime', 'OARRefresh': 'runtime_or_existing',
                       'OARNames': 'absent_runtime_or_existing'}
@@ -169,13 +194,22 @@ def check_mod_update(logs, overlay, mods):
             'bdca47f63131972a0767bf1f6be44084dc4e85dca04f6811e83822759086f5a4',
             '5191d62c0baf864146c5c4dfed9b5d3143f48013d4fa936e309a1244297b6496')
     skse = read(logs / 'skse64.log')
-    for name, digest in zip(('Modex.dll', 'po3_KeywordItemDistributor.dll', 'po3_Tweaks.dll'),
-                            (*pair, '41a1bf46ce1f44784e112da46b6092a9335f80016d7b4359d68c509ee639864b')):
+    binaries = {'Modex.dll': pair[0], 'po3_KeywordItemDistributor.dll': pair[1],
+                'po3_Tweaks.dll': '41a1bf46ce1f44784e112da46b6092a9335f80016d7b4359d68c509ee639864b'}
+    if mods == 'combined':
+        binaries.update({
+            'po3_PhotoMode.dll': 'a0d431489c68858ccb2e022bf3e512859bfe2e4fe82f133132f82028f3451956',
+            'RaceSwapper.dll': '5d3fbdc2a6434776a2a28c8c5a8b204671903aaf09c681128eee5d5bb90f5a9a',
+        })
+        require('Installed console command' in read(logs / 'po3_PhotoMode.log')
+                and 'Finished categorizing' in read(logs / 'RaceSwapper.log'), 'Incomplete mod initialization')
+    for name, digest in binaries.items():
         require(hashlib.sha256((overlay / name).read_bytes()).hexdigest() == digest
                 and re.search(rf'^plugin {re.escape(name)} .* loaded correctly', skse, re.M),
                 f'Unexpected update input {name}')
     modex = read(logs / 'Modex.log')
     require('Modex API Ready.' in modex and '[error]' not in modex, 'Modex initialization failed')
+    require(modex.count('Cached 2347 cells from 5 mods. Raw records 73723') == 1, 'Modex result changed')
     kid = read(logs / 'po3_KeywordItemDistributor.log')
     folder = 'Data\\' if old else 'Data\\KeywordItemDistributor\\'
     require(folder + 'BoostSample_KID.ini' in kid and

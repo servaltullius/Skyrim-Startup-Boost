@@ -159,6 +159,18 @@ namespace startup::suite::ModexCells {
         }
     }
 
+#ifdef STARTUP_RUNTIME_170104
+    // Modex reads UI data before InputLoaded. A structural match here only
+    // suppresses the fallback. It never authorizes a TESFile operation.
+    void probeText() {
+        std::scoped_lock lock(lifetime);
+        if (closed || started || REL::Module::get().version()!=SKSE::RUNTIME_SSE_1_6_1170) return;
+        const auto image=GetModuleHandleW(L"Modex.dll");
+        if (image && !Reader{{PluginImage::mapped(image)}}.find(false))
+            text::start(Module::ModexCells);
+    }
+#endif
+
     void begin() {
         std::scoped_lock lock(lifetime);
         if (closed || started) return;

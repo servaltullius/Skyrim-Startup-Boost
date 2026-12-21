@@ -28,9 +28,33 @@ def decisions(log):
     return rows
 
 
+TEXT_ROW = re.compile(r"feature=(Modex|PhotoMode) state=(active|verified|unused|unavailable|mismatch|error) "
+                      r"checked=(\d+) used=(\d+) different=(\d+) restored=([01])")
+
+
+def text_decisions(log):
+    """Read the optional Windows conversion path separately from specialized work."""
+    rows = {}
+    for line in log.splitlines():
+        if "] SUITE_TEXT " not in line:
+            continue
+        row = TEXT_ROW.fullmatch(line.split("] SUITE_TEXT ", 1)[1])
+        require(row, "Malformed SUITE_TEXT row")
+        name, state, *counts = row.groups()
+        checked, used, different, restored = map(int, counts)
+        require(name not in rows and different <= checked and (not used or checked),
+                "Duplicate or unverified conversion")
+        expected = ({"error"} if not restored else {"mismatch"} if different else {"active"} if used
+                    else {"verified"} if checked else {"unused", "unavailable"})
+        require(state in expected, "Inconsistent conversion counters")
+        rows[name] = dict(state=state, checked=checked, used=used, different=different, restored=restored)
+    return rows
+
+
 def check_full(log, mode):
     """A local release measurement must actually exercise all eight routes."""
     rows = decisions(log)
+    require(not text_decisions(log), "Unexpected alternative path in the specialized Full fixture")
     require(mode in ("audit", "on") and rows.keys() == ROUTES.keys(), "Incomplete compatibility evidence")
     target = ("verified", "audit") if mode == "audit" else ("active", "applied")
     for name, row in rows.items():
@@ -72,19 +96,66 @@ def extra_evidence(log):
         yield name, " / ".join(lines) or "unreported"
 
 
-def update_report(log, previous=""):
+def loader_decisions(log):
+    """Use the startup snapshot. A later save may already have retired the cache."""
+    rows = {}
+    for name, metric in (("PluginFileMap", "reads"), ("BSStringPoolFast", "hits"),
+                         ("DynamicCastCache", "hits")):
+        lines = re.findall(rf"\[{name}\] SUMMARY at kDataLoaded: ([^\r\n]+)", log)
+        if not lines:
+            rows[name] = "unreported"
+            continue
+        require(len(lines) == 1, f"Duplicate startup summary for {name}")
+        line = lines[0]
+        counts = re.findall(rf"\b{metric} ~?(\d+)\b", line)
+        checks = re.search(r"\bchecks (\d+), MISMATCHES (\d+)\b", line)
+        pages = re.search(r"\bpageErrors (\d+), iatTamper (\d+)\b", line)
+        if re.search(r"\b(?:MISMATCHES|pageErrors|iatTamper) [1-9]", line):
+            rows[name] = "error " + line
+        elif not line.startswith("on,"):
+            rows[name] = "inactive " + line
+        elif not counts or not checks or (name == "PluginFileMap" and not pages):
+            rows[name] = "incomplete"
+        else:
+            # The string pool reports case-sensitive and insensitive hits separately.
+            used, checked = sum(map(int, counts)), int(checks[1])
+            state = "active" if used and checked else "unverified" if used else "unused"
+            rows[name] = f"{state} {metric}={used} checked={checked} different=0"
+    return rows
+
+
+def update_report(log, previous="", *, loader=None, previous_loader=None):
     yield from describe(log, previous)
     prior = dict(extra_evidence(previous))
     for name, value in extra_evidence(log):
         yield f"{name:12} {value}"
         if previous and prior[name] != value:
             yield f"{'previous':12} {prior[name]}"
+    current, before = text_decisions(log), text_decisions(previous)
+    for name in sorted(current.keys() | before.keys()):
+        row = current.get(name)
+        state = (" ".join(f"{k}={v}" for k, v in row.items()) if row else "unreported")
+        old = f" was={before[name]['state']}" if name in before else ""
+        yield f"{name:12} text {state}{old}"
+    if loader is not None:
+        prior = loader_decisions(previous_loader) if previous_loader is not None else {}
+        for name, status in loader_decisions(loader).items():
+            yield f"{name:16} {status}"
+            if name in prior:
+                yield f"{'previous':16} {prior[name]}"
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("log", type=Path)
     parser.add_argument("--previous", type=Path)
+    parser.add_argument("--loader", type=Path, help="ActiveStartupSuite.Loader.log from the same run")
+    parser.add_argument("--previous-loader", type=Path, help="Loader log from the previous run")
     args = parser.parse_args()
+    if args.previous_loader and not (args.loader and args.previous):
+        parser.error("--previous-loader requires --loader and --previous")
     print(*update_report(args.log.read_text(encoding="utf-8-sig"),
-                         args.previous.read_text(encoding="utf-8-sig") if args.previous else ""), sep="\n")
+                         args.previous.read_text(encoding="utf-8-sig") if args.previous else "",
+                         loader=args.loader.read_text(encoding="utf-8-sig") if args.loader else None,
+                         previous_loader=args.previous_loader.read_text(encoding="utf-8-sig")
+                         if args.previous_loader else None), sep="\n")

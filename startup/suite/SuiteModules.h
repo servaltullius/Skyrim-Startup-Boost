@@ -129,6 +129,9 @@ namespace startup::suite {
 
 #ifdef STARTUP_SUITE_MODULE
     const Config& settings() noexcept;
+#ifdef STARTUP_RUNTIME_170104
+    namespace text { void start(Module); void finish(); }
+#endif
 #ifdef STARTUP_ARCHIVE_TRIAL
     namespace ArchivePrefetch { void start(); void cancel(); void finish(); }
 #endif
@@ -145,7 +148,12 @@ namespace startup::suite {
     namespace PgRules { void start(); void finish(); }
 #endif
 #ifdef STARTUP_MODEX_CELLS
-    namespace ModexCells { void begin(); void start(); void finish(); }
+    namespace ModexCells {
+#ifdef STARTUP_RUNTIME_170104
+        void probeText();
+#endif
+        void begin(); void start(); void finish();
+    }
 #endif
 #ifdef STARTUP_OAR_NAME_SCAN
     namespace OarNameScan { void start(); void finish(); }

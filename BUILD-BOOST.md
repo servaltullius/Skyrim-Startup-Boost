@@ -1,10 +1,16 @@
-# Skyrim Startup Boost – SKSE | RC 1 and previous test releases
+# Skyrim Startup Boost – SKSE | RC 2 and previous test releases
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
 
+## RC 2 · 1.2.3.4
+
+Use `Boost-1.2.3.4-rc.2-Sources.zip` with the Test 6 dependencies. Follow the Test 6 build below and add `-Runtime170104` to the last command. This builds version 1.2.3.4 with the Test 7 INI. Check it with `python -B tests/check_universal_exports.py --rc2 <DLL>`. Packaging with `python -B -m startup.suite.package_nexus <DLL-directory> --rc2` requires the tested DLL and INI hashes.
+
+See the [installation and update guide](startup/suite/docs/RC2.md). Run `python -B -m startup.suite.harness.compat after.log --previous before.log` from the source root. To compare common loader activity, add `--loader after-loader.log --previous-loader before-loader.log` with the corresponding ActiveStartupSuite.Loader.log files. Compare only logs from the same profile and matching runs. The optional SUITE_TEXT rows describe short ASCII conversions. Check the original SUITE_COMPAT rows for cell and image acceleration. The native tests compare both conversion directions with Windows, including invalid inputs, deactivation after a mismatch and concurrent calls. See the Windows APIs for [widening](https://learn.microsoft.com/en-us/windows/win32/api/stringapiset/nf-stringapiset-multibytetowidechar) and [narrowing](https://learn.microsoft.com/en-us/windows/win32/api/stringapiset/nf-stringapiset-widechartomultibyte).
+
 ## RC 1 · 1.2.3.3
 
-Extract `Boost-1.2.3.3-rc.1-Sources.zip` and the Test 6 dependencies as described below. Use the Test 6 commands with `-Runtime170104` on the final command. For this source revision the switch builds 1.2.3.3. Use the original Test 7 tag to reproduce 1.2.3.2. This candidate has no personal launcher or experimental loader window.
+Extract `Boost-1.2.3.3-rc.1-Sources.zip` and the Test 6 dependencies as described below. Use the Test 6 commands with `-Runtime170104` on the final command. The RC 1 source revision builds 1.2.3.3. Use the original Test 7 tag to reproduce 1.2.3.2. This candidate has no personal launcher or experimental loader window.
 
 Check a local build with `python -B tests/check_universal_exports.py --rc1 <DLL>`. The packaging command `python -B -m startup.suite.package_nexus <DLL-directory> --rc1` requires the exact tested DLL and INI. A separate rebuild can differ in hash. See the [install guide and version limits](startup/suite/docs/RC1.md). With the source root as the current directory, compare two complete logs using `python -B -m startup.suite.harness.compat after.log --previous before.log`.
 

@@ -681,6 +681,14 @@ try {
                 if ($LASTEXITCODE) { throw 'Universal policy test link failed' }
                 & "$test.Universal.exe"
                 if ($LASTEXITCODE) { throw 'Universal policy test failed' }
+                if ($Runtime170104) {
+                    cl.exe @testFlags "/Fo$test.Text.obj" "tests\UpdateText.cpp"
+                    if ($LASTEXITCODE) { throw 'Mod text test compilation failed' }
+                    link.exe /nologo /machine:x64 "/out:$test.Text.exe" "$test.Text.obj" @($sdkFlags.Library)
+                    if ($LASTEXITCODE) { throw 'Mod text test link failed' }
+                    & "$test.Text.exe"
+                    if ($LASTEXITCODE) { throw 'Mod text test failed' }
+                }
             }
             cl.exe @testFlags "/Fo$test.obj" "tests\$stem.cpp"
             if ($LASTEXITCODE) { throw "$stem test compilation failed" }
@@ -894,6 +902,7 @@ try {
             $suiteSources += @(Get-ChildItem -LiteralPath $vendor -Recurse -Filter '*.cpp' -File |
                 Sort-Object FullName | Select-Object -ExpandProperty FullName)
         }
+        if ($Runtime170104) { $suiteSources += '.\startup\suite\UpdateText.cpp' }
         if ($RaceProbeTrial) { $suiteSources += '.\startup\suite\RaceModelProbe.cpp' }
         if ($OarNameTrial) {
             $suiteSources += '.\startup\oar\OarNameScan.cpp'
