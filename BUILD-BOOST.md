@@ -1,10 +1,18 @@
-# Skyrim Startup Boost – SKSE | Test 7 and previous test releases
+# Skyrim Startup Boost – SKSE | RC 1 and previous test releases
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
 
+## RC 1 · 1.2.3.3
+
+Extract `Boost-1.2.3.3-rc.1-Sources.zip` and the Test 6 dependencies as described below. Use the Test 6 commands with `-Runtime170104` on the final command. For this source revision the switch builds 1.2.3.3. Use the original Test 7 tag to reproduce 1.2.3.2. This candidate has no personal launcher or experimental loader window.
+
+Check a local build with `python -B tests/check_universal_exports.py --rc1 <DLL>`. The packaging command `python -B -m startup.suite.package_nexus <DLL-directory> --rc1` requires the exact tested DLL and INI. A separate rebuild can differ in hash. See the [install guide and version limits](startup/suite/docs/RC1.md). With the source root as the current directory, compare two complete logs using `python -B -m startup.suite.harness.compat after.log --previous before.log`.
+
 ## Test 7 · 1.2.3.2
 
-Use the current source and Test 6 dependency archive. Start with a fresh source directory, a fresh extraction of the dependencies there and a new build directory. Repeat this after any interrupted build. An existing `.local/test6/cmake-out` directory stops the wrapper even if the build output path is new. Follow the Test 6 steps below. Add `-Runtime170104` to the `build-test6.ps1` invocation. This selects the three Steam runtimes, the SE Compass exit guard and the Test 7 INI header. Omitting the switch selects the two-runtime build. The pinned CommonLib source implements Address Library V5.
+Use the original 1.2.3.2 Test 7 sources and Test 6 dependency archive. Start with a fresh source directory, a fresh extraction of the dependencies there and a new build directory. Repeat this after any interrupted build. An existing `.local/test6/cmake-out` directory stops the wrapper even if the build output path is new. Follow the Test 6 steps below. Add `-Runtime170104` to the `build-test6.ps1` invocation. This selects the three Steam runtimes, the SE Compass exit guard and the Test 7 INI header. Omitting the switch selects the two-runtime build. The pinned CommonLib source implements Address Library V5.
+
+Use only the matching source revision for each historical release. Without the switch the RC source still uses the older two-runtime development version number. That build is ineligible for release. The packager checks the exact DLL and INI hashes.
 
 Run `python -B tests/check_universal_exports.py --runtime7 <Test7-DLL> <Test6-DLL>`. Use `python -B -m startup.suite.package_nexus <Test7-DLL-directory> --test7` to package the verified pair. See [installation and limitations](startup/suite/docs/Test7.md).
 

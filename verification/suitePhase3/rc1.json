@@ -1,0 +1,669 @@
+{
+  "machine_count": 1,
+  "mo2": "2.5.2 official",
+  "devbench": "1.41.0",
+  "start": "portable MO2 start request",
+  "menu_s": "first observed SUITE_MENU1 from owned game",
+  "verified_menu_s": "DevBench main menu confirmed with no loading menu or modal",
+  "fixtures": {
+    "se": {
+      "SkyrimSE.exe": "693e5a51ea2680119a68620bcf5080e81745549872b5d06bbd3f51131b67abab",
+      "skse64_loader.exe": "fecc9f5d9a8f19b5244d514dd2649feacdc4f0ca1ef89b390c571d861f4605fd",
+      "skse64_1_5_97.dll": "20627f8f5a16f868a0b59df5639c5d9a7ba25d1c0aae14b979b5a832c5ba1044",
+      "CompassNavigationOverhaul.dll": "4449723b381fa111fa8f21bfde4e899dce53001308f0cc1920c55033bf0f51ba",
+      "CrashLogger.dll": "408ab47c90081c863df5aa6442c6d7a78a206fabcda6493fa7f0296d20935644",
+      "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+      "dmenu.dll": "1c0210c500388fae145d4979f57cfd6192a3a64de25050c240f67cff5dd3c3f1",
+      "FasterCellLookup.dll": "d254a8040307e7eb54aa27496578c765ce26075042f65169281e629827f1eefd",
+      "InfinityUI.dll": "b4571cbd90c2d66ed0708353e83972282022379d6239bdbd4c40254bbb22e80d",
+      "msdia140.dll": "76d3f2ba59f3d2b46541a37c5127fc32b191c39684a272bd31a550a01972bdba",
+      "OpenAnimationReplacer.dll": "a433cf83af7878dcad14177fd6ff209fbe5dba5059741f18b4df82e24400af4e",
+      "po3_KeywordItemDistributor.dll": "ea433391eacf0c45f43bdae8b644cbb5476df87cc5d23e301313810d9715efd9",
+      "SkyPatcher.dll": "9bbebb54672ee3327a27462ea3627e4a30f336be8c7b83e8d711a0ac1fc054e4",
+      "wheeler.dll": "84c335ca9dc56e10354cc9d005dc7e547f4315eb0600b0ca7f19c36fbfe0923d",
+      "version-1-5-97-0.bin": "1d7530d001139ca58f462ea0210a8055868159057ba8b5ebc624fc5e9c4f5e9a"
+    },
+    "prev": {
+      "SkyrimSE.exe": "c434208894f07f604b852f29b8edc3a58c4de63de783373733e72b2b73f33be9",
+      "skse64_loader.exe": "1b13e68ed7b7d8c5d7cbdbda063e2cdb5fe610906b9f1ca205b0beda4f24e285",
+      "skse64_1_6_1170.dll": "e73ae8e69e2e2445cc42f6826ec3d6e2616fcb0d19169f00062863118b420e62",
+      "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+      "versionlib-1-6-1170-0.bin": "c4093c569a3c83b26587f4b9ea4c55de9ae6e73b84a2af9fb3fbd30e2fe0d452"
+    },
+    "ae": {
+      "SkyrimSE.exe": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+      "skse64_loader.exe": "cde6ae26e7340a59c72fc113e7e5534087db5a86b7cb833876d2d1d84a39dd59",
+      "skse64_1_7_104.dll": "d5158f8c61a2257138692940ed27048c40d6ff62676e64791bdc83d4549fb94e",
+      "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+      "versionlib-1-7-104-0.bin": "8aab3dd251d135b849bd983f86a4a205c920fa3e81f8e30c0e63ccfef9423842"
+    }
+  },
+  "version": "1.2.3.3-rc.1",
+  "status": "local release candidate",
+  "suite": {
+    "ActiveStartupSuite.dll": "b0c824538ad9d0e0fe14383cba0110f782832529838511e194c7bb211d19a375",
+    "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+  },
+  "artifacts": {
+    "Boost-1.2.3.3-rc.1-Sources.zip": "36e38fab390980e07b8e4099a3ef9cb9e9b84170f675a05ccd014519db0264a7",
+    "Boost-Dependencies-1.2.3.1.zip": "19b4c857ad3edfb7685a91a6872fce144eed72f36e4671a5d745fc6f95e74605",
+    "Skyrim-Startup-Boost-SKSE-1.2.3.3-rc.1-MO2.zip": "f9dd12ec397c3be8864d40598cf37f762d7ada82610034a9e9f39cb51e8cff53"
+  },
+  "runs": {
+    "rcSe": {
+      "runtime": "1.5.97",
+      "skse": "2.0.20",
+      "menu_s": 13.318,
+      "verified_menu_s": 17.361,
+      "mapped": 5,
+      "shaders": 12678,
+      "reload": "0x00032AE7",
+      "exit": 0,
+      "restored_files": 2351,
+      "windows": {
+        "from_utc": "2026-12-21T07:20:32.9794408Z",
+        "restored_utc": "2026-12-21T07:21:32.7854830Z",
+        "through_utc": "2026-12-21T07:21:34.1677492Z",
+        "application_1000": 0,
+        "wer_dumps": 0
+      },
+      "child_calls": 5017,
+      "child_direct": 0,
+      "font_hits": 0,
+      "log_sha256": {
+        "ActiveStartupSuite.log": "81f7e44c1b69ab40ca8f527046a03e74df643a9d6f73427f62c7151bc459703b",
+        "skse64.log": "c7b667a3f6d5f9686700019f5b1270d3bc482b18aa4fb5b9a95fc98b58d66c58",
+        "ActiveStartupSuite.Loader.log": "e3a57dd795663d2240c7b7cdd3866d4a326eb2401b4f0c1bf2adcce9bae95560"
+      },
+      "shared_files_restored": true,
+      "runtime_guard": true,
+      "modules": 27
+    },
+    "rcPrev": {
+      "runtime": "1.6.1170",
+      "skse": "2.2.8",
+      "menu_s": 8.243,
+      "verified_menu_s": 11.799,
+      "mapped": 5,
+      "shaders": 12673,
+      "reload": "0x00032AE7",
+      "exit": 0,
+      "restored_files": 2351,
+      "windows": {
+        "from_utc": "2026-12-21T07:21:55.0145473Z",
+        "restored_utc": "2026-12-21T07:22:49.3890540Z",
+        "through_utc": "2026-12-21T07:22:53.4893854Z",
+        "application_1000": 0,
+        "wer_dumps": 0
+      },
+      "child_calls": 5017,
+      "child_direct": 0,
+      "font_hits": 10,
+      "log_sha256": {
+        "ActiveStartupSuite.log": "a8777506119c8499ada2def4a0664d93c4118c2479c01936b16f3ab216909147",
+        "skse64.log": "12af19319dea6dc2783181869601ac5863d2a7a63834b5d4ef9023d9227e4d6c",
+        "ActiveStartupSuite.Loader.log": "45efbe3cfa27c1e72133525721d30d0b7ddfee33efacd650c94d11d9491ac940"
+      },
+      "shared_files_restored": true,
+      "runtime_guard": false,
+      "modules": 27
+    },
+    "rcAe": {
+      "runtime": "1.7.104",
+      "skse": "2.3.1",
+      "menu_s": 8.249,
+      "verified_menu_s": 13.31,
+      "mapped": 80,
+      "shaders": 12684,
+      "reload": "0x00032AE7",
+      "exit": 0,
+      "restored_files": 2351,
+      "windows": {
+        "from_utc": "2026-12-21T07:23:15.9901682Z",
+        "restored_utc": "2026-12-21T07:24:11.7644930Z",
+        "through_utc": "2026-12-21T07:24:21.7119440Z",
+        "application_1000": 0,
+        "wer_dumps": 0
+      },
+      "child_calls": 6461,
+      "child_direct": 0,
+      "font_hits": 2,
+      "log_sha256": {
+        "ActiveStartupSuite.log": "9b15e89a29ffc3e94b46883cbed31d35f3ca06e6370417ddad476249354d31ab",
+        "skse64.log": "7f909a6258c6fc64a9c5b1338e0f7ab5ad368483d5d8953469642a488faba7db",
+        "ActiveStartupSuite.Loader.log": "df872d5b16f680d899a69e0888769c4a5caf15c247e24e8f59c1ed2b6088de8e"
+      },
+      "shared_files_restored": true,
+      "runtime_guard": true,
+      "modules": 26
+    },
+    "rcMatching": {
+      "runtime": "1.6.1170",
+      "skse": "2.2.8",
+      "menu_s": 8.244,
+      "verified_menu_s": 12.245,
+      "mapped": 5,
+      "shaders": 12673,
+      "reload": "0x00032AE7",
+      "exit": 0,
+      "restored_files": 2351,
+      "windows": {
+        "from_utc": "2026-12-21T07:28:38.2486393Z",
+        "restored_utc": "2026-12-21T07:29:32.9572450Z",
+        "through_utc": "2026-12-21T07:29:41.4498542Z",
+        "application_1000": 0,
+        "wer_dumps": 0
+      },
+      "child_calls": 5017,
+      "child_direct": 0,
+      "font_hits": 10,
+      "log_sha256": {
+        "ActiveStartupSuite.log": "8d0ff7e454c09f50826c901e779127692608af624d9e0c9e8bca04903469d33f",
+        "skse64.log": "2260c1f44fa98b92091eabceda90730c437773ba6669513ba1b458e0079a6989",
+        "ActiveStartupSuite.Loader.log": "a22db2de0380c1c3992075a0c1b4aa70059f97e3c5de412696568de60ccdd563",
+        "Modex.log": "ffbaa38ad9de82f6219b508f966c2a4c67f6f5ea981441e9e364595a3d4b5657",
+        "po3_KeywordItemDistributor.log": "ec8ff6fe722601f466eeb4177dd589e70f28950ae974960eec39e2dd6be13b6a"
+      },
+      "shared_files_restored": true,
+      "runtime_guard": false,
+      "modules": 27,
+      "update": {
+        "phase": "before",
+        "modex": {
+          "route": "cell_stream",
+          "image": "69c831c3-002c2000",
+          "state": "active",
+          "reason": "applied",
+          "checked": 1,
+          "used": 4,
+          "different": 0
+        },
+        "kid_summary": [
+          "KID_INDEX installed=true audit=false",
+          "KID_DONE items=1042 candidates=968 total=2084 accepted=968 missed=0 fallback=0 disable=0"
+        ],
+        "rules": "BoostSample_KID.ini",
+        "rule_sha256": "def6d66960d88e11a7ff9959329721aa53cbfe384c33dc6222e21b04aefdd49c",
+        "assigned": [
+          821,
+          147
+        ],
+        "book_count": 1042,
+        "description_framework": "optional dispatch warning",
+        "tweaks": "41a1bf46ce1f44784e112da46b6092a9335f80016d7b4359d68c509ee639864b"
+      }
+    },
+    "rcUpdates": {
+      "runtime": "1.6.1170",
+      "skse": "2.2.8",
+      "menu_s": 8.255,
+      "verified_menu_s": 11.822,
+      "mapped": 5,
+      "shaders": 12673,
+      "reload": "0x00032AE7",
+      "exit": 0,
+      "restored_files": 2351,
+      "windows": {
+        "from_utc": "2026-12-21T07:25:21.8706158Z",
+        "restored_utc": "2026-12-21T07:26:15.8238641Z",
+        "through_utc": "2026-12-21T07:26:35.8287993Z",
+        "application_1000": 0,
+        "wer_dumps": 0
+      },
+      "child_calls": 5017,
+      "child_direct": 0,
+      "font_hits": 10,
+      "log_sha256": {
+        "ActiveStartupSuite.log": "1ac3ae72542da9a6631b93fd587e2b49b5634c10d469595d90fddba1b6c503d8",
+        "skse64.log": "d2be33878a39e71d2a3e543779ef8c7b6e56ee8e6554173f0d37b4240530de91",
+        "ActiveStartupSuite.Loader.log": "ce57195d450c807b2fb1b609d696d3090ab15d7cbf25f8b6e609eb599bd4ce13",
+        "Modex.log": "b51f4ea4a068a0ca3e6a1ae9c9f8c0d29315e88bcb9677f8f93a2fdb13a307a2",
+        "po3_KeywordItemDistributor.log": "ff49a350e79ae64609d845c118623802b4a298b50bd84708694decce33c0ff91"
+      },
+      "shared_files_restored": true,
+      "runtime_guard": false,
+      "modules": 27,
+      "update": {
+        "phase": "after",
+        "modex": {
+          "route": "cell_stream",
+          "image": "6ac520db-00315000",
+          "state": "native",
+          "reason": "unsupported",
+          "checked": 0,
+          "used": 0,
+          "different": 0
+        },
+        "kid_summary": [
+          "KID_INDEX skipped=absent_or_unsupported"
+        ],
+        "rules": "KeywordItemDistributor/BoostSample_KID.ini",
+        "rule_sha256": "def6d66960d88e11a7ff9959329721aa53cbfe384c33dc6222e21b04aefdd49c",
+        "assigned": [
+          821,
+          147
+        ],
+        "book_count": 1042,
+        "description_framework": "optional dispatch warning",
+        "tweaks": "41a1bf46ce1f44784e112da46b6092a9335f80016d7b4359d68c509ee639864b"
+      }
+    }
+  },
+  "excluded": {
+    "rcBaseline": {
+      "reason": "Korean and Jost-Regular selected without corresponding resources. Rechecked with bundled English and Ubuntu-Regular in rcMatching.",
+      "exit": 0,
+      "restore_match": true,
+      "modex_log_sha256": "06b7549eb219d0c468d12ed73b4ece9d76469562596bf178e2846e2b90f7243f",
+      "windows": {
+        "pid": 36404,
+        "from_utc": "2026-12-21T07:27:19.9301446Z",
+        "restored_utc": "2026-12-21T07:28:14.0576497Z",
+        "through_utc": "2026-12-21T07:28:21.4502750Z",
+        "application_1000": 0,
+        "wer_dumps": 0
+      }
+    }
+  },
+  "offline": {
+    "Modex": {
+      "mod_id": 137877,
+      "file_id": 815521,
+      "archive_md5": "b5cd34233fdb1e62e3cf28dbdb7113e1",
+      "installed": "2.2.1",
+      "update": "3.0.2",
+      "images": {
+        "installed": {
+          "sha256": "f8dc4af473b89131eecbdbe1ff19e33149b22ff73fcbb035fe5bbce0dd4bd712",
+          "site": true
+        },
+        "main": {
+          "sha256": "bdca47f63131972a0767bf1f6be44084dc4e85dca04f6811e83822759086f5a4",
+          "site": false
+        }
+      }
+    },
+    "PGLite": {
+      "mod_id": 195287,
+      "file_id": 855620,
+      "archive_md5": "6eb2358c0217adba2f20db36714f3bb9",
+      "installed": "2.5.0",
+      "update": "2.6.0",
+      "images": {
+        "installed": {
+          "sha256": "51595d65a3853c30bec3dacc7aa792f23ace5bfdda476cc801438fa888e1107d",
+          "site": true
+        },
+        "main": {
+          "sha256": "647b0e92b3b64566d48c0a1667676fc0f94ea92dd0e8a44a7e93b4a5c88d62d1",
+          "site": true
+        }
+      }
+    },
+    "KID": {
+      "mod_id": 55728,
+      "file_id": 852236,
+      "archive_md5": "8d77f2d08b5e9a33422ad53fa3075e69",
+      "installed": "3.4.0",
+      "update": "5.0.1",
+      "images": {
+        "installed": {
+          "sha256": "e7526b84193e04cab0b73735698311a36c0851c3726c7ef6cf57e2c6aa2065ce",
+          "file_pin": true
+        },
+        "AE": {
+          "sha256": "0c274e272ceadcbc2401b7ffa43dc089df354a934b4bd4e086af6778b23d5e77",
+          "file_pin": false
+        },
+        "AE1170": {
+          "sha256": "5191d62c0baf864146c5c4dfed9b5d3143f48013d4fa936e309a1244297b6496",
+          "file_pin": false
+        },
+        "SE": {
+          "sha256": "25d3750bd67cc01f8b991ad0376a373b6f289b5cf5b2c9f8d47bf00607f79533",
+          "file_pin": false
+        }
+      }
+    },
+    "PhotoMode": {
+      "mod_id": 91701,
+      "file_id": 803668,
+      "archive_md5": "a724d582bc74b718d6e9029d8f03c8ad",
+      "installed": "2.0.3",
+      "update": "3.0.4",
+      "images": {
+        "installed": {
+          "sha256": "a3599e46d8b7321075d795ba881d265cd543ffc515c3b041f4b6e90f3a63d024",
+          "site": true,
+          "cubic": true
+        },
+        "AE": {
+          "sha256": "4f602e33761afef40cd10192c172c2c1c589f9ad701b67eac5456ed2e2def364",
+          "site": false,
+          "cubic": false
+        },
+        "AE1170": {
+          "sha256": "a0d431489c68858ccb2e022bf3e512859bfe2e4fe82f133132f82028f3451956",
+          "site": false,
+          "cubic": false
+        },
+        "SE": {
+          "sha256": "11520c6566cd32a582f033ea75821e6d082eaea75252067c37d9f3ca327beba6",
+          "site": false,
+          "cubic": false
+        }
+      }
+    },
+    "RaceSwapper": {
+      "mod_id": 113825,
+      "file_id": 823075,
+      "archive_md5": "651c951ab062561a033372285c079416",
+      "installed": "1.5.8",
+      "update": "1.6.0",
+      "images": {
+        "installed": {
+          "sha256": "150aa59ecc7e7a20d3cf528f68edbd48385740c610e41002773d99eab9d2f26c",
+          "site": true
+        },
+        "main": {
+          "sha256": "5d3fbdc2a6434776a2a28c8c5a8b204671903aaf09c681128eee5d5bb90f5a9a",
+          "site": false
+        }
+      }
+    }
+  },
+  "checks": {
+    "msvc": 45,
+    "python": 962,
+    "prior_run_revalidation": 11,
+    "test7_archive_sha256": "e15106fac1f8b4ea6caaf89597fd733b47f78500154513e7b508f8eacc435468",
+    "rejected": [
+      "1.6.640",
+      "1.6.1179",
+      "1.7.99",
+      "1.7.104.1",
+      "1.4.15",
+      "editor"
+    ],
+    "packaged_python": 16,
+    "loader_window_marker_absent": true
+  },
+  "rebuild": {
+    "dll_sha256": "1e3ed88ca915f90a8b9db6b944a2ad04689456a472c0b429befa7fe460f88d85",
+    "different_bytes": 24,
+    "ignored_fields": "COFF timestamp, debug directory timestamps and RSDS GUID only",
+    "ignored_offset_lengths": [
+      [
+        288,
+        4
+      ],
+      [
+        1331124,
+        4
+      ],
+      [
+        1364892,
+        16
+      ],
+      [
+        1331152,
+        4
+      ],
+      [
+        1331180,
+        4
+      ]
+    ],
+    "both_normalized_sha256": "b1b41e29171f7e8580fdae33ba48637fe8c9ebc2d44a7c85f83e15ad975145b1",
+    "same_ini": true,
+    "prebuilt": "same local CommonLib and toolchain prerequisites"
+  },
+  "full_profile": {
+    "context": "QHD 60 Hz, Steam 1.6.1170, local personal MO2 and USVFS, cloned profile, diagnostic and compatibility checks only",
+    "runs": {
+      "T364": {
+        "highheel_count": 503,
+        "mode": "image-audit",
+        "pair": {
+          "ActiveStartupSuite.dll": "b0c824538ad9d0e0fe14383cba0110f782832529838511e194c7bb211d19a375",
+          "ActiveStartupSuite.ini": "fcb80cac8070b1d86831f7bcc6e4e89409700fc8e6faba687d4596b9ccb3a01d"
+        },
+        "ready_s": 63.626,
+        "exit": 0,
+        "original_saves": 355,
+        "restored": {
+          "total": 383118,
+          "changed": {},
+          "added": {},
+          "protected": 3583
+        },
+        "crashes": [],
+        "shared_originals_match": true,
+        "log_sha256": "5471ce2084db5293e7fab9db086c376ee1819873941322d6878fde57d84accb5",
+        "compat": {
+          "CRDW": {
+            "route": "FindFirstFileA",
+            "image": "6a8e14d5-000ba000",
+            "state": "active",
+            "reason": "applied",
+            "checked": 158,
+            "used": 19142,
+            "different": 0
+          },
+          "MenuFonts": {
+            "route": "swf",
+            "image": "6b15f0f4-0029e000",
+            "state": "active",
+            "reason": "applied",
+            "checked": 1,
+            "used": 6,
+            "different": 0
+          },
+          "Modex": {
+            "route": "cell_stream",
+            "image": "69c831c3-002c2000",
+            "state": "active",
+            "reason": "applied",
+            "checked": 67,
+            "used": 4194,
+            "different": 0
+          },
+          "PGLite": {
+            "route": "PathMatchSpecW",
+            "image": "6b0dead4-00ceb000",
+            "state": "active",
+            "reason": "applied",
+            "checked": 6834,
+            "used": 737877,
+            "different": 0
+          },
+          "Wheeler": {
+            "route": "svg",
+            "image": "671abc4f-001ee000",
+            "state": "verified",
+            "reason": "audit",
+            "checked": 1890,
+            "used": 0,
+            "different": 0
+          },
+          "PhotoMode": {
+            "route": "wic",
+            "image": "69886a30-003d7000",
+            "state": "verified",
+            "reason": "audit",
+            "checked": 21,
+            "used": 0,
+            "different": 0
+          },
+          "OARRefresh": {
+            "route": "sort",
+            "image": "6a95a9e5-002f6000",
+            "state": "active",
+            "reason": "applied",
+            "checked": 47859,
+            "used": 10115346,
+            "different": 0
+          },
+          "OARNames": {
+            "route": "first_match",
+            "image": "6a95a9e5-002f6000",
+            "state": "active",
+            "reason": "applied",
+            "checked": 102,
+            "used": 512462642,
+            "different": 0
+          }
+        },
+        "kid": {
+          "count": 5786,
+          "digest": "76b93b20d94e702283771419688d6a88266d1667adc96b3df2bbf707004b34c7"
+        },
+        "outcomes": 27,
+        "settings": 27,
+        "inactive": [
+          "SkyPatcherForms",
+          "OarProjects",
+          "OarBatch"
+        ],
+        "outcome_lines": [
+          "MENU_FACE_ROUTE local=1 restored=1 relay=0",
+          "MENU_FACE_RESULT ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+          "MODEX_CELL_RESULT visits=4261 eligible=4261 used=4194 checked=67 records=195011 named=34144 different=0 other=0 disable=0 sequence=6e250744afb7f4e5",
+          "PHOTO_RESIZE installed=1 native=0 checked=21 used=0 different=0 disable=0",
+          "IMAGE_COUNTS part=icons native=0 eligible=1890 used=0 checked=1890 different=0 pixels=495516176 sequence=0675fff2623dba83",
+          "IMAGE_COUNTS part=photos native=0 eligible=21 used=0 checked=21 different=0 pixels=174182400 sequence=07c88deee0f667e0",
+          "OAR_REFRESH_RESULT visits=10174411 eligible=10163205 checked=47859 different=0 other=0 disable=0",
+          "OAR_NAMES_RESULT loops=22135 visits=2311299 checked=102 skipped=512462642 possible=514751806 largest=29038 fallback=0 different=0 other=0 disable=0",
+          "KID_DONE items=91446 candidates=28408703 total=271757862 accepted=853298 missed=0 fallback=0 disable=0"
+        ]
+      },
+      "T365": {
+        "highheel_count": 499,
+        "mode": "image-trial",
+        "pair": {
+          "ActiveStartupSuite.dll": "b0c824538ad9d0e0fe14383cba0110f782832529838511e194c7bb211d19a375",
+          "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+        },
+        "ready_s": 58.62,
+        "exit": 0,
+        "original_saves": 355,
+        "restored": {
+          "total": 383118,
+          "changed": {},
+          "added": {},
+          "protected": 3583
+        },
+        "crashes": [],
+        "shared_originals_match": true,
+        "log_sha256": "3adc9f06f38be03a21e5a5fd42116277c3ee39f3f25bc486371800ff7ba4189d",
+        "compat": {
+          "CRDW": {
+            "route": "FindFirstFileA",
+            "image": "6a8e14d5-000ba000",
+            "state": "active",
+            "reason": "applied",
+            "checked": 158,
+            "used": 19142,
+            "different": 0
+          },
+          "MenuFonts": {
+            "route": "swf",
+            "image": "6b15f0f4-0029e000",
+            "state": "active",
+            "reason": "applied",
+            "checked": 1,
+            "used": 6,
+            "different": 0
+          },
+          "Modex": {
+            "route": "cell_stream",
+            "image": "69c831c3-002c2000",
+            "state": "active",
+            "reason": "applied",
+            "checked": 67,
+            "used": 4194,
+            "different": 0
+          },
+          "PGLite": {
+            "route": "PathMatchSpecW",
+            "image": "6b0dead4-00ceb000",
+            "state": "active",
+            "reason": "applied",
+            "checked": 6834,
+            "used": 737877,
+            "different": 0
+          },
+          "Wheeler": {
+            "route": "svg",
+            "image": "671abc4f-001ee000",
+            "state": "active",
+            "reason": "applied",
+            "checked": 61,
+            "used": 1829,
+            "different": 0
+          },
+          "PhotoMode": {
+            "route": "wic",
+            "image": "69886a30-003d7000",
+            "state": "active",
+            "reason": "applied",
+            "checked": 1,
+            "used": 20,
+            "different": 0
+          },
+          "OARRefresh": {
+            "route": "sort",
+            "image": "6a95a9e5-002f6000",
+            "state": "active",
+            "reason": "applied",
+            "checked": 47859,
+            "used": 10115348,
+            "different": 0
+          },
+          "OARNames": {
+            "route": "first_match",
+            "image": "6a95a9e5-002f6000",
+            "state": "active",
+            "reason": "applied",
+            "checked": 102,
+            "used": 512462642,
+            "different": 0
+          }
+        },
+        "kid": {
+          "count": 5786,
+          "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+        },
+        "outcomes": 27,
+        "settings": 27,
+        "inactive": [
+          "SkyPatcherForms",
+          "OarProjects",
+          "OarBatch"
+        ],
+        "outcome_lines": [
+          "MENU_FACE_ROUTE local=1 restored=1 relay=0",
+          "MENU_FACE_RESULT ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+          "MODEX_CELL_RESULT visits=4261 eligible=4261 used=4194 checked=67 records=195011 named=34144 different=0 other=0 disable=0 sequence=6e250744afb7f4e5",
+          "PHOTO_RESIZE installed=1 native=0 checked=1 used=20 different=0 disable=0",
+          "IMAGE_COUNTS part=icons native=0 eligible=1890 used=1829 checked=61 different=0 pixels=495516176 sequence=0675fff2623dba83",
+          "IMAGE_COUNTS part=photos native=0 eligible=21 used=20 checked=1 different=0 pixels=174182400 sequence=07c88deee0f667e0",
+          "OAR_REFRESH_RESULT visits=10174411 eligible=10163207 checked=47859 different=0 other=0 disable=0",
+          "OAR_NAMES_RESULT loops=22135 visits=2311299 checked=102 skipped=512462642 possible=514751806 largest=29038 fallback=0 different=0 other=0 disable=0",
+          "KID_DONE items=91446 candidates=28408699 total=271757862 accepted=853294 missed=0 fallback=0 disable=0"
+        ],
+        "first_load_s": 21.052,
+        "reference": "T041 / T363",
+        "world_matches": [
+          "difficulty",
+          "inventory",
+          "mcm",
+          "player",
+          "quests",
+          "skyui"
+        ],
+        "known_save_warning": true
+      }
+    }
+  }
+}

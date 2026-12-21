@@ -1,0 +1,920 @@
+{
+  "clock": "MO2 shortcut creation to loading screen closed + input ready, QHD 60 Hz, Full",
+  "init": "SUITE_INIT1 to InputLoaded",
+  "data_segments": "init, input to first source, first source to large refs, large refs to loader summary, summary to suite data, data to menu, verification subset (seconds)",
+  "loader_s": "life, user, kernel, residual",
+  "callback_ms": "observed, CPU",
+  "old": {
+    "mo_ready": 59.5568,
+    "mo_game": 7.1076,
+    "init_input": 12.8744,
+    "input_data": 18.2154,
+    "data_menu": 18.975,
+    "first_load": 20.9618
+  },
+  "runs": [
+    {
+      "id": "T353",
+      "direct_diagnostics": false,
+      "sha": "dab47cb1798d2a42356669d1d1dbb9ccfe3d20b16dae8f6484ccdf4ed5159a03",
+      "mo_ready": 58.775,
+      "mo_game": 7.193,
+      "init_input": 12.907,
+      "input_data": 17.905,
+      "data_menu": 18.336,
+      "first_load": 19.665,
+      "low": true,
+      "workload": {
+        "refresh": 60,
+        "samples": 57,
+        "compiler_samples": 0,
+        "wsl_peak_percent": 113.0
+      },
+      "data_segments": [
+        12.907,
+        4.203,
+        9.797,
+        3.713,
+        0.192,
+        18.336,
+        1.0
+      ],
+      "loader_cpu": 11,
+      "loader_s": [
+        33.9822,
+        23.375,
+        5.6562,
+        4.9509
+      ],
+      "window": null,
+      "callback_ms": {
+        "CrashLogger.dll": [
+          343.17,
+          171.88
+        ],
+        "OpenAnimationReplacer.dll": [
+          2831.09,
+          2250.0
+        ],
+        "PGLite.dll": [
+          2845.54,
+          2234.38
+        ],
+        "po3_KeywordItemDistributor.dll": [
+          1998.86,
+          1312.5
+        ],
+        "po3_PhotoMode.dll": [
+          202.82,
+          187.5
+        ],
+        "SexLabUtil.dll": [
+          1178.1,
+          0.0
+        ],
+        "skee64.dll": [
+          1285.92,
+          1015.62
+        ],
+        "wheeler.dll": [
+          954.14,
+          921.88
+        ]
+      },
+      "system": {
+        "busy": 36.16,
+        "vmmemWSL": 45.82,
+        "System": 28.49,
+        "MsMpEng": 25.33,
+        "SkyrimSE": 249.3,
+        "G_read_MiB": 1722,
+        "G_before_MiB": 2073,
+        "read_ahead": {
+          "ms": 440,
+          "slow": "39/387",
+          "bytes": 0,
+          "memory": 0
+        }
+      },
+      "refresh": {
+        "visits": 10174411,
+        "eligible": 10163202,
+        "checked": 47859,
+        "different": 0,
+        "other": 0,
+        "disable": 0
+      },
+      "world_match": true,
+      "save_count": 355,
+      "crashes": [],
+      "restored": true,
+      "exit": 0
+    },
+    {
+      "id": "T354",
+      "direct_diagnostics": false,
+      "sha": "dab47cb1798d2a42356669d1d1dbb9ccfe3d20b16dae8f6484ccdf4ed5159a03",
+      "mo_ready": 59.032,
+      "mo_game": 7.354,
+      "init_input": 12.695,
+      "input_data": 17.95,
+      "data_menu": 18.937,
+      "first_load": 20.278,
+      "low": true,
+      "workload": {
+        "refresh": 60,
+        "samples": 57,
+        "compiler_samples": 0,
+        "wsl_peak_percent": 115.22
+      },
+      "data_segments": [
+        12.695,
+        4.249,
+        9.657,
+        3.838,
+        0.206,
+        18.937,
+        1.02
+      ],
+      "loader_cpu": 15,
+      "loader_s": [
+        34.6091,
+        23.7969,
+        5.75,
+        5.0622
+      ],
+      "window": null,
+      "callback_ms": {
+        "CrashLogger.dll": [
+          323.97,
+          125.0
+        ],
+        "OpenAnimationReplacer.dll": [
+          2920.12,
+          2265.62
+        ],
+        "PGLite.dll": [
+          3105.86,
+          2500.0
+        ],
+        "po3_KeywordItemDistributor.dll": [
+          2033.8,
+          1312.5
+        ],
+        "po3_PhotoMode.dll": [
+          207.66,
+          218.75
+        ],
+        "SexLabUtil.dll": [
+          1176.31,
+          0.0
+        ],
+        "skee64.dll": [
+          1454.86,
+          1109.38
+        ],
+        "wheeler.dll": [
+          972.07,
+          968.75
+        ]
+      },
+      "system": {
+        "busy": 35.93,
+        "vmmemWSL": 19.39,
+        "System": 27.46,
+        "MsMpEng": 27.81,
+        "SkyrimSE": 249.28,
+        "G_read_MiB": 2081,
+        "G_before_MiB": 2174,
+        "read_ahead": {
+          "ms": 410,
+          "slow": "38/387",
+          "bytes": 0,
+          "memory": 0
+        }
+      },
+      "refresh": {
+        "visits": 10174411,
+        "eligible": 10163182,
+        "checked": 47859,
+        "different": 0,
+        "other": 0,
+        "disable": 0
+      },
+      "world_match": true,
+      "save_count": 355,
+      "crashes": [],
+      "restored": true,
+      "exit": 0
+    },
+    {
+      "id": "T355",
+      "direct_diagnostics": false,
+      "sha": "dab47cb1798d2a42356669d1d1dbb9ccfe3d20b16dae8f6484ccdf4ed5159a03",
+      "mo_ready": 57.851,
+      "mo_game": 6.836,
+      "init_input": 12.868,
+      "input_data": 17.69,
+      "data_menu": 18.148,
+      "first_load": 21.136,
+      "low": true,
+      "workload": {
+        "refresh": 60,
+        "samples": 56,
+        "compiler_samples": 0,
+        "wsl_peak_percent": 30.8
+      },
+      "data_segments": [
+        12.868,
+        4.028,
+        9.572,
+        3.899,
+        0.191,
+        18.148,
+        1.08
+      ],
+      "loader_cpu": 15,
+      "loader_s": [
+        33.6922,
+        23.5156,
+        5.75,
+        4.4266
+      ],
+      "window": null,
+      "callback_ms": {
+        "CrashLogger.dll": [
+          138.04,
+          140.62
+        ],
+        "OpenAnimationReplacer.dll": [
+          2919.14,
+          2312.5
+        ],
+        "PGLite.dll": [
+          2776.56,
+          2218.75
+        ],
+        "po3_KeywordItemDistributor.dll": [
+          2036.19,
+          1328.12
+        ],
+        "po3_PhotoMode.dll": [
+          170.05,
+          171.88
+        ],
+        "SexLabUtil.dll": [
+          1106.36,
+          0.0
+        ],
+        "skee64.dll": [
+          1311.24,
+          1062.5
+        ],
+        "wheeler.dll": [
+          970.65,
+          953.12
+        ]
+      },
+      "system": {
+        "busy": 34.97,
+        "vmmemWSL": 3.56,
+        "System": 26.57,
+        "MsMpEng": 27.64,
+        "SkyrimSE": 252.52,
+        "G_read_MiB": 1403,
+        "G_before_MiB": 2059,
+        "read_ahead": {
+          "ms": 445,
+          "slow": "43/387",
+          "bytes": 0,
+          "memory": 0
+        }
+      },
+      "refresh": {
+        "visits": 10174411,
+        "eligible": 10163165,
+        "checked": 47859,
+        "different": 0,
+        "other": 0,
+        "disable": 0
+      },
+      "world_match": true,
+      "save_count": 355,
+      "crashes": [],
+      "restored": true,
+      "exit": 0
+    },
+    {
+      "id": "T356",
+      "direct_diagnostics": false,
+      "sha": "dab47cb1798d2a42356669d1d1dbb9ccfe3d20b16dae8f6484ccdf4ed5159a03",
+      "mo_ready": 61.775,
+      "mo_game": 7.231,
+      "init_input": 13.196,
+      "input_data": 19.132,
+      "data_menu": 19.849,
+      "first_load": 22.019,
+      "low": true,
+      "workload": {
+        "refresh": 60,
+        "samples": 60,
+        "compiler_samples": 0,
+        "wsl_peak_percent": 103.16
+      },
+      "data_segments": [
+        13.196,
+        4.566,
+        10.391,
+        3.965,
+        0.21,
+        19.849,
+        1.04
+      ],
+      "loader_cpu": 14,
+      "loader_s": [
+        36.6148,
+        24.4062,
+        6.25,
+        5.9586
+      ],
+      "window": null,
+      "callback_ms": {
+        "CrashLogger.dll": [
+          401.52,
+          281.25
+        ],
+        "OpenAnimationReplacer.dll": [
+          3233.61,
+          2468.75
+        ],
+        "PGLite.dll": [
+          2950.37,
+          2359.38
+        ],
+        "po3_KeywordItemDistributor.dll": [
+          2049.9,
+          1375.0
+        ],
+        "po3_PhotoMode.dll": [
+          204.85,
+          203.12
+        ],
+        "SexLabUtil.dll": [
+          1341.32,
+          0.0
+        ],
+        "skee64.dll": [
+          1401.53,
+          1125.0
+        ],
+        "wheeler.dll": [
+          977.23,
+          968.75
+        ]
+      },
+      "system": {
+        "busy": 44.17,
+        "vmmemWSL": 22.43,
+        "System": 31.33,
+        "MsMpEng": 53.96,
+        "SkyrimSE": 249.3,
+        "G_read_MiB": 1532,
+        "G_before_MiB": 2069,
+        "read_ahead": {
+          "ms": 427,
+          "slow": "47/387",
+          "bytes": 0,
+          "memory": 0
+        }
+      },
+      "refresh": {
+        "visits": 10174411,
+        "eligible": 10163226,
+        "checked": 47859,
+        "different": 0,
+        "other": 0,
+        "disable": 0
+      },
+      "world_match": true,
+      "save_count": 355,
+      "crashes": [],
+      "restored": true,
+      "exit": 0
+    },
+    {
+      "id": "T357",
+      "direct_diagnostics": false,
+      "sha": "dab47cb1798d2a42356669d1d1dbb9ccfe3d20b16dae8f6484ccdf4ed5159a03",
+      "mo_ready": 60.351,
+      "mo_game": 6.924,
+      "init_input": 12.706,
+      "input_data": 18.4,
+      "data_menu": 19.605,
+      "first_load": 21.711,
+      "low": true,
+      "workload": {
+        "refresh": 60,
+        "samples": 59,
+        "compiler_samples": 0,
+        "wsl_peak_percent": 15.19
+      },
+      "data_segments": [
+        12.706,
+        4.076,
+        10.286,
+        3.837,
+        0.201,
+        19.605,
+        1.01
+      ],
+      "loader_cpu": 10,
+      "loader_s": [
+        35.8143,
+        24.625,
+        5.5,
+        5.6893
+      ],
+      "window": null,
+      "callback_ms": {
+        "CrashLogger.dll": [
+          392.3,
+          187.5
+        ],
+        "OpenAnimationReplacer.dll": [
+          3037.21,
+          2343.75
+        ],
+        "PGLite.dll": [
+          3009.92,
+          2390.62
+        ],
+        "po3_KeywordItemDistributor.dll": [
+          2115.44,
+          1328.12
+        ],
+        "po3_PhotoMode.dll": [
+          203.43,
+          203.12
+        ],
+        "SexLabUtil.dll": [
+          1293.16,
+          31.25
+        ],
+        "skee64.dll": [
+          1421.22,
+          1203.12
+        ],
+        "wheeler.dll": [
+          943.86,
+          937.5
+        ]
+      },
+      "system": {
+        "busy": 37.4,
+        "vmmemWSL": 1.66,
+        "System": 27.77,
+        "MsMpEng": 30.74,
+        "SkyrimSE": 243.87,
+        "G_read_MiB": 1857,
+        "G_before_MiB": 2181,
+        "read_ahead": {
+          "ms": 405,
+          "slow": "36/387",
+          "bytes": 0,
+          "memory": 0
+        }
+      },
+      "refresh": {
+        "visits": 10174411,
+        "eligible": 10163211,
+        "checked": 47859,
+        "different": 0,
+        "other": 0,
+        "disable": 0
+      },
+      "world_match": true,
+      "save_count": 355,
+      "crashes": [],
+      "restored": true,
+      "exit": 0
+    },
+    {
+      "id": "T361",
+      "direct_diagnostics": false,
+      "sha": "fff468c7eeb6730a9463e1fff1d44556e265e73986a03f7cfe91489c89c6edef",
+      "mo_ready": 61.636,
+      "mo_game": 7.29,
+      "init_input": 15.175,
+      "input_data": 18.374,
+      "data_menu": 18.185,
+      "first_load": 19.89,
+      "low": true,
+      "workload": {
+        "refresh": 60,
+        "samples": 60,
+        "compiler_samples": 0,
+        "wsl_peak_percent": 9.03
+      },
+      "data_segments": [
+        15.175,
+        4.179,
+        10.012,
+        3.975,
+        0.208,
+        18.185,
+        1.04
+      ],
+      "loader_cpu": 15,
+      "loader_s": [
+        34.2534,
+        24.2656,
+        5.3281,
+        4.6596
+      ],
+      "window": {
+        "pid": 48840,
+        "tid": 54116,
+        "earlier": 10,
+        "recent": 15,
+        "oldidle": 2487538450,
+        "newidle": 3040889190,
+        "selected": 15
+      },
+      "callback_ms": {
+        "CrashLogger.dll": [
+          320.41,
+          171.88
+        ],
+        "OpenAnimationReplacer.dll": [
+          2686.36,
+          2171.88
+        ],
+        "PGLite.dll": [
+          2815.93,
+          2250.0
+        ],
+        "po3_KeywordItemDistributor.dll": [
+          2103.1,
+          1359.38
+        ],
+        "po3_PhotoMode.dll": [
+          130.51,
+          125.0
+        ],
+        "SexLabUtil.dll": [
+          1164.56,
+          0.0
+        ],
+        "skee64.dll": [
+          1308.31,
+          968.75
+        ],
+        "wheeler.dll": [
+          945.73,
+          890.62
+        ]
+      },
+      "system": {
+        "busy": 36.66,
+        "vmmemWSL": 0.86,
+        "System": 41.01,
+        "MsMpEng": 33.31,
+        "SkyrimSE": 243.4,
+        "free_MiB": [
+          81,
+          686
+        ],
+        "sibling_percent": 9.47,
+        "G_read_MiB": 4704,
+        "G_before_MiB": 9044,
+        "read_ahead": {
+          "ms": 6617,
+          "slow": "106/387",
+          "bytes": 3606520677,
+          "memory": 11720126464
+        }
+      },
+      "refresh": {
+        "visits": 10174411,
+        "eligible": 10163185,
+        "checked": 47859,
+        "different": 0,
+        "other": 0,
+        "disable": 0
+      },
+      "world_match": true,
+      "save_count": 355,
+      "crashes": [],
+      "restored": true,
+      "exit": 0
+    },
+    {
+      "id": "T362",
+      "direct_diagnostics": false,
+      "sha": "fff468c7eeb6730a9463e1fff1d44556e265e73986a03f7cfe91489c89c6edef",
+      "mo_ready": 59.644,
+      "mo_game": 7.17,
+      "init_input": 14.141,
+      "input_data": 17.4,
+      "data_menu": 18.11,
+      "first_load": 21.738,
+      "low": true,
+      "workload": {
+        "refresh": 60,
+        "samples": 59,
+        "compiler_samples": 0,
+        "wsl_peak_percent": 15.21
+      },
+      "data_segments": [
+        14.141,
+        4.209,
+        9.262,
+        3.732,
+        0.197,
+        18.11,
+        1.02
+      ],
+      "loader_cpu": 11,
+      "loader_s": [
+        33.1216,
+        23.25,
+        5.2969,
+        4.5747
+      ],
+      "window": {
+        "pid": 46100,
+        "tid": 41332,
+        "earlier": 7,
+        "recent": 11,
+        "oldidle": 1765081240,
+        "newidle": 2208734450,
+        "selected": 11
+      },
+      "callback_ms": {
+        "CrashLogger.dll": [
+          350.33,
+          187.5
+        ],
+        "OpenAnimationReplacer.dll": [
+          2716.76,
+          2203.12
+        ],
+        "PGLite.dll": [
+          2779.72,
+          2218.75
+        ],
+        "po3_KeywordItemDistributor.dll": [
+          2044.26,
+          1218.75
+        ],
+        "po3_PhotoMode.dll": [
+          177.2,
+          187.5
+        ],
+        "SexLabUtil.dll": [
+          1115.83,
+          0.0
+        ],
+        "skee64.dll": [
+          1277.01,
+          1015.62
+        ],
+        "wheeler.dll": [
+          930.91,
+          921.88
+        ]
+      },
+      "system": {
+        "busy": 33.43,
+        "vmmemWSL": 0.88,
+        "System": 38.11,
+        "MsMpEng": 20.57,
+        "SkyrimSE": 243.1,
+        "free_MiB": [
+          1281,
+          689
+        ],
+        "sibling_percent": 5.97,
+        "G_read_MiB": 4106,
+        "G_before_MiB": 10206,
+        "read_ahead": {
+          "ms": 5791,
+          "slow": "85/387",
+          "bytes": 3606520677,
+          "memory": 10871304192
+        }
+      },
+      "refresh": {
+        "visits": 10174411,
+        "eligible": 10163197,
+        "checked": 47859,
+        "different": 0,
+        "other": 0,
+        "disable": 0
+      },
+      "world_match": true,
+      "save_count": 355,
+      "crashes": [],
+      "restored": true,
+      "exit": 0
+    },
+    {
+      "id": "T363",
+      "direct_diagnostics": true,
+      "sha": "fff468c7eeb6730a9463e1fff1d44556e265e73986a03f7cfe91489c89c6edef",
+      "mo_ready": 57.212,
+      "mo_game": 6.999,
+      "init_input": 13.18,
+      "input_data": 17.123,
+      "data_menu": 17.48,
+      "first_load": 17.754,
+      "low": true,
+      "workload": {
+        "refresh": 60,
+        "samples": 56,
+        "compiler_samples": 0,
+        "wsl_peak_percent": 3.05
+      },
+      "data_segments": [
+        13.18,
+        4.131,
+        9.112,
+        3.677,
+        0.203,
+        17.48,
+        1.01
+      ],
+      "loader_cpu": 15,
+      "loader_s": [
+        32.3354,
+        22.8906,
+        5.6094,
+        3.8354
+      ],
+      "window": {
+        "pid": 49284,
+        "tid": 56692,
+        "earlier": 15,
+        "recent": 10,
+        "oldidle": 1336916410,
+        "newidle": 1340738920,
+        "selected": 15
+      },
+      "callback_ms": {
+        "CrashLogger.dll": [
+          76.68,
+          78.12
+        ],
+        "OpenAnimationReplacer.dll": [
+          2568.87,
+          2265.62
+        ],
+        "PGLite.dll": [
+          2816.8,
+          2250.0
+        ],
+        "po3_KeywordItemDistributor.dll": [
+          1964.31,
+          1203.12
+        ],
+        "po3_PhotoMode.dll": [
+          177.87,
+          187.5
+        ],
+        "SexLabUtil.dll": [
+          1161.96,
+          0.0
+        ],
+        "skee64.dll": [
+          1169.3,
+          1031.25
+        ],
+        "wheeler.dll": [
+          939.71,
+          906.25
+        ]
+      },
+      "system": {
+        "busy": 34.44,
+        "vmmemWSL": 0.49,
+        "System": 22.65,
+        "MsMpEng": 22.07,
+        "SkyrimSE": 251.4,
+        "free_MiB": [
+          9263,
+          740
+        ],
+        "sibling_percent": 7.22,
+        "G_read_MiB": 928,
+        "G_before_MiB": 10999,
+        "read_ahead": {
+          "ms": 447,
+          "slow": "12/387",
+          "bytes": 0,
+          "memory": 0
+        }
+      },
+      "refresh": {
+        "visits": 10174411,
+        "eligible": 10163181,
+        "checked": 47859,
+        "different": 0,
+        "other": 0,
+        "disable": 0
+      },
+      "world_match": true,
+      "save_count": 355,
+      "crashes": [],
+      "restored": true,
+      "exit": 0
+    }
+  ],
+  "buffered": {
+    "mo_ready": 60.64,
+    "mo_game": 7.23,
+    "init_input": 14.658,
+    "input_data": 17.887,
+    "data_menu": 18.1475,
+    "first_load": 20.814
+  },
+  "direct": {
+    "mo_ready": 57.212,
+    "mo_game": 6.999,
+    "init_input": 13.18,
+    "input_data": 17.123,
+    "data_menu": 17.48,
+    "first_load": 17.754
+  },
+  "diagnostic_copy": {
+    "source_files": 3056,
+    "bytes": 5622774998,
+    "direct_files": 361,
+    "direct_bytes": 5204727697,
+    "manifest_equal_T362_T363": true,
+    "large_by_root": {
+      "skse": {
+        "files": 279,
+        "bytes": 1058086144
+      },
+      "cache": {
+        "files": 2,
+        "bytes": 5828877
+      },
+      "mo": {
+        "files": 1,
+        "bytes": 1577472
+      },
+      "tullius": {
+        "files": 76,
+        "bytes": 4133175755
+      },
+      "fg": {
+        "files": 3,
+        "bytes": 6059449
+      }
+    }
+  },
+  "sources_sha256": {
+    "startup/schedule/StartupSchedule.cpp": "afa2215af6c8c4424fa1060a76b13e8b1be340a4a1b1f1141262b7acf9a27c99",
+    "startup/schedule/Choice.h": "fb0ea16c06c6a69fc6dd89379928b297f7a1c45d0e44bd6b5b3b9c5f8c94c87b",
+    "startup/oar/Refresh.h": "86f1e498d0dff8078e5c6459c966dfd75dd7c9e5c60c24663f7c05c96923859e",
+    "startup/suite/harness/diagnostics.py": "005db5063d82960a2422d8c4d8c9db1ddacaed2f503036a8f4a37e8796a10cdd",
+    "startup/suite/harness/installed.py": "84c503f8b85bac90a2f8b820c900ccee1ccb187f8db289606cafd9266fc0048e",
+    "startup/suite/harness/series.py": "4e87f8f5bfc71db74330c080aa16e4907c9a5e468cadd8051c1a82402ac66f60",
+    "startup/trace/build-msvc.ps1": "ca9974e99b649d000f2195cf3c26de142c7d0c962f94b1dab1b2f274b8b4120a"
+  },
+  "external_sha256": {
+    "loaderBuild.ps1": "b62d5b0ae7abb9b79290e67dbb794e3484bd816c5494df9a044c83473297282e",
+    "installedWindow.py": "fc1305684e9faed18168156a7c61bfe85a1479c41f35f34d698dbe71a1af3f57",
+    "installedDirect.py": "c3a2004c033baac0e3fe76894d79ba5ca22becd077c662e754d86912f48021ef",
+    "loaderEvidence.py": "dd51fa256913d70c21840850221e4822a047ec6439a5ab4c5c08f3896d3ecad7",
+    "loaderTrial/bench/Compare.cpp": "4e103cefb480f94994aa4e1155ee5d8908e7b108c72fef29dfec1836edf75413",
+    "loaderTrial/bench/measurements.txt": "86c7edd403102b1f623ae903930e6a910567a4e7c6507d47625efaa201954de4"
+  },
+  "synthetic_median_ns_before_after": {
+    "4": [
+      13.422,
+      13.704
+    ],
+    "16": [
+      17.809,
+      18.0255
+    ],
+    "32": [
+      24.1495,
+      23.745
+    ],
+    "64": [
+      40.7925,
+      36.9665
+    ],
+    "128": [
+      96.807,
+      87.0025
+    ],
+    "256": [
+      262.05,
+      247.8885
+    ]
+  }
+}

@@ -43,6 +43,14 @@ using Start=bool(*)(RE::BSThread*,std::uint32_t,const char*);
 Start original{};
 const char* initThreadLabel{};
 Snapshot before;
+#ifdef STARTUP_LOADER_WINDOW
+// The graphics phase is already over when the TES worker is created.
+// Prefer a measurement of the intervening work, without changing the
+// process, the worker priority, or its single logical processor policy.
+Snapshot input;
+unsigned earlier{none},recent{none};
+Cycles previousLow{},recentLow{};
+#endif
 Slots scores{};
 bool ranked{},enabled{},installed{};
 std::atomic_bool ready{},reported{};
@@ -140,6 +148,22 @@ void observe(RE::BSThread* thread,Clock::time_point stamp) noexcept {
        r.initial!=THREAD_PRIORITY_BELOW_NORMAL){r.error=3;return;}
     r.choice=startup::schedule::select(scores,r.prior);
     if(r.choice==none){r.error=4;return;}
+#ifdef STARTUP_LOADER_WINDOW
+    earlier=r.choice;
+    if(enabled && input.ok){
+        try{
+            Slots fresh{};
+            if(rankScores(input,fresh)){
+                recent=startup::schedule::select(fresh,r.prior);
+                if(recent!=none){
+                    previousLow=coreIdle(fresh,earlier);
+                    recentLow=coreIdle(fresh,recent);
+                    r.choice=loaderChoice(scores,fresh,earlier,recent);
+                }
+            }
+        }catch(...){recent=none;} // Keep the validated graphics-phase choice.
+    }
+#endif
 #ifdef STARTUP_PLACEMENT
     worker.select(h,r.choice,enabled);
     if(worker.error)r.error=10+worker.error;
@@ -258,6 +282,10 @@ void summary() {
     if(ok && r.measure){CloseHandle(r.measure);r.measure=nullptr;}
 #ifdef STARTUP_PLACEMENT
     if(ok){
+#ifdef STARTUP_LOADER_WINDOW
+        SKSE::log::info("LoaderWindow1 pid={} tid={} earlier={} recent={} oldidle={} newidle={} selected={}",
+            GetCurrentProcessId(),r.tid,earlier,recent,previousLow,recentLow,r.choice);
+#endif
         SKSE::log::info("Placement1 pid={} main={} tid={} fast={} first={} before={} chosen={} during={} restored={} err={} cpu={} last={} us={} cycles={} "
                         "second={} workerbefore={} workertarget={} duringworker={} workererr={} loadercpu={} loadermask={}",
             GetCurrentProcessId(),owner,r.tid,int(enabled),firstChoice,primary.initial,primary.target,primary.applied,
@@ -330,6 +358,9 @@ void listen(SKSE::MessagingInterface::Message* m){
             enabled=std::filesystem::is_regular_file(L"Data\\SKSE\\Plugins\\SkyrimStartupSchedule.fast");
 #endif
             ranked=rank();
+#ifdef STARTUP_LOADER_WINDOW
+            if(ranked && enabled)input.take();
+#endif
             installed=install();
         }catch(...){installed=false;}
         SKSE::log::info("Schedule0 pid={} main={} fast={} ranked={} armed={}",GetCurrentProcessId(),

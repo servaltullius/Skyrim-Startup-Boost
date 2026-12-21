@@ -67,7 +67,7 @@ jobs:
         run: |
           python -m pip install --only-binary=:all: pefile==2023.2.7 psutil==7.0.0 lz4==4.4.4
 
-      - name: Build Windows fixtures, CommonLib and Test 7, then run native checks
+      - name: Build Windows fixtures, CommonLib and the current plugin, then run native checks
         shell: pwsh
         run: |
           # build.ps1 targets VS 2026 with the 14.50 toolset (see BUILD-BOOST.md).
@@ -94,7 +94,9 @@ jobs:
           $lib = "$base\SkyrimStartup\native\windows\x64\releasedbg"
           ./startup/suite/build-test6.ps1 -Runtime170104 -BuildRoot $test.FullName -PrebuiltLibDir $lib
           $out = "$test\SkyrimStartup\native\windows\x64\releasedbg"
-          python -B tests/check_universal_exports.py --runtime7 "$out\ActiveStartupSuite.dll" `
+          python -B tests/check_universal_exports.py --rc1 "$out\ActiveStartupSuite.dll"
+          if ($LASTEXITCODE) { throw 'Fresh build checks failed' }
+          python -B tests/check_universal_exports.py --runtime7 "$env:RUNNER_TEMP\release7\SKSE\Plugins\ActiveStartupSuite.dll" `
             "$env:RUNNER_TEMP\test6\SKSE\Plugins\ActiveStartupSuite.dll"
 
       - name: Run public plugin, packaging and harness tests

@@ -33,6 +33,19 @@ def exact(path):
     return path
 
 
+def redirected(local):
+    """Files that a packaged desktop app replaces with its own private copy.
+
+    The game and MO2 start outside the package and keep using the real files, so a
+    trial run from inside would read stale state and restore the wrong copy.
+    """
+    private = re.compile(r"[\\/]Packages[\\/][^\\/]+[\\/]LocalCache(?:[\\/]|$)", re.IGNORECASE)
+    files = [local / "devbench/se/runtime.json"]
+    for name in ("SkyrimStartup", "Skyrim Special Edition"):
+        files.extend((local / name).rglob("*"))
+    return [p for p in files if p.exists() and private.search(os.path.realpath(p))]
+
+
 def sha(path):
     return diagnostics.digest(path)
 

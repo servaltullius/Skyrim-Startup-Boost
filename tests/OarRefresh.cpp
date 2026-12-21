@@ -66,6 +66,19 @@ static bool inputs() {
     list.end=list.first+32;
     longTrial.apply(nullptr,&list,countCall);
     CHECK(calls==4100 && longTrial.checked==4099 && !longTrial.different);
+    // No copy on unsampled long visits, but check even the last item.
+    list.end=list.first+Order::maximum;
+    longTrial.before.pointers[0]=0;
+    longTrial.apply(nullptr,&list,countCall);
+    CHECK(!longTrial.before.pointers[0] && calls==4100);
+    mods[Order::maximum-1].priority=INT32_MAX;
+    longTrial.apply(nullptr,&list,countCall);
+    CHECK(calls==4101 && longTrial.large==4609);
+    mods[Order::maximum-1].priority=mods[Order::maximum-2].priority;
+    longTrial.audit=true;
+    longTrial.apply(nullptr,&list,countCall);
+    CHECK(longTrial.before.pointers[0]==reinterpret_cast<Word>(values[0]) &&
+          calls==4102 && longTrial.largeChecked==4099 && !longTrial.different);
     calls=0;
     list.end=list.first+32;
     mods[31].priority=INT32_MAX;

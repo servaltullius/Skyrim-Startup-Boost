@@ -5,25 +5,64 @@ import unittest
 from unittest.mock import patch
 
 from startup.suite import package_nexus as pn, package_suite as pkg
-from startup.suite.harness.check_runtime import RUNTIMES, check_features, check_counters, check_windows
+from startup.suite.harness.check_runtime import RUNTIMES, check_features, check_counters, check_windows, check_rc_routes
+from startup.suite.harness.compat import ROUTES
 
 
 class Runtime7(unittest.TestCase):
+    def test_rc_rejects_experimental_window(self):
+        from startup.suite.harness import installed
+        self.assertEqual(installed.RC1_DLL, pn.BUILDS[pn.RC1].lower())
+        self.assertNotIn(installed.RC1_DLL, installed.PRIVATE_BUILDS)
+        with TemporaryDirectory() as tmp, patch.object(pkg, 'pe_exports', return_value=pkg.EXPORTS):
+            folder = Path(tmp)
+            (folder / 'ActiveStartupSuite.dll').write_bytes(b'LoaderWindow1')
+            (folder / 'ActiveStartupSuite.ini').write_bytes(b'')
+            with self.assertRaisesRegex(pkg.PackageError, 'experimental loader window'):
+                pn.assemble(folder, pn.RC1)
+
     def test_pair_separation(self):
         base = (pkg.SUITE / 'Test6.ini').read_bytes()
         ini = base.replace(b'1.5.97 and 1.6.1170', b'1.5.97, 1.6.1170 and 1.7.104')
         self.assertEqual(pkg.digest(ini), pn.TEST7_INI)
         self.assertEqual(pkg.digest(base), pn.TEST6_INI)
         self.assertNotEqual(pn.BUILDS[pn.TEST6], pn.BUILDS[pn.TEST7])
+        self.assertNotEqual(pn.BUILDS[pn.RC1], pn.BUILDS[pn.TEST7])
         self.assertEqual(ini.splitlines()[1:], base.splitlines()[1:])
         with TemporaryDirectory() as tmp, patch.object(pkg, 'pe_exports', return_value=pkg.EXPORTS):
             folder = Path(tmp)
             (folder / 'ActiveStartupSuite.dll').write_bytes(b'wrong dll')
-            for version, contents in ((pn.TEST7, base), (pn.TEST6, ini), (pn.TEST7, ini)):
+            for version, contents in ((pn.TEST7, base), (pn.TEST6, ini), (pn.TEST7, ini),
+                                      (pn.RC1, ini), (pn.RC1, base)):
                 (folder / 'ActiveStartupSuite.ini').write_bytes(contents)
-                reason = 'pinned pair' if contents == ini and version == pn.TEST7 else 'Wrong trial'
+                reason = 'pinned pair' if contents == ini and version in (pn.TEST7, pn.RC1) else 'Wrong trial'
                 with self.assertRaisesRegex(pkg.PackageError, reason):
                     pn.assemble(folder, version)
+
+    def test_rc_runtime_gate(self):
+        stock = "\n".join(
+            f"[I] SUITE_COMPAT feature={n} route={r} image=00000000-00000000 "
+            "state=native reason=missing checked=0 used=0 different=0" for n, r in ROUTES.items())
+        guard = "\n[I] MODEX_CELLS skipped=unverified_runtime"
+        check_rc_routes(stock, "prev")
+        check_rc_routes(stock + guard, "ae")
+        for bad in (stock, stock + guard * 2, stock + guard + "\n[I] MODEX_CELLS installed=1",
+                    stock.split("\n", 1)[1] + guard, stock.replace("native", "error") + guard):
+            with self.assertRaises(ValueError):
+                check_rc_routes(bad, "ae")
+        with self.assertRaises(ValueError):
+            check_rc_routes(stock + guard, "prev")
+
+    def test_rc_mod_update_does_not_count_fallback_as_active(self):
+        sample = "\n".join(
+            f"[I] SUITE_COMPAT feature={n} route={r} image=00000002-00004000 "
+            f"state=native reason={'unsupported' if n == 'Modex' else 'missing'} checked=0 used=0 different=0"
+            for n, r in ROUTES.items())
+        check_rc_routes(sample, "prev", "after")
+        with self.assertRaises(ValueError):
+            check_rc_routes(sample, "prev", "before")
+        with self.assertRaises(ValueError):
+            check_rc_routes(sample + "\nMODEX_CELLS installed=1", "prev", "after")
 
     def test_al5_and_native_probe(self):
         self.assertEqual(RUNTIMES['ae'][:3], ('1.7.104', '2.3.1', '01070680'))

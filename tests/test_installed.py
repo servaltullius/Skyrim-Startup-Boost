@@ -1,5 +1,6 @@
 """Negative tests for the already-installed Full trial path. No live MO2 required."""
 from contextlib import ExitStack
+from datetime import datetime
 import os
 from pathlib import Path
 import tempfile
@@ -40,6 +41,33 @@ class InstalledTrialTests(unittest.TestCase):
                     if name:
                         (self.d / name).unlink()
 
+    def test_private_appdata_copy_stops_before_any_lock(self):
+        real = os.path.realpath
+        with tempfile.TemporaryDirectory() as folder:
+            local = Path(folder)
+            state = local / "devbench/se/runtime.json"
+            cache = local / "SkyrimStartup/FontCache/fonts-v1.bin"
+            for path in (state, cache):
+                path.parent.mkdir(parents=True)
+                path.write_bytes(b"{}")
+            self.assertEqual(live.redirected(local), [])
+            for hidden in (state, cache):
+                def packaged(path, **options):
+                    if Path(path) == hidden:
+                        return str(local / "Packages/App/LocalCache/Local" / hidden.relative_to(local))
+                    return real(path, **options)
+                with self.subTest(hidden=hidden.name), patch("os.path.realpath", packaged):
+                    self.assertEqual(live.redirected(local), [hidden])
+                    with patch.dict(os.environ, LOCALAPPDATA=str(local)), \
+                            patch.object(live, "ps", side_effect=AssertionError("lock tool reached")), \
+                            self.assertRaisesRegex(ValueError, "private copy"):
+                        live.Trial("T001")
+            # A redirected root hides every file in the same way. A shared folder link does not.
+            for target, expected in (("Packages/App/LocalCache/Local", 2), ("D:/Shared/Local", 0)):
+                with self.subTest(target=target), patch("os.path.realpath", lambda p, **_: str(
+                        Path("C:/Users/me/AppData/Local") / target / Path(p).relative_to(local))):
+                    self.assertEqual(len([p for p in live.redirected(local) if p.is_file()]), expected)
+
     def test_exact_slot_rejects_filter_echo_substring_and_duplicates(self):
         good = dict(count=1, returned=1, truncated=False, saves=[dict(name=live.SLOT)])
         self.assertTrue(live.exact_slot(good))
@@ -57,6 +85,20 @@ class InstalledTrialTests(unittest.TestCase):
                     updated.replace(b"QuestTopics", b"Other"), updated + b"\n", b"{}"):
             self.assertFalse(live.smart_talk_delta(before, bad))
         self.assertFalse(live.smart_talk_delta(before[:-1], updated[:-1]))
+
+    def test_smart_talk_rebuild_needs_its_own_complete_write(self):
+        after = b'{"GlobalHash":2,"PluginsHash":9,"QuestTopics":{"Skyrim.esm":[1]}}'
+        start = b"[2026-12-20 16:34:57] [info] No valid cache. Generating quest topics from scratch...\n"
+        done = b"[2026-12-20 16:35:05] [info] Quest topic cache initialization DONE after 8.385131 seconds\n"
+        at = datetime(2026, 12, 20, 16, 35, 5, 111000).timestamp()
+        self.assertTrue(live.smart_talk_rebuilt(after, start + done, at))
+        for data, trace, written in (
+                (after, start, at), (after, done, at), (after, start + done * 2, at), (after[:-1], start + done, at),
+                (after.replace(b'{"Skyrim.esm":[1]}', b"{}"), start + done, at), (b"[]", start + done, at),
+                (after.replace(b":9,", b":null,"), start + done, at), (after.replace(b":2,", b':"2",'), start + done, at),
+                (after, start + done, at + 3), (after, start + done, at - 20)):
+            with self.subTest(data=data, trace=trace, written=written):
+                self.assertFalse(live.smart_talk_rebuilt(data, trace, written))
 
     def test_failed_measurement_stops_observer(self):
         from threading import Event

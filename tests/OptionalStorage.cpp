@@ -1,5 +1,6 @@
 #include "PCH.h"
 #include "../startup/combo/OptionalStorage.h"
+#include "../startup/fonts/MenuRoute.h"
 #include <cstdio>
 #include <future>
 
@@ -40,6 +41,44 @@ static_assert(startup::bridge::localRange(base,sites,lower));
 static_assert(startup::bridge::localRange(base,sites,upper));
 static_assert(!startup::bridge::localRange(base,sites,below));
 static_assert(!startup::bridge::localRange(base,sites,above));
+// A mapped-face call and an adjacent unrelated call, represented by data only.
+// Neither the buffer nor either of the dummy destinations is ever executed.
+bool roundTrip() {
+    std::array<std::uint8_t,96> data{};
+    const auto image=reinterpret_cast<Address>(data.data());
+    constexpr std::uint32_t offsets[]{32};
+    const auto source=image+offsets[0];
+    const Address original=image+8, mapped=image+80;
+    data[32]=0xe8;
+    const std::int32_t displacement=-29;
+    std::memcpy(data.data()+33,&displacement,sizeof(displacement));
+    std::memcpy(data.data()+37,data.data()+32,5);
+    const auto previous=data;
+    using startup::suite::MenuFaces::MappedCall;
+    MappedCall direct, distant, failed;
+    auto change=[&](MappedCall& client,Address handler,bool install,auto reserve) {
+        return client.update(image,source+5,original,handler,install,reserve);
+    };
+    const auto request=startup::bridge::reserve;
+    if (!change(direct,mapped,true,request) || direct.relay || !direct.storage.empty() ||
+        !startup::modules::directCall(source,mapped) || change(direct,mapped,true,request) ||
+        !change(direct,mapped,false,request) || previous!=data) return false;
+    const Address farHandler=image+reach+1024;
+    if (change(failed,farHandler,true,request) || previous!=data) return false;
+    alignas(16) std::array<std::byte,block> scratch{};
+    auto supply=[&](SKSE::Trampoline& s,Address) {
+        s.set_trampoline(scratch.data(),scratch.size());
+        return true;
+    };
+    if (!change(distant,farHandler,true,supply) || !distant.relay ||
+        !startup::modules::directCall(source,reinterpret_cast<Address>(scratch.data())) ||
+        !distant.storage.allocated_size() || std::memcmp(data.data()+37,previous.data()+37,5)) return false;
+    data[33]^=1;
+    const auto external=data;
+    if (change(distant,farHandler,false,request) || data!=external) return false;
+    data[33]^=1;
+    return change(distant,farHandler,false,request) && previous==data;
+}
 bool exercise() {
     SKSE::Trampoline lib("Local startup tests");
     if (startup::bridge::reserve(lib,0)) return false;
@@ -69,6 +108,8 @@ bool exercise() {
 }
 }
 int main() {
+    if (!roundTrip()) return 2;
+    std::puts("PASS menu calls, local and distant, unavailable storage and exact restoration");
     std::future<bool> jobs[4];
     for (auto& j:jobs) j=std::async(std::launch::async,exercise);
     for (auto& j:jobs) if(!j.get())return 1;

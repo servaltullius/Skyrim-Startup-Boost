@@ -43,12 +43,42 @@ def describe(log, previous=""):
     current, prior = decisions(log), decisions(previous)
     for name in ROUTES:
         row = current.get(name)
+        before = prior.get(name, {}).get("state")
+        transition = f" was={before}" if before and (not row or before != row["state"]) else ""
         if not row:
-            yield f"{name:12} unreported"
+            yield f"{name:12} unreported{transition}"
             continue
         change = " image changed" if name in prior and prior[name]["image"] != row["image"] else ""
         yield (f"{name:12} {row['state']:9} {row['reason']} checked={row['checked']} "
-               f"used={row['used']} different={row['different']} image={row['image']}{change}")
+               f"used={row['used']} different={row['different']} image={row['image']}{change}{transition}")
+
+
+EXTRA = {
+    "KID": r"KID_INDEX |KID_DONE ",
+    "RDF": r"RDF_PROBE |RDF_RESULT |SUITE_MODULE1 module=RaceModelProbe native=",
+    "OARProjects": r"OAR_PROJECTS |OAR_DONE |OAR_DISCOVERY ",
+    "OARBatch": r"OAR_BATCH_START |OAR_BATCH ",
+    "OARExit": r"OAR_EXIT ",
+    "FCL": r"FCL_COMPLETION |FCL_DONE ",
+    "CNO": r"CNO_WAIT |CNO_DONE |CNO_EXIT ",
+    "SkyPatcher": r"StartupForms |FORM1 |FORMEND1 ",
+}
+
+
+def extra_evidence(log):
+    """Show separate installation and outcome messages without inferring actual use."""
+    for name, pattern in EXTRA.items():
+        lines = re.findall(r"\] ((?:" + pattern + r")[^\r\n]*)", log)
+        yield name, " / ".join(lines) or "unreported"
+
+
+def update_report(log, previous=""):
+    yield from describe(log, previous)
+    prior = dict(extra_evidence(previous))
+    for name, value in extra_evidence(log):
+        yield f"{name:12} {value}"
+        if previous and prior[name] != value:
+            yield f"{'previous':12} {prior[name]}"
 
 
 if __name__ == "__main__":
@@ -56,5 +86,5 @@ if __name__ == "__main__":
     parser.add_argument("log", type=Path)
     parser.add_argument("--previous", type=Path)
     args = parser.parse_args()
-    print(*describe(args.log.read_text(encoding="utf-8-sig"),
-                    args.previous.read_text(encoding="utf-8-sig") if args.previous else ""), sep="\n")
+    print(*update_report(args.log.read_text(encoding="utf-8-sig"),
+                         args.previous.read_text(encoding="utf-8-sig") if args.previous else ""), sep="\n")

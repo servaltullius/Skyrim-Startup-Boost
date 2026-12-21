@@ -2,6 +2,7 @@
 #include "../suite/Compatibility.h"
 #include "../suite/SuiteModules.h"
 #include "../suite/SuiteMinHook.h"
+#include "MenuRoute.h"
 #include "../oar/NameScanGate.h"
 #include "MenuSite.h"
 #include "MenuSources.h"
@@ -20,7 +21,9 @@ namespace startup::suite::MenuFaces {
         Site site;
         OarNameScan::Gate gate;
         std::mutex lifetime;
-        bool closed{},active{},audit{};
+        bool closed{},active{},audit{},routed{};
+        MappedCall mapped;
+        std::uintptr_t module{};
         struct Request {
             std::size_t source;
             Mapping mapping;
@@ -114,6 +117,14 @@ namespace startup::suite::MenuFaces {
             struct Leave { ~Leave() { gate.commit(0); } } leave;
             return work->take(out,input,file,mapping);
         }
+
+        // The same CommonLib route as Wheeler, confined to the verified mapped-face call.
+        // No other caller of the parser is redirected. Only undo our own call.
+        bool route(bool install) {
+            return module && module==reinterpret_cast<std::uintptr_t>(GetModuleHandleW(L"SKSEMenuFramework.dll")) &&
+                   mapped.update(module,site.caller,site.parse,reinterpret_cast<std::uintptr_t>(&parse),
+                                 install,bridge::reserve);
+        }
     }
     void start() {
         std::scoped_lock lock(lifetime);
@@ -122,7 +133,9 @@ namespace startup::suite::MenuFaces {
             compat::faces.report("runtime");
             return;
         }
-        site=Reader{{PluginImage::mapped(GetModuleHandleW(L"SKSEMenuFramework.dll"))}}.find();
+        const auto plugin=GetModuleHandleW(L"SKSEMenuFramework.dll");
+        module=reinterpret_cast<std::uintptr_t>(plugin);
+        site=Reader{{PluginImage::mapped(plugin)}}.find();
         if (!site) {
             compat::faces.report("unsupported");
             SKSE::log::info("MENU_FACES skipped=unsupported");
@@ -130,13 +143,32 @@ namespace startup::suite::MenuFaces {
         }
         auto candidate=std::make_unique<Work>();
         void* targets[]{reinterpret_cast<void*>(site.parse)};
-        HookAttempt trace;
-        if (SuiteMinHook::initialize()!=MH_OK ||
-            MH_CreateHook(targets[0],reinterpret_cast<void*>(&parse),reinterpret_cast<void**>(&native))!=MH_OK ||
-            !native || SuiteMinHook::enableTargets(targets,&trace)!=MH_OK) {
-            compat::faces.report("hook");
-            SKSE::log::warn("MENU_FACES skipped=hook stage={} rollback={}",trace.stage,int(trace.rollback));
-            return;
+        native=reinterpret_cast<Parse>(site.parse);
+        routed=route(true);
+        if (!routed) {
+            SKSE::log::warn("MENU_FACE_STORAGE unavailable capacity={} used={}",
+                            mapped.storage.capacity(),mapped.storage.allocated_size());
+            if (!modules::directCall(site.caller-5,site.parse)) {
+                compat::faces.report("changed");
+                return;
+            }
+            HookAttempt trace{"init"};
+            auto status=SuiteMinHook::initialize();
+            if (status==MH_OK) {
+                trace.stage="create";
+                native=nullptr;
+                status=MH_CreateHook(targets[0],reinterpret_cast<void*>(&parse),reinterpret_cast<void**>(&native));
+            }
+            if (status==MH_OK) {
+                trace.stage="trampoline";
+                status=native?SuiteMinHook::enableTargets(targets,&trace):MH_ERROR_UNSUPPORTED_FUNCTION;
+            }
+            if (status!=MH_OK) {
+                compat::faces.report("hook");
+                SKSE::log::warn("MENU_FACES skipped=hook stage={} status={} rollback={} snapshotError={}",
+                                trace.stage,int(status),int(trace.rollback),trace.snapshotError);
+                return;
+            }
         }
         destroy=reinterpret_cast<Drop>(site.destroy);
         audit=settings().audit(Module::MenuFaces);
@@ -154,7 +186,10 @@ namespace startup::suite::MenuFaces {
         if (!active) return;
         const auto end=gate.finish();
         void* targets[]{reinterpret_cast<void*>(site.parse)};
-        const auto disabled=SuiteMinHook::disableTargets(targets);
+        const auto disabled=routed ? (!end.busy && !end.other && route(false)?MH_OK:MH_ERROR_MEMORY_PROTECT)
+                                  : SuiteMinHook::disableTargets(targets);
+        SKSE::log::info("MENU_FACE_ROUTE local={} restored={} relay={}",
+                        int(routed && !mapped.relay),int(disabled==MH_OK),int(routed && mapped.relay));
         // Never free storage in use or remove a trampoline under a caller.
         const auto waitBegin=GetTickCount64();
         const bool joined=work->worker && WaitForSingleObject(work->worker,INFINITE)==WAIT_OBJECT_0;

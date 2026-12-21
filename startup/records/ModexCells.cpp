@@ -162,7 +162,14 @@ namespace startup::suite::ModexCells {
     void begin() {
         std::scoped_lock lock(lifetime);
         if (closed || started) return;
-        if (!REL::Module::IsAE() || !inspect()) {
+        // A matching Modex image does not validate the game's TESFile layout.
+        // Restrict both the index job and all three callbacks to the tested ABI.
+        if (REL::Module::get().version()!=SKSE::RUNTIME_SSE_1_6_1170) {
+            SKSE::log::info("MODEX_CELLS skipped=unverified_runtime");
+            compat::cells.report("runtime");
+            return;
+        }
+        if (!inspect()) {
             compat::cells.report("unsupported");
             return;
         }

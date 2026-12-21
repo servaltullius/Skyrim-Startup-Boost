@@ -19,6 +19,45 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+DIRECT_BLOCK = 1024 * 1024
+
+
+def direct_digest(path, size):
+    """Full SHA-256 without admitting multi-GiB dump sets to the launch file cache."""
+    import mmap
+    import win32con
+    import win32file
+
+    regular(path)
+    info = path.stat()
+    if info.st_size != size:
+        raise ValueError("Diagnostic size changed")
+    if size < DIRECT_BLOCK:
+        return digest(path)
+    # Page-aligned buffer, sector-multiple requests including the last one.
+    # Hash only the returned bytes. Reject short reads or a changing file.
+    flags = win32con.FILE_FLAG_NO_BUFFERING | win32file.FILE_FLAG_OPEN_REPARSE_POINT
+    handle = win32file.CreateFile(str(path), win32con.GENERIC_READ, win32con.FILE_SHARE_READ,
+                                  None, win32con.OPEN_EXISTING, flags, None)
+    try:
+        if (win32file.GetFileInformationByHandle(handle)[0] & win32con.FILE_ATTRIBUTE_REPARSE_POINT
+                or win32file.GetFileSize(handle) != size or not os.path.samestat(info, path.stat())):
+            raise ValueError("Different diagnostic file")
+        value = hashlib.sha256()
+        with mmap.mmap(-1, DIRECT_BLOCK) as block:
+            for offset in range(0, size, DIRECT_BLOCK):
+                status, part = win32file.ReadFile(handle, block)
+                if status or len(part) != min(DIRECT_BLOCK, size - offset):
+                    raise ValueError("Incomplete diagnostic read")
+                value.update(part)
+                del part
+        if win32file.GetFileSize(handle) != size or path.stat().st_mtime_ns != info.st_mtime_ns:
+            raise ValueError("Diagnostic changed during read")
+        return value.hexdigest()
+    finally:
+        handle.Close()
+
+
 def files(base):
     regular(base)
     for p in base.rglob("*"):
@@ -27,7 +66,7 @@ def files(base):
             yield p
 
 
-def mirror(action, trial, archive, roots):
+def mirror(action, trial, archive, roots, *, direct=False):
     regular(archive)
     archive.mkdir(exist_ok=True)
     manifest = trial / "diagnostic-backup.json"
@@ -38,12 +77,13 @@ def mirror(action, trial, archive, roots):
                 raise ValueError("Missing diagnostics")
             for p in files(base):
                 st = p.stat()
-                sha = digest(p)
+                sha = direct_digest(p, st.st_size) if direct else digest(p)
                 q = archive / sha
                 if not q.exists():
                     with p.open("rb") as src, q.open("xb") as dst:
                         shutil.copyfileobj(src, dst)
-                if digest(q) != sha or q.samefile(p) or p.stat().st_mtime_ns != st.st_mtime_ns:
+                copy_sha = direct_digest(q, st.st_size) if direct else digest(q)
+                if copy_sha != sha or q.samefile(p) or p.stat().st_mtime_ns != st.st_mtime_ns:
                     raise ValueError("Backup changed")
                 index[label + "/" + p.relative_to(base).as_posix()] = [sha, st.st_mtime_ns, st.st_size]
         with manifest.open("x") as output:

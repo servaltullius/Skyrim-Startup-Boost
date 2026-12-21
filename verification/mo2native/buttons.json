@@ -1,0 +1,2576 @@
+{
+  "zip_sha256": "6610efd8b8f568b35a786808bd3a33c8c175c2de503bb53edf9653396e63f54e",
+  "published": {
+    "ActiveStartupSuite.dll": "361717bf3b843cea0e940fe033c4267bd3361a9f671ce3838148338597847fc1",
+    "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+  },
+  "roots": {
+    "usvfs_proxy_x64.exe": "6B3DDA883466DD0FFA66FB87D277AFC903DD769CCFE62B89AB5DA17FC701B3AD",
+    "usvfs_proxy_x86.exe": "8ACDFBBEACA7E28A737C812572CDB2310D071B43CF9EA2D9DE5078F427225BD6",
+    "usvfs_x64.dll": "36ABF51B12BF2BD276E966D599D9A5B3D16C2E7BA626DDDA6DE43FBCE101505D",
+    "usvfs_x86.dll": "DA28554259D3272DD1F9FE3E05C52171F6C717098A73D0C4ACA987A1EB5049AC",
+    "ModOrganizer.exe": "403E4B731448745807BE70277F487477D8ED7041B2B61E0155F7A7BF4FD774E3"
+  },
+  "markers": {
+    "ActiveStartup": "Schedule1 ",
+    "ToolhelpFast": "THFAST_DATA1 ",
+    "ChildWalk": "CHILDEND1 ",
+    "Placement": "Placement1 ",
+    "InitWait": "InitWait1 ",
+    "D3DCache": "D3DEND1 ",
+    "FontCache": "FONTEND1 ",
+    "VMSync": "VMSYNC_DATA1 ",
+    "IniCache": "IniLearn1 ",
+    "KidIndex": "KID_INDEX installed=true",
+    "CompassWait": "CNO_DONE ",
+    "KidTrial": "KID_DONE ",
+    "FclCompletion": "FCL_DONE ",
+    "WheelerPixels": "PIXEND1 ",
+    "DataLoader": "[PluginFileMap] SUMMARY",
+    "AsyncGraphics": "GRAPHICS_END ",
+    "ArchivePrefetch": "BSA_RESULT ",
+    "RaceModelProbe": "RDF_RESULT ",
+    "OarNameScan": "OAR_NAMES_RESULT ",
+    "ModexCells": "MODEX_CELL_RESULT ",
+    "PgRules": "PG_RULE_RESULT ",
+    "Images": "IMAGE_RESULT ready=1",
+    "MenuFaces": "MENU_FACE_RESULT ready=1",
+    "LiveWalk": "LIVE_WALK_RESULT "
+  },
+  "skipped": {
+    "SkyPatcherForms": "StartupForms idle",
+    "OarProjects": "OAR_PROJECTS skipped=absent_or_unsupported",
+    "OarBatch": "OAR_DISCOVERY skipped=absent_or_unsupported"
+  },
+  "rows": [
+    {
+      "tag": "T317",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 6.739217,
+        "game_to_ready_sec": 49.636642,
+        "mo_to_ready_sec": 56.375859
+      },
+      "stages": {
+        "init_input": 12.747,
+        "input_data": 17.65,
+        "data_menu": 16.887
+      },
+      "first_load": 20.929,
+      "photo_ms": 129.58,
+      "display": "3840x2160",
+      "resize": null,
+      "read_ahead": "ms=380 slow=3/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "361717bf3b843cea0e940fe033c4267bd3361a9f671ce3838148338597847fc1",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.5086,
+      "menu_cpu_cores": 0.6095
+    },
+    {
+      "tag": "T318",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 6.75246,
+        "game_to_ready_sec": 48.358499,
+        "mo_to_ready_sec": 55.110959
+      },
+      "stages": {
+        "init_input": 12.615,
+        "input_data": 16.44,
+        "data_menu": 17.035
+      },
+      "first_load": 19.254,
+      "photo_ms": 125.58,
+      "display": "3840x2160",
+      "resize": null,
+      "read_ahead": "ms=397 slow=33/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "361717bf3b843cea0e940fe033c4267bd3361a9f671ce3838148338597847fc1",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "76b93b20d94e702283771419688d6a88266d1667adc96b3df2bbf707004b34c7"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.4366,
+      "menu_cpu_cores": 0.4723
+    },
+    {
+      "tag": "T319",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 6.501642,
+        "game_to_ready_sec": 47.218069,
+        "mo_to_ready_sec": 53.719711
+      },
+      "stages": {
+        "init_input": 11.993,
+        "input_data": 16.421,
+        "data_menu": 16.889
+      },
+      "first_load": 20.315,
+      "photo_ms": 124.08,
+      "display": "3840x2160",
+      "resize": null,
+      "read_ahead": "ms=408 slow=42/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "361717bf3b843cea0e940fe033c4267bd3361a9f671ce3838148338597847fc1",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.4774,
+      "menu_cpu_cores": 0.4397
+    },
+    {
+      "tag": "T320",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 6.426039,
+        "game_to_ready_sec": 47.473877,
+        "mo_to_ready_sec": 53.899916
+      },
+      "stages": {
+        "init_input": 11.891,
+        "input_data": 16.498,
+        "data_menu": 16.971
+      },
+      "first_load": 19.067,
+      "photo_ms": 125.94,
+      "display": "3840x2160",
+      "resize": null,
+      "read_ahead": "ms=405 slow=41/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "361717bf3b843cea0e940fe033c4267bd3361a9f671ce3838148338597847fc1",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.3958,
+      "menu_cpu_cores": 0.4417
+    },
+    {
+      "tag": "T321",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 6.552952,
+        "game_to_ready_sec": 47.359681,
+        "mo_to_ready_sec": 53.912633
+      },
+      "stages": {
+        "init_input": 11.942,
+        "input_data": 16.555,
+        "data_menu": 16.92
+      },
+      "first_load": 19.6,
+      "photo_ms": 121.51,
+      "display": "3840x2160",
+      "resize": null,
+      "read_ahead": "ms=404 slow=34/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "361717bf3b843cea0e940fe033c4267bd3361a9f671ce3838148338597847fc1",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "76b93b20d94e702283771419688d6a88266d1667adc96b3df2bbf707004b34c7"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.4566,
+      "menu_cpu_cores": 0.3663
+    },
+    {
+      "tag": "T322",
+      "mode": "installed",
+      "button": true,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 14.672138,
+        "game_to_ready_sec": 52.963447,
+        "mo_to_ready_sec": 67.635586,
+        "mo_to_press_sec": 10.689952,
+        "press_to_game_sec": 3.982186,
+        "press_to_ready_sec": 56.945634
+      },
+      "stages": {
+        "init_input": 13.314,
+        "input_data": 17.855,
+        "data_menu": 19.422
+      },
+      "first_load": 21.173,
+      "photo_ms": 1257.71,
+      "display": "2560x1440",
+      "resize": null,
+      "read_ahead": "ms=8674 slow=245/387 animations=30693/0/0 plugins=4486/0/0 settings=22902/0/0 bytes=3606520677 memory=11121946624",
+      "suite": {
+        "ActiveStartupSuite.dll": "361717bf3b843cea0e940fe033c4267bd3361a9f671ce3838148338597847fc1",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.5442,
+      "menu_cpu_cores": 0.6149
+    },
+    {
+      "tag": "T323",
+      "mode": "installed",
+      "button": true,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": 0,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 12.174385,
+        "game_to_ready_sec": 53.022109,
+        "mo_to_ready_sec": 65.196494,
+        "mo_to_press_sec": 8.57201,
+        "press_to_game_sec": 3.602375,
+        "press_to_ready_sec": 56.624484
+      },
+      "stages": {
+        "init_input": 12.083,
+        "input_data": 18.785,
+        "data_menu": 19.94
+      },
+      "first_load": 22.206,
+      "photo_ms": 1279.08,
+      "display": "2560x1440",
+      "resize": null,
+      "read_ahead": "ms=346 slow=3/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "361717bf3b843cea0e940fe033c4267bd3361a9f671ce3838148338597847fc1",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "76b93b20d94e702283771419688d6a88266d1667adc96b3df2bbf707004b34c7"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.4744,
+      "menu_cpu_cores": 0.4205
+    },
+    {
+      "tag": "T324",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [
+        "MenuFaces"
+      ],
+      "active_routes": [
+        "CRDW",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 6.994654,
+        "game_to_ready_sec": 54.173958,
+        "mo_to_ready_sec": 61.168613
+      },
+      "stages": {
+        "init_input": 15.275,
+        "input_data": 17.641,
+        "data_menu": 18.607
+      },
+      "first_load": 20.661,
+      "photo_ms": 1260.7,
+      "display": "2560x1440",
+      "resize": null,
+      "read_ahead": "ms=396 slow=42/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "361717bf3b843cea0e940fe033c4267bd3361a9f671ce3838148338597847fc1",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "76b93b20d94e702283771419688d6a88266d1667adc96b3df2bbf707004b34c7"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.9033,
+      "menu_cpu_cores": 0.3566
+    },
+    {
+      "tag": "T325",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": false,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 6.808794,
+        "game_to_ready_sec": 70.826405,
+        "mo_to_ready_sec": 77.635199
+      },
+      "stages": {
+        "init_input": 12.9,
+        "input_data": 21.447,
+        "data_menu": 33.591
+      },
+      "first_load": 23.771,
+      "photo_ms": 2078.63,
+      "display": "2560x1440",
+      "resize": null,
+      "read_ahead": "ms=394 slow=35/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "361717bf3b843cea0e940fe033c4267bd3361a9f671ce3838148338597847fc1",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.4689,
+      "menu_cpu_cores": 2.2629
+    },
+    {
+      "tag": "T326",
+      "mode": "installed",
+      "button": true,
+      "full_load_and_world": false,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": 0,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 13.582814,
+        "game_to_ready_sec": 53.49192,
+        "mo_to_ready_sec": 67.074733,
+        "mo_to_press_sec": 9.656632,
+        "press_to_game_sec": 3.926182,
+        "press_to_ready_sec": 57.418102
+      },
+      "stages": {
+        "init_input": 13.823,
+        "input_data": 18.224,
+        "data_menu": 19.021
+      },
+      "first_load": null,
+      "photo_ms": 1237.26,
+      "display": "2560x1440",
+      "resize": null,
+      "read_ahead": "ms=5792 slow=82/387 animations=30693/0/0 plugins=4486/0/0 settings=22902/0/0 bytes=3606520677 memory=10751234048",
+      "suite": {
+        "ActiveStartupSuite.dll": "361717bf3b843cea0e940fe033c4267bd3361a9f671ce3838148338597847fc1",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": "75346d2f7836a604ac1a6358d3ac201aefa05e83efc2a5196c1e891b1fa45f85",
+      "start_cpu_cores": 0.5659,
+      "menu_cpu_cores": 0.4874
+    },
+    {
+      "tag": "T327",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 6.687226,
+        "game_to_ready_sec": 53.27794,
+        "mo_to_ready_sec": 59.965165
+      },
+      "stages": {
+        "init_input": 12.438,
+        "input_data": 18.714,
+        "data_menu": 19.735
+      },
+      "first_load": 20.105,
+      "photo_ms": 1272.34,
+      "display": "2560x1440",
+      "resize": null,
+      "read_ahead": "ms=390 slow=2/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "361717bf3b843cea0e940fe033c4267bd3361a9f671ce3838148338597847fc1",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.5244,
+      "menu_cpu_cores": 0.6884
+    },
+    {
+      "tag": "T328",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 6.563629,
+        "game_to_ready_sec": 51.629615,
+        "mo_to_ready_sec": 58.193244
+      },
+      "stages": {
+        "init_input": 12.147,
+        "input_data": 17.852,
+        "data_menu": 19.385
+      },
+      "first_load": 20.599,
+      "photo_ms": 1292.4,
+      "display": "2560x1440",
+      "resize": null,
+      "read_ahead": "ms=396 slow=38/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "361717bf3b843cea0e940fe033c4267bd3361a9f671ce3838148338597847fc1",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "76b93b20d94e702283771419688d6a88266d1667adc96b3df2bbf707004b34c7"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.5326,
+      "menu_cpu_cores": 0.5024
+    },
+    {
+      "tag": "T329",
+      "mode": "image-audit",
+      "button": false,
+      "full_load_and_world": false,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 6.762067,
+        "game_to_ready_sec": 54.664064,
+        "mo_to_ready_sec": 61.426131
+      },
+      "stages": {
+        "init_input": 12.728,
+        "input_data": 18.156,
+        "data_menu": 21.186
+      },
+      "first_load": null,
+      "photo_ms": 1916.57,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=21 used=0 different=0 disable=0",
+      "read_ahead": "ms=411 slow=38/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "e9360e9d7d6828330059fb4b18396455beb9267fe4009f33db1e80f011eb310a",
+        "ActiveStartupSuite.ini": "fcb80cac8070b1d86831f7bcc6e4e89409700fc8e6faba687d4596b9ccb3a01d"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.4333,
+      "menu_cpu_cores": 0.4624
+    },
+    {
+      "tag": "T330",
+      "mode": "image-trial",
+      "button": true,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": 0,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 12.30917,
+        "game_to_ready_sec": 49.629384,
+        "mo_to_ready_sec": 61.938554,
+        "mo_to_press_sec": 8.773802,
+        "press_to_game_sec": 3.535368,
+        "press_to_ready_sec": 53.164752
+      },
+      "stages": {
+        "init_input": 11.426,
+        "input_data": 17.849,
+        "data_menu": 18.289
+      },
+      "first_load": 19.84,
+      "photo_ms": 193.58,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=344 slow=31/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "e9360e9d7d6828330059fb4b18396455beb9267fe4009f33db1e80f011eb310a",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.3665,
+      "menu_cpu_cores": 0.4013
+    },
+    {
+      "tag": "T331",
+      "mode": "image-trial",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 7.220301,
+        "game_to_ready_sec": 50.618448,
+        "mo_to_ready_sec": 57.838749
+      },
+      "stages": {
+        "init_input": 12.912,
+        "input_data": 16.867,
+        "data_menu": 18.526
+      },
+      "first_load": 20.921,
+      "photo_ms": 197.66,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=420 slow=48/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "e9360e9d7d6828330059fb4b18396455beb9267fe4009f33db1e80f011eb310a",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "76b93b20d94e702283771419688d6a88266d1667adc96b3df2bbf707004b34c7"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.8583,
+      "menu_cpu_cores": 0.3256
+    },
+    {
+      "tag": "T332",
+      "mode": "installed",
+      "button": true,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": 0,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 12.847764,
+        "game_to_ready_sec": 53.201909,
+        "mo_to_ready_sec": 66.049673,
+        "mo_to_press_sec": 9.089184,
+        "press_to_game_sec": 3.75858,
+        "press_to_ready_sec": 56.960489
+      },
+      "stages": {
+        "init_input": 13.272,
+        "input_data": 18.493,
+        "data_menu": 19.07
+      },
+      "first_load": 20.938,
+      "photo_ms": 219.31,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=455 slow=44/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "e9360e9d7d6828330059fb4b18396455beb9267fe4009f33db1e80f011eb310a",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.452,
+      "menu_cpu_cores": 0.7397
+    },
+    {
+      "tag": "T333",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 6.53826,
+        "game_to_ready_sec": 50.612577,
+        "mo_to_ready_sec": 57.150838
+      },
+      "stages": {
+        "init_input": 11.319,
+        "input_data": 18.347,
+        "data_menu": 18.653
+      },
+      "first_load": 20.803,
+      "photo_ms": 201.03,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=383 slow=42/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "e9360e9d7d6828330059fb4b18396455beb9267fe4009f33db1e80f011eb310a",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.4733,
+      "menu_cpu_cores": 0.4522
+    },
+    {
+      "tag": "T334",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 6.678538,
+        "game_to_ready_sec": 49.879015,
+        "mo_to_ready_sec": 56.557553
+      },
+      "stages": {
+        "init_input": 12.417,
+        "input_data": 17.136,
+        "data_menu": 18.023
+      },
+      "first_load": 19.71,
+      "photo_ms": 201.4,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=406 slow=36/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "e9360e9d7d6828330059fb4b18396455beb9267fe4009f33db1e80f011eb310a",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "76b93b20d94e702283771419688d6a88266d1667adc96b3df2bbf707004b34c7"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.5288,
+      "menu_cpu_cores": 0.8126
+    },
+    {
+      "tag": "T335",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 6.628785,
+        "game_to_ready_sec": 54.893586,
+        "mo_to_ready_sec": 61.522371
+      },
+      "stages": {
+        "init_input": 12.869,
+        "input_data": 18.299,
+        "data_menu": 21.336
+      },
+      "first_load": 20.165,
+      "photo_ms": 264.88,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=387 slow=35/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "e9360e9d7d6828330059fb4b18396455beb9267fe4009f33db1e80f011eb310a",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.6953,
+      "menu_cpu_cores": 1.7995
+    },
+    {
+      "tag": "T336",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": false,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 20.578152,
+        "game_to_ready_sec": 306.320893,
+        "mo_to_ready_sec": 326.899045
+      },
+      "stages": {
+        "init_input": 70.838,
+        "input_data": 212.348,
+        "data_menu": 19.949
+      },
+      "first_load": null,
+      "photo_ms": null,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=187251 slow=260/387 animations=30693/0/0 plugins=4486/0/0 settings=22902/0/0 bytes=3606520677 memory=8153468928",
+      "suite": {
+        "ActiveStartupSuite.dll": "e9360e9d7d6828330059fb4b18396455beb9267fe4009f33db1e80f011eb310a",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 1.0731,
+      "menu_cpu_cores": 0.9861,
+      "verified": false,
+      "excluded": "Concurrent compilation, dispatch timeout, no save load",
+      "compiler_count_observed": 12
+    },
+    {
+      "tag": "T337",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [
+        "MenuFaces"
+      ],
+      "active_routes": [
+        "CRDW",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 7.365634,
+        "game_to_ready_sec": 54.597544,
+        "mo_to_ready_sec": 61.963179
+      },
+      "stages": {
+        "init_input": 14.838,
+        "input_data": 19.019,
+        "data_menu": 18.19
+      },
+      "first_load": 21.261,
+      "photo_ms": 234.322,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=409 slow=9/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "e9360e9d7d6828330059fb4b18396455beb9267fe4009f33db1e80f011eb310a",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "76b93b20d94e702283771419688d6a88266d1667adc96b3df2bbf707004b34c7"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.5591,
+      "menu_cpu_cores": 1.1279,
+      "verified": false,
+      "workload": {
+        "samples": 62,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 33.35,
+        "wsl_peak_percent": null
+      },
+      "excluded": "Inactive or unverified feature MenuFonts"
+    },
+    {
+      "tag": "T338",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 6.865828,
+        "game_to_ready_sec": 53.304395,
+        "mo_to_ready_sec": 60.170223
+      },
+      "stages": {
+        "init_input": 13.368,
+        "input_data": 18.763,
+        "data_menu": 18.643
+      },
+      "first_load": 20.44,
+      "photo_ms": 226.606,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=390 slow=36/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "e9360e9d7d6828330059fb4b18396455beb9267fe4009f33db1e80f011eb310a",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.4618,
+      "menu_cpu_cores": 1.0349,
+      "verified": true,
+      "workload": {
+        "samples": 59,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 32.92,
+        "wsl_peak_percent": null
+      }
+    },
+    {
+      "tag": "T339",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 7.181526,
+        "game_to_ready_sec": 55.769536,
+        "mo_to_ready_sec": 62.951062
+      },
+      "stages": {
+        "init_input": 15.592,
+        "input_data": 18.799,
+        "data_menu": 19.098
+      },
+      "first_load": 20.252,
+      "photo_ms": 198.745,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=397 slow=72/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "e9360e9d7d6828330059fb4b18396455beb9267fe4009f33db1e80f011eb310a",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.8231,
+      "menu_cpu_cores": 0.5948,
+      "verified": true,
+      "workload": {
+        "samples": 61,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 38.63,
+        "wsl_peak_percent": null
+      }
+    },
+    {
+      "tag": "T340",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": false,
+      "mo_exit": null,
+      "applicable_markers_missing": [
+        "MenuFaces"
+      ],
+      "active_routes": [
+        "CRDW",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 7.283314,
+        "game_to_ready_sec": 56.011889,
+        "mo_to_ready_sec": 63.295203
+      },
+      "stages": {
+        "init_input": 17.625,
+        "input_data": 17.638,
+        "data_menu": 18.213
+      },
+      "first_load": 20.872,
+      "photo_ms": 194.107,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=5536 slow=99/387 animations=30693/0/0 plugins=4486/0/0 settings=22902/0/0 bytes=3606520677 memory=10678800384",
+      "suite": {
+        "ActiveStartupSuite.dll": "e9360e9d7d6828330059fb4b18396455beb9267fe4009f33db1e80f011eb310a",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.5556,
+      "menu_cpu_cores": 0.5583,
+      "verified": false,
+      "workload": {
+        "samples": 61,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 42.92,
+        "wsl_peak_percent": 580.01,
+        "non_game_non_mo2_mean_cpu_cores": 3.947,
+        "input_data_wsl_mean_percent": 52.67
+      },
+      "excluded": "Inactive or unverified feature MenuFonts"
+    },
+    {
+      "tag": "T341",
+      "mode": "installed",
+      "button": null,
+      "launched": false,
+      "verified": false,
+      "excluded": "Background CPU high before launch",
+      "restored_saves": 355
+    },
+    {
+      "tag": "T342",
+      "mode": "image-audit",
+      "button": false,
+      "full_load_and_world": false,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 8.252549,
+        "game_to_ready_sec": 57.730361,
+        "mo_to_ready_sec": 65.982911
+      },
+      "stages": {
+        "init_input": 15.836,
+        "input_data": 17.802,
+        "data_menu": 21.301
+      },
+      "first_load": null,
+      "photo_ms": 1923.369,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=21 used=0 different=0 disable=0",
+      "read_ahead": "ms=8374 slow=265/387 animations=30693/0/0 plugins=4486/0/0 settings=22902/0/0 bytes=3606520677 memory=11127975936",
+      "suite": {
+        "ActiveStartupSuite.dll": "d0d9d2ed4ae3e102c45ee3cd3bc44212e01168cba2a33c23e2b5ba1d0b07ec50",
+        "ActiveStartupSuite.ini": "fcb80cac8070b1d86831f7bcc6e4e89409700fc8e6faba687d4596b9ccb3a01d"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.8041,
+      "menu_cpu_cores": 1.329,
+      "verified": false,
+      "workload": {
+        "samples": 65,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 39.48,
+        "wsl_peak_percent": 114.18,
+        "non_game_non_mo2_mean_cpu_cores": 3.375,
+        "input_data_wsl_mean_percent": 12.36
+      },
+      "excluded": "image-audit",
+      "image_audit": true,
+      "menu_faces": "ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+      "font_retry": false
+    },
+    {
+      "tag": "T343",
+      "mode": "image-trial",
+      "button": true,
+      "full_load_and_world": false,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": false,
+      "mo_exit": 0,
+      "applicable_markers_missing": [
+        "MenuFaces"
+      ],
+      "active_routes": [
+        "CRDW",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 16.357598,
+        "game_to_ready_sec": 56.501504,
+        "mo_to_ready_sec": 72.859101,
+        "mo_to_press_sec": 10.020339,
+        "press_to_game_sec": 6.337259,
+        "press_to_ready_sec": 62.838762
+      },
+      "stages": {
+        "init_input": 16.559,
+        "input_data": 17.568,
+        "data_menu": 19.241
+      },
+      "first_load": null,
+      "photo_ms": null,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=8035 slow=237/387 animations=30693/0/0 plugins=4486/0/0 settings=22902/0/0 bytes=3606520677 memory=9960206336",
+      "suite": {
+        "ActiveStartupSuite.dll": "d0d9d2ed4ae3e102c45ee3cd3bc44212e01168cba2a33c23e2b5ba1d0b07ec50",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "76b93b20d94e702283771419688d6a88266d1667adc96b3df2bbf707004b34c7"
+      },
+      "launcher": null,
+      "start_cpu_cores": 1.6989,
+      "menu_cpu_cores": 0.8388,
+      "verified": false,
+      "workload": {
+        "samples": 71,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 38.41,
+        "wsl_peak_percent": 241.9,
+        "non_game_non_mo2_mean_cpu_cores": 3.305,
+        "input_data_wsl_mean_percent": 11.64
+      },
+      "excluded": "MenuFonts MH_ERROR_MEMORY_ALLOC twice, no save load",
+      "font_retry": true,
+      "font_status": 9
+    },
+    {
+      "tag": "T344",
+      "mode": "image-audit",
+      "button": false,
+      "full_load_and_world": false,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 7.110525,
+        "game_to_ready_sec": 59.457766,
+        "mo_to_ready_sec": 66.568291
+      },
+      "stages": {
+        "init_input": 15.521,
+        "input_data": 19.566,
+        "data_menu": 21.488
+      },
+      "first_load": null,
+      "photo_ms": 1898.168,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=21 used=0 different=0 disable=0",
+      "read_ahead": "ms=484 slow=14/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "03e36b30478d860f2f32d0d0eca119a50edb105b11bcf7352732c2c4da48e96f",
+        "ActiveStartupSuite.ini": "fcb80cac8070b1d86831f7bcc6e4e89409700fc8e6faba687d4596b9ccb3a01d"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.7979,
+      "menu_cpu_cores": 0.8299,
+      "verified": false,
+      "workload": {
+        "samples": 65,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 40.12,
+        "wsl_peak_percent": 123.22,
+        "non_game_non_mo2_mean_cpu_cores": 3.64,
+        "input_data_wsl_mean_percent": 30.27
+      },
+      "excluded": "image-audit",
+      "font_route": "local=1 restored=1",
+      "image_audit": true,
+      "menu_faces": "ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+      "font_retry": false
+    },
+    {
+      "tag": "T345",
+      "mode": "image-trial",
+      "button": true,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": 0,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 12.33629,
+        "game_to_ready_sec": 50.863986,
+        "mo_to_ready_sec": 63.200277,
+        "mo_to_press_sec": 8.74046,
+        "press_to_game_sec": 3.59583,
+        "press_to_ready_sec": 54.459817
+      },
+      "stages": {
+        "init_input": 11.523,
+        "input_data": 18.662,
+        "data_menu": 18.401
+      },
+      "first_load": 21.311,
+      "photo_ms": 198.04,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=366 slow=39/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "03e36b30478d860f2f32d0d0eca119a50edb105b11bcf7352732c2c4da48e96f",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.5389,
+      "menu_cpu_cores": 0.5385,
+      "verified": false,
+      "workload": {
+        "samples": 62,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 30.59,
+        "wsl_peak_percent": 10.7,
+        "non_game_non_mo2_mean_cpu_cores": 1.999,
+        "input_data_wsl_mean_percent": 0.43
+      },
+      "excluded": "image-trial",
+      "font_route": "local=1 restored=1",
+      "image_audit": false,
+      "menu_faces": "ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+      "font_retry": false
+    },
+    {
+      "tag": "T346",
+      "mode": "image-trial",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": false,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 6.939989,
+        "game_to_ready_sec": 53.210975,
+        "mo_to_ready_sec": 60.150965
+      },
+      "stages": {
+        "init_input": 13.005,
+        "input_data": 18.767,
+        "data_menu": 18.95
+      },
+      "first_load": 21.42,
+      "photo_ms": 199.62,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=428 slow=44/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "03e36b30478d860f2f32d0d0eca119a50edb105b11bcf7352732c2c4da48e96f",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.5757,
+      "menu_cpu_cores": 0.4984,
+      "verified": false,
+      "workload": {
+        "samples": 59,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 38.08,
+        "wsl_peak_percent": 446.84,
+        "non_game_non_mo2_mean_cpu_cores": 3.242,
+        "input_data_wsl_mean_percent": 8.24
+      },
+      "excluded": "image-trial",
+      "font_route": "local=1 restored=1",
+      "image_audit": false,
+      "menu_faces": "ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+      "font_retry": false
+    },
+    {
+      "tag": "T347",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 7.054008,
+        "game_to_ready_sec": 51.893053,
+        "mo_to_ready_sec": 58.947062
+      },
+      "stages": {
+        "init_input": 13.781,
+        "input_data": 17.778,
+        "data_menu": 17.961
+      },
+      "first_load": 19.598,
+      "photo_ms": 179.082,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=7145 slow=108/387 animations=30693/0/0 plugins=4486/0/0 settings=22902/0/0 bytes=3606520677 memory=11717230592",
+      "suite": {
+        "ActiveStartupSuite.dll": "03e36b30478d860f2f32d0d0eca119a50edb105b11bcf7352732c2c4da48e96f",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.371,
+      "menu_cpu_cores": 0.5318,
+      "verified": true,
+      "workload": {
+        "samples": 58,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 38.04,
+        "wsl_peak_percent": 47.26,
+        "non_game_non_mo2_mean_cpu_cores": 2.997,
+        "input_data_wsl_mean_percent": 4.07
+      },
+      "font_route": "local=1 restored=1"
+    },
+    {
+      "tag": "T348",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 6.779448,
+        "game_to_ready_sec": 51.967691,
+        "mo_to_ready_sec": 58.747139
+      },
+      "stages": {
+        "init_input": 12.599,
+        "input_data": 18.461,
+        "data_menu": 18.474
+      },
+      "first_load": 21.237,
+      "photo_ms": 225.22,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=379 slow=1/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "03e36b30478d860f2f32d0d0eca119a50edb105b11bcf7352732c2c4da48e96f",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "76b93b20d94e702283771419688d6a88266d1667adc96b3df2bbf707004b34c7"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.4875,
+      "menu_cpu_cores": 0.4567,
+      "verified": true,
+      "workload": {
+        "samples": 57,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 31.34,
+        "wsl_peak_percent": 76.84,
+        "non_game_non_mo2_mean_cpu_cores": 2.138,
+        "input_data_wsl_mean_percent": 2.29
+      },
+      "font_route": "local=1 restored=1"
+    },
+    {
+      "tag": "T349",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": false,
+      "mo_exit": null,
+      "applicable_markers_missing": [
+        "MenuFaces"
+      ],
+      "active_routes": [
+        "CRDW",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 7.267553,
+        "game_to_ready_sec": 61.218824,
+        "mo_to_ready_sec": 68.486377
+      },
+      "stages": {
+        "init_input": 15.241,
+        "input_data": 24.015,
+        "data_menu": 19.508
+      },
+      "first_load": 19.918,
+      "photo_ms": 202.606,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=431 slow=39/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "03e36b30478d860f2f32d0d0eca119a50edb105b11bcf7352732c2c4da48e96f",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "76b93b20d94e702283771419688d6a88266d1667adc96b3df2bbf707004b34c7"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.7237,
+      "menu_cpu_cores": 0.5131,
+      "verified": false,
+      "workload": {
+        "samples": 66,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 53.93,
+        "wsl_peak_percent": 884.85,
+        "non_game_non_mo2_mean_cpu_cores": 5.874,
+        "input_data_wsl_mean_percent": 518.16
+      },
+      "excluded": "MenuFonts native after MH_ERROR_MEMORY_ALLOC, high WSL CPU",
+      "font_retry": false,
+      "font_status": 9
+    },
+    {
+      "tag": "T350",
+      "mode": "image-audit",
+      "button": false,
+      "full_load_and_world": false,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 7.556128,
+        "game_to_ready_sec": 54.725202,
+        "mo_to_ready_sec": 62.28133
+      },
+      "stages": {
+        "init_input": 14.73,
+        "input_data": 17.026,
+        "data_menu": 20.288
+      },
+      "first_load": null,
+      "photo_ms": 1900.016,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=21 used=0 different=0 disable=0",
+      "read_ahead": "ms=8067 slow=262/387 animations=30693/0/0 plugins=4486/0/0 settings=22902/0/0 bytes=3606520677 memory=12046233600",
+      "suite": {
+        "ActiveStartupSuite.dll": "dab47cb1798d2a42356669d1d1dbb9ccfe3d20b16dae8f6484ccdf4ed5159a03",
+        "ActiveStartupSuite.ini": "fcb80cac8070b1d86831f7bcc6e4e89409700fc8e6faba687d4596b9ccb3a01d"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "76b93b20d94e702283771419688d6a88266d1667adc96b3df2bbf707004b34c7"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.9075,
+      "menu_cpu_cores": 0.6404,
+      "verified": false,
+      "workload": {
+        "samples": 61,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 34.29,
+        "wsl_peak_percent": 137.25,
+        "non_game_non_mo2_mean_cpu_cores": 2.489,
+        "input_data_wsl_mean_percent": 26.19
+      },
+      "excluded": "image-audit",
+      "font_route": "local=0 restored=1 relay=1",
+      "image_audit": true,
+      "menu_faces": "ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+      "font_retry": false
+    },
+    {
+      "tag": "T351",
+      "mode": "image-trial",
+      "button": true,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": 0,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 12.68274,
+        "game_to_ready_sec": 49.698009,
+        "mo_to_ready_sec": 62.380749,
+        "mo_to_press_sec": 9.037078,
+        "press_to_game_sec": 3.645663,
+        "press_to_ready_sec": 53.343671
+      },
+      "stages": {
+        "init_input": 11.422,
+        "input_data": 17.75,
+        "data_menu": 18.255
+      },
+      "first_load": 19.934,
+      "photo_ms": 257.76,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=344 slow=5/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "dab47cb1798d2a42356669d1d1dbb9ccfe3d20b16dae8f6484ccdf4ed5159a03",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.4793,
+      "menu_cpu_cores": 0.5222,
+      "verified": false,
+      "workload": {
+        "samples": 61,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 30.13,
+        "wsl_peak_percent": 18.54,
+        "non_game_non_mo2_mean_cpu_cores": 1.952,
+        "input_data_wsl_mean_percent": 1.71
+      },
+      "excluded": "image-trial",
+      "font_route": "local=1 restored=1 relay=0",
+      "image_audit": false,
+      "menu_faces": "ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+      "font_retry": false
+    },
+    {
+      "tag": "T352",
+      "mode": "image-trial",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": false,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 7.071302,
+        "game_to_ready_sec": 52.510935,
+        "mo_to_ready_sec": 59.582237
+      },
+      "stages": {
+        "init_input": 13.086,
+        "input_data": 17.817,
+        "data_menu": 18.982
+      },
+      "first_load": 20.835,
+      "photo_ms": 202.945,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=386 slow=43/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "dab47cb1798d2a42356669d1d1dbb9ccfe3d20b16dae8f6484ccdf4ed5159a03",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "76b93b20d94e702283771419688d6a88266d1667adc96b3df2bbf707004b34c7"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.7526,
+      "menu_cpu_cores": 0.3653,
+      "verified": false,
+      "workload": {
+        "samples": 58,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 35.56,
+        "wsl_peak_percent": 304.58,
+        "non_game_non_mo2_mean_cpu_cores": 2.808,
+        "input_data_wsl_mean_percent": 4.4
+      },
+      "excluded": "image-trial",
+      "font_route": "local=1 restored=1 relay=0",
+      "image_audit": false,
+      "menu_faces": "ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+      "font_retry": false
+    },
+    {
+      "tag": "T353",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 7.192967,
+        "game_to_ready_sec": 51.582031,
+        "mo_to_ready_sec": 58.774998
+      },
+      "stages": {
+        "init_input": 12.907,
+        "input_data": 17.905,
+        "data_menu": 18.336
+      },
+      "first_load": 19.665,
+      "photo_ms": 202.816,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=440 slow=39/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "dab47cb1798d2a42356669d1d1dbb9ccfe3d20b16dae8f6484ccdf4ed5159a03",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "76b93b20d94e702283771419688d6a88266d1667adc96b3df2bbf707004b34c7"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.5035,
+      "menu_cpu_cores": 0.5653,
+      "verified": true,
+      "workload": {
+        "samples": 57,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 36.86,
+        "wsl_peak_percent": 113.0,
+        "non_game_non_mo2_mean_cpu_cores": 2.985,
+        "input_data_wsl_mean_percent": 47.51
+      },
+      "font_route": "local=1 restored=1 relay=0"
+    },
+    {
+      "tag": "T354",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 7.354102,
+        "game_to_ready_sec": 51.678352,
+        "mo_to_ready_sec": 59.032454
+      },
+      "stages": {
+        "init_input": 12.695,
+        "input_data": 17.95,
+        "data_menu": 18.937
+      },
+      "first_load": 20.278,
+      "photo_ms": 207.656,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=410 slow=38/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "dab47cb1798d2a42356669d1d1dbb9ccfe3d20b16dae8f6484ccdf4ed5159a03",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.7988,
+      "menu_cpu_cores": 0.4499,
+      "verified": true,
+      "workload": {
+        "samples": 57,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 36.55,
+        "wsl_peak_percent": 115.22,
+        "non_game_non_mo2_mean_cpu_cores": 2.972,
+        "input_data_wsl_mean_percent": 2.04
+      },
+      "font_route": "local=1 restored=1 relay=0"
+    },
+    {
+      "tag": "T355",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 6.835581,
+        "game_to_ready_sec": 51.015897,
+        "mo_to_ready_sec": 57.851478
+      },
+      "stages": {
+        "init_input": 12.868,
+        "input_data": 17.69,
+        "data_menu": 18.148
+      },
+      "first_load": 21.136,
+      "photo_ms": 170.051,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=445 slow=43/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "dab47cb1798d2a42356669d1d1dbb9ccfe3d20b16dae8f6484ccdf4ed5159a03",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.4422,
+      "menu_cpu_cores": 0.7198,
+      "verified": true,
+      "workload": {
+        "samples": 56,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 35.59,
+        "wsl_peak_percent": 30.8,
+        "non_game_non_mo2_mean_cpu_cores": 2.802,
+        "input_data_wsl_mean_percent": 3.43
+      },
+      "font_route": "local=1 restored=1 relay=0"
+    },
+    {
+      "tag": "T356",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 7.23064,
+        "game_to_ready_sec": 54.544086,
+        "mo_to_ready_sec": 61.774726
+      },
+      "stages": {
+        "init_input": 13.196,
+        "input_data": 19.132,
+        "data_menu": 19.849
+      },
+      "first_load": 22.019,
+      "photo_ms": 204.855,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=427 slow=47/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "dab47cb1798d2a42356669d1d1dbb9ccfe3d20b16dae8f6484ccdf4ed5159a03",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "76b93b20d94e702283771419688d6a88266d1667adc96b3df2bbf707004b34c7"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.6811,
+      "menu_cpu_cores": 1.5461,
+      "verified": true,
+      "workload": {
+        "samples": 60,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 44.75,
+        "wsl_peak_percent": 103.16,
+        "non_game_non_mo2_mean_cpu_cores": 4.299,
+        "input_data_wsl_mean_percent": 5.73
+      },
+      "font_route": "local=1 restored=1 relay=0"
+    },
+    {
+      "tag": "T357",
+      "mode": "installed",
+      "button": false,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": null,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 6.924042,
+        "game_to_ready_sec": 53.426821,
+        "mo_to_ready_sec": 60.350863
+      },
+      "stages": {
+        "init_input": 12.706,
+        "input_data": 18.4,
+        "data_menu": 19.605
+      },
+      "first_load": 21.711,
+      "photo_ms": 203.428,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=405 slow=36/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "dab47cb1798d2a42356669d1d1dbb9ccfe3d20b16dae8f6484ccdf4ed5159a03",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 1.1142,
+      "menu_cpu_cores": 1.072,
+      "verified": true,
+      "workload": {
+        "samples": 59,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 37.92,
+        "wsl_peak_percent": 15.19,
+        "non_game_non_mo2_mean_cpu_cores": 3.266,
+        "input_data_wsl_mean_percent": 0.08
+      },
+      "font_route": "local=1 restored=1 relay=0"
+    },
+    {
+      "tag": "T358",
+      "mode": "installed",
+      "button": true,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": 0,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 12.915706,
+        "game_to_ready_sec": 52.196959,
+        "mo_to_ready_sec": 65.112665,
+        "mo_to_press_sec": 9.133584,
+        "press_to_game_sec": 3.782121,
+        "press_to_ready_sec": 55.97908
+      },
+      "stages": {
+        "init_input": 12.712,
+        "input_data": 18.959,
+        "data_menu": 18.298
+      },
+      "first_load": 20.804,
+      "photo_ms": 228.905,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=406 slow=41/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "dab47cb1798d2a42356669d1d1dbb9ccfe3d20b16dae8f6484ccdf4ed5159a03",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "9a48ef620c1b2bab3bfbd8359c45215fdc21a561139841343620338fb2430f24"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.6016,
+      "menu_cpu_cores": 0.5559,
+      "verified": true,
+      "workload": {
+        "samples": 64,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 32.64,
+        "wsl_peak_percent": 9.23,
+        "non_game_non_mo2_mean_cpu_cores": 2.355,
+        "input_data_wsl_mean_percent": 1.03
+      },
+      "font_route": "local=0 restored=1 relay=1"
+    },
+    {
+      "tag": "T359",
+      "mode": "installed",
+      "button": true,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": 0,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 14.042048,
+        "game_to_ready_sec": 52.993166,
+        "mo_to_ready_sec": 67.035214,
+        "mo_to_press_sec": 10.153918,
+        "press_to_game_sec": 3.888129,
+        "press_to_ready_sec": 56.881296
+      },
+      "stages": {
+        "init_input": 15.033,
+        "input_data": 17.257,
+        "data_menu": 18.132
+      },
+      "first_load": 20.039,
+      "photo_ms": 180.298,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=8054 slow=246/387 animations=30693/0/0 plugins=4486/0/0 settings=22902/0/0 bytes=3606520677 memory=11911761920",
+      "suite": {
+        "ActiveStartupSuite.dll": "dab47cb1798d2a42356669d1d1dbb9ccfe3d20b16dae8f6484ccdf4ed5159a03",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "76b93b20d94e702283771419688d6a88266d1667adc96b3df2bbf707004b34c7"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.4623,
+      "menu_cpu_cores": 0.4874,
+      "verified": true,
+      "workload": {
+        "samples": 66,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 32.44,
+        "wsl_peak_percent": 3.05,
+        "non_game_non_mo2_mean_cpu_cores": 2.196,
+        "input_data_wsl_mean_percent": 0.09
+      },
+      "font_route": "local=1 restored=1 relay=0"
+    },
+    {
+      "tag": "T360",
+      "mode": "installed",
+      "button": true,
+      "full_load_and_world": true,
+      "game_exit": 0,
+      "restored_saves": 355,
+      "low": true,
+      "mo_exit": 0,
+      "applicable_markers_missing": [],
+      "active_routes": [
+        "CRDW",
+        "MenuFonts",
+        "Modex",
+        "PGLite",
+        "Wheeler",
+        "PhotoMode",
+        "OARRefresh",
+        "OARNames"
+      ],
+      "timings": {
+        "mo_to_game_sec": 11.853955,
+        "game_to_ready_sec": 53.689624,
+        "mo_to_ready_sec": 65.543579,
+        "mo_to_press_sec": 8.270204,
+        "press_to_game_sec": 3.583751,
+        "press_to_ready_sec": 57.273376
+      },
+      "stages": {
+        "init_input": 11.382,
+        "input_data": 20.236,
+        "data_menu": 19.542
+      },
+      "first_load": 21.355,
+      "photo_ms": 198.417,
+      "display": "2560x1440",
+      "resize": "installed=1 native=0 checked=1 used=20 different=0 disable=0",
+      "read_ahead": "ms=347 slow=5/387 animations=0/0/0 plugins=0/0/0 settings=0/0/0 bytes=0 memory=0",
+      "suite": {
+        "ActiveStartupSuite.dll": "dab47cb1798d2a42356669d1d1dbb9ccfe3d20b16dae8f6484ccdf4ed5159a03",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+      },
+      "kid": {
+        "count": 5786,
+        "digest": "76b93b20d94e702283771419688d6a88266d1667adc96b3df2bbf707004b34c7"
+      },
+      "launcher": null,
+      "start_cpu_cores": 0.3862,
+      "menu_cpu_cores": 0.9859,
+      "verified": true,
+      "workload": {
+        "samples": 64,
+        "compiler_samples": 0,
+        "screen": [
+          2560,
+          1440,
+          60
+        ],
+        "average_cpu_percent": 37.67,
+        "wsl_peak_percent": 6.17,
+        "non_game_non_mo2_mean_cpu_cores": 3.145,
+        "input_data_wsl_mean_percent": 0.66
+      },
+      "font_route": "local=1 restored=1 relay=0"
+    }
+  ],
+  "comparison": {
+    "measurement": "MO2 launch to closed loading screen and SPS input ready, shortcut only. Same Full INI. No file read-ahead on either five-run set.",
+    "original": {
+      "trials": [
+        "T317",
+        "T318",
+        "T319",
+        "T320",
+        "T321"
+      ],
+      "mean_sec": 54.603815,
+      "min_sec": 53.719711,
+      "max_sec": 56.375859,
+      "population_sd_sec": 1.015104,
+      "under60": 5,
+      "mo_to_game_sec": 6.594462,
+      "game_to_ready_sec": 48.009354,
+      "first_load_sec": 19.83303,
+      "mean_stages_sec": {
+        "init_input": 12.2376,
+        "input_data": 16.7128,
+        "data_menu": 16.9404
+      },
+      "dispatch_ms": 16955.91
+    },
+    "current": {
+      "trials": [
+        "T353",
+        "T354",
+        "T355",
+        "T356",
+        "T357"
+      ],
+      "mean_sec": 59.556904,
+      "min_sec": 57.851478,
+      "max_sec": 61.774726,
+      "population_sd_sec": 1.367041,
+      "under60": 3,
+      "mo_to_game_sec": 7.107466,
+      "game_to_ready_sec": 52.449437,
+      "first_load_sec": 20.961641,
+      "mean_stages_sec": {
+        "init_input": 12.8744,
+        "input_data": 18.2154,
+        "data_menu": 18.975
+      },
+      "dispatch_ms": 18997.635
+    },
+    "largest_mean_dispatch_increases_ms": {
+      "OpenAnimationReplacer.dll": {
+        "T317_T321": 2530.774,
+        "T353_T357": 2988.235,
+        "delta": 457.461
+      },
+      "CrashLogger.dll": {
+        "T317_T321": 102.229,
+        "T353_T357": 319.8,
+        "delta": 217.571
+      },
+      "skee64.dll": {
+        "T317_T321": 1159.472,
+        "T353_T357": 1374.953,
+        "delta": 215.482
+      },
+      "PGLite.dll": {
+        "T317_T321": 2737.497,
+        "T353_T357": 2937.65,
+        "delta": 200.154
+      },
+      "po3_KeywordItemDistributor.dll": {
+        "T317_T321": 1910.363,
+        "T353_T357": 2046.838,
+        "delta": 136.474
+      },
+      "SexLabUtil.dll": {
+        "T317_T321": 1106.362,
+        "T353_T357": 1219.051,
+        "delta": 112.689
+      },
+      "FasterCellLookup.dll": {
+        "T317_T321": 320.278,
+        "T353_T357": 398.412,
+        "delta": 78.134
+      },
+      "po3_PhotoMode.dll": {
+        "T317_T321": 125.337,
+        "T353_T357": 197.761,
+        "delta": 72.424
+      }
+    },
+    "inventory": {
+      "reference": "T321",
+      "entries": 383118,
+      "comparison": "Paths, sizes and mtimes in before.gz. T323 is unchanged. T353 to T358 each differ only in the suite DLL and manifest."
+    },
+    "limitations": "Different host display and background work. Neither the effect of Moonlight nor that of each code change was isolated. T358 uses the installed MO2 Run button, reported separately.",
+    "cpu_samples": "Start and menu are three-second background samples. No continuous series for T317–321. From T340 the non-game estimate uses total PDH processor time on 16 logical CPUs less SkyrimSE and MO2. Kernel, driver, security service and other game-related load is included."
+  }
+}

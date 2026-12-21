@@ -25,6 +25,16 @@ int check(HMODULE mod,bool wheel) {
     Reader alt=r;
     alt.data=copy;
     if (alt.wheel()!=w || alt.photo()!=p) return 8;
+    if (alt.cubic({}) || alt.cubic(Photo{1,UINTPTR_MAX,1,1})) return 15;
+    if (!wheel) {
+        const auto cubic=r.cubic(p);
+        if (!cubic || alt.cubic(p)!=cubic) return 16;
+        for (auto address:{p.caller,p.caller+0xd3,p.caller+0xd7,cubic,cubic+0x73}) {
+            copy[address-r.base]^=1;
+            if (alt.cubic(p) || alt.photo()!=p) return 17;
+            copy[address-r.base]^=1;
+        }
+    }
     const std::vector<std::uintptr_t> changes=wheel?
         std::vector<std::uintptr_t>{w.parse,w.raster,w.fromParse-1,w.fromRaster-1,w.fromRaster-20}:
         std::vector<std::uintptr_t>{p.caller-1,p.move,p.release,p.load,p.caller-16};

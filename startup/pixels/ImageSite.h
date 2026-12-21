@@ -13,6 +13,16 @@ namespace startup::suite::Images {
         bool operator==(const Photo&) const = default;
     };
     struct Reader : OarRefresh::Reader {
+        // Independent guard for the observed Photo Mode Texture::Load path.
+        // Keep the call displacements in both checks. A relink is a cache miss.
+        std::uintptr_t cubic(const Photo& site) const {
+            if (!site || site.caller<base || site.caller-base>UINT32_MAX-0xd8) return 0;
+            const Index begin=static_cast<Index>(site.caller-base);
+            if (!shape(begin,0xd8,0xd0e154865d681c00ull) || !is(begin+0xd3,{0xe8})) return 0;
+            const Index resize=relative(begin+0xd8);
+            return functionStart(resize,0x74) && shape(resize,0x74,0xbad1921dd0fb58f2ull)
+                ?base+resize:0;
+        }
         Wheel wheel() const {
             Wheel result;
             for (auto row:functions) {

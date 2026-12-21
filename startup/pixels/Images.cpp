@@ -41,6 +41,11 @@ namespace startup::suite::Images {
         };
         static_assert(sizeof(Scratch)==88 && offsetof(Scratch,image)==72 && sizeof(Surface)==48);
         using Decode=HRESULT(*)(const wchar_t*,unsigned,void*,Scratch*,void*);
+        using Resize=HRESULT(*)(const Surface*,std::size_t,std::size_t,unsigned,Scratch*);
+        constexpr unsigned cubicFilter=0x300000;
+        Resize resizeNative{};
+        void* resizeTarget{};
+        bool resizeActive{};
         using Release=void(*)(Scratch*);
         using Move=Scratch*(*)(Scratch*,Scratch*);
         Parse parse{};
@@ -55,11 +60,11 @@ namespace startup::suite::Images {
 
         struct Overlay {
             records::Identity id;
-            Scratch data{};
+            Scratch data{},scaled{};
             Release release;
             explicit Overlay(Release fn):release(fn) {}
             Overlay(const Overlay&)=delete;
-            ~Overlay(){ release(&data); }
+            ~Overlay(){ release(&scaled); release(&data); }
         };
         using Icons=std::map<std::string,Icon,std::less<>>;
         using Photos=std::map<std::wstring,Overlay,std::less<>>;
@@ -105,8 +110,8 @@ namespace startup::suite::Images {
                     if (cancel.load() || ++count>256) return false;
                     if (item.path().extension()!=L".png" || item.is_symlink() || !item.is_regular_file()) continue;
                     if (photos.size()>=24) break;
-                    // At most 24 single images, 4K pixel budget each. Retain under
-                    // 760 MiB until the plugin takes ownership, never on disk.
+                    // At most 24 originals (760 MiB) and, only with additional
+                    // headroom, 24 QHD surfaces (338 MiB). No persistent cache.
                     records::File file(item.path());
                     records::Identity id;
                     Byte header[29]{};
@@ -127,6 +132,15 @@ namespace startup::suite::Images {
                         continue;
                     }
                     overlay.id=id;
+                    if (resizeActive && expected.w==3840 && expected.h==2160 && !cancel.load()) {
+                        auto& result=overlay.scaled;
+                        if (resizeNative(overlay.data.image,2560,1440,cubicFilter,&result)!=S_OK ||
+                            !result.valid() || result.width!=2560 || result.height!=1440 ||
+                            result.format!=overlay.data.format) {
+                            overlay.release(&result);
+                            result={};
+                        }
+                    }
                 }
                 return true;
             }
@@ -224,12 +238,49 @@ namespace startup::suite::Images {
             } catch (...) {}
             return nullptr;
         }
-        ValidatedSizes sizes;
+        ValidatedSizes sizes,scaledSizes;
+        struct PendingResize {
+            const Surface* image{};
+            const Byte* pixels{};
+            Scratch* scaled{};
+        } nextResize;
+        Counts resizes;
+        HRESULT onResize(const Surface* src,std::size_t w,std::size_t h,unsigned flags,Scratch* dst) {
+            if (reinterpret_cast<std::uintptr_t>(_ReturnAddress())!=photo.caller+0xd8 ||
+                !photoGate.begin(GetCurrentThreadId())) return resizeNative(src,w,h,flags,dst);
+            Leave leave{photoGate};
+            const auto current=nextResize;
+            nextResize={};
+            if (!current.scaled || src!=current.image || src->pixels!=current.pixels ||
+                src->width!=3840 || src->height!=2160 || src->row!=3840*4 || src->slice!=3840*2160*4 ||
+                w!=2560 || h!=1440 || flags!=cubicFilter || current.scaled->format!=src->format ||
+                !dst || dst->count || dst->bytes || dst->pixels || dst->image || resizes.different) {
+                ++resizes.native;
+                return resizeNative(src,w,h,flags,dst);
+            }
+            auto& prepared=*current.scaled;
+            ++resizes.eligible;
+            resizes.pixels+=w*h;
+            resizes.feed(src->format);
+            if (audit || !scaledSizes.contains(w,h,src->format)) {
+                ++resizes.checked;
+                const auto hr=resizeNative(src,w,h,flags,dst);
+                if (hr!=S_OK || !dst->valid() || std::memcmp(dst,&prepared,offsetof(Scratch,image)) ||
+                    std::memcmp(dst->pixels,prepared.pixels,prepared.bytes)) ++resizes.different;
+                else scaledSizes.remember(w,h,src->format);
+                return hr;
+            }
+            reinterpret_cast<Move>(photo.move)(dst,&prepared);
+            ++resizes.used;
+            return S_OK;
+        }
         HRESULT onLoad(const wchar_t* path,unsigned flags,void* metadata,Scratch* dst,void* callback) {
-            if (reinterpret_cast<std::uintptr_t>(_ReturnAddress())!=photo.caller || !path || !dst ||
-                !callback || metadata || flags!=0x20 || dst->count || dst->bytes || dst->pixels || dst->image ||
+            if (reinterpret_cast<std::uintptr_t>(_ReturnAddress())!=photo.caller ||
                 !photoGate.begin(GetCurrentThreadId())) return decode(path,flags,metadata,dst,callback);
             Leave leave{photoGate};
+            nextResize={};
+            if (!path || !dst || !callback || metadata || flags!=0x20 || dst->count || dst->bytes ||
+                dst->pixels || dst->image) return decode(path,flags,metadata,dst,callback);
             void* fn{};
             std::memcpy(&fn,static_cast<Byte*>(callback)+56,8);
             auto* item=fn || photos.different?nullptr:lookup(path);
@@ -250,10 +301,15 @@ namespace startup::suite::Images {
                 if (hr!=S_OK || !dst->valid() || std::memcmp(dst,&src,offsetof(Scratch,image)) ||
                     std::memcmp(src.pixels,dst->pixels,src.bytes)) ++photos.different;
                 else sizes.remember(src.width,src.height,src.format);
-                return hr;
+                if (photos.different) return hr;
+            } else {
+                reinterpret_cast<Move>(photo.move)(dst,&src);
+                ++photos.used;
             }
-            reinterpret_cast<Move>(photo.move)(dst,&src);
-            ++photos.used;
+            // The plugin decides whether to resize. Only its immediately
+            // following call on this exact decoded image can consume the hint.
+            if (resizeActive && item->scaled.valid() && dst->valid())
+                nextResize={dst->image,dst->pixels,&item->scaled};
             return S_OK;
         }
         void* iconTargets[2]{};
@@ -289,11 +345,19 @@ namespace startup::suite::Images {
             SKSE::log::info("IMAGES skipped=memory");
             return;
         }
-        photo=Reader{{PluginImage::mapped(GetModuleHandleW(L"po3_PhotoMode.dll"))}}.photo();
+        const Reader reader{{PluginImage::mapped(GetModuleHandleW(L"po3_PhotoMode.dll"))}};
+        photo=reader.photo();
         wheel=Reader{{PluginImage::mapped(GetModuleHandleW(L"wheeler.dll"))}}.wheel();
         const bool hooks=(wheel || photo) && SuiteMinHook::initialize()==MH_OK;
         iconActive=hooks && installIcons();
         photoActive=hooks && installPhotos();
+        if (photoActive && mem.ullAvailPhys>=(8ull<<30) && mem.ullAvailPageFile>=(8ull<<30) &&
+            GetSystemMetrics(SM_CXSCREEN)==2560 && GetSystemMetrics(SM_CYSCREEN)==1440) {
+            resizeTarget=reinterpret_cast<void*>(reader.cubic(photo));
+            resizeActive=resizeTarget && MH_CreateHook(resizeTarget,reinterpret_cast<void*>(&onResize),
+                reinterpret_cast<void**>(&resizeNative))==MH_OK && resizeNative &&
+                SuiteMinHook::enableTargets({&resizeTarget,1})==MH_OK;
+        }
         if (!iconActive) compat::icons.report(wheel?"hook":"unsupported");
         if (!photoActive) compat::photos.report(photo?"hook":"unsupported");
         if (!iconActive && !photoActive) return;
@@ -305,7 +369,8 @@ namespace startup::suite::Images {
             iconActive=false;
         }
         if (photoActive && (!work || !Task::launch(false))) {
-            compat::photos.report("worker",0,0,0,SuiteMinHook::disableTargets(photoTargets)!=MH_OK);
+            const auto badResize=resizeActive && SuiteMinHook::disableTargets({&resizeTarget,1})!=MH_OK;
+            compat::photos.report("worker",0,0,0,SuiteMinHook::disableTargets(photoTargets)!=MH_OK || badResize);
             photoActive=false;
         }
         active=iconActive || photoActive;
@@ -323,6 +388,7 @@ namespace startup::suite::Images {
         work->cancel.store(true);
         const auto x=iconActive?SuiteMinHook::disableTargets(iconTargets):MH_OK;
         const auto y=photoActive?SuiteMinHook::disableTargets(photoTargets):MH_OK;
+        const auto z=resizeActive?SuiteMinHook::disableTargets({&resizeTarget,1}):MH_OK;
         const bool iconsReady=work->iconsReady.load(),photosReady=work->photosReady.load();
         auto report=[](const compat::Feature& feature,const Counts& counts,OarNameScan::Gate::End end,
                        bool ready,MH_STATUS disabled) {
@@ -331,16 +397,23 @@ namespace startup::suite::Images {
             feature.finish(audit,counts.checked,counts.used,counts.different,end.other || disabled!=MH_OK);
         };
         if (iconActive) report(compat::icons,icons,a,iconsReady,x);
-        if (photoActive) report(compat::photos,photos,b,photosReady,y);
+        if (photoActive) {
+            if (!b.busy && resizes.different)
+                compat::photos.report("comparison",photos.checked,photos.used,resizes.different,
+                    b.other || y!=MH_OK || z!=MH_OK);
+            else report(compat::photos,photos,b,photosReady,y!=MH_OK?y:z);
+        }
         if (a.busy || b.busy) {
             SKSE::log::error("IMAGE_RESULT busy=1 disable={}",int(x!=MH_OK || y!=MH_OK));
             return;
         }
         SKSE::log::info("PHOTO_LAYOUTS count={}",sizes.count);
+        SKSE::log::info("PHOTO_RESIZE installed={} native={} checked={} used={} different={} disable={}",
+            int(resizeActive),resizes.native,resizes.checked,resizes.used,resizes.different,int(z));
         icons.log("icons");
         photos.log("photos");
         SKSE::log::info("IMAGE_RESULT ready={} other={} disable={}",int(iconsReady && photosReady),
-            int(a.other || b.other),int(x!=MH_OK || y!=MH_OK));
+            int(a.other || b.other),int(x!=MH_OK || y!=MH_OK || z!=MH_OK));
         work.reset();
     }
 }

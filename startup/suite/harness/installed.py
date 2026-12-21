@@ -16,9 +16,9 @@ import subprocess
 import sys
 import time
 
-from . import backup, diagnostics, save_guard, menu_metrics, oar_length, oar_names
+from . import backup, diagnostics, save_guard, menu_metrics, mo2_ui, oar_length, oar_names
 from .installed_guard import (MISSING, exact_warning, missing_plugins, install_recovery, observed_file, copy_file, exact, fingerprint, normal_ini, owned_move,
-                              profile_copy, read, record, require, restore_file, sha, stamp, verify_pair)
+                              profile_copy, read, record, redirected, require, restore_file, sha, stamp, verify_pair)
 from .clone import audit
 from .support.pg_cache import SMART_TALK, classification
 from ..options.build_options import release_trials
@@ -46,7 +46,8 @@ ADAPTERS = ("SkyPatcherForms", "KidIndex", "CompassWait", "OarProjects", "KidTri
             "FclCompletion", "OarBatch", "WheelerPixels", "RaceModelProbe")
 ARC_INI = b"\r\n[ArchivePrefetch]\r\nEnabled=1\r\n"
 ARCHIVE_SCANS = ("read", "embedded", "both")
-MODES = (NO_ADAPTERS, "release-off", "release-no-modex", "installed", "no-discovery", "candidate", "rdf-installed", *RDF_STOCK_MODES, *FULL_ARCHIVE)
+IMAGE_TRIALS = ("image-audit", "image-trial")
+MODES = (NO_ADAPTERS, "release-off", "release-no-modex", "installed", "no-discovery", "candidate", "rdf-installed", *RDF_STOCK_MODES, *FULL_ARCHIVE, *IMAGE_TRIALS)
 INSTALLED = {
     "ActiveStartupSuite.dll": "1d56dbfdf33c3142f87ac63f98a9dd285c7310ccdcc810f57c2e9f79498a0e53",
     "ActiveStartupSuite.ini": "147a008b171a45a58a49c24dd7cf5a8e07d7ae028a995c311ac5e79f95fbf23c",
@@ -57,8 +58,20 @@ FULL14_PAIR = {
     "ActiveStartupSuite.ini": "9de97cdb021700d6136008a085fc3662b3a909550d86813acec521e3d616d733",
 }
 FULL1231 = "Skyrim Startup Boost - Full 1.2.3.1"
+FULL1232 = "Skyrim Startup Boost - Full 1.2.3.2"
+QHD_DLL = "e9360e9d7d6828330059fb4b18396455beb9267fe4009f33db1e80f011eb310a"
+QHD_FONTS_DLL = "03e36b30478d860f2f32d0d0eca119a50edb105b11bcf7352732c2c4da48e96f"
+QHD_RELAY_DLL = "dab47cb1798d2a42356669d1d1dbb9ccfe3d20b16dae8f6484ccdf4ed5159a03"
+QHD_WINDOW_DLL = "fff468c7eeb6730a9463e1fff1d44556e265e73986a03f7cfe91489c89c6edef"
+RELAY_BUILDS = (QHD_RELAY_DLL, QHD_WINDOW_DLL)
+PRIVATE_BUILDS = (QHD_DLL, QHD_FONTS_DLL, *RELAY_BUILDS)
+RC1_DLL = "b0c824538ad9d0e0fe14383cba0110f782832529838511e194c7bb211d19a375"
 FULL_PAIRS = {
     FULL14: FULL14_PAIR,
+    FULL1232: {
+        "ActiveStartupSuite.dll": "361717bf3b843cea0e940fe033c4267bd3361a9f671ce3838148338597847fc1",
+        "ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16",
+    },
     FULL1231: {
         "ActiveStartupSuite.dll": "fc7523f30157d5c67afd2513d8caf2f9645ad7ba495b1b5fc0f97062d95cb24c",
         "ActiveStartupSuite.ini": FULL14_PAIR["ActiveStartupSuite.ini"],
@@ -90,6 +103,27 @@ def smart_talk_delta(before, after):
     return (set(cache) == {"GlobalHash", "PluginsHash", "QuestTopics"} and
             before.count(b'"GlobalHash"') == 1 and type(cache["PluginsHash"]) is int and
             isinstance(cache["QuestTopics"], dict))
+
+
+def smart_talk_rebuilt(after, trace, written):
+    """The mod replaced a cache of another plugin set. Its log must cover this very write."""
+    try:
+        cache = json.loads(after)
+    except (ValueError, RecursionError):
+        return False
+    if not (isinstance(cache, dict) and set(cache) == {"GlobalHash", "PluginsHash", "QuestTopics"} and
+            type(cache["GlobalHash"]) is type(cache["PluginsHash"]) is int and
+            isinstance(cache["QuestTopics"], dict) and cache["QuestTopics"]):
+        return False
+    times = []
+    for step in (rb"No valid cache\. Generating quest topics from scratch\.\.\.",
+                 rb"Quest topic cache initialization DONE after [\d.]+ seconds"):
+        found = re.findall(rb"(?m)^\[(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)\] \[info\] " + step, trace)
+        if len(found) != 1:
+            return False
+        times.append(datetime.strptime(found[0].decode(), "%Y-%m-%d %H:%M:%S").timestamp())
+    # The log has whole seconds. A later write belongs to somebody else.
+    return times[0] <= written < times[1] + 1
 
 
 def ps(script, *args):
@@ -221,6 +255,13 @@ def suite_name(profile):
              if r.startswith("+") and r[1:] in (BASE, *FULL_PAIRS)]
     require(len(names) == 1, "Expected exactly one supported installed suite")
     return names[0]
+
+
+def managers():
+    """MO2 builds accepted on the live installation: the released one and both tested successors."""
+    tested = HERE.parents[2] / "verification/mo2native"
+    return (release_trials()["ModOrganizer.exe"], read(tested / "readahead.json")["identity"]["built_sha256"],
+            read(tested / "firstrun.json")["final_sha256"])
 
 
 def provider(profile, root, name):
@@ -490,15 +531,155 @@ def verify_no_adapters(suite, metrics):
             "Adapter baseline mismatch")
 
 
+# This PC's Test 7 Full configuration. The supported runtime and three native
+# paths are specific to this profile, not requirements for older releases.
+FULL_RESULTS = {
+    "ActiveStartup": r"Schedule1 .*fast=1 armed=1 .*error=0 started=1 done=1",
+    "ToolhelpFast": r"THFAST_DATA1 .*armed=1 .*cached=[1-9]",
+    "ChildWalk": r"CHILDEND1 [1-9]\d* [1-9]",
+    "Placement": r"Placement1 .*fast=1 .*err=0\b",
+    "InitWait": r"InitWait1 .*fast=1 guard=1 .*errors=0\b",
+    "D3DCache": r"D3DEND1 .*hits=[1-9]\d* .*failed=0 .*rejected=0\b",
+    "FontCache": r"FONTEND1 .*armed=1 error=0 audit=0 fontsHit=[1-9]",
+    "VMSync": r"VMSYNC_DATA1 .*armed=1 .*submitted=[1-9]\d* .*addFailed=0\b",
+    "IniCache": r"IniLearn1 .*learned=[1-9]\d* .*used=[1-9]\d* different=0\b",
+    "KidIndex": r"KID_INDEX installed=true audit=false\b",
+    "CompassWait": r"CNO_DONE skipped_waits=[1-9]\d* disable=0\b",
+    "KidTrial": r"KID_DONE .*missed=0 fallback=0 disable=0\b",
+    "FclCompletion": r"FCL_DONE .*joined=1 disable=0\b",
+    "WheelerPixels": r"PIXEND1 false 0\b",
+    "AsyncGraphics": r"GRAPHICS_END queued=([1-9]\d*) compiled=\1 failed=0\b",
+    "ArchivePrefetch": r"BSA_RESULT .*parsed=[1-9]\d* .*cancelled=false error=false complete=true\b",
+    "RaceModelProbe": r"RDF_RESULT calls=[1-9]",
+    "OarNameScan": r"OAR_NAMES_RESULT .*fallback=0 different=0 other=0 disable=0\b",
+    "ModexCells": r"MODEX_CELL_RESULT .*different=0 other=0 disable=0\b",
+    "PgRules": r"PG_RULE_RESULT .*different=0 other=0 disable=0\b",
+    "Images": r"IMAGE_RESULT ready=1 other=0 disable=0\b",
+    "MenuFaces": r"MENU_FACE_RESULT ready=1 .*different=0 .*other=0 disable=0\b",
+    "LiveWalk": r"LIVE_WALK_RESULT .*different=0 failed=0 restored=1\b",
+    "SkyPatcherForms": r"StartupForms idle:",
+    "OarProjects": r"OAR_PROJECTS skipped=absent_or_unsupported\b",
+    "OarBatch": r"OAR_DISCOVERY skipped=absent_or_unsupported\b",
+}
+
+
+def loader_window_result(suite):
+    """Check the selected thread and both OAR sample streams on the personal Full machine."""
+    def fields(label):
+        matches = re.findall(rf"\] {label} (.*)", suite)
+        require(len(matches) == 1, "Missing or duplicate " + label)
+        pairs = re.findall(r"(\w+)=(\d+)\b", matches[0])
+        require(len(pairs) == len(dict(pairs)), "Duplicate field " + label)
+        return {k: int(v) for k, v in pairs}
+
+    window, worker, place = map(fields, ("LoaderWindow1", "Schedule1", "Placement1"))
+    init = fields("SUITE_INIT1")
+    old, new = window["earlier"], window["recent"]
+    chosen = new if window["newidle"] - window["oldidle"] > window["newidle"] // 50 else old
+    require(max(old, new) < 16 and window["newidle"] > 0 and
+            0 < window["pid"] == worker["pid"] == place["pid"] == init["pid"] and
+            0 < window["tid"] == worker["tid"] == place["tid"] != place["main"] and
+            0 < worker["main"] == place["main"] and worker["before"] == worker["after"] == 15 and
+            worker["timing"] == worker["done"] == 1 and worker["error"] == place["workererr"] == 0 and
+            worker["choice"] == window["selected"] == place["second"] == place["loadercpu"] == chosen and
+            place["before"] == place["restored"] == place["workerbefore"] == 65535 and
+            place["workertarget"] == place["duringworker"] == place["loadermask"] == 1 << chosen,
+            "Unexpected loader placement or priority")
+    total, large = map(fields, ("OAR_REFRESH_RESULT", "OAR_REFRESH_LONG"))
+    require(total["visits"] == 10174411 and total["eligible"] <= total["visits"] and
+            total["different"] == total["other"] == total["disable"] == 0 and
+            large["supported"] == 1, "Unexpected OAR refresh result")
+
+    def samples(count):
+        require(count >= 4096, "Incomplete OAR visits")
+        return 4096 + (count - 4096) // 256
+
+    require(large["checked"] == samples(large["eligible"]) and
+            total["checked"] == large["checked"] + samples(total["eligible"] - large["eligible"]),
+            "Incomplete OAR comparisons")
+
+
+def full_profile_result(suite, loader, *, dll=None):
+    """Check each outcome once, including the loader's separate DataLoader report."""
+    lines = re.findall(r"\] \[(?:I|W)\] (.+)", suite)
+    require(sum(bool(re.match(r"SUITE_INIT1 disabled=0 pid=\d+ modules=27\b", s)) for s in lines) == 1,
+            "Expected all 27 Full settings")
+    for name, pattern in FULL_RESULTS.items():
+        prefix = pattern.split(" ", 1)[0] + " "
+        matches = [s for s in lines if s.startswith(prefix)]
+        require(len(matches) == 1 and re.match(pattern, matches[0]), "Missing or invalid Full result " + name)
+    mapped = re.findall(r"\[PluginFileMap\] SUMMARY (.+)", loader)
+    require(len(mapped) == 1 and re.match(r"at kDataLoaded: on, files mapped [1-9]", mapped[0])
+            and "MISMATCHES 0, pageErrors 0, iatTamper 0," in mapped[0], "Invalid Full result DataLoader")
+    if dll == QHD_WINDOW_DLL:
+        loader_window_result(suite)
+    if dll == RC1_DLL:
+        require("LoaderWindow1" not in suite, "Unexpected experimental loader window")
+
+
+def menu_route_result(log, *, relay_build=False):
+    """Verify the exact mapped-font requests used by this Full profile."""
+    owners = re.findall(r"\[(\d+ *)\] \[I\] SUITE_INIT1 ", log)
+    require(len(owners) == 1, "Unknown menu font owner")
+    prefix = f"[{owners[0]}] [I] "
+    start = prefix + f"MENU_FACES installed=1 audit=false tid={owners[0].rstrip()}"
+    routes = ("MENU_FACE_ROUTE local=1 restored=1 relay=0",
+              "MENU_FACE_ROUTE local=0 restored=1 relay=1") if relay_build else ("MENU_FACE_ROUTE local=1 restored=1",)
+    end = (prefix + "MENU_FACE_RESULT ready=1 visits=16 eligible=7 used=6 checked=1 different=0 "
+           "glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0")
+    lines = [s for s in log.splitlines() if re.search(r"\] MENU_(?:FACES|FACE_ROUTE|FACE_RESULT) ", s)]
+    require(len(lines) == 3 and lines[0].endswith(start) and any(lines[1].endswith(prefix + r) for r in routes)
+            and lines[2].endswith(end) and "] MENU_FACE_STORAGE " not in log,
+            "Unverified menu font inputs, acceleration or restoration")
+
+
+def image_result(log, audit, *, dll=None):
+    """Evidence for this PC's 21 4K overlays, downscaled to QHD by Photo Mode."""
+    from .compat import decisions, ROUTES
+    if dll in (QHD_FONTS_DLL, *RELAY_BUILDS, RC1_DLL) or "] MENU_FACE_ROUTE " in log:
+        menu_route_result(log, relay_build=dll in (*RELAY_BUILDS, RC1_DLL))
+    rows = decisions(log)
+    require(rows.keys() == ROUTES.keys(), "Missing compatibility evidence")
+    for name, row in rows.items():
+        verifying = audit and name in ("PhotoMode", "Wheeler")
+        require(row["state"] == ("verified" if verifying else "active") and row["checked"]
+                and row["reason"] == ("audit" if verifying else "applied"), "Inactive route " + name)
+    counts = re.findall(r"\] PHOTO_RESIZE installed=1 native=0 checked=(\d+) used=(\d+) different=0 disable=0\b", log)
+    require(log.count("] PHOTO_RESIZE ") == 1 and counts == ([("21", "0")] if audit else [("1", "20")])
+            and log.count("] IMAGE_RESULT ") == 1 and "] IMAGE_RESULT ready=1 other=0 disable=0" in log,
+            "Unverified QHD resize")
+    sequence = re.findall(r"\] IMAGE_COUNTS part=photos native=0 eligible=21 used=(\d+) checked=(\d+) "
+                          r"different=0 pixels=174182400 sequence=([0-9a-f]{16})\b", log)
+    require(len(sequence) == 1 and sequence[0][:2] == counts[0][::-1]
+            and (rows["PhotoMode"]["checked"], rows["PhotoMode"]["used"]) == tuple(map(int, counts[0])),
+            "Unverified Photo Mode input")
+    icons = re.findall(r"\] IMAGE_COUNTS part=icons native=0 eligible=1890 used=(\d+) checked=(\d+) "
+                       r"different=0 pixels=495516176 sequence=0675fff2623dba83\b", log)
+    require(log.count("] IMAGE_COUNTS ") == 2 and icons == ([("0", "1890")] if audit else [("1829", "61")])
+            and (rows["Wheeler"]["used"], rows["Wheeler"]["checked"]) == tuple(map(int, icons[0])),
+            "Unverified Wheeler icons")
+    return dict(sequence=sequence[0][2], images={k: row["image"] for k, row in rows.items()})
+
+
+def supported_install(base, suite):
+    expected = INSTALLED if base == BASE else FULL_PAIRS[base]
+    return suite == expected or (base == FULL1232 and any(
+        suite == (expected | {PAIR[0]: dll}) for dll in PRIVATE_BUILDS))
+
+
 def prepare_overlay(dest, source, candidate, mode, name_scan=None, archive_scan=None, cell_scan=False, pg_rules=False, image_prep=False, menu_faces=False, live_walk=False):
     require(archive_scan is None or (archive_scan in ARCHIVE_SCANS and mode == "rdf-full"), "BSA reads need stock Full")
     require(mode in MODES, "Unknown mode")
-    require(bool(candidate) == (mode in (NO_ADAPTERS, "candidate", "rdf-installed", *RDF_STOCK_MODES, *FULL_ARCHIVE)), "Unexpected build")
+    require(bool(candidate) == (mode in (NO_ADAPTERS, "candidate", "rdf-installed", *RDF_STOCK_MODES, *FULL_ARCHIVE, *IMAGE_TRIALS)), "Unexpected build")
     if candidate:
         require(exact(candidate).is_relative_to(BUILD.resolve()), "Build outside project")
         expected = (source / PAIR[1]).read_bytes()
         full_pair = FULL_PAIRS.get(source.parent.parent.name)
-        if full_pair:
+        if mode in IMAGE_TRIALS:
+            require(source.parent.parent.name == FULL1232 and supported_install(FULL1232, {n: sha(source / n) for n in PAIR})
+                    and not any((name_scan, archive_scan, cell_scan, pg_rules, image_prep, menu_faces, live_walk)),
+                    "Image trials require the original Test 7 settings")
+        elif full_pair:
             require(mode in RDF_FULL and all(sha(source / n) == full_pair[n] for n in PAIR),
                     "Unsupported Full source or mode")
             # A live Full INI already includes every overlay section. Start
@@ -526,6 +707,10 @@ def prepare_overlay(dest, source, candidate, mode, name_scan=None, archive_scan=
     if candidate and supplied != expected:
         ini.write_bytes(expected)
     data = ini.read_bytes()
+    if mode == "image-audit":
+        updated, count = re.subn(rb"(?m)(^\[Images\]\r?\nEnabled=1\r?\nAudit=)0(?=\r?$)", rb"\g<1>1", data)
+        require(count == 1, "Unexpected Images section")
+        ini.write_bytes(updated)
     if mode == NO_ADAPTERS:
         ini.write_bytes(without_adapters(data))
     if mode in oar_length.MODES:
@@ -561,6 +746,8 @@ class Trial:
 
     def __init__(self, tag, comparison=None):
         require(re.fullmatch(r"T[0-9]{3}", tag), "Invalid trial ID")
+        require(not redirected(Path(os.environ["LOCALAPPDATA"])),
+                "AppData is redirected to a private copy. Start this outside the desktop app")
         config = ps(BENCH, "Paths")
         self.tag = tag
         self.d = exact(RUNS / tag)
@@ -616,11 +803,12 @@ class Trial:
         for n, expected in roots.items():
             trial = sha(exact(self.root / n)).upper()
             original = sha(exact(self.root / "SkyrimStartupBoost.backup-v1" / n)).upper()
-            require(trial == expected and original in backups[n].values(), "Full install or backup drift")
+            accepted = managers() if n == "ModOrganizer.exe" else (expected,)
+            require(trial in accepted and original in backups[n].values(), "Full install or backup drift")
             live[n] = [trial, original]
         base = suite_name(self.src)
         suite = provider(self.src, self.root, base)
-        require(suite == (INSTALLED if base == BASE else FULL_PAIRS[base]), "Different suite baseline")
+        require(supported_install(base, suite), "Different suite baseline")
         enabled = [m[1:] for m in (self.src / "modlist.txt").read_text(encoding="utf-8-sig").splitlines()
                    if m.startswith("+")]
         providers = [self.root / "overwrite", *(self.root / "mods" / n for n in enabled),
@@ -645,7 +833,9 @@ class Trial:
                         action, self.d], check=True, env=env)
 
     def prepare(self, mode, candidate, reference=None, name_scan=None, name_reference=None, archive_scan=None,
-                cell_scan=False, pg_rules=False, image_prep=False, menu_faces=False, live_walk=False):
+                cell_scan=False, pg_rules=False, image_prep=False, menu_faces=False, live_walk=False,
+                *, direct_diagnostics=False):
+        require(not direct_diagnostics or mode == "installed", "Direct diagnostics require the installed profile")
         if live_walk:
             oar_names.walk_options(name_scan, mode, menu_faces)
         if menu_faces:
@@ -659,8 +849,18 @@ class Trial:
         require(archive_scan is None or (archive_scan in ARCHIVE_SCANS and mode == "rdf-full"), "BSA reads need stock Full")
         if name_scan is not None:
             oar_names.options(name_scan, mode)
-        require(bool(reference) == (mode in (*RDF_ACCEL, "length-on")), "Specify the corresponding restored audit")
-        if mode == "length-on":
+        require(bool(reference) == (mode in (*RDF_ACCEL, "length-on", "image-trial")), "Specify the corresponding restored audit")
+        if mode == "image-trial":
+            require(re.fullmatch(r"T[0-9]{3}", reference) and reference < self.tag, "Invalid image audit")
+            prior = exact(RUNS / reference)
+            require(read(prior / "plan.json")["mode"] == "image-audit" and was_restored(prior)
+                    and (prior / "menu-only.json").is_file() and not read(prior / "crashes.json")
+                    and read(prior / "winner.json")[PAIR[0]] == sha(candidate / PAIR[0]),
+                    "Unverified image audit or different DLL")
+            audit_log = (prior / "logs/ActiveStartupSuite.log").read_text("utf-8-sig")
+            full_profile_result(audit_log, (prior / "logs/ActiveStartupSuite.Loader.log").read_text("utf-8-sig"))
+            compare = image_result(audit_log, True, dll=read(prior / "winner.json")[PAIR[0]])
+        elif mode == "length-on":
             require(re.fullmatch(r"T[0-9]{3}", reference), "Invalid length audit")
         elif reference:
             require(re.fullmatch(r"T[0-9]{3}", reference), "Invalid RDF audit")
@@ -745,6 +945,10 @@ class Trial:
             pair = verify_pair(self.src, d / "profile", INDOOR, SLOT)
             proposed = prepare_overlay(d / "mod/SKSE/Plugins", self.root / "mods" / base / "SKSE/Plugins",
                                        candidate, mode, name_scan, archive_scan, cell_scan, pg_rules, image_prep, menu_faces, live_walk)
+            if mode == "image-trial":
+                require(read(prior / "layout.json") == layout and proposed[PAIR[0]] == read(prior / "winner.json")[PAIR[0]],
+                        "Image audit inputs changed")
+                record(d / "image-reference.json", dict(reference=reference, expected=compare))
             if mode == "length-on":
                 oar_length.check_audit(exact(RUNS / reference), proposed[PAIR[0]], layout, pair,
                                        sha(Path(os.environ["SystemRoot"]) / "System32/ucrtbase.dll"))
@@ -758,11 +962,12 @@ class Trial:
                     target.parent.mkdir(parents=True, exist_ok=True)
                     copy_file(f, target)
             print("Protected saves", len(evidence["files"]), "Mode", mode, flush=True)
-            diagnostics.mirror("before", d, self.archive, self.logs)
+            diagnostics.mirror("before", d, self.archive, self.logs, direct=direct_diagnostics)
             self.snapshot("before")
             self.own()
             owners = {"profile": dirs_id(d / "profile"), "mod": dirs_id(d / "mod")}
             record(d / "plan.json", dict(mode=mode, pair=pair, suite=proposed, owners=owners, name_scan=name_scan,
+                                         direct_diagnostics=direct_diagnostics,
                                          classification=read(d / "classification.json"),
                                          name_reference=name_reference, archive_scan=archive_scan, cell_scan=cell_scan, pg_rules=pg_rules,
                                          image_prep=image_prep, menu_faces=menu_faces, live_walk=live_walk,
@@ -840,7 +1045,13 @@ class Trial:
         live = displaced if displaced.exists() and not self.ini.exists() else exact(self.ini)
         pinned = observed_file(live)
         after = live.read_bytes()
-        require(live.stat().st_nlink == 1 and normal_ini(before, after, self.original, self.profile),
+        compared = after
+        if (self.d / mo2_ui.MARK).exists():
+            # Restored below from `before` like everything else; only checked without it.
+            compared = mo2_ui.without_ui_state(before, after)
+            if not (self.d / "ui-ini.json").exists():
+                record(self.d / "ui-ini.json", mo2_ui.changed_ui_keys(before, after))
+        require(live.stat().st_nlink == 1 and normal_ini(before, compared, self.original, self.profile),
                 "Unexpected MO2 config edit, leaving both versions intact")
         if before != after:
             stored = self.d / "held/config.dpapi"
@@ -886,6 +1097,13 @@ class Trial:
             current = observed[2] if observed else None
             backed_cache = (classification(key) and observed is not None and
                             read(d / "plan.json").get("classification", {}).get(key) == [prior[2], prior[1]])
+            if (key == mo2_ui.IED_INTRO and observed and current != prior[2]
+                    and read(d / "plan.json")["mode"] in ("installed", *IMAGE_TRIALS)):
+                held = d / "held" / name
+                source = held if held.is_file() else path
+                backed_cache = (read(d / "game.json")["time"] <= observed[1] / 1e9 <= read(d / "quit.json")["time"]
+                                and sha(b) == prior[2] and sha(source) == current
+                                and mo2_ui.intro_moved(b.read_bytes(), source.read_bytes()))
             if key == SMART_TALK and observed is not None and current != prior[2]:
                 log = "skse/SmartTalk.log"
                 trace = exact(d / "held" / hashlib.sha256(log.encode()).hexdigest())
@@ -893,9 +1111,10 @@ class Trial:
                 source = evidence if evidence.exists() else path
                 backed_cache = (
                     sha(b) == prior[2] and sha(source) == current and
-                    smart_talk_delta(b.read_bytes(), source.read_bytes()) and
                     sha(trace) == read(d / "diagnostic-updated.json").get(log) and
-                    b"Plugins hash matches. Loading quest topics from cache and updating global hash." in trace.read_bytes())
+                    (smart_talk_rebuilt(source.read_bytes(), trace.read_bytes(), observed[1] / 1e9) or
+                     smart_talk_delta(b.read_bytes(), source.read_bytes()) and
+                     b"Plugins hash matches. Loading quest topics from cache and updating global hash." in trace.read_bytes()))
             require(current == prior[2] or key in known or backed_cache or (label == "logs" and key.endswith(".log")),
                     "Review unknown write: " + key)
             restore_file(path, [prior[2], prior[1]], b, observed, d / "held" / name)
@@ -908,7 +1127,15 @@ class Trial:
                                       r"dlssg/nr_fg-\d{8}-\d{6}\.log", key) and
                          path.is_relative_to(self.root / "mods") and
                          read(d / "launch.json")["mo"] <= observed[1] / 1e9 <= (d / "clear.json").stat().st_mtime)
-            require(stock_log or (key.startswith(("logs/usvfs-", "overwrite/UpscalerBasePlugin/Apex Neural Rendering FG/dlssg/nr_fg-"))
+            # The game fills gaps in an incomplete compiled shader cache. Set aside
+            # only compiled shaders written while this game was running.
+            shader = False
+            if re.fullmatch(r"overwrite/ShaderCache/\w+/[0-9A-F]+\.(?:vso|pso|cso)", key):
+                saved = d / "held" / hashlib.sha256(key.encode()).hexdigest()
+                with (path if path.exists() else saved).open("rb") as f:
+                    shader = (f.read(4) == b"DXBC" and
+                              read(d / "game.json")["time"] <= observed[1] / 1e9 <= read(d / "quit.json")["time"])
+            require(stock_log or shader or (key.startswith(("logs/usvfs-", "overwrite/UpscalerBasePlugin/Apex Neural Rendering FG/dlssg/nr_fg-"))
                     and key.endswith(".log")), "Review new runtime file: " + key)
             dest = d / "held" / hashlib.sha256(key.encode()).hexdigest()
             if path.exists():
@@ -977,6 +1204,9 @@ class Trial:
         if (d / "switch.json").is_file():
             from .release_control import restore
             restore(self)
+        if (d / "launcher.json").is_file():
+            from .launcher import restore
+            restore(self)
         plan = read(d / "plan.json")
         require(not (d / "starting.json").exists() or (d / "launch.json").exists(),
                 "Interrupted launch, verify process and RootBuilder evidence before recovery")
@@ -986,11 +1216,16 @@ class Trial:
             launch = read(d / "launch.json")
             log = self.root / "logs/mo_interface.log"
             if not (d / "clear.json").exists():
+                text = log.read_text(encoding="utf-8-sig", errors="replace")
                 times = [datetime.strptime(m[1], "%Y-%m-%d %H:%M:%S.%f").replace(tzinfo=timezone.utc).timestamp()
-                         for m in re.finditer(r"(?m)^\[([\d\- :.]+) .*?\[RootBuilder\] Clear complete!",
-                                              log.read_text(encoding="utf-8-sig", errors="replace"))]
-                require(times and max(times) >= launch["mo"], "RootBuilder clear not seen")
-                record(d / "clear.json", {"clear": max(times)})
+                         for m in re.finditer(r"(?m)^\[([\d\- :.]+) .*?\[RootBuilder\] Clear complete!", text)]
+                # A window that never got to Run built nothing, so there is nothing to clear.
+                unbuilt = ((d / mo2_ui.MARK).exists() and not (d / "game.json").exists()
+                           and (d / mo2_ui.PRESS).is_file() and "error" in read(d / mo2_ui.PRESS)
+                           and "pressed" not in read(d / mo2_ui.PRESS)
+                           and not mo2_ui.built_since(text, launch["mo"]))
+                require(times and max(times) >= launch["mo"] or unbuilt, "RootBuilder clear not seen")
+                record(d / "clear.json", {"clear": max(times) if times and max(times) >= launch["mo"] else None})
         if not (d / "saves-closed.json").exists():
             save_guard.advance("closed", d, self.src / "saves")
         self.own()
@@ -1053,7 +1288,7 @@ class Trial:
                     "Invalid " + tool + " response")
             return data.get("result", data)
 
-    def start(self, diagnostic=False):
+    def start(self, diagnostic=False, ui=None, manager=None):
         import psutil
         d = self.d
         require(read(d / "prepared.json")["ready"], "Not prepared")
@@ -1067,13 +1302,37 @@ class Trial:
         self.own()
         ram = memory()
         require(ram["headroom"] >= 45 * 1024**3, "Need 45 GiB system commit headroom")
+        if ui is not None:
+            mo2_ui.validate_delay(ui)
+            target = mo2_ui.check_target(self.ini.read_bytes(), self.root)
+        if manager is not None:
+            from .launcher import swap
+            require(ui is not None and read(d / "plan.json")["mode"] == "installed",
+                    "Expected a separate button trial")
+            swap(self, manager)
         record(d / "starting.json", {"cpu": load, "memory": ram, "requested": time.time(),
-                                     "diagnostic": diagnostic})
-        s = ps(BENCH, "Start", "-Profile", self.profile, "-LockId", self.lease)
+                                     "diagnostic": diagnostic, **({"ui": True} if ui is not None else {})})
+        if ui is None:
+            s = ps(BENCH, "Start", "-Profile", self.profile, "-LockId", self.lease)
+        else:
+            # Before MO2 exists, so that recovery knows the window may save its state.
+            record(d / mo2_ui.MARK, {"delay": ui, "loader": target})
+            s = mo2_ui.launch(self)
         require(s["status"] == "launched" and s["profile"] == self.profile, "MO2 launch failed")
         mo = psutil.Process(s["mo2ProcessId"])
         record(d / "launch.json", {"pid": mo.pid, "mo": mo.create_time()})
-        print("Started", self.tag, mo.pid, "cpu", load, flush=True)
+        print("Started", self.tag, mo.pid, "cpu", load, "window" if ui is not None else "shortcut", flush=True)
+        if ui is not None:
+            try:
+                mo2_ui.press(mo, self, ui)
+            except Exception:
+                if (d / mo2_ui.PRESS).is_file() and "pressed" not in read(d / mo2_ui.PRESS) and \
+                        mo.is_running() and not any((p.info["name"] or "").lower() in ("skyrimse.exe", "skse64_loader.exe")
+                                                for p in psutil.process_iter(["name"])):
+                    if mo2_ui.close(mo.pid):
+                        mo.wait(timeout=60)
+                raise
+            print("Invoked SKSE Run button", self.tag, flush=True)
         end = time.monotonic() + 200
         while time.monotonic() < end:
             time.sleep(1.5)
@@ -1084,6 +1343,8 @@ class Trial:
                 record(d / "game.json", dict(time=game.create_time()))
                 record(d / "session.json", {k: session[k] for k in ("gameStamp", "port", "mo2ProcessId",
                                                                    "gameProcessId", "profile")})
+                if ui is not None:
+                    mo2_ui.timing(d, game.create_time())
                 print("Verified game", game.pid, flush=True)
                 return game
         raise TimeoutError("No verified game")
@@ -1148,8 +1409,11 @@ class Trial:
         total = ready - begin
         record(d / "readiness.json", {k: s[k] for k in ("openMenus", "atMainMenu", "inputReady",
                                                        "controlsReady", "inputTool", "messageBoxOpen")})
+        intervals = mo2_ui.timing(d, created) if (d / mo2_ui.MARK).is_file() else {}
+        if intervals:
+            intervals["press_to_ready_sec"] = total - intervals["mo_to_press_sec"]
         record(d / "timing.json", dict(mo_to_game_sec=created - begin, game_to_ready_sec=ready - created,
-                                        mo_to_ready_sec=total, ready_at=ready))
+                                        mo_to_ready_sec=total, ready_at=ready, **intervals))
         record(d / "work.json", samples)
         print("MENU", self.tag, round(total, 3), "MO2", round(created - begin, 3), flush=True)
         if (d / "stock.json").exists():
@@ -1201,6 +1465,15 @@ class Trial:
         require([Path(p) for p in modules] == [self.pair / PAIR[0]] and
                 {n: sha(self.pair / n) for n in PAIR} == plan["suite"], "Unexpected loaded suite")
         record(d / "winner.json", plan["suite"])
+        if plan["mode"] in IMAGE_TRIALS or (plan["mode"] == "installed" and
+                                            supported_install(FULL1232, plan["suite"])):
+            full_profile_result(suite, (logs / "ActiveStartupSuite.Loader.log").read_text("utf-8-sig"),
+                                dll=plan["suite"][PAIR[0]])
+        if plan["mode"] in IMAGE_TRIALS:
+            result = image_result(suite, plan["mode"] == "image-audit", dll=plan["suite"][PAIR[0]])
+            if plan["mode"] == "image-trial":
+                require(result == read(d / "image-reference.json")["expected"], "Image inputs changed")
+            record(d / "image-result.json", result)
         if plan["mode"] in ARCHIVE_MODES:
             archive = check_archives(suite, plan["mode"] != "archive-off", plan.get("archive_scan"))
             record(d / "archive-result.json", archive)
@@ -1330,6 +1603,11 @@ class Trial:
                 self.api("console", command="qqq")
             except (OSError, http.client.HTTPException):
                 print("Checking shutdown after disconnect", flush=True)
+            if (self.d / mo2_ui.MARK).exists():
+                # The window stays open after the game. Close it once afterRun has cleared RootBuilder.
+                closed = mo2_ui.close_after_game(self.root, self.d, pid,
+                                                 read(self.d / "quit.json")["time"])
+                print("Closed MO2 window" if closed else "MO2 window already gone", flush=True)
             end = time.monotonic() + 150
             while busy() and time.monotonic() < end:
                 time.sleep(1)
@@ -1358,13 +1636,17 @@ class Trial:
         self.own(idle=False)
         require(ps(self.lock, "renew", "-Id", self.lease, "-LeaseMinutes", 60)["renewed"], "Cannot renew")
 
-    def run(self, menu_only=False, diagnostic=False, stock_menu=None):
+    def run(self, menu_only=False, diagnostic=False, stock_menu=None, ui=None, *, manager=None):
         d = self.d
         require(not (d / "starting.json").exists(), "Already attempted")
         try:
             plan = read(d / "plan.json")
             mode = plan["mode"]
+            if ui is not None:
+                require(mode in ("installed", *IMAGE_TRIALS) and not self.comparison and not (d / "launcher.json").exists(),
+                        "Use a clean installed Full configuration for button measurements")
             require(not mode.startswith("release-"), "Use the release comparison runner")
+            require(mode != "image-audit" or menu_only, "Image audit is menu only")
             name_scan = plan.get("name_scan")
             name_reference = None
             scan = plan.get("archive_scan")
@@ -1393,7 +1675,10 @@ class Trial:
                 if not menu_only:
                     prior = verify_stock_load(d, stock_menu, comparison=self.comparison)
             require(not stock_menu or prior, "Unexpected stock reference")
-            game = self.start(diagnostic)
+            if manager is not None:
+                game = self.start(diagnostic, ui, manager)
+            else:
+                game = self.start(diagnostic) if ui is None else self.start(diagnostic, ui)
             from ...dispatch.observe import capture
             from ...dispatch.analyze import intervals
             session = dict(game_pid=game.pid, game=datetime.fromtimestamp(game.create_time()).isoformat())
@@ -1457,6 +1742,9 @@ class Trial:
         require(was_restored(d, self.comparison), "Restoration incomplete")
         require(not read(d / "crashes.json"), "New crash or freeze evidence")
         require(read(d / "exit.json") == {"pid": game.pid, "code": 0}, "Unverified or abnormal game exit")
+        if ui is not None:
+            require(read(d / "ui-exit.json") == {"pid": read(d / "launch.json")["pid"], "code": 0},
+                    "Unverified or abnormal MO2 exit")
         metrics = read(d / "metrics.json")
         total = read(d / "timing.json")["mo_to_ready_sec"]
         marker = "diagnostic.json" if diagnostic else ("menu-only.json" if menu_only else "complete.json")
@@ -1486,6 +1774,8 @@ def main():
     ap.add_argument("tag")
     ap.add_argument("action", choices=["prepare", "validate", "run", "quit", "recover"])
     ap.add_argument("--mode", choices=MODES, default="installed")
+    ap.add_argument("--direct-diagnostics", action="store_true",
+                    help="Read large diagnostics without the file cache during installed preparation")
     ap.add_argument("--candidate", type=Path)
     ap.add_argument("--archive-scan", choices=ARCHIVE_SCANS, help="Isolated stock Full BSA prefetch trial")
     ap.add_argument("--live-walk", action="store_true")
@@ -1500,13 +1790,18 @@ def main():
     ap.add_argument("--menu-only", action="store_true", help="Menu diagnostic only, no first-load validation")
     ap.add_argument("--diagnostic", action="store_true",
                     help="Collect thread states at current background load. Always excluded from streak.")
+    ap.add_argument("--ui", type=float, metavar="DELAY",
+                    help="Open the MO2 window and press Run DELAY seconds after it is enabled. Excluded from streak.")
     args = ap.parse_args()
+    if args.direct_diagnostics and (args.action != "prepare" or args.mode != "installed"):
+        ap.error("--direct-diagnostics is for installed preparation only")
     t = Trial(args.tag)
     if args.action == "prepare":
         t.prepare(args.mode, args.candidate, args.reference, args.name_scan, args.name_reference, args.archive_scan,
-                  args.cell_scan, args.pg_rules, args.image_prep, args.menu_faces, args.live_walk)
+                  args.cell_scan, args.pg_rules, args.image_prep, args.menu_faces, args.live_walk,
+                  direct_diagnostics=args.direct_diagnostics)
     elif args.action == "run":
-        t.run(args.menu_only, args.diagnostic, args.stock_menu)
+        t.run(args.menu_only, args.diagnostic, args.stock_menu, args.ui)
     else:
         getattr(t, args.action)()
 

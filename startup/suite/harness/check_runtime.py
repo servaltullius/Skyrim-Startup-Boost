@@ -1,4 +1,4 @@
-"""Validate the isolated stock MO2 Test 7 fixture, including the actual loaded pair."""
+"""Validate the isolated stock MO2 runtime fixture, including the actual loaded pair."""
 from datetime import datetime
 import hashlib
 import json
@@ -6,7 +6,10 @@ from pathlib import Path
 import re
 
 from .check_exit import check_exit, check_oar_exit
-from ..package_nexus import BUILDS, TEST7, TEST7_INI
+from .compat import ROUTES, decisions
+from ..package_nexus import BUILDS, RC1, TEST7, TEST7_INI
+
+METADATA = {TEST7: "01020032", RC1: "01020033"}
 
 RUNTIMES = {
     'se': ('1.5.97', '2.0.20', '01050610', 27),
@@ -24,7 +27,10 @@ def require(value, message):
         raise ValueError(message)
 
 
-def check_runtime(run: Path, fixture: str):
+def check_runtime(run: Path, fixture: str, *, release=TEST7, mods=None):
+    require(release in METADATA, "Unknown runtime build")
+    require(mods is None or (release == RC1 and fixture == 'prev' and mods in ('before', 'after')),
+            'Unexpected update profile')
     version, skse, packed, modules = RUNTIMES[fixture]
     check_exit(run)
     restored = json.loads((run / 'restored.json').read_bytes())
@@ -38,11 +44,11 @@ def check_runtime(run: Path, fixture: str):
     require(not (run / 'dialog.json').exists() and not list(run.glob('*.dmp')) and
             not list(portable.rglob('crash-*.log')), 'Modal or crash evidence')
     overlay = portable / 'mods' / 'Startup Suite QA' / 'SKSE' / 'Plugins'
-    for name, digest, field in [('ActiveStartupSuite.dll', BUILDS[TEST7], 'candidateHash'),
+    for name, digest, field in [('ActiveStartupSuite.dll', BUILDS[release], 'candidateHash'),
                                 ('ActiveStartupSuite.ini', TEST7_INI, 'iniHash')]:
         require(inputs[field] == digest == hashlib.sha256((overlay / name).read_bytes()).hexdigest().upper(),
                 'Unverified overlay file')
-    require(menu['hash'] == BUILDS[TEST7] and Path(menu['module']) ==
+    require(menu['hash'] == BUILDS[release] and Path(menu['module']) ==
             run.parent / 'MO2' / overlay.relative_to(portable) / 'ActiveStartupSuite.dll', 'Wrong loaded DLL')
     options = inputs['options']
     hashes = json.loads((Path(__file__).parents[1] / 'options/originals.json').read_bytes())['files']
@@ -52,7 +58,7 @@ def check_runtime(run: Path, fixture: str):
         require(hashlib.sha256((portable / name).read_bytes()).hexdigest().upper() == digest, 'MO2 binary drift')
     skse_log = read(logs / 'skse64.log')
     require(f'version = {skse} {packed} ' in skse_log and
-            'ActiveStartupSuite 01020032) loaded correctly' in skse_log, 'SKSE runtime or plugin mismatch')
+            f'ActiveStartupSuite {METADATA[release]}) loaded correctly' in skse_log, 'SKSE runtime or plugin mismatch')
     play = read(run / 'gameplay.txt').splitlines()
     require(play == [f'verified={pid} mainMenu=True', 'cell=0x00032AE7', 'reload=0x00032AE7'],
             'QASmoke not confirmed')
@@ -73,6 +79,11 @@ def check_runtime(run: Path, fixture: str):
     loader = read(logs / 'ActiveStartupSuite.Loader.log')
     mapped = re.search(r'\[PluginFileMap\] SUMMARY at kPostLoadGame: on, files mapped ([1-9]\d*) ', loader)
     require(mapped and not re.search(r'(?:MISMATCHES|pageErrors|iatTamper) [1-9]', loader), 'Loader mismatch')
+    if release == RC1:
+        require('LoaderWindow1' not in suite, 'Experimental loader window in RC')
+        check_rc_routes(suite, fixture, mods)
+        if mods:
+            check_mod_update(logs, overlay, mods)
     check_features(logs, suite, fixture)
     if fixture == 'se':
         check_oar_exit(run, menu_preload=True, reload=True, modules=modules)
@@ -131,3 +142,51 @@ def check_features(logs: Path, suite: str, fixture: str):
                 'Missing Compass teardown')
         require('KID_DONE items=1041 candidates=968 total=2082 accepted=968 missed=0 fallback=0' in suite,
                 'KID fixture mismatch')
+
+
+def check_rc_routes(suite, fixture, mods=None):
+    rows = decisions(suite)
+    require(rows.keys() == ROUTES.keys(), 'Missing compatibility decision')
+    for name, row in rows.items():
+        if name == 'Modex' and mods:
+            expected = ('active', 'applied') if mods == 'before' else ('native', 'unsupported')
+            require((row['state'], row['reason']) == expected and not row['image'].endswith('-00000000'),
+                    'Unexpected Modex update decision')
+            continue
+        se_reasons = {'Wheeler': 'runtime', 'OARRefresh': 'runtime_or_existing',
+                      'OARNames': 'absent_runtime_or_existing'}
+        expected = se_reasons.get(name, 'missing') if fixture == 'se' else 'missing'
+        require(row['state'] == 'native' and row['reason'] == expected,
+                f'Unexpected profile outcome for {name}')
+    require(suite.count('MODEX_CELLS skipped=unverified_runtime') == int(fixture != 'prev')
+            and suite.count('MODEX_CELLS installed=1') == int(mods == 'before'), 'Modex runtime guard')
+
+
+def check_mod_update(logs, overlay, mods):
+    old = mods == 'before'
+    pair = ('f8dc4af473b89131eecbdbe1ff19e33149b22ff73fcbb035fe5bbce0dd4bd712',
+            'e7526b84193e04cab0b73735698311a36c0851c3726c7ef6cf57e2c6aa2065ce') if old else (
+            'bdca47f63131972a0767bf1f6be44084dc4e85dca04f6811e83822759086f5a4',
+            '5191d62c0baf864146c5c4dfed9b5d3143f48013d4fa936e309a1244297b6496')
+    skse = read(logs / 'skse64.log')
+    for name, digest in zip(('Modex.dll', 'po3_KeywordItemDistributor.dll', 'po3_Tweaks.dll'),
+                            (*pair, '41a1bf46ce1f44784e112da46b6092a9335f80016d7b4359d68c509ee639864b')):
+        require(hashlib.sha256((overlay / name).read_bytes()).hexdigest() == digest
+                and re.search(rf'^plugin {re.escape(name)} .* loaded correctly', skse, re.M),
+                f'Unexpected update input {name}')
+    modex = read(logs / 'Modex.log')
+    require('Modex API Ready.' in modex and '[error]' not in modex, 'Modex initialization failed')
+    kid = read(logs / 'po3_KeywordItemDistributor.log')
+    folder = 'Data\\' if old else 'Data\\KeywordItemDistributor\\'
+    require(folder + 'BoostSample_KID.ini' in kid and
+            re.findall(r'(BoostTestBook\w*) .*?added to (\d+/\d+)', kid) ==
+            [('BoostTestBook', '821/1042'), ('BoostTestBookTwo', '147/1042')], 'KID distribution changed')
+    suite = read(logs / 'ActiveStartupSuite.log')
+    require(('KID_INDEX skipped=absent_or_unsupported' in suite) == (not old)
+            and ('KID_INDEX installed=true' in suite) == old, 'Unexpected KID activation')
+    if old:
+        require('KID_DONE items=1042 candidates=968 total=2084 accepted=968 missed=0 fallback=0 disable=0' in suite
+                and 'MODEX_CELL_RESULT visits=5 eligible=5 used=4 checked=1' in suite,
+                'Missing active feature evidence')
+    else:
+        require('KID_DONE' not in suite and 'MODEX_CELL_RESULT' not in suite, 'Unexpected update hook')

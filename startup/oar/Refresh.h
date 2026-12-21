@@ -17,7 +17,7 @@ namespace startup::suite::OarRefresh {
         static constexpr unsigned maximum=1024;
         std::uintptr_t pointers[maximum];
         unsigned count, flags;
-        bool stable(void* list,bool partition=false) noexcept {
+        bool stable(void* list,bool partition=false,bool captureShort=true,bool captureLong=true) noexcept {
             auto lock=static_cast<PSRWLOCK>(list);
             if (!list || !TryAcquireSRWLockExclusive(lock)) return false;
             struct Release { PSRWLOCK p; ~Release(){ ReleaseSRWLockExclusive(p); } } release{lock};
@@ -36,14 +36,17 @@ namespace startup::suite::OarRefresh {
                 const auto priority=field<std::int32_t>(mod,0xd8);
                 if (priority>prior) return false;
                 prior=priority;
-                pointers[i]=reinterpret_cast<std::uintptr_t>(anim);
                 interruptible|=field<unsigned char>(mod,0x162);
                 echo|=field<unsigned char>(mod,0x170);
             }
             flags=interruptible|(echo<<1);
-            return interruptible<=1 && echo<=1 &&
-                   interruptible==field<unsigned char>(list,0x41) &&
-                   echo==field<unsigned char>(list,0x42);
+            if (interruptible>1 || echo>1 || interruptible!=field<unsigned char>(list,0x41) ||
+                echo!=field<unsigned char>(list,0x42)) return false;
+            // Only a native comparison consumes the snapshot. Copy under
+            // the same lock, after checking every live priority and flag.
+            if (count>32?captureLong:captureShort)
+                std::memcpy(pointers,reinterpret_cast<const void*>(first),end-first);
+            return true;
         }
         bool matches(const Order& after) const noexcept {
             return count==after.count && flags==after.flags && !std::memcmp(pointers,after.pointers,count*8);
@@ -57,14 +60,17 @@ namespace startup::suite::OarRefresh {
         bool audit{},partition{};
         // Scratch space is only used by the non-reentrant loader owner.
         Order before,after;
+        bool sample(std::uint64_t ordinal) const noexcept {
+            return audit || ordinal<=4096 || ordinal%256==0;
+        }
         void apply(void* fn,void* list,Action native) {
             ++visits;
-            if (different || !before.stable(list,partition)) return native(fn,list);
+            const bool smallCheck=sample(eligible-large+1),largeCheck=sample(large+1);
+            if (different || !before.stable(list,partition,smallCheck,largeCheck)) return native(fn,list);
             ++eligible;
             const bool extended=before.count>32;
             if (extended) ++large;
-            const auto ordinal=extended?large:eligible-large;
-            if (!audit && ordinal>4096 && ordinal%256) return;
+            if (!(extended?largeCheck:smallCheck)) return;
             ++checked;
             if (extended) ++largeChecked;
             native(fn,list);

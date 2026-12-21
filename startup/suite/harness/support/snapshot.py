@@ -47,6 +47,21 @@ def dest(key):
  return p
 def backup(key):
  return d/'backup/extra'/hashlib.sha256(key.encode()).hexdigest()
+def previous():
+ done=[x for x in d.parent.iterdir() if x!=d and (x/'before.gz').is_file() and (x/'backup/extra').is_dir()]
+ return max(done,key=lambda x:(x/'before.gz').stat().st_mtime_ns,default=None)
+def same(p,old):
+ a,b=p.stat(),old.stat()
+ return (not os.path.samestat(a,b) and [a.st_size,a.st_mtime_ns,a.st_mode]==[b.st_size,b.st_mtime_ns,b.st_mode] and
+         digest(old)==digest(p))
+def store(p,q,prior):
+ # Backups are only read after this, so an unchanged file can share the previous trial's copy.
+ try:
+  if prior and same(p,old:=prior/'backup/extra'/q.name):
+   os.link(old,q)
+   return
+ except OSError:pass # missing, unreadable or at the NTFS link limit: make a separate copy
+ shutil.copy2(p,q)
 def write(path,obj):
  path.write_text(json.dumps(obj,ensure_ascii=False,indent=1),encoding='utf8')
 def statmap():
@@ -56,12 +71,13 @@ def run():
  index=d/'before.gz'
  if mode=='before':
   (d/'backup/extra').mkdir()
+  prior=previous()
   before={}
   for k,p,row in files():
    if mutable(k,p):
     p=Path(p)
     q=backup(k)
-    shutil.copy2(p,q)
+    store(p,q,prior)
     row.append(digest(q))
     if meta(p)!=row[:2] or meta(q)!=row[:2] or row[2]!=digest(p):raise ValueError('Backup drift '+k)
    before[k]=row
