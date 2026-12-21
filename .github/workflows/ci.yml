@@ -56,6 +56,11 @@ jobs:
 
       - name: Run public plugin, packaging and harness tests
         shell: pwsh
+        # The directory inventory rejects non-canonical paths such as 8.3 aliases.
+        env:
+          TMPDIR: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
+          TEMP: ${{ runner.temp }}
         run: |
           Set-Location "$env:RUNNER_TEMP\src"
           python -m pip install --only-binary=:all: pefile==2023.2.7 psutil==7.0.0 lz4==4.4.4
@@ -87,8 +92,9 @@ jobs:
             $setup = Start-Process "$installer\setup.exe" -ArgumentList $params -WindowStyle Hidden -Wait -PassThru
             if ($setup.ExitCode -notin 0,3010) { throw "MSVC setup failed ($($setup.ExitCode))" }
           }
-          & "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 `
-            -SkipAutomaticLocation -DevCmdArguments '-vcvars_ver=14.50'
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation `
+            -DevCmdArguments '-arch=x64 -host_arch=x64 -vcvars_ver=14.50'
           if ($env:VCToolsVersion -notlike '14.50.*') { throw "Unexpected MSVC $env:VCToolsVersion" }
 
           Set-Location "$env:RUNNER_TEMP\src"
