@@ -1,0 +1,1156 @@
+{
+  "date_kst": "2026-12-21",
+  "package": "Boost-Full-1.2.3.4-rc.2.zip",
+  "tag": "v1.2.3.4-rc.2",
+  "public_commit": "9066cb75921463869b4d4de2c9cc9ba4f71828c7",
+  "full_sha256": "b1d9d1087f43bc0a7f57b066ae4e39f191c868e725167dbc3f4a3d96938323c4",
+  "installer_sha256": "5650d502f9f3a4cfd8e7f1e14607561fee97ed1e612c7fa87cba4105e4ca21ba",
+  "download_verification": {
+    "url": "https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.4-rc.2/Boost-Full-1.2.3.4-rc.2.zip",
+    "sha256_txt": "3965b4fd63e239c3b01e123a03bef13cf4a10cba81bef7c0b044ba16fef04d18",
+    "full_sha256": "b1d9d1087f43bc0a7f57b066ae4e39f191c868e725167dbc3f4a3d96938323c4",
+    "all_archive_members_verified": 164,
+    "exe_sha256": "5650d502f9f3a4cfd8e7f1e14607561fee97ed1e612c7fa87cba4105e4ca21ba",
+    "embedded_zip_sha256": "94a171713cf4db097b70989d01cec66cafb325ca4ba1d9470411cf96b4f4a153",
+    "core_members": {
+      "Docs/ActiveStartupSuite/README.md": "2b2202cae61282a3b7cc50c787f2ce9721aeeb62dbb113cc4d8949734d16fcc0",
+      "Docs/ActiveStartupSuite/THIRD_PARTY_NOTICES.txt": "cf1b70b6a2454e5298c7d3e3b8ee015ab21829009d4f6c1c99abebe7d291c467",
+      "Docs/ActiveStartupSuite/manifest.json": "e3962c9fec90be3cbae9252647c9b1600c27f3b5278615d682e69293adcd4175",
+      "SKSE/Plugins/ActiveStartupSuite.dll": "2dc5cf3c03edbb05d88c81a92d141b889e926d7a1666536502ee53dadea73dd9",
+      "SKSE/Plugins/ActiveStartupSuite.ini": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16"
+    },
+    "embedded_shared": {
+      "usvfs_proxy_x64.exe": "6b3dda883466dd0ffa66fb87d277afc903dd769ccfe62b89ab5da17fc701b3ad",
+      "usvfs_proxy_x86.exe": "8acdfbbeaca7e28a737c812572cdb2310d071b43cf9ea2d9de5078f427225bd6",
+      "usvfs_x64.dll": "36abf51b12bf2bd276e966d599d9a5b3d16c2e7ba626ddda6de43fbce101505d",
+      "usvfs_x86.dll": "da28554259d3272dd1f9fe3e05c52171f6c717098a73d0c4aca987a1eb5049ac",
+      "ModOrganizer.exe": "73f34ade32e5100b83116f0837b90eb080fcb726f8fafd2ac93757fa1371c1a8"
+    }
+  },
+  "postflight": {
+    "time_utc": "2026-12-21T12:21:48.5663537Z",
+    "locked": false,
+    "running": 0
+  },
+  "comparisons": [
+    {
+      "full": "seon2",
+      "control": "seoff1",
+      "difference_s": -0.308
+    },
+    {
+      "full": "mods11",
+      "control": "mods12",
+      "difference_s": -0.112
+    },
+    {
+      "full": "aeon1",
+      "control": "aeoff1",
+      "difference_s": 1.843
+    },
+    {
+      "full": "aeon2",
+      "control": "aeoff2",
+      "difference_s": 0.731
+    }
+  ],
+  "ae_control_repeat_gap_s": 1.857,
+  "primary_checks": 7808,
+  "prelaunch_note": "seon1 failed after staging in an isolated copy, before game launch. No setup rollback record. seon2 started from a clean stock fixture.",
+  "candidate_sha256": {
+    "usvfs_proxy_x64.exe": "6b3dda883466dd0ffa66fb87d277afc903dd769ccfe62b89ab5da17fc701b3ad",
+    "usvfs_proxy_x86.exe": "8acdfbbeaca7e28a737c812572cdb2310d071b43cf9ea2d9de5078f427225bd6",
+    "usvfs_x64.dll": "36abf51b12bf2bd276e966d599d9a5b3d16c2e7ba626ddda6de43fbce101505d",
+    "usvfs_x86.dll": "da28554259d3272dd1f9fe3e05c52171f6c717098a73d0c4aca987a1eb5049ac",
+    "ModOrganizer.exe": "73f34ade32e5100b83116f0837b90eb080fcb726f8fafd2ac93757fa1371c1a8"
+  },
+  "core_zip_sha256": "94a171713cf4db097b70989d01cec66cafb325ca4ba1d9470411cf96b4f4a153",
+  "machine_count": 1,
+  "devbench": "1.41.0",
+  "start": "MO2 process creation, explicit -p and SKSE shortcut",
+  "timing": "Seconds from MO2 process start. data_marker only records observation of the DevBench in-game menu log line, menu is DevBench Main Menu without Loading Menu, input_ready additionally checks the keyboard. Includes probe latency.",
+  "control": "Stock MO2 2.5.2 with bundled USVFS and no Boost. prior15 uses stock MO2 plus the RC 2 core.",
+  "exceptions": [
+    "seoff1 crashed during exit after reload",
+    "aeon1 includes inspect 504 and a three-second wait, retained unadjusted",
+    "prior13 Modex cell acceleration failed to engage",
+    "seon1 was a prelaunch harness failure, not a game run"
+  ],
+  "runs": [
+    {
+      "case": "seoff1",
+      "runtime": "1.5.97",
+      "skse": "2.0.20",
+      "full": false,
+      "core": false,
+      "menu_only": false,
+      "profile": "Runtime se QA",
+      "mo2": "2.5.2",
+      "usvfs": "0.5.6.1",
+      "mo2_refresh_us": [],
+      "game_start_s": 1.25,
+      "data_marker_s": 12.433,
+      "menu_s": 17.237,
+      "input_ready_s": 17.886,
+      "cell": "0x00032AE7",
+      "save_pair": true,
+      "reload_same_cell": true,
+      "read_retries": 0,
+      "restored_files": 2351,
+      "windows_errors": 0,
+      "dumps": 0,
+      "exit_code": 1,
+      "crash_logger": 1,
+      "same_fault_previous_log_sha256": "b6d830514f6e63ae385630f742c8cb4ac310220fb338d727379ee0f34df7a061",
+      "crash_instruction": "SkyrimSE.exe+0132BEF, cmp [rdi], eax",
+      "failure": "Exit after reload, SkyrimSE.exe+0132BEF, read 0x1F8",
+      "kid": {
+        "BoostTestBook": "821/1041",
+        "BoostTestBookTwo": "147/1041"
+      },
+      "mo2_start_utc": "2026-12-21T11:56:59.1209419Z",
+      "launcher": "Invoke-Moqa.ps1",
+      "preflight_stock": true,
+      "modules_sha256": {
+        "SkyrimSE.exe": "693e5a51ea2680119a68620bcf5080e81745549872b5d06bbd3f51131b67abab",
+        "usvfs_x64.dll": "e2b766f418575021b9d350f384195ce6f23173169b37222cdef3d7fe5495f8b5",
+        "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+        "OpenAnimationReplacer.dll": "a433cf83af7878dcad14177fd6ff209fbe5dba5059741f18b4df82e24400af4e",
+        "po3_KeywordItemDistributor.dll": "ea433391eacf0c45f43bdae8b644cbb5476df87cc5d23e301313810d9715efd9",
+        "wheeler.dll": "84c335ca9dc56e10354cc9d005dc7e547f4315eb0600b0ca7f19c36fbfe0923d"
+      },
+      "evidence_sha256": {
+        "crash-2026-12-21-20-57-57.log": "5e46f01eed6523014a3bf74d871698d89b4012526fd9b594b5c240b1fbe35f45",
+        "devbench.log": "5952a9444538b9d761bb5ef4a9b9edbe73edd12890d08889ece5c2b3aa69a800",
+        "po3_KeywordItemDistributor.log": "8a457756d35810c643f4cb233c5b7d31695341c0189d0a3abdefbfe0ce798aae",
+        "skse64.log": "370d62c719333a026f0040cf845bac6045292665e223239fffb94e3d60c44b3f"
+      },
+      "mo2_sha256": "442b354a8f34754da0048654c44d27f51628feba54ce46c3187cf58d6c43e622",
+      "game_pid_link": "USVFS initialization + DevBench health, state and listener"
+    },
+    {
+      "case": "seon2",
+      "runtime": "1.5.97",
+      "skse": "2.0.20",
+      "full": true,
+      "core": true,
+      "menu_only": false,
+      "profile": "Runtime se QA",
+      "mo2": "2.5.2-refresh",
+      "usvfs": "0.5.7.2-pr99-alpha.9-opt.2p.1",
+      "mo2_refresh_us": [
+        1079,
+        688
+      ],
+      "game_start_s": 1.079,
+      "data_marker_s": 11.716,
+      "menu_s": 16.931,
+      "input_ready_s": 17.578,
+      "cell": "0x00032AE7",
+      "save_pair": true,
+      "reload_same_cell": true,
+      "read_retries": 0,
+      "restored_files": 2351,
+      "windows_errors": 0,
+      "dumps": 0,
+      "exit_code": 0,
+      "crash_logger": 0,
+      "kid": {
+        "BoostTestBook": "821/1041",
+        "BoostTestBookTwo": "147/1041"
+      },
+      "route_failures": [],
+      "oar_exit": "verified",
+      "kid_accepted": 968,
+      "helper_summary": "메뉴 도달 · 모드 연동 가속 0건 / 그 외 8건",
+      "helper_common_lines": [
+        "PluginFileMap",
+        "BSStringPoolFast",
+        "DynamicCastCache"
+      ],
+      "mod_calls": {},
+      "registered_modules": 27,
+      "setup_rollback": true,
+      "common_at_data_loaded": {
+        "PluginFileMap": "active reads=5 checked=5 different=0",
+        "BSStringPoolFast": "active hits=614313 checked=590 different=0",
+        "DynamicCastCache": "active hits=901120 checked=965 different=0"
+      },
+      "files_mapped": 5,
+      "shaders": 12678,
+      "text": {},
+      "integrations": {
+        "CRDW": [
+          "native",
+          "missing"
+        ],
+        "MenuFonts": [
+          "native",
+          "missing"
+        ],
+        "Modex": [
+          "native",
+          "missing"
+        ],
+        "PGLite": [
+          "native",
+          "missing"
+        ],
+        "Wheeler": [
+          "native",
+          "runtime"
+        ],
+        "PhotoMode": [
+          "native",
+          "missing"
+        ],
+        "OARRefresh": [
+          "native",
+          "runtime_or_existing"
+        ],
+        "OARNames": [
+          "native",
+          "absent_runtime_or_existing"
+        ]
+      },
+      "child_calls": 5017,
+      "child_direct": 0,
+      "font_hits": 0,
+      "mo2_start_utc": "2026-12-21T11:59:03.7419523Z",
+      "launcher": "Invoke-Moqa.ps1",
+      "preflight_stock": true,
+      "modules_sha256": {
+        "SkyrimSE.exe": "693e5a51ea2680119a68620bcf5080e81745549872b5d06bbd3f51131b67abab",
+        "usvfs_x64.dll": "36abf51b12bf2bd276e966d599d9a5b3d16c2e7ba626ddda6de43fbce101505d",
+        "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+        "OpenAnimationReplacer.dll": "a433cf83af7878dcad14177fd6ff209fbe5dba5059741f18b4df82e24400af4e",
+        "po3_KeywordItemDistributor.dll": "ea433391eacf0c45f43bdae8b644cbb5476df87cc5d23e301313810d9715efd9",
+        "wheeler.dll": "84c335ca9dc56e10354cc9d005dc7e547f4315eb0600b0ca7f19c36fbfe0923d",
+        "ActiveStartupSuite.dll": "2dc5cf3c03edbb05d88c81a92d141b889e926d7a1666536502ee53dadea73dd9"
+      },
+      "evidence_sha256": {
+        "ActiveStartupSuite.Loader.log": "a041af9d8e7ce855713fbeeef9dba4724e1370cf09e9976bc9099c8e4275c765",
+        "ActiveStartupSuite.log": "2046c1e7bc42a207e358db308ae91309cbba61c7e4bcd56b5bd58954ffd15c49",
+        "devbench.log": "db8890ea5326a71cb9474d80299db19a8733320d968e3e22c5f0359b96f32584",
+        "po3_KeywordItemDistributor.log": "9a8f5861329894b071f502822a252ea16fbf44fb640262cb375c8c3fcdb46fa2",
+        "skse64.log": "c222149ec6dd891f7e6ee3138245886fe9f7d024df6c7801c0a8e7b087cfc90d"
+      },
+      "mo2_sha256": "73f34ade32e5100b83116f0837b90eb080fcb726f8fafd2ac93757fa1371c1a8",
+      "game_pid_link": "USVFS initialization + DevBench health, state and listener",
+      "oar_batch": {
+        "projects": 2,
+        "bypassed": 780,
+        "proven": 40,
+        "different": 0
+      }
+    },
+    {
+      "case": "mods11",
+      "runtime": "1.6.1170",
+      "skse": "2.2.8",
+      "full": true,
+      "core": true,
+      "menu_only": false,
+      "profile": "Runtime prev QA",
+      "mo2": "2.5.2-refresh",
+      "usvfs": "0.5.7.2-pr99-alpha.9-opt.2p.1",
+      "mo2_refresh_us": [
+        3500,
+        2583
+      ],
+      "game_start_s": 1.261,
+      "data_marker_s": 6.564,
+      "menu_s": 12.122,
+      "input_ready_s": 12.826,
+      "cell": "0x00032AE7",
+      "save_pair": true,
+      "reload_same_cell": true,
+      "read_retries": 0,
+      "restored_files": 2351,
+      "windows_errors": 0,
+      "dumps": 0,
+      "exit_code": 0,
+      "crash_logger": 0,
+      "kid": {
+        "BoostTestBook": "821/1042",
+        "BoostTestBookTwo": "147/1042"
+      },
+      "modex_cells": 2347,
+      "modex_records": 73723,
+      "route_failures": [],
+      "kid_path": "native",
+      "helper_summary": "메뉴 도달 · 모드 연동 가속 0건 / 그 외 8건",
+      "helper_common_lines": [
+        "PluginFileMap",
+        "BSStringPoolFast",
+        "DynamicCastCache"
+      ],
+      "mod_calls": {},
+      "registered_modules": 27,
+      "setup_rollback": true,
+      "common_at_data_loaded": {
+        "PluginFileMap": "active reads=16 checked=16 different=0",
+        "BSStringPoolFast": "active hits=605410 checked=604 different=0",
+        "DynamicCastCache": "active hits=905216 checked=975 different=0"
+      },
+      "files_mapped": 8,
+      "shaders": 12673,
+      "text": {
+        "Modex": {
+          "state": "active",
+          "checked": 7,
+          "used": 981,
+          "different": 0,
+          "restored": 1
+        },
+        "PhotoMode": {
+          "state": "active",
+          "checked": 4,
+          "used": 936,
+          "different": 0,
+          "restored": 1
+        }
+      },
+      "integrations": {
+        "CRDW": [
+          "native",
+          "missing"
+        ],
+        "MenuFonts": [
+          "native",
+          "missing"
+        ],
+        "Modex": [
+          "native",
+          "unsupported"
+        ],
+        "PGLite": [
+          "native",
+          "missing"
+        ],
+        "Wheeler": [
+          "native",
+          "missing"
+        ],
+        "PhotoMode": [
+          "native",
+          "unsupported"
+        ],
+        "OARRefresh": [
+          "native",
+          "missing"
+        ],
+        "OARNames": [
+          "native",
+          "missing"
+        ]
+      },
+      "child_calls": 5017,
+      "child_direct": 0,
+      "font_hits": 10,
+      "mo2_start_utc": "2026-12-21T12:00:21.7904563Z",
+      "launcher": "Invoke-Moqa.ps1",
+      "preflight_stock": true,
+      "modules_sha256": {
+        "SkyrimSE.exe": "c434208894f07f604b852f29b8edc3a58c4de63de783373733e72b2b73f33be9",
+        "usvfs_x64.dll": "36abf51b12bf2bd276e966d599d9a5b3d16c2e7ba626ddda6de43fbce101505d",
+        "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+        "ActiveStartupSuite.dll": "2dc5cf3c03edbb05d88c81a92d141b889e926d7a1666536502ee53dadea73dd9",
+        "Modex.dll": "bdca47f63131972a0767bf1f6be44084dc4e85dca04f6811e83822759086f5a4",
+        "po3_KeywordItemDistributor.dll": "5191d62c0baf864146c5c4dfed9b5d3143f48013d4fa936e309a1244297b6496",
+        "po3_PhotoMode.dll": "a0d431489c68858ccb2e022bf3e512859bfe2e4fe82f133132f82028f3451956"
+      },
+      "evidence_sha256": {
+        "ActiveStartupSuite.Loader.log": "3924692aa646425d27346459c5005d254bc50530fe2fe2c0cba71d73d720bf9b",
+        "ActiveStartupSuite.log": "22078f89717bea1da10fe9fab991d75a0da5cf0ef76e6277591ddfe643168126",
+        "devbench.log": "c1d4a658342c0e7f235a1e292c9013f71accffb370dfd7f5e514bed7b02c4558",
+        "Modex.log": "d847fa5473003dd2a0aea343bc879d84822ff524241eee9ca101851443edfc7a",
+        "po3_KeywordItemDistributor.log": "65fa8fa4b266094b316ece2c1f79f65bf69541d923a3c47e9ec26f4d05f2f8c6",
+        "skse64.log": "d3939f589f0de34a43df2a8b03d5262a77b18eaa973a590f96938afc2b3c8447"
+      },
+      "mo2_sha256": "73f34ade32e5100b83116f0837b90eb080fcb726f8fafd2ac93757fa1371c1a8",
+      "game_pid_link": "USVFS initialization + DevBench health, state and listener"
+    },
+    {
+      "case": "mods12",
+      "runtime": "1.6.1170",
+      "skse": "2.2.8",
+      "full": false,
+      "core": false,
+      "menu_only": false,
+      "profile": "Runtime prev QA",
+      "mo2": "2.5.2",
+      "usvfs": "0.5.6.1",
+      "mo2_refresh_us": [],
+      "game_start_s": 1.203,
+      "data_marker_s": 6.546,
+      "menu_s": 12.179,
+      "input_ready_s": 12.938,
+      "cell": "0x00032AE7",
+      "save_pair": true,
+      "reload_same_cell": true,
+      "read_retries": 0,
+      "restored_files": 2351,
+      "windows_errors": 0,
+      "dumps": 0,
+      "exit_code": 0,
+      "crash_logger": 0,
+      "kid": {
+        "BoostTestBook": "821/1042",
+        "BoostTestBookTwo": "147/1042"
+      },
+      "modex_cells": 2347,
+      "modex_records": 73723,
+      "mo2_start_utc": "2026-12-21T12:01:37.3778073Z",
+      "launcher": "Invoke-Moqa.ps1",
+      "preflight_stock": true,
+      "modules_sha256": {
+        "SkyrimSE.exe": "c434208894f07f604b852f29b8edc3a58c4de63de783373733e72b2b73f33be9",
+        "usvfs_x64.dll": "e2b766f418575021b9d350f384195ce6f23173169b37222cdef3d7fe5495f8b5",
+        "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+        "Modex.dll": "bdca47f63131972a0767bf1f6be44084dc4e85dca04f6811e83822759086f5a4",
+        "po3_KeywordItemDistributor.dll": "5191d62c0baf864146c5c4dfed9b5d3143f48013d4fa936e309a1244297b6496",
+        "po3_PhotoMode.dll": "a0d431489c68858ccb2e022bf3e512859bfe2e4fe82f133132f82028f3451956"
+      },
+      "evidence_sha256": {
+        "devbench.log": "8b4952772ec557bd9fb81694d57ff041085ca98ba3044b99fa66c5b83d75413b",
+        "Modex.log": "75e91203d8ced0cc5d7ff4738512cfcc650604fe79da0710ea87e8e5b0cd46f0",
+        "po3_KeywordItemDistributor.log": "2de122d7b8fc02bdf97fbe6bc183347c5e4ba900e0a521373261ae3ac2855a32",
+        "skse64.log": "42186af24d7aa30cd2d526f8800d9f384d1efc198f02ef9aa6ff54a80a120af3"
+      },
+      "mo2_sha256": "442b354a8f34754da0048654c44d27f51628feba54ce46c3187cf58d6c43e622",
+      "game_pid_link": "USVFS initialization + DevBench health, state and listener"
+    },
+    {
+      "case": "aeoff1",
+      "runtime": "1.7.104",
+      "skse": "2.3.1",
+      "full": false,
+      "core": false,
+      "menu_only": false,
+      "profile": "Runtime ae QA",
+      "mo2": "2.5.2",
+      "usvfs": "0.5.6.1",
+      "mo2_refresh_us": [],
+      "game_start_s": 1.627,
+      "data_marker_s": 8.426,
+      "menu_s": 14.068,
+      "input_ready_s": 14.704,
+      "cell": "0x00032AE7",
+      "save_pair": true,
+      "reload_same_cell": true,
+      "read_retries": 0,
+      "restored_files": 2351,
+      "windows_errors": 0,
+      "dumps": 0,
+      "exit_code": 0,
+      "crash_logger": 0,
+      "mo2_start_utc": "2026-12-21T12:02:50.0578103Z",
+      "launcher": "Invoke-Moqa.ps1",
+      "preflight_stock": true,
+      "modules_sha256": {
+        "SkyrimSE.exe": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+        "usvfs_x64.dll": "e2b766f418575021b9d350f384195ce6f23173169b37222cdef3d7fe5495f8b5",
+        "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7"
+      },
+      "evidence_sha256": {
+        "devbench.log": "3157362e8bc16ce39abdced6e3a905489ad122d898ef27686ae21b4a5bd1e846",
+        "skse64.log": "a2ba26a3ae99e27fff070aefcf6cf368feb6f8c8e41e829092855bc58edc6fff"
+      },
+      "mo2_sha256": "442b354a8f34754da0048654c44d27f51628feba54ce46c3187cf58d6c43e622",
+      "game_pid_link": "USVFS initialization + DevBench health, state and listener"
+    },
+    {
+      "case": "aeon1",
+      "runtime": "1.7.104",
+      "skse": "2.3.1",
+      "full": true,
+      "core": true,
+      "menu_only": false,
+      "profile": "Runtime ae QA",
+      "mo2": "2.5.2-refresh",
+      "usvfs": "0.5.7.2-pr99-alpha.9-opt.2p.1",
+      "mo2_refresh_us": [
+        2776,
+        1322
+      ],
+      "game_start_s": 1.277,
+      "data_marker_s": 5.92,
+      "menu_s": 15.978,
+      "input_ready_s": 16.547,
+      "cell": "0x00032AE7",
+      "save_pair": true,
+      "reload_same_cell": true,
+      "read_retries": 1,
+      "restored_files": 2351,
+      "windows_errors": 0,
+      "dumps": 0,
+      "exit_code": 0,
+      "crash_logger": 0,
+      "route_failures": [],
+      "helper_summary": "메뉴 도달 · 모드 연동 가속 0건 / 그 외 8건",
+      "helper_common_lines": [
+        "PluginFileMap",
+        "BSStringPoolFast",
+        "DynamicCastCache"
+      ],
+      "mod_calls": {},
+      "registered_modules": 26,
+      "setup_rollback": true,
+      "common_at_data_loaded": {
+        "PluginFileMap": "active reads=2976 checked=2976 different=0",
+        "BSStringPoolFast": "active hits=668088 checked=584 different=0",
+        "DynamicCastCache": "active hits=1024000 checked=1093 different=0"
+      },
+      "files_mapped": 80,
+      "shaders": 12684,
+      "text": {},
+      "integrations": {
+        "CRDW": [
+          "native",
+          "missing"
+        ],
+        "MenuFonts": [
+          "native",
+          "missing"
+        ],
+        "Modex": [
+          "native",
+          "missing"
+        ],
+        "PGLite": [
+          "native",
+          "missing"
+        ],
+        "Wheeler": [
+          "native",
+          "missing"
+        ],
+        "PhotoMode": [
+          "native",
+          "missing"
+        ],
+        "OARRefresh": [
+          "native",
+          "missing"
+        ],
+        "OARNames": [
+          "native",
+          "missing"
+        ]
+      },
+      "child_calls": 6461,
+      "child_direct": 0,
+      "font_hits": 2,
+      "mo2_start_utc": "2026-12-21T12:04:00.9887950Z",
+      "launcher": "Invoke-Moqa.ps1",
+      "preflight_stock": true,
+      "modules_sha256": {
+        "SkyrimSE.exe": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+        "usvfs_x64.dll": "36abf51b12bf2bd276e966d599d9a5b3d16c2e7ba626ddda6de43fbce101505d",
+        "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+        "ActiveStartupSuite.dll": "2dc5cf3c03edbb05d88c81a92d141b889e926d7a1666536502ee53dadea73dd9"
+      },
+      "evidence_sha256": {
+        "ActiveStartupSuite.Loader.log": "f071624a979fb3c23c4bf63aedb73f252643696a3c9a28eb2b96de1223e6ba8b",
+        "ActiveStartupSuite.log": "9117c325a90fe18147ed57bcfe959ecfdebf4b3afc3e8735ec1398a651f622e3",
+        "devbench.log": "d6fbc25e0c29826aac6b87340cca0c5202aa103d44b69ad94d06afbfc0493947",
+        "skse64.log": "410c3c104a116d15cefd2e24f626c7c698182ea4a4a174833d57ee7a161a7322"
+      },
+      "mo2_sha256": "73f34ade32e5100b83116f0837b90eb080fcb726f8fafd2ac93757fa1371c1a8",
+      "game_pid_link": "USVFS initialization + DevBench health, state and listener"
+    },
+    {
+      "case": "prior13",
+      "runtime": "1.6.1170",
+      "skse": "2.2.8",
+      "full": true,
+      "core": true,
+      "menu_only": false,
+      "profile": "Runtime prev QA",
+      "mo2": "2.5.2-refresh",
+      "usvfs": "0.5.7.2-pr99-alpha.9-opt.2p.1",
+      "mo2_refresh_us": [
+        2101,
+        1260
+      ],
+      "game_start_s": 1.094,
+      "data_marker_s": 5.968,
+      "menu_s": 11.584,
+      "input_ready_s": 12.204,
+      "cell": "0x00032AE7",
+      "save_pair": true,
+      "reload_same_cell": true,
+      "read_retries": 0,
+      "restored_files": 2351,
+      "windows_errors": 0,
+      "dumps": 0,
+      "exit_code": 0,
+      "crash_logger": 0,
+      "kid": {
+        "BoostTestBook": "821/1042",
+        "BoostTestBookTwo": "147/1042"
+      },
+      "modex_cells": 2347,
+      "modex_records": 73723,
+      "route_failures": [
+        "Unexpected Modex update decision",
+        "Missing active feature evidence"
+      ],
+      "feature_warning": "ModexCells not accelerated: native / hook / validate",
+      "kid_accepted": 968,
+      "helper_summary": "메뉴 도달 · 모드 연동 가속 0건 / 그 외 8건",
+      "helper_common_lines": [
+        "PluginFileMap",
+        "BSStringPoolFast",
+        "DynamicCastCache"
+      ],
+      "mod_calls": {},
+      "registered_modules": 27,
+      "setup_rollback": true,
+      "common_at_data_loaded": {
+        "PluginFileMap": "active reads=5 checked=5 different=0",
+        "BSStringPoolFast": "active hits=603298 checked=603 different=0",
+        "DynamicCastCache": "active hits=905216 checked=975 different=0"
+      },
+      "files_mapped": 5,
+      "shaders": 12673,
+      "text": {},
+      "integrations": {
+        "CRDW": [
+          "native",
+          "missing"
+        ],
+        "MenuFonts": [
+          "native",
+          "missing"
+        ],
+        "Modex": [
+          "native",
+          "hook"
+        ],
+        "PGLite": [
+          "native",
+          "missing"
+        ],
+        "Wheeler": [
+          "native",
+          "missing"
+        ],
+        "PhotoMode": [
+          "native",
+          "missing"
+        ],
+        "OARRefresh": [
+          "native",
+          "missing"
+        ],
+        "OARNames": [
+          "native",
+          "missing"
+        ]
+      },
+      "child_calls": 5017,
+      "child_direct": 0,
+      "font_hits": 10,
+      "mo2_start_utc": "2026-12-21T12:05:20.3629310Z",
+      "launcher": "Invoke-Moqa.ps1",
+      "preflight_stock": true,
+      "modules_sha256": {
+        "SkyrimSE.exe": "c434208894f07f604b852f29b8edc3a58c4de63de783373733e72b2b73f33be9",
+        "usvfs_x64.dll": "36abf51b12bf2bd276e966d599d9a5b3d16c2e7ba626ddda6de43fbce101505d",
+        "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+        "ActiveStartupSuite.dll": "2dc5cf3c03edbb05d88c81a92d141b889e926d7a1666536502ee53dadea73dd9",
+        "Modex.dll": "f8dc4af473b89131eecbdbe1ff19e33149b22ff73fcbb035fe5bbce0dd4bd712",
+        "po3_KeywordItemDistributor.dll": "e7526b84193e04cab0b73735698311a36c0851c3726c7ef6cf57e2c6aa2065ce"
+      },
+      "evidence_sha256": {
+        "ActiveStartupSuite.Loader.log": "dc83a239753ba2203f6e2574fd9c064eab8ec4b3ec625a1c96ffe4fa955be86f",
+        "ActiveStartupSuite.log": "a7e63c91b049b4fe53c028815bb2f1ec4c7f75ee63a7cf2538fccbfa4161d4f7",
+        "devbench.log": "f673b724153980eedb90582b14a926925d7067671aaf6c6dd52e36b370de7767",
+        "Modex.log": "68bc410d2d129170ac7a2b8943f7fc5f45b1452c3b73d889379b7de88ba283d1",
+        "po3_KeywordItemDistributor.log": "c897ef6e924ea2424d6cb87a7a4972ce307c5bc74bb7ec9d5efa7bf3ae3a0a84",
+        "skse64.log": "146f54b823cb6aecad24e1c2e1fa01beeda5bedae1e2de61b1db72e54a7ee181"
+      },
+      "mo2_sha256": "73f34ade32e5100b83116f0837b90eb080fcb726f8fafd2ac93757fa1371c1a8",
+      "game_pid_link": "USVFS initialization + DevBench health, state and listener"
+    },
+    {
+      "case": "aeon2",
+      "runtime": "1.7.104",
+      "skse": "2.3.1",
+      "full": true,
+      "core": true,
+      "menu_only": true,
+      "profile": "Runtime ae QA",
+      "mo2": "2.5.2-refresh",
+      "usvfs": "0.5.7.2-pr99-alpha.9-opt.2p.1",
+      "mo2_refresh_us": [
+        2252,
+        1227
+      ],
+      "game_start_s": 1.121,
+      "data_marker_s": 6.686,
+      "menu_s": 12.927,
+      "input_ready_s": 13.578,
+      "cell": null,
+      "save_pair": false,
+      "reload_same_cell": null,
+      "read_retries": 0,
+      "restored_files": 2351,
+      "windows_errors": 0,
+      "dumps": 0,
+      "exit_code": 0,
+      "crash_logger": 0,
+      "route_failures": [],
+      "helper_summary": "메뉴 도달 · 모드 연동 가속 0건 / 그 외 8건",
+      "helper_common_lines": [
+        "PluginFileMap",
+        "BSStringPoolFast",
+        "DynamicCastCache"
+      ],
+      "mod_calls": {},
+      "registered_modules": 26,
+      "setup_rollback": true,
+      "common_at_data_loaded": {
+        "PluginFileMap": "active reads=2976 checked=2976 different=0",
+        "BSStringPoolFast": "active hits=668089 checked=584 different=0",
+        "DynamicCastCache": "active hits=1024000 checked=1093 different=0"
+      },
+      "files_mapped": 80,
+      "shaders": 12684,
+      "text": {},
+      "integrations": {
+        "CRDW": [
+          "native",
+          "missing"
+        ],
+        "MenuFonts": [
+          "native",
+          "missing"
+        ],
+        "Modex": [
+          "native",
+          "missing"
+        ],
+        "PGLite": [
+          "native",
+          "missing"
+        ],
+        "Wheeler": [
+          "native",
+          "missing"
+        ],
+        "PhotoMode": [
+          "native",
+          "missing"
+        ],
+        "OARRefresh": [
+          "native",
+          "missing"
+        ],
+        "OARNames": [
+          "native",
+          "missing"
+        ]
+      },
+      "child_calls": 6461,
+      "child_direct": 0,
+      "font_hits": 2,
+      "mo2_start_utc": "2026-12-21T12:06:37.6212164Z",
+      "launcher": "Invoke-Moqa.ps1",
+      "preflight_stock": true,
+      "first_inspect_s": 4.463,
+      "modules_sha256": {
+        "SkyrimSE.exe": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+        "usvfs_x64.dll": "36abf51b12bf2bd276e966d599d9a5b3d16c2e7ba626ddda6de43fbce101505d",
+        "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+        "ActiveStartupSuite.dll": "2dc5cf3c03edbb05d88c81a92d141b889e926d7a1666536502ee53dadea73dd9"
+      },
+      "evidence_sha256": {
+        "ActiveStartupSuite.Loader.log": "1c88af3ba96ebce10ca2484c7023d8e3a497e32682e702a7ab7b1f4f6b4b641e",
+        "ActiveStartupSuite.log": "0c388b13273d9a1516b7a94989d909a590b3ff5a268bc202cca1a1101011e1cf",
+        "devbench.log": "b8c14fc8a8e7beff30dad0d66c38443636468c5f1af040bed50a2bda0c87866b",
+        "skse64.log": "665f222950375913319a8a580e7f887aca44db0f24b577247428da7b466a038a"
+      },
+      "mo2_sha256": "73f34ade32e5100b83116f0837b90eb080fcb726f8fafd2ac93757fa1371c1a8",
+      "game_pid_link": "USVFS initialization + DevBench health, state and listener"
+    },
+    {
+      "case": "aeoff2",
+      "runtime": "1.7.104",
+      "skse": "2.3.1",
+      "full": false,
+      "core": false,
+      "menu_only": true,
+      "profile": "Runtime ae QA",
+      "mo2": "2.5.2",
+      "usvfs": "0.5.6.1",
+      "mo2_refresh_us": [],
+      "game_start_s": 1.086,
+      "data_marker_s": 6.311,
+      "menu_s": 12.24,
+      "input_ready_s": 12.847,
+      "cell": null,
+      "save_pair": false,
+      "reload_same_cell": null,
+      "read_retries": 0,
+      "restored_files": 2351,
+      "windows_errors": 0,
+      "dumps": 0,
+      "exit_code": 0,
+      "crash_logger": 0,
+      "mo2_start_utc": "2026-12-21T12:07:09.9136828Z",
+      "launcher": "Invoke-Moqa.ps1",
+      "preflight_stock": true,
+      "first_inspect_s": 4.045,
+      "modules_sha256": {
+        "SkyrimSE.exe": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+        "usvfs_x64.dll": "e2b766f418575021b9d350f384195ce6f23173169b37222cdef3d7fe5495f8b5",
+        "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7"
+      },
+      "evidence_sha256": {
+        "devbench.log": "7c1e72b83943f039bf699ec2fd565c50600c7625375bb604afa4e62d96b3f66f",
+        "skse64.log": "15605dd3d28042903d8323294d2b73363a5128a3be0c57591de818e91eac6a89"
+      },
+      "mo2_sha256": "442b354a8f34754da0048654c44d27f51628feba54ce46c3187cf58d6c43e622",
+      "game_pid_link": "USVFS initialization + DevBench health, state and listener"
+    },
+    {
+      "case": "prior14",
+      "runtime": "1.6.1170",
+      "skse": "2.2.8",
+      "full": true,
+      "core": true,
+      "menu_only": true,
+      "profile": "Runtime prev QA",
+      "mo2": "2.5.2-refresh",
+      "usvfs": "0.5.7.2-pr99-alpha.9-opt.2p.1",
+      "mo2_refresh_us": [
+        1899,
+        973
+      ],
+      "game_start_s": 1.067,
+      "data_marker_s": 5.931,
+      "menu_s": 11.597,
+      "input_ready_s": 12.215,
+      "cell": null,
+      "save_pair": false,
+      "reload_same_cell": null,
+      "read_retries": 0,
+      "restored_files": 2351,
+      "windows_errors": 0,
+      "dumps": 0,
+      "exit_code": 0,
+      "crash_logger": 0,
+      "kid": {
+        "BoostTestBook": "821/1042",
+        "BoostTestBookTwo": "147/1042"
+      },
+      "modex_cells": 2347,
+      "modex_records": 73723,
+      "route_failures": [],
+      "kid_accepted": 968,
+      "helper_summary": "메뉴 도달 · 모드 연동 가속 1건 / 그 외 7건",
+      "helper_common_lines": [
+        "PluginFileMap",
+        "BSStringPoolFast",
+        "DynamicCastCache"
+      ],
+      "mod_calls": {
+        "Modex": 4
+      },
+      "registered_modules": 27,
+      "setup_rollback": true,
+      "common_at_data_loaded": {
+        "PluginFileMap": "active reads=5 checked=5 different=0",
+        "BSStringPoolFast": "active hits=603314 checked=603 different=0",
+        "DynamicCastCache": "active hits=905216 checked=975 different=0"
+      },
+      "files_mapped": 5,
+      "shaders": 12673,
+      "text": {},
+      "integrations": {
+        "CRDW": [
+          "native",
+          "missing"
+        ],
+        "MenuFonts": [
+          "native",
+          "missing"
+        ],
+        "PGLite": [
+          "native",
+          "missing"
+        ],
+        "Wheeler": [
+          "native",
+          "missing"
+        ],
+        "PhotoMode": [
+          "native",
+          "missing"
+        ],
+        "OARRefresh": [
+          "native",
+          "missing"
+        ],
+        "OARNames": [
+          "native",
+          "missing"
+        ],
+        "Modex": [
+          "active",
+          "applied"
+        ]
+      },
+      "child_calls": 5017,
+      "child_direct": 0,
+      "font_hits": 10,
+      "mo2_start_utc": "2026-12-21T12:07:46.6073604Z",
+      "launcher": "Invoke-Moqa.ps1",
+      "preflight_stock": true,
+      "modules_sha256": {
+        "SkyrimSE.exe": "c434208894f07f604b852f29b8edc3a58c4de63de783373733e72b2b73f33be9",
+        "usvfs_x64.dll": "36abf51b12bf2bd276e966d599d9a5b3d16c2e7ba626ddda6de43fbce101505d",
+        "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+        "ActiveStartupSuite.dll": "2dc5cf3c03edbb05d88c81a92d141b889e926d7a1666536502ee53dadea73dd9",
+        "Modex.dll": "f8dc4af473b89131eecbdbe1ff19e33149b22ff73fcbb035fe5bbce0dd4bd712",
+        "po3_KeywordItemDistributor.dll": "e7526b84193e04cab0b73735698311a36c0851c3726c7ef6cf57e2c6aa2065ce"
+      },
+      "evidence_sha256": {
+        "ActiveStartupSuite.Loader.log": "0cb46390d65323ebb5c794bac7e6c118e3ecfbe7a2356301b665fea2f7def3b4",
+        "ActiveStartupSuite.log": "dcd4d406fa7b28709f1512a5de588cc19efd55395c7fd01a6b222fa1e26aa700",
+        "devbench.log": "53ac94088ecab4570294c5075370b194ac2481dc78d3712fe1fcf4b23eafff73",
+        "Modex.log": "120ff3e6090e03fff10de91a883a99da430e802d2995019706a519eeef57054c",
+        "po3_KeywordItemDistributor.log": "bcf34cb16d4d73352c2c3eb1185e9e384f65c17f86a826094e24e57077e80df5",
+        "skse64.log": "a265c85ee9945dabc70357b93b858e1ad0c44f1df376377d6b0b5ad6328cde28"
+      },
+      "mo2_sha256": "73f34ade32e5100b83116f0837b90eb080fcb726f8fafd2ac93757fa1371c1a8",
+      "game_pid_link": "USVFS initialization + DevBench health, state and listener"
+    },
+    {
+      "case": "prior15",
+      "runtime": "1.6.1170",
+      "skse": "2.2.8",
+      "full": false,
+      "core": true,
+      "menu_only": true,
+      "profile": "Runtime prev QA",
+      "mo2": "2.5.2",
+      "usvfs": "0.5.6.1",
+      "mo2_refresh_us": [],
+      "game_start_s": 1.112,
+      "data_marker_s": 6.045,
+      "menu_s": 11.644,
+      "input_ready_s": 12.244,
+      "cell": null,
+      "save_pair": false,
+      "reload_same_cell": null,
+      "read_retries": 0,
+      "restored_files": 2351,
+      "windows_errors": 0,
+      "dumps": 0,
+      "exit_code": 0,
+      "crash_logger": 0,
+      "kid": {
+        "BoostTestBook": "821/1042",
+        "BoostTestBookTwo": "147/1042"
+      },
+      "modex_cells": 2347,
+      "modex_records": 73723,
+      "route_failures": [],
+      "kid_accepted": 968,
+      "helper_summary": "메뉴 도달 · 모드 연동 가속 1건 / 그 외 7건",
+      "helper_common_lines": [
+        "PluginFileMap",
+        "BSStringPoolFast",
+        "DynamicCastCache"
+      ],
+      "mod_calls": {
+        "Modex": 4
+      },
+      "registered_modules": 27,
+      "setup_rollback": true,
+      "common_at_data_loaded": {
+        "PluginFileMap": "active reads=5 checked=5 different=0",
+        "BSStringPoolFast": "active hits=603298 checked=603 different=0",
+        "DynamicCastCache": "active hits=905216 checked=975 different=0"
+      },
+      "files_mapped": 5,
+      "shaders": 12673,
+      "text": {},
+      "integrations": {
+        "CRDW": [
+          "native",
+          "missing"
+        ],
+        "MenuFonts": [
+          "native",
+          "missing"
+        ],
+        "PGLite": [
+          "native",
+          "missing"
+        ],
+        "Wheeler": [
+          "native",
+          "missing"
+        ],
+        "PhotoMode": [
+          "native",
+          "missing"
+        ],
+        "OARRefresh": [
+          "native",
+          "missing"
+        ],
+        "OARNames": [
+          "native",
+          "missing"
+        ],
+        "Modex": [
+          "active",
+          "applied"
+        ]
+      },
+      "child_calls": 5017,
+      "child_direct": 0,
+      "font_hits": 10,
+      "mo2_start_utc": "2026-12-21T12:08:18.6352229Z",
+      "launcher": "Invoke-Core.ps1",
+      "preflight_stock": true,
+      "modules_sha256": {
+        "SkyrimSE.exe": "c434208894f07f604b852f29b8edc3a58c4de63de783373733e72b2b73f33be9",
+        "usvfs_x64.dll": "e2b766f418575021b9d350f384195ce6f23173169b37222cdef3d7fe5495f8b5",
+        "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+        "ActiveStartupSuite.dll": "2dc5cf3c03edbb05d88c81a92d141b889e926d7a1666536502ee53dadea73dd9",
+        "Modex.dll": "f8dc4af473b89131eecbdbe1ff19e33149b22ff73fcbb035fe5bbce0dd4bd712",
+        "po3_KeywordItemDistributor.dll": "e7526b84193e04cab0b73735698311a36c0851c3726c7ef6cf57e2c6aa2065ce"
+      },
+      "evidence_sha256": {
+        "ActiveStartupSuite.Loader.log": "d17f34670d019d709df9ea9208b04d8913cefc9124182183f7e3d6d7b4074e1b",
+        "ActiveStartupSuite.log": "6b7aa0175b8d2bda5a6bf72b94e2b893fb2b0621be19a28f90904109189fe42d",
+        "devbench.log": "38be9fcfeb5f1511f0634ff1f2828bc5b15d1d5368833f37d3f86c3bebc9a3d2",
+        "Modex.log": "0a64a889680a2171417ec95a0c487e0a17c030fdb0b2ab5abdaa626291a0c30a",
+        "po3_KeywordItemDistributor.log": "2127152613fcc6ea7326ff2ff752f7e95598a9d10596c6381c0f5a382aecf260",
+        "skse64.log": "390efd3ee84c75781200f9b48cf5790ac22b2ba01c0b9dcc58226b1d89d2e2e6"
+      },
+      "mo2_sha256": "442b354a8f34754da0048654c44d27f51628feba54ce46c3187cf58d6c43e622",
+      "game_pid_link": "USVFS initialization + DevBench health, state and listener"
+    },
+    {
+      "case": "prior16",
+      "runtime": "1.6.1170",
+      "skse": "2.2.8",
+      "full": true,
+      "core": true,
+      "menu_only": false,
+      "profile": "Runtime prev QA",
+      "mo2": "2.5.2-refresh",
+      "usvfs": "0.5.7.2-pr99-alpha.9-opt.2p.1",
+      "mo2_refresh_us": [
+        1843,
+        1210
+      ],
+      "game_start_s": 1.072,
+      "data_marker_s": 6.215,
+      "menu_s": 11.52,
+      "input_ready_s": 12.08,
+      "cell": "0x00032AE7",
+      "save_pair": true,
+      "reload_same_cell": true,
+      "read_retries": 0,
+      "restored_files": 2351,
+      "windows_errors": 0,
+      "dumps": 0,
+      "exit_code": 0,
+      "crash_logger": 0,
+      "kid": {
+        "BoostTestBook": "821/1042",
+        "BoostTestBookTwo": "147/1042"
+      },
+      "modex_cells": 2347,
+      "modex_records": 73723,
+      "route_failures": [],
+      "kid_accepted": 968,
+      "helper_summary": "메뉴 도달 · 모드 연동 가속 1건 / 그 외 7건",
+      "helper_common_lines": [
+        "PluginFileMap",
+        "BSStringPoolFast",
+        "DynamicCastCache"
+      ],
+      "mod_calls": {
+        "Modex": 4
+      },
+      "registered_modules": 27,
+      "setup_rollback": true,
+      "common_at_data_loaded": {
+        "PluginFileMap": "active reads=5 checked=5 different=0",
+        "BSStringPoolFast": "active hits=603300 checked=603 different=0",
+        "DynamicCastCache": "active hits=905216 checked=975 different=0"
+      },
+      "files_mapped": 5,
+      "shaders": 12673,
+      "text": {},
+      "integrations": {
+        "CRDW": [
+          "native",
+          "missing"
+        ],
+        "MenuFonts": [
+          "native",
+          "missing"
+        ],
+        "PGLite": [
+          "native",
+          "missing"
+        ],
+        "Wheeler": [
+          "native",
+          "missing"
+        ],
+        "PhotoMode": [
+          "native",
+          "missing"
+        ],
+        "OARRefresh": [
+          "native",
+          "missing"
+        ],
+        "OARNames": [
+          "native",
+          "missing"
+        ],
+        "Modex": [
+          "active",
+          "applied"
+        ]
+      },
+      "child_calls": 5017,
+      "child_direct": 0,
+      "font_hits": 10,
+      "mo2_start_utc": "2026-12-21T12:18:44.3161039Z",
+      "launcher": "Invoke-Moqa.ps1",
+      "preflight_stock": true,
+      "modules_sha256": {
+        "SkyrimSE.exe": "c434208894f07f604b852f29b8edc3a58c4de63de783373733e72b2b73f33be9",
+        "usvfs_x64.dll": "36abf51b12bf2bd276e966d599d9a5b3d16c2e7ba626ddda6de43fbce101505d",
+        "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+        "ActiveStartupSuite.dll": "2dc5cf3c03edbb05d88c81a92d141b889e926d7a1666536502ee53dadea73dd9",
+        "Modex.dll": "f8dc4af473b89131eecbdbe1ff19e33149b22ff73fcbb035fe5bbce0dd4bd712",
+        "po3_KeywordItemDistributor.dll": "e7526b84193e04cab0b73735698311a36c0851c3726c7ef6cf57e2c6aa2065ce"
+      },
+      "evidence_sha256": {
+        "ActiveStartupSuite.Loader.log": "30dd23675c3d020ec59f22c626a6f49248b44b76b3740127010077dc37930efe",
+        "ActiveStartupSuite.log": "ccd1edc872edd42b960483ae85a5eb240a72a2da2c16f757026af9038ed74323",
+        "devbench.log": "a49c83f6769716677b465213fb06412fbc05d6a6220b4760a8961533d78e7788",
+        "Modex.log": "95d90b4cd64580257f68f4b655e9b696d85635ed8fefcb928644a30ecf62701a",
+        "po3_KeywordItemDistributor.log": "61477682ea35919586418df8ec759c680dec52fec6bf1e5ea81f773871528042",
+        "skse64.log": "cff6b5d96b4ea2429faf589ca00eca9b3f8005d4fc5c061aa92b75bc5cbb6b28"
+      },
+      "mo2_sha256": "73f34ade32e5100b83116f0837b90eb080fcb726f8fafd2ac93757fa1371c1a8",
+      "game_pid_link": "USVFS initialization + DevBench health, state and listener"
+    }
+  ]
+}

@@ -42,7 +42,7 @@ namespace startup::suite {
             return candidate == runtime;
         }
 #ifdef STARTUP_RUNTIME_170104
-        constexpr REL::Version version{1, 2, 3, 4};
+        constexpr REL::Version version{1, 2, 3, 5};
         static_assert(moduleCount == 27);
 #elif defined(STARTUP_LIVE_WALK)
         constexpr REL::Version version{1, 2, 3, 1};
@@ -283,6 +283,7 @@ namespace startup::suite {
             case Bus::kPostLoad:
 #ifdef STARTUP_RUNTIME_170104
                 if (canStart(Module::ModexCells)) invokeModule(Module::ModexCells, ModexCells::probeText);
+                if (canStart(Module::KidIndex)) invokeModule(Module::KidIndex, KidIndex::probeText);
 #endif
 #ifdef STARTUP_ARCHIVE_TRIAL
                 if (canStart(Module::ArchivePrefetch)) invokeModule(Module::ArchivePrefetch, ArchivePrefetch::start);

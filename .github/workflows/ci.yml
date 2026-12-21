@@ -94,7 +94,7 @@ jobs:
           $lib = "$base\SkyrimStartup\native\windows\x64\releasedbg"
           ./startup/suite/build-test6.ps1 -Runtime170104 -BuildRoot $test.FullName -PrebuiltLibDir $lib
           $out = "$test\SkyrimStartup\native\windows\x64\releasedbg"
-          python -B tests/check_universal_exports.py --rc2 "$out\ActiveStartupSuite.dll"
+          python -B tests/check_universal_exports.py --rc3 "$out\ActiveStartupSuite.dll"
           if ($LASTEXITCODE) { throw 'Fresh build checks failed' }
           python -B tests/check_universal_exports.py --runtime7 "$env:RUNNER_TEMP\release7\SKSE\Plugins\ActiveStartupSuite.dll" `
             "$env:RUNNER_TEMP\test6\SKSE\Plugins\ActiveStartupSuite.dll"
@@ -114,7 +114,7 @@ jobs:
           $env:SKYRIM_TEST7_DLL = "$env:RUNNER_TEMP\release7\SKSE\Plugins\ActiveStartupSuite.dll"
           $env:SKYRIM_TEST7_OUTPUT = "$env:RUNNER_TEMP\test7\SkyrimStartup\native\windows\x64\releasedbg"
           python -B -X utf8 tests/run_public_ci.py `
-            test_runtime7 test_options7 test_test6_release test_universal test_nexus_trial `
+            test_runtime7 test_options7 test_full_setup test_test6_release test_universal test_nexus_trial `
             test_suite_compat test_suite_harness test_suite_trials test_suite_walk `
             test_suite_phase3 test_suite_phase3_timing test_installed test_installed_guard `
             test_series_world test_compass test_menu_faces test_modex_cells test_oar_hash_inputs `

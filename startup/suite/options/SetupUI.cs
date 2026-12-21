@@ -23,7 +23,7 @@ public sealed class Manager : Form {
     readonly Label location=new Label(),summary=new Label(),hint=new Label(),runtime=new Label();
     readonly Label choose=new Label(),chooseProfile=new Label(),scope=new Label();
     readonly Label[] badges=new Label[5], captions=new Label[5];
-    readonly CheckBox shared=new CheckBox();
+    readonly CheckBox shared=new CheckBox(),refreshAlso=new CheckBox();
     readonly Button go=new Button(), undo=new Button(), stock=new Button(),details=new Button(),
                     refresh=new Button(),browse=new Button(),language=new Button();
     string exe,rememberIni,rememberProfile;
@@ -60,7 +60,7 @@ public sealed class Manager : Form {
     }
     void SetBusy(bool value) {
         Working=value;
-        foreach(var c in new Control[]{instances,profiles,shared,go,undo,stock,refresh,browse,language,details})
+        foreach(var c in new Control[]{instances,profiles,shared,refreshAlso,go,undo,stock,refresh,browse,language,details})
             c.Enabled=!value;
         UseWaitCursor=value;
         if(!value) {
@@ -82,6 +82,16 @@ public sealed class Manager : Form {
     }
     void Actions() {
         if(Working)return;
+        bool select=plan!=null && plan.RecommendStock && shared.Enabled;
+        refreshAlso.Visible=select;
+        refreshAlso.Enabled=select && shared.Checked;
+        shared.Width=select?refreshAlso.Left-shared.Left-Math.Max(1,page.Width*5/814):scope.Width;
+        shared.Text=select?T("USVFS 적용  ·  모든 게임과 프로필에 영향","USVFS · affects all games and profiles"):
+            T("MO2와 USVFS 적용  ·  모든 게임과 프로필에 영향","MO2 and USVFS · affects all games and profiles");
+        if(select && plan.OptionError==null)
+            Row(2,T("원본","Stock"),shared.Checked && refreshAlso.Checked?
+                T("Refresh 적용 예정 · 1.7.104에서 메뉴 지연 가능","Refresh selected · may delay the 1.7.104 menu"):
+                T("1.7.104 권장 · 메뉴 지연을 줄이기 위해 원본 유지","1.7.104 · keep stock to reduce menu delay"),Gold);
         bool ready=plan!=null && plan.CanStart(shared.Checked);
         go.Enabled=ready || exe==null || plan!=null;
         go.BackColor=go.Enabled?Gold:Line;go.ForeColor=go.Enabled?Dark:Muted;
@@ -89,6 +99,7 @@ public sealed class Manager : Form {
         go.Text=exe==null?T("MO2 선택하기","Select MO2"):
             !ready?T("결과와 원인 보기","Review results"):
             plan.Core.Active?T("공용 옵션 적용","Apply shared options"):
+            select && shared.Checked && !refreshAlso.Checked?T("권장 구성 설치","Install recommended"):
             shared.Checked?T("전체 설치","Install all"):T("본체만 설치","Install core only");
         if(ready && plan.Core.CanInstall && outcome==null && !plan.BackupProblem) {
             LabelText(hint,shared.Checked?T("프로필과 공용 파일 원본을 백업한 뒤 적용합니다.","Backs up the profile list and shared originals before installing."):
@@ -114,7 +125,7 @@ public sealed class Manager : Form {
             }
         };
         Add(new Label(),"Skyrim Startup Boost",28,11,393,38,27,true);
-        var edition=new Label(); Add(edition,"FULL   /   1.2.3.4 RC 2      "+T("설치 및 복구","SETUP & RECOVERY"),30,48,392,24,13,true);
+        var edition=new Label(); Add(edition,"FULL   /   1.2.3.5 RC 3      "+T("설치 및 복구","SETUP & RECOVERY"),30,48,392,24,13,true);
         edition.ForeColor=Gold;
         Add(language,T("English","한국어"),689,25,97,34,14);
         language.Click+=(s,e)=>{ReloadLanguage=true;Close();};
@@ -152,6 +163,9 @@ public sealed class Manager : Form {
                 T("게임 실행 후 로그로 확인","Checked from the log after launch")}[i],Muted);
         }
         Add(shared,T("MO2와 USVFS도 적용  ·  이 MO2를 쓰는 다른 게임과 모든 프로필에 영향","Include MO2 and USVFS  ·  affects every game and profile using this MO2"),28,507,758,36,15,true);
+        Add(refreshAlso,T("MO2 Refresh도 적용","Also apply MO2 Refresh"),555,507,231,36,14,true);
+        refreshAlso.Visible=false;
+        refreshAlso.CheckedChanged+=(s,e)=>Actions();
         Add(scope,T("본체는 선택한 프로필에, 공용 옵션은 이 MO2의 다른 게임과 모든 프로필에 적용됩니다.",
             "The core is per profile. Shared files affect every game and profile using this MO2."),28,507,758,36);
         scope.ForeColor=Muted;scope.SendToBack();
@@ -229,6 +243,7 @@ public sealed class Manager : Form {
             }
             profile=profiles.SelectedItem as string;
             plan=await Task.Run(()=>new SetupPlan(exe,ini,profile));
+            refreshAlso.Checked=false;
             PaintPlan(error,outcome);
             shared.Checked=plan.OfferOptions && !keep && plan.Core!=null && plan.Core.CanInstall;
         } catch(Exception e) {
@@ -248,12 +263,15 @@ public sealed class Manager : Form {
         if(why.Contains("Unsupported:"))why=T("지원 원본과 다름 · 본체만 가능","Unsupported original · core only");
         bool active=c!=null && c.Active, full=active && plan.Mo+plan.Us==5 && plan.OptionError==null;
         LabelText(runtime,c==null?Short(issue):"Skyrim SE "+(c.Runtime??"?")+"   ·   "+c.Instance.Game,Muted);
-        string status=full?T("전체 적용 확인 · 4/4","All four checks passed"):
+        string status=active && plan.KeptOrganizer && plan.OptionError==null?
+            T("본체와 USVFS 적용 · MO2 원본 유지","Core and USVFS active · stock MO2"):
+            full?T("전체 적용 확인 · 4/4","All four checks passed"):
             active?T("본체 활성화 확인","Core enabled"):
             c!=null && c.Changed?T("본체 파일 변경 · 목록만 복구 가능","Core changed · profile rollback available"):
             c!=null && c.Interrupted?T("설치 기록 남음 · 본체 되돌리기로 정리","Install record left · use Undo core"):
             c!=null && c.Disabled?T("본체 꺼짐 · MO2에서 다시 켤 수 있습니다","Core off · enable it in MO2"):
             issue!=null?T("본체 상태를 확인하세요","Check the core requirements"):
+            plan.OfferOptions && plan.RecommendStock?T("1.7.104 권장 구성 · 본체와 USVFS","1.7.104 recommended · core and USVFS"):
             plan.OfferOptions?T("전체 설치 가능","Ready to install all"):
             T("본체 설치 가능","Core ready to install");
         if(plan.Busy!=null)status=T("실행 중인 프로그램을 닫아 주세요","Close running programs");
@@ -262,6 +280,9 @@ public sealed class Manager : Form {
             LabelText(summary,T("공용 파일 확인 필요 · 실행 전 점검하세요","Check shared files before launch"),Warn);
             result=why;
         }
+        if(full && plan.RecommendStock && !plan.LogWarning && issue==null)
+            result=T("메뉴가 늦게 뜨면 공용 파일을 복구한 뒤 USVFS만 다시 적용하세요.",
+                "If menus are slow, restore shared files and reapply only USVFS.");
         if(plan.LogWarning)LabelText(summary,T("실행 로그 경고 · 상세 결과를 확인하세요","Runtime warning · review details"),Warn);
         if(plan.BackupProblem)result=T("백업을 보존하고 배포자에게 같은 버전의 원본 복구를 요청하세요.",
             "Keep the backup and ask your pack maintainer to restore matching originals.");
@@ -271,7 +292,7 @@ public sealed class Manager : Form {
         LabelText(hint,plan.Busy??result??(active?T("선택한 프로필에서 SKSE로 실행한 후 ‘다시 확인’을 누르세요.",
             "Launch SKSE with this profile, then refresh here."):issue??T("아래 항목을 확인하세요.","Review the checks below.")),Muted);
         Row(0,issue!=null?wait:c!=null && c.Present?T("파일 확인","Verified"):T("설치 예정","Ready"),
-            issue!=null?Short(issue):T("RC 2 · 게임, SKSE, Address Library 확인","RC 2 · game, SKSE and Address Library checked"),
+            issue!=null?Short(issue):T("RC 3 · 게임, SKSE, Address Library 확인","RC 3 · game, SKSE and Address Library checked"),
             issue!=null?Warn:c!=null && c.Present?Good:Gold);
         Row(1,c==null?wait:c.Enabled?T("활성화","Enabled"):c.CanInstall?T("활성화 예정","Ready"):T("비활성","Off"),
             c==null?Short(issue):c.Manual!=null?T("수동 설치 · MO2에서 관리","Manual · managed in MO2"):
@@ -282,6 +303,10 @@ public sealed class Manager : Form {
         int[] counts={plan.Mo,plan.Us};
         for(int j=0;j<2;j++) {
             int total=j==0?1:4;
+            if(j==0 && plan.KeptOrganizer && plan.OptionError==null) {
+                Row(2,T("원본 유지","Stock"),T("메뉴 지연 방지 · MO2 Refresh는 적용하지 않았습니다.","Stock MO2 retained to reduce menu delay."),Good);
+                continue;
+            }
             bool done=counts[j]==total;
             string reason=plan.FileIssues[j]??(plan.FileIssues[1-j]==null?why:
                 T("다른 공용 파일을 먼저 확인하세요.","Check the other shared files first."));
@@ -290,12 +315,15 @@ public sealed class Manager : Form {
                     T("원본 확인 · 공용 옵션 선택 가능","Original verified · optional"),why!=""?Warn:done?Good:Gold);
         }
         bool blocked=plan.BackupProblem || (plan.Mo+plan.Us>0 && why!="");
-        Row(4,plan.LogWarning?T("경고","Warning"):T("공용 로그","Shared log"),
-            blocked && !plan.LogWarning?T("공용 파일 점검을 마친 다음 게임을 실행하세요.","Resolve the shared file issue before launching."):plan.Log,
+        var dated=Regex.Match(plan.Log,@"^(\d{2}-\d{2} \d{2}:\d{2}) · ");
+        bool showDate=dated.Success && !plan.LogWarning && !blocked;
+        Row(4,plan.LogWarning?T("경고","Warning"):showDate?dated.Groups[1].Value:T("공용 로그","Shared log"),
+            blocked && !plan.LogWarning?T("공용 파일 점검을 마친 다음 게임을 실행하세요.","Resolve the shared file issue before launching."):
+                showDate?plan.Log.Substring(dated.Length):plan.Log,
             plan.LogWarning || blocked?Warn:Muted);
     }
     void ShowReport() {
-        string body="Skyrim Startup Boost · Full 1.2.3.4 RC 2\r\n"+
+        string body="Skyrim Startup Boost · Full 1.2.3.5 RC 3\r\n"+
             String.Join("\r\n",Enumerable.Range(0,5).Select(i=>new[]{"SKSE","Profile","MO2","USVFS","SKSE log"}[i]+
                 "    "+badges[i].Text+"    "+captions[i].Text))+"\r\n\r\n"+plan.Details;
         using(var box=new Form{Text=T("상세 결과","Detailed results"),StartPosition=FormStartPosition.CenterParent,
@@ -309,7 +337,7 @@ public sealed class Manager : Form {
                     string safe=String.Join("\r\n",plan.Details.Split('\n').Where(x=>
                         Regex.IsMatch(x,@"^(ModOrganizer\.exe|usvfs_(proxy_)?x(86|64)\.(dll|exe))    .+    [A-F0-9]{64}\s*$") ||
                         ((x.Contains("    used=") || x.Contains("    checks=")) && x.Contains(" different=") && !x.Contains("\\"))));
-                    Clipboard.SetText("Full RC 2 · "+(plan.Core==null?"?":plan.Core.Runtime)+"\r\n"+
+                    Clipboard.SetText("Full RC 3 · "+(plan.Core==null?"?":plan.Core.Runtime)+"\r\n"+
                         String.Join(" / ",badges.Take(4).Select(b=>b.Text))+"\r\n"+plan.Log+"\r\n"+safe);
                     copy.Text=T("복사했습니다","Copied");
                 } catch(Exception err){copy.Text=err.Message;}
@@ -333,7 +361,15 @@ public sealed class Manager : Form {
                 T("\n다시 활성화 · ","\nRe-enable · "))+c.Previous)+
             (c.Changed || c.Relocated?T("\n변경·복사된 구성입니다. 본체 폴더를 보존합니다.",
                 "\nChanged or copied configuration. The core folder will be retained."):"");
-        if(options || action=="restore-options")target+=T("\n이 MO2의 모든 인스턴스와 다른 게임에도 영향을 줍니다.\nMO2 실행 파일과 USVFS 4개를 ",
+        bool keepMO=options?plan.RecommendStock && !refreshAlso.Checked:plan.Mo==0;
+        if(options && plan.RecommendStock && !keepMO)action="install-all";
+        if((options || action=="restore-options") && keepMO) {
+            target+=T("\nMO2 실행 파일은 유지합니다. 이 MO2의 모든 게임과 프로필에 영향을 줍니다.",
+                      "\nKeep ModOrganizer.exe. Changes affect every game and profile using this MO2.")+
+                (options?T("\nUSVFS 4개를 백업하고 교체합니다.","\nBack up and replace four USVFS files."):
+                         T("\nUSVFS 원본을 복구합니다.","\nRestore the original USVFS files."))+
+                "\n"+Path.Combine(Path.GetDirectoryName(exe),"SkyrimStartupBoost.backup-v1");
+        } else if(options || action=="restore-options")target+=T("\n이 MO2의 모든 인스턴스와 다른 게임에도 영향을 줍니다.\nMO2 실행 파일과 USVFS 4개를 ",
             "\nAffects all instances, including other games using this MO2.\nMO2 and four USVFS files will be ")+
             (options?T("백업하고 교체합니다.","backed up and replaced."):T("원본으로 복구합니다.","restored."))+
             "\n"+Path.Combine(Path.GetDirectoryName(exe),"SkyrimStartupBoost.backup-v1");

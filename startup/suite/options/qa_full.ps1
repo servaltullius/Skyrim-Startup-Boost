@@ -70,7 +70,7 @@ foreach($key in 'prev','se','ae'){
  $dir="$Root\$key"
  $exe="$dir\ModOrganizer.exe";$ini="$dir\ModOrganizer.ini"
  $list="$dir\profiles\$profile\modlist.txt";$other="$dir\profiles\second\modlist.txt"
- $journal="$dir\profiles\$profile\SkyrimStartupBoost-1234.restore"
+ $journal="$dir\profiles\$profile\SkyrimStartupBoost-1235.restore"
  $folder="$dir\mods\$name"
  foreach($path in 'mods','profiles\second',"profiles\$profile",'overwrite','dlls'){
   $null=[IO.Directory]::CreateDirectory("$dir\$path")
@@ -82,7 +82,7 @@ foreach($key in 'prev','se','ae'){
  $data="[General]~gameName=Skyrim Special Edition~gamePath=@ByteArray($game)~selected_profile=@ByteArray(\xec\x8b\x9c\xed\x97\x98 01)~[Settings]~mod_directory=%BASE_DIR%/mods~"
  Write-Text $ini ($data.Replace('~',[Environment]::NewLine))
  $old="# Mod Organizer~+Other~*DLC: Dawnguard~-Disabled"
- if($key -eq 'prev'){
+ if($key -eq 'prev' -or $key -eq 'ae'){
   [IO.Compression.ZipFile]::ExtractToDirectory($Test7,"$dir\mods\Old")
   $old=[char]0xfeff+$old.Replace('+Other','+Other~+Old')
  }
@@ -107,7 +107,33 @@ foreach($key in 'prev','se','ae'){
   Assert-Result ((New-Plan).OfferOptions) 'option rollback incomplete'
   $p=New-Plan
  }
- $null=$p.Execute('install',$true)
+ if($key -eq 'ae'){
+  Assert-Result $p.RecommendStock '1.7.104 should retain stock MO2 by default'
+  Save-Preview 'recommended' $true
+  $null=$p.Execute('install',$true)
+  $p=New-Plan
+  Assert-Result ($p.Core.Active -and $p.Core.Undo -and $p.KeptOrganizer -and !$p.Mo -and $p.Us -eq 4 -and $p.UndoOptions -and !$p.OptionError) 'recommended installation'
+  Assert-Result ((Get-FileHash $exe).Hash -eq (Get-FileHash "$source\ModOrganizer.exe").Hash) 'changed MO2'
+  Save-Preview 'retained' $true
+  $mark="$dir\SkyrimStartupBoost.backup-v1\usvfs-only.restore"
+  $saved=Read-Text $mark
+  Write-Text $mark ($saved+'!')
+  $bad=New-Plan
+  Assert-Result ($bad.OptionError -and !$bad.KeptOrganizer) 'corrupt selection record accepted'
+  Test-Rejected {$p.Execute('restore-options',$false)}
+  $null=$bad.Execute('restore-options',$false)
+  $archived=@(Get-ChildItem "$mark.*.previous")
+  Assert-Result ($archived.Count -eq 1 -and (Read-Text $archived[0].FullName) -ceq ($saved+'!')) 'damaged record not preserved'
+  $null=(New-Plan).Execute('install',$true)
+  $null=(New-Plan).Execute('restore-options',$false)
+  Assert-Result (!(Test-Path $mark) -and (New-Plan).OfferOptions) 'restore did not clear the selection record'
+  $null=(New-Plan).Execute('restore-core',$false)
+  $p=New-Plan
+  $null=$p.Execute('install-all',$true)
+ }else{
+  Test-Rejected {$p.Execute('install-all',$true)}
+  $null=$p.Execute('install',$true)
+ }
  $p=New-Plan
  Assert-Result ($p.Core.Active -and $p.Core.Exact -and $p.Core.Undo -and $p.Mo -eq 1 -and $p.Us -eq 4 -and $p.UndoOptions -and !$p.CanStart($true)) 'full install'
  Assert-Result ((Read-Text $other) -eq '# other') 'other profile modified'
@@ -118,7 +144,18 @@ foreach($key in 'prev','se','ae'){
   Assert-Result ($p.CanStart($false) -and !$p.CanStart($true) -and $p.UndoOptions) 'existing 5/5 not recognized'
   $null=$p.Execute('install',$false)
   $p=New-Plan
-  Assert-Result ($p.Core.Active -and $p.UndoOptions) 'existing options changed'
+  Assert-Result ($p.Core.Active -and $p.UndoOptions -and $p.Mo -eq 1 -and $p.Us -eq 4 -and (Read-Text $list).Contains('-Old')) 'existing options changed'
+  $activeHash=(Get-FileHash $list).Hash
+  $recordHash=(Get-FileHash $journal).Hash
+  $null=$p.Execute('restore-options',$false)
+  $p=New-Plan
+  Assert-Result ($p.Core.Active -and $p.CanStart($true) -and !$p.Mo -and !$p.Us) 'active core not retained'
+  $null=$p.Execute('install',$true)
+  $p=New-Plan
+  Assert-Result ($p.KeptOrganizer -and !$p.Mo -and $p.Us -eq 4 -and $p.Core.Active -and $p.UndoOptions -and !$p.OptionError) 'switch from Refresh to stock failed'
+  Assert-Result ((Get-FileHash $journal).Hash -eq $recordHash -and (Get-FileHash $list).Hash -eq $activeHash -and
+   (Get-FileHash $exe).Hash -eq (Get-FileHash "$source\ModOrganizer.exe").Hash) 'switch changed core or MO2'
+  'PASS upgrade retaining 5/5, restore shared only and apply USVFS 4/4 with an active core'
  }
  if($key -eq 'prev'){
   Assert-Result ((Read-Text $list).Contains('-Old')) 'previous still enabled'
@@ -143,7 +180,7 @@ foreach($key in 'prev','se','ae'){
   $copy="$dir\profiles\복제"
   $null=[IO.Directory]::CreateDirectory($copy)
   [IO.File]::Copy($list,"$copy\modlist.txt")
-  [IO.File]::Copy($journal,"$copy\SkyrimStartupBoost-1234.restore")
+  [IO.File]::Copy($journal,"$copy\SkyrimStartupBoost-1235.restore")
   $cloned=[Activator]::CreateInstance($plan,[object[]]@($exe,$ini,'복제'))
   Assert-Result ($cloned.Core.Relocated -and $cloned.Core.Active) 'copied record'
   $null=$cloned.Execute('restore-core',$false)
@@ -204,24 +241,24 @@ foreach($key in 'prev','se','ae'){
   $null=$p.Execute('install',$false)
   Assert-Result ((Read-Text "$dir\usvfs_x64.dll") -ceq 'unknown') 'unknown was replaced'
   $null=(New-Plan).Execute('restore-core',$false)
-  $manual="$dir\mods\Manual RC2"
+  $manual="$dir\mods\Manual RC3"
   $stream=$asm.GetManifestResourceStream('Core.zip')
   $manualZip=New-Object IO.Compression.ZipArchive($stream)
   try{[IO.Compression.ZipFileExtensions]::ExtractToDirectory($manualZip,$manual)}
   finally{$manualZip.Dispose();$stream.Dispose()}
-  Write-Text $list ("+Manual RC2"+[Environment]::NewLine+$old)
+  Write-Text $list ("+Manual RC3"+[Environment]::NewLine+$old)
   $p=New-Plan
-  Assert-Result ($p.Core.Active -and !$p.Core.Undo -and !$p.CanStart($false)) 'manual RC 2 duplicate'
+  Assert-Result ($p.Core.Active -and !$p.Core.Undo -and !$p.CanStart($false)) 'manual RC 3 duplicate'
   Write-Text $list $old
   Write-Text $ini ((Read-Text $ini).Replace('gamePath=@ByteArray(','gamePath=@ByteArray(Z:/missing/'))
   Assert-Result (!(New-Plan).CanStart($false)) 'missing game'
-  'PASS unsupported shared file, core only, manual RC2 and missing game'
+  'PASS unsupported shared file, core only, manual RC3 and missing game'
  }
 }
 if($Log){
  $buffer=New-Object Text.StringBuilder
  $status=$plan::ReadLog($Log,[datetime]::MinValue,$buffer)
- Assert-Result ($status.Contains('가속 8건') -and $buffer.ToString().Contains('OARNames')) "log $status"
+ Assert-Result ($status.StartsWith([IO.File]::GetLastWriteTime($Log).ToString('MM-dd HH:mm')+' · ') -and $status.Contains('모드 전용 9') -and $buffer.ToString().Contains('OARNames')) "log $status"
  Assert-Result ($buffer.ToString().Contains('PluginFileMap') -and $buffer.ToString().Contains('DynamicCastCache')) 'missing loader'
  $test="$Root\log.txt"
  Write-Text $test ((Read-Text $Log).Replace('different=0','different=1'))
@@ -230,6 +267,6 @@ if($Log){
  Assert-Result ($plan::ReadLog($test,[datetime]::MinValue,$buffer).Contains('오류')) 'text restoration missed'
  Assert-Result ($plan::ReadLog($Log,[datetime]::MaxValue,$buffer).Contains('확인 전')) 'stale log'
  Write-Text $test ((Read-Text $Log).Replace('reason=applied','reason=missing'))
- Assert-Result ($plan::ReadLog($test,[datetime]::MinValue,$buffer).Contains('모드 연동 가속 0건')) 'missing target shown as accelerated'
+ Assert-Result ($plan::ReadLog($test,[datetime]::MinValue,$buffer).Contains('모드 전용 1 ')) 'missing target shown as accelerated'
  'PASS real menu, compatibility rows, stale log, mismatch'
 }

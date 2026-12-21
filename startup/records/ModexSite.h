@@ -5,6 +5,7 @@ namespace startup::suite::ModexCells {
     struct Site {
         std::uintptr_t cache{}, seek{}, insert{}, assign{}, release{}, runtime{}, first{}, second{};
         explicit operator bool() const noexcept { return cache!=0; }
+        bool operator==(const Site&) const = default;
     };
 
     // Locate the two calls in GenerateCellList by the unwind table and code

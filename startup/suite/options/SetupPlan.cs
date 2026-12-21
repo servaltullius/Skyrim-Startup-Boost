@@ -12,6 +12,16 @@ public sealed class SetupPlan {
     public readonly int Mo,Us;
     public readonly string CoreError,OptionError,Busy,Stamp,Details,Log;
     public readonly bool UndoOptions;
+    public readonly bool KeptOrganizer;
+    public bool RecommendStock {get{return Core!=null && Core.Runtime=="1.7.104";}}
+    readonly string receipt,receiptHash;
+    // An interrupted five-file install is not the four-file configuration.
+    // The latter is recorded only after inspecting the installed files.
+    string StockReceipt() {
+        return "SSB-USVFS-ONLY-1\n"+SetupIO.FileHash(Exe)+"\n"+String.Join("\n",
+            Pins.Selected.Where(n=>n!="ModOrganizer.exe").OrderBy(n=>n,StringComparer.Ordinal)
+            .Select(n=>n+" "+Pins.Trial[n]+" "+SetupIO.FileHash(Path.Combine(Path.GetDirectoryName(receipt),n))));
+    }
     public readonly bool LogWarning,BackupProblem;
     public readonly string[] FileIssues=new string[2];
     public bool OfferOptions {get{return OptionError==null && Mo+Us==0;}}
@@ -25,6 +35,7 @@ public sealed class SetupPlan {
         Exe=SetupIO.Safe(exe); Ini=ini; Profile=profile;
         var boost=new Boost(Exe);
         var root=Path.GetDirectoryName(Exe);
+        receipt=Path.Combine(root,"SkyrimStartupBoost.backup-v1","usvfs-only.restore");
         var note=new StringBuilder();
         var state=new StringBuilder();
         var families=new HashSet<string>();
@@ -33,7 +44,7 @@ public sealed class SetupPlan {
             SetupIO.Need(ini!=null && profile!=null,T("인스턴스와 프로필을 선택하세요.","Choose an instance and profile."));
             Core=new CoreInstall(new Instance(Exe,ini),profile);
             CoreError=Core.Problem;
-            state.AppendLine(Core.Stamp);
+            state.AppendLine(Core.Stamp+" "+Core.Runtime);
         } catch(Exception e){CoreError=e.Message;}
         if(CoreError!=null)note.AppendLine(CoreError);
         foreach(var n in Pins.Selected) {
@@ -61,7 +72,14 @@ public sealed class SetupPlan {
         try {
             int count=boost.Inspect();
             if(OptionError==null)UndoOptions=count>0;
-            if(count>0 && count<5)
+            receiptHash=SetupIO.Exists(receipt)?SetupIO.FileHash(receipt):null;
+            state.AppendLine(receiptHash??"-");
+            if(receiptHash!=null && OptionError==null)UndoOptions=true;
+            KeptOrganizer=count==4 && Mo==0 && Us==4 && receiptHash!=null &&
+                receiptHash==SetupIO.Digest(SetupIO.Utf.GetBytes(StockReceipt()));
+            if(receiptHash!=null && !KeptOrganizer)
+                OptionError=T("공용 설치 기록과 파일이 다릅니다. 백업을 확인하세요.","Shared files differ from the install record. Check backups.");
+            else if(count>0 && count<5 && !KeptOrganizer)
                 OptionError=T("일부만 적용됨 · 먼저 공용 파일을 복구하세요.","Partial install · restore shared files first.");
             else if(families.Count!=1)
                 OptionError=T("USVFS 원본 버전이 섞여 있습니다.","Mixed USVFS originals.");
@@ -78,7 +96,7 @@ public sealed class SetupPlan {
             var path=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
                         @"My Games\Skyrim Special Edition\SKSE\ActiveStartupSuite.log");
             bool warning;
-            Log=InspectLog(path,Core.InstalledAt,note,out warning);
+            Log=InspectLog(path,Core.InstalledAt,note,out warning,Core.Runtime);
             LogWarning=warning;
         }
         Details=note.ToString();
@@ -94,7 +112,7 @@ public sealed class SetupPlan {
             using(var reader=new StreamReader(file,SetupIO.Utf))return reader.ReadToEnd();
         }
     }
-    static string InspectLog(string path,DateTime since,StringBuilder note,out bool warning) {
+    static string InspectLog(string path,DateTime since,StringBuilder note,out bool warning,string runtime=null) {
         warning=false;
         var pending=T("확인 전 · SKSE로 메뉴까지 실행한 뒤 다시 확인하세요.","Pending · launch SKSE to the menu, then refresh.");
         try {
@@ -102,7 +120,7 @@ public sealed class SetupPlan {
             var stamp=File.GetLastWriteTime(path).ToString("MM-dd HH:mm")+" · ";
             var data=ReadReport(path);
             int start=data.LastIndexOf("ActiveStartupSuite v",StringComparison.Ordinal);
-            if(start<0 || !Regex.IsMatch(data.Substring(start),@"^ActiveStartupSuite v1-2-3-4(\s|$)"))return pending;
+            if(start<0 || !Regex.IsMatch(data.Substring(start),runtime==null?@"^ActiveStartupSuite v1-2-3-[45](\s|$)":@"^ActiveStartupSuite v1-2-3-5(\s|$)"))return pending;
             var last=data.Substring(start);
             var init=Regex.Match(last,@"SUITE_INIT1 disabled=(\d+) pid=(\d+)\b");
             if(!init.Success)return pending;
@@ -110,7 +128,12 @@ public sealed class SetupPlan {
             bool menu=Regex.IsMatch(last.Substring(init.Index),@"SUITE_MENU1 pid="+init.Groups[2].Value+@"\b");
             note.AppendLine().AppendLine(T("최근 실행 기록 · 프로필 공용 ","Last shared game log · ")+stamp+
                 (menu?T("메뉴 도달","Menu reached"):T("메뉴 미확인","No menu marker")));
-            int active=0,other=0,errors=0;
+            int active=0,conversions=0,errors=0,missed=0;
+            var routes=new HashSet<string>();
+            bool kid=last.Contains("KID_INDEX installed=true audit=false") &&
+                Regex.IsMatch(last,@"KID_DONE .*accepted=[1-9]\d* missed=0 fallback=0 disable=0\b");
+            if(kid)note.AppendLine(T("KID    키워드 인덱스 작동 확인","KID    keyword index verified"));
+            if(Regex.IsMatch(last,@"KID_DONE .*(missed|disable)=[1-9]|callback_failed=1|\[E\]"))errors++;
             foreach(string row in last.Split('\n')) {
                 if(!row.Contains("SUITE_COMPAT ") && !row.Contains("SUITE_TEXT "))continue;
                 var pairs=Regex.Matches(row,@"\b(feature|route|state|reason|checked|used|different|restored)=([a-zA-Z0-9_.-]+)")
@@ -123,9 +146,15 @@ public sealed class SetupPlan {
                 bool used=status=="active" && get("different")=="0" && !bad && Regex.IsMatch(get("used"),@"^[1-9]") &&
                     Regex.IsMatch(get("checked"),@"^[1-9]") && (text?get("restored")=="1":why=="applied");
                 if(bad)errors++;
-                if(!text){if(used)active++;else other++;}
+                if(!routes.Add((text?"TEXT ":"MOD ")+get("feature")))errors++;
+                if(used){if(text)conversions++;else active++;}
+                if(why=="hook")missed++;
                 var result=bad?T("오류 · 로그 보존","Error · keep logs"):used?T("가속 사용","Used"):
                     status=="verified"?T("비교만 완료","Comparison only"):why=="missing"?T("대상 없음","Not installed"):
+                    status=="unused"?T("조건에 맞는 호출 없음","No eligible calls"):
+                    status=="unavailable"?T("연결 조건 불충족","Incompatible import"):
+                    why=="hook"?T("연결 실패 · 기본 처리","Connection failed · original path"):
+                    why=="unsupported_or_unready"?T("미지원 또는 준비 안 됨 · 기본 처리","Unsupported or not ready · original path"):
                     why=="unsupported"?T("미지원 · 기본 처리","Unsupported · original path"):
                     status=="native"?T("기본 처리","Original path"):T("사용 미확인","Unconfirmed");
                 note.AppendLine((text?"TEXT ":"")+get("feature")+(text?"":" / "+get("route"))+"    "+result+
@@ -133,32 +162,46 @@ public sealed class SetupPlan {
             }
             note.AppendLine(T("기록 없는 기능은 판단할 수 없습니다. TEXT는 일부 문자 변환만 표시합니다.",
                 "Unreported features are unknown. TEXT covers select conversions only."));
-            // The loader log has no PID. Only show a separate summary with a matching start time.
+            // The loader has no PID. Require one start, the same date, runtime
+            // and near-identical time. Never count rows from a previous session.
+            var common=new HashSet<string>();
+            var seen=new HashSet<string>();
             try {
                 var loader=Path.Combine(Path.GetDirectoryName(path),"ActiveStartupSuite.Loader.log");
                 if(File.Exists(loader) && File.GetLastWriteTimeUtc(loader)>=since) {
                     var data2=ReadReport(loader);
-                    var a=Regex.Match(data,@"\[(\d\d:\d\d:\d\d)\.\d+\].*ActiveStartupSuite v1-2-3-4");
-                    var b=Regex.Match(data2,@"\[(\d\d:\d\d:\d\d)\.\d+\] FasterSaveAndStartupLoading");
-                    if(a.Success && b.Success && a.Groups[1].Value==b.Groups[1].Value &&
+                    var a=Regex.Match(data.Substring(0,start),@"(?m)^\[(\d\d:\d\d:\d\d\.\d{3})\][^\r\n]*\z");
+                    var starts=Regex.Matches(data2,@"(?m)^\[(\d\d:\d\d:\d\d\.\d{3})\] FasterSaveAndStartupLoading [^\r\n]*?runtime (\d+\.\d+\.\d+\.\d+)(?: \(0x[0-9a-fA-F]+\))?,");
+                    if(a.Success && starts.Count==1 && (runtime==null || starts[0].Groups[2].Value==runtime+".0") &&
+                       Math.Abs((TimeSpan.Parse(a.Groups[1].Value,System.Globalization.CultureInfo.InvariantCulture)-
+                           TimeSpan.Parse(starts[0].Groups[1].Value,System.Globalization.CultureInfo.InvariantCulture)).TotalSeconds)<1 &&
                        File.GetLastWriteTime(path).Date==File.GetLastWriteTime(loader).Date) {
-                        note.AppendLine(T("공통 가속 · 별도 Loader 기록 ","Shared acceleration · separate Loader log ")+b.Groups[1].Value);
-                        foreach(string row in data2.Split('\n')) {
-                            var m=Regex.Match(row,@"\[(PluginFileMap|BSStringPoolFast|DynamicCastCache)\] SUMMARY at kDataLoaded: (on|off),.*checks (\d+), MISMATCHES (\d+)");
+                        note.AppendLine(T("공통 가속 · 시작 시각을 대조한 Loader 기록 ","Common acceleration · time-matched Loader log ")+starts[0].Groups[1].Value);
+                        foreach(string row in data2.Substring(starts[0].Index).Split('\n')) {
+                            if(Regex.IsMatch(row,@"\b(MISMATCHES|pageErrors|iatTamper) [1-9]"))errors++;
+                            var m=Regex.Match(row,@"\[(PluginFileMap|BSStringPoolFast|DynamicCastCache)\] SUMMARY at kDataLoaded: (on|off),.*checks (\d+), MISMATCHES (\d+)\b");
                             if(!m.Success)continue;
-                            bool bad=m.Groups[4].Value!="0" || Regex.IsMatch(row,@"(pageErrors|iatTamper) [1-9]");
+                            string id=m.Groups[1].Value;
+                            bool bad=!seen.Add(id) || m.Groups[4].Value!="0" || Regex.IsMatch(row,@"(pageErrors|iatTamper) [1-9]");
+                            bool used=!bad && m.Groups[2].Value=="on" && m.Groups[3].Value!="0" &&
+                                Regex.IsMatch(row,id=="PluginFileMap"?@"\breads [1-9]\d*\b":@"\bhits ~?[1-9]\d*\b");
                             if(bad)errors++;
-                            note.AppendLine(m.Groups[1].Value+"    "+(bad?T("비교 오류","Error"):
-                                m.Groups[2].Value=="on" && m.Groups[3].Value!="0"?T("작동 확인","Verified"):T("미확인","Unconfirmed"))+
+                            if(used)common.Add(id);
+                            note.AppendLine(id+"    "+(bad?T("비교 오류","Error"):used?T("작동 확인","Verified"):T("미확인","Unconfirmed"))+
                                 "    checks="+m.Groups[3].Value+" different="+m.Groups[4].Value);
                         }
                     }
                 }
-            } catch(Exception){note.AppendLine(T("Loader 로그 읽기 실패","Loader log unavailable"));}
+            } catch(Exception){common.Clear();seen.Clear();}
+            if(seen.Count<3)note.AppendLine(T("공통 가속 기록이 부족합니다. 같은 실행의 Loader 로그를 확인하세요.",
+                "Incomplete common counts. Check the Loader log from this launch."));
             if(errors>0){warning=true;return stamp+T("오류 또는 비교 차이 · 저장을 멈추고 상세 결과를 확인하세요.","Difference or error · stop saving and check details.");}
-            return stamp+(menu?T("메뉴 도달","Menu reached"):T("초기화만 확인","Initialized only"))+
-                (active+other==0?T(" · 연동 기록 없음"," · no integration data"):
-                T(" · 모드 연동 가속 "+active+"건 / 그 외 "+other+"건"," · mod integrations "+active+" used / "+other+" other"));
+            if(!menu)return stamp+T("메뉴 미확인 · 게임을 종료한 뒤 다시 확인하세요.","No menu marker · refresh after exit.");
+            if(kid)active++;
+            string count=seen.Count==0?T("미확인","?"):common.Count+"/3";
+            return stamp+T("메뉴 도달 · 공통 "+count+" · 모드 전용 "+active+" · 문자 변환 "+conversions,
+                     "Menu · common "+count+" · mod-specific "+active+" · text "+conversions)+
+                   (missed>0?T(" · 연결 실패 "+missed," · failed "+missed):"");
         } catch(Exception){return T("로그를 읽을 수 없습니다. 게임 종료 후 다시 확인하세요.","Log unreadable. Close the game and refresh.");}
     }
     public string Execute(string action,bool options) {
@@ -173,6 +216,12 @@ public sealed class SetupPlan {
                 var core=next.Core;
                 if(action=="restore-options" && next.UndoOptions) {
                     boost.Apply(false);
+                    if(next.receiptHash!=null) {
+                        SetupIO.Need(SetupIO.FileHash(next.receipt)==next.receiptHash,
+                            T("설치 기록이 변경됐습니다. 다시 확인하세요.","Install record changed. Refresh."));
+                        if(next.KeptOrganizer)File.Delete(next.receipt);
+                        else File.Move(next.receipt,next.receipt+"."+Guid.NewGuid().ToString("N")+".previous");
+                    }
                     return T("공용 파일을 원본으로 복구했습니다.","Restored shared originals.");
                 }
                 if(action=="restore-core" && core!=null && core.Undo) {
@@ -183,11 +232,19 @@ public sealed class SetupPlan {
                         T("프로필 복구 완료 · 본체 폴더는 그대로 두었습니다.","Profile restored · core folder left untouched."):
                         T("본체와 프로필을 설치 전 상태로 복구했습니다.","Core and profile restored.");
                 }
-                SetupIO.Need(action=="install" && next.CanStart(options),T("대상을 다시 확인하세요.","Recheck the target."));
+                bool forceRefresh=action=="install-all" && options && next.RecommendStock;
+                SetupIO.Need((action=="install" || forceRefresh) && next.CanStart(options),T("대상을 다시 확인하세요.","Recheck the target."));
                 bool created=core.CanInstall;
                 if(created)core.Install();
                 if(options) {
-                    try {boost.Apply(true);}
+                    try {
+                        bool keep=next.RecommendStock && !forceRefresh;
+                        boost.Apply(true,keep);
+                        if(keep) {
+                            try {SetupIO.Write(next.receipt,SetupIO.Utf.GetBytes(next.StockReceipt()));}
+                            catch {boost.Apply(false);throw;}
+                        }
+                    }
                     catch(Exception fault) {
                         if(created) {
                             var now=new CoreInstall(new Instance(Exe,Ini),Profile);

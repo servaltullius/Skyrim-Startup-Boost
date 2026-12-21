@@ -1,6 +1,10 @@
-# Skyrim Startup Boost – SKSE | RC 2 and previous test releases
+# Skyrim Startup Boost – SKSE | RC 3 and previous test releases
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
+
+## RC 3 · 1.2.3.5
+
+Use the matching RC 3 source and Test 6 dependencies. Follow the Test 6 procedure with `-Runtime170104` and check `python -B tests/check_universal_exports.py --rc3 <DLL>`. The menu event recorder is a separate test fixture and is excluded from the package. The pinned core packager uses `--rc3`. See [the core guide](startup/suite/docs/RC3.md) and [Full setup](startup/suite/options/Full.md).
 
 ## RC 2 · 1.2.3.4
 

@@ -28,7 +28,7 @@ def decisions(log):
     return rows
 
 
-TEXT_ROW = re.compile(r"feature=(Modex|PhotoMode) state=(active|verified|unused|unavailable|mismatch|error) "
+TEXT_ROW = re.compile(r"feature=(Modex|PhotoMode|KID) state=(active|verified|unused|unavailable|mismatch|error) "
                       r"checked=(\d+) used=(\d+) different=(\d+) restored=([01])")
 
 

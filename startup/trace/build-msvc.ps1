@@ -590,6 +590,14 @@ try {
             cl.exe @flags
             if ($LASTEXITCODE) { throw 'MinHook hde64 compile failed' }
             $testFlags=@($compile | Where-Object { $_ -ne $source -and $_ -ne "/Fo$base.obj" })
+            if ($ModexCellTrial) {
+                cl.exe @testFlags /W4 /WX "/Fo$test.CellInstall.obj" "tests\CellInstall.cpp"
+                if ($LASTEXITCODE) { throw 'Cell installation test compile failed' }
+                link.exe /nologo /machine:x64 "/out:$test.CellInstall.exe" "$test.CellInstall.obj" @($sdkFlags.Library)
+                if ($LASTEXITCODE) { throw 'Cell installation test link failed' }
+                & "$test.CellInstall.exe"
+                if ($LASTEXITCODE) { throw 'Cell installation test failed' }
+            }
             if ($OarNameTrial) {
                 if ($ImageTrial) {
                     cl.exe @testFlags /W4 /WX "/Fo$test.Icons.obj" "tests\PreparedIcons.cpp"

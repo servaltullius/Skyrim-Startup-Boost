@@ -285,6 +285,13 @@ namespace startup::suite::KidIndex {
             return SuiteMinHook::enableTargets(targets)==MH_OK;
         }
     }
+#ifdef STARTUP_RUNTIME_170104
+    void probeText() {
+        if (!GetModuleHandleW(L"po3_KeywordItemDistributor.dll")) return;
+        const auto& build=kid34::layout();
+        if (!build.confirm(build.distribute)) text::start(Module::KidIndex);
+    }
+#endif
     void start() {
         using namespace startup::modules;
         const auto& build = kid34::layout();
@@ -292,6 +299,9 @@ namespace startup::suite::KidIndex {
         if (!image || !build.magic.matches(image) || !build.workers.matches(image) ||
             !build.item.matches(image) || !build.lower.matches(image) ||
             !build.destroy.matches(image) || !build.addKeywords.matches(image)) {
+#ifdef STARTUP_RUNTIME_170104
+            text::start(Module::KidIndex);
+#endif
             SKSE::log::info("KID_INDEX skipped=absent_or_unsupported");
             return;
         }

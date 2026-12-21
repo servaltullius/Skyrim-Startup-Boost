@@ -4,6 +4,7 @@
 #include "../suite/SuiteMinHook.h"
 #include "../oar/NameScanGate.h"
 #include "CellInput.h"
+#include "CellInstall.h"
 #include "ModexSite.h"
 #include <intrin.h>
 
@@ -164,9 +165,10 @@ namespace startup::suite::ModexCells {
     // suppresses the fallback. It never authorizes a TESFile operation.
     void probeText() {
         std::scoped_lock lock(lifetime);
-        if (closed || started || REL::Module::get().version()!=SKSE::RUNTIME_SSE_1_6_1170) return;
+        if (closed || started) return;
         const auto image=GetModuleHandleW(L"Modex.dll");
-        if (image && !Reader{{PluginImage::mapped(image)}}.find(false))
+        if (image && (REL::Module::get().version()!=SKSE::RUNTIME_SSE_1_6_1170 ||
+                      !Reader{{PluginImage::mapped(image)}}.find(false)))
             text::start(Module::ModexCells);
     }
 #endif
@@ -182,6 +184,9 @@ namespace startup::suite::ModexCells {
             return;
         }
         if (!inspect()) {
+#ifdef STARTUP_RUNTIME_170104
+            text::start(Module::ModexCells);
+#endif
             compat::cells.report("unsupported");
             return;
         }
@@ -196,6 +201,9 @@ namespace startup::suite::ModexCells {
         site=inspect();
         if (!site || !source) {
             source.reset();
+#ifdef STARTUP_RUNTIME_170104
+            text::start(Module::ModexCells);
+#endif
             compat::cells.report("unsupported_or_unready");
             SKSE::log::info("MODEX_CELLS skipped=unsupported_or_unready");
             return;
@@ -203,15 +211,32 @@ namespace startup::suite::ModexCells {
         targets[0]=reinterpret_cast<void*>(site.cache);
         targets[1]=reinterpret_cast<void*>(site.seek);
         targets[2]=reinterpret_cast<void*>(site.insert);
-        HookAttempt trace;
-        if (SuiteMinHook::initialize()!=MH_OK ||
-            MH_CreateHook(targets[0],reinterpret_cast<void*>(&onCache),reinterpret_cast<void**>(&originalCache))!=MH_OK ||
-            MH_CreateHook(targets[1],reinterpret_cast<void*>(&onSeek),reinterpret_cast<void**>(&originalSeek))!=MH_OK ||
-            MH_CreateHook(targets[2],reinterpret_cast<void*>(&onInsert),reinterpret_cast<void**>(&originalInsert))!=MH_OK ||
-            !originalCache || !originalSeek || !originalInsert || SuiteMinHook::enableTargets(targets,&trace)!=MH_OK) {
+        void* callbacks[]{reinterpret_cast<void*>(&onCache),reinterpret_cast<void*>(&onSeek),reinterpret_cast<void*>(&onInsert)};
+        void** originals[]{reinterpret_cast<void**>(&originalCache),reinterpret_cast<void**>(&originalSeek),
+                           reinterpret_cast<void**>(&originalInsert)};
+        const auto initial=SuiteMinHook::initialize();
+        bool unsafe=false;
+        auto report=[&](int pass,const HookAttempt& trace,MH_STATUS status) noexcept {
+            unsafe=std::string_view(trace.stage)=="prior-rollback" ||
+                   (std::string_view(trace.stage)=="apply" && trace.rollback!=MH_OK);
+            try {
+                SKSE::log::warn("MODEX_CONNECT pass={} stage={} status={} rollback={} snapshot={}",
+                    pass,trace.stage,int(status),int(trace.rollback),trace.snapshotError);
+            } catch (...) {}
+        };
+        if (initial!=MH_OK) report(1,HookAttempt{"init"},initial);
+        if (initial!=MH_OK || !installCells([&](unsigned i) {
+                const auto status=MH_CreateHook(targets[i],callbacks[i],originals[i]);
+                return status==MH_OK && !*originals[i] ? MH_ERROR_UNSUPPORTED_FUNCTION : status;
+            },[] { return inspect()==site; },[](HookAttempt& trace) {
+                return SuiteMinHook::enableTargets(targets,&trace);
+            },report)) {
             source.reset();
-            compat::cells.report("hook");
-            SKSE::log::warn("MODEX_CELLS skipped=hook stage={} rollback={}",trace.stage,int(trace.rollback));
+            compat::cells.report("hook",0,0,0,unsafe);
+#ifdef STARTUP_RUNTIME_170104
+            if (!unsafe) text::start(Module::ModexCells);
+#endif
+            SKSE::log::warn("MODEX_CELLS skipped=hook");
             return;
         }
         installed=true;

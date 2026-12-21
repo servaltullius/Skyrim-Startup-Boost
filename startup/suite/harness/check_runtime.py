@@ -7,9 +7,9 @@ import re
 
 from .check_exit import check_exit, check_oar_exit
 from .compat import ROUTES, decisions, text_decisions
-from ..package_nexus import BUILDS, RC1, RC2, TEST7, TEST7_INI
+from ..package_nexus import BUILDS, RC1, RC2, RC3, TEST7, TEST7_INI
 
-METADATA = {TEST7: "01020032", RC1: "01020033", RC2: "01020034"}
+METADATA = {TEST7: "01020032", RC1: "01020033", RC2: "01020034", RC3: "01020035"}
 
 RUNTIMES = {
     'se': ('1.5.97', '2.0.20', '01050610', 27),
@@ -31,7 +31,7 @@ def check_runtime(run: Path, fixture: str, *, release=TEST7, mods=None):
     require(release in METADATA, "Unknown runtime build")
     require(mods is None or (fixture == 'prev' and (
             (release == RC1 and mods in ('before', 'after')) or
-            (release == RC2 and mods in ('before', 'after', 'combined')))),
+            (release in (RC2, RC3) and mods in ('before', 'after', 'combined')))),
             'Unexpected update profile')
     version, skse, packed, modules = RUNTIMES[fixture]
     check_exit(run)
@@ -81,13 +81,13 @@ def check_runtime(run: Path, fixture: str, *, release=TEST7, mods=None):
     loader = read(logs / 'ActiveStartupSuite.Loader.log')
     mapped = re.search(r'\[PluginFileMap\] SUMMARY at kPostLoadGame: on, files mapped ([1-9]\d*) ', loader)
     require(mapped and not re.search(r'(?:MISMATCHES|pageErrors|iatTamper) [1-9]', loader), 'Loader mismatch')
-    if release in (RC1, RC2):
+    if release in (RC1, RC2, RC3):
         require('LoaderWindow1' not in suite, 'Experimental loader window in RC')
         check_rc_routes(suite, fixture, mods)
         if mods:
             check_mod_update(logs, overlay, mods)
-    if release == RC2:
-        check_text_routes(suite, mods)
+    if release in (RC2, RC3):
+        check_text_routes(suite, mods, release)
         if mods:
             check_shared_work(loader)
     check_features(logs, suite, fixture)
@@ -160,11 +160,19 @@ def check_shared_work(loader):
                 re.search(r'\bchecks [1-9]\d*, MISMATCHES 0\b', rows[0]), f'No verified work for {name}')
 
 
-def check_text_routes(suite, mods):
+def check_text_routes(suite, mods, release=RC2):
     rows = text_decisions(suite)
     expected = {'Modex', 'PhotoMode'} if mods == 'combined' else {'Modex'} if mods == 'after' else set()
+    if release == RC3 and mods in ('combined', 'after'):
+        expected.add('KID')
     require(rows.keys() == expected, 'Unexpected or missing text integration')
     for name, row in rows.items():
+        # The two-rule 5.0.1 fixture does not call the Windows conversion APIs
+        # during this window. Keep that observation distinct from acceleration.
+        if name == 'KID' and row['state'] == 'unused':
+            require(row == dict(state='unused', checked=0, used=0, different=0, restored=1),
+                    'Invalid idle KID conversion path')
+            continue
         require(row['state'] == 'active' and row['checked'] and row['used'] and
                 row['restored'] and not row['different'], f'No verified text acceleration for {name}')
 

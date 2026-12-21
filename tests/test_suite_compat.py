@@ -53,12 +53,26 @@ class SuiteCompatibility(unittest.TestCase):
         check_text_routes("", "before")
         check_text_routes(row, "after")
         check_text_routes(row + "\n" + photo, "combined")
+        from startup.suite.package_nexus import RC3
+        kid = row.replace("Modex", "KID")
+        check_text_routes("\n".join((row, photo, kid)), "combined", RC3)
+        idle = "[I] SUITE_TEXT feature=KID state=unused checked=0 used=0 different=0 restored=1"
+        check_text_routes("\n".join((row, photo, idle)), "combined", RC3)
+        for bad_kid in (idle.replace("unused", "unavailable"), idle.replace("restored=1", "restored=0")):
+            with self.assertRaises(ValueError):
+                check_text_routes("\n".join((row, photo, bad_kid)), "combined", RC3)
+        with self.assertRaises(ValueError):
+            check_text_routes("\n".join((row, photo, kid)), "combined")
+        with self.assertRaises(ValueError):
+            check_text_routes(kid, "before", RC3)
+        with self.assertRaises(ValueError):
+            check_text_routes("\n".join((row, photo)), "combined", RC3)
         self.assertEqual({}, compat.decisions(row))
         self.assertIn("text state=active", list(compat.update_report(row))[-1])
         self.assertIn("text unreported was=active", list(compat.update_report("", row))[-1])
         for bad in (row + "\n" + row, row.replace("active", "verified"), row.replace("used=5", "used=0"),
                     row.replace("checked=3", "checked=0"), row.replace("different=0", "different=1"),
-                    row.replace("restored=1", "restored=0"), row.replace("Modex", "KID"), row[:-1]):
+                    row.replace("restored=1", "restored=0"), row.replace("Modex", "Unknown"), row[:-1]):
             with self.assertRaises(ValueError):
                 compat.text_decisions(bad)
         for state, fields in (("verified", "checked=2 used=0 different=0 restored=1"),

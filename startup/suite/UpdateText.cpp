@@ -41,10 +41,14 @@ namespace startup::suite::text {
                 const auto mod=GetModuleHandleW(dll);
                 if (!mod || image) return;
                 image=mod;
-                if (!read.resolve(mod,"kernel32.dll") || !write.resolve(mod,"kernel32.dll")) return;
+                // A new build may only import one direction. Each slot must
+                // still be unique and point to the original Windows function.
+                const bool canRead=read.resolve(mod,"kernel32.dll");
+                const bool canWrite=write.resolve(mod,"kernel32.dll");
+                if (!canRead && !canWrite) return;
                 conversion.audit=cfg.audit(Id);
                 conversion.ansi=ansiRoundTrip();
-                if (!read.change(true) || !write.change(true)) {
+                if ((canRead && !read.change(true)) || (canWrite && !write.change(true))) {
                     failure=!restore();
                     return;
                 }
@@ -66,6 +70,7 @@ namespace startup::suite::text {
         };
         Route<Module::ModexCells> cells{"Modex",L"Modex.dll"};
         Route<Module::Images> photos{"PhotoMode",L"po3_PhotoMode.dll"};
+        Route<Module::KidIndex> keywords{"KID",L"po3_KeywordItemDistributor.dll"};
         std::mutex lifecycle;
         bool closed{};
     }
@@ -77,6 +82,7 @@ namespace startup::suite::text {
         if (closed) return;
         if (module==Module::ModexCells) cells.start(settings());
         if (module==Module::Images) photos.start(settings());
+        if (module==Module::KidIndex) keywords.start(settings());
     }
     void finish() {
         std::scoped_lock lock(lifecycle);
@@ -84,5 +90,6 @@ namespace startup::suite::text {
         closed=true;
         cells.finish();
         photos.finish();
+        keywords.finish();
     }
 }

@@ -179,27 +179,35 @@ public sealed class Boost {
         }
     }
     public void Apply(bool install) {
+        Apply(install,false);
+    }
+    internal void Apply(bool install,bool keepOrganizer) {
+        var files=keepOrganizer?Pins.Selected.Where(n=>n!="ModOrganizer.exe").ToArray():Pins.Selected;
+        if(keepOrganizer && (!install || files.Length!=4 || Pins.Selected.Length!=5))
+            throw new InvalidOperationException("Invalid shared file selection.");
         using(var mutex=new Mutex(false,@"Local\ActiveStartupSuite-USVFS-2P1")) {
             try { if(!mutex.WaitOne(0)) throw new IOException("다른 작업이 진행 중입니다. / Another operation is in progress."); }
             catch(AbandonedMutexException) { /* ownership recovered, revalidate below */ }
             try {
                 Idle();
                 int old=Inspect();
-                int expected=install ? Pins.Selected.Length : 0;
+                int expected=install ? files.Length : 0;
                 if(old==expected) return;
                 if (install) {
                     if(old!=0) throw new IOException("일부만 적용됨. 원본 복구를 먼저 실행하세요. / Partial installation. Restore originals first.");
                     CanInstall();
                     Directory.CreateDirectory(backup);
                     Check(backup);
-                    foreach(var n in Pins.Selected) Prepare(n);
+                    foreach(var n in files) Prepare(n);
                 }
                 try {
-                    foreach(var n in Pins.Selected) Switch(n,install);
+                    foreach(var n in files) Switch(n,install);
+                    if(keepOrganizer && !IsOriginal("ModOrganizer.exe",Hash(Target("ModOrganizer.exe"))))
+                        throw new IOException("ModOrganizer.exe changed during installation.");
                     if(Inspect()!=expected) throw new IOException("상태 재확인 필요 / Check the installation again.");
                 } catch(Exception fault) {
                     if(install) {
-                        try { foreach(var n in Pins.Selected.Reverse()) Switch(n,false); }
+                        try { foreach(var n in files.Reverse()) Switch(n,false); }
                         catch(Exception rollback) { throw new AggregateException("게임을 실행하지 말고 원본 복구를 다시 시도하세요. / Retry restore before launching the game. " + rollback.Message,fault,rollback); }
                     }
                     throw;

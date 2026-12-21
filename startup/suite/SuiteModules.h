@@ -174,7 +174,7 @@ namespace startup::suite {
 #ifdef STARTUP_QUERY_TRIAL
     namespace KidQueries { void start(); void finish(); }
 #endif
-    namespace KidIndex { void start(); void finish(); }
+    namespace KidIndex { void start(); void finish(); void probeText(); }
     namespace CompassWait { void start(); void finish(); }
 #ifdef STARTUP_PHASE3
     namespace OarProjects { std::uintptr_t supportedImage(); void prepare(); }

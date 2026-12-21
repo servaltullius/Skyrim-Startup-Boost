@@ -16,10 +16,12 @@ TEST6 = '1.2.3.1-test.6'
 TEST7 = '1.2.3.2-test.7'
 RC1 = '1.2.3.3-rc.1'
 RC2 = '1.2.3.4-rc.2'
+RC3 = '1.2.3.5-rc.3'
 TEST7_INI = '8CBC8B2402DB5076EA5D59B33D4C2A7888B60F72892D9985FE4D6F07F1C45D16'
 TEST6_INI = '9DE97CDB021700D6136008A085FC3662B3A909550D86813ACEC521E3D616D733'
 TEST6_LICENSE = 'D397CED2B9DB8F2493C47160192D3EAE874D2A8C6A43EAD95BCB4B7696BEAF76'
 BUILDS = {
+    RC3: 'D103C7D1A0AFCB936650173F8785D4BB005203C983BDE2D70405946DAC7A7DD9',
     RC2: '2DC5CF3C03EDBB05D88C81A92D141B889E926D7A1666536502EE53DADEA73DD9',
     RC1: 'B0C824538AD9D0E0FE14383CBA0110F782832529838511E194C7BB211D19A375',
     TEST7: '361717BF3B843CEA0E940FE033C4267BD3361A9F671CE3838148338597847FC1',
@@ -38,11 +40,11 @@ def assemble(folder, version=VERSION):
     pkg.require(tuple(pkg.pe_exports(dll))==pkg.EXPORTS and not pkg.has_build_path(dll),
                 'Unexpected exports or embedded build path')
     pkg.require(not pkg.forbidden_strings(dll) and not pkg.forbidden_strings(ini), 'Unexpected marker')
-    if version in (RC1, RC2):
+    if version in (RC1, RC2, RC3):
         pkg.require(b'LoaderWindow1' not in dll, 'Unexpected experimental loader window')
     universal = version == UNIVERSAL
     target = dict(runtime=['1.5.97', '1.6.1170'], skse=['2.0.20', '2.2.8']) if universal else {}
-    three_runtimes = version in (TEST7, RC1, RC2)
+    three_runtimes = version in (TEST7, RC1, RC2, RC3)
     modern = version == TEST6 or three_runtimes
     config = 'Test6.ini' if modern else 'Universal.ini' if universal else 'NexusTrial.ini'
     expected = (pkg.SUITE/config).read_bytes()
@@ -59,7 +61,7 @@ def assemble(folder, version=VERSION):
     date = b'package was linked on 2026-12-15.'
     pkg.require(template.count(date) == 1, 'Link date marker drift')
     notices = template.replace(date, b'package was linked on 2026-12-17.' if universal else b'package was linked on 2026-12-16.')
-    if version in (RC1, RC2):
+    if version in (RC1, RC2, RC3):
         notices = template.replace(date, b'package was linked on 2026-12-21.')
     elif version == TEST7:
         notices = template.replace(date, b'package was linked on 2026-12-20.')
@@ -83,7 +85,7 @@ def assemble(folder, version=VERSION):
             entries[pkg.README_ENTRY].replace(b'1.2.1.7',b'1.2.1.8')+
             b'\nPipeline trial: early ESM prefetch and 4 ms idle wait. Revert to 1.2.1.7 to disable both.\n','README')
     if modern:
-        readme = {TEST6: 'Test6.md', TEST7: 'Test7.md', RC1: 'RC1.md', RC2: 'RC2.md'}[version]
+        readme = {TEST6: 'Test6.md', TEST7: 'Test7.md', RC1: 'RC1.md', RC2: 'RC2.md', RC3: 'RC3.md'}[version]
         document = (pkg.DOCS/readme).read_bytes()
         if three_runtimes:
             document = document.replace(b'\r\n', b'\n')
@@ -107,7 +109,7 @@ def assemble(folder, version=VERSION):
         if three_runtimes:
             notices = notices.replace(b'Download the source archive for tag v1.2.3.1-test.6 and',
                                       b'Use the accompanying Test 7 source and download')
-            if version in (RC1, RC2):
+            if version in (RC1, RC2, RC3):
                 notices = notices.replace(b'Test 7 source', f'Boost-{version}-Sources.zip'.encode('ascii'))
             notices = notices.replace(b'and startup/suite/build-test6.ps1.',
                                       b'and run startup/suite/build-test6.ps1 with -Runtime170104.')
@@ -148,15 +150,16 @@ if __name__=='__main__':
     mode.add_argument("--ordered",action="store_true")
     mode.add_argument("--boost",action="store_true")
     mode.add_argument("--test6",action="store_true")
+    mode.add_argument("--rc3",action="store_true")
     mode.add_argument("--rc2",action="store_true")
     mode.add_argument("--rc1",action="store_true")
     mode.add_argument("--test7",action="store_true")
     mode.add_argument("--universal",action="store_true")
     args = parser.parse_args()
-    version = RC2 if args.rc2 else RC1 if args.rc1 else TEST7 if args.test7 else TEST6 if args.test6 else UNIVERSAL if args.universal else BOOST if args.boost else ORDERED if args.ordered else PIPELINE if args.pipeline else VERSION
+    version = RC3 if args.rc3 else RC2 if args.rc2 else RC1 if args.rc1 else TEST7 if args.test7 else TEST6 if args.test6 else UNIVERSAL if args.universal else BOOST if args.boost else ORDERED if args.ordered else PIPELINE if args.pipeline else VERSION
     body = assemble(args.folder,version)
     path = pkg.DIST/pkg.archive_name(body,version)
-    if args.universal or args.test6 or args.test7 or args.rc1 or args.rc2:
+    if args.universal or args.test6 or args.test7 or args.rc1 or args.rc2 or args.rc3:
         path = pkg.DIST / f'Skyrim-Startup-Boost-SKSE-{version}-MO2.zip'
     if args.boost:
         path = pkg.DIST / f'Skyrim-Startup-Boost-SKSE-AE1170-{BOOST}-MO2.zip'
