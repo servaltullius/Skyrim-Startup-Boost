@@ -1,6 +1,6 @@
-"""Build the offline RC 5 installer and publishable Full kit from pinned packages.
+"""Build the offline RC 6 installer and publishable Full kit from pinned packages.
 Run from repo root with Python -m startup.suite.options.package_full BASE OUT.
-RC 5 changes the helper only. Keep RC 4 core pins and write to fullRC5/release/github.
+RC 6 changes the helper only. Keep RC 4 core pins and write Setup 3 to fullRC6/release/github.
 """
 import argparse
 import hashlib
@@ -16,9 +16,9 @@ from startup.suite.options import build_options as opts
 
 SOURCE = Path(__file__).parent
 EXE = "설치 시작 - Start Setup.exe"
-FULL = "Boost-Full-1.2.3.6-rc.5.zip"
+FULL = "Boost-Full-1.2.3.6-rc.6.zip"
 CORE = "Skyrim-Startup-Boost-SKSE-1.2.3.6-rc.4-MO2.zip"
-CS = ("Boost.cs", "Setup.cs", "SetupPlan.cs", "RunResults.cs", "SetupUI.cs", "SetupResultsUI.cs")
+CS = ("SetupLandscape.cs", "SetupPages.cs", "Boost.cs", "Setup.cs", "SetupPlan.cs", "RunResults.cs", "SetupUI.cs", "SetupResultsUI.cs")
 INPUTS = {
     CORE: "3df5b05db2e5fb2b2852484253cbb3c4a8f04f1b846040e0440d10b1db56bcbd",
     "Boost-1.2.3.6-rc.4-Sources.zip": "689b5593cafc7925a716868fa8ed06bca86ee01674831aba5e569863a8cd4b95",
@@ -42,7 +42,7 @@ def pins(core):
     require(opts.sha(core).lower() == INPUTS[CORE], "Core package drift")
     trials = opts.release_trials()
     originals, labels = opts.load_originals(trials)
-    head = opts.pins_source("MO2 Refresh + USVFS 2P.1", "1.2.3.6 RC 5",
+    head = opts.pins_source("MO2 Refresh + USVFS 2P.1", "1.2.3.6 RC 6",
                             list(trials), originals, trials, labels)
     with zipfile.ZipFile(core) as archive:
         files = {n: digest(archive.read(n)).upper() for n in archive.namelist()}
@@ -97,10 +97,9 @@ def build(base, dest, core):
 
 def package(base, dest, release):
     prior = base / "release7/publish"
-    bundle = FULL
-    out = base / "fullRC5/release/github"
+    out = base / "fullRC6/release/github"
     out.mkdir(parents=True, exist_ok=True)
-    require({p.name for p in out.iterdir()} <= {*INPUTS, bundle, "SHA256.txt"}, "Unexpected public files")
+    require({p.name for p in out.iterdir()} <= {*INPUTS, FULL, "SHA256.txt"}, "Unexpected public files")
     for n, expected in INPUTS.items():
         src = (prior if n.startswith(("MO2-", "USVFS-")) else release / "publish") / n
         require(opts.sha(src).lower() == expected, n)
@@ -123,15 +122,15 @@ def package(base, dest, release):
     payload["README.md"] = (SOURCE / "Full.md").read_bytes()
     payload[EXE] = (dest / EXE).read_bytes()
     payload["SHA256.txt"] = "".join(digest(payload[n]) + "  " + n + "\n" for n in sorted(payload)).encode()
-    with zipfile.ZipFile(out / bundle, "w") as z:
+    with zipfile.ZipFile(out / FULL, "w") as z:
         for name in [EXE, *sorted(set(payload) - {EXE})]:
             z.writestr(zipfile.ZipInfo(name, (2026, 12, 22, 0, 0, 0)), payload[name], zipfile.ZIP_DEFLATED, 9)
-    with zipfile.ZipFile(out / bundle) as z:
+    with zipfile.ZipFile(out / FULL) as z:
         require(len(z.infolist()) == len(payload) and all(z.read(n) == data for n, data in payload.items()),
                 "Full payload mismatch")
     (out / "SHA256.txt").write_bytes("".join(opts.sha(out / n).lower() + "  " + n + "\n"
-                                              for n in sorted([bundle, *INPUTS])).encode())
-    print(bundle, opts.sha(out / bundle))
+                                              for n in sorted([FULL, *INPUTS])).encode())
+    print(FULL, opts.sha(out / FULL))
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ using State=RunResults.State;
 
 static class SetupResultsTests {
     static string log,summary;
+    static StringBuilder detail;
     static bool warning;
     static int checks;
     static void Require(bool ok,string why) {
@@ -18,7 +19,7 @@ static class SetupResultsTests {
         var report=new RunResults();
         File.WriteAllText(log,"[10:15:01.001] [1] [I] ActiveStartupSuite v1-2-3-6\n"+
             "SUITE_INIT1 disabled=0 pid=7401\n"+rows+"\nSUITE_MENU1 pid="+(menu?7401:5)+"\n");
-        summary=SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.6.1170",report);
+        summary=SetupPlan.ReadLaunch(log,DateTime.MinValue,detail=new StringBuilder(),out warning,"1.6.1170",report);
         return report;
     }
     static RunResults.Entry Get(this RunResults r,string name){return r.Rows.Single(row=>row.Id==name);}
@@ -36,6 +37,8 @@ static class SetupResultsTests {
         const string compare="SUITE_COMPAT feature=MenuFonts route=swf state=verified reason=sample checked=1 used=0 different=0";
         var r=Read(String.Join("\n",unused,work,kid,off,missing,none,compare));
         Require(!warning && r.Menu && r.Active==1 && r.Conversions==1,"Independent counters");
+        Require(r.ReviewCount==1 && r.Notice.Contains("Photo Mode") && r.Headline.Contains("확인할 항목"),"First actionable item");
+        Require(!r.Get("CRDW").NeedsReview && !r.Get("Wheeler").NeedsReview,"Missing or idle not an error");
         var k=r.Get("KID");
         Require(k.Status==State.Used && k.TextStatus==State.Idle && k.Uses==2058 && k.Guidance.Contains("정상 작동"),"Text obscures KID");
         Require(r.Get("PhotoMode").Status==State.Off && r.Get("PhotoMode").TextStatus==State.Used &&
@@ -47,10 +50,12 @@ static class SetupResultsTests {
         Require(r.Get("CRDW").Status==State.Partial && r.Active==1,"Partial processing");
         Require(r.IssueTitle=="일부 적용 1건","Partial only, no zero counts");
         r=Read(kid+"\n"+unused.Replace("unused","unavailable"));
+        Require(r.ReviewCount==1 && r.Notice.Contains("KID") && r.Notice.Contains("문자 변환 미적용"),"Text-only action");
         Require(r.IssueTitle=="문자 변환 미적용 1건" && r.Get("KID").TextLabel=="미적용","Text unavailable");
         r=Read(off+"\n"+kid.Replace("2058","bad"));
         Require(r.IssueTitle.Contains("전용 미적용 1건") && r.IssueTitle.Contains("확인 필요 1건"),"Both issues visible");
         r=Read(kid+"\n"+unused+"\n[E] x");
+        Require(r.Headline.Contains("저장") && r.Notice.Contains("보관"),"Warning first");
         Require(r.Warning && r.IssueTitle.Contains("본체 로그 오류") && !r.Guidance(r.Get("KID")).Contains("정상"),"Global warning");
         foreach(string bad in new[]{kid+"\n"+kid,kid.Replace("different=0","different=1"),kid+" checked=1",kid+"\nKID_FILTER workers=2 criteria=1 disable=1"}) {
             r=Read(bad);
@@ -66,13 +71,19 @@ static class SetupResultsTests {
         const string start="KID_INDEX installed=true audit=false\n";
         const string done="KID_DONE items=1042 candidates=968 total=2084 accepted=968 missed=0 fallback=0 disable=0";
         r=Read(start+done);
+        Require(detail.ToString().Contains("키워드 인덱스  ·  968회"),"Dialog index count");
         Require(r.Get("KID").Uses==968 && r.Active==1,"Legacy index");
         Require(r.Diagnostics().Contains("키워드 인덱스  ·  968회"),"Diagnostic index count");
         r=Read(start.Replace("false","true")+done);
         Require(r.Get("KID").Status==State.Compared && r.Active==0,"Legacy audit");
+        Require(detail.ToString().Contains("KID    비교만"),"Audit details");
         r=Read(start+done.Replace("fallback=0","fallback=1"));
         Require(r.Get("KID").Status==State.Off && r.Active==0,"Legacy fallback");
+        Require(detail.ToString().Contains("KID    미적용    기본 처리로 복귀"),"Fallback details");
+        r=Read(start+done.Replace("accepted=968","accepted=0"));
+        Require(detail.ToString().Contains("KID    확인 필요"),"Zero accepted details");
         Require(Read(start+done.Replace("missed=0","missed=1")).Get("KID").Failed && warning,"Legacy missed");
+        Require(detail.ToString().Contains("KID    오류"),"Missed details");
         r=Read(start+"FCL_COMPLETION installed=1 audit=0\nCNO_WAIT installed=true\nRDF_PROBE skipped=absent");
         Require(r.Get("KID").Status==State.Incomplete && r.Get("CNO").Status==State.Incomplete &&
             r.Get("FCL").Status==State.Incomplete && r.Get("RDF").Status==State.Missing,"Registered without work");
@@ -80,6 +91,7 @@ static class SetupResultsTests {
             "OAR_BATCH projects=1 bypassed=7 different=0\nOAR_BATCH projects=2 bypassed=12 different=0\n"+
             "OAR_DONE disable=0\nCNO_WAIT installed=true\nCNO_DONE skipped_waits=0 disable=0");
         Require(r.Get("KID").Status==State.Unknown && r.Get("CNO").Status==State.Idle && r.Get("OARBatch").Uses==12,"Cumulative counters");
+        Require(r.Extras==1 && r.Active==0 && r.ReviewCount==0,"Extra is counted separately");
         Require(r.Diagnostics().Contains("OAR · 일괄 처리") && r.Diagnostics().Contains("12회"),"Diagnostic auxiliary count");
         r=Read("FORM1 7401 false 26\nFORMEND1 42 20 22 2 20 0 0 0 0 0 false 21 150\nRDF_PROBE installed=1 audit=false\n"+
             "RDF_RESULT calls=18 hits=10 released=10 different=0 invalid=0\nFCL_COMPLETION installed=1 audit=0\nFCL_DONE skipped=1 disable=0");
@@ -95,6 +107,8 @@ static class SetupResultsTests {
             "SUITE_RUNTIME version=1.7.104 address_library=5\nSUITE_INIT1 disabled=0 pid=7401\nSUITE_MENU1 pid=7401\n");
         r=new RunResults();
         summary=SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.7.104",r);
+        r.Common="3/3";
+        Require(r.Skips==1 && r.ReviewCount==0 && r.Headline.Contains("공통 가속") && r.Notice.Contains("재설치"),"Expected runtime skip");
         Require(r.Menu && !warning && r.Get("RDF").Status==State.Off && r.Get("RDF").Cause=="runtime","Exclusion before initialization");
         r=new RunResults();
         summary=SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.6.1170",r);

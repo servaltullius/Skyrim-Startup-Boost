@@ -1,20 +1,20 @@
 # Skyrim Startup Boost – SKSE
 
-## 1.2.3.6 RC 5 · Full 베타
+## 1.2.3.6 RC 6 · Full 베타
 
-Steam Windows x64 1.5.97 / 1.6.1170 / 1.7.104용입니다. [설치 조건과 복구](startup/suite/options/Full.md)를 먼저 확인하세요. 같은 MO2를 쓰는 모든 게임과 프로필에 영향을 주는 공용 옵션은 끌 수 있습니다.
+Steam Windows x64 1.5.97 / 1.6.1170 / 1.7.104용입니다. [필수 파일과 버전 조합](startup/suite/options/Full.md)을 먼저 확인하세요. 공용 옵션은 같은 MO2의 모든 게임·프로필에 영향을 줍니다. 원치 않으면 본체만 설치하세요. 1.7.104에서 공용 옵션을 쓴다면 MO2 원본 유지와 USVFS를 권장합니다.
 
-**[RC 5 Full ZIP 다운로드](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.6-rc.5/Boost-Full-1.2.3.6-rc.5.zip)** · [도우미의 실제 적용 화면](verification/suitePhase3/rc5-setup/README.md) · [릴리스와 소스](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.5) · [체크섬](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.6-rc.5/SHA256.txt)
+**[RC 6 Full ZIP 다운로드](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.6-rc.6/Boost-Full-1.2.3.6-rc.6.zip)** · [체크섬](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.6-rc.6/SHA256.txt) · [도우미 3 화면 5장](verification/suitePhase3/rc6-setup/README.md) · [릴리스와 소스](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.6)
 
-**기존 RC 4 사용자**는 새 폴더에서 도우미만 실행하세요. MO2에 RC 4가 표시되는 것은 정상입니다. 본체와 공용 파일이 같으므로 설치 상태와 복구 기록을 그대로 유지하세요. 새 도우미는 가속 사용, 대상 없음, 미적용 사유와 문자 변환을 구분합니다.
+**RC 4·RC 5 사용자**는 재설치할 필요가 없습니다. 모드 폴더와 백업을 그대로 두세요. 배포처와 ZIP의 SHA-256을 대조한 뒤 별도 폴더에서 새 도우미로 기존 MO2와 프로필을 선택하세요. 같은 본체를 사용하므로 MO2에 RC 4라고 표시해도 정상입니다.
 
-1. 처음 설치한다면 프로필과 세이브·캐시를 백업합니다. 게임과 MO2를 닫고 별도 폴더에 압축을 풀어 **설치 시작 - Start Setup.exe**에서 복제 프로필을 고르세요. Manual 안의 본체는 중복 설치하지 마세요.
-2. 이전판 모드 폴더와 복구 기록을 보존하세요. 1.7.104에서는 MO2 원본과 USVFS를 권장합니다. 기존 공용 파일 5개를 전환하려면 본체를 켠 상태에서 **공용 파일 복구 → USVFS 적용만 선택 → 공용 옵션 적용** 순으로 진행합니다.
-3. 같은 프로필에서 SKSE로 메인 메뉴까지 들어간 뒤 게임과 MO2를 닫고 **다시 확인**을 누르세요. 공용 로그 시각이 맞는지 확인하세요. 1.6.1170 실게임에서 **모드 전용 3**을 확인했습니다. [버전별 결과와 한계](verification/suitePhase3/RESULTS.md#rc-5-full-검증)
+1. 새 설치 전에는 프로필을 복제하고 세이브 쌍과 캐시를 백업하세요. 게임과 MO2를 닫고 게임·MO2 밖에 압축을 풉니다. Full ZIP을 MO2로 설치하거나 Manual의 본체를 중복 설치하지 마세요.
+2. **설치 시작 - Start Setup.exe**에서 MO2와 복제한 프로필을 선택합니다. 적용할 파일과 공용 옵션의 범위를 확인한 뒤 설치하세요.
+3. 이 프로필에서 SKSE로 메뉴까지 진입한 뒤 게임과 MO2를 닫고 **다시 확인**을 누르세요. 공용 로그의 시각을 대조하세요. [전용 가속과 문자 변환을 구분하는 방법](verification/suitePhase3/rc6-setup/README.md) · [시험 범위와 한계](verification/suitePhase3/RESULTS.md#rc-6-full-검증)
 
-**Full beta for Steam.** RC 4 users can run the new helper without reinstalling. The core is unchanged. Back up first. Extract outside MO2 and the game, run Start Setup and select a cloned profile. Shared options affect all games using this MO2. The updated Modex, KID and Photo Mode paths were tested on 1.6.1170. [Installation and recovery](startup/suite/options/Full.md#english) · [Compatibility](startup/suite/docs/RC4.md#english)
+**Steam Full beta.** RC 6 ships Setup 3. Existing RC 4 and RC 5 users can open it without reinstalling. Back up first and choose a cloned profile. Shared options affect all games and profiles using this MO2. [Installation and recovery](startup/suite/options/Full.md#english) · [Core compatibility](startup/suite/docs/RC4.md#english)
 
-[RC 4 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.4) · [RC 3 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.5-rc.3) · [RC 2 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.4-rc.2)
+[RC 5 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.5) · [RC 4 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.4) · [RC 3 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.5-rc.3) · [RC 2 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.4-rc.2)
 
 ## 이전 배포판 · Test 7
 

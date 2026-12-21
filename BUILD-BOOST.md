@@ -1,12 +1,12 @@
-# Skyrim Startup Boost – SKSE | RC 5 and previous test releases
+# Skyrim Startup Boost – SKSE | RC 6 and previous test releases
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
 
-## RC 5 Full · 1.2.3.6
+## RC 6 Full · 1.2.3.6
 
-RC 5 is a helper-only update. The SKSE package, its sources and the shared binaries have the same pins as RC 4. Keep the RC 4 mod name and restore records. The installer sources ship in Docs/Manager and in this tag under startup/suite/options.
+RC 6 ships Setup 3. RC 4 and RC 5 installations do not require another install. The SKSE package, its sources and the shared binaries have the same pins as RC 4. Keep the RC 4 mod name and restore records. The installer sources ship in Docs/Manager and in this tag under startup/suite/options.
 
-From the repository root on Windows with .NET Framework 4.8, run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC5/installer` against the verified release inputs. BASE is the external build root. The packager reads the original and candidate MO2 and USVFS files, the RC 4 artifacts under fullRC4/release/publish and the previous archives under release7/publish. It checks their hashes before writing fullRC5/release/github. Use the RC 4 tag for the historical Full build. To test the helper, compile tests/SetupResults.cs with Framework64 csc, /codepage:65001 and a reference to the generated setup executable. Run the test executable beside the helper with a new empty-directory path that does not yet exist.
+From the repository root on Windows with .NET Framework 4.8, run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC6/installer` against the verified release inputs. BASE is the external build root. The packager reads the original and candidate MO2 and USVFS files, the RC 4 artifacts under fullRC4/release/publish and the previous archives under release7/publish. It checks their hashes before writing fullRC6/release/github. Use the corresponding tag for historical Full builds. To test the helper, compile tests/SetupResults.cs with Framework64 csc, /codepage:65001 and a reference to the generated setup executable. Run the test executable beside the helper with a new empty-directory path that does not yet exist.
 
 ## RC 4 · 1.2.3.6
 

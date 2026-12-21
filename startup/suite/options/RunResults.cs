@@ -23,6 +23,10 @@ public sealed class RunResults {
         }
         public bool Important {get{return Status!=State.Missing && Status!=State.Unknown ||
             TextStatus.HasValue && TextStatus!=State.Idle;}}
+        public bool ExpectedSkip {get{return Status==State.Off &&
+            (Cause=="runtime" || Cause=="runtime_or_existing" || Cause=="absent_runtime_or_existing" || Cause=="legacy");}}
+        public bool NeedsReview {get{return Failed || Status==State.Incomplete || Status==State.Partial ||
+            (Status==State.Off && !ExpectedSkip) || TextStatus==State.Off || TextStatus==State.Incomplete;}}
         public bool Failed {get{return Status==State.Error || TextStatus==State.Error;}}
         public string Evidence {
             get {
@@ -68,7 +72,8 @@ public sealed class RunResults {
                 if(TextStatus==State.Idle)return T("전용 가속은 정상 작동했습니다. 별도 문자 변환이 필요한 작업은 없었습니다.",
                     "Dedicated acceleration ran. No eligible text conversion was needed.");
                 if(TextStatus==State.Off || TextStatus==State.Incomplete)
-                    return T("전용 가속은 작동했습니다. 문자 변환은 별도입니다. ","Dedicated work ran. Text conversion is separate. ")+TextReason;
+                    return T("전용 가속은 작동했습니다. 문자 변환은 상세 기록에서 원인을 확인하세요.",
+                        "Dedicated acceleration ran. Check the text conversion reason in Details.");
                 return T("실제 처리 횟수입니다. 횟수로 단축 시간을 알 수는 없습니다.",
                     "Counted work during startup. Counts do not measure time saved.");
             }
@@ -107,6 +112,42 @@ public sealed class RunResults {
             if(text>0)issues.Add(T("문자 변환 미적용 "+text+"건","Text off "+text));
             if(check>0)issues.Add(T("확인 필요 "+check+"건","Check log "+check));
             return String.Join(" · ",issues);
+        }
+    }
+    public int Extras {get{return items.Count(x=>x.Extra && x.Status==State.Used);}}
+    public int ReviewCount {get{return items.Count(x=>x.NeedsReview);}}
+    public int Skips {get{return items.Count(x=>x.ExpectedSkip);}}
+    public string Headline {
+        get {
+            if(Warning)return WarningSource+T(" · 저장을 멈춰 주세요"," · Stop saving");
+            if(ReviewCount>0)return T("확인할 항목이 "+ReviewCount+"개 있습니다","Review "+ReviewCount+" item"+(ReviewCount==1?"":"s"));
+            int used=Active+Extras;
+            if(Active>0 && Extras>0)return T("전용 "+Active+"개와 추가 연동 "+Extras+"개 작동",
+                "Active features  ·  "+Active+" dedicated, "+Extras+" extra");
+            if(used>0)return T("모드 가속 "+used+"개가 작동했습니다",
+                used+" mod feature"+(used==1?" was":"s were")+" accelerated");
+            if(Conversions>0)return T("문자 변환만 작동했습니다","Only text conversion ran for mods");
+            if(Common=="3/3")return T("공통 가속 3개가 작동했습니다","All 3 common features ran");
+            if(items.Any(x=>x.Status==State.Compared))return T("모드 가속은 비교만 했습니다","Comparison only for mod features");
+            if(items.Any(x=>x.Status==State.Idle))return T("가속할 모드 작업이 없었습니다","No eligible mod work recorded");
+            return T("모드 가속 사용을 확인할 수 없습니다","No confirmed mod acceleration");
+        }
+    }
+    public string Notice {
+        get {
+            if(Warning)return T("상세 기록을 열고 게임 로그를 보관하세요.","Open details and keep the game logs.");
+            if(ReviewCount>0){
+                var first=Rows.First(x=>x.NeedsReview);
+                bool text=first.TextStatus==State.Off || first.TextStatus==State.Incomplete;
+                string state=text?T("문자 변환 ","Text ")+first.TextLabel:Caption(first.Status);
+                return first.Name+"  ·  "+state+T("    아래 표에서 원인과 조치를 확인하세요.","    Select a row for guidance.");
+            }
+            if(Skips>0)return T("버전 제한·기능 중복으로 "+Skips+"개를 건너뛰었습니다. 재설치는 필요 없습니다.",
+                "Skipped "+Skips+" due to version or existing features. No reinstall needed.");
+            if(Active+Extras>0)return T("행을 선택하면 처리 내용을 볼 수 있습니다. 문자 변환은 별도 기능입니다.",
+                "Select a row for details. Text conversion is separate.");
+            return T("모드가 켜져 있는지, 최근 실행 시각이 맞는지 확인하세요.",
+                "Check the enabled mods and the time of the latest run.");
         }
     }
     public string Guidance(Entry item) {
@@ -310,7 +351,6 @@ public sealed class RunResults {
                 row.Reason=T("필터 통계가 불완전함","Incomplete filter counters");return;
             }
             Work(row,n,audit);
-            if(kid && row.Status==State.Used)note.AppendLine(T("KID    키워드 인덱스 작동 확인","KID    keyword index verified"));
             if(kid && !audit && n==0 && Number(b[0],"candidates")>0){
                 row.Status=State.Incomplete;row.Reason=T("채택된 항목 없음","No accepted items");
             }
@@ -354,9 +394,9 @@ public sealed class RunResults {
                     row.Cause=reason=="skipped_legacy=1"?"legacy":"runtime";
                     row.Reason=row.Cause=="legacy"?T("기존 플러그인과 중복","Existing plugin"):Explain("runtime");
                 }
-                if(!row.Extra)note.AppendLine(row.Id+"    "+Caption(row.Status)+"    "+row.Evidence);
+                if(!row.Extra && (row.Id!="KID" || row.Reported))note.AppendLine(row.Id+"    "+Caption(row.Status)+"    "+row.Evidence);
             }
         }
-        foreach(var item in items.Where(x=>x.Extra))note.AppendLine(item.Id+"    "+Caption(item.Status)+"    "+item.Evidence);
+        foreach(var item in items.Where(x=>x.Extra || (x.Id=="KID" && !x.Reported)))note.AppendLine(item.Id+"    "+Caption(item.Status)+"    "+item.Evidence);
     }
 }

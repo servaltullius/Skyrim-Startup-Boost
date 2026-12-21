@@ -1,0 +1,229 @@
+{
+  "tag": "v1.2.3.6-rc.6",
+  "full": "Boost-Full-1.2.3.6-rc.6.zip",
+  "sha256": "84dda6a0d75b439789106199f9c2d65af4bbb48b5725f1d04898f646e5fc4e7f",
+  "setup_sha256": "54d1fcc47f4d23c79660b09a8adcec00f0eebb7c1cdd8316ddcc57af272375da",
+  "archive_files": 169,
+  "setup_version": 3,
+  "rc6_live": {
+    "case": "mods93",
+    "runtime": "1.6.1170",
+    "skse": "2.2.8",
+    "mo2": "2.5.2-refresh",
+    "usvfs": "0.5.7.2-pr99-alpha.9-opt.2p.1",
+    "menu_only": true,
+    "helper_summary": "12-22 03:19 · 메뉴 도달 · 공통 3/3 · 모드 전용 3 · 문자 변환 2",
+    "common_at_data_loaded": {
+      "PluginFileMap": "active reads=16 checked=16 different=0",
+      "BSStringPoolFast": "active hits=605411 checked=604 different=0",
+      "DynamicCastCache": "active hits=905216 checked=975 different=0"
+    },
+    "dedicated": {
+      "Modex": {
+        "route": "cell_stream",
+        "image": "6ac520db-00315000",
+        "state": "active",
+        "reason": "applied",
+        "checked": 1,
+        "used": 7,
+        "different": 0
+      },
+      "PhotoMode": {
+        "route": "wic_icons",
+        "image": "6aa3dbe6-00401000",
+        "state": "active",
+        "reason": "applied",
+        "checked": 8,
+        "used": 129,
+        "different": 0
+      },
+      "KID": {
+        "route": "plugin_filter",
+        "image": "6b168387-001ba000",
+        "state": "active",
+        "reason": "applied",
+        "checked": 26,
+        "used": 2058,
+        "different": 0
+      }
+    },
+    "text": {
+      "Modex": {
+        "state": "active",
+        "checked": 7,
+        "used": 981,
+        "different": 0,
+        "restored": 1
+      },
+      "PhotoMode": {
+        "state": "active",
+        "checked": 4,
+        "used": 936,
+        "different": 0,
+        "restored": 1
+      },
+      "KID": {
+        "state": "unused",
+        "checked": 0,
+        "used": 0,
+        "different": 0,
+        "restored": 1
+      }
+    },
+    "mod_calls": {
+      "Modex": 7,
+      "PhotoMode": 129,
+      "KID": 2058
+    },
+    "exit_code": 0,
+    "windows_errors": 0,
+    "dumps": 0,
+    "crash_logger": 0,
+    "restored_files": 2351,
+    "setup_rollback": true,
+    "evidence_sha256": {
+      "ActiveStartupSuite.Loader.log": "74de3ed8f6cb23458ecffeb64771e4eca487dce40424d5858bd161ed5a2e147a",
+      "ActiveStartupSuite.log": "f1868527da103f649813cafa999ed65f3d6bad459a55681cb96352a825805f25",
+      "devbench.log": "751b31ed6c3c76bb4a9980a27d00ccaa0ce99617bbb446ab2368b9bc69d6c67d",
+      "Modex.log": "d171ecee87454ecc3b226a7fbdd3a55cc2985b80fe64b0a715cf41455b966618",
+      "po3_KeywordItemDistributor.log": "7d8a4be3c909315ee982594150b647dce4a850707c6bdbb2ea2e135645e43021",
+      "po3_PhotoMode.log": "5542af26c69a28aaa3da6df37e4c99111b6f5c60b410744d80793792731ad3df",
+      "skse64.log": "8876860f8dcc0266ff739c8e69852f89d1a0cd236ea3c25dbe0b2e8ce8fb427e"
+    },
+    "modules_sha256": {
+      "skyrimse.exe": "c434208894f07f604b852f29b8edc3a58c4de63de783373733e72b2b73f33be9",
+      "usvfs_x64.dll": "36abf51b12bf2bd276e966d599d9a5b3d16c2e7ba626ddda6de43fbce101505d",
+      "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+      "activestartupsuite.dll": "3f0164c0b5d8483df49e72fa85a86ea00915664228dbb8c7676a4fe4b759e47a",
+      "modex.dll": "bdca47f63131972a0767bf1f6be44084dc4e85dca04f6811e83822759086f5a4",
+      "po3_keyworditemdistributor.dll": "5191d62c0baf864146c5c4dfed9b5d3143f48013d4fa936e309a1244297b6496",
+      "po3_photomode.dll": "a0d431489c68858ccb2e022bf3e512859bfe2e4fe82f133132f82028f3451956"
+    }
+  },
+  "rc6_log_replays": [
+    {
+      "case": "se90",
+      "runtime": "1.5.97",
+      "skse": "2.0.20",
+      "profile": "Runtime se QA",
+      "full": true,
+      "mo2": "2.5.2-refresh",
+      "usvfs": "0.5.7.2-pr99-alpha.9-opt.2p.1",
+      "helper_summary": "12-22 03:00 · 메뉴 도달 · 공통 3/3 · 모드 전용 1 · 문자 변환 0",
+      "common_at_data_loaded": {
+        "PluginFileMap": "active reads=5 checked=5 different=0",
+        "BSStringPoolFast": "active hits=614318 checked=590 different=0",
+        "DynamicCastCache": "active hits=901120 checked=964 different=0"
+      },
+      "cell": "0x00032AE7",
+      "save_pair": true,
+      "reload_same_cell": true,
+      "exit_code": 0,
+      "restored_files": 2351,
+      "setup_rollback": true,
+      "windows_errors": 0,
+      "dumps": 0,
+      "crash_logger": 0,
+      "evidence_sha256": {
+        "ActiveStartupSuite.Loader.log": "3c164d8db0801fae3bf9bc0ee222f9cd183b7c7ed2dade0a0c5216f0f5d9c023",
+        "ActiveStartupSuite.log": "6e48844b1231a0fd47bc6c4087f0b03c683c990ef0c10d36d5dbb4452863acf0",
+        "devbench.log": "2d2d461aa05ca22172556b4c87b5287c41ad5cfc7cd443cd9fb7b4c1fa9cd64f",
+        "po3_KeywordItemDistributor.log": "c61d4eff0b960a9247b4fa7cfaebba81188c118d9a12a12870ee3057b1392a80",
+        "skse64.log": "71c927b700099482700f49dc051f102a2187993f69a754da7a812d912bf333e2"
+      },
+      "modules_sha256": {
+        "skyrimse.exe": "693e5a51ea2680119a68620bcf5080e81745549872b5d06bbd3f51131b67abab",
+        "usvfs_x64.dll": "36abf51b12bf2bd276e966d599d9a5b3d16c2e7ba626ddda6de43fbce101505d",
+        "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+        "openanimationreplacer.dll": "a433cf83af7878dcad14177fd6ff209fbe5dba5059741f18b4df82e24400af4e",
+        "po3_keyworditemdistributor.dll": "ea433391eacf0c45f43bdae8b644cbb5476df87cc5d23e301313810d9715efd9",
+        "wheeler.dll": "84c335ca9dc56e10354cc9d005dc7e547f4315eb0600b0ca7f19c36fbfe0923d",
+        "activestartupsuite.dll": "3f0164c0b5d8483df49e72fa85a86ea00915664228dbb8c7676a4fe4b759e47a"
+      },
+      "visible_rows": [
+        "KID status=Used uses=968 text=—",
+        "OARBatch status=Used uses=780 text=—",
+        "CNO status=Idle uses=0 text=—",
+        "FCL status=Idle uses=0 text=—",
+        "SkyPatcher status=Idle uses=0 text=—",
+        "Wheeler status=Off uses=0 text=—",
+        "OARRefresh status=Off uses=0 text=—",
+        "OARNames status=Off uses=0 text=—",
+        "RDF status=Off uses=0 text=—"
+      ],
+      "kid": {
+        "BoostTestBook": "821/1041",
+        "BoostTestBookTwo": "147/1041"
+      },
+      "oar_batch_bypassed": 780
+    },
+    {
+      "case": "ae91",
+      "runtime": "1.7.104",
+      "skse": "2.3.1",
+      "profile": "Runtime ae QA",
+      "full": true,
+      "mo2": "2.5.2",
+      "usvfs": "0.5.7.2-pr99-alpha.9-opt.2p.1",
+      "helper_summary": "12-22 03:02 · 메뉴 도달 · 공통 3/3 · 모드 전용 0 · 문자 변환 0",
+      "common_at_data_loaded": {
+        "PluginFileMap": "active reads=2976 checked=2976 different=0",
+        "BSStringPoolFast": "active hits=668086 checked=584 different=0",
+        "DynamicCastCache": "active hits=1024000 checked=1094 different=0"
+      },
+      "cell": "0x00032AE7",
+      "save_pair": true,
+      "reload_same_cell": true,
+      "exit_code": 0,
+      "restored_files": 2351,
+      "setup_rollback": true,
+      "windows_errors": 0,
+      "dumps": 0,
+      "crash_logger": 0,
+      "evidence_sha256": {
+        "ActiveStartupSuite.Loader.log": "6e7efba83e9850296176003b991eb88f61ec37e4306923fb5378aedceb74dacc",
+        "ActiveStartupSuite.log": "10493d1af046d45417249478567103acb36b9e0be9ba2664c015b2e2e472cb50",
+        "devbench.log": "7ec223513a8203c77ba796036c8d8b469d8447e22eb1803d16ac10fe15cffac4",
+        "skse64.log": "b5ed771da831b6f6d3e8449616dbb9703be2b3fbe91584507ba4f6695e52827f"
+      },
+      "modules_sha256": {
+        "skyrimse.exe": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+        "usvfs_x64.dll": "36abf51b12bf2bd276e966d599d9a5b3d16c2e7ba626ddda6de43fbce101505d",
+        "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+        "activestartupsuite.dll": "3f0164c0b5d8483df49e72fa85a86ea00915664228dbb8c7676a4fe4b759e47a",
+        "menueventclock.dll": "02e9881f553f74a8c6002c737aa4d157d0ae882672e7aa59859a5d162827a149"
+      },
+      "visible_rows": [
+        "RDF status=Off uses=0 text=—",
+        "KID status=Unknown uses=0 text=—",
+        "CNO status=Unknown uses=0 text=—",
+        "FCL status=Unknown uses=0 text=—",
+        "SkyPatcher status=Unknown uses=0 text=—",
+        "Modex status=Missing uses=0 text=—",
+        "PhotoMode status=Missing uses=0 text=—",
+        "CRDW status=Missing uses=0 text=—",
+        "PGLite status=Missing uses=0 text=—",
+        "MenuFonts status=Missing uses=0 text=—",
+        "Wheeler status=Missing uses=0 text=—",
+        "OARRefresh status=Missing uses=0 text=—",
+        "OARNames status=Missing uses=0 text=—",
+        "OARBatch status=Missing uses=0 text=—"
+      ],
+      "menu_clock": "Confirmed main open and load complete in the matching process. Functional trial only.",
+      "events_sha256": "40693f1b7f90497e09cc01fbdf3a561ab2d660f77580177c679f3ec7200f92df"
+    }
+  ],
+  "replay_source": "Setup 3 validation candidate, same installer logic, SKSE core and shared payloads as RC 6. The release label and one trailing blank line in SetupLandscape.cs changed. The candidate used an RC 5 label.",
+  "checks": {
+    "rc4_and_rc5_transition": true,
+    "setup_groups": 9,
+    "result_checks": 52
+  },
+  "screenshots": {
+    "01-result.png": "d00130e2fba2ec81762140c8021ff60d38dfa2acd464192f87dc9cad169a72a6",
+    "02-mixed.png": "1728c249eb0855367b514311a9664d6ef48e84375fb60afff9bc68d7a03fd40e",
+    "03-start.png": "c8a5f168f0bd158445dd4a7508e83f7282dd39d42d4a3f82e835733891585819",
+    "04-ae.png": "6c7b6cf0816b13b22ea9b5c042f72c89bb047223b17ae4f2c09147edac97663f",
+    "05-review.png": "2cf72718d5e6b8d566a6579233ddaa2a28c40bdc1a240dacf839390a7098d914"
+  }
+}
