@@ -120,7 +120,11 @@ public sealed class SetupPlan {
             var stamp=File.GetLastWriteTime(path).ToString("MM-dd HH:mm")+" · ";
             var data=ReadReport(path);
             int start=data.LastIndexOf("ActiveStartupSuite v",StringComparison.Ordinal);
-            if(start<0 || !Regex.IsMatch(data.Substring(start),runtime==null?@"^ActiveStartupSuite v1-2-3-[45](\s|$)":@"^ActiveStartupSuite v1-2-3-5(\s|$)"))return pending;
+            // The installer and core are pinned together. Never report a
+            // previous release as a successful launch of the installed pair.
+            string build=Regex.Escape(Pins.Release.Split(' ')[0].Replace('.','-'));
+            string versions=runtime==null?"(?:1-2-3-[45]|"+build+")":build;
+            if(start<0 || !Regex.IsMatch(data.Substring(start),"^ActiveStartupSuite v"+versions+@"(\s|$)"))return pending;
             var last=data.Substring(start);
             var init=Regex.Match(last,@"SUITE_INIT1 disabled=(\d+) pid=(\d+)\b");
             if(!init.Success)return pending;
@@ -153,6 +157,10 @@ public sealed class SetupPlan {
                     status=="verified"?T("비교만 완료","Comparison only"):why=="missing"?T("대상 없음","Not installed"):
                     status=="unused"?T("조건에 맞는 호출 없음","No eligible calls"):
                     status=="unavailable"?T("연결 조건 불충족","Incompatible import"):
+                    why=="runtime"?T("이 게임 버전은 기본 처리","Original path on this game version"):
+                    why=="memory"?T("메모리 여유 부족 · 기본 처리","Insufficient memory · original path"):
+                    why=="worker"?T("작업 시작 실패 · 기본 처리","Worker failed · original path"):
+                    why=="unready"?T("준비되지 않음 · 기본 처리","Not ready · original path"):
                     why=="hook"?T("연결 실패 · 기본 처리","Connection failed · original path"):
                     why=="unsupported_or_unready"?T("미지원 또는 준비 안 됨 · 기본 처리","Unsupported or not ready · original path"):
                     why=="unsupported"?T("미지원 · 기본 처리","Unsupported · original path"):

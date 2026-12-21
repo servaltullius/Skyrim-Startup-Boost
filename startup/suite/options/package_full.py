@@ -1,4 +1,4 @@
-"""Build the offline RC 3 installer and publishable Full kit from pinned packages.
+"""Build the offline RC 4 installer and publishable Full kit from pinned packages.
 Run from repo root with Python -m startup.suite.options.package_full BASE OUT.
 BASE holds the candidate outputs used by build_options and release7/publish.
 """
@@ -16,12 +16,12 @@ from startup.suite.options import build_options as opts
 
 SOURCE = Path(__file__).parent
 EXE = "설치 시작 - Start Setup.exe"
-FULL = "Boost-Full-1.2.3.5-rc.3.zip"
-CORE = "Skyrim-Startup-Boost-SKSE-1.2.3.5-rc.3-MO2.zip"
+FULL = "Boost-Full-1.2.3.6-rc.4.zip"
+CORE = "Skyrim-Startup-Boost-SKSE-1.2.3.6-rc.4-MO2.zip"
 CS = ("Boost.cs", "Setup.cs", "SetupPlan.cs", "SetupUI.cs")
 INPUTS = {
-    CORE: "173c4adcb53984fd8f2e244a6aa48a6f871040c2e71f98303e433ada28e05158",
-    "Boost-1.2.3.5-rc.3-Sources.zip": "b626dd63187a8007277113ff0cfdddaacb700f0fd7e33c710643d66dc60ce3b9",
+    CORE: "3df5b05db2e5fb2b2852484253cbb3c4a8f04f1b846040e0440d10b1db56bcbd",
+    "Boost-1.2.3.6-rc.4-Sources.zip": "689b5593cafc7925a716868fa8ed06bca86ee01674831aba5e569863a8cd4b95",
     "Boost-Dependencies-1.2.3.1.zip": "19b4c857ad3edfb7685a91a6872fce144eed72f36e4671a5d745fc6f95e74605",
     "MO2-Refresh-Sources-B431433C54.zip": "b431433c54e90901230d875a975a3dd247d7162fafdf4619fd8882c53aaed8f8",
     "USVFS-2P.1-Sources-CDA6FB205B.zip": "cda6fb205b5080a4fb4980ae60c7ae2cdbafdf04accae94329d82a6d72eaca57",
@@ -42,12 +42,12 @@ def pins(core):
     require(opts.sha(core).lower() == INPUTS[CORE], "Core package drift")
     trials = opts.release_trials()
     originals, labels = opts.load_originals(trials)
-    head = opts.pins_source("MO2 Refresh + USVFS 2P.1", "1.2.3.5 RC 3",
+    head = opts.pins_source("MO2 Refresh + USVFS 2P.1", "1.2.3.6 RC 4",
                             list(trials), originals, trials, labels)
     with zipfile.ZipFile(core) as archive:
         files = {n: digest(archive.read(n)).upper() for n in archive.namelist()}
     previous = [nexus.BUILDS[v] + " " + ini for v, ini in (
-        (nexus.RC2, nexus.TEST7_INI), (nexus.TEST7, nexus.TEST7_INI), (nexus.RC1, nexus.TEST7_INI),
+        (nexus.RC3, nexus.TEST7_INI), (nexus.RC2, nexus.TEST7_INI), (nexus.TEST7, nexus.TEST7_INI), (nexus.RC1, nexus.TEST7_INI),
         (nexus.TEST6, nexus.TEST6_INI),
         (nexus.UNIVERSAL, "147A008B171A45A58A49C24DD7CF5A8E07D7AE028A995C311AC5E79F95FBF23C"))]
     fixtures = json.loads(Path("verification/suitePhase3/rc2.json").read_bytes())["fixtures"]
@@ -118,7 +118,7 @@ def package(base, dest, release):
                     for n in (*CS, "originals.json", "build_options.py", "package_full.py", "qa_full.ps1")})
     payload["Docs/Manager/Pins.cs"] = (dest / "Pins.cs").read_bytes()
     payload["Manual/" + CORE] = (out / CORE).read_bytes()
-    payload["Docs/RC3.md"] = (SOURCE.parent / "docs/RC3.md").read_bytes()
+    payload["Docs/RC4.md"] = (SOURCE.parent / "docs/RC4.md").read_bytes()
     payload["README.md"] = (SOURCE / "Full.md").read_bytes()
     payload[EXE] = (dest / EXE).read_bytes()
     payload["SHA256.txt"] = "".join(digest(payload[n]) + "  " + n + "\n" for n in sorted(payload)).encode()
@@ -140,7 +140,7 @@ if __name__ == "__main__":
     parser.add_argument("--package-only", action="store_true")
     parser.add_argument("--compile-only", action="store_true")
     args = parser.parse_args()
-    directory = args.base / "fullRC3/release"
+    directory = args.base / "fullRC4/release"
     if not args.package_only:
         build(args.base, args.dest, directory / "publish" / CORE)
     if not args.compile_only:

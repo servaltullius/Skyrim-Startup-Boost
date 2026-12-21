@@ -137,7 +137,7 @@ namespace startup::suite::ModexCells {
         bool onSeek(RE::TESFile* file,bool skip) {
             auto* f=current;
             if (f && f->file==file && !f->sought &&
-                reinterpret_cast<std::uintptr_t>(_ReturnAddress())==site.cache+0x4d1) {
+                reinterpret_cast<std::uintptr_t>(_ReturnAddress())==site.seekReturn) {
                 f->sought=true;
                 if (skip && f->prepare()) {
                     f->emit();
@@ -148,7 +148,7 @@ namespace startup::suite::ModexCells {
         }
         void* onInsert(void* map,void* result,U32* key,void* pair) {
             auto* f=current;
-            if (f && map==f->map && reinterpret_cast<std::uintptr_t>(_ReturnAddress())==site.cache+0x440) {
+            if (f && map==f->map && reinterpret_cast<std::uintptr_t>(_ReturnAddress())==site.insertReturn) {
                 Pair row;
                 std::memcpy(&row,pair,sizeof(row));
                 f->observe(f->file->currentform.formID,*key,row.edid.view(),row.plugin.view());
@@ -167,8 +167,10 @@ namespace startup::suite::ModexCells {
         std::scoped_lock lock(lifetime);
         if (closed || started) return;
         const auto image=GetModuleHandleW(L"Modex.dll");
-        if (image && (REL::Module::get().version()!=SKSE::RUNTIME_SSE_1_6_1170 ||
-                      !Reader{{PluginImage::mapped(image)}}.find(false)))
+        if (!image) return;
+        const auto found=Reader{{PluginImage::mapped(image)}}.find(false);
+        if (!found || found.seekReturn!=found.cache+0x4d1 ||
+            REL::Module::get().version()!=SKSE::RUNTIME_SSE_1_6_1170)
             text::start(Module::ModexCells);
     }
 #endif

@@ -19,7 +19,8 @@ def decisions(log):
         row = ROW.fullmatch(line.split("] SUITE_COMPAT ", 1)[1])
         require(row, "Malformed SUITE_COMPAT row")
         name, route, image, state, reason, *counts = row.groups()
-        require(name not in rows and ROUTES.get(name) == route, "Unexpected or duplicate decision")
+        require(name not in rows and (ROUTES.get(name) == route or
+                (name, route) in {("PhotoMode", "wic_icons"), ("KID", "plugin_filter")}), "Unexpected or duplicate decision")
         checked, used, different = map(int, counts)
         expected = "mismatch" if different else "active" if used else "verified" if checked else "native"
         require(state in ("error", expected), "Inconsistent compatibility counters")
@@ -65,7 +66,7 @@ def check_full(log, mode):
 
 def describe(log, previous=""):
     current, prior = decisions(log), decisions(previous)
-    for name in ROUTES:
+    for name in dict.fromkeys((*ROUTES, *current, *prior)):
         row = current.get(name)
         before = prior.get(name, {}).get("state")
         transition = f" was={before}" if before and (not row or before != row["state"]) else ""
@@ -74,11 +75,11 @@ def describe(log, previous=""):
             continue
         change = " image changed" if name in prior and prior[name]["image"] != row["image"] else ""
         yield (f"{name:12} {row['state']:9} {row['reason']} checked={row['checked']} "
-               f"used={row['used']} different={row['different']} image={row['image']}{change}{transition}")
+               f"used={row['used']} different={row['different']} image={row['image']} route={row['route']}{change}{transition}")
 
 
 EXTRA = {
-    "KID": r"KID_INDEX |KID_DONE ",
+    "KID": r"KID_INDEX |KID_DONE |KID_FILTER ",
     "RDF": r"RDF_PROBE |RDF_RESULT |SUITE_MODULE1 module=RaceModelProbe native=",
     "OARProjects": r"OAR_PROJECTS |OAR_DONE |OAR_DISCOVERY ",
     "OARBatch": r"OAR_BATCH_START |OAR_BATCH ",

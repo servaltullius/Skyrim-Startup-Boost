@@ -1,0 +1,1119 @@
+{
+  "previous_setup": "RC3 Full to RC4 Full to RC3 Full to stock. Both restore records, profile hashes, and five shared files checked.",
+  "candidate": "1.2.3.6-rc.4",
+  "full_sha256": "7eb9f595cccc628dc88fc95a89144351cb22682381b60b234d5caaa2b2b41d3f",
+  "setup_sha256": "838c633ee0edf72fb7ff71965cfb1a8396c975ab04e0385407283397e0a99f85",
+  "core_sha256": "3f0164c0b5d8483df49e72fa85a86ea00915664228dbb8c7676a4fe4b759e47a",
+  "core_ini_sha256": "8cbc8b2402db5076ea5d59b33d4c2a7888b60f72892d9985fe4d6f07f1c45d16",
+  "comparison": "One launch per row. Same 1.6.1170 fixture per mod set. Stock is official MO2 without Boost. Audit sets only the four dedicated audit flags and adds five KID rules on the updated fixture. Input readiness includes automated polling.",
+  "stock": [
+    {
+      "case": "prior62",
+      "mode": "stock",
+      "mod_versions": [
+        "2.2.1",
+        "3.4.0",
+        "2.0.3.1"
+      ],
+      "input_ready_s": 12.531,
+      "distribution_us": 1993,
+      "distribution": {
+        "BoostTestBook": "821/1042",
+        "BoostTestBookTwo": "147/1042"
+      },
+      "cells": 2347,
+      "raw_records": 73723,
+      "photo_missing_favorites": false,
+      "mods": {
+        "Modex.dll": "f8dc4af473b89131eecbdbe1ff19e33149b22ff73fcbb035fe5bbce0dd4bd712",
+        "po3_PhotoMode.dll": "a3599e46d8b7321075d795ba881d265cd543ffc515c3b041f4b6e90f3a63d024",
+        "po3_KeywordItemDistributor.dll": "e7526b84193e04cab0b73735698311a36c0851c3726c7ef6cf57e2c6aa2065ce"
+      },
+      "logs": {
+        "po3_PhotoMode.log": "e5b2b3adbd427f459aa24d333706eaf0af6e68468665c53314d85a08e6c93f56",
+        "po3_KeywordItemDistributor.log": "c0cd04fac78dd19c7c8bd617a238cd5946e0d39a000b4d5734d9aeca529cb58c",
+        "Modex.log": "8b3c5b914406679ff45416e46bede00af2c846eff527bb8956ace72b2f8fca96"
+      },
+      "restored": 2351,
+      "exit": 0,
+      "windows_errors": 0,
+      "dumps": 0
+    },
+    {
+      "case": "mods63",
+      "mode": "stock",
+      "mod_versions": [
+        "3.0.2",
+        "5.0.1",
+        "3.0.4"
+      ],
+      "input_ready_s": 14.096,
+      "distribution_us": 239,
+      "distribution": {
+        "BoostTestBook": "821/1042",
+        "BoostTestBookTwo": "147/1042"
+      },
+      "cells": 2347,
+      "raw_records": 73723,
+      "photo_missing_favorites": true,
+      "mods": {
+        "Modex.dll": "bdca47f63131972a0767bf1f6be44084dc4e85dca04f6811e83822759086f5a4",
+        "po3_PhotoMode.dll": "a0d431489c68858ccb2e022bf3e512859bfe2e4fe82f133132f82028f3451956",
+        "po3_KeywordItemDistributor.dll": "5191d62c0baf864146c5c4dfed9b5d3143f48013d4fa936e309a1244297b6496"
+      },
+      "logs": {
+        "po3_PhotoMode.log": "11fb390a121f6730093d28374489b68107398166e8ea57dbcf8a788646d18926",
+        "po3_KeywordItemDistributor.log": "4c5e75fd573a97a13bee3d0c25fc2a81d324ad20f1c003c2fadba5f595092425",
+        "Modex.log": "d17e02e89e3c0d577850e631d26b82cb67578ce3cc733fc182b7596e46e75325"
+      },
+      "restored": 2351,
+      "exit": 0,
+      "windows_errors": 0,
+      "dumps": 0,
+      "photo_imgui_ms": 1620
+    }
+  ],
+  "first_candidate": [
+    {
+      "case": "prior60",
+      "mode": "first",
+      "mod_versions": [
+        "2.2.1",
+        "3.4.0",
+        "2.0.3.1"
+      ],
+      "input_ready_s": 12.605,
+      "distribution_us": 1966,
+      "distribution": {
+        "BoostTestBook": "821/1042",
+        "BoostTestBookTwo": "147/1042"
+      },
+      "cells": 2347,
+      "raw_records": 73723,
+      "photo_missing_favorites": false,
+      "mods": {
+        "Modex.dll": "f8dc4af473b89131eecbdbe1ff19e33149b22ff73fcbb035fe5bbce0dd4bd712",
+        "po3_PhotoMode.dll": "a3599e46d8b7321075d795ba881d265cd543ffc515c3b041f4b6e90f3a63d024",
+        "po3_KeywordItemDistributor.dll": "e7526b84193e04cab0b73735698311a36c0851c3726c7ef6cf57e2c6aa2065ce"
+      },
+      "logs": {
+        "po3_PhotoMode.log": "ae6bed26f74c1347f62caa2e17b78a6e887bfd9565590fe634cb762f9b37dcf8",
+        "po3_KeywordItemDistributor.log": "29e8b00a24071d0858853edef9d212197dccff99f817c6313f07618a0d6f2844",
+        "Modex.log": "1ee502f1a31363d47d9cd550dd345a495754714cebd7d44065b78e55b6829364",
+        "ActiveStartupSuite.log": "edc4e8e37cf55194185b02cab6f8c416c5517939934f766176c7b5d261031683"
+      },
+      "restored": 2351,
+      "exit": 0,
+      "windows_errors": 0,
+      "dumps": 0,
+      "routes": {
+        "Modex": {
+          "route": "cell_stream",
+          "image": "69c831c3-002c2000",
+          "state": "active",
+          "reason": "applied",
+          "checked": 1,
+          "used": 7,
+          "different": 0
+        },
+        "PhotoMode": {
+          "route": "wic",
+          "image": "69886a30-003d7000",
+          "state": "active",
+          "reason": "applied",
+          "checked": 1,
+          "used": 5,
+          "different": 0
+        }
+      },
+      "cell_sequence": "1cc94d810c1d0693"
+    },
+    {
+      "case": "mods61",
+      "mode": "first",
+      "mod_versions": [
+        "3.0.2",
+        "5.0.1",
+        "3.0.4"
+      ],
+      "input_ready_s": 12.648,
+      "distribution_us": 370,
+      "distribution": {
+        "BoostTestBook": "821/1042",
+        "BoostTestBookTwo": "147/1042"
+      },
+      "cells": 2347,
+      "raw_records": 73723,
+      "photo_missing_favorites": true,
+      "mods": {
+        "Modex.dll": "bdca47f63131972a0767bf1f6be44084dc4e85dca04f6811e83822759086f5a4",
+        "po3_PhotoMode.dll": "a0d431489c68858ccb2e022bf3e512859bfe2e4fe82f133132f82028f3451956",
+        "po3_KeywordItemDistributor.dll": "5191d62c0baf864146c5c4dfed9b5d3143f48013d4fa936e309a1244297b6496"
+      },
+      "logs": {
+        "po3_PhotoMode.log": "6fa04eaf608eae634064172779a7913fe299262497248fb619a8135a8f84661d",
+        "po3_KeywordItemDistributor.log": "c606ddd83dfe3fd19fcd53117013a551294b3e2df18c26da7455423da0f53c9f",
+        "Modex.log": "5207dadbef96f488bd35eb6d5f7ea08edf4b621ad62a6e2ac284673e4a45c90c",
+        "ActiveStartupSuite.log": "5f0abdcadda1f1eec6645576dcf6b1851576bb1e27adb8ed7d0afc32cce993d5"
+      },
+      "restored": 2351,
+      "exit": 0,
+      "windows_errors": 0,
+      "dumps": 0,
+      "photo_imgui_ms": 11,
+      "routes": {
+        "Modex": {
+          "route": "cell_stream",
+          "image": "6ac520db-00315000",
+          "state": "active",
+          "reason": "applied",
+          "checked": 1,
+          "used": 7,
+          "different": 0
+        },
+        "PhotoMode": {
+          "route": "wic_icons",
+          "image": "6aa3dbe6-00401000",
+          "state": "active",
+          "reason": "applied",
+          "checked": 8,
+          "used": 129,
+          "different": 0
+        },
+        "KID": {
+          "route": "plugin_filter",
+          "image": "6b168387-001ba000",
+          "state": "active",
+          "reason": "applied",
+          "checked": 28,
+          "used": 2056,
+          "different": 0
+        }
+      },
+      "cell_sequence": "1cc94d810c1d0693"
+    }
+  ],
+  "audit": [
+    {
+      "case": "prior74",
+      "mode": "audit",
+      "mod_versions": [
+        "2.2.1",
+        "3.4.0",
+        "2.0.3.1"
+      ],
+      "input_ready_s": 12.299,
+      "distribution_us": 2324,
+      "distribution": {
+        "BoostTestBook": "821/1042",
+        "BoostTestBookTwo": "147/1042"
+      },
+      "cells": 2347,
+      "raw_records": 73723,
+      "photo_missing_favorites": false,
+      "mods": {
+        "Modex.dll": "f8dc4af473b89131eecbdbe1ff19e33149b22ff73fcbb035fe5bbce0dd4bd712",
+        "po3_PhotoMode.dll": "a3599e46d8b7321075d795ba881d265cd543ffc515c3b041f4b6e90f3a63d024",
+        "po3_KeywordItemDistributor.dll": "e7526b84193e04cab0b73735698311a36c0851c3726c7ef6cf57e2c6aa2065ce"
+      },
+      "logs": {
+        "po3_PhotoMode.log": "5fb62547dbd492722341f7c34bdfa06dc143881f2c5767560b6074513f87e7de",
+        "po3_KeywordItemDistributor.log": "14e3c4da6b99ce4859a47c5528a2acd95ce96e296e36d519df932576e6ce17f8",
+        "Modex.log": "2efe386ca5812fa64bb97c02ac47d44daa679edd9c2eccfbef8cc3832ab4e38e",
+        "ActiveStartupSuite.log": "6c2d6b1c7b79c157c77319bc38c4a3c6f82e666e190cb524bb6bb2e7400ab6cb"
+      },
+      "restored": 2351,
+      "exit": 0,
+      "windows_errors": 0,
+      "dumps": 0,
+      "routes": {
+        "Modex": {
+          "route": "cell_stream",
+          "image": "69c831c3-002c2000",
+          "state": "verified",
+          "reason": "audit",
+          "checked": 8,
+          "used": 0,
+          "different": 0
+        },
+        "PhotoMode": {
+          "route": "wic",
+          "image": "69886a30-003d7000",
+          "state": "verified",
+          "reason": "audit",
+          "checked": 6,
+          "used": 0,
+          "different": 0
+        }
+      },
+      "cell_sequence": "1cc94d810c1d0693"
+    },
+    {
+      "case": "mods75",
+      "mode": "audit",
+      "mod_versions": [
+        "3.0.2",
+        "5.0.1",
+        "3.0.4"
+      ],
+      "input_ready_s": 12.261,
+      "distribution_us": 500,
+      "distribution": {
+        "BoostProbeEither": "968/1042",
+        "BoostProbeExcept": "821/1042",
+        "BoostProbeOmit": "221/1042",
+        "BoostProbeLinked": "821/1042",
+        "BoostTestBook": "821/1042",
+        "BoostTestBookTwo": "147/1042",
+        "BoostProbeString": "821/1042"
+      },
+      "cells": 2347,
+      "raw_records": 73723,
+      "photo_missing_favorites": true,
+      "mods": {
+        "Modex.dll": "bdca47f63131972a0767bf1f6be44084dc4e85dca04f6811e83822759086f5a4",
+        "po3_PhotoMode.dll": "a0d431489c68858ccb2e022bf3e512859bfe2e4fe82f133132f82028f3451956",
+        "po3_KeywordItemDistributor.dll": "5191d62c0baf864146c5c4dfed9b5d3143f48013d4fa936e309a1244297b6496"
+      },
+      "logs": {
+        "po3_PhotoMode.log": "748db93dd10eb40c0efb43d215ed97b155b91ddb6d40d9b110d355f8c63e42dc",
+        "po3_KeywordItemDistributor.log": "93d9beff20f2df8713d20345260e9bf400e43fbdd9e1bd1c2d2de9e89ecb78a4",
+        "Modex.log": "f26198ec542398113a75f81103b72ca75d539efdf20994bede46418430d21165",
+        "ActiveStartupSuite.log": "253d1728414b13b9ccbd301f85abee4def30f762b8f1d961cff0fe0fd1f7e13c"
+      },
+      "restored": 2351,
+      "exit": 0,
+      "windows_errors": 0,
+      "dumps": 0,
+      "photo_imgui_ms": 39,
+      "routes": {
+        "Modex": {
+          "route": "cell_stream",
+          "image": "6ac520db-00315000",
+          "state": "verified",
+          "reason": "audit",
+          "checked": 8,
+          "used": 0,
+          "different": 0
+        },
+        "PhotoMode": {
+          "route": "wic_icons",
+          "image": "6aa3dbe6-00401000",
+          "state": "verified",
+          "reason": "audit",
+          "checked": 137,
+          "used": 0,
+          "different": 0
+        },
+        "KID": {
+          "route": "plugin_filter",
+          "image": "6b168387-001ba000",
+          "state": "verified",
+          "reason": "audit",
+          "checked": 5210,
+          "used": 0,
+          "different": 0
+        }
+      },
+      "cell_sequence": "1cc94d810c1d0693"
+    }
+  ],
+  "verified": [
+    {
+      "case": "prior76",
+      "runtime": "1.6.1170",
+      "skse": "2.2.8",
+      "full": true,
+      "core": true,
+      "menu_only": false,
+      "profile": "Runtime prev QA",
+      "mo2": "2.5.2-refresh",
+      "usvfs": "0.5.7.2-pr99-alpha.9-opt.2p.1",
+      "mo2_refresh_us": [
+        3401,
+        2200
+      ],
+      "game_start_s": 1.033,
+      "data_marker_s": 5.971,
+      "menu_s": 11.673,
+      "input_ready_s": 12.214,
+      "cell": "0x00032AE7",
+      "save_pair": true,
+      "reload_same_cell": true,
+      "read_retries": 0,
+      "restored_files": 2351,
+      "windows_errors": 0,
+      "dumps": 0,
+      "exit_code": 0,
+      "crash_logger": 0,
+      "modules_sha256": {
+        "skyrimse.exe": "c434208894f07f604b852f29b8edc3a58c4de63de783373733e72b2b73f33be9",
+        "usvfs_x64.dll": "36abf51b12bf2bd276e966d599d9a5b3d16c2e7ba626ddda6de43fbce101505d",
+        "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+        "activestartupsuite.dll": "3f0164c0b5d8483df49e72fa85a86ea00915664228dbb8c7676a4fe4b759e47a",
+        "modex.dll": "f8dc4af473b89131eecbdbe1ff19e33149b22ff73fcbb035fe5bbce0dd4bd712",
+        "po3_keyworditemdistributor.dll": "e7526b84193e04cab0b73735698311a36c0851c3726c7ef6cf57e2c6aa2065ce",
+        "po3_photomode.dll": "a3599e46d8b7321075d795ba881d265cd543ffc515c3b041f4b6e90f3a63d024"
+      },
+      "mo2_start_utc": "2026-12-21T14:47:57.9926350Z",
+      "mo2_sha256": "73f34ade32e5100b83116f0837b90eb080fcb726f8fafd2ac93757fa1371c1a8",
+      "evidence_sha256": {
+        "ActiveStartupSuite.Loader.log": "004c330d83f67aeb92d26956c6f9a0ce281998be1a78253ae916b7a6438804e0",
+        "ActiveStartupSuite.log": "f532595f9b2ad0c2a3d4757b932690e9c211caa6ea9b851507ee66fdf658b763",
+        "devbench.log": "0f0e1150d42b14f0329b54510c1c5762f636e568a18f82d8278f4046c0fd3350",
+        "Modex.log": "9462f4a902c8367c2da07cbf8ba22ab127710c995fcc3f0dc1042bd058ffa3d3",
+        "po3_KeywordItemDistributor.log": "a91a254b7c51079adce3404daf7721e925c75200e4c176c22858a406d971b9a8",
+        "po3_PhotoMode.log": "0b87f63301f992137783e7ef78cf5a5774e72efcc0362b3c8a4b2e4efe3d1e54",
+        "skse64.log": "322f793f9816bc28cab55c19430b6ff5bd8c731cf2c0684b2265d2da0f2de18e"
+      },
+      "kid": {
+        "BoostTestBook": "821/1042",
+        "BoostTestBookTwo": "147/1042"
+      },
+      "modex_cells": 2347,
+      "modex_records": 73723,
+      "kid_accepted": 968,
+      "helper_summary": "12-21 23:48 · 메뉴 도달 · 공통 3/3 · 모드 전용 3 · 문자 변환 0",
+      "helper_common_lines": [
+        "PluginFileMap",
+        "BSStringPoolFast",
+        "DynamicCastCache"
+      ],
+      "dedicated": {
+        "Modex": {
+          "route": "cell_stream",
+          "image": "69c831c3-002c2000",
+          "state": "active",
+          "reason": "applied",
+          "checked": 1,
+          "used": 7,
+          "different": 0
+        },
+        "PhotoMode": {
+          "route": "wic",
+          "image": "69886a30-003d7000",
+          "state": "active",
+          "reason": "applied",
+          "checked": 1,
+          "used": 5,
+          "different": 0
+        }
+      },
+      "mod_calls": {
+        "Modex": 7,
+        "PhotoMode": 5
+      },
+      "registered_modules": 27,
+      "setup_rollback": true,
+      "common_at_data_loaded": {
+        "PluginFileMap": "active reads=16 checked=16 different=0",
+        "BSStringPoolFast": "active hits=605337 checked=604 different=0",
+        "DynamicCastCache": "active hits=905216 checked=975 different=0"
+      },
+      "files_mapped": 8,
+      "shaders": 12673,
+      "text": {},
+      "integrations": {
+        "CRDW": [
+          "native",
+          "missing"
+        ],
+        "MenuFonts": [
+          "native",
+          "missing"
+        ],
+        "PGLite": [
+          "native",
+          "missing"
+        ],
+        "Wheeler": [
+          "native",
+          "missing"
+        ],
+        "OARRefresh": [
+          "native",
+          "missing"
+        ],
+        "OARNames": [
+          "native",
+          "missing"
+        ],
+        "Modex": [
+          "active",
+          "applied"
+        ],
+        "PhotoMode": [
+          "active",
+          "applied"
+        ]
+      },
+      "child_calls": 5017,
+      "child_direct": 0,
+      "font_hits": 10,
+      "cell_sequence": "1cc94d810c1d0693",
+      "activation_retries": 0,
+      "mods": {
+        "case": "prior76",
+        "mode": "final",
+        "mod_versions": [
+          "2.2.1",
+          "3.4.0",
+          "2.0.3.1"
+        ],
+        "input_ready_s": 12.214,
+        "distribution_us": 2312,
+        "distribution": {
+          "BoostTestBook": "821/1042",
+          "BoostTestBookTwo": "147/1042"
+        },
+        "cells": 2347,
+        "raw_records": 73723,
+        "photo_missing_favorites": false,
+        "mods": {
+          "Modex.dll": "f8dc4af473b89131eecbdbe1ff19e33149b22ff73fcbb035fe5bbce0dd4bd712",
+          "po3_PhotoMode.dll": "a3599e46d8b7321075d795ba881d265cd543ffc515c3b041f4b6e90f3a63d024",
+          "po3_KeywordItemDistributor.dll": "e7526b84193e04cab0b73735698311a36c0851c3726c7ef6cf57e2c6aa2065ce"
+        },
+        "logs": {
+          "po3_PhotoMode.log": "0b87f63301f992137783e7ef78cf5a5774e72efcc0362b3c8a4b2e4efe3d1e54",
+          "po3_KeywordItemDistributor.log": "a91a254b7c51079adce3404daf7721e925c75200e4c176c22858a406d971b9a8",
+          "Modex.log": "9462f4a902c8367c2da07cbf8ba22ab127710c995fcc3f0dc1042bd058ffa3d3",
+          "ActiveStartupSuite.log": "f532595f9b2ad0c2a3d4757b932690e9c211caa6ea9b851507ee66fdf658b763"
+        },
+        "restored": 2351,
+        "exit": 0,
+        "windows_errors": 0,
+        "dumps": 0,
+        "routes": {
+          "Modex": {
+            "route": "cell_stream",
+            "image": "69c831c3-002c2000",
+            "state": "active",
+            "reason": "applied",
+            "checked": 1,
+            "used": 7,
+            "different": 0
+          },
+          "PhotoMode": {
+            "route": "wic",
+            "image": "69886a30-003d7000",
+            "state": "active",
+            "reason": "applied",
+            "checked": 1,
+            "used": 5,
+            "different": 0
+          }
+        },
+        "cell_sequence": "1cc94d810c1d0693"
+      }
+    },
+    {
+      "case": "mods77",
+      "runtime": "1.6.1170",
+      "skse": "2.2.8",
+      "full": true,
+      "core": true,
+      "menu_only": false,
+      "profile": "Runtime prev QA",
+      "mo2": "2.5.2-refresh",
+      "usvfs": "0.5.7.2-pr99-alpha.9-opt.2p.1",
+      "mo2_refresh_us": [
+        3487,
+        2318
+      ],
+      "game_start_s": 1.035,
+      "data_marker_s": 5.99,
+      "menu_s": 11.697,
+      "input_ready_s": 12.224,
+      "cell": "0x00032AE7",
+      "save_pair": true,
+      "reload_same_cell": true,
+      "read_retries": 0,
+      "restored_files": 2351,
+      "windows_errors": 0,
+      "dumps": 0,
+      "exit_code": 0,
+      "crash_logger": 0,
+      "modules_sha256": {
+        "skyrimse.exe": "c434208894f07f604b852f29b8edc3a58c4de63de783373733e72b2b73f33be9",
+        "usvfs_x64.dll": "36abf51b12bf2bd276e966d599d9a5b3d16c2e7ba626ddda6de43fbce101505d",
+        "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+        "activestartupsuite.dll": "3f0164c0b5d8483df49e72fa85a86ea00915664228dbb8c7676a4fe4b759e47a",
+        "modex.dll": "bdca47f63131972a0767bf1f6be44084dc4e85dca04f6811e83822759086f5a4",
+        "po3_keyworditemdistributor.dll": "5191d62c0baf864146c5c4dfed9b5d3143f48013d4fa936e309a1244297b6496",
+        "po3_photomode.dll": "a0d431489c68858ccb2e022bf3e512859bfe2e4fe82f133132f82028f3451956"
+      },
+      "mo2_start_utc": "2026-12-21T14:49:12.7911431Z",
+      "mo2_sha256": "73f34ade32e5100b83116f0837b90eb080fcb726f8fafd2ac93757fa1371c1a8",
+      "evidence_sha256": {
+        "ActiveStartupSuite.Loader.log": "81caa5c396f90809139de0ad11fac9afe4bcfcaa8b45874ddce47842568bf6fe",
+        "ActiveStartupSuite.log": "de09697470ef5bfec1083a750ec40eb6c0bbcc073499e31cf383875fd8193ec5",
+        "devbench.log": "07f21b6bbf9995a06520ed04f013701d3f9099b0a292e27b3d3855f52e190c36",
+        "Modex.log": "2e89347b7b9d274b7707df3bfb225fd53c0c0d688396decbb86d761165f749fc",
+        "po3_KeywordItemDistributor.log": "c7846062d79c04c71a2f814262a8a284a015b1a034c73f18ef4a93c150a5238b",
+        "po3_PhotoMode.log": "2ac5aaa4f70c78a1d5f09d99d8c8d497c2cf9c34e45e4713937c5c7b6cdd2173",
+        "skse64.log": "90fc092fe5024a741ee216ecd462d0ab4c80249b845b1ad50985d4c27f5a629c"
+      },
+      "kid": {
+        "BoostTestBook": "821/1042",
+        "BoostTestBookTwo": "147/1042"
+      },
+      "modex_cells": 2347,
+      "modex_records": 73723,
+      "kid_text_limit": "No eligible calls in this two-rule trial. KID filter reported separately.",
+      "kid_path": "plugin_filter",
+      "helper_summary": "12-21 23:50 · 메뉴 도달 · 공통 3/3 · 모드 전용 3 · 문자 변환 2",
+      "helper_common_lines": [
+        "PluginFileMap",
+        "BSStringPoolFast",
+        "DynamicCastCache"
+      ],
+      "dedicated": {
+        "Modex": {
+          "route": "cell_stream",
+          "image": "6ac520db-00315000",
+          "state": "active",
+          "reason": "applied",
+          "checked": 1,
+          "used": 7,
+          "different": 0
+        },
+        "PhotoMode": {
+          "route": "wic_icons",
+          "image": "6aa3dbe6-00401000",
+          "state": "active",
+          "reason": "applied",
+          "checked": 8,
+          "used": 129,
+          "different": 0
+        },
+        "KID": {
+          "route": "plugin_filter",
+          "image": "6b168387-001ba000",
+          "state": "active",
+          "reason": "applied",
+          "checked": 28,
+          "used": 2056,
+          "different": 0
+        }
+      },
+      "mod_calls": {
+        "Modex": 7,
+        "PhotoMode": 129,
+        "KID": 2056
+      },
+      "registered_modules": 27,
+      "setup_rollback": true,
+      "common_at_data_loaded": {
+        "PluginFileMap": "active reads=16 checked=16 different=0",
+        "BSStringPoolFast": "active hits=605404 checked=604 different=0",
+        "DynamicCastCache": "active hits=905216 checked=975 different=0"
+      },
+      "files_mapped": 8,
+      "shaders": 12673,
+      "text": {
+        "Modex": {
+          "state": "active",
+          "checked": 7,
+          "used": 981,
+          "different": 0,
+          "restored": 1
+        },
+        "PhotoMode": {
+          "state": "active",
+          "checked": 4,
+          "used": 936,
+          "different": 0,
+          "restored": 1
+        },
+        "KID": {
+          "state": "unused",
+          "checked": 0,
+          "used": 0,
+          "different": 0,
+          "restored": 1
+        }
+      },
+      "integrations": {
+        "CRDW": [
+          "native",
+          "missing"
+        ],
+        "MenuFonts": [
+          "native",
+          "missing"
+        ],
+        "PGLite": [
+          "native",
+          "missing"
+        ],
+        "Wheeler": [
+          "native",
+          "missing"
+        ],
+        "OARRefresh": [
+          "native",
+          "missing"
+        ],
+        "OARNames": [
+          "native",
+          "missing"
+        ],
+        "Modex": [
+          "active",
+          "applied"
+        ],
+        "PhotoMode": [
+          "active",
+          "applied"
+        ],
+        "KID": [
+          "active",
+          "applied"
+        ]
+      },
+      "child_calls": 5017,
+      "child_direct": 0,
+      "font_hits": 10,
+      "cell_sequence": "1cc94d810c1d0693",
+      "activation_retries": 0,
+      "mods": {
+        "case": "mods77",
+        "mode": "final",
+        "mod_versions": [
+          "3.0.2",
+          "5.0.1",
+          "3.0.4"
+        ],
+        "input_ready_s": 12.224,
+        "distribution_us": 256,
+        "distribution": {
+          "BoostTestBook": "821/1042",
+          "BoostTestBookTwo": "147/1042"
+        },
+        "cells": 2347,
+        "raw_records": 73723,
+        "photo_missing_favorites": true,
+        "mods": {
+          "Modex.dll": "bdca47f63131972a0767bf1f6be44084dc4e85dca04f6811e83822759086f5a4",
+          "po3_PhotoMode.dll": "a0d431489c68858ccb2e022bf3e512859bfe2e4fe82f133132f82028f3451956",
+          "po3_KeywordItemDistributor.dll": "5191d62c0baf864146c5c4dfed9b5d3143f48013d4fa936e309a1244297b6496"
+        },
+        "logs": {
+          "po3_PhotoMode.log": "2ac5aaa4f70c78a1d5f09d99d8c8d497c2cf9c34e45e4713937c5c7b6cdd2173",
+          "po3_KeywordItemDistributor.log": "c7846062d79c04c71a2f814262a8a284a015b1a034c73f18ef4a93c150a5238b",
+          "Modex.log": "2e89347b7b9d274b7707df3bfb225fd53c0c0d688396decbb86d761165f749fc",
+          "ActiveStartupSuite.log": "de09697470ef5bfec1083a750ec40eb6c0bbcc073499e31cf383875fd8193ec5"
+        },
+        "restored": 2351,
+        "exit": 0,
+        "windows_errors": 0,
+        "dumps": 0,
+        "photo_imgui_ms": 11,
+        "routes": {
+          "Modex": {
+            "route": "cell_stream",
+            "image": "6ac520db-00315000",
+            "state": "active",
+            "reason": "applied",
+            "checked": 1,
+            "used": 7,
+            "different": 0
+          },
+          "PhotoMode": {
+            "route": "wic_icons",
+            "image": "6aa3dbe6-00401000",
+            "state": "active",
+            "reason": "applied",
+            "checked": 8,
+            "used": 129,
+            "different": 0
+          },
+          "KID": {
+            "route": "plugin_filter",
+            "image": "6b168387-001ba000",
+            "state": "active",
+            "reason": "applied",
+            "checked": 28,
+            "used": 2056,
+            "different": 0
+          }
+        },
+        "cell_sequence": "1cc94d810c1d0693"
+      }
+    },
+    {
+      "case": "se78",
+      "runtime": "1.5.97",
+      "skse": "2.0.20",
+      "full": true,
+      "core": true,
+      "menu_only": false,
+      "profile": "Runtime se QA",
+      "mo2": "2.5.2-refresh",
+      "usvfs": "0.5.7.2-pr99-alpha.9-opt.2p.1",
+      "mo2_refresh_us": [
+        920,
+        539
+      ],
+      "game_start_s": 0.992,
+      "data_marker_s": 10.956,
+      "menu_s": 16.686,
+      "input_ready_s": 17.193,
+      "cell": "0x00032AE7",
+      "save_pair": true,
+      "reload_same_cell": true,
+      "read_retries": 0,
+      "restored_files": 2351,
+      "windows_errors": 0,
+      "dumps": 0,
+      "exit_code": 0,
+      "crash_logger": 0,
+      "modules_sha256": {
+        "skyrimse.exe": "693e5a51ea2680119a68620bcf5080e81745549872b5d06bbd3f51131b67abab",
+        "usvfs_x64.dll": "36abf51b12bf2bd276e966d599d9a5b3d16c2e7ba626ddda6de43fbce101505d",
+        "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+        "openanimationreplacer.dll": "a433cf83af7878dcad14177fd6ff209fbe5dba5059741f18b4df82e24400af4e",
+        "po3_keyworditemdistributor.dll": "ea433391eacf0c45f43bdae8b644cbb5476df87cc5d23e301313810d9715efd9",
+        "wheeler.dll": "84c335ca9dc56e10354cc9d005dc7e547f4315eb0600b0ca7f19c36fbfe0923d",
+        "activestartupsuite.dll": "3f0164c0b5d8483df49e72fa85a86ea00915664228dbb8c7676a4fe4b759e47a"
+      },
+      "mo2_start_utc": "2026-12-21T14:50:26.8152949Z",
+      "mo2_sha256": "73f34ade32e5100b83116f0837b90eb080fcb726f8fafd2ac93757fa1371c1a8",
+      "evidence_sha256": {
+        "ActiveStartupSuite.Loader.log": "26ec0bb2fcc823a04a736549ba4c501043adc09d7cc8d04272dd8b0c105aae41",
+        "ActiveStartupSuite.log": "67d58b1f95a14920ed9ee59818d6c5b3a61995161d9fe5700d200bd3d69830aa",
+        "devbench.log": "5e484115f457dafccd8f8bfd4971717a4d52df149f54ba28286dca7df7b2d715",
+        "po3_KeywordItemDistributor.log": "f34fd5fedafd186c001a162228fe73a2b60fe4874824c04f3ed22d10d9f7decc",
+        "skse64.log": "e5d5425f70a42cd93acacb5be100a96bd0e976c81ff7243506f1e9737e00f23f"
+      },
+      "kid": {
+        "BoostTestBook": "821/1041",
+        "BoostTestBookTwo": "147/1041"
+      },
+      "oar_exit": "verified",
+      "kid_accepted": 968,
+      "helper_summary": "12-21 23:51 · 메뉴 도달 · 공통 3/3 · 모드 전용 1 · 문자 변환 0",
+      "helper_common_lines": [
+        "PluginFileMap",
+        "BSStringPoolFast",
+        "DynamicCastCache"
+      ],
+      "dedicated": {},
+      "mod_calls": {},
+      "registered_modules": 27,
+      "setup_rollback": true,
+      "common_at_data_loaded": {
+        "PluginFileMap": "active reads=5 checked=5 different=0",
+        "BSStringPoolFast": "active hits=614330 checked=590 different=0",
+        "DynamicCastCache": "active hits=901120 checked=965 different=0"
+      },
+      "files_mapped": 5,
+      "shaders": 12678,
+      "text": {},
+      "integrations": {
+        "CRDW": [
+          "native",
+          "missing"
+        ],
+        "MenuFonts": [
+          "native",
+          "missing"
+        ],
+        "Modex": [
+          "native",
+          "missing"
+        ],
+        "PGLite": [
+          "native",
+          "missing"
+        ],
+        "Wheeler": [
+          "native",
+          "runtime"
+        ],
+        "PhotoMode": [
+          "native",
+          "missing"
+        ],
+        "OARRefresh": [
+          "native",
+          "runtime_or_existing"
+        ],
+        "OARNames": [
+          "native",
+          "absent_runtime_or_existing"
+        ]
+      },
+      "child_calls": 5017,
+      "child_direct": 0,
+      "font_hits": 0
+    },
+    {
+      "case": "ae79",
+      "runtime": "1.7.104",
+      "skse": "2.3.1",
+      "full": true,
+      "core": true,
+      "menu_only": false,
+      "profile": "Runtime ae QA",
+      "mo2": "2.5.2",
+      "usvfs": "0.5.7.2-pr99-alpha.9-opt.2p.1",
+      "mo2_refresh_us": [],
+      "game_start_s": 1.093,
+      "data_marker_s": 5.846,
+      "menu_s": 11.777,
+      "input_ready_s": 12.317,
+      "cell": "0x00032AE7",
+      "save_pair": true,
+      "reload_same_cell": true,
+      "read_retries": 0,
+      "restored_files": 2351,
+      "windows_errors": 0,
+      "dumps": 0,
+      "exit_code": 0,
+      "crash_logger": 0,
+      "modules_sha256": {
+        "skyrimse.exe": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+        "usvfs_x64.dll": "36abf51b12bf2bd276e966d599d9a5b3d16c2e7ba626ddda6de43fbce101505d",
+        "devbench.dll": "4c8de5c10a481050ceb04bcb5e5f2f72536fd7ccdc7dfee3da596e7e6064a6e7",
+        "activestartupsuite.dll": "3f0164c0b5d8483df49e72fa85a86ea00915664228dbb8c7676a4fe4b759e47a",
+        "menueventclock.dll": "02e9881f553f74a8c6002c737aa4d157d0ae882672e7aa59859a5d162827a149"
+      },
+      "mo2_start_utc": "2026-12-21T14:51:42.3197566Z",
+      "mo2_sha256": "442b354a8f34754da0048654c44d27f51628feba54ce46c3187cf58d6c43e622",
+      "evidence_sha256": {
+        "ActiveStartupSuite.Loader.log": "4847835e4e11b13eeec16811ceb38b30777a08374b8d39397ce0e16216c03c6d",
+        "ActiveStartupSuite.log": "0bb8b43b7dfb6e93a039a0d4b8b2e350cc7c554798664e41d3fc265315871491",
+        "devbench.log": "d4b7ac34235fb39d7095ba412616a4bccaa58c4d9ae4ebbe1de9a889570626fe",
+        "skse64.log": "d8289c7cd923cb949cfa2dd96f8554a46fd55e76cbaaf1c5e9f039524cc6f159"
+      },
+      "helper_summary": "12-21 23:52 · 메뉴 도달 · 공통 3/3 · 모드 전용 0 · 문자 변환 0",
+      "helper_common_lines": [
+        "PluginFileMap",
+        "BSStringPoolFast",
+        "DynamicCastCache"
+      ],
+      "dedicated": {},
+      "mod_calls": {},
+      "registered_modules": 26,
+      "setup_rollback": true,
+      "common_at_data_loaded": {
+        "PluginFileMap": "active reads=2976 checked=2976 different=0",
+        "BSStringPoolFast": "active hits=668083 checked=584 different=0",
+        "DynamicCastCache": "active hits=1024000 checked=1093 different=0"
+      },
+      "files_mapped": 80,
+      "shaders": 12684,
+      "text": {},
+      "integrations": {
+        "CRDW": [
+          "native",
+          "missing"
+        ],
+        "MenuFonts": [
+          "native",
+          "missing"
+        ],
+        "Modex": [
+          "native",
+          "missing"
+        ],
+        "PGLite": [
+          "native",
+          "missing"
+        ],
+        "Wheeler": [
+          "native",
+          "missing"
+        ],
+        "PhotoMode": [
+          "native",
+          "missing"
+        ],
+        "OARRefresh": [
+          "native",
+          "missing"
+        ],
+        "OARNames": [
+          "native",
+          "missing"
+        ]
+      },
+      "child_calls": 6461,
+      "child_direct": 0,
+      "font_hits": 2
+    }
+  ],
+  "filter_comparison": [
+    {
+      "case": "mods80",
+      "mode": "filter",
+      "mod_versions": [
+        "3.0.2",
+        "5.0.1",
+        "3.0.4"
+      ],
+      "input_ready_s": 12.279,
+      "distribution_us": 877,
+      "distribution": {
+        "BoostTestBook": "821/1042",
+        "BoostTestBookTwo": "147/1042",
+        "BoostScale0": "821/1042",
+        "BoostScale1": "147/1042",
+        "BoostScale2": "63/1042",
+        "BoostScale3": "10/1042",
+        "BoostScale4": "968/1042",
+        "BoostScale5": "210/1042",
+        "BoostScale6": "63/1042",
+        "BoostScale7": "74/1042",
+        "BoostScale8": "821/1042",
+        "BoostScale9": "147/1042",
+        "BoostScale10": "63/1042",
+        "BoostScale11": "10/1042",
+        "BoostScale12": "968/1042",
+        "BoostScale13": "210/1042",
+        "BoostScale14": "63/1042",
+        "BoostScale15": "74/1042",
+        "BoostScale16": "821/1042",
+        "BoostScale17": "147/1042",
+        "BoostScale18": "63/1042",
+        "BoostScale19": "10/1042",
+        "BoostScale20": "968/1042",
+        "BoostScale21": "210/1042",
+        "BoostScale22": "63/1042",
+        "BoostScale23": "74/1042"
+      },
+      "cells": 2347,
+      "raw_records": 73723,
+      "photo_missing_favorites": true,
+      "mods": {
+        "Modex.dll": "bdca47f63131972a0767bf1f6be44084dc4e85dca04f6811e83822759086f5a4",
+        "po3_PhotoMode.dll": "a0d431489c68858ccb2e022bf3e512859bfe2e4fe82f133132f82028f3451956",
+        "po3_KeywordItemDistributor.dll": "5191d62c0baf864146c5c4dfed9b5d3143f48013d4fa936e309a1244297b6496"
+      },
+      "logs": {
+        "po3_PhotoMode.log": "18ec2a3c7b6afafc1076e15bbd08754405c9ab502c134d9d60ef1d728e345460",
+        "po3_KeywordItemDistributor.log": "b461539e109786ae80f07627cf8104af1ff034936dcfecee1fe1c630e7637cc6",
+        "Modex.log": "8eb608c0de4e0f1327ad17c12717ab9fc3c4994502765a253e095a2f450dcceb",
+        "ActiveStartupSuite.log": "0def42da4d3457165893217e28f309de24ef5822f4308066937bb2e89c197181"
+      },
+      "restored": 2351,
+      "exit": 0,
+      "windows_errors": 0,
+      "dumps": 0,
+      "photo_imgui_ms": 11,
+      "routes": {
+        "Modex": {
+          "route": "cell_stream",
+          "image": "6ac520db-00315000",
+          "state": "active",
+          "reason": "applied",
+          "checked": 1,
+          "used": 7,
+          "different": 0
+        },
+        "PhotoMode": {
+          "route": "wic_icons",
+          "image": "6aa3dbe6-00401000",
+          "state": "active",
+          "reason": "applied",
+          "checked": 8,
+          "used": 129,
+          "different": 0
+        }
+      },
+      "cell_sequence": "1cc94d810c1d0693",
+      "rules_hash": "bac5ff1809ace261db9208f86405f0ddc68da64c0365e47d95ca49c198fdc1cd"
+    },
+    {
+      "case": "mods81",
+      "mode": "filter",
+      "mod_versions": [
+        "3.0.2",
+        "5.0.1",
+        "3.0.4"
+      ],
+      "input_ready_s": 12.108,
+      "distribution_us": 860,
+      "distribution": {
+        "BoostTestBook": "821/1042",
+        "BoostTestBookTwo": "147/1042",
+        "BoostScale0": "821/1042",
+        "BoostScale1": "147/1042",
+        "BoostScale2": "63/1042",
+        "BoostScale3": "10/1042",
+        "BoostScale4": "968/1042",
+        "BoostScale5": "210/1042",
+        "BoostScale6": "63/1042",
+        "BoostScale7": "74/1042",
+        "BoostScale8": "821/1042",
+        "BoostScale9": "147/1042",
+        "BoostScale10": "63/1042",
+        "BoostScale11": "10/1042",
+        "BoostScale12": "968/1042",
+        "BoostScale13": "210/1042",
+        "BoostScale14": "63/1042",
+        "BoostScale15": "74/1042",
+        "BoostScale16": "821/1042",
+        "BoostScale17": "147/1042",
+        "BoostScale18": "63/1042",
+        "BoostScale19": "10/1042",
+        "BoostScale20": "968/1042",
+        "BoostScale21": "210/1042",
+        "BoostScale22": "63/1042",
+        "BoostScale23": "74/1042"
+      },
+      "cells": 2347,
+      "raw_records": 73723,
+      "photo_missing_favorites": true,
+      "mods": {
+        "Modex.dll": "bdca47f63131972a0767bf1f6be44084dc4e85dca04f6811e83822759086f5a4",
+        "po3_PhotoMode.dll": "a0d431489c68858ccb2e022bf3e512859bfe2e4fe82f133132f82028f3451956",
+        "po3_KeywordItemDistributor.dll": "5191d62c0baf864146c5c4dfed9b5d3143f48013d4fa936e309a1244297b6496"
+      },
+      "logs": {
+        "po3_PhotoMode.log": "7ef1ef355187edccff7d938def32dff5eda9a767239178260ea8a628582f7824",
+        "po3_KeywordItemDistributor.log": "9b0324387664cc8404048f31beab1e4974e4d5e201e258c111a0da27820f732c",
+        "Modex.log": "6309e359b75c58b8246608106b12fd9fed08901a61f8a67739ba9fe5116c7518",
+        "ActiveStartupSuite.log": "d730561eda829bb06d9592caa96e7f62cd510e15f29a3236626f51fe18dc2997"
+      },
+      "restored": 2351,
+      "exit": 0,
+      "windows_errors": 0,
+      "dumps": 0,
+      "photo_imgui_ms": 10,
+      "routes": {
+        "Modex": {
+          "route": "cell_stream",
+          "image": "6ac520db-00315000",
+          "state": "active",
+          "reason": "applied",
+          "checked": 1,
+          "used": 7,
+          "different": 0
+        },
+        "PhotoMode": {
+          "route": "wic_icons",
+          "image": "6aa3dbe6-00401000",
+          "state": "active",
+          "reason": "applied",
+          "checked": 8,
+          "used": 129,
+          "different": 0
+        },
+        "KID": {
+          "route": "plugin_filter",
+          "image": "6b168387-001ba000",
+          "state": "active",
+          "reason": "applied",
+          "checked": 168,
+          "used": 26924,
+          "different": 0
+        }
+      },
+      "cell_sequence": "1cc94d810c1d0693",
+      "rules_hash": "bac5ff1809ace261db9208f86405f0ddc68da64c0365e47d95ca49c198fdc1cd"
+    }
+  ]
+}

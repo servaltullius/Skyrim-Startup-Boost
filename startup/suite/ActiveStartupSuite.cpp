@@ -42,7 +42,7 @@ namespace startup::suite {
             return candidate == runtime;
         }
 #ifdef STARTUP_RUNTIME_170104
-        constexpr REL::Version version{1, 2, 3, 5};
+        constexpr REL::Version version{1, 2, 3, 6};
         static_assert(moduleCount == 27);
 #elif defined(STARTUP_LIVE_WALK)
         constexpr REL::Version version{1, 2, 3, 1};
@@ -281,6 +281,9 @@ namespace startup::suite {
             };
             switch (m->type) {
             case Bus::kPostLoad:
+#ifdef STARTUP_IMAGE_TRIAL
+                if (canStart(Module::Images)) invokeModule(Module::Images, Images::prepare);
+#endif
 #ifdef STARTUP_RUNTIME_170104
                 if (canStart(Module::ModexCells)) invokeModule(Module::ModexCells, ModexCells::probeText);
                 if (canStart(Module::KidIndex)) invokeModule(Module::KidIndex, KidIndex::probeText);
@@ -421,7 +424,12 @@ namespace startup::suite {
                     } else SKSE::log::warn("Startup menu event source unavailable");
                 }
 #ifdef STARTUP_RUNTIME_170104
-                if (!registered) text::finish();
+                if (!registered) {
+                    text::finish();
+#ifdef STARTUP_IMAGE_TRIAL
+                    if (config.allows(Module::Images)) invokeModule(Module::Images, Images::finish);
+#endif
+                }
 #endif
 #ifdef STARTUP_OAR_NAME_SCAN
 #ifdef STARTUP_MODEX_CELLS

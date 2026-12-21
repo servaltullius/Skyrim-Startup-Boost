@@ -1,6 +1,10 @@
-# Skyrim Startup Boost – SKSE | RC 3 and previous test releases
+# Skyrim Startup Boost – SKSE | RC 4 and previous test releases
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
+
+## RC 4 · 1.2.3.6
+
+Use the RC 4 sources and the same dependencies and switches as RC 3. Verify the DLL with `tests/check_universal_exports.py --rc4` and build the MO2 archive with `startup.suite.package_nexus --rc4`. The Full installer sources and pinned inputs are in Docs/Manager. Use its package_full.py with fullRC4 as the output directory under the build root. No third-party game or mod files are included.
 
 ## RC 3 · 1.2.3.5
 

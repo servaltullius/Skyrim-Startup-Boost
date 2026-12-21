@@ -4,6 +4,7 @@
 #include "../startup/pixels/ImageSite.h"
 #include "../startup/suite/RaceProbeSite.h"
 #include "../startup/suite/ScopedImport.h"
+#include "../startup/kid/PluginFilter.h"
 #include <cstdio>
 
 using namespace startup::suite;
@@ -28,7 +29,9 @@ static int inspect(HMODULE mod, std::wstring_view feature) {
         const auto nt = image.read<IMAGE_NT_HEADERS64>(image.read<DWORD>(offsetof(IMAGE_DOS_HEADER, e_lfanew)));
         image.base = nt.OptionalHeader.ImageBase;
         match = bool(RaceModelProbe::Image{image}.find());
-    } else if (feature != L"KID") return 7;
+    } else if (feature == L"KID") {
+        match = bool(KidFilter::Reader{{image}}.find());
+    } else return 7;
     ScopedImport widen{"MultiByteToWideChar", nullptr}, narrow{"WideCharToMultiByte", nullptr};
     const bool conversions = widen.locate(mod, "kernel32.dll") && narrow.locate(mod, "kernel32.dll");
     std::printf("site=%d resize=%d text_imports=%d\n", int(match), int(resize), int(conversions));

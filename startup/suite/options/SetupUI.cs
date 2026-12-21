@@ -125,7 +125,7 @@ public sealed class Manager : Form {
             }
         };
         Add(new Label(),"Skyrim Startup Boost",28,11,393,38,27,true);
-        var edition=new Label(); Add(edition,"FULL   /   1.2.3.5 RC 3      "+T("설치 및 복구","SETUP & RECOVERY"),30,48,392,24,13,true);
+        var edition=new Label(); Add(edition,"FULL   /   1.2.3.6 RC 4      "+T("설치 및 복구","SETUP & RECOVERY"),30,48,392,24,13,true);
         edition.ForeColor=Gold;
         Add(language,T("English","한국어"),689,25,97,34,14);
         language.Click+=(s,e)=>{ReloadLanguage=true;Close();};
@@ -292,7 +292,7 @@ public sealed class Manager : Form {
         LabelText(hint,plan.Busy??result??(active?T("선택한 프로필에서 SKSE로 실행한 후 ‘다시 확인’을 누르세요.",
             "Launch SKSE with this profile, then refresh here."):issue??T("아래 항목을 확인하세요.","Review the checks below.")),Muted);
         Row(0,issue!=null?wait:c!=null && c.Present?T("파일 확인","Verified"):T("설치 예정","Ready"),
-            issue!=null?Short(issue):T("RC 3 · 게임, SKSE, Address Library 확인","RC 3 · game, SKSE and Address Library checked"),
+            issue!=null?Short(issue):T("RC 4 · 게임, SKSE, Address Library 확인","RC 4 · game, SKSE and Address Library checked"),
             issue!=null?Warn:c!=null && c.Present?Good:Gold);
         Row(1,c==null?wait:c.Enabled?T("활성화","Enabled"):c.CanInstall?T("활성화 예정","Ready"):T("비활성","Off"),
             c==null?Short(issue):c.Manual!=null?T("수동 설치 · MO2에서 관리","Manual · managed in MO2"):
@@ -323,7 +323,7 @@ public sealed class Manager : Form {
             plan.LogWarning || blocked?Warn:Muted);
     }
     void ShowReport() {
-        string body="Skyrim Startup Boost · Full 1.2.3.5 RC 3\r\n"+
+        string body="Skyrim Startup Boost · Full 1.2.3.6 RC 4\r\n"+
             String.Join("\r\n",Enumerable.Range(0,5).Select(i=>new[]{"SKSE","Profile","MO2","USVFS","SKSE log"}[i]+
                 "    "+badges[i].Text+"    "+captions[i].Text))+"\r\n\r\n"+plan.Details;
         using(var box=new Form{Text=T("상세 결과","Detailed results"),StartPosition=FormStartPosition.CenterParent,
@@ -337,7 +337,7 @@ public sealed class Manager : Form {
                     string safe=String.Join("\r\n",plan.Details.Split('\n').Where(x=>
                         Regex.IsMatch(x,@"^(ModOrganizer\.exe|usvfs_(proxy_)?x(86|64)\.(dll|exe))    .+    [A-F0-9]{64}\s*$") ||
                         ((x.Contains("    used=") || x.Contains("    checks=")) && x.Contains(" different=") && !x.Contains("\\"))));
-                    Clipboard.SetText("Full RC 3 · "+(plan.Core==null?"?":plan.Core.Runtime)+"\r\n"+
+                    Clipboard.SetText("Full RC 4 · "+(plan.Core==null?"?":plan.Core.Runtime)+"\r\n"+
                         String.Join(" / ",badges.Take(4).Select(b=>b.Text))+"\r\n"+plan.Log+"\r\n"+safe);
                     copy.Text=T("복사했습니다","Copied");
                 } catch(Exception err){copy.Text=err.Message;}

@@ -1,18 +1,18 @@
 # Skyrim Startup Boost – SKSE
 
-## 1.2.3.5 RC 3 · Full 베타
+## 1.2.3.6 RC 4 · Full 베타
 
-**[Full ZIP 다운로드](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.5-rc.3/Boost-Full-1.2.3.5-rc.3.zip)** · [실제 도우미 화면 6장](verification/suitePhase3/rc3-setup/README.md) · [릴리스와 소스](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.5-rc.3) · [체크섬](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.5-rc.3/SHA256.txt)
+Steam Windows x64 1.5.97 / 1.6.1170 / 1.7.104용입니다. [설치 조건과 복구](startup/suite/options/Full.md)를 먼저 확인하세요. 같은 MO2를 쓰는 모든 게임과 프로필에 영향을 주는 공용 옵션은 끌 수 있습니다.
 
-Steam Windows x64 1.5.97 / 1.6.1170 / 1.7.104용입니다. [설치 조건과 복구](startup/suite/options/Full.md)를 먼저 확인하세요. Full을 게임과 MO2 밖에 풀고 **설치 시작 - Start Setup.exe**를 실행합니다. Manual 안의 본체는 중복 설치하지 마세요.
+**[RC 4 Full ZIP 다운로드](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.6-rc.4/Boost-Full-1.2.3.6-rc.4.zip)** · [도우미의 실제 적용 화면](verification/suitePhase3/rc4-setup/README.md) · [릴리스와 소스](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.4) · [체크섬](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.6-rc.4/SHA256.txt)
 
-1. 프로필과 세이브·캐시를 백업하고 복제 프로필을 선택합니다. 공용 옵션은 같은 MO2를 사용하는 모든 게임에 영향을 줍니다.
-2. 1.7.104에서는 MO2 원본 유지와 USVFS를 권장합니다. 기존 공용 파일 5개가 설치돼 있다면 본체를 켠 상태에서 **공용 파일 복구 → USVFS 적용만 선택 → 공용 옵션 적용**으로 전환하세요.
-3. 같은 프로필로 SKSE를 실행하고 게임과 MO2를 종료합니다. **다시 확인**에서 최근 실행 시각과 공통·모드 전용·문자 변환 결과를 확인하세요. [실측과 제한](verification/suitePhase3/RESULTS.md#rc-3-full-실게임-검증)
+1. 프로필과 세이브·캐시를 백업합니다. 게임과 MO2를 닫고 별도 폴더에 압축을 풀어 **설치 시작 - Start Setup.exe**에서 복제 프로필을 고르세요. Manual 안의 본체는 중복 설치하지 마세요.
+2. 이전판 모드 폴더와 복구 기록을 보존하세요. 1.7.104에서는 MO2 원본과 USVFS를 권장합니다. 기존 공용 파일 5개를 전환하려면 본체를 켠 상태에서 **공용 파일 복구 → USVFS 적용만 선택 → 공용 옵션 적용** 순으로 진행합니다.
+3. 같은 프로필에서 SKSE로 메인 메뉴까지 들어간 뒤 게임과 MO2를 닫고 **다시 확인**을 누르세요. 1.6.1170 시험에서 Modex·KID·Photo Mode 구버전과 업데이트 조합 모두 **모드 전용 3**을 확인했습니다. [버전별 결과와 한계](verification/suitePhase3/RESULTS.md#rc-4-full-실게임-검증)
 
-**Full beta for Steam.** Extract outside MO2 and the game, run Start Setup and select a cloned profile. RC 3 keeps stock MO2 by default on 1.7.104. Shared changes affect all games using that MO2. [Installation and recovery](startup/suite/options/Full.md#english) · [Compatibility](startup/suite/docs/RC3.md#english)
+**Full beta for Steam.** Back up first. Extract outside MO2 and the game, run Start Setup and select a cloned profile. Shared options affect all games using this MO2. The updated Modex, KID and Photo Mode paths were tested on 1.6.1170. [Installation and recovery](startup/suite/options/Full.md#english) · [Compatibility](startup/suite/docs/RC4.md#english)
 
-[이전 RC 2 Full 베타](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.4-rc.2)
+[RC 3 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.5-rc.3) · [RC 2 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.4-rc.2)
 
 ## 이전 배포판 · Test 7
 

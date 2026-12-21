@@ -99,17 +99,17 @@ namespace startup::suite::Images {
                 }
                 return true;
             }
-            bool collectPhotos() {
+            bool collectPhotos(bool buttons=false) {
                 const auto com=CoInitializeEx(nullptr,COINIT_MULTITHREADED);
                 if (FAILED(com)) return false;
                 struct Done { ~Done(){ CoUninitialize(); } } done;
-                const fs::path path(L"Data\\Interface\\PhotoMode\\Overlays");
+                const fs::path path(buttons?L"Data/Interface/ImGuiIcons/Icons":L"Data\\Interface\\PhotoMode\\Overlays");
                 if (!fs::is_directory(path) || fs::is_symlink(path)) return false;
                 std::size_t count{};
                 for (const auto& item:fs::recursive_directory_iterator(path)) {
                     if (cancel.load() || ++count>256) return false;
                     if (item.path().extension()!=L".png" || item.is_symlink() || !item.is_regular_file()) continue;
-                    if (photos.size()>=24) break;
+                    if (photos.size()>=(buttons?256u:24u)) break;
                     // At most 24 originals (760 MiB) and, only with additional
                     // headroom, 24 QHD surfaces (338 MiB). No persistent cache.
                     records::File file(item.path());
@@ -119,20 +119,21 @@ namespace startup::suite::Images {
                     DWORD n{};
                     if (!id.assign(file.h) || id.info.nFileSizeLow>32u*1024*1024 ||
                         !ReadFile(file.h,header,sizeof(header),&n,nullptr) || n!=sizeof(header) ||
-                        !expected.read(header)) continue;
-                    const auto name=item.path().wstring();
+                        !expected.read(header) || (buttons && (expected.w>256 || expected.h>256 ||
+                            id.info.nFileSizeLow>512u*1024))) continue;
+                    const auto name=buttons?item.path().generic_wstring():item.path().wstring();
                     auto [it,unique]=photos.try_emplace(name,reinterpret_cast<Release>(photo.release));
                     if (!unique) return false;
                     auto& overlay=it->second;
                     alignas(16) Byte emptyCallback[64]{};
-                    if (decode(name.c_str(),0x20,nullptr,&overlay.data,emptyCallback)!=S_OK ||
+                    if (decode(name.c_str(),buttons?0x21:0x20,nullptr,&overlay.data,emptyCallback)!=S_OK ||
                         !overlay.data.valid() || overlay.data.width!=expected.w || overlay.data.height!=expected.h ||
                         !id.matches(file.h)) {
                         photos.erase(it);
                         continue;
                     }
                     overlay.id=id;
-                    if (resizeActive && expected.w==3840 && expected.h==2160 && !cancel.load()) {
+                    if (!buttons && resizeActive && expected.w==3840 && expected.h==2160 && !cancel.load()) {
                         auto& result=overlay.scaled;
                         if (resizeNative(overlay.data.image,2560,1440,cubicFilter,&result)!=S_OK ||
                             !result.valid() || result.width!=2560 || result.height!=1440 ||
@@ -314,6 +315,82 @@ namespace startup::suite::Images {
         }
         void* iconTargets[2]{};
         void* photoTargets[1]{};
+        // Newer Photo Mode consumes icons in parallel before InputLoaded.
+        // Keep GPU upload and scaling in the plugin. Only move a decoded
+        // surface once, under the lock, to a verified empty destination.
+        std::mutex buttonLock;
+        std::shared_ptr<Work> buttonWork;
+        bool buttonHandled{},buttonInstalled{},buttonOpen{},buttonAudit{};
+        constexpr compat::Feature buttonsFeature{"PhotoMode",L"po3_PhotoMode.dll","wic_icons"};
+        DWORD WINAPI buildButtons(void* raw) noexcept {
+            std::unique_ptr<std::shared_ptr<Work>> ref(static_cast<std::shared_ptr<Work>*>(raw));
+            auto& w=**ref;
+            try {
+                if (w.collectPhotos(true) && !w.cancel.load()) w.photosReady.store(true);
+            } catch (...) {}
+            return 0;
+        }
+        HRESULT onButton(const wchar_t* path,unsigned flags,void* metadata,Scratch* dst,void* callback) {
+            if (reinterpret_cast<std::uintptr_t>(_ReturnAddress())!=photo.caller || flags!=0x21 ||
+                !path || !dst || !callback || metadata || dst->count || dst->bytes || dst->image || dst->pixels)
+                return decode(path,flags,metadata,dst,callback);
+            void* fn{};
+            std::memcpy(&fn,static_cast<Byte*>(callback)+56,8);
+            if (!fn) try {
+                // The producer publishes an immutable map. File operations
+                // and fallback decodes must not serialize parallel consumers.
+                std::shared_ptr<Work> state;
+                {
+                    std::lock_guard lock(buttonLock);
+                    if (buttonOpen && buttonWork->photosReady.load()) state=buttonWork;
+                }
+                if (state) {
+                    auto it=state->photos.find(std::wstring_view(path));
+                    if (it!=state->photos.end()) {
+                        records::File file(fs::path{path});
+                        if (it->second.id.matches(file.h)) {
+                            std::unique_lock lock(buttonLock);
+                            auto& src=it->second.data;
+                            if (buttonOpen && !photos.different && src.valid()) {
+                                ++photos.eligible;
+                                photos.pixels+=src.width*src.height;
+                                if (buttonAudit || !sizes.contains(src.width,src.height,src.format)) {
+                                    ++photos.checked;
+                                    const auto hr=decode(path,flags,metadata,dst,callback);
+                                    if (hr!=S_OK || !dst->valid() ||
+                                        std::memcmp(dst,&src,offsetof(Scratch,image)) ||
+                                        std::memcmp(src.pixels,dst->pixels,src.bytes)) ++photos.different;
+                                    else sizes.remember(src.width,src.height,src.format);
+                                    return hr;
+                                }
+                                // Exact 88-byte layout, empty target and the
+                                // plugin's own Release on both sides.
+                                *dst=std::exchange(src,Scratch{});
+                                ++photos.used;
+                                return S_OK;
+                            }
+                        }
+                    }
+                }
+            } catch (...) {}
+            return decode(path,flags,metadata,dst,callback);
+        }
+        void closeButtons(const char* failure=nullptr) {
+            if (!buttonInstalled) return;
+            bool ready{};
+            {
+                std::lock_guard lock(buttonLock);
+                buttonOpen=false;
+                ready=buttonWork->photosReady.load();
+                buttonWork->cancel.store(true);
+                buttonWork.reset();
+            }
+            const auto status=SuiteMinHook::disableTargets(photoTargets);
+            if (failure || !ready) buttonsFeature.report(failure?failure:"unready",0,0,0,status!=MH_OK);
+            else buttonsFeature.finish(buttonAudit,photos.checked,photos.used,photos.different,status!=MH_OK);
+            photos.log("buttons");
+            buttonInstalled=false;
+        }
         bool installIcons() {
             if (!wheel) return false;
             iconTargets[0]=reinterpret_cast<void*>(wheel.parse);
@@ -329,6 +406,44 @@ namespace startup::suite::Images {
                 decode && SuiteMinHook::enableTargets(photoTargets)==MH_OK;
         }
     }
+    void prepare() {
+        std::scoped_lock lock(lifetime);
+        if (closed || buttonHandled || !REL::Module::IsAE()) return;
+        const auto module=GetModuleHandleW(L"po3_PhotoMode.dll");
+        const auto candidate=Reader{{PluginImage::mapped(module)}}.photo();
+        if (!candidate.buttons) return;
+        // The icon path is consumed before DataLoaded. Once identified it
+        // owns the sole PhotoMode decision, even if preparation fails.
+        buttonHandled=true;
+        if (REL::Module::get().version()!=SKSE::RUNTIME_SSE_1_6_1170)
+            return buttonsFeature.report("runtime");
+        MEMORYSTATUSEX mem{};
+        mem.dwLength=sizeof(mem);
+        if (!GlobalMemoryStatusEx(&mem) || mem.ullAvailPhys<(6ull<<30) || mem.ullAvailPageFile<(6ull<<30))
+            return buttonsFeature.report("memory");
+        std::shared_ptr<Work> state;
+        std::unique_ptr<std::shared_ptr<Work>> job;
+        try {
+            state=std::make_shared<Work>();
+            job=std::make_unique<std::shared_ptr<Work>>(state);
+        } catch (...) { return buttonsFeature.report("memory"); }
+        photo=candidate;
+        buttonAudit=settings().audit(Module::Images);
+        photoTargets[0]=reinterpret_cast<void*>(photo.load);
+        if (SuiteMinHook::initialize()!=MH_OK ||
+            MH_CreateHook(photoTargets[0],reinterpret_cast<void*>(&onButton),reinterpret_cast<void**>(&decode))!=MH_OK ||
+            !decode || Reader{{PluginImage::mapped(module)}}.photo()!=photo ||
+            SuiteMinHook::enableTargets(photoTargets)!=MH_OK) return buttonsFeature.report("hook");
+        buttonInstalled=true;
+        {
+            std::lock_guard guard(buttonLock);
+            buttonWork=state;
+            buttonOpen=true;
+        }
+        auto* raw=job.release();
+        if (auto thread=CreateThread(nullptr,0,buildButtons,raw,0,nullptr)) CloseHandle(thread);
+        else { delete raw; closeButtons("worker"); }
+    }
     void start() {
         std::scoped_lock lock(lifetime);
         if (closed || active) return;
@@ -341,19 +456,25 @@ namespace startup::suite::Images {
         mem.dwLength=sizeof(mem);
         if (!GlobalMemoryStatusEx(&mem) || mem.ullAvailPhys<(6ull<<30) || mem.ullAvailPageFile<(6ull<<30)) {
             compat::icons.report("memory");
-            compat::photos.report("memory");
+            if (!buttonHandled) compat::photos.report("memory");
             SKSE::log::info("IMAGES skipped=memory");
             return;
         }
         const Reader reader{{PluginImage::mapped(GetModuleHandleW(L"po3_PhotoMode.dll"))}};
-        photo=reader.photo();
+        if (!buttonHandled) {
+            photo=reader.photo();
+            if (photo.buttons) {
+                buttonHandled=true;
+                buttonsFeature.report("unready");
+            }
+        }
 #ifdef STARTUP_RUNTIME_170104
-        if (!photo) text::start(Module::Images);
+        if (!photo || photo.buttons) text::start(Module::Images);
 #endif
         wheel=Reader{{PluginImage::mapped(GetModuleHandleW(L"wheeler.dll"))}}.wheel();
-        const bool hooks=(wheel || photo) && SuiteMinHook::initialize()==MH_OK;
+        const bool hooks=(wheel || (photo && !photo.buttons)) && SuiteMinHook::initialize()==MH_OK;
         iconActive=hooks && installIcons();
-        photoActive=hooks && installPhotos();
+        photoActive=hooks && !photo.buttons && installPhotos();
         if (photoActive && mem.ullAvailPhys>=(8ull<<30) && mem.ullAvailPageFile>=(8ull<<30) &&
             GetSystemMetrics(SM_CXSCREEN)==2560 && GetSystemMetrics(SM_CYSCREEN)==1440) {
             resizeTarget=reinterpret_cast<void*>(reader.cubic(photo));
@@ -362,7 +483,7 @@ namespace startup::suite::Images {
                 SuiteMinHook::enableTargets({&resizeTarget,1})==MH_OK;
         }
         if (!iconActive) compat::icons.report(wheel?"hook":"unsupported");
-        if (!photoActive) compat::photos.report(photo?"hook":"unsupported");
+        if (!photoActive && !buttonHandled) compat::photos.report(photo?"hook":"unsupported");
         if (!iconActive && !photoActive) return;
         audit=settings().audit(Module::Images);
         const auto owner=GetCurrentThreadId();
@@ -386,6 +507,7 @@ namespace startup::suite::Images {
         std::scoped_lock lock(lifetime);
         if (closed) return;
         closed=true;
+        closeButtons();
         if (!active) return;
         const auto a=iconGate.finish(),b=photoGate.finish();
         work->cancel.store(true);
@@ -414,8 +536,8 @@ namespace startup::suite::Images {
         SKSE::log::info("PHOTO_RESIZE installed={} native={} checked={} used={} different={} disable={}",
             int(resizeActive),resizes.native,resizes.checked,resizes.used,resizes.different,int(z));
         icons.log("icons");
-        photos.log("photos");
-        SKSE::log::info("IMAGE_RESULT ready={} other={} disable={}",int(iconsReady && photosReady),
+        if (photoActive) photos.log("photos");
+        SKSE::log::info("IMAGE_RESULT ready={} other={} disable={}",int((!iconActive || iconsReady) && (!photoActive || photosReady)),
             int(a.other || b.other),int(x!=MH_OK || y!=MH_OK || z!=MH_OK));
         work.reset();
     }

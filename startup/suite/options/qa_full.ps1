@@ -65,12 +65,36 @@ function Save-Preview($key,$korean){
   finally{$bmp.Dispose()}
  }finally{$form.Dispose();$io.GetField('Korean').SetValue($null,$true)}
 }
+# Check the same version filter used when inspecting an installed core.
+$inspect=$plan.GetMethod('InspectLog',[Reflection.BindingFlags]'NonPublic,Static')
+$tag=$asm.GetType('Pins').GetField('Release').GetRawConstantValue().Split(' ')[0].Replace('.','-')
+$sample="$Root\version.log"
+foreach($build in @($tag,'1-2-3-5',($tag+'0'))){
+ $buf=[Text.StringBuilder]::new()
+ Write-Text $sample ("[I] ActiveStartupSuite v$build"+[Environment]::NewLine+
+   "[I] SUITE_INIT1 disabled=0 pid=2"+[Environment]::NewLine+
+   "[I] SUITE_COMPAT feature=KID route=plugin_filter image=10000000-00100000 state=active reason=applied checked=1 used=2 different=0"+[Environment]::NewLine+
+   "[I] SUITE_MENU1 pid=2")
+ $status=$inspect.Invoke($null,[object[]]@($sample,[datetime]::MinValue,$buf,$false,'1.6.1170'))
+ Assert-Result ($status.Contains('모드 전용 1 ') -eq ($build -eq $tag)) "log version $build $status"
+}
+foreach($reason in 'runtime','memory','worker','unready','unsupported'){
+ $buf=[Text.StringBuilder]::new()
+ Write-Text $sample ("[I] ActiveStartupSuite v$tag"+[Environment]::NewLine+
+   "[I] SUITE_INIT1 disabled=0 pid=2"+[Environment]::NewLine+
+   "[I] SUITE_COMPAT feature=PhotoMode route=wic_icons image=10000000-00100000 state=native reason=$reason checked=0 used=0 different=0"+[Environment]::NewLine+
+   "[I] SUITE_MENU1 pid=2")
+ $status=$inspect.Invoke($null,[object[]]@($sample,[datetime]::MinValue,$buf,$false,'1.6.1170'))
+ Assert-Result ($status.Contains('모드 전용 0 ') -and !$status.Contains('연결 실패') -and $buf.ToString().Contains($reason)) "cause $reason $status"
+}
+'PASS current and stale core versions, KID filter evidence, five native reasons'
+"Previous package "+[IO.Path]::GetFileName($Test7)+" "+(Get-FileHash -LiteralPath $Test7).Hash
 Save-Preview 'start' $true
 foreach($key in 'prev','se','ae'){
  $dir="$Root\$key"
  $exe="$dir\ModOrganizer.exe";$ini="$dir\ModOrganizer.ini"
  $list="$dir\profiles\$profile\modlist.txt";$other="$dir\profiles\second\modlist.txt"
- $journal="$dir\profiles\$profile\SkyrimStartupBoost-1235.restore"
+ $journal="$dir\profiles\$profile\SkyrimStartupBoost-1236.restore"
  $folder="$dir\mods\$name"
  foreach($path in 'mods','profiles\second',"profiles\$profile",'overwrite','dlls'){
   $null=[IO.Directory]::CreateDirectory("$dir\$path")
@@ -180,7 +204,7 @@ foreach($key in 'prev','se','ae'){
   $copy="$dir\profiles\복제"
   $null=[IO.Directory]::CreateDirectory($copy)
   [IO.File]::Copy($list,"$copy\modlist.txt")
-  [IO.File]::Copy($journal,"$copy\SkyrimStartupBoost-1235.restore")
+  [IO.File]::Copy($journal,"$copy\SkyrimStartupBoost-1236.restore")
   $cloned=[Activator]::CreateInstance($plan,[object[]]@($exe,$ini,'복제'))
   Assert-Result ($cloned.Core.Relocated -and $cloned.Core.Active) 'copied record'
   $null=$cloned.Execute('restore-core',$false)
@@ -241,18 +265,18 @@ foreach($key in 'prev','se','ae'){
   $null=$p.Execute('install',$false)
   Assert-Result ((Read-Text "$dir\usvfs_x64.dll") -ceq 'unknown') 'unknown was replaced'
   $null=(New-Plan).Execute('restore-core',$false)
-  $manual="$dir\mods\Manual RC3"
+  $manual="$dir\mods\Manual RC4"
   $stream=$asm.GetManifestResourceStream('Core.zip')
   $manualZip=New-Object IO.Compression.ZipArchive($stream)
   try{[IO.Compression.ZipFileExtensions]::ExtractToDirectory($manualZip,$manual)}
   finally{$manualZip.Dispose();$stream.Dispose()}
-  Write-Text $list ("+Manual RC3"+[Environment]::NewLine+$old)
+  Write-Text $list ("+Manual RC4"+[Environment]::NewLine+$old)
   $p=New-Plan
-  Assert-Result ($p.Core.Active -and !$p.Core.Undo -and !$p.CanStart($false)) 'manual RC 3 duplicate'
+  Assert-Result ($p.Core.Active -and !$p.Core.Undo -and !$p.CanStart($false)) 'manual RC 4 duplicate'
   Write-Text $list $old
   Write-Text $ini ((Read-Text $ini).Replace('gamePath=@ByteArray(','gamePath=@ByteArray(Z:/missing/'))
   Assert-Result (!(New-Plan).CanStart($false)) 'missing game'
-  'PASS unsupported shared file, core only, manual RC3 and missing game'
+  'PASS unsupported shared file, core only, manual RC4 and missing game'
  }
 }
 if($Log){

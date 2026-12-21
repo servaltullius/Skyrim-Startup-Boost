@@ -1,4 +1,4 @@
-# Skyrim Startup Boost · Full 1.2.3.5 RC 3
+# Skyrim Startup Boost · Full 1.2.3.6 RC 4
 
 **처음이라면 Full ZIP을 게임과 MO2 밖에 풀고 `설치 시작 - Start Setup.exe`를 실행하세요.** 이전 BoostManager와 Manual 폴더는 열 필요가 없습니다. 실행 파일은 서명되지 않았습니다. Windows에서 경고가 뜨면 배포처와 ZIP의 SHA-256을 먼저 대조하세요. 확인이 어렵다면 실행하지 마세요. 전체 압축을 MO2에 넣으면 설치되지 않습니다.
 
@@ -13,18 +13,20 @@
 - **전체 적용 확인 4/4**는 본체 파일, 프로필 활성화, MO2 1개와 USVFS 4개 및 공용 원본 백업이 확인된 상태입니다. 게임 실행과 단축 시간은 별도입니다.
 - **본체만 설치**가 뜨면 공용 파일 두 줄과 **상세 결과 보기**를 확인하세요. 기존 옵션이 5/5라면 유지됩니다. 공용 파일 버전이나 Qt가 다르면 교체를 건너뜁니다. MO2를 다운그레이드하지 마세요. 원본 유지 기록 없이 일부만 적용된 경우 기존 공용 파일을 먼저 복구하고 다시 확인하세요.
 - **프로필**에 기존 버전이 보이면 이 프로필에서 이전판 체크만 해제합니다. 확인된 이전 DLL·INI 조합만 전환합니다. 수정 설정, 여러 제공자, 다른 파일이 섞인 이전판은 MO2의 Data 탭에서 ActiveStartupSuite.dll과 .ini를 확인하세요. 기존 파일을 임의로 덮지 마세요. 수동 설치된 같은 본체는 MO2에서 관리하세요.
-- **최근 실행**은 문서의 My Games\Skyrim Special Edition\SKSE\ActiveStartupSuite.log에서 확인합니다. 모든 프로필이 공유하므로 시각을 대조하세요. 본체 초기화와 메뉴 도달, SUITE_COMPAT에 기록된 사용·비교·기본 처리 등을 구분합니다. 기록이 없으면 판단할 수 없습니다. 공통은 파일 읽기·문자열·형변환 중 실제 처리와 비교가 기록된 개수입니다. 모드 전용은 전용 처리와 KID 인덱스, 문자 변환은 별도로 검증된 단순 변환입니다. 모드 전용이 0이어도 다른 기능은 동작할 수 있습니다. 상세 창에서 적용되지 않은 항목과 사유를 보거나 경로와 프로필을 뺀 요약을 복사할 수 있습니다. [Core guide](Docs/RC3.md)
+- **최근 실행**은 문서의 My Games\Skyrim Special Edition\SKSE\ActiveStartupSuite.log에서 확인합니다. 모든 프로필이 공유하므로 시각을 대조하세요. 본체 초기화와 메뉴 도달, SUITE_COMPAT에 기록된 사용·비교·기본 처리 등을 구분합니다. 기록이 없으면 판단할 수 없습니다. 공통은 파일 읽기·문자열·형변환 중 실제 처리와 비교가 기록된 개수입니다. 모드 전용은 전용 처리와 KID 인덱스, 문자 변환은 별도로 검증된 단순 변환입니다. 모드 전용이 0이어도 다른 기능은 동작할 수 있습니다. 상세 창에서 적용되지 않은 항목과 사유를 보거나 경로와 프로필을 뺀 요약을 복사할 수 있습니다. [Core guide](Docs/RC4.md)
 - **손상·불일치·오류**가 나오면 게임 실행과 저장을 멈추고 해당 원본, 백업, 로그를 보존하세요. 백업이 손상되거나 없으면 폴더를 보존하고 모드팩 배포자에게 같은 버전의 원본 파일 복구를 요청하세요. 본체나 옵션을 임의로 삭제하거나 다른 관리자와 섞어 쓰지 마세요. 강제 이동을 동반한 반복 로드에서 설치·미설치 모두 충돌한 이력이 있습니다. 원인과 장기 안정성은 확인 중입니다.
+
+모드 업데이트 후에는 상세 결과에서 Modex / cell_stream, KID / plugin_filter 또는 KID 키워드 인덱스, PhotoMode / wic 또는 wic_icons를 확인하세요. TEXT는 문자 변환만 따로 집계합니다.
 
 ## 지원과 복구
 
 Windows x64, .NET Framework 4.8, VC++ x64 14.50 이상이 필요합니다. Steam 1.5.97 / 1.6.1170 / 1.7.104 각각에 SKSE64 2.0.20 / 2.2.8 / 2.3.1과 스크립트, 해당 Address Library(1.7.104는 V5)를 준비하세요. 검증한 파일만 지원하며 1.6.640·GOG·VR은 제외합니다. 로컬 고정 디스크에서 일반 폴더를 사용하세요. 연결 경로·일부 긴 경로·특수 배포 구성은 자동 설치가 제한됩니다. 공용 옵션은 MO2 2.5.2 공식판과 번들 USVFS 또는 0.5.7.2-pr99-alpha.9, VC++ x86 14.44 이상이 대상입니다.
 
-게임과 도구를 닫고 같은 EXE를 다시 실행합니다. 마지막으로 작업에 성공한 대상은 %LOCALAPPDATA%\SkyrimStartup\Setup-RC2.txt에 기록됩니다. **본체 되돌리기**는 선택한 프로필의 SkyrimStartupBoost-1235.restore 기록으로 Boost 체크 상태를 복원합니다. 다른 프로필도 쓰거나 원래 존재한 폴더, 외부로 지정한 모드 폴더는 보존할 수 있습니다. 복사·이동한 프로필은 복구 기록을 확인하고 그 프로필만 되돌립니다. 수정한 설치 폴더는 보존합니다. 이전판이 사라지거나 달라지면 다시 켜지 않고 결과를 알립니다. 이전판으로 돌아갈 계획이면 이전 모드와 백업을 보관하세요. **공용 파일 복구**는 MO2 옆 SkyrimStartupBoost.backup-v1의 원본을 사용합니다. 둘 다 설치했다면 두 복구를 각각 실행하고 결과를 확인하세요. 도우미는 세이브와 캐시를 다루지 않습니다. 필요하면 직접 보관한 사본으로 복원하세요.
+게임과 도구를 닫고 같은 EXE를 다시 실행합니다. 마지막으로 작업에 성공한 대상은 %LOCALAPPDATA%\SkyrimStartup\Setup-RC2.txt에 기록됩니다. **본체 되돌리기**는 선택한 프로필의 SkyrimStartupBoost-1236.restore 기록으로 Boost 체크 상태를 복원합니다. 다른 프로필도 쓰거나 원래 존재한 폴더, 외부로 지정한 모드 폴더는 보존할 수 있습니다. 복사·이동한 프로필은 복구 기록을 확인하고 그 프로필만 되돌립니다. 수정한 설치 폴더는 보존합니다. 이전판이 사라지거나 달라지면 다시 켜지 않고 결과를 알립니다. 이전판으로 돌아갈 계획이면 이전 모드와 백업을 보관하세요. **공용 파일 복구**는 MO2 옆 SkyrimStartupBoost.backup-v1의 원본을 사용합니다. 둘 다 설치했다면 두 복구를 각각 실행하고 결과를 확인하세요. 도우미는 세이브와 캐시를 다루지 않습니다. 필요하면 직접 보관한 사본으로 복원하세요.
 
-RC 2 도우미가 설치한 본체는 이전 모드 폴더와 복구 기록을 보관하세요. RC 3에서 본체를 되돌리면 변경되지 않은 이전판을 다시 켭니다. 공용 파일은 별도 복구 대상입니다.
+RC 2 또는 RC 3 도우미가 설치한 본체는 이전 모드 폴더와 복구 기록을 보관하세요. RC 4에서 본체를 되돌리면 변경되지 않은 이전판을 다시 켭니다. 공용 파일은 별도 복구 대상입니다.
 
-직접 설치할 경우에만 Manual 아래의 -MO2.zip 하나를 사용하세요. [Core guide](Docs/RC3.md) · 공용 파일 라이선스는 Docs/NOTICE.md, 도우미 코드는 Docs/Manager에 있습니다.
+직접 설치할 경우에만 Manual 아래의 -MO2.zip 하나를 사용하세요. [Core guide](Docs/RC4.md) · 공용 파일 라이선스는 Docs/NOTICE.md, 도우미 코드는 Docs/Manager에 있습니다.
 
 ## English
 
@@ -34,4 +36,4 @@ The installer is unsigned. Verify the source and ZIP checksum before use. The co
 
 Requires Windows x64, .NET Framework 4.8, VC++ x64 14.50+, Steam 1.5.97 / 1.6.1170 / 1.7.104 with SKSE 2.0.20 / 2.2.8 / 2.3.1 respectively, matching scripts and Address Library (V5 for 1.7.104). Shared options require verified MO2 2.5.2, bundled USVFS or 0.5.7.2-pr99-alpha.9 and VC++ x86 14.44+. Do not downgrade. Unrecognized inputs, links or conflicting providers may prevent setup.
 
-The installation checks cover files and profile activation. Choose this profile in MO2, launch SKSE to the menu, close both and refresh. The timestamped SKSE log is shared across profiles. View details for reported integrations. Missing records are inconclusive. Test only copies of saves with no missing masters. Earlier repeated reloads and forced travel crashed both with and without Boost. Stop saving on errors, preserve logs and backups. Reopen setup on the same target. Use **Undo core** for this profile and **Restore shared files** separately for all users of this MO2. Saves and caches need your own backups. [Core guide](Docs/RC3.md)
+The installation checks cover files and profile activation. Choose this profile in MO2, launch SKSE to the menu, close both and refresh. The timestamped SKSE log is shared across profiles. View details for reported integrations. Missing records are inconclusive. Test only copies of saves with no missing masters. Earlier repeated reloads and forced travel crashed both with and without Boost. Stop saving on errors, preserve logs and backups. Reopen setup on the same target. Use **Undo core** for this profile and **Restore shared files** separately for all users of this MO2. Saves and caches need your own backups. [Core guide](Docs/RC4.md)

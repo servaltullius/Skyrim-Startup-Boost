@@ -9,6 +9,7 @@ namespace startup::suite::Images {
     };
     struct Photo {
         std::uintptr_t load{},caller{},release{},move{};
+        bool buttons{};
         explicit operator bool() const noexcept { return load!=0; }
         bool operator==(const Photo&) const = default;
     };
@@ -46,8 +47,14 @@ namespace startup::suite::Images {
             Photo result;
             for (auto row:functions) {
                 const Index p=row.BeginAddress;
-                if (row.EndAddress!=p+0x4d3 || !shape(p,0xfd,0x424bee08760c127eull,{0x2b,0x48,0x67,0xfd})) continue;
-                const auto wic=relative(p+0xfd);
+                const bool legacy=row.EndAddress==p+0x4d3 &&
+                    shape(p,0xfd,0x424bee08760c127eull,{0x2b,0x48,0x67,0xfd});
+                // LoadImpl now requests FORCE_RGB | IGNORE_SRGB. Only the
+                // verified empty ScratchImage construction and call matter.
+                if (!legacy && (row.EndAddress<p+0xf5 ||
+                    !shape(p,0xf5,0x6da815f7ac909853ull,{0x3d,0x60,0xf5}))) continue;
+                const auto caller=p+(legacy?0xfd:0xf5);
+                const auto wic=relative(caller);
                 if (!functionStart(wic,0x617) ||
                     !shape(wic,0x617,0x09801c5ac810cfe4ull,{0x20,0x64,0x81,0xa5,0xbd,0xec,0x10f,0x12c,0x152,0x175,0x190,0x1d8,
                         0x20c,0x22f,0x24a,0x272,0x2bd,0x2d7,0x2f6,0x32e,0x337,0x35f,0x386,0x3a6,
@@ -55,6 +62,11 @@ namespace startup::suite::Images {
                 const auto release=relative(wic+0xbd);
                 if (release!=relative(wic+0x534) || !functionStart(release,0x5a) ||
                     !shape(release,0x5a,0x71e18dae773fa450ull,{0x24,0x36})) continue;
+                if (!legacy) {
+                    if (result) return {};
+                    result={base+wic,base+caller,base+release,0,true};
+                    continue;
+                }
                 for (auto fn:functions) {
                     const Index m=fn.BeginAddress;
                     if (fn.EndAddress!=m+0x79 || !shape(m,0x79,0x873e1a0bebdb1eebull,{0x1a}) ||

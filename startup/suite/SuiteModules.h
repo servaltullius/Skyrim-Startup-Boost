@@ -142,7 +142,7 @@ namespace startup::suite {
     namespace MenuFaces { void start(); void finish(); }
 #endif
 #ifdef STARTUP_IMAGE_TRIAL
-    namespace Images { void start(); void finish(); }
+    namespace Images { void prepare(); void start(); void finish(); }
 #endif
 #ifdef STARTUP_PG_RULES
     namespace PgRules { void start(); void finish(); }

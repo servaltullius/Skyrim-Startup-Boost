@@ -4,6 +4,9 @@
 #include "KidLayout.h"
 #include "RuntimeIndex.h"
 #include <intrin.h>
+#ifdef STARTUP_RUNTIME_170104
+#include "PluginFilterRuntime.h"
+#endif
 
 namespace startup::suite::KidIndex {
     namespace {
@@ -300,6 +303,8 @@ namespace startup::suite::KidIndex {
             !build.item.matches(image) || !build.lower.matches(image) ||
             !build.destroy.matches(image) || !build.addKeywords.matches(image)) {
 #ifdef STARTUP_RUNTIME_170104
+            if (KidFilter::start(settings().audit(Module::KidIndex) ||
+                settings().audit(Module::KidQueries))) return;
             text::start(Module::KidIndex);
 #endif
             SKSE::log::info("KID_INDEX skipped=absent_or_unsupported");
@@ -318,6 +323,9 @@ namespace startup::suite::KidIndex {
         SKSE::log::info("KID_INDEX installed={} audit={}",installed,audit);
     }
     void finish() {
+#ifdef STARTUP_RUNTIME_170104
+        KidFilter::finish();
+#endif
         if(!installed) return;
         active=false;
         const auto status=SuiteMinHook::disableTargets(targets);

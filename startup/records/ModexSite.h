@@ -4,6 +4,8 @@
 namespace startup::suite::ModexCells {
     struct Site {
         std::uintptr_t cache{}, seek{}, insert{}, assign{}, release{}, runtime{}, first{}, second{};
+        // The hook return addresses belong to the verified cache ABI.
+        std::uintptr_t seekReturn{}, insertReturn{};
         explicit operator bool() const noexcept { return cache!=0; }
         bool operator==(const Site&) const = default;
     };
@@ -12,6 +14,67 @@ namespace startup::suite::ModexCells {
     // shape. Mask link-dependent displacements, then verify the ABI and
     // destinations used by the adapter. Never fall back to an RVA.
     struct Reader : OarRefresh::Reader {
+        // Current Modex emits two identical call/consumer blocks. The code
+        // before, between and after them (UI, logging, loop setup) can move.
+        // Require a unique pair in one unwind row and verify every adapter
+        // entry including the allocator. Never infer ownership from a name.
+        Site current(bool live) const noexcept {
+            Site result;
+            for (const auto& row: functions) {
+                const Index p=row.BeginAddress;
+                if (row.EndAddress!=p+0x6be || !is(p+0x290,{0x81,0xbf,0x84,2,0,0,0x43,0x45,0x4c,0x4c}) ||
+                    !shape(p,0x6be,0x1ce34292570c38e8ull,{0x26,0x4a,0xe2,0xfb,0x120,0x127,0x138,0x154,0x15e,
+                        0x17f,0x1bb,0x1c1,0x1f0,0x1fb,0x205,0x233,0x23e,0x248,0x26b,0x27b,0x2ae,0x2c3,
+                        0x2ce,0x2e8,0x2f7,0x30e,0x32b,0x33a,0x3ce,0x3f0,0x40b,0x424,0x460,0x4ab,0x4b5,
+                        0x4c7,0x565,0x57e,0x5a3,0x5aa,0x5bf,0x5db,0x5e5,0x606,0x63e,0x644,0x677,0x689,0x6b7,0x6bd})) continue;
+                const auto seek=relative(p+0x4b5),insert=relative(p+0x424),runtime=relative(p+0x2ae);
+                const auto assign=relative(p+0x33a),release=relative(p+0x460),empty=relative(p+0x30e);
+                if (!constants.contains(empty,1) || data[empty] || !functionStart(seek,0x94) ||
+                    !shape(seek,0x94,0xc85b4acb476b08bbull,{0x17,0x32,0x3b,0x55,0x5a,0x60,0x7f,0x86,0x8d,0x92}) ||
+                    !functionStart(insert,0x2e0) ||
+                    !shape(insert,0x2e0,0xdae2f31f7b62f686ull,{0xea,0x1d5,0x1df,0x237,0x2da,0x2df}) ||
+                    !shape(runtime,0x5e,0x108ca1027bc633f2ull) ||
+                    !shape(assign,0xf6,0xd241249becfb7812ull,{0x3d,0x70,0xc1,0xdd,0xf5}) ||
+                    assign!=relative(p+0x27b) || release!=relative(p+0x4ab) ||
+                    !is(release,{0xe9}) || !is(relative(release+5),{0xe9})) continue;
+                const auto destroy=relative(relative(release+5)+5),alloc=relative(assign+0xc1);
+                if (!is(destroy,{0xff,0x25}) || !functionStart(alloc,0x44) ||
+                    !shape(alloc,0x44,0x8d5f18b30b9610daull,{0xe,0x1b,0x27,0x3d,0x43}) ||
+                    alloc!=relative(assign+0x70) || alloc!=relative(p+0x3ce) || alloc!=relative(p+0x3f0) ||
+                    relative(alloc+0xe)!=relative(alloc+0x27) ||
+                    relative(assign+0x3d)!=relative(assign+0xdd) || relative(assign+0xdd)!=relative(p+0x40b) ||
+                    !is(relative(alloc+0xe),{0xff,0x25})) continue;
+                const auto heap=relative(relative(alloc+0xe)+6),freeSlot=relative(destroy+6);
+                if (!constants.contains(heap,8) || !constants.contains(freeSlot,8)) continue;
+                if (live) {
+                    const auto crt=GetModuleHandleW(L"ucrtbase.dll");
+                    if (!crt || read<FARPROC>(heap)!=GetProcAddress(crt,"malloc") ||
+                        read<FARPROC>(freeSlot)!=GetProcAddress(crt,"free")) continue;
+                }
+                Index first{},second{},owner{},consumer{};
+                for (const auto& caller:functions) {
+                    if (caller.EndAddress<caller.BeginAddress || !code.contains(caller.BeginAddress,
+                        caller.EndAddress-caller.BeginAddress)) continue;
+                    for (Index i=caller.BeginAddress;i+0x2a<=caller.EndAddress;++i) {
+                        if (data[i+15]!=0xe8 || relative(i+0x14)!=p ||
+                            !shape(i,0x2a,0xf4ea735081b36461ull,{0x14,0x2a})) continue;
+                        if (!first) {
+                            first=i+0x14;
+                            owner=caller.BeginAddress;
+                            consumer=relative(i+0x2a);
+                        } else if (second || first>=i || owner!=caller.BeginAddress ||
+                                   consumer!=relative(i+0x2a)) return {};
+                        else second=i+0x14;
+                    }
+                }
+                if (!second || !code.contains(consumer,1)) continue;
+                if (result) return {};
+                result={base+p,base+seek,base+insert,base+assign,base+release,base+runtime,
+                        base+first,base+second,base+p+0x4b5,base+p+0x424};
+            }
+            return result;
+        }
+
         Site find(bool live=true) const noexcept {
             Site result;
             for (const auto& row: functions) {
@@ -52,9 +115,9 @@ namespace startup::suite::ModexCells {
                 }
                 if (result) return {};
                 result={base+cache,base+seek,base+insert,base+assign,base+release,base+runtime,
-                        base+p+0x1b0,base+p+0x241};
+                        base+p+0x1b0,base+p+0x241,base+cache+0x4d1,base+cache+0x440};
             }
-            return result;
+            return result ? result : current(live);
         }
     };
 }

@@ -16,6 +16,26 @@ def sample(audit=False):
 
 
 class SuiteCompatibility(unittest.TestCase):
+    def test_rc4_requires_dedicated_mod_work(self):
+        from startup.suite.harness.check_runtime import check_rc_routes, RC4, RC3
+        def line(name, route):
+            if name in ('Modex', 'PhotoMode', 'KID'):
+                result = 'state=active reason=applied checked=2 used=8 different=0'
+            else:
+                result = 'state=native reason=missing checked=0 used=0 different=0'
+            return f'[I] SUITE_COMPAT feature={name} route={route} image=12345678-00001234 {result}'
+        routes = dict(compat.ROUTES, PhotoMode='wic_icons', KID='plugin_filter')
+        suite = '\n'.join([line(k, v) for k, v in routes.items()] + ['MODEX_CELLS installed=1'])
+        check_rc_routes(suite, 'prev', 'combined', RC4)
+        for old, new in [('checked=2', 'checked=0'), ('used=8', 'used=0'), ('different=0', 'different=1'),
+                         ('wic_icons', 'wic'), ('plugin_filter', 'cell_stream'), ('reason=applied', 'reason=sample')]:
+            with self.assertRaises(ValueError):
+                check_rc_routes(suite.replace(old, new), 'prev', 'combined', RC4)
+        with self.assertRaises(ValueError):
+            check_rc_routes(suite, 'prev', 'combined', RC3)
+        with self.assertRaises(ValueError):
+            check_rc_routes(suite + '\n' + line('KID', 'plugin_filter'), 'prev', 'combined', RC4)
+
     def test_loader_update_report_only_counts_verified_startup(self):
         log = ("[BSStringPoolFast] SUMMARY at kDataLoaded: on, CI (hits 10), CS (hits 2), checks 7, MISMATCHES 0\n"
                "[PluginFileMap] SUMMARY at kDataLoaded: on, reads 2, checks 2, MISMATCHES 0, pageErrors 0, iatTamper 0\n"
