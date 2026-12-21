@@ -10,6 +10,12 @@ Run `python -B tests/check_universal_exports.py --runtime7 <Test7-DLL> <Test6-DL
 
 For the full set, download Boost-Full-Test5.zip, Boost-USVFS-Test5.zip and Boost-MO2-Test5.zip from [Test 5](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.1.14-test.5) into one directory. Run `python -B -m startup.suite.options.package_test7 <Test7-DLL-directory> <Test5-downloads> <output-directory>`. This verifies the pinned pair and all three published archives. Full embeds the identical SKSE ZIP and retains the TEST 05 manager with its original sources, licenses and pins. The single-option archives omit the SKSE ZIP. Rerun after an interrupted write. If a different archive already exists, select a fresh output directory. The two option source archives and the Test 6 dependency ZIP are unchanged and included as separate Test 7 release assets. See [options and restore](startup/suite/options/Options7.md).
 
+### Public CI
+
+The [Windows workflow](.github/workflows/ci.yml) builds the plugin from a clean source archive. It checks the published Test 7 DLL against the release hash and verifies the new build's exports, INI and supported runtimes separately. It does not publish the build or launch the game.
+
+[Fixture preparation](tests/prepare_public_ci.py) verifies three MO2 2.5.2 source files and compiles the Windows directory tests. The [test runner](tests/run_public_ci.py) requires all four directory tests, the MO2 refresh test, both notice and license checks, and the Test 7 DLL check to pass. Three historical checks still need the 1.1.0 DLL, the Beta 2 package or the original Phase 1 timing summary.
+
 ## Test 6 · 1.2.3.1
 
 Use the public source archive of tag `v1.2.3.1-test.6` and `Boost-Dependencies-1.2.3.1.zip` from the matching [release](https://github.com/servaltullius/Skyrim-Startup-Boost/releases). Extract the dependency archive into the source root, preserving `.local`. The dependency ZIP SHA-256 is `19b4c857ad3edfb7685a91a6872fce144eed72f36e4671a5d745fc6f95e74605`. Never install the dependency ZIP in MO2.

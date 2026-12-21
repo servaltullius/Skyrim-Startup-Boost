@@ -740,7 +740,8 @@ class Documents(unittest.TestCase):
         self.assertIn(f'"{suite.COMMONLIB_NOTICE}"', ' '.join(header.split()))
 
     def test_notices_match_the_real_dll(self):
-        path = suite.default_build_dir() / 'ActiveStartupSuite.dll'
+        # CI checks the published Test 7 notices separately from the legacy DLL pin.
+        path = Path(os.environ.get('SKYRIM_TEST7_DLL', suite.default_build_dir() / 'ActiveStartupSuite.dll'))
         if not path.is_file():
             self.skipTest(f'{path} not present')
         data = path.read_bytes()
