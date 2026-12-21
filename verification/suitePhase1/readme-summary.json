@@ -1,0 +1,68 @@
+{
+  "runs": {
+    "A1": { "mo_to_ready_sec": 239.293 },
+    "B1": { "mo_to_ready_sec": 192.027 },
+    "B2": { "mo_to_ready_sec": 192.566 },
+    "A2": { "mo_to_ready_sec": 223.374 }
+  },
+  "stock": {
+    "mean": {
+      "mo_to_ready_sec": 231.333,
+      "game_to_ready_sec": 208.423,
+      "skypatcher_sec": 14.582,
+      "cpu_at_launch": 96.5
+    }
+  },
+  "suite": {
+    "mean": {
+      "mo_to_ready_sec": 192.297,
+      "game_to_ready_sec": 170.244,
+      "skypatcher_sec": 2.851,
+      "cpu_at_launch": 90.5
+    }
+  },
+  "comparison": {
+    "mean": {
+      "stock_minus_suite": {
+        "mo_to_ready_sec": 39.037,
+        "game_to_ready_sec": 38.178,
+        "skypatcher_sec": 11.731
+      },
+      "reduction_pct": {
+        "mo_to_ready_sec": 16.875,
+        "game_to_ready_sec": 18.318,
+        "skypatcher_sec": 80.451
+      }
+    }
+  },
+  "background_load": {
+    "A1": {
+      "launch": { "background_cores": 9.16 },
+      "ready": { "background_cores": 8.39 }
+    },
+    "B1": {
+      "launch": { "background_cores": 9.29 },
+      "ready": { "background_cores": 9.26 }
+    },
+    "B2": {
+      "launch": { "background_cores": 9.41 },
+      "ready": { "background_cores": 8.59 }
+    },
+    "A2": {
+      "launch": { "background_cores": 9.61 },
+      "ready": { "background_cores": 8.47 }
+    }
+  },
+  "standalone_comparison": {
+    "standalone_custom10_mo_to_ready_mean": 117.031,
+    "standalone_stock_mo_to_ready_mean": 147.608,
+    "standalone_reduction_pct": 20.715,
+    "standalone_per_key": {
+      "custom10": { "cpu_at_launch": 13 },
+      "stock": { "cpu_at_launch": 47 }
+    }
+  },
+  "discarded_attempts": {
+    "A1-timeout1": { "note": "180 s after connection" }
+  }
+}

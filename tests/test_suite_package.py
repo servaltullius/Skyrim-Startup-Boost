@@ -21,6 +21,7 @@ if str(ROOT) not in sys.path:
 from startup.suite import package_suite as suite  # noqa: E402
 
 SUMMARY = ROOT / '.local/suitePhase1Trial/summary.json'
+PUBLIC_SUMMARY = ROOT / 'verification/suitePhase1/readme-summary.json'
 RESULTS = suite.RECEIPT.with_name('RESULTS.md')
 
 SECTION_RVA, SECTION_RAW = 0x1000, 0x200
@@ -834,28 +835,68 @@ class Documents(unittest.TestCase):
             suite.check_document('Delete SkyrimStartupFastFind.FAST first.'.encode(), 'README.md')
 
     def test_readme_numbers_match_trial_summary(self):
-        if not SUMMARY.is_file():
-            self.skipTest('trial summary not present')
-        data = json.loads(SUMMARY.read_text(encoding='utf-8'))
-        stock, mean, diff = data['stock']['mean'], data['suite']['mean'], data['comparison']['mean']
-        expected = [data['runs'][tag]['mo_to_ready_sec'] for tag in ('A1', 'A2', 'B1', 'B2')]
-        for key in ('mo_to_ready_sec', 'game_to_ready_sec', 'skypatcher_sec'):
-            expected += [stock[key], mean[key], diff['stock_minus_suite'][key], diff['reduction_pct'][key]]
-        expected += [stock['cpu_at_launch'], mean['cpu_at_launch']]
+        # Always exercise the public fixture, even when a full local trial exists.
+        self.check_trial_numbers(json.loads(PUBLIC_SUMMARY.read_bytes()))
+        if SUMMARY.is_file():
+            self.check_trial_numbers(json.loads(SUMMARY.read_bytes()))
+
+    def check_trial_numbers(self, data):
+        def section(text, heading):
+            marker = f'## {heading}\n'
+            self.assertEqual(text.count(marker), 1, heading)
+            return text.split(marker, 1)[1].split('\n## ', 1)[0]
+
+        text = section(suite.readme().decode(), '이전 버전 1.0.0 실측 결과와 한계')
+        stock, suite_mean = data['stock']['mean'], data['suite']['mean']
+        diff = data['comparison']['mean']
+
+        # Differences were measured before rounding the displayed means.
+        rows = [[cell.strip() for cell in line.strip('|').split('|')]
+                for line in text.splitlines() if line.startswith('|')]
+        self.assertEqual(len(rows), 5, 'Expected one Phase 1 table with three measurements')
+        self.assertEqual(rows[0], ['구간', '순정 평균', '통합판 평균', '차이'])
+        expected = []
+        for label, key in (('MO2 시작 → 메인 메뉴 입력 준비', 'mo_to_ready_sec'),
+                           ('게임 시작 → 메인 메뉴 입력 준비', 'game_to_ready_sec'),
+                           ('SkyPatcher 처리', 'skypatcher_sec')):
+            seconds = diff['stock_minus_suite'][key]
+            percent = diff['reduction_pct'][key]
+            expected.append([label, f'{stock[key]:.3f}초', f'{suite_mean[key]:.3f}초',
+                             f'{seconds:.3f}초 단축 ({percent:.3f}%)'])
+        self.assertCountEqual(rows[2:], expected)
+
+        def run(tag):
+            return f"{tag} {data['runs'][tag]['mo_to_ready_sec']:.3f}초"
+
+        self.assertIn(f"순정 {run('A1')}, {run('A2')} / 통합판 {run('B1')}, {run('B2')}", text)
+        self.assertIn(f"조건 평균 순정 {stock['cpu_at_launch']:.1f}%, 통합판 {suite_mean['cpu_at_launch']:.1f}%", text)
+        # The README gives only a range. Bind each endpoint of each run to the published report.
+        report = section(PUBLIC_SUMMARY.with_name('RESULTS.md').read_text(encoding='utf-8'), '4. 실게임 ABBA')
+        cores = []
+        for tag, condition in (('A1', '순정'), ('B1', '통합판'), ('B2', '통합판'), ('A2', '순정')):
+            load = data['background_load'][tag]
+            launch, ready = load['launch']['background_cores'], load['ready']['background_cores']
+            cores.extend((launch, ready))
+            prefix = f"| {tag} | {condition} | {data['runs'][tag]['mo_to_ready_sec']:.3f} |"
+            self.assertEqual([line.split('|')[-2].strip() for line in report.splitlines() if line.startswith(prefix)],
+                             [f'{launch:.2f} / {ready:.2f}'], tag)
+        self.assertIn(f'약 {min(cores):.1f}~{max(cores):.1f}개', text)
+
         other = data['standalone_comparison']
-        expected += [other[k] for k in ('standalone_custom10_mo_to_ready_mean', 'standalone_stock_mo_to_ready_mean',
-                                        'standalone_reduction_pct')]
-        cores = [row[phase]['background_cores'] for tag, row in data['background_load'].items()
-                 for phase in ('launch', 'ready')]
-        text = suite.readme().decode()
-        numbers = [float(x) for x in re.findall(r'\d+\.\d+', text)]
-        for value in expected:
-            self.assertTrue(any(abs(n - value) < 6e-4 for n in numbers), value)
-        self.assertIn(f'{min(cores):.1f}~{max(cores):.1f}', text)
+        before = other['standalone_stock_mo_to_ready_mean']
+        after = other['standalone_custom10_mo_to_ready_mean']
+        reduction = other['standalone_reduction_pct']
+        self.assertIn(f'단독 DLL 10종은 순정 {before:.3f}초에서 {after:.3f}초로 {reduction:.3f}% 줄었습니다', text)
         cpu = {key: row['cpu_at_launch'] for key, row in other['standalone_per_key'].items()}
-        self.assertIn(f'단독 10종 {cpu["custom10"]}%, 순정 {cpu["stock"]}%', text)
-        self.assertIn(f'{cpu["stock"] - cpu["custom10"]}%p', text)
+        self.assertIn(f'단독 10종 {cpu["custom10"]}%, 순정 {cpu["stock"]}%로 {cpu["stock"] - cpu["custom10"]}%p', text)
+        self.assertIn(f"통합판 단축률 {diff['reduction_pct']['mo_to_ready_sec']:.3f}%", text)
         self.assertIn('180 s after connection', data['discarded_attempts']['A1-timeout1']['note'])
+        self.assertIn('대기 한도(게임 연결 후 180초)', text)
+
+        overview = section((ROOT / 'README.md').read_text(encoding='utf-8'),
+                           '이전 개발판 — ActiveStartupSuite 1.0.0')
+        self.assertIn(f"ABBA 4회는 평균 {stock['mo_to_ready_sec']:.3f}초 → "
+                      f"{suite_mean['mo_to_ready_sec']:.3f}초였다. {after:.3f}초는 별도의 분리 DLL 10종 기록", overview)
 
 
 class RealPackage(unittest.TestCase):

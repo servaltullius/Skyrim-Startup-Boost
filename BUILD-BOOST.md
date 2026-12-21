@@ -14,7 +14,9 @@ For the full set, download Boost-Full-Test5.zip, Boost-USVFS-Test5.zip and Boost
 
 The [Windows workflow](.github/workflows/ci.yml) builds the plugin from a clean source archive. It checks the published Test 7 DLL against the release hash and verifies the new build's exports, INI and supported runtimes separately. It does not publish the build or launch the game.
 
-[Fixture preparation](tests/prepare_public_ci.py) verifies three MO2 2.5.2 source files and compiles the Windows directory tests. The [test runner](tests/run_public_ci.py) requires all four directory tests, the MO2 refresh test, both notice and license checks, and the Test 7 DLL check to pass. Three historical checks still need the 1.1.0 DLL, the Beta 2 package or the original Phase 1 timing summary.
+[Fixture preparation](tests/prepare_public_ci.py) verifies three MO2 2.5.2 source files and compiles the Windows directory tests. The [test runner](tests/run_public_ci.py) requires the four directory tests, MO2 refresh, notices, licenses, the Test 7 DLL and the Phase 1 README measurements to pass.
+
+The [Phase 1 summary](verification/suitePhase1/readme-summary.json) contains only the published [trial measurements](verification/suitePhase1/RESULTS.md#4-실게임-abba) and the timeout note excerpt. CI checks the matching sections in the [package README](startup/suite/docs/README.md) and [project README](README.md). Local runs also check the original summary when available. The two historical tests that require the 1.1.0 DLL and Beta 2 ZIP remain local.
 
 ## Test 6 · 1.2.3.1
 

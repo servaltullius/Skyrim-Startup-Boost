@@ -32,6 +32,7 @@ REQUIRED = {
     'test_shared_dirs.SharedPhysical.test_preloaded_export',
     'test_suite_package.Documents.test_vendored_licenses_match_build_trees',
     'test_suite_package.Documents.test_notices_match_the_real_dll',
+    'test_suite_package.Documents.test_readme_numbers_match_trial_summary',
     Test7DLL('test_test7_dll_exports').id(),
 }
 
