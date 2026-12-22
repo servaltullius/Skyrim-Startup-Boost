@@ -63,6 +63,7 @@ MO2 가속을 원하지 않으면 **MO2 가속도 설치**의 체크를 풉니�
 - Steam 1.5.97, 1.6.1170, 1.7.104와 각각 SKSE64 2.0.20, 2.2.8, 2.3.1 및 스크립트, 맞는 Address Library(1.7.104는 V5)
 - MO2 가속은 MO2 2.5.2 공식판, 번들 USVFS 또는 0.5.7.2-pr99-alpha.9, VC++ x86 14.44 이상
 - 1.6.640, GOG, VR은 지원하지 않습니다. MO2 파일이 지원하는 원본과 다르면 바꾸지 않습니다. MO2를 낮은 버전으로 바꾸지 마세요.
+- 모드별 가속은 게임 버전과 모드 버전에 따라 꺼질 수 있습니다. [게임 버전별 가속 표](https://github.com/servaltullius/Skyrim-Startup-Boost#게임-버전별-가속)에서 확인하세요.
 - 로컬 고정 디스크의 일반 폴더를 쓰세요. 연결 폴더와 일부 긴 경로는 자동 설치하지 않습니다.
 
 도우미가 마지막으로 성공한 대상은 %LOCALAPPDATA%\SkyrimStartup\Setup-RC2.txt에 저장합니다. 직접 설치하려면 Manual의 -MO2.zip 하나만 MO2에 설치하세요. 이 방법은 게임 가속만 설치하며 되돌릴 때도 MO2에서 합니다. 공용 파일 라이선스는 Docs/NOTICE.md, 도우미 코드는 Docs/Manager에 있습니다.
@@ -84,4 +85,4 @@ The headline is the verdict and the line below it says what to do. The bar is fu
 
 **Undo** sits next to each installed part. Undo both if you installed both. Setup never touches saves or caches. If a backup is reported missing or damaged, do not start the game, keep the folder and ask your pack maintainer for the same original files. Forced repeated travel has crashed both with and without Boost, so test on a copy of a save with no missing masters.
 
-Requires Windows x64, .NET Framework 4.8, VC++ x64 14.50+, and Steam 1.5.97 / 1.6.1170 / 1.7.104 with SKSE 2.0.20 / 2.2.8 / 2.3.1, matching scripts and Address Library (V5 for 1.7.104). The MO2 boost needs official MO2 2.5.2 with its bundled USVFS or 0.5.7.2-pr99-alpha.9, and VC++ x86 14.44+. Do not downgrade MO2. For a manual install of the game boost only, use the single -MO2.zip in Manual. [Core guide](Docs/RC4.md)
+Requires Windows x64, .NET Framework 4.8, VC++ x64 14.50+, and Steam 1.5.97 / 1.6.1170 / 1.7.104 with SKSE 2.0.20 / 2.2.8 / 2.3.1, matching scripts and Address Library (V5 for 1.7.104). The MO2 boost needs official MO2 2.5.2 with its bundled USVFS or 0.5.7.2-pr99-alpha.9, and VC++ x86 14.44+. Do not downgrade MO2. For a manual install of the game boost only, use the single -MO2.zip in Manual. [Core guide](Docs/RC4.md) Boosts for individual mods depend on the game and mod version. See the [support table](https://github.com/servaltullius/Skyrim-Startup-Boost#게임-버전별-가속).

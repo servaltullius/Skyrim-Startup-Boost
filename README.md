@@ -27,6 +27,37 @@ Steam Windows x64 1.5.97 / 1.6.1170 / 1.7.104용입니다. [필수 파일과 버
 
 **Windows warning.** Windows may show "Windows protected your PC" because the helper has no paid code signature and few people have downloaded it yet. It does not mean a virus was found. If the ZIP matches the checksum above, choose **More info** and then **Run anyway**. If the checksum differs or your antivirus names a threat, do not run it.
 
+### 게임 버전별 가속
+
+Steam판 세 버전만 지원합니다. **1.6.640, GOG, VR과 표에 없는 게임 버전은 지원하지 않습니다.**
+
+| 가속 대상과 시험한 버전 | 1.5.97 | 1.6.1170 | 1.7.104 |
+|---|:---:|:---:|:---:|
+| **공통 가속** (게임 데이터 로딩) | 확인 | 확인 | 확인 |
+| **MO2 가속** (MO2 2.5.2) | 확인 | 확인 | 확인 (USVFS만) |
+| KID 3.4.0 | 확인 | 확인 | 미확인 |
+| KID 5.0.1 (플러그인 조건만) | 꺼짐 | 확인 | 꺼짐 |
+| Open Animation Replacer 3.0.2 | 확인 | 미확인 | 미확인 |
+| Open Animation Replacer 3.2.1 | 꺼짐 | 확인 | 미확인 |
+| Modex 2.2.1, 3.0.2 | 꺼짐 | 확인 | 꺼짐 |
+| Photo Mode 2.0.3.1 | 꺼짐 | 확인 | 미확인 |
+| Photo Mode 3.0.4 | 꺼짐 | 확인 | 꺼짐 |
+| PGLite 2.5.0 | 꺼짐 | 확인 | 미확인 |
+| CRDW 1.1.5 | 꺼짐 | 확인 | 미확인 |
+| SKSE Menu Framework 3.24 | 꺼짐 | 확인 | 미확인 |
+| Wheeler 1.0.0 (ctd-fix) | 꺼짐 | 확인 | 미확인 |
+| Race Distribution Framework 1.5.8 (PGLite 필요) | 꺼짐 | 확인 | 꺼짐 |
+| Faster Cell Lookup 1.7.2 | 미확인 | 확인 | 미확인 |
+| Compass Navigation Overhaul 2.2.0 | 미확인 | 확인 | 미확인 |
+
+- **확인**은 지금 배포하는 본체로 게임에서 작동한 것을 봤다는 뜻입니다. 줄어든 시간을 뜻하지는 않습니다.
+- **미확인**은 켜질 수도 있지만 그 게임 버전에서 작동하는지 확인하지 않았다는 뜻입니다.
+- **꺼짐**은 이 가속만 쉬고 모드가 원래 방식으로 작동한다는 뜻입니다.
+
+**모드를 업데이트해도 공통 가속은 유지됩니다.** 모드별 가속은 모드 DLL의 관련 코드가 바뀌면 꺼지고, 모드는 원래 방식으로 작동합니다. 표에 없는 모드 버전은 확인하지 않았습니다. Modex 3.0.2, KID 5.0.1, Photo Mode 3.0.4는 작은 시험 구성에서만 확인했습니다. 내 게임에서 무엇이 작동했는지는 도우미의 결과 화면에 나옵니다.
+
+**Supported versions.** Only Steam 1.5.97, 1.6.1170 and 1.7.104 are supported. 1.6.640, GOG and VR are not. In the table, 확인 means it worked in game with the current core, 미확인 means it may turn on but is untested there, and 꺼짐 means the mod runs its own code without this boost. After a mod update the common boost stays on. The boost for that mod turns off if the related code changed, and the mod then works as usual.
+
 [RC 6 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.6) · [RC 5 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.5) · [RC 4 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.4) · [RC 3 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.5-rc.3) · [RC 2 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.4-rc.2)
 
 ## 이전 배포판 · Test 7
