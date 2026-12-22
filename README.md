@@ -16,6 +16,17 @@ Steam Windows x64 1.5.97 / 1.6.1170 / 1.7.104용입니다. [필수 파일과 버
 
 **Steam Full beta.** RC 7 ships Setup 4, a new single-window helper. RC 4, RC 5 and RC 6 users can open it without reinstalling. Back up first and choose a cloned profile. The MO2 boost affects all games and profiles using this MO2. [Installation and recovery](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.6-rc.7/startup/suite/options/Full.md#english) · [Core compatibility](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.6-rc.7/startup/suite/docs/RC4.md#english)
 
+### Windows 경고가 뜨는 이유
+
+도우미를 처음 열면 **Windows의 PC 보호** 창이 뜰 수 있습니다. 바이러스가 발견됐다는 뜻이 아닙니다. 유료 코드 서명이 없고 받은 사람이 아직 적은 새 파일이라, Windows가 잘 모르는 파일이라고 알려 주는 것입니다. 공개한 파일을 Microsoft Defender로 검사했을 때 위협은 나오지 않았고(2026-12-22), [도우미 소스](https://github.com/servaltullius/Skyrim-Startup-Boost/tree/v1.2.3.6-rc.7/startup/suite/options)도 공개돼 있습니다.
+
+1. 위 링크에서 받은 ZIP인지 확인합니다. PowerShell에서 `Get-FileHash .\Boost-Full-1.2.3.6-rc.7.zip`을 실행해 나온 값이 [체크섬](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.6-rc.7/SHA256.txt)과 같으면(대소문자 무관) 올린 그대로의 파일입니다.
+2. 경고 창에서 **추가 정보**를 누른 뒤 **실행**을 누르면 됩니다.
+
+값이 다르거나 백신이 위협 이름을 표시하며 막으면 실행하지 말고 [알려 주세요](https://github.com/servaltullius/Skyrim-Startup-Boost/issues).
+
+**Windows warning.** Windows may show "Windows protected your PC" because the helper has no paid code signature and few people have downloaded it yet. It does not mean a virus was found. If the ZIP matches the checksum above, choose **More info** and then **Run anyway**. If the checksum differs or your antivirus names a threat, do not run it.
+
 [RC 6 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.6) · [RC 5 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.5) · [RC 4 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.4) · [RC 3 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.5-rc.3) · [RC 2 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.4-rc.2)
 
 ## 이전 배포판 · Test 7
