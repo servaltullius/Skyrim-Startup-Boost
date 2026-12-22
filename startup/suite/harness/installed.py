@@ -67,6 +67,11 @@ RELAY_BUILDS = (QHD_RELAY_DLL, QHD_WINDOW_DLL)
 PRIVATE_BUILDS = (QHD_DLL, QHD_FONTS_DLL, *RELAY_BUILDS)
 RC1_DLL = "b0c824538ad9d0e0fe14383cba0110f782832529838511e194c7bb211d19a375"
 RC2_DLL = "2dc5cf3c03edbb05d88c81a92d141b889e926d7a1666536502ee53dadea73dd9"
+# RC 5 and RC 6 ship this same RC 4 plugin.
+RC4_DLL = "3f0164c0b5d8483df49e72fa85a86ea00915664228dbb8c7676a4fe4b759e47a"
+# These builds report the text path and the shared loader work separately.
+TEXT_BUILDS = (RC2_DLL, RC4_DLL)
+RC_BUILDS = (RC1_DLL, *TEXT_BUILDS)
 FULL_PAIRS = {
     FULL14: FULL14_PAIR,
     FULL1232: {
@@ -602,7 +607,7 @@ def loader_window_result(suite):
 
 def full_profile_result(suite, loader, *, dll=None):
     """Check each outcome once, including the loader's separate DataLoader report."""
-    if dll == RC2_DLL:
+    if dll in TEXT_BUILDS:
         from .compat import loader_decisions, text_decisions
         require(not text_decisions(suite), "Unexpected alternative path in the specialized Full fixture")
         require(all(row.startswith("active ") for row in loader_decisions(loader).values()),
@@ -619,7 +624,7 @@ def full_profile_result(suite, loader, *, dll=None):
             and "MISMATCHES 0, pageErrors 0, iatTamper 0," in mapped[0], "Invalid Full result DataLoader")
     if dll == QHD_WINDOW_DLL:
         loader_window_result(suite)
-    if dll in (RC1_DLL, RC2_DLL):
+    if dll in RC_BUILDS:
         require("LoaderWindow1" not in suite, "Unexpected experimental loader window")
 
 
@@ -642,10 +647,10 @@ def menu_route_result(log, *, relay_build=False):
 def image_result(log, audit, *, dll=None, display="2560x1440"):
     """Check native 4K decoding separately from the optional downscale to QHD."""
     from .compat import decisions, ROUTES, text_decisions
-    if dll == RC2_DLL:
+    if dll in TEXT_BUILDS:
         require(not text_decisions(log), "Unexpected text path in the Full image comparison")
-    if dll in (QHD_FONTS_DLL, *RELAY_BUILDS, RC1_DLL, RC2_DLL) or "] MENU_FACE_ROUTE " in log:
-        menu_route_result(log, relay_build=dll in (*RELAY_BUILDS, RC1_DLL, RC2_DLL))
+    if dll in (QHD_FONTS_DLL, *RELAY_BUILDS, *RC_BUILDS) or "] MENU_FACE_ROUTE " in log:
+        menu_route_result(log, relay_build=dll in (*RELAY_BUILDS, *RC_BUILDS))
     rows = decisions(log)
     require(rows.keys() == ROUTES.keys(), "Missing compatibility evidence")
     for name, row in rows.items():
@@ -671,6 +676,16 @@ def image_result(log, audit, *, dll=None, display="2560x1440"):
             and (rows["Wheeler"]["used"], rows["Wheeler"]["checked"]) == tuple(map(int, icons[0])),
             "Unverified Wheeler icons")
     return dict(sequence=sequence[0][2], images={k: row["image"] for k, row in rows.items()})
+
+
+def audited_images(prior, display):
+    """Hold a restored image audit to the same rules as the trial that relies on it."""
+    from .series import display_mode
+    dll = read(prior / "winner.json")[PAIR[0]]
+    log = (prior / "logs/ActiveStartupSuite.log").read_text("utf-8-sig")
+    full_profile_result(log, (prior / "logs/ActiveStartupSuite.Loader.log").read_text("utf-8-sig"), dll=dll)
+    require(display_mode(prior) == display, "Image audit resolution changed")
+    return image_result(log, True, dll=dll, display=display)
 
 
 def supported_install(base, suite):
@@ -871,11 +886,7 @@ class Trial:
                     and (prior / "menu-only.json").is_file() and not read(prior / "crashes.json")
                     and read(prior / "winner.json")[PAIR[0]] == sha(candidate / PAIR[0]),
                     "Unverified image audit or different DLL")
-            audit_log = (prior / "logs/ActiveStartupSuite.log").read_text("utf-8-sig")
-            full_profile_result(audit_log, (prior / "logs/ActiveStartupSuite.Loader.log").read_text("utf-8-sig"))
-            from .series import display_mode
-            require(display_mode(prior) == image_display, "Image audit resolution changed")
-            compare = image_result(audit_log, True, dll=read(prior / "winner.json")[PAIR[0]], display=image_display)
+            compare = audited_images(prior, image_display)
         elif mode == "length-on":
             require(re.fullmatch(r"T[0-9]{3}", reference), "Invalid length audit")
         elif reference:
@@ -1325,8 +1336,9 @@ class Trial:
             target = mo2_ui.check_target(self.ini.read_bytes(), self.root)
         if manager is not None:
             from .launcher import swap
-            require(ui is not None and read(d / "plan.json")["mode"] == "installed",
-                    "Expected a separate button trial")
+            mode = read(d / "plan.json")["mode"]
+            require(mode in IMAGE_TRIALS or (ui is not None and mode == "installed"),
+                    "Expected a separate button or candidate trial")
             swap(self, manager)
         record(d / "starting.json", {"cpu": load, "memory": ram, "requested": time.time(),
                                      "diagnostic": diagnostic, **({"ui": True} if ui is not None else {})})

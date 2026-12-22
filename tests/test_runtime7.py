@@ -17,6 +17,8 @@ class Runtime7(unittest.TestCase):
         self.assertEqual(installed.RC2_DLL, pn.BUILDS[pn.RC2].lower())
         self.assertNotIn(installed.RC2_DLL, installed.PRIVATE_BUILDS)
         self.assertNotEqual(installed.RC2_DLL, installed.RC1_DLL)
+        self.assertEqual(installed.RC4_DLL, pn.BUILDS[pn.RC4].lower())
+        self.assertNotIn(installed.RC4_DLL, installed.PRIVATE_BUILDS)
         with TemporaryDirectory() as tmp, patch.object(pkg, 'pe_exports', return_value=pkg.EXPORTS):
             folder = Path(tmp)
             (folder / 'ActiveStartupSuite.dll').write_bytes(b'LoaderWindow1')

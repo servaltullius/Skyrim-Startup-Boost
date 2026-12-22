@@ -113,7 +113,7 @@ class BetaTrial(a.Trial):
             soak.segment(self.pid, self.d, slot, self.phase, self.play_call, self.wait_ready,
                          self.clone / "saves", self.wait_save)
 
-    def exercise(self, stress=False, *, return_to_new_save=False):
+    def exercise(self, stress=False, *, return_to_new_save=False, manager=None):
         d = self.d
         require(not (d / "starting.json").exists(), "Already attempted")
         try:
@@ -124,10 +124,12 @@ class BetaTrial(a.Trial):
             self.return_to_new_save = return_to_new_save
             record(d / "route.json", dict(return_to_new_save=return_to_new_save))
             if plan["mode"] == "image-trial":
-                require(plan["suite"] == read(prior / "winner.json") and plan["suite"][a.PAIR[0]] == a.RC2_DLL
-                        and plan["image_display"] == "3840x2160", "Expected RC2 4K")
-                return self.run(diagnostic=stress)
-            require(plan["mode"] == "release-off" and plan["suite"] == {}, "Expected Boost disabled")
+                # Only the plugin may differ from T367. It keeps the same settings file.
+                require(plan["suite"][a.PAIR[0]] in a.TEXT_BUILDS
+                        and plan["suite"] == read(prior / "winner.json") | {a.PAIR[0]: plan["suite"][a.PAIR[0]]}
+                        and plan["image_display"] == "3840x2160", "Expected a verified RC build in 4K")
+                return self.run(diagnostic=stress, manager=manager)
+            require(plan["mode"] == "release-off" and plan["suite"] == {} and manager is None, "Expected Boost disabled")
             game = self.start(diagnostic=stress)
             self.measure(game, diagnostic=stress)
             self.first_load()

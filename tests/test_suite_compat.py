@@ -56,14 +56,27 @@ class SuiteCompatibility(unittest.TestCase):
         with self.assertRaises(ValueError):
             compat.loader_decisions(log + "\n" + log)
 
-    def test_rc2_full_rejects_text_even_if_unused(self):
+    def test_full_rejects_text_even_if_unused(self):
         row = "[I] SUITE_TEXT feature=Modex state=unused checked=0 used=0 different=0 restored=1"
-        with self.assertRaisesRegex(ValueError, "alternative path"):
-            installed.full_profile_result(row, "", dll=installed.RC2_DLL)
-        with self.assertRaisesRegex(ValueError, "text path"):
-            installed.image_result(row, False, dll=installed.RC2_DLL)
-        with self.assertRaisesRegex(ValueError, "loader evidence"):
-            installed.full_profile_result("", "", dll=installed.RC2_DLL)
+        for dll in (installed.RC2_DLL, installed.RC4_DLL):
+            with self.subTest(dll=dll[:8]):
+                with self.assertRaisesRegex(ValueError, "alternative path"):
+                    installed.full_profile_result(row, "", dll=dll)
+                with self.assertRaisesRegex(ValueError, "text path"):
+                    installed.image_result(row, False, dll=dll)
+                with self.assertRaisesRegex(ValueError, "loader evidence"):
+                    installed.full_profile_result("", "", dll=dll)
+
+    def test_an_rc_image_audit_needs_the_shared_loader_evidence(self):
+        for dll in (installed.RC2_DLL, installed.RC4_DLL):
+            with self.subTest(dll=dll[:8]), TemporaryDirectory() as tmp:
+                prior = Path(tmp)
+                (prior / "logs").mkdir()
+                (prior / "winner.json").write_text(json.dumps({installed.PAIR[0]: dll}), "utf-8")
+                for name in ("ActiveStartupSuite.log", "ActiveStartupSuite.Loader.log"):
+                    (prior / "logs" / name).write_text("", "utf-8")
+                with self.assertRaisesRegex(ValueError, "loader evidence"):
+                    installed.audited_images(prior, "2560x1440")
 
     def test_optional_text_route_is_separate_and_validated(self):
         from startup.suite.harness.check_runtime import check_text_routes

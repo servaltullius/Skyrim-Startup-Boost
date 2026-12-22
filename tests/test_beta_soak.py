@@ -90,6 +90,27 @@ class BetaSoakTest(unittest.TestCase):
         plan = dict(pair={}, suite={}, mode="release-off")
         return patch.object(beta, "read", return_value=plan)
 
+    def test_only_the_plugin_may_differ_from_the_reference(self):
+        t = self.t
+        dll, ini = a.PAIR
+        t.run = Mock()
+        t.comparison = None
+        reference = {dll: a.RC2_DLL, ini: "settings"}
+        plan = dict(pair={}, mode="image-trial", image_display="3840x2160")
+
+        def attempt(suite):
+            def read(path):
+                return {"plan.json": plan | {"suite": suite}, "winner.json": reference}.get(path.name, {})
+            (t.d / "route.json").unlink(missing_ok=True)
+            with patch.object(beta, "read", side_effect=read), patch.object(a, "was_restored", return_value=True):
+                t.exercise(return_to_new_save=True, manager="published")
+        for suite in (reference | {dll: "0" * 64}, {dll: a.RC4_DLL, ini: "changed"}):
+            with self.assertRaisesRegex(ValueError, "verified RC build"):
+                attempt(suite)
+        t.run.assert_not_called()
+        attempt(reference | {dll: a.RC4_DLL})
+        t.run.assert_called_once_with(diagnostic=False, manager="published")
+
     def test_control_recovery_exception_records_ownership_and_renews(self):
         t = self.t
         with self.control(), patch.object(a, "busy", side_effect=[True, False]), \

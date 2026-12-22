@@ -1,0 +1,533 @@
+{
+ "date": "2026-12-22",
+ "profile": "Isolated copy of the large 4,261 plugin profile, stock saves protected",
+ "release": {
+  "full_zip_sha256": "84dda6a0d75b439789106199f9c2d65af4bbb48b5725f1d04898f646e5fc4e7f",
+  "plugin_sha256": {
+   "rc.4 (RC 5 and RC 6 Full)": "3f0164c0b5d8483df49e72fa85a86ea00915664228dbb8c7676a4fe4b759e47a",
+   "rc.2 (control)": "2dc5cf3c03edbb05d88c81a92d141b889e926d7a1666536502ee53dadea73dd9"
+  },
+  "mod_organizer_sha256": "73f34ade32e5100b83116f0837b90eb080fcb726f8fafd2ac93757fa1371c1a8"
+ },
+ "timing_pair": [
+  "T380",
+  "T381"
+ ],
+ "not_launched": {
+  "T377": "The screen mode changed after preparation. Restored without a launch.",
+  "T378": "User input arrived after preparation. Restored without a launch."
+ },
+ "notes": [
+  "remote: a remote desktop session streamed the screen. It is null where the trial did not sample it. The session log covers T374 to T376.",
+  "input_samples counts 1 Hz samples with user input within the last 1.5 s.",
+  "features: state, checked, used. No feature reported a difference."
+ ],
+ "trials": {
+  "T374": {
+   "build": "1.2.3.6-rc.4 (RC 6 Full)",
+   "mode": "audit",
+   "display": "3840x2160",
+   "menu_s": 73.998,
+   "mo2_s": 7.633,
+   "stages": {
+    "init_input": 23.281,
+    "input_data": 19.633,
+    "data_menu": 21.027
+   },
+   "background_cores": [
+    1.2306,
+    1.4351
+   ],
+   "startup": {
+    "input_samples": null,
+    "remote": null,
+    "gpu_max_pct": null,
+    "refresh": 60,
+    "samples": 73,
+    "compiler_samples": 31,
+    "average_cpu_pct": 55.71,
+    "min_free_GiB": 17.43
+   },
+   "high_heel": 499,
+   "kid_rows": 5786,
+   "features": {
+    "CRDW": [
+     "active",
+     158,
+     19142
+    ],
+    "MenuFonts": [
+     "active",
+     1,
+     6
+    ],
+    "Modex": [
+     "active",
+     67,
+     4194
+    ],
+    "PGLite": [
+     "active",
+     6834,
+     737877
+    ],
+    "Wheeler": [
+     "verified",
+     1890,
+     0
+    ],
+    "PhotoMode": [
+     "verified",
+     21,
+     0
+    ],
+    "OARRefresh": [
+     "active",
+     47859,
+     10115328
+    ],
+    "OARNames": [
+     "active",
+     102,
+     512462642
+    ]
+   },
+   "loader": {
+    "PluginFileMap": "active reads=177111 checked=4772 different=0",
+    "BSStringPoolFast": "active hits=3398225 checked=1636 different=0",
+    "DynamicCastCache": "active hits=12369920 checked=12202 different=0"
+   },
+   "saves_restored": 355,
+   "runtime_diff": 0,
+   "exit": 0,
+   "crashes": 0,
+   "suite_log_sha256": "b65fcdc8bf85e5623024b64b5a9acd12e292be1d4b7c37ad86a388a45f0cfd47"
+  },
+  "T375": {
+   "build": "1.2.3.6-rc.4 (RC 6 Full)",
+   "mode": "release",
+   "display": "3840x2160",
+   "menu_s": 61.693,
+   "mo2_s": 7.429,
+   "stages": {
+    "init_input": 14.172,
+    "input_data": 19.1,
+    "data_menu": 18.758
+   },
+   "background_cores": [
+    1.1142,
+    1.9345
+   ],
+   "startup": {
+    "input_samples": null,
+    "remote": null,
+    "gpu_max_pct": null,
+    "refresh": 60,
+    "samples": 60,
+    "compiler_samples": 0,
+    "average_cpu_pct": 36.34,
+    "min_free_GiB": 18.48
+   },
+   "high_heel": 503,
+   "kid_rows": 5786,
+   "features": {
+    "CRDW": [
+     "active",
+     158,
+     19142
+    ],
+    "MenuFonts": [
+     "active",
+     1,
+     6
+    ],
+    "Modex": [
+     "active",
+     67,
+     4194
+    ],
+    "PGLite": [
+     "active",
+     6834,
+     737877
+    ],
+    "Wheeler": [
+     "active",
+     61,
+     1829
+    ],
+    "PhotoMode": [
+     "active",
+     1,
+     20
+    ],
+    "OARRefresh": [
+     "active",
+     47859,
+     10115332
+    ],
+    "OARNames": [
+     "active",
+     102,
+     512462642
+    ]
+   },
+   "loader": {
+    "PluginFileMap": "active reads=177111 checked=4772 different=0",
+    "BSStringPoolFast": "active hits=3397466 checked=1638 different=0",
+    "DynamicCastCache": "active hits=12369920 checked=12202 different=0"
+   },
+   "saves_restored": 355,
+   "runtime_diff": 0,
+   "exit": 0,
+   "crashes": 0,
+   "suite_log_sha256": "f4d0471548ce5243e6ca0137357cc95ede1595972db9156c70ffa577de67d64b",
+   "first_load_s": 20.583,
+   "world_signatures": 6,
+   "route": {
+    "reload_indoor": "_Play_0",
+    "segments": 7,
+    "seconds": 730.6,
+    "journal_cycles": 2,
+    "play_save_pairs": 2,
+    "reloads": 3,
+    "travel_units": 34215,
+    "movement_samples": 10,
+    "moved_over_one_unit": 8,
+    "world_samples": 72,
+    "combat_samples": 9,
+    "vm_overstress": 1,
+    "max_frozen": 0,
+    "riverwood_after_request_s": 101.8,
+    "riverwood_after_arrival_samples": 7,
+    "play_sha256": "b2c30c5e03ef3f34bfc933d68a1f31c4d91519a30f3a91f7e2a7b53b761d1a8a"
+   }
+  },
+  "T376": {
+   "build": "1.2.3.4-rc.2",
+   "mode": "release",
+   "display": "3840x2160",
+   "menu_s": 72.644,
+   "mo2_s": 8.73,
+   "stages": {
+    "init_input": 17.491,
+    "input_data": 22.39,
+    "data_menu": 21.16
+   },
+   "background_cores": [
+    1.6676,
+    3.0224
+   ],
+   "startup": {
+    "input_samples": null,
+    "remote": null,
+    "gpu_max_pct": null,
+    "refresh": 60,
+    "samples": 71,
+    "compiler_samples": 0,
+    "average_cpu_pct": 64.08,
+    "min_free_GiB": 16.5
+   },
+   "high_heel": 503,
+   "kid_rows": 5786,
+   "features": {
+    "CRDW": [
+     "active",
+     158,
+     19142
+    ],
+    "MenuFonts": [
+     "active",
+     1,
+     6
+    ],
+    "Modex": [
+     "active",
+     67,
+     4194
+    ],
+    "PGLite": [
+     "active",
+     6834,
+     737877
+    ],
+    "Wheeler": [
+     "active",
+     61,
+     1829
+    ],
+    "PhotoMode": [
+     "active",
+     1,
+     20
+    ],
+    "OARRefresh": [
+     "active",
+     47859,
+     10115345
+    ],
+    "OARNames": [
+     "active",
+     102,
+     512462642
+    ]
+   },
+   "loader": {
+    "PluginFileMap": "active reads=177111 checked=4772 different=0",
+    "BSStringPoolFast": "active hits=3401821 checked=1633 different=0",
+    "DynamicCastCache": "active hits=12369920 checked=12201 different=0"
+   },
+   "saves_restored": 355,
+   "runtime_diff": 0,
+   "exit": 0,
+   "crashes": 0,
+   "suite_log_sha256": "7576dace564f2762317efa378afcb190bc0aa61eb409ab980b0561be5620b8e3",
+   "first_load_s": 21.513,
+   "world_signatures": 6
+  },
+  "T379": {
+   "build": "1.2.3.6-rc.4 (RC 6 Full)",
+   "mode": "audit",
+   "display": "2560x1440",
+   "menu_s": 61.051,
+   "mo2_s": 6.787,
+   "stages": {
+    "init_input": 13.12,
+    "input_data": 18.392,
+    "data_menu": 20.515
+   },
+   "background_cores": [
+    0.6072,
+    0.5419
+   ],
+   "startup": {
+    "input_samples": 3,
+    "remote": true,
+    "gpu_max_pct": 29,
+    "refresh": 60,
+    "samples": 59,
+    "compiler_samples": 0,
+    "average_cpu_pct": 30.25,
+    "min_free_GiB": 25.95
+   },
+   "high_heel": 503,
+   "kid_rows": 5786,
+   "features": {
+    "CRDW": [
+     "active",
+     158,
+     19142
+    ],
+    "MenuFonts": [
+     "active",
+     1,
+     6
+    ],
+    "Modex": [
+     "active",
+     67,
+     4194
+    ],
+    "PGLite": [
+     "active",
+     6834,
+     737877
+    ],
+    "Wheeler": [
+     "verified",
+     1890,
+     0
+    ],
+    "PhotoMode": [
+     "verified",
+     21,
+     0
+    ],
+    "OARRefresh": [
+     "active",
+     47859,
+     10115380
+    ],
+    "OARNames": [
+     "active",
+     102,
+     512462642
+    ]
+   },
+   "loader": {
+    "PluginFileMap": "active reads=177111 checked=4772 different=0",
+    "BSStringPoolFast": "active hits=3397002 checked=1634 different=0",
+    "DynamicCastCache": "active hits=12369920 checked=12202 different=0"
+   },
+   "saves_restored": 355,
+   "runtime_diff": 0,
+   "exit": 0,
+   "crashes": 0,
+   "suite_log_sha256": "964fe1c0e7b3c2f37489011675f6ed8d10b7a2953fde4c737058db7fcc669339"
+  },
+  "T380": {
+   "build": "1.2.3.4-rc.2",
+   "mode": "release",
+   "display": "2560x1440",
+   "menu_s": 55.329,
+   "mo2_s": 6.576,
+   "stages": {
+    "init_input": 12.625,
+    "input_data": 16.622,
+    "data_menu": 17.309
+   },
+   "background_cores": [
+    1.0158,
+    0.4408
+   ],
+   "startup": {
+    "input_samples": 52,
+    "remote": true,
+    "gpu_max_pct": 28,
+    "refresh": 60,
+    "samples": 54,
+    "compiler_samples": 0,
+    "average_cpu_pct": 31.2,
+    "min_free_GiB": 25.79
+   },
+   "high_heel": 499,
+   "kid_rows": 5786,
+   "features": {
+    "CRDW": [
+     "active",
+     158,
+     19142
+    ],
+    "MenuFonts": [
+     "active",
+     1,
+     6
+    ],
+    "Modex": [
+     "active",
+     67,
+     4194
+    ],
+    "PGLite": [
+     "active",
+     6834,
+     737877
+    ],
+    "Wheeler": [
+     "active",
+     61,
+     1829
+    ],
+    "PhotoMode": [
+     "active",
+     1,
+     20
+    ],
+    "OARRefresh": [
+     "active",
+     47859,
+     10115346
+    ],
+    "OARNames": [
+     "active",
+     102,
+     512462642
+    ]
+   },
+   "loader": {
+    "PluginFileMap": "active reads=177111 checked=4772 different=0",
+    "BSStringPoolFast": "active hits=3392835 checked=1635 different=0",
+    "DynamicCastCache": "active hits=12369920 checked=12202 different=0"
+   },
+   "saves_restored": 355,
+   "runtime_diff": 0,
+   "exit": 0,
+   "crashes": 0,
+   "suite_log_sha256": "d60d93298b588cdef31e777a600ab38e4dfee72584584ca6f10d2d005511a1bd",
+   "first_load_s": 19.14,
+   "world_signatures": 6
+  },
+  "T381": {
+   "build": "1.2.3.6-rc.4 (RC 6 Full)",
+   "mode": "release",
+   "display": "2560x1440",
+   "menu_s": 55.962,
+   "mo2_s": 6.577,
+   "stages": {
+    "init_input": 12.578,
+    "input_data": 16.816,
+    "data_menu": 17.619
+   },
+   "background_cores": [
+    1.1226,
+    0.9501
+   ],
+   "startup": {
+    "input_samples": 54,
+    "remote": true,
+    "gpu_max_pct": 29,
+    "refresh": 60,
+    "samples": 54,
+    "compiler_samples": 0,
+    "average_cpu_pct": 33.09,
+    "min_free_GiB": 24.75
+   },
+   "high_heel": 503,
+   "kid_rows": 5786,
+   "features": {
+    "CRDW": [
+     "active",
+     158,
+     19142
+    ],
+    "MenuFonts": [
+     "active",
+     1,
+     6
+    ],
+    "Modex": [
+     "active",
+     67,
+     4194
+    ],
+    "PGLite": [
+     "active",
+     6834,
+     737877
+    ],
+    "Wheeler": [
+     "active",
+     61,
+     1829
+    ],
+    "PhotoMode": [
+     "active",
+     1,
+     20
+    ],
+    "OARRefresh": [
+     "active",
+     47859,
+     10115334
+    ],
+    "OARNames": [
+     "active",
+     102,
+     512462642
+    ]
+   },
+   "loader": {
+    "PluginFileMap": "active reads=177111 checked=4772 different=0",
+    "BSStringPoolFast": "active hits=3394775 checked=1636 different=0",
+    "DynamicCastCache": "active hits=12369920 checked=12202 different=0"
+   },
+   "saves_restored": 355,
+   "runtime_diff": 0,
+   "exit": 0,
+   "crashes": 0,
+   "suite_log_sha256": "547138b714fce4c0519a072bc2191da3e9562501ae55e8fb89b6cd66a022dca8",
+   "first_load_s": 20.407,
+   "world_signatures": 6
+  }
+ }
+}
