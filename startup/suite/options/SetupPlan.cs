@@ -12,8 +12,10 @@ public sealed class SetupPlan {
     public readonly RunResults Report=new RunResults();
     public readonly int Mo,Us;
     public readonly string CoreError,OptionError,Busy,Stamp,Details,Log;
+    public readonly string Facts; // The part of Details that never holds a path or a name: file hashes and parsed records.
     public readonly bool UndoOptions;
     public readonly bool KeptOrganizer;
+    public readonly List<string> Supported; // Null when the profile was not read.
     public bool RecommendStock {get{return Core!=null && Core.Runtime=="1.7.104";}}
     readonly string receipt,receiptHash;
     // An interrupted five-file install is not the four-file configuration.
@@ -38,6 +40,7 @@ public sealed class SetupPlan {
         var root=Path.GetDirectoryName(Exe);
         receipt=Path.Combine(root,"SkyrimStartupBoost.backup-v1","usvfs-only.restore");
         var note=new StringBuilder();
+        var facts=new StringBuilder();
         var state=new StringBuilder();
         var families=new HashSet<string>();
         try {Boost.Idle();}catch(Exception e){Busy=e.Message;}
@@ -48,6 +51,7 @@ public sealed class SetupPlan {
             state.AppendLine(Core.Stamp+" "+Core.Runtime);
         } catch(Exception e){CoreError=e.Message;}
         if(CoreError!=null)note.AppendLine(CoreError);
+        if(Core!=null && Core.Roots!=null)Supported=RunResults.Find(Core.Roots);
         foreach(var n in Pins.Selected) {
             int group=n=="ModOrganizer.exe"?0:1;
             try {
@@ -61,6 +65,7 @@ public sealed class SetupPlan {
                 string label;
                 if(!Pins.OriginalNames.TryGetValue(h,out label)) label=applied?T("적용","Applied"):T("미지원","Unsupported");
                 note.AppendLine(n+"    "+label+"    "+h);
+                facts.AppendLine(n+"    "+label+"    "+h);
                 if(!applied && !Pins.Originals[n].Contains(h))
                     FileIssues[group]=T("지원 원본과 다름 · ","Unsupported original · ")+n;
                 if((applied && saved==null) || (saved!=null && !Pins.Originals[n].Contains(saved))) {
@@ -81,7 +86,7 @@ public sealed class SetupPlan {
             if(receiptHash!=null && !KeptOrganizer)
                 OptionError=T("공용 설치 기록과 파일이 다릅니다. 백업을 확인하세요.","Shared files differ from the install record. Check backups.");
             else if(count>0 && count<5 && !KeptOrganizer)
-                OptionError=T("일부만 적용됨 · 먼저 공용 파일을 복구하세요.","Partial install · restore shared files first.");
+                OptionError=T("MO2 가속이 일부만 적용됨 · 먼저 되돌리세요.","The MO2 boost is only partly installed · undo it first.");
             else if(families.Count!=1)
                 OptionError=T("USVFS 원본 버전이 섞여 있습니다.","Mixed USVFS originals.");
             if(OptionError==null)boost.CanInstall();
@@ -91,17 +96,21 @@ public sealed class SetupPlan {
             "Do not start the game. Preserve the backup folder and ask your pack maintainer to restore the same originals."));
         if(Busy!=null)note.AppendLine(Busy);
         Stamp=state.ToString();
-        Log=Core!=null && Core.Enabled && !Core.Active?T("본체 상태를 확인하세요.","Check the core first."):
-            T("확인 전 · 본체를 켠 뒤 SKSE로 메뉴까지 실행하세요.","Pending · launch SKSE to the menu with the core enabled.");
+        Log=Core!=null && Core.Enabled && !Core.Active?T("게임 가속의 상태를 확인하세요.","Check the game boost first."):
+            T("확인 전 · 게임 가속을 켠 뒤 SKSE로 메뉴까지 실행하세요.","Pending · turn on the game boost, then launch SKSE to the menu.");
         if(Core!=null && Core.Active) {
-            var path=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-                        @"My Games\Skyrim Special Edition\SKSE\ActiveStartupSuite.log");
             bool warning;
-            Log=ReadLaunch(path,Core.InstalledAt,note,out warning,Core.Runtime,Report);
+            var launch=new StringBuilder();
+            Log=ReadLaunch(LogPath,Core.InstalledAt,launch,out warning,Core.Runtime,Report);
             LogWarning=warning;
+            note.Append(launch);facts.Append(launch);
         }
         Details=note.ToString();
+        Facts=facts.ToString();
     }
+    public static string Pending {get{return T("확인 전 · SKSE로 메뉴까지 실행한 뒤 다시 확인하세요.","Pending · launch SKSE to the menu, then check again.");}}
+    public static string LogPath {get{return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+        @"My Games\Skyrim Special Edition\SKSE\ActiveStartupSuite.log");}}
     public static string ReadLog(string path,DateTime since,StringBuilder note) {
         bool warning;
         return InspectLog(path,since,note,out warning);
@@ -116,10 +125,21 @@ public sealed class SetupPlan {
     static string InspectLog(string path,DateTime since,StringBuilder note,out bool warning,string runtime=null) {
         return ReadLaunch(path,since,note,out warning,runtime,new RunResults());
     }
+    // From the core's first line to the menu line of the same process. 0 when either time is missing or damaged.
+    static double MenuSeconds(string log,string pid) {
+        const string time=@"(?m)^\[(\d\d:\d\d:\d\d\.\d{3})\][^\r\n]*\b";
+        var from=Regex.Match(log,time+"SUITE_INIT1 disabled=0 pid="+pid+@"\b");
+        if(!from.Success)return 0;
+        var to=new Regex(time+"SUITE_MENU1 pid="+pid+@"\b").Match(log,from.Index+from.Length);
+        TimeSpan a,b;
+        var culture=System.Globalization.CultureInfo.InvariantCulture;
+        if(!to.Success || !TimeSpan.TryParse(from.Groups[1].Value,culture,out a) || !TimeSpan.TryParse(to.Groups[1].Value,culture,out b))return 0;
+        return (b<a?b-a+TimeSpan.FromDays(1):b-a).TotalSeconds; // The log has no date.
+    }
     public static string ReadLaunch(string path,DateTime since,StringBuilder note,out bool warning,string runtime,RunResults report) {
         warning=false;
         report.Reset();
-        var pending=T("확인 전 · SKSE로 메뉴까지 실행한 뒤 다시 확인하세요.","Pending · launch SKSE to the menu, then refresh.");
+        var pending=Pending;
         try {
             if(!File.Exists(path) || File.GetLastWriteTimeUtc(path)<since)return pending;
             var stamp=File.GetLastWriteTime(path).ToString("MM-dd HH:mm")+" · ";
@@ -127,8 +147,8 @@ public sealed class SetupPlan {
             // Disabled launches write this single line before SKSE creates its banner or PID.
             if(data.Trim()=="SUITE_INIT1 disabled=1"){
                 warning=true;
-                return stamp+T("공용 로그에서 본체 꺼짐 · 실행 프로필과 INI를 확인하세요.",
-                    "Core disabled in the shared log. Check profile and INI.");
+                return stamp+T("기록에서 게임 가속이 꺼져 있음 · 실행한 프로필과 INI를 확인하세요.",
+                    "The record says the game boost was off. Check the profile and the INI.");
             }
             int start=data.LastIndexOf("ActiveStartupSuite v",StringComparison.Ordinal);
             // The installer and core are pinned together. Never report a
@@ -143,7 +163,7 @@ public sealed class SetupPlan {
                     "Different game version. Launch the selected profile and refresh.");
             var init=Regex.Match(last,@"SUITE_INIT1 disabled=(\d+) pid=(\d+)\b");
             if(!init.Success)return pending;
-            if(init.Groups[1].Value!="0"){warning=true;return stamp+T("실행 설정에서 본체가 꺼져 있습니다.","Disabled at runtime.");}
+            if(init.Groups[1].Value!="0"){warning=true;return stamp+T("실행 설정에서 게임 가속이 꺼져 있습니다.","Disabled at runtime.");}
             bool menu=Regex.IsMatch(last.Substring(init.Index),@"SUITE_MENU1 pid="+init.Groups[2].Value+@"\b");
             note.AppendLine().AppendLine(T("최근 실행 기록 · 프로필 공용 ","Last shared game log · ")+stamp+
                 (menu?T("메뉴 도달","Menu reached"):T("메뉴 미확인","No menu marker")));
@@ -200,15 +220,17 @@ public sealed class SetupPlan {
                 "Unreported features are unknown. TEXT covers select conversions only."));
             report.Stamp=stamp.Substring(0,11);
             report.Menu=menu;
+            if(menu)report.Seconds=MenuSeconds(last,init.Groups[2].Value);
+            report.CommonCount=common.Count;
             report.Common=seen.Count==0?T("미확인","?"):seen.Count<3?
                 T(common.Count+"개 확인 · 일부 미확인",common.Count+" confirmed · incomplete"):common.Count+"/3";
             report.Warning=errors>0;
             if(errors>0){
                 warning=true;
                 report.WarningSource=commonError?T("공통 가속 오류","Common acceleration error"):
-                    report.Failures>0?T("모드 처리 오류","Mod processing error"):T("본체 로그 오류","Core log error");
+                    report.Failures>0?T("모드 처리 오류","Mod processing error"):T("게임 가속 기록 오류","Game boost log error");
                 note.AppendLine(report.WarningSource);
-                return stamp+T("오류 또는 비교 차이 · 저장을 멈추고 상세 결과를 확인하세요.","Difference or error · stop saving and check details.");
+                return stamp+T("오류 또는 비교 차이 · 저장을 멈추고 기록 보기를 확인하세요.","Difference or error · stop saving and check the record.");
             }
             if(!menu)return stamp+T("메뉴 미확인 · 게임을 종료한 뒤 다시 확인하세요.","No menu marker · refresh after exit.");
             int active=report.Active,conversions=report.Conversions,missed=report.Hooks;
@@ -236,15 +258,15 @@ public sealed class SetupPlan {
                         if(next.KeptOrganizer)File.Delete(next.receipt);
                         else File.Move(next.receipt,next.receipt+"."+Guid.NewGuid().ToString("N")+".previous");
                     }
-                    return T("공용 파일을 원본으로 복구했습니다.","Restored shared originals.");
+                    return T("MO2와 USVFS 파일을 원본으로 복구했습니다.","The original MO2 and USVFS files are back.");
                 }
                 if(action=="restore-core" && core!=null && core.Undo) {
                     core.Restore();
-                    if(core.SkipPrevious)return T("본체 기록 정리 완료 · 이전판은 변경하지 않았습니다. MO2에서 확인하세요.",
-                        "Core rollback recorded · previous mod left unchanged. Check it in MO2.");
+                    if(core.SkipPrevious)return T("설치 기록을 정리했습니다. 이전판은 바꾸지 않았으니 MO2에서 확인하세요.",
+                        "The install record is closed. The previous version was left alone, so check it in MO2.");
                     return core.Shared || !core.OwnFolder ?
-                        T("프로필 복구 완료 · 본체 폴더는 그대로 두었습니다.","Profile restored · core folder left untouched."):
-                        T("본체와 프로필을 설치 전 상태로 복구했습니다.","Core and profile restored.");
+                        T("프로필의 모드 목록을 복구했습니다. 모드 폴더는 그대로 두었습니다.","The mod list is restored. The mod folder stays in place."):
+                        T("프로필의 모드 목록과 모드 폴더를 설치 전 상태로 복구했습니다.","The mod list and the mod folder are back to how they were.");
                 }
                 bool forceRefresh=action=="install-all" && options && next.RecommendStock;
                 SetupIO.Need((action=="install" || forceRefresh) && next.CanStart(options),T("대상을 다시 확인하세요.","Recheck the target."));
@@ -262,7 +284,7 @@ public sealed class SetupPlan {
                     catch(Exception fault) {
                         if(created) {
                             var now=new CoreInstall(new Instance(Exe,Ini),Profile);
-                            SetupIO.Need(now.Undo && now.Exact,T("본체 복구 필요 · ","Core needs recovery · ")+fault.Message);
+                            SetupIO.Need(now.Undo && now.Exact,T("게임 가속을 되돌려야 합니다 · ","The game boost needs to be undone · ")+fault.Message);
                             now.Restore();
                         }
                         throw;

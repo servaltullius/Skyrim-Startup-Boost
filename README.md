@@ -2,7 +2,7 @@
 
 ## 1.2.3.6 RC 6 · Full 베타
 
-Steam Windows x64 1.5.97 / 1.6.1170 / 1.7.104용입니다. [필수 파일과 버전 조합](startup/suite/options/Full.md)을 먼저 확인하세요. 공용 옵션은 같은 MO2의 모든 게임·프로필에 영향을 줍니다. 원치 않으면 본체만 설치하세요. 1.7.104에서 공용 옵션을 쓴다면 MO2 원본 유지와 USVFS를 권장합니다.
+Steam Windows x64 1.5.97 / 1.6.1170 / 1.7.104용입니다. [필수 파일과 버전 조합](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.6-rc.6/startup/suite/options/Full.md)을 먼저 확인하세요. 공용 옵션은 같은 MO2의 모든 게임·프로필에 영향을 줍니다. 원치 않으면 본체만 설치하세요. 1.7.104에서 공용 옵션을 쓴다면 MO2 원본 유지와 USVFS를 권장합니다.
 
 **[RC 6 Full ZIP 다운로드](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.6-rc.6/Boost-Full-1.2.3.6-rc.6.zip)** · [체크섬](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.6-rc.6/SHA256.txt) · [도우미 3 화면 5장](verification/suitePhase3/rc6-setup/README.md) · [릴리스와 소스](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.6)
 
@@ -12,7 +12,7 @@ Steam Windows x64 1.5.97 / 1.6.1170 / 1.7.104용입니다. [필수 파일과 버
 2. **설치 시작 - Start Setup.exe**에서 MO2와 복제한 프로필을 선택합니다. 적용할 파일과 공용 옵션의 범위를 확인한 뒤 설치하세요.
 3. 이 프로필에서 SKSE로 메뉴까지 진입한 뒤 게임과 MO2를 닫고 **다시 확인**을 누르세요. 공용 로그의 시각을 대조하세요. [전용 가속과 문자 변환을 구분하는 방법](verification/suitePhase3/rc6-setup/README.md) · [시험 범위와 한계](verification/suitePhase3/RESULTS.md#rc-6-full-검증)
 
-**Steam Full beta.** RC 6 ships Setup 3. Existing RC 4 and RC 5 users can open it without reinstalling. Back up first and choose a cloned profile. Shared options affect all games and profiles using this MO2. [Installation and recovery](startup/suite/options/Full.md#english) · [Core compatibility](startup/suite/docs/RC4.md#english)
+**Steam Full beta.** RC 6 ships Setup 3. Existing RC 4 and RC 5 users can open it without reinstalling. Back up first and choose a cloned profile. Shared options affect all games and profiles using this MO2. [Installation and recovery](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.6-rc.6/startup/suite/options/Full.md#english) · [Core compatibility](startup/suite/docs/RC4.md#english)
 
 [RC 5 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.5) · [RC 4 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.4) · [RC 3 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.5-rc.3) · [RC 2 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.4-rc.2)
 

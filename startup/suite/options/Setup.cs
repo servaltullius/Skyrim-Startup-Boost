@@ -202,6 +202,7 @@ public sealed class CoreInstall {
     public bool Present,Enabled,Undo,Interrupted,OwnFolder,Shared,Exact,Relocated,Changed,SkipPrevious,Disabled;
     bool OtherProvider;
     public string Before,After,Current,Stamp,PreviousPair,Manual;
+    public readonly List<string> Roots; // Every folder that provides files to this profile. Read only.
     public DateTime InstalledAt;
     static string T(string kr,string en){return SetupIO.T(kr,en);}
     static void Need(bool ok,string kr,string en){SetupIO.Need(ok,T(kr,en));}
@@ -219,7 +220,7 @@ public sealed class CoreInstall {
         foreach(var kv in FullPins.Files) {
             string file=Path.Combine(dir,kv.Key);
             Need(File.Exists(file) && SetupIO.FileHash(file)==kv.Value,
-                 "본체 파일 변경 또는 누락 · "+Path.GetFileName(file),
+                 "게임 가속 파일 변경 또는 누락 · "+Path.GetFileName(file),
                  "Changed or missing Boost file · "+Path.GetFileName(file));
         }
         foreach(string file in AllFiles(dir)) {
@@ -310,7 +311,7 @@ public sealed class CoreInstall {
         Enabled=list.Flag(Name)=='+';
         Stamp=Hash(i.IniHash+"\n"+List+"\n"+Hash(Current)+"\n"+Present+"\n"+(Undo?SetupIO.FileHash(Journal):"-"));
         try {
-            var roots=new List<string>{i.Overwrite};
+            var roots=Roots=new List<string>{i.Overwrite};
             var rb=new List<string>();
             OtherProvider=true;
             Need(Pair(i.Overwrite)==null,"Overwrite에 별도 Boost 파일이 있습니다. 제공자를 확인하세요.",
@@ -407,7 +408,7 @@ public sealed class CoreInstall {
         Directory.Move(stage,Destination);
     }
     public void Install() {
-        Need(CanInstall,"본체 상태를 다시 확인하세요.","Check the core status first.");
+        Need(CanInstall,"게임 가속의 상태를 다시 확인하세요.","Check the game boost first.");
         Boost.Idle();
         Need(SetupIO.Read(List)==Current && !SetupIO.Exists(Journal) && SetupIO.FileHash(Instance.Ini)==Instance.IniHash,
              "프로필이 변경됐습니다.","Profile changed.");
@@ -418,7 +419,7 @@ public sealed class CoreInstall {
         bool created=false;
         try {
             if(OwnFolder) {InstallFolder();created=true;}
-            Need(VerifiedFolder(Destination),"본체 폴더가 없습니다.","Core folder missing.");
+            Need(VerifiedFolder(Destination),"게임 가속 모드 폴더가 없습니다.","The game boost mod folder is missing.");
             SetList(Before,After);
             var current=new CoreInstall(Instance,Profile);
             Need(current.Active && current.Undo && current.Exact,
@@ -432,18 +433,27 @@ public sealed class CoreInstall {
             throw;
         }
     }
-    void Retire() {
-        if(Relocated || Changed){Shared=true;return;}
-        if(!OwnFolder || !VerifiedFolder(Destination))return;
+    bool UsedElsewhere() {
         if(!SetupIO.Same(Instance.Mods,Path.Combine(Path.GetDirectoryName(Instance.Ini),"mods")) ||
-           !SetupIO.Same(Instance.Profiles,Path.Combine(Path.GetDirectoryName(Instance.Ini),"profiles"))) {
-            Shared=true;return; // other instances can use a redirected store
-        }
+           !SetupIO.Same(Instance.Profiles,Path.Combine(Path.GetDirectoryName(Instance.Ini),"profiles")))
+            return true; // other instances can use a redirected store
         foreach(var sub in Directory.GetDirectories(Instance.Profiles)) {
             string other=Path.Combine(SetupIO.Safe(sub),"modlist.txt");
             if(!SetupIO.Same(other,List) && File.Exists(other) &&
-               new ProfileList(other,SetupIO.Read(other)).Flag(Name)=='+') {Shared=true;return;}
+               new ProfileList(other,SetupIO.Read(other)).Flag(Name)=='+')return true;
         }
+        return false;
+    }
+    // What Restore will do with the mod folder, for the preview.
+    public bool KeepsFolder() {
+        try {
+            return Relocated || Changed || !OwnFolder || !Present || new ProfileList(List,Current).Flag(Name)==' ' || UsedElsewhere();
+        } catch(Exception){return true;} // Restore keeps the folder on any error too.
+    }
+    void Retire() {
+        if(Relocated || Changed){Shared=true;return;}
+        if(!OwnFolder || !VerifiedFolder(Destination))return;
+        if(UsedElsewhere()){Shared=true;return;}
         var saved=Directory.GetParent(Instance.Mods).FullName;
         var store=SetupIO.Safe(Path.Combine(saved,"SkyrimStartupBoost.backup-v1","Core"));
         Directory.CreateDirectory(store);

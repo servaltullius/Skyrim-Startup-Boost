@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-공개된 최신판은 [1.2.3.6 RC 6 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.6) 사전 릴리스다. Steam 1.5.97, 1.6.1170, 1.7.104를 지원한다. RC 5와 RC 6은 설치 도우미만 바꿨고 본체는 RC 4와 같다.
+공개된 최신판은 [1.2.3.6 RC 6 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.6) 사전 릴리스다. Steam 1.5.97, 1.6.1170, 1.7.104를 지원한다. RC 5와 RC 6은 설치 도우미만 바꿨고 본체는 RC 4와 같다. 저장소의 설치 도우미와 [설치 안내](startup/suite/options/Full.md)는 아직 공개하지 않은 [RC 7 후보](verification/suitePhase3/RESULTS.md#rc-7-후보-도우미-4)다.
 
 | 구성 | 파일 | SHA-256 |
 |---|---|---|
@@ -40,12 +40,12 @@
 
 - `startup/suite/ActiveStartupSuite.cpp`는 SKSE 진입점이다. `SuiteConfig.h`가 설정을 읽고 `SuiteMinHook.h`와 `SuiteModules.h`가 연결과 모듈 등록을 맡는다.
 - 모드별 연동은 `startup/kid`, `startup/records`(Modex), `startup/pixels`(Photo Mode, Wheeler), `startup/compass`, `startup/oar`에 있다.
-- 설치 도우미는 `startup/suite/options`에 있다. `Setup*.cs`가 화면과 설치 계획, `RunResults.cs`가 실행 결과 판정, `package_full.py`가 Full ZIP을 맡는다.
+- 설치 도우미는 `startup/suite/options`에 있다. `Setup.cs`가 설치와 복구, `SetupPlan.cs`가 상태 판단과 문구, `SetupWindow.xaml`과 `SetupWindow.cs`가 창, `SetupScene.cs`가 배경 그림, `RunResults.cs`가 실행 결과 판정, `package_full.py`가 Full ZIP을 맡는다.
 - 실게임 시험 도구는 `startup/suite/harness`에 있다. 사용 방법은 [하니스 안내](startup/suite/harness/README.md)를 따른다.
 
 ## 빌드와 검사
 
-[빌드 안내](BUILD-BOOST.md)의 RC 6, RC 4, RC 3, Test 6 절을 차례로 읽는다. VS 2026의 MSVC 14.50과 별도 빌드 루트를 쓴다. 다시 빌드한 DLL은 해시가 달라질 수 있으며 패키지 도구는 실측한 해시만 받는다. 본체를 바꾸면 세 런타임 시험과 대형 프로필 시험을 다시 한 뒤 고정 해시를 갱신한다.
+[빌드 안내](BUILD-BOOST.md)의 RC 7, RC 6, RC 4, RC 3, Test 6 절을 차례로 읽는다. VS 2026의 MSVC 14.50과 별도 빌드 루트를 쓴다. 다시 빌드한 DLL은 해시가 달라질 수 있으며 패키지 도구는 실측한 해시만 받는다. 본체를 바꾸면 세 런타임 시험과 대형 프로필 시험을 다시 한 뒤 고정 해시를 갱신한다.
 
 ```powershell
 python -B -X utf8 -m unittest discover -s tests -p "test_*.py"
@@ -64,7 +64,7 @@ python -B tests/check_universal_exports.py --rc4 <DLL>
 
 ## 남은 확인
 
-- 대형 프로필에서 설치 도우미로 설치하고 복구하는 과정과 최신 Modex, KID, Photo Mode의 전용 가속은 시험하지 않았다.
+- 대형 프로필에서 최신 Modex, KID, Photo Mode의 전용 가속은 시험하지 않았다.
 - 1.7.104에서 업데이트된 모드의 전용 가속, PGLite 2.6.0의 실제 동작, Photo Mode 촬영과 갤러리, RDF 종족 교체는 시험하지 않았다.
 - 대형 구성에서 반복 로드 후 강제 이동할 때 설치와 미설치 양쪽에서 충돌한 이력이 있다. 원인은 미확정이다.
 - KID의 HighHeel 배포 수가 실행마다 499건과 503건으로 갈린다. 미설치에서도 나타난다. 원인은 미확정이다.

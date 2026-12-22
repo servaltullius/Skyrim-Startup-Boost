@@ -1,8 +1,10 @@
 import io
 from pathlib import Path
+import re
 import tempfile
 import unittest
 from unittest.mock import patch
+from xml.etree import ElementTree
 import zipfile
 
 from startup.suite.options import package_full as full
@@ -16,19 +18,40 @@ class FullSetupTests(unittest.TestCase):
         self.assertEqual(len(set(full.INPUTS.values())), 5)
         guide = (full.SOURCE / "Full.md").read_text(encoding="utf8")
         self.assertIn(full.EXE, guide)
-        for file in full.CS:
+        for file in full.CS + full.ASSETS:
             self.assertTrue((full.SOURCE / file).is_file(), file)
-        for part in ("본체 되돌리기", "공용 파일 복구", "Shared", "Manual"):
+        for part in ("Shared", "Manual"):
             self.assertIn(part, guide)
 
+    def test_guide_names_what_the_window_shows(self):
+        guide = (full.SOURCE / "Full.md").read_text(encoding="utf8")
+        window = (full.SOURCE / "SetupWindow.cs").read_text(encoding="utf8")
+        for name in ("게임 가속", "MO2 가속", "MO2 선택", "설치", "되돌리기", "기록 보기", "복사", "MO2 가속도 설치",
+                     "Game boost", "MO2 boost", "Install", "Undo", "Show record", "Copy", "Install the MO2 boost too"):
+            self.assertIn('"' + name + '"', window)
+            self.assertIn(name, guide)
+        results = (full.SOURCE / "RunResults.cs").read_text(encoding="utf8")
+        for state in ("대상 없음", "미적용", "일부 적용", "비교만", "모드 미감지", "확인 불가", "확인 필요", "오류"):
+            self.assertIn('T("' + state + '"', results)
+            self.assertIn(state, guide)
+
+    def test_window_layout_has_every_named_part(self):
+        """A missing name only fails when the window opens, so check the pairs here."""
+        window = (full.SOURCE / "SetupWindow.cs").read_text(encoding="utf8")
+        layout = ElementTree.parse(full.SOURCE / "SetupWindow.xaml")
+        names = [v for e in layout.iter() for k, v in e.attrib.items() if k.endswith("}Name")]
+        asked = re.findall(r'Find\(out \w+,"(\w+)"\)|FindName\("(\w+)"\)', window)
+        self.assertGreater(len(asked), 30)
+        self.assertEqual({a or b for a, b in asked} - set(names), set())
+
     def test_helper_only_update(self):
-        self.assertEqual(full.FULL, "Boost-Full-1.2.3.6-rc.6.zip")
+        self.assertEqual(full.FULL, "Boost-Full-1.2.3.6-rc.7.zip")
         self.assertEqual(full.CORE, "Skyrim-Startup-Boost-SKSE-1.2.3.6-rc.4-MO2.zip")
-        self.assertTrue({"RunResults.cs", "SetupResultsUI.cs", "SetupLandscape.cs", "SetupPages.cs"} <= set(full.CS))
+        self.assertTrue({"RunResults.cs", "SetupScene.cs", "SetupWindow.cs"} <= set(full.CS))
         core = (full.SOURCE / "Setup.cs").read_text(encoding="utf8")
         for marker in ("SKSE 1.2.3.6 RC 4", "SkyrimStartupBoost-1236.restore", "SSB-RC4-1"):
             self.assertIn(marker, core)
-        self.assertIn("Full 1.2.3.6 RC 6", (full.SOURCE / "Full.md").read_text(encoding="utf8"))
+        self.assertIn("Full 1.2.3.6 RC 7", (full.SOURCE / "Full.md").read_text(encoding="utf8"))
 
     def test_core_substitution_rejected(self):
         with tempfile.TemporaryDirectory() as temp:

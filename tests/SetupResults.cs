@@ -23,6 +23,23 @@ static class SetupResultsTests {
         return report;
     }
     static RunResults.Entry Get(this RunResults r,string name){return r.Rows.Single(row=>row.Id==name);}
+    // Only a file in SKSE\Plugins counts, from any provider, and RDF needs both of its files.
+    static void Supported(string root) {
+        Func<string,string,string> mod=(name,file)=>{
+            var path=Path.Combine(root,name,file);
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            File.WriteAllText(path,"");
+            return Path.Combine(root,name);
+        };
+        var modex=mod("Modex",@"SKSE\Plugins\modex.DLL");
+        var loose=mod("Loose","KID.dll");
+        var race=mod("Race",@"SKSE\Plugins\RaceSwapper.dll");
+        var paper=mod("PG",@"SKSE\Plugins\PGLite.dll");
+        summary="supported";
+        Require(String.Join(",",RunResults.Find(new[]{modex,modex,loose,race,Path.Combine(root,"Gone")}))=="Modex","Files of enabled mods");
+        Require(String.Join(",",RunResults.Find(new[]{race,paper}))=="PGLite,RDF","RDF needs PGLite");
+        Require(RunResults.Find(new string[0]).Count==0,"Nothing supported");
+    }
     public static void Main(string[] args){
         if(args.Length!=1 || Directory.Exists(args[0]))throw new ArgumentException("New test directory required");
         SetupIO.Korean=true;
@@ -37,7 +54,7 @@ static class SetupResultsTests {
         const string compare="SUITE_COMPAT feature=MenuFonts route=swf state=verified reason=sample checked=1 used=0 different=0";
         var r=Read(String.Join("\n",unused,work,kid,off,missing,none,compare));
         Require(!warning && r.Menu && r.Active==1 && r.Conversions==1,"Independent counters");
-        Require(r.ReviewCount==1 && r.Notice.Contains("Photo Mode") && r.Headline.Contains("확인할 항목"),"First actionable item");
+        Require(r.ReviewCount==1 && r.Get("PhotoMode").NeedsReview,"First actionable item");
         Require(!r.Get("CRDW").NeedsReview && !r.Get("Wheeler").NeedsReview,"Missing or idle not an error");
         var k=r.Get("KID");
         Require(k.Status==State.Used && k.TextStatus==State.Idle && k.Uses==2058 && k.Guidance.Contains("정상 작동"),"Text obscures KID");
@@ -48,15 +65,14 @@ static class SetupResultsTests {
         Require(r.Rows.First().Id=="PhotoMode","Exceptions first");
         r=Read(none.Replace("native reason=no_eligible_input checked=0 used=0","active reason=unsupported_path checked=1 used=18")+"\n"+kid);
         Require(r.Get("CRDW").Status==State.Partial && r.Active==1,"Partial processing");
-        Require(r.IssueTitle=="일부 적용 1건","Partial only, no zero counts");
+        Require(r.ReviewCount==1 && r.Get("CRDW").NeedsReview && r.Get("CRDW").Uses==18,"Partial needs a look");
         r=Read(kid+"\n"+unused.Replace("unused","unavailable"));
-        Require(r.ReviewCount==1 && r.Notice.Contains("KID") && r.Notice.Contains("문자 변환 미적용"),"Text-only action");
-        Require(r.IssueTitle=="문자 변환 미적용 1건" && r.Get("KID").TextLabel=="미적용","Text unavailable");
+        Require(r.ReviewCount==1 && r.Get("KID").NeedsReview && r.Get("KID").Guidance.Contains("문자 변환만"),"Text-only action");
+        Require(r.Get("KID").Status==State.Used && r.Get("KID").TextLabel=="미적용","Text unavailable");
         r=Read(off+"\n"+kid.Replace("2058","bad"));
-        Require(r.IssueTitle.Contains("전용 미적용 1건") && r.IssueTitle.Contains("확인 필요 1건"),"Both issues visible");
+        Require(r.ReviewCount==2 && r.Get("PhotoMode").Status==State.Off && r.Get("KID").Status==State.Incomplete,"Both issues visible");
         r=Read(kid+"\n"+unused+"\n[E] x");
-        Require(r.Headline.Contains("저장") && r.Notice.Contains("보관"),"Warning first");
-        Require(r.Warning && r.IssueTitle.Contains("본체 로그 오류") && !r.Guidance(r.Get("KID")).Contains("정상"),"Global warning");
+        Require(warning && r.Warning && r.WarningSource=="게임 가속 기록 오류" && summary.Contains("저장을 멈추고"),"Global warning");
         foreach(string bad in new[]{kid+"\n"+kid,kid.Replace("different=0","different=1"),kid+" checked=1",kid+"\nKID_FILTER workers=2 criteria=1 disable=1"}) {
             r=Read(bad);
             Require(warning && r.Get("KID").Status==State.Error && r.Active==0,"Invalid or duplicate evidence");
@@ -108,7 +124,7 @@ static class SetupResultsTests {
         r=new RunResults();
         summary=SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.7.104",r);
         r.Common="3/3";
-        Require(r.Skips==1 && r.ReviewCount==0 && r.Headline.Contains("공통 가속") && r.Notice.Contains("재설치"),"Expected runtime skip");
+        Require(r.ReviewCount==0 && r.Get("RDF").ExpectedSkip && r.Get("RDF").Guidance.Contains("재설치"),"Expected runtime skip");
         Require(r.Menu && !warning && r.Get("RDF").Status==State.Off && r.Get("RDF").Cause=="runtime","Exclusion before initialization");
         r=new RunResults();
         summary=SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.6.1170",r);
@@ -116,7 +132,7 @@ static class SetupResultsTests {
         File.WriteAllText(log,"SUITE_INIT1 disabled=1\r\n");
         r=new RunResults();
         summary=SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.6.1170",r);
-        Require(!r.Menu && warning && summary.Contains("본체 꺼짐"),"Disabled without banner");
+        Require(!r.Menu && warning && summary.Contains("게임 가속이 꺼져"),"Disabled without banner");
         r=Read(kid);
         summary=SetupPlan.ReadLaunch(log,DateTime.MaxValue,new StringBuilder(),out warning,"1.6.1170",r);
         Require(r.Active==0 && r.Diagnostics()=="" && !r.Menu,"Reused report, stale log");
@@ -131,8 +147,18 @@ static class SetupResultsTests {
             "[10:15:01.000] FasterSaveAndStartupLoading v1 runtime 1.6.1170.0, start\n"+
             "[PluginFileMap] SUMMARY at kDataLoaded: on, reads 3, checks 1, MISMATCHES 1\n");
         r=Read(kid+"\n"+unused);
-        Require(warning && r.Active==1 && r.WarningSource=="공통 가속 오류" &&
-            r.Guidance(r.Get("KID")).Contains("저장") && !r.Guidance(r.Get("KID")).Contains("정상"),"Common warning");
+        Require(warning && r.Active==1 && r.WarningSource=="공통 가속 오류" && summary.Contains("저장을 멈추고"),"Common warning");
+        File.WriteAllText(log,"[23:59:50.500] ActiveStartupSuite v1-2-3-6\n[23:59:50.500] SUITE_INIT1 disabled=0 pid=7401\n[00:00:20.750] SUITE_MENU1 pid=7401\n");
+        File.Delete(Path.Combine(args[0],"ActiveStartupSuite.Loader.log"));
+        SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.6.1170",r);
+        Require(r.Menu && Math.Abs(r.Seconds-30.25)<.001,"Menu time across midnight");
+        File.WriteAllText(log,"[10:00:00.000] ActiveStartupSuite v1-2-3-6\n[10:00:00.000] SUITE_INIT1 disabled=0 pid=7401\n[10:00:09.000] SUITE_MENU1 pid=5\n[10:00:40.000] SUITE_MENU1 pid=7401\n");
+        SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.6.1170",r);
+        Require(r.Menu && r.Seconds==40,"Menu time of another process");
+        File.WriteAllText(log,"[10:00:00.000] ActiveStartupSuite v1-2-3-6\n[10:00:00.000] SUITE_INIT1 disabled=0 pid=7401\n[E] x\n[99:99:99.000] SUITE_MENU1 pid=7401\n");
+        SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.6.1170",r);
+        Require(warning && r.Warning && r.Menu && r.Seconds==0,"A damaged time hides an error");
+        Supported(args[0]);
         Console.WriteLine("PASS {0} result checks",checks);
     }
 }

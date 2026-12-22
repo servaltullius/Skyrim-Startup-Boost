@@ -1,6 +1,6 @@
 # RC 6 Full · 도우미 3
 
-[설치 조건과 복구](../../../startup/suite/options/Full.md) · [릴리스](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.6) · [버전별 검증 범위](../RESULTS.md#rc-6-full-검증) · [실행별 근거](verification.json)
+[설치 조건과 복구](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.6-rc.6/startup/suite/options/Full.md) · [릴리스](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.6) · [버전별 검증 범위](../RESULTS.md#rc-6-full-검증) · [실행별 근거](verification.json)
 
 ## 실제로 어떤 가속이 작동했나요?
 

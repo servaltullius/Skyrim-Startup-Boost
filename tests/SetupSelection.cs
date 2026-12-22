@@ -1,52 +1,275 @@
+// Compile with Framework64 csc /codepage:65001 /r:<Full setup EXE> and the WPF assemblies.
+// Run beside that EXE. The only argument is a disposable copy of the 1.7.104 fixture that qa_full.ps1 leaves behind.
+// It drives the real window class through choices, installs and undos, and checks what the window says about them.
 using System;
+using System.Collections.Generic;
 using System.IO;
-using System.Windows.Forms;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using System.Threading;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Threading;
 
-// Compile alongside the setup sources, with /main:SetupSelection.
-// Input: an inactive portable QA fixture with a manual RC 4 core and unsupported shared files.
-public static class SetupSelection {
-    [STAThread] public static void Main(string[] args) {
-        if(args.Length!=1)throw new ArgumentException("Expected a portable QA fixture");
-        SetupIO.Korean=true;
-        var home=Path.GetFullPath(args[0]);
-        var fixture=new SetupPlan(Path.Combine(home,"ModOrganizer.exe"),Path.Combine(home,"ModOrganizer.ini"),"second");
-        if(fixture.Busy!=null || fixture.OptionError==null || fixture.Mo+fixture.Us!=0 ||
-           fixture.Core==null || !fixture.Core.Active || fixture.Core.Manual==null)
-            throw new Exception("Wrong fixture: "+fixture.CoreError+" / "+fixture.Busy+" / "+fixture.OptionError);
-        using(var window=new Manager(680))window.TestSelection(fixture);
-        Console.WriteLine("PASS compact setup, multiple instances, profile choice, unsupported shared files, core-only results");
+static class SetupSelectionTests {
+    const BindingFlags Any=BindingFlags.Instance|BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic;
+    static SetupWindow window;
+    static string home,copied;
+    static int checks;
+
+    static void Require(bool ok,string why) {
+        checks++;
+        if(!ok)throw new Exception(why+" / "+Headline+" / "+Hint+" / "+Go);
     }
-}
+    static T Part<T>(string name){return (T)window.View.FindName(name);}
+    static string Plain(string s){return s.Replace("\u2060","");}
+    static string Headline {get{return Plain(Part<TextBlock>("Headline").Text);}}
+    static string Hint {get{return Plain(Part<TextBlock>("Hint").Text);}}
+    static string Go {get{return Part<Button>("Go").Content as string;}}
+    static CheckBox Shared {get{return Part<CheckBox>("Shared");}}
+    static CheckBox Organizer {get{return Part<CheckBox>("Organizer");}}
+    static object Call(string method,params object[] args){return typeof(SetupWindow).GetMethod(method,Any).Invoke(window,args);}
+    static void Set(object target,string field,object value){target.GetType().GetField(field,Any).SetValue(target,value);}
+    static void Wait() {
+        var until=DateTime.UtcNow.AddSeconds(30);
+        do {
+            var frame=new DispatcherFrame();
+            var timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(20)};
+            timer.Tick+=(s,e)=>{timer.Stop();frame.Continue=false;};
+            timer.Start();
+            Dispatcher.PushFrame(frame);
+        } while(window.Working && DateTime.UtcNow<until);
+        Require(!window.Working,"Timed out");
+    }
+    static void Click(string name) {
+        var button=Part<Button>(name);
+        Require(button.Visibility==Visibility.Visible && button.IsEnabled,"Cannot click "+name);
+        button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Wait();
+    }
+    // The same button is called Go when nothing else is left to do.
+    static void Recheck(){Click(Go=="다시 확인"?"Go":"Refresh");}
+    static void Profile(string name){Part<ComboBox>("Profiles").SelectedItem=name;Wait();Require(window.Preview.Profile==name,"Profile "+name);}
+    static string Review(string button) {
+        Click(button);
+        Require(Part<FrameworkElement>("Review").Visibility==Visibility.Visible,"No review");
+        return String.Join("\n",Part<ItemsControl>("Changes").Items.Cast<SetupWindow.Row>().Select(x=>x.Spoken));
+    }
+    static string List(string profile){return Path.Combine(home,"profiles",profile,"modlist.txt");}
+    // The record of a launch that the window would have read from the game's log.
+    static void Launch(string rows,bool warning=false,bool loader=true) {
+        var log=Path.Combine(home,"launch.log");
+        File.WriteAllText(log,"ActiveStartupSuite v1-2-3-6\nSUITE_INIT1 disabled=0 pid=7401\n"+rows+"\nSUITE_MENU1 pid=7401\n");
+        bool bad;
+        SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out bad,"1.7.104",window.Preview.Report);
+        if(loader){window.Preview.Report.CommonCount=3;window.Preview.Report.Common="3/3";}
+        Require(bad==warning,"Log warning");
+        Set(window.Preview,"LogWarning",bad);
+        Call("Paint");
+    }
 
-public sealed partial class Manager {
-    internal void TestSelection(SetupPlan fixture) {
-        if(HeightForPage!=638 || AcceptButton!=start)throw new Exception("Compact welcome");
-        LeaveWelcome();
-        changing=true;
-        exe=fixture.Exe;
-        plan=new SetupPlan(exe,null,null);
-        instances.Items.AddRange(new[]{"QA A","QA B"});
-        SetBusy(false);
-        PaintPlan(null,null);
-        if(primary!=Command.Choose || !summary.Text.Contains("인스턴스") || !go.Text.Contains("인스턴스"))
-            throw new Exception("Instance action");
-        instances.SelectedIndex=0;
-        profiles.Items.AddRange(new[]{"first","second"});
-        PaintPlan(null,null);
-        SetBusy(false);
-        if(primary!=Command.Choose || !summary.Text.Contains("프로필") || !go.Text.Contains("프로필"))
-            throw new Exception("Profile action");
-        profiles.SelectedIndex=1;
-        changing=false;
-        plan=fixture;
-        plan.Report.Reset();
-        if(CanOpenReport)throw new Exception("Missing report");
-        plan.Report.Menu=true;
-        plan.Report.Stamp="12-22 01:00";
-        plan.Report.Common="3/3";
-        PaintPlan(null,null);
-        SetBusy(false);
-        if(!CanOpenReport || primary!=Command.Results || shared.Enabled)
-            throw new Exception("Core-only report blocked");
+    static void Choices() {
+        Require(Go==null || Part<Button>("Go").Visibility!=Visibility.Visible,"Main button before MO2");
+        Require(Part<Button>("Choose").IsDefault && Headline.Contains("MO2를 선택"),"First screen");
+        window.SelectPath(Path.Combine(home,"ModOrganizer.exe"));Wait();
+        Require(Go=="설치" && Shared.IsChecked==true && Organizer.IsChecked==false,"Recommended choice");
+        Shared.IsChecked=false;
+        Profile("second");
+        Require(Shared.IsChecked==false && !Organizer.IsEnabled,"A refusal must hold for the next profile");
+        Require(!Review("Go").Contains("USVFS"),"Refused files listed");
+        Click("Cancel");
+        Profile("시험 01");
+        Require(Shared.IsChecked==false,"A refusal must hold on the way back");
+        Shared.IsChecked=true;Organizer.IsChecked=true;
+        Require(Organizer.IsEnabled,"Organizer choice");
+        Shared.IsChecked=false;Shared.IsChecked=true;
+        Require(Organizer.IsChecked==false,"Turning the boost down also drops the MO2 choice");
+        Organizer.IsChecked=true;
+        Recheck();
+        Require(Organizer.IsChecked==true,"A refresh keeps the choices of this profile");
+    }
+    static void SwitchToRecommended() {
+        Require(Review("Go").Contains("ModOrganizer.exe와"),"Full install listed");
+        Click("Go");
+        Require(window.Preview.Mo==1 && window.Preview.Us==4 && Headline=="설치했습니다","Full install");
+        Review("UndoShared");Click("Go");
+        Require(window.Preview.Mo+window.Preview.Us==0 && Headline=="MO2 가속을 되돌렸습니다" && Shared.IsChecked==false,"Undo shared");
+        // Looking at another step and leaving it must not rename the finished one.
+        Review("UndoCore");Click("Cancel");
+        Require(Headline=="MO2 가속을 되돌렸습니다","Cancel renamed the result");
+        Shared.IsChecked=true;
+        Require(Organizer.IsChecked==false,"An earlier MO2 choice came back");
+        string changes=Review("Go");
+        Require(changes.Contains("USVFS 파일 4개") && !changes.Contains("ModOrganizer.exe와"),"Recommended install listed");
+        Click("Go");
+        Require(window.Preview.KeptOrganizer && window.Preview.Mo==0 && window.Preview.Us==4,"Recommended install");
+    }
+    static void Results() {
+        const string kid="SUITE_COMPAT feature=KID route=plugin_filter state=active reason=applied checked=26 used=2058 different=0";
+        const string off="SUITE_COMPAT feature=PhotoMode route=wic_icons state=native reason=unsupported checked=0 used=0 different=0";
+        const string text="SUITE_TEXT feature=PhotoMode state=active checked=1 used=17 different=0 restored=1";
+        const string compare="SUITE_COMPAT feature=MenuFonts route=swf state=verified reason=sample checked=1 used=0 different=0";
+        Require(Go=="다시 확인" && Headline=="설치했습니다","Before the first launch");
+        Launch(kid);
+        Require(Headline=="모드 기능 1개를 가속했습니다" && Go=="닫기","Accelerated");
+        Launch("");
+        Require(Headline=="공통 가속이 작동했습니다" && Go=="닫기","Common only");
+        Launch(kid+"\n"+off);
+        Require(Headline=="작동했지만 확인할 기능이 1개 있습니다" && Go=="기록 보기","Working with a review");
+        Launch(off,false,false);
+        Require(Headline=="확인할 기능이 1개 있습니다" && Go=="기록 보기","Nothing proves that it worked");
+        Launch(text,false,false);
+        Require(Headline=="문자 변환만 작동했습니다","Text only");
+        Launch(compare,false,false);
+        Require(Headline=="원본과 비교만 했습니다" && Go=="다시 확인","Compared only");
+        Launch("",false,false);
+        Require(Headline=="가속한 기록이 없습니다" && Go=="다시 확인","No evidence");
+        Launch(kid+"\n[E] x",true);
+        Require(Headline=="마지막 실행에 문제가 있었습니다" && Hint.Contains("저장하지 마세요") && Go=="기록 보기","Launch error");
+        Require(Review("UndoShared").Length>0 && Hint.Contains("저장하지 마세요"),"Launch error during a review");
+        Click("Cancel");
+    }
+    static string[] Lines(string list){return Part<ItemsControl>(list).Items.Cast<SetupWindow.Row>().Select(x=>(x.Name+"|"+x.Work+"|"+x.Count).Replace("\u2060","")).ToArray();}
+    // A row keeps everything the counters and the reasons say, also when the feature did nothing.
+    static void Reasons() {
+        Launch("SUITE_MODULE1 module=RaceModelProbe native=runtime_170104\n"+
+            "SUITE_COMPAT feature=CRDW route=FindFirstFileA state=native reason=no_eligible_input checked=0 used=0 different=0\n"+
+            "SUITE_COMPAT feature=PhotoMode route=wic_icons state=active reason=applied checked=1 used=129 different=0\n"+
+            "SUITE_TEXT feature=PhotoMode state=active checked=1 used=936 different=0 restored=1");
+        Require(Lines("Features").Any(x=>x.StartsWith("Photo Mode|") && x.Contains("문자 변환 936회") && x.EndsWith("|129회")),"Text count: "+String.Join(" / ",Lines("Features")));
+        var idle=Lines("OtherFeatures");
+        Require(idle.Any(x=>x.StartsWith("RDF|미적용") && x.Contains("재설치할 필요가 없습니다")),"Reason of a version skip: "+String.Join(" / ",idle));
+        Require(idle.Any(x=>x.StartsWith("CRDW|대상 없음") && x.Contains("설정을 바꿀 필요가 없습니다")),"Reason of no work");
+        Require(idle.Where(x=>x.Contains("미감지")).All(x=>!x.Contains("\n")) && Part<TextBlock>("OthersNote").Text.Replace("\u2060","").Contains("SKSE 로그") &&
+            Part<TextBlock>("OthersNote").Visibility==Visibility.Visible,"One shared line for missing mods");
+        Require(Headline=="모드 기능 1개를 가속했습니다" && Go=="닫기","Skips are not problems");
+    }
+    static void Copies() {
+        Launch("");
+        copied=null;
+        Click("Details");
+        var record=Part<TextBox>("Record");
+        record.SelectAll();record.Copy();
+        Require(copied!=null && copied==window.Shareable(),"Keyboard copy must use the version without paths");
+        copied=null;
+        Click("Go");
+        Require(copied==window.Shareable() && copied.Contains("usvfs_x64.dll    ") && !copied.Contains(":\\"),"Copy button");
+        Click("Cancel");
+    }
+    static void CopiedProfile() {
+        string clone=Path.Combine(home,"profiles","복제");
+        Directory.CreateDirectory(clone);
+        foreach(var file in new[]{"modlist.txt","SkyrimStartupBoost-1236.restore"})
+            File.Copy(Path.Combine(home,"profiles","시험 01",file),Path.Combine(clone,file));
+        Recheck();
+        Profile("복제");
+        Require(window.Preview.Core.Relocated,"Copied record");
+        Launch("");
+        Require(Headline=="복제하거나 옮긴 프로필입니다" && Go=="다시 확인","Another profile's launch shown as this one");
+        Require(Review("UndoCore").Contains("그대로 둡니다"),"Copied record owns the folder");
+        Click("Go");
+        Require(Directory.Exists(window.Preview.Core.Destination),"Shared folder moved");
+        Directory.Delete(clone,true);
+        Recheck();
+    }
+    // The preview of an undo against what the undo then does.
+    static void Previews() {
+        string folder=window.Preview.Core.Destination;
+        Review("UndoShared");Click("Go");
+        Require(window.Preview.OfferOptions,"Undo recommended install");
+        Profile("second");
+        Shared.IsChecked=false;
+        Require(Review("Go").Contains("이미 있는 폴더"),"Reused folder");
+        Click("Go");
+        Profile("시험 01");
+        Require(Review("UndoCore").Contains("그대로 둡니다"),"Folder used by another profile");
+        Click("Go");
+        Require(Directory.Exists(folder) && !window.Preview.Core.Enabled,"Folder kept");
+        Profile("second");
+        Require(Review("UndoCore").Contains("그대로 둡니다"),"Folder from before this install");
+        Click("Go");
+        Require(Directory.Exists(folder),"Folder from before this install kept");
+        Directory.Delete(folder,true);
+        Profile("시험 01");
+        Click("Go");Click("Go");
+        Require(window.Preview.Core.Active && window.Preview.Core.Previous=="Old","Install over the previous version");
+        string active=File.ReadAllText(List("시험 01"));
+        File.WriteAllText(List("시험 01"),active.Replace("-Old","+Old"));
+        Recheck();
+        Require(Review("UndoCore").Contains("지금 상태로 둡니다: Old"),"Previous version turned on by hand");
+        Click("Cancel");
+        File.WriteAllText(List("시험 01"),active);
+        Recheck();
+        string plan=Review("UndoCore");
+        Require(plan.Contains("백업 폴더로 옮깁니다") && plan.Contains("이전판을 다시 켭니다: Old"),"Own folder");
+        Click("Go");
+        Require(!Directory.Exists(folder) && File.ReadAllText(List("시험 01")).Contains("+Old"),"Own folder moved");
+    }
+    static void Failures() {
+        Shared.IsChecked=false;
+        Review("Go");
+        string before=File.ReadAllText(List("시험 01"));
+        File.WriteAllText(List("시험 01"),before+"\r\n");
+        Click("Go");
+        Require(Headline=="작업을 끝내지 못했습니다" && !window.Preview.Core.Active,"Changed list accepted");
+        // The failure belongs to that step. A new check and a new target start clean.
+        Recheck();
+        Require(Headline=="설치할 수 있습니다","Failure outlived a check");
+        Review("Go");
+        File.WriteAllText(List("시험 01"),before);
+        Click("Go");
+        Require(Headline=="작업을 끝내지 못했습니다","Second failure");
+        Set(window.Preview,"BackupProblem",true);Set(window.Preview,"OptionError","x");Call("Paint");
+        Require(Headline.Contains("원본 백업") && Hint.Contains("게임을 실행하지 말고"),"Failure hides the damaged backup");
+        Set(window.Preview,"BackupProblem",false);Set(window.Preview,"OptionError",null);Set(window.Preview,"LogWarning",true);Call("Paint");
+        Require(Headline=="작업을 끝내지 못했습니다" && Hint.Contains("저장하지 마세요"),"Failure hides the launch error");
+        window.SelectPath(Path.Combine(home,"ModOrganizer.exe"));Wait();
+        Require(Headline=="설치할 수 있습니다" && Shared.IsChecked==true,"New target");
+    }
+    static void Names() {
+        // A mod name can look like a record. It must stay out of the shared text.
+        string trap="Secret    used=1 different=0 checks=1",mod=Path.Combine(home,"mods",trap,@"SKSE\Plugins");
+        Directory.CreateDirectory(mod);
+        foreach(var file in new[]{"ActiveStartupSuite.dll","ActiveStartupSuite.ini"})File.WriteAllText(Path.Combine(mod,file),"x");
+        string before=File.ReadAllText(List("시험 01"));
+        File.WriteAllText(List("시험 01"),before+"\r\n+"+trap);
+        Recheck();
+        Require(window.Preview.Details.Contains("Secret") && !window.Shareable().Contains("Secret"),"A mod name was shared");
+        File.WriteAllText(List("시험 01"),before);
+        Recheck();
+    }
+    static void DoubleClick() {
+        foreach(int count in new[]{1,2}) {
+            var press=new MouseButtonEventArgs(Mouse.PrimaryDevice,0,MouseButton.Left){RoutedEvent=UIElement.PreviewMouseLeftButtonDownEvent};
+            typeof(MouseButtonEventArgs).GetProperty("ClickCount").GetSetMethod(true).Invoke(press,new object[]{count});
+            Part<Button>("Go").RaiseEvent(press);
+            Require(press.Handled==(count==2),"Press "+count);
+        }
+    }
+    [STAThread] public static int Main(string[] args) {
+        Console.OutputEncoding=Encoding.UTF8;
+        home=Path.GetFullPath(args.Single());
+        SetupIO.Korean=true;
+        typeof(SetupWindow).GetField("prefs",Any).SetValue(null,Path.Combine(home,"prefs.txt"));
+        // Clicks come from this method, not from a running dispatcher.
+        SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());
+        window=new SetupWindow();
+        Set(window,"clipboard",new Action<string>(x=>copied=x));
+        window.View.Left=-30000;window.View.ShowInTaskbar=window.View.ShowActivated=false;
+        window.View.WindowStartupLocation=WindowStartupLocation.Manual;
+        window.View.Show();
+        try {
+            foreach(var test in new Action[]{Choices,SwitchToRecommended,Results,Reasons,Copies,CopiedProfile,Previews,Failures,Names,DoubleClick}) {
+                try {test();}catch(Exception e){throw new Exception(test.Method.Name+": "+e.Message,e);}
+                Console.WriteLine("PASS "+test.Method.Name);
+            }
+        } catch(Exception e) {
+            Console.WriteLine("FAIL "+e.Message+"\n"+(e.InnerException??e).StackTrace);
+            return 1;
+        } finally {window.View.Close();}
+        Console.WriteLine("PASS "+checks+" window checks");
+        return 0;
     }
 }

@@ -14,7 +14,7 @@ $ErrorActionPreference='Stop'
 if(Test-Path -LiteralPath $Root){throw "existing fixture root: $Root"}
 $Root=[IO.Path]::GetFullPath($Root)
 $null=[IO.Directory]::CreateDirectory($Root)
-Add-Type -AssemblyName System.IO.Compression.FileSystem,System.Windows.Forms,System.Drawing
+Add-Type -AssemblyName System.IO.Compression.FileSystem,PresentationFramework,PresentationCore,WindowsBase
 $asm=[Reflection.Assembly]::LoadFile((Resolve-Path -LiteralPath $Tool).Path)
 $names=$asm.GetType('Pins').GetField('Selected').GetValue($null)
 $name=$asm.GetType('CoreInstall').GetField('Name').GetRawConstantValue()
@@ -31,39 +31,47 @@ function Test-Rejected([scriptblock]$action){
  throw 'unexpected acceptance'
 }
 function New-Plan {return [Activator]::CreateInstance($plan,[object[]]@($exe,$ini,$profile))}
+function Wait-Window([double]$seconds){
+ $frame=New-Object Windows.Threading.DispatcherFrame
+ $timer=New-Object Windows.Threading.DispatcherTimer
+ $timer.Interval=[TimeSpan]::FromSeconds($seconds)
+ $timer.Add_Tick({$timer.Stop();$frame.Continue=$false}.GetNewClosure())
+ $timer.Start()
+ [Windows.Threading.Dispatcher]::PushFrame($frame)
+}
 function Save-Preview($key,$korean){
  if(!$Screen){return}
  $io.GetField('Korean').SetValue($null,$korean)
- [Windows.Forms.Application]::EnableVisualStyles()
- $form=[Activator]::CreateInstance($asm.GetType('Manager'))
+ $form=[Activator]::CreateInstance($asm.GetType('SetupWindow'))
+ $view=$form.View
  try{
-  $form.ShowInTaskbar=$false
-  $form.Opacity=0
-  $form.StartPosition='Manual'
-  $form.Location=New-Object Drawing.Point(-30000,-30000)
-  $form.Show()
-  [Windows.Forms.Application]::DoEvents()
+  $view.WindowStartupLocation='Manual'
+  $view.Left=-30000
+  $view.ShowInTaskbar=$false
+  $view.ShowActivated=$false
+  $view.Show()
   if($key -ne 'start'){
-   $form.SelectPath($exe,$false,$false,$false,$null)
+   $form.SelectPath($exe,$false,$false,$false)
    $watch=[Diagnostics.Stopwatch]::StartNew()
-   while($form.Working -and $watch.Elapsed.TotalSeconds -lt 25){
-    [Windows.Forms.Application]::DoEvents()
-    Start-Sleep -Milliseconds 10
-   }
+   while($form.Working -and $watch.Elapsed.TotalSeconds -lt 25){Wait-Window .05}
    Assert-Result ($form.Preview -and !$form.Working) 'UI inspection timed out'
    Assert-Result ($form.Preview.Profile -eq $profile) 'UI profile mismatch'
   }
-  [Windows.Forms.Application]::DoEvents()
-  $page=$form.Controls[0]
-  $page.Refresh()
-  $buttons=$page.Controls | Where-Object {$_ -is [Windows.Forms.Button] -and $_.Visible}
-  "$key buttons " + ($buttons.Text -join ', ')
-  if($key -eq 'ready'){Assert-Result ($buttons.Text -contains '전체 설치') 'wrong install action'}
-  if($key -eq 'applied'){Assert-Result ($buttons.Text -contains '공용 파일 복구' -and $buttons.Text -contains '결과와 원인 보기') 'wrong restore action'}
-  $bmp=New-Object Drawing.Bitmap($page.Width,$page.Height)
-  try{$page.DrawToBitmap($bmp,$page.ClientRectangle);$bmp.Save("$Root/$key.png",[Drawing.Imaging.ImageFormat]::Png)}
-  finally{$bmp.Dispose()}
- }finally{$form.Dispose();$io.GetField('Korean').SetValue($null,$true)}
+  Wait-Window .6
+  $buttons=@('Browse','UndoCore','UndoShared','Details','Refresh','Go' | Where-Object {$view.FindName($_).IsVisible})
+  "$key '"+$view.FindName('Headline').Text+"' buttons "+($buttons -join ', ')+' primary '+$view.FindName('Go').Content
+  if($key -eq 'ready'){Assert-Result ($view.FindName('Go').Content -eq '설치' -and $view.FindName('Shared').IsChecked -and $buttons -notcontains 'UndoCore') 'wrong install action'}
+  if($key -eq 'recommended'){Assert-Result ($view.FindName('Shared').IsChecked -and $view.FindName('Organizer').IsVisible -and !$view.FindName('Organizer').IsChecked) 'wrong recommendation'}
+  if($key -eq 'applied'){Assert-Result ($buttons -contains 'UndoCore' -and $buttons -contains 'UndoShared' -and $view.FindName('Go').Content -eq '다시 확인') 'wrong restore action'}
+  if($key -eq 'damaged'){Assert-Result ($buttons -notcontains 'UndoShared' -and $view.FindName('Go').Content -eq '다시 확인') 'damaged backup offered'}
+  $page=[Windows.Media.VisualTreeHelper]::GetChild($view,0)
+  $image=New-Object Windows.Media.Imaging.RenderTargetBitmap([int]$page.ActualWidth,[int]$page.ActualHeight,96,96,[Windows.Media.PixelFormats]::Pbgra32)
+  $image.Render($page)
+  $png=New-Object Windows.Media.Imaging.PngBitmapEncoder
+  $png.Frames.Add([Windows.Media.Imaging.BitmapFrame]::Create($image))
+  $file=[IO.File]::Create("$Root/$key.png")
+  try{$png.Save($file)}finally{$file.Dispose()}
+ }finally{$view.Close();$io.GetField('Korean').SetValue($null,$true)}
 }
 # Check the same version filter used when inspecting an installed core.
 $inspect=$plan.GetMethod('InspectLog',[Reflection.BindingFlags]'NonPublic,Static')

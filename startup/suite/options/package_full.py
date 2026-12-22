@@ -1,6 +1,6 @@
-"""Build the offline RC 6 installer and publishable Full kit from pinned packages.
+"""Build the offline RC 7 installer and publishable Full kit from pinned packages.
 Run from repo root with Python -m startup.suite.options.package_full BASE OUT.
-RC 6 changes the helper only. Keep RC 4 core pins and write Setup 3 to fullRC6/release/github.
+RC 7 changes the helper only. Keep RC 4 core pins and write Setup 4 to fullRC7/release/github.
 """
 import argparse
 import hashlib
@@ -16,9 +16,10 @@ from startup.suite.options import build_options as opts
 
 SOURCE = Path(__file__).parent
 EXE = "설치 시작 - Start Setup.exe"
-FULL = "Boost-Full-1.2.3.6-rc.6.zip"
+FULL = "Boost-Full-1.2.3.6-rc.7.zip"
 CORE = "Skyrim-Startup-Boost-SKSE-1.2.3.6-rc.4-MO2.zip"
-CS = ("SetupLandscape.cs", "SetupPages.cs", "Boost.cs", "Setup.cs", "SetupPlan.cs", "RunResults.cs", "SetupUI.cs", "SetupResultsUI.cs")
+CS = ("Boost.cs", "Setup.cs", "SetupPlan.cs", "RunResults.cs", "SetupScene.cs", "SetupWindow.cs")
+ASSETS = ("SetupWindow.xaml", "Setup.ico")  # Embedded in the EXE.
 INPUTS = {
     CORE: "3df5b05db2e5fb2b2852484253cbb3c4a8f04f1b846040e0440d10b1db56bcbd",
     "Boost-1.2.3.6-rc.4-Sources.zip": "689b5593cafc7925a716868fa8ed06bca86ee01674831aba5e569863a8cd4b95",
@@ -42,7 +43,7 @@ def pins(core):
     require(opts.sha(core).lower() == INPUTS[CORE], "Core package drift")
     trials = opts.release_trials()
     originals, labels = opts.load_originals(trials)
-    head = opts.pins_source("MO2 Refresh + USVFS 2P.1", "1.2.3.6 RC 6",
+    head = opts.pins_source("MO2 Refresh + USVFS 2P.1", "1.2.3.6 RC 7",
                             list(trials), originals, trials, labels)
     with zipfile.ZipFile(core) as archive:
         files = {n: digest(archive.read(n)).upper() for n in archive.namelist()}
@@ -83,21 +84,24 @@ def build(base, dest, core):
     for name, file in resources.items():
         require(opts.sha(file) == trials[name], name)
     resources["Core.zip"] = core
+    resources.update({n: SOURCE / n for n in ASSETS})
     generated = dest / "Pins.cs"
     generated.write_bytes(pins(core).encode())
-    compiler = Path(os.environ["WINDIR"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
-    subprocess.run([str(compiler), "/nologo", "/codepage:65001", "/target:winexe", "/platform:x64",
+    framework = Path(os.environ["WINDIR"]) / "Microsoft.NET/Framework64/v4.0.30319"
+    subprocess.run([str(framework / "csc.exe"), "/nologo", "/codepage:65001", "/target:winexe", "/platform:x64",
                     "/optimize+", "/debug-", "/define:FULL_SETUP", "/r:System.IO.Compression.dll",
+                    "/lib:" + str(framework / "WPF"), "/r:PresentationFramework.dll,PresentationCore.dll,WindowsBase.dll,System.Xaml.dll",
+                    "/win32icon:" + str(SOURCE / "Setup.ico"),
                     "/out:" + str(dest / EXE), *[f"/resource:{p},{n}" for n, p in resources.items()],
                     str(generated), *[str(SOURCE / n) for n in CS]], check=True)
     (dest / "build.json").write_text(json.dumps({p.name: opts.sha(p) for p in
-        [dest / EXE, generated, *[SOURCE / n for n in CS]]}), encoding="utf8")
+        [dest / EXE, generated, *[SOURCE / n for n in (*CS, *ASSETS)]]}), encoding="utf8")
     print(EXE, opts.sha(dest / EXE))
 
 
 def package(base, dest, release):
     prior = base / "release7/publish"
-    out = base / "fullRC6/release/github"
+    out = base / "fullRC7/release/github"
     out.mkdir(parents=True, exist_ok=True)
     require({p.name for p in out.iterdir()} <= {*INPUTS, FULL, "SHA256.txt"}, "Unexpected public files")
     for n, expected in INPUTS.items():
@@ -110,12 +114,12 @@ def package(base, dest, release):
     require(opts.sha(old).lower() == OLD, old)
     require((dest / "Pins.cs").read_bytes() == pins(out / CORE).encode(), "Pin drift")
     require(json.loads((dest / "build.json").read_bytes()) == {p.name: opts.sha(p) for p in
-            [dest / EXE, dest / "Pins.cs", *[SOURCE / n for n in CS]]}, "Recompile installer")
+            [dest / EXE, dest / "Pins.cs", *[SOURCE / n for n in (*CS, *ASSETS)]]}, "Recompile installer")
     with zipfile.ZipFile(old) as archive:
         payload = {n: archive.read(n) for n in archive.namelist()
                    if n.startswith("Docs/") and not n.startswith("Docs/Manager/")}
     payload.update({"Docs/Manager/" + n: (SOURCE / n).read_bytes()
-                    for n in (*CS, "originals.json", "build_options.py", "package_full.py", "qa_full.ps1")})
+                    for n in (*CS, *ASSETS, "originals.json", "build_options.py", "package_full.py", "qa_full.ps1")})
     payload["Docs/Manager/Pins.cs"] = (dest / "Pins.cs").read_bytes()
     payload["Manual/" + CORE] = (out / CORE).read_bytes()
     payload["Docs/RC4.md"] = (SOURCE.parent / "docs/RC4.md").read_bytes()

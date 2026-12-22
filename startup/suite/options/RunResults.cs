@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -42,7 +43,7 @@ public sealed class RunResults {
         }
         public string Guidance {
             get {
-                if(Failed)return T("저장을 멈추고 상세 기록과 게임 로그를 보관하세요.","Stop saving. Keep the details and game logs.");
+                if(Failed)return T("저장을 멈추고 기록과 게임 로그를 보관하세요.","Stop saving. Keep the record and the game logs.");
                 if(Status==State.Off && TextStatus==State.Used)
                     return T("전용 가속은 적용되지 않았고 문자 변환만 작동했습니다.","Only text conversion ran. Dedicated acceleration was not applied.");
                 if(Status==State.Partial)return T("일부 작업만 가속했습니다. 지원하지 않는 경로는 원래 처리를 사용합니다.",
@@ -72,15 +73,28 @@ public sealed class RunResults {
                 if(TextStatus==State.Idle)return T("전용 가속은 정상 작동했습니다. 별도 문자 변환이 필요한 작업은 없었습니다.",
                     "Dedicated acceleration ran. No eligible text conversion was needed.");
                 if(TextStatus==State.Off || TextStatus==State.Incomplete)
-                    return T("전용 가속은 작동했습니다. 문자 변환은 상세 기록에서 원인을 확인하세요.",
-                        "Dedicated acceleration ran. Check the text conversion reason in Details.");
+                    return T("가속은 작동했고 문자 변환만 빠졌습니다. 원인은 기록 보기에 있습니다.",
+                        "It was accelerated, except for text conversion. Show record has the reason.");
                 return T("실제 처리 횟수입니다. 횟수로 단축 시간을 알 수는 없습니다.",
                     "Counted work during startup. Counts do not measure time saved.");
             }
         }
     }
+    // The mods that Docs/RC4.md lists and the file each one is recognized by. RDF also needs PGLite.
+    // SkyPatcher is left out: one exact DLL build is accelerated, so finding the file says little.
+    public static readonly string[][] Targets={
+        new[]{"Modex","Modex.dll"},new[]{"KID","po3_KeywordItemDistributor.dll"},new[]{"Photo Mode","po3_PhotoMode.dll"},
+        new[]{"CRDW","CRDW.dll"},new[]{"PGLite","PGLite.dll"},new[]{"SKSE Menu Framework","SKSEMenuFramework.dll"},
+        new[]{"Wheeler","wheeler.dll"},new[]{"Open Animation Replacer","OpenAnimationReplacer.dll"},
+        new[]{"Compass Navigation","CompassNavigationOverhaul.dll"},new[]{"Faster Cell Lookup","FasterCellLookup.dll"},
+        new[]{"RDF","RaceSwapper.dll","PGLite.dll"}
+    };
+    public static List<string> Find(IEnumerable<string> roots) {
+        var folders=roots.Select(x=>Path.Combine(x,@"SKSE\Plugins")).Where(Directory.Exists).ToList();
+        return Targets.Where(t=>t.Skip(1).All(dll=>folders.Any(x=>File.Exists(Path.Combine(x,dll))))).Select(t=>t[0]).ToList();
+    }
     static string T(string ko,string en){return SetupIO.T(ko,en);}
-    static string Times(long n){return n.ToString("N0",System.Globalization.CultureInfo.InvariantCulture)+T("회","");}
+    public static string Times(long n){return n.ToString("N0",System.Globalization.CultureInfo.InvariantCulture)+T("회","");}
     public static string Caption(State state) {
         switch(state) {
         case State.Used:return T("가속 사용","Active");
@@ -100,60 +114,8 @@ public sealed class RunResults {
             (int)State.Incomplete:(int)x.Status).ThenBy(x=>x.Extra);
     }}
     public string Stamp,Common,WarningSource;
-    public string IssueTitle {
-        get {
-            if(Warning)return WarningSource+T(" · 저장을 멈추고 로그를 보관하세요"," · Stop saving and keep logs");
-            var issues=new List<string>();
-            int off=items.Count(x=>x.Status==State.Off),partial=items.Count(x=>x.Status==State.Partial);
-            int text=items.Count(x=>x.TextStatus==State.Off);
-            int check=items.Count(x=>x.Status==State.Incomplete || x.TextStatus==State.Incomplete);
-            if(off>0)issues.Add(T("전용 미적용 "+off+"건","Not applied "+off));
-            if(partial>0)issues.Add(T("일부 적용 "+partial+"건","Partial "+partial));
-            if(text>0)issues.Add(T("문자 변환 미적용 "+text+"건","Text off "+text));
-            if(check>0)issues.Add(T("확인 필요 "+check+"건","Check log "+check));
-            return String.Join(" · ",issues);
-        }
-    }
     public int Extras {get{return items.Count(x=>x.Extra && x.Status==State.Used);}}
     public int ReviewCount {get{return items.Count(x=>x.NeedsReview);}}
-    public int Skips {get{return items.Count(x=>x.ExpectedSkip);}}
-    public string Headline {
-        get {
-            if(Warning)return WarningSource+T(" · 저장을 멈춰 주세요"," · Stop saving");
-            if(ReviewCount>0)return T("확인할 항목이 "+ReviewCount+"개 있습니다","Review "+ReviewCount+" item"+(ReviewCount==1?"":"s"));
-            int used=Active+Extras;
-            if(Active>0 && Extras>0)return T("전용 "+Active+"개와 추가 연동 "+Extras+"개 작동",
-                "Active features  ·  "+Active+" dedicated, "+Extras+" extra");
-            if(used>0)return T("모드 가속 "+used+"개가 작동했습니다",
-                used+" mod feature"+(used==1?" was":"s were")+" accelerated");
-            if(Conversions>0)return T("문자 변환만 작동했습니다","Only text conversion ran for mods");
-            if(Common=="3/3")return T("공통 가속 3개가 작동했습니다","All 3 common features ran");
-            if(items.Any(x=>x.Status==State.Compared))return T("모드 가속은 비교만 했습니다","Comparison only for mod features");
-            if(items.Any(x=>x.Status==State.Idle))return T("가속할 모드 작업이 없었습니다","No eligible mod work recorded");
-            return T("모드 가속 사용을 확인할 수 없습니다","No confirmed mod acceleration");
-        }
-    }
-    public string Notice {
-        get {
-            if(Warning)return T("상세 기록을 열고 게임 로그를 보관하세요.","Open details and keep the game logs.");
-            if(ReviewCount>0){
-                var first=Rows.First(x=>x.NeedsReview);
-                bool text=first.TextStatus==State.Off || first.TextStatus==State.Incomplete;
-                string state=text?T("문자 변환 ","Text ")+first.TextLabel:Caption(first.Status);
-                return first.Name+"  ·  "+state+T("    아래 표에서 원인과 조치를 확인하세요.","    Select a row for guidance.");
-            }
-            if(Skips>0)return T("버전 제한·기능 중복으로 "+Skips+"개를 건너뛰었습니다. 재설치는 필요 없습니다.",
-                "Skipped "+Skips+" due to version or existing features. No reinstall needed.");
-            if(Active+Extras>0)return T("행을 선택하면 처리 내용을 볼 수 있습니다. 문자 변환은 별도 기능입니다.",
-                "Select a row for details. Text conversion is separate.");
-            return T("모드가 켜져 있는지, 최근 실행 시각이 맞는지 확인하세요.",
-                "Check the enabled mods and the time of the latest run.");
-        }
-    }
-    public string Guidance(Entry item) {
-        return Warning?WarningSource+T(" · 저장을 멈추고 상세 기록과 게임 로그를 보관하세요.",
-            " · Stop saving. Keep the details and game logs."):item.Guidance;
-    }
     // The clipboard includes older and supplementary routes, built only from
     // known names, localized status strings and parsed counts. Never copy raw log lines.
     public string Diagnostics() {
@@ -171,12 +133,17 @@ public sealed class RunResults {
     public int Active {get{return items.Count(x=>!x.Extra && x.Status==State.Used);}}
     public int Conversions {get{return items.Count(x=>x.TextStatus==State.Used);}}
     public int Failures,Hooks;
+    public int CommonCount; // Common features with proof of work, 0 to 3.
+    public bool Worked {get{return CommonCount>0 || Conversions>0 || items.Any(x=>x.Status==State.Used || x.Status==State.Partial);}}
+    public bool OnlyCompared {get{return !Worked && items.Any(x=>x.Status==State.Compared);}}
+    public double Seconds; // From the core's first log line to the main menu. 0 when unknown.
     public RunResults(){Reset();}
     internal void Reset(){
         items.Clear();
         Stamp=Common=WarningSource=null;
         Menu=Warning=false;
-        Failures=Hooks=0;
+        Failures=Hooks=CommonCount=0;
+        Seconds=0;
         items.Add(new Entry("Modex","Modex",T("셀 목록","Cell lists")));
         items.Add(new Entry("KID","KID",T("플러그인 필터","Plugin filter")));
         items.Add(new Entry("PhotoMode","Photo Mode",T("이미지 준비","Image preparation")));
