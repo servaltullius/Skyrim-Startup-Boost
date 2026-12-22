@@ -2,7 +2,9 @@
 
 **RC 4, 5, 6을 이미 설치했다면** 이 ZIP을 새 폴더에 풀고 도우미만 여세요. 게임 파일은 RC 4와 같으므로 다시 설치하지 않아도 됩니다. MO2의 모드 이름에 RC 4가 남는 것이 정상입니다. 기존 모드 폴더와 백업은 지우지 마세요.
 
-**처음이라면** ZIP을 게임과 MO2 밖에 풀고 `설치 시작 - Start Setup.exe`를 실행하세요. 압축 파일을 통째로 MO2에 넣으면 설치되지 않습니다. 실행 파일은 서명되지 않았습니다. Windows가 경고하면 배포처와 ZIP의 SHA-256을 먼저 대조하고, 확인할 수 없으면 실행하지 마세요.
+**처음이라면** ZIP을 게임과 MO2 밖에 풀고 `설치 시작 - Start Setup.exe`를 실행하세요. 압축 파일을 통째로 MO2에 넣으면 설치되지 않습니다.
+
+**Windows의 PC 보호** 창이 뜰 수 있습니다. 바이러스가 발견됐다는 뜻이 아닙니다. 유료 코드 서명이 없고 받은 사람이 아직 적은 새 파일이라, Windows가 잘 모르는 파일이라고 알려 주는 것입니다. 배포 페이지에서 받은 ZIP의 SHA-256이 그 페이지의 값과 같으면 **추가 정보**를 누른 뒤 **실행**을 누르세요. 값이 다르거나 백신이 위협 이름을 표시하며 막으면 실행하지 말고 알려 주세요.
 
 ## 설치
 
@@ -69,7 +71,7 @@ MO2 가속을 원하지 않으면 **MO2 가속도 설치**의 체크를 풉니�
 
 **Already on RC 4, 5 or 6?** Extract this ZIP to a new folder and just open Setup 4. The game files are the same as RC 4, so nothing needs to be reinstalled, and the RC 4 name in MO2 is expected. Keep the existing mod folder and backups.
 
-**New install.** Extract Full outside MO2 and Skyrim and run **설치 시작 - Start Setup.exe**. Do not install the outer ZIP into MO2. The program is unsigned, so check the source and the ZIP checksum first.
+**New install.** Extract Full outside MO2 and Skyrim and run **설치 시작 - Start Setup.exe**. Do not install the outer ZIP into MO2. Windows may show "Windows protected your PC" because the program has no paid code signature and few people have downloaded it yet. It does not mean a virus was found. If the ZIP matches the checksum on the release page, choose **More info** and then **Run anyway**. If it differs or your antivirus names a threat, do not run it.
 
 1. Clone your profile in MO2 with local saves. Back up matching .ess and .skse files, and FontCache / D3DCache in %LOCALAPPDATA%\SkyrimStartup if present. Close the game, MO2 and other tools.
 2. Select **English** at the top right. Choose or drop ModOrganizer.exe, then check the profile. This changes nothing yet.
