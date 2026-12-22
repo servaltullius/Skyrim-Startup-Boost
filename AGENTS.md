@@ -1,6 +1,6 @@
 # Skyrim 시작 시간 개선
 
-- 최신 사용자 결정과 [작업일지](작업일지.md)의 첫 절을 먼저 확인한다. 현재 구조와 재개 방법은 [통합 본체 인수인계](HANDOFF_PHASE2_ASTRA.md)에 있다. 배포 기준은 RC 6 Full이고 저장소의 도우미와 [설치 안내](startup/suite/options/Full.md)는 미공개 RC 7 후보 기준이다. [본체 지원 범위](startup/suite/docs/RC4.md), [검증 기록](verification/suitePhase3/RESULTS.md#rc-6-full-검증)을 따른다. RC 5와 RC 6은 RC 4 본체를 그대로 쓴다. 과거 연구 구성, 개인판, 배포 후보의 측정값을 구분한다.
+- 최신 사용자 결정과 [작업일지](작업일지.md)의 첫 절을 먼저 확인한다. 현재 구조와 재개 방법은 [통합 본체 인수인계](HANDOFF_PHASE2_ASTRA.md)에 있다. 배포 기준은 RC 7 Full이다. [설치 안내](startup/suite/options/Full.md), [본체 지원 범위](startup/suite/docs/RC4.md), [검증 기록](verification/suitePhase3/RESULTS.md#rc-7-full-도우미-4)을 따른다. RC 5부터 RC 7까지는 RC 4 본체를 그대로 쓴다. 과거 연구 구성, 개인판, 배포 후보의 측정값을 구분한다.
 - 사용자는 2026-12-21에 배포를 먼저 하고 시작 시간을 더 줄이는 일은 배포 이후로 미뤘다. 모드 전용 가속은 원본 처리와 결과를 대조한 근거가 있을 때만 추가한다. 코드 구조를 확인할 수 없는 모드 버전은 그 모드의 원래 처리에 맡긴다.
 - 본체는 Data 루트에 통합 SKSE DLL과 INI만 두고 다른 모드의 DLL을 교체하지 않는다. MO2 실행 파일 1개와 USVFS 파일 4개는 Full의 도우미가 백업한 뒤 바꾸는 선택 옵션이다. 1.7.104의 기본값은 MO2 원본 유지다. 개발 빌드와 패키지는 소스 밖의 별도 빌드 루트에 둔다.
 - 실사용 프로필에는 배포본이 아닌 개인판이 있다. 개인판의 MO2와 DLL을 배포 ZIP에 넣지 않는다. 복구 방법은 로컬 작업일지의 "개인판과 복구"에 있다. [개인 권장 구성](startup/suite/docs/Personal.md)은 1.2.1.9용 과거 안내다.

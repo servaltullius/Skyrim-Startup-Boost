@@ -28,8 +28,8 @@ MO2 가속을 원하지 않으면 **MO2 가속도 설치**의 체크를 풉니�
 - **공통 가속**은 파일 읽기, 문자열, 형 변환입니다. 모든 모드에 적용됩니다.
 - **오른쪽 숫자**는 가속한 처리 수입니다. 줄어든 시간이 아닙니다.
 - **걸린 시간**은 게임 가속이 로드된 뒤 메인 메뉴까지입니다. MO2가 뜨는 시간은 들어 있지 않습니다.
-- **문자 변환**은 별도 기능입니다. 작동하면 해당 줄에 횟수를 함께 적습니다.
-- **작동하지 않은 기능**을 펼치면 기능마다 이유와 할 일이 나옵니다.
+- **자세히**를 누르면 공통 가속, 모드 전용, 추가 연동, 문자 변환을 나눠 센 수와 모드별 문자 변환이 나옵니다. 문자 변환은 가속과 별도 기능입니다.
+- **그 외 기능**은 이번 실행에서 가속하지 않은 기능입니다. 고장이라는 뜻이 아닙니다. 펼치면 기능마다 이유와 할 일이 나옵니다.
 
 | 표시 | 뜻과 할 일 |
 |---|---|
@@ -78,7 +78,7 @@ MO2 가속을 원하지 않으면 **MO2 가속도 설치**의 체크를 풉니�
 
 **Game boost** is the SKSE core and applies to the selected profile only. **MO2 boost** replaces ModOrganizer.exe and four USVFS files, called Shared files in earlier versions. It applies to **every game, profile and external tool** that uses this MO2. Clear **Install the MO2 boost too** to skip it. On 1.7.104 the recommended choice replaces only USVFS, because a replaced ModOrganizer.exe can delay the menu.
 
-The headline is the verdict and the line below it says what to do. The bar is full when everything you chose is installed and turns red on a problem. The list on the right is the last launch. All profiles share that record, so check the time. Numbers count accelerated calls, not time saved. The time shown runs from the game boost loading to the main menu. **No work** needs no action. **Not applied** means the mod kept its original behavior, with the reason next to it. On **Error**, stop saving and keep the logs. **Show record** has the details, and **Copy** leaves out paths and the profile name.
+The headline is the verdict and the line below it says what to do. The bar is full when everything you chose is installed and turns red on a problem. The list on the right is the last launch. All profiles share that record, so check the time. Numbers count accelerated calls, not time saved. The time shown runs from the game boost loading to the main menu. **Details** splits the total into common, dedicated, added and text conversion, and adds the text conversion count to each mod. **N other features** lists what this launch did not accelerate, with a reason and a next step for each. It does not mean something broke. **No work** needs no action. **Not applied** means the mod kept its original behavior, with the reason next to it. On **Error**, stop saving and keep the logs. **Show record** has the full record, and **Copy** leaves out paths and the profile name.
 
 **Undo** sits next to each installed part. Undo both if you installed both. Setup never touches saves or caches. If a backup is reported missing or damaged, do not start the game, keep the folder and ask your pack maintainer for the same original files. Forced repeated travel has crashed both with and without Boost, so test on a copy of a save with no missing masters.
 

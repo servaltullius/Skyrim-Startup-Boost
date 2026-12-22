@@ -1,20 +1,22 @@
 # Skyrim Startup Boost – SKSE
 
-## 1.2.3.6 RC 6 · Full 베타
+## 1.2.3.6 RC 7 · Full 베타
 
-Steam Windows x64 1.5.97 / 1.6.1170 / 1.7.104용입니다. [필수 파일과 버전 조합](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.6-rc.6/startup/suite/options/Full.md)을 먼저 확인하세요. 공용 옵션은 같은 MO2의 모든 게임·프로필에 영향을 줍니다. 원치 않으면 본체만 설치하세요. 1.7.104에서 공용 옵션을 쓴다면 MO2 원본 유지와 USVFS를 권장합니다.
+Steam Windows x64 1.5.97 / 1.6.1170 / 1.7.104용입니다. [필수 파일과 버전 조합](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.6-rc.7/startup/suite/options/Full.md)을 먼저 확인하세요.
 
-**[RC 6 Full ZIP 다운로드](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.6-rc.6/Boost-Full-1.2.3.6-rc.6.zip)** · [체크섬](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.6-rc.6/SHA256.txt) · [도우미 3 화면 5장](verification/suitePhase3/rc6-setup/README.md) · [릴리스와 소스](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.6)
+**[RC 7 Full ZIP 다운로드](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.6-rc.7/Boost-Full-1.2.3.6-rc.7.zip)** · [체크섬](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.6-rc.7/SHA256.txt) · [도우미 4 화면 7장](verification/suitePhase3/rc7-setup/README.md) · [릴리스와 소스](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.7)
 
-**RC 4·RC 5 사용자**는 재설치할 필요가 없습니다. 모드 폴더와 백업을 그대로 두세요. 배포처와 ZIP의 SHA-256을 대조한 뒤 별도 폴더에서 새 도우미로 기존 MO2와 프로필을 선택하세요. 같은 본체를 사용하므로 MO2에 RC 4라고 표시해도 정상입니다.
+**RC 4·RC 5·RC 6 사용자**는 재설치할 필요가 없습니다. 모드 폴더와 백업을 그대로 두고, 새 도우미에서 기존 MO2와 프로필을 선택하면 설치 상태와 마지막 실행 결과가 나옵니다. 같은 본체를 사용하므로 MO2에 RC 4라고 표시해도 정상입니다.
 
-1. 새 설치 전에는 프로필을 복제하고 세이브 쌍과 캐시를 백업하세요. 게임과 MO2를 닫고 게임·MO2 밖에 압축을 풉니다. Full ZIP을 MO2로 설치하거나 Manual의 본체를 중복 설치하지 마세요.
-2. **설치 시작 - Start Setup.exe**에서 MO2와 복제한 프로필을 선택합니다. 적용할 파일과 공용 옵션의 범위를 확인한 뒤 설치하세요.
-3. 이 프로필에서 SKSE로 메뉴까지 진입한 뒤 게임과 MO2를 닫고 **다시 확인**을 누르세요. 공용 로그의 시각을 대조하세요. [전용 가속과 문자 변환을 구분하는 방법](verification/suitePhase3/rc6-setup/README.md) · [시험 범위와 한계](verification/suitePhase3/RESULTS.md#rc-6-full-검증)
+1. 새 설치 전에는 프로필을 복제하고 세이브 쌍과 캐시를 백업하세요. 게임과 MO2를 닫고 두 폴더 밖에 압축을 풉니다. Full ZIP을 MO2로 설치하거나 Manual의 본체를 중복 설치하지 마세요. 서명되지 않은 실행 파일이므로 배포처와 ZIP의 SHA-256을 대조하세요.
+2. **설치 시작 - Start Setup.exe**에서 MO2와 복제한 프로필을 선택하고 **설치**를 누릅니다. 바꿀 파일과 백업 위치를 확인한 뒤 한 번 더 누릅니다.
+3. 이 프로필에서 SKSE로 메뉴까지 진입한 뒤 게임과 MO2를 닫고 도우미로 돌아오면 가속한 모드가 나옵니다. 공용 기록이므로 시각을 확인하세요. [시험 범위와 한계](verification/suitePhase3/RESULTS.md#rc-7-full-도우미-4)
 
-**Steam Full beta.** RC 6 ships Setup 3. Existing RC 4 and RC 5 users can open it without reinstalling. Back up first and choose a cloned profile. Shared options affect all games and profiles using this MO2. [Installation and recovery](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.6-rc.6/startup/suite/options/Full.md#english) · [Core compatibility](startup/suite/docs/RC4.md#english)
+**MO2 가속**(이전 이름은 공용 옵션)은 같은 MO2의 모든 게임과 프로필에 영향을 줍니다. 원치 않으면 체크를 풀고 게임 가속만 설치하세요. 1.7.104에서는 MO2 원본을 유지하고 USVFS만 바꾸는 구성이 기본값입니다.
 
-[RC 5 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.5) · [RC 4 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.4) · [RC 3 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.5-rc.3) · [RC 2 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.4-rc.2)
+**Steam Full beta.** RC 7 ships Setup 4, a new single-window helper. RC 4, RC 5 and RC 6 users can open it without reinstalling. Back up first and choose a cloned profile. The MO2 boost affects all games and profiles using this MO2. [Installation and recovery](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.6-rc.7/startup/suite/options/Full.md#english) · [Core compatibility](startup/suite/docs/RC4.md#english)
+
+[RC 6 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.6) · [RC 5 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.5) · [RC 4 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.4) · [RC 3 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.5-rc.3) · [RC 2 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.4-rc.2)
 
 ## 이전 배포판 · Test 7
 

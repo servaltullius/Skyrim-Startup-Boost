@@ -222,6 +222,64 @@
     "Faster Cell Lookup",
     "RDF"
    ]
+  },
+  "T388": {
+   "restored": true,
+   "setup": "RC 7 candidate, Setup 4",
+   "passed": true,
+   "profiles": 12,
+   "inspect_s": 3.4,
+   "install_s": 3.9,
+   "menu_s": 64.718,
+   "first_load_s": 20.519,
+   "list_identical_after_undo": true,
+   "exit_code": 0,
+   "exe_sha256": "378fcc5232d0ab2b089a8c2a96e9934a87716eb76b2c67c2a688b9064255652c",
+   "supported_mods": [
+    "Modex",
+    "KID",
+    "Photo Mode",
+    "CRDW",
+    "PGLite",
+    "SKSE Menu Framework",
+    "Wheeler",
+    "Open Animation Replacer",
+    "Compass Navigation",
+    "Faster Cell Lookup",
+    "RDF"
+   ],
+   "headline": "모드 기능 12개를 가속했습니다",
+   "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 50초 걸렸습니다. 더 할 일은 없습니다.",
+   "expected": {
+    "features": 12,
+    "seconds": 50
+   },
+   "features": [
+    "공통 가속. 파일 읽기, 문자열, 형 변환",
+    "Modex. 셀 목록. 4,194회",
+    "KID. 키워드 인덱스. 853,298회",
+    "Photo Mode. 오버레이. 20회",
+    "CRDW. 파일 검색. 19,142회",
+    "PGLite. 경로 판정. 737,877회",
+    "SKSE Menu Framework. 메뉴 글꼴. 6회",
+    "Wheeler. 아이콘. 1,829회",
+    "OAR · 정렬. 목록 정렬. 10,115,380회",
+    "OAR · 이름. 이름 검색. 512,462,642회",
+    "Compass Navigation. 대기 생략. 1회",
+    "Faster Cell Lookup. 대기 생략. 1회",
+    "RDF. 모델 경로. 30,226회",
+    "Modex",
+    "KID",
+    "Photo Mode",
+    "CRDW",
+    "PGLite",
+    "SKSE Menu Framework",
+    "Wheeler",
+    "Open Animation Replacer",
+    "Compass Navigation",
+    "Faster Cell Lookup",
+    "RDF"
+   ]
   }
  }
 }

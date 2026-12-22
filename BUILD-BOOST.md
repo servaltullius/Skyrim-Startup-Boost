@@ -1,12 +1,12 @@
-# Skyrim Startup Boost – SKSE | RC 6 and previous test releases
+# Skyrim Startup Boost – SKSE | RC 7 and previous test releases
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
 
-## RC 7 Full candidate · 1.2.3.6
+## RC 7 Full · 1.2.3.6
 
-Not released. RC 7 replaces only the setup helper. The SKSE package, its sources and the shared binaries keep the RC 4 pins. Setup 4 is a WPF window compiled with the .NET Framework 4 `csc.exe`, so the C# sources must stay within C# 5. `SetupWindow.xaml` and `Setup.ico` are embedded in the EXE.
+RC 7 replaces only the setup helper. The SKSE package, its sources and the shared binaries keep the RC 4 pins. Setup 4 is a WPF window compiled with the .NET Framework 4 `csc.exe`, so the C# sources must stay within C# 5. `SetupWindow.xaml` and `Setup.ico` are embedded in the EXE.
 
-Run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC7/installer` with the same inputs as RC 6. Add `--compile-only` to build the EXE without the ZIP. The output is fullRC7/release/github. `tests/SetupResults.cs` checks how launch records are read, see RC 6 for how to compile it. `startup/suite/options/qa_full.ps1` installs and restores on synthetic MO2 folders and needs an STA PowerShell. `tests/SetupSelection.cs` drives the real window through choices, installs and undos. Its header says how to compile it. Give it a copy of the `ae` folder that qa_full.ps1 leaves behind. Run the Setup tests one after another, because Setup allows one running operation at a time.
+Run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC7/installer` with the same inputs as RC 6. Add `--compile-only` to build the EXE without the ZIP, or `--package-only` to pack an EXE that is already built. Every compile gives the EXE a new hash. The output is fullRC7/release/github. `tests/SetupResults.cs` checks how launch records are read, see RC 6 for how to compile it. `startup/suite/options/qa_full.ps1` installs and restores on synthetic MO2 folders and needs an STA PowerShell. `tests/SetupSelection.cs` drives the real window through choices, installs and undos. Its header says how to compile it. Give it a copy of the `ae` folder that qa_full.ps1 leaves behind. Run the Setup tests one after another, because Setup allows one running operation at a time.
 
 ## RC 6 Full · 1.2.3.6
 

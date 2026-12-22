@@ -27,18 +27,19 @@ public sealed class SetupWindow {
     public sealed class Row {
         public string Name {get;set;}
         public string Work {get;set;}
+        public string Detail {get;set;} // Only in the detailed view.
         public string Count {get;set;}
         public string Path {get;set;}
         public string Caution {get;set;}
         public Brush Mark {get;set;}
-        public string Spoken {get{return String.Join(". ",new[]{Name,Work,Count,Path,Caution}.Where(x=>!String.IsNullOrEmpty(x)).Select(x=>x.TrimEnd('.'))).Replace("\u2060","");}}
+        public string Spoken {get{return String.Join(". ",new[]{Name,Work,Count,Detail,Path,Caution}.Where(x=>!String.IsNullOrEmpty(x)).Select(x=>x.TrimEnd('.'))).Replace("\u2060","");}}
     }
     enum Panel { Main, Review, Record }
 
     public readonly Window View;
     readonly TextBlock brand,headline,hint,location,instanceLabel,profileLabel,runtime,coreName,coreScope,coreState,
                        sharedName,sharedScope,sharedState,runTitle,runTime,runNote,countNote,othersNote,foundTitle,foundNote,again;
-    readonly Button language,details,cancel,refresh,go,choose,browse,undoCore,undoShared;
+    readonly Button language,details,more,cancel,refresh,go,choose,browse,undoCore,undoShared;
     readonly ComboBox instances,profiles;
     readonly CheckBox shared,organizer;
     readonly ItemsControl features,otherFeatures,foundMods,changes;
@@ -56,6 +57,7 @@ public sealed class SetupWindow {
     SetupPlan plan;
     Panel panel=Panel.Main;
     bool changing;
+    bool detailed; // The last launch with every state and text conversion, instead of the short list.
     DateTime seen;
     public bool Working {get;private set;}
     public SetupPlan Preview {get{return plan;}}
@@ -68,7 +70,7 @@ public sealed class SetupWindow {
         Find(out coreName,"CoreName");Find(out coreScope,"CoreScope");Find(out coreState,"CoreState");
         Find(out sharedName,"SharedName");Find(out sharedScope,"SharedScope");Find(out sharedState,"SharedState");
         Find(out runTitle,"RunTitle");Find(out runTime,"RunTime");Find(out runNote,"RunNote");
-        Find(out language,"Language");Find(out details,"Details");Find(out cancel,"Cancel");Find(out refresh,"Refresh");
+        Find(out language,"Language");Find(out details,"Details");Find(out more,"More");Find(out cancel,"Cancel");Find(out refresh,"Refresh");
         Find(out go,"Go");Find(out browse,"Browse");Find(out undoCore,"UndoCore");Find(out undoShared,"UndoShared");
         Find(out instances,"Instances");Find(out profiles,"Profiles");Find(out shared,"Shared");Find(out organizer,"Organizer");
         Find(out features,"Features");Find(out otherFeatures,"OtherFeatures");Find(out changes,"Changes");Find(out others,"Others");
@@ -76,7 +78,9 @@ public sealed class SetupWindow {
         Find(out start,"Start");Find(out choose,"Choose");Find(out again,"Again");Find(out countNote,"CountNote");Find(out othersNote,"OthersNote");
         Find(out found,"Found");Find(out foundTitle,"FoundTitle");Find(out foundNote,"FoundNote");Find(out foundMods,"FoundMods");
         ((Border)View.FindName("MeterHost")).Child=meter;
-        ((Border)View.FindName("SceneHost")).Child=new Scene();
+        var scene=(Border)View.FindName("SceneHost");
+        scene.Child=new Scene();
+        ((FrameworkElement)View.FindName("Header")).SizeChanged+=(s,e)=>scene.Height=e.NewSize.Height+13; // Ends just above the meter.
         var area=SystemParameters.WorkArea;
         View.Width=Math.Min(View.Width,area.Width-24);
         View.Height=Math.Min(View.Height,area.Height-24);
@@ -92,6 +96,7 @@ public sealed class SetupWindow {
         refresh.Click+=(s,e)=>SelectPath(exe,true);
         cancel.Click+=(s,e)=>Open(Panel.Main);
         details.Click+=(s,e)=>Open(Panel.Record);
+        more.Click+=(s,e)=>{detailed=!detailed;PaintRun();};
         undoCore.Click+=(s,e)=>Ask("restore-core");
         undoShared.Click+=(s,e)=>Ask("restore-options");
         // Every way to copy from the record gives the version without paths.
@@ -136,7 +141,7 @@ public sealed class SetupWindow {
     bool Ready {get{return plan!=null && !SharedProblem && plan.CanStart(WithShared);}}
     bool Pick {get{return instances.Items.Count>0 && instances.SelectedIndex<0 || profiles.Items.Count>0 && profiles.SelectedIndex<0;}}
     // Installed, launched and nothing to look at.
-    bool Settled {get{return Ran && plan.Report.Menu && plan.Report.Worked && !plan.Core.Relocated && plan.Report.ReviewCount==0 && !plan.LogWarning && plan.Busy==null && !SharedProblem && failure==null && outcome==null;}}
+    bool Settled {get{return Ran && plan.Report.Menu && plan.Report.Worked && plan.Report.CommonCount==3 && !plan.Core.Relocated && plan.Report.ReviewCount==0 && !plan.LogWarning && plan.Busy==null && !SharedProblem && failure==null && outcome==null;}}
     bool Ran {get{return Usable && plan.Core.Active && plan.Report.Stamp!=null;}}
 
     void Browse() {
@@ -417,8 +422,11 @@ public sealed class SetupWindow {
         bool first=before && plan==null;
         runTitle.Text=first?T("진행 순서","How it works"):before?T("설치하기 전에","Before you install"):T("마지막 실행","Last launch");
         runTime.Text=Ran?Date(r.Stamp):"";
+        Show(more,Ran);
+        more.Content=detailed?T("간단히","Less"):T("자세히","Details");
         var used=new List<Row>();
         var idle=new List<Row>();
+        var states=new List<RunResults.State>();
         if(!Ran) {
             Put(runNote,Working || first?"":before?T("설치하고 게임을 한 번 실행하면 어떤 모드를 가속했는지 여기에 나옵니다.",
                   "After setup and one launch, this side shows which mods were accelerated."):
@@ -434,7 +442,8 @@ public sealed class SetupWindow {
                 new[]{T("세이브와 캐시 백업","Back up saves and caches"),T("이 도우미는 건드리지 않으니 직접 복사해 두세요. 캐시 위치:","This tool touches neither, so keep your own copies. The caches are in")+"\n%LOCALAPPDATA%\\SkyrimStartup"}})
                 used.Add(new Row{Name=step[0],Work=Whole(step[1]),Mark=Tone("Ash")});
         } else {
-            Put(runNote,(r.Menu?"":T("메인 메뉴까지 간 기록이 없습니다. ","This launch did not reach the main menu. "))+
+            Put(runNote,(detailed?T("공통 "+r.Common+" · 모드 전용 "+r.Active+" · 추가 연동 "+r.Extras+" · 문자 변환 "+r.Conversions+"\n",
+                "Common "+r.Common+" · dedicated "+r.Active+" · added "+r.Extras+" · text conversion "+r.Conversions+"\n"):"")+(r.Menu?"":T("메인 메뉴까지 간 기록이 없습니다. ","This launch did not reach the main menu. "))+
                 T("모든 프로필이 함께 쓰는 기록이므로 시각을 확인하세요.","All profiles share this record, so check the time."));
             int problems=0;
             bool absent=false;
@@ -444,14 +453,16 @@ public sealed class SetupWindow {
             foreach(var e in r.Rows.OrderByDescending(x=>x.NeedsReview)) {
                 bool shown=e.NeedsReview || e.Status==RunResults.State.Used || e.TextStatus==RunResults.State.Used;
                 string work=shown && e.Status==RunResults.State.Used?e.Task:RunResults.Caption(e.Status)+". "+e.Evidence;
-                if(e.TextStatus==RunResults.State.Used)work+=T(", 문자 변환 ",", text conversion ")+RunResults.Times(e.TextUses);
+                if(e.TextStatus==RunResults.State.Used && e.Status!=RunResults.State.Used)work+=T(", 문자 변환 ",", text conversion ")+RunResults.Times(e.TextUses);
                 // Missing mods share one line below the list instead of repeating it on every row.
                 bool missing=!shown && (e.Status==RunResults.State.Missing || e.Status==RunResults.State.Unknown);
                 if(e.NeedsReview || !shown && !missing)work+="\n"+e.Guidance;
                 absent|=missing;
-                var row=new Row{Name=e.Name,Work=Whole(work),Count=!e.Failed && (e.Status==RunResults.State.Used || e.Status==RunResults.State.Partial)?RunResults.Times(e.Uses):null,Mark=Tone(e.Failed?"Health":e.NeedsReview?"Septim":shown?"Stamina":"Pewter")};
+                string kind=!detailed || !shown?"":String.Join(" · ",new[]{e.Extra?T("추가 연동","Added"):null,e.TextStatus.HasValue?T("문자 변환 ","Text conversion: ")+e.TextLabel:null}.Where(x=>x!=null));
+                var row=new Row{Name=e.Name,Detail=Whole(kind),Work=Whole(work),Count=!e.Failed && (e.Status==RunResults.State.Used || e.Status==RunResults.State.Partial)?RunResults.Times(e.Uses):null,Mark=Tone(e.Failed?"Health":e.NeedsReview?"Septim":shown?"Stamina":"Pewter")};
                 if(e.NeedsReview)used.Insert(problems++,row); // Above everything that works.
                 else (shown?used:idle).Add(row);
+                if(!shown)states.Add(e.Status);
             }
             Put(othersNote,absent?T("감지되지 않은 모드를 쓰고 있다면 MO2에서 켜져 있는지와 SKSE 로그를 확인하세요.",
                 "If you do use a mod that was not detected, check that it is enabled in MO2, then check the SKSE log."):"");
@@ -464,7 +475,9 @@ public sealed class SetupWindow {
         features.ItemsSource=used;
         otherFeatures.ItemsSource=idle;
         Show(others,idle.Count>0);
-        others.Header=T("작동하지 않은 기능 "+idle.Count+"개",idle.Count+" feature"+(idle.Count==1?"":"s")+" not used");
+        // Not every one of these failed: most were not detected or left no record. The header says which.
+        others.Header=T("그 외 기능 "+idle.Count+"개",idle.Count+" other feature"+(idle.Count==1?"":"s"))+(states.Count==0?"":" · ")+
+            String.Join(" · ",states.GroupBy(x=>x).Select(x=>RunResults.Caption(x.Key)+" "+x.Count()));
     }
     // Until the first launch: which supported mods this profile has. Whether they are accelerated is only known after a launch.
     void PaintFound(bool visible) {
@@ -542,6 +555,9 @@ public sealed class SetupWindow {
         Say("Frost",used>0?T("모드 기능 "+used+"개를 가속했습니다","Accelerated "+used+" mod feature"+(used==1?"":"s")):
             r.CommonCount==0?T("문자 변환만 작동했습니다","Only text conversion ran"):
             r.CommonCount<3?T("공통 가속이 일부만 확인됐습니다","Common acceleration is partly confirmed"):T("공통 가속이 작동했습니다","Common acceleration is working"),
+            // The headline counts mods, so a gap in the common record needs its own words here.
+            r.CommonCount<3?T("공통 가속은 이 기록으로 확인하지 못했습니다. 게임을 한 번 더 실행해 보세요.",
+                "This record does not confirm the common acceleration. Launch the game once more."):
             plan.RecommendStock && plan.Mo==1?T("메뉴가 늦게 뜨면 MO2 가속을 되돌린 뒤 USVFS만 다시 설치하세요.","If the menu opens late, undo the MO2 boost and install it again with USVFS only."):
             r.Seconds>0?T("게임 가속이 로드된 뒤 메인 메뉴까지 "+r.Seconds.ToString("0")+"초 걸렸습니다. 더 할 일은 없습니다.",
                 "The main menu opened "+r.Seconds.ToString("0")+" seconds after the game boost loaded. Nothing else to do."):T("더 할 일은 없습니다.","Nothing else to do."));

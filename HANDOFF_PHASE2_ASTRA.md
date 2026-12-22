@@ -4,13 +4,13 @@
 
 ## 현재 상태
 
-공개된 최신판은 [1.2.3.6 RC 6 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.6) 사전 릴리스다. Steam 1.5.97, 1.6.1170, 1.7.104를 지원한다. RC 5와 RC 6은 설치 도우미만 바꿨고 본체는 RC 4와 같다. 저장소의 설치 도우미와 [설치 안내](startup/suite/options/Full.md)는 아직 공개하지 않은 [RC 7 후보](verification/suitePhase3/RESULTS.md#rc-7-후보-도우미-4)다.
+공개된 최신판은 [1.2.3.6 RC 7 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.7) 사전 릴리스다. Steam 1.5.97, 1.6.1170, 1.7.104를 지원한다. RC 5부터 RC 7까지는 설치 도우미만 바꿨고 본체는 RC 4와 같다. [설치 안내](startup/suite/options/Full.md) · [도우미 4 검증](verification/suitePhase3/RESULTS.md#rc-7-full-도우미-4)
 
 | 구성 | 파일 | SHA-256 |
 |---|---|---|
 | 본체 DLL | `ActiveStartupSuite.dll` | `3F0164C0B5D8483DF49E72FA85A86EA00915664228DBB8C7676A4FE4B759E47A` |
 | 본체 INI | `ActiveStartupSuite.ini` | `8CBC8B2402DB5076EA5D59B33D4C2A7888B60F72892D9985FE4D6F07F1C45D16` |
-| 공개 Full ZIP | `Boost-Full-1.2.3.6-rc.6.zip` | `84DDA6A0D75B439789106199F9C2D65AF4BBB48B5725F1D04898F646E5FC4E7F` |
+| 공개 Full ZIP | `Boost-Full-1.2.3.6-rc.7.zip` | `4BE636CAFD0987AC2FA6ECF773CE8A28EB97A45044B44D5FE33FB19F7F4CA26B` |
 | 선택 옵션 MO2 | `ModOrganizer.exe` | `73F34ADE32E5100B83116F0837B90EB080FCB726F8FAFD2AC93757FA1371C1A8` |
 
 공개 RC 6의 본체와 공용 파일은 대형 프로필(플러그인 4,261개)에서도 기능, 저장·재로드, 복구 시험을 통과했다. 시간은 RC 2와 한 짝만 비교했다. [기록](verification/suitePhase3/RESULTS.md#rc-6-full-대형-프로필)

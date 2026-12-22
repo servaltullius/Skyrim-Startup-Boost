@@ -10,7 +10,9 @@ using System.Text;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Threading;
 
 static class SetupSelectionTests {
@@ -131,20 +133,73 @@ static class SetupSelectionTests {
         Require(Review("UndoShared").Length>0 && Hint.Contains("저장하지 마세요"),"Launch error during a review");
         Click("Cancel");
     }
-    static string[] Lines(string list){return Part<ItemsControl>(list).Items.Cast<SetupWindow.Row>().Select(x=>(x.Name+"|"+x.Work+"|"+x.Count).Replace("\u2060","")).ToArray();}
+    static string[] Lines(string list){return Part<ItemsControl>(list).Items.Cast<SetupWindow.Row>().Select(x=>(x.Name+"|"+x.Work+"|"+x.Count+"|"+x.Detail).Replace("\u2060","")).ToArray();}
+    static string TextOf(string name){return Plain(Part<TextBlock>(name).Text);}
     // A row keeps everything the counters and the reasons say, also when the feature did nothing.
     static void Reasons() {
         Launch("SUITE_MODULE1 module=RaceModelProbe native=runtime_170104\n"+
             "SUITE_COMPAT feature=CRDW route=FindFirstFileA state=native reason=no_eligible_input checked=0 used=0 different=0\n"+
             "SUITE_COMPAT feature=PhotoMode route=wic_icons state=active reason=applied checked=1 used=129 different=0\n"+
             "SUITE_TEXT feature=PhotoMode state=active checked=1 used=936 different=0 restored=1");
-        Require(Lines("Features").Any(x=>x.StartsWith("Photo Mode|") && x.Contains("문자 변환 936회") && x.EndsWith("|129회")),"Text count: "+String.Join(" / ",Lines("Features")));
+        Require(Lines("Features").Any(x=>x.StartsWith("Photo Mode|") && !x.Contains("문자 변환") && x.EndsWith("|129회|")),"Short list: "+String.Join(" / ",Lines("Features")));
+        Click("More");
+        Require(Lines("Features").Any(x=>x.StartsWith("Photo Mode|") && x.EndsWith("|129회|문자 변환 936회")),"Text count: "+String.Join(" / ",Lines("Features")));
+        Require(TextOf("RunNote").StartsWith("공통 3/3 · 모드 전용 1 · 추가 연동 0 · 문자 변환 1") && (string)Part<Button>("More").Content=="간단히","Totals: "+TextOf("RunNote"));
+        Click("More");
+        Require(!TextOf("RunNote").Contains("모드 전용") && (string)Part<Button>("More").Content=="자세히","Back to the short list");
         var idle=Lines("OtherFeatures");
         Require(idle.Any(x=>x.StartsWith("RDF|미적용") && x.Contains("재설치할 필요가 없습니다")),"Reason of a version skip: "+String.Join(" / ",idle));
         Require(idle.Any(x=>x.StartsWith("CRDW|대상 없음") && x.Contains("설정을 바꿀 필요가 없습니다")),"Reason of no work");
-        Require(idle.Where(x=>x.Contains("미감지")).All(x=>!x.Contains("\n")) && Part<TextBlock>("OthersNote").Text.Replace("\u2060","").Contains("SKSE 로그") &&
+        Require(idle.Where(x=>x.Contains("미감지")).All(x=>!x.Contains("\n")) && TextOf("OthersNote").Contains("SKSE 로그") &&
             Part<TextBlock>("OthersNote").Visibility==Visibility.Visible,"One shared line for missing mods");
+        string header=(string)Part<Expander>("Others").Header;
+        Require(header.StartsWith("그 외 기능 "+idle.Length+"개") && header.Contains("미적용 1") && header.Contains("대상 없음 1") && !header.Contains("작동하지"),"Others: "+header);
         Require(Headline=="모드 기능 1개를 가속했습니다" && Go=="닫기","Skips are not problems");
+        window.Preview.Report.CommonCount=0;window.Preview.Report.Common="미확인";Call("Paint");
+        Require(Headline=="모드 기능 1개를 가속했습니다" && Hint.Contains("공통 가속은 이 기록으로 확인하지 못했습니다") && Go=="다시 확인","Common acceleration without proof");
+    }
+    static IEnumerable<TextBlock> Texts(DependencyObject root) {
+        for(int i=0;i<VisualTreeHelper.GetChildrenCount(root);i++) {
+            var child=VisualTreeHelper.GetChild(root,i);
+            var text=child as TextBlock;
+            if(text!=null)yield return text;
+            foreach(var x in Texts(child))yield return x;
+        }
+    }
+    // Small windows and high scaling: nothing cut off, and what Install will do stays in sight.
+    static void SmallWindow() {
+        double w=window.View.Width,h=window.View.Height;
+        var scene=Part<Border>("SceneHost");
+        var frame=(FrameworkElement)window.View.Content;
+        window.View.Width=1000;
+        for(int height=600;height<=720;height+=10) {
+            window.View.Height=height;window.View.UpdateLayout();
+            Require(LayoutInformation.GetLayoutClip(scene)==null && Math.Abs(scene.ActualWidth-frame.ActualWidth)<1,"Picture cut at "+height);
+        }
+        window.View.Width=780;window.View.Height=540;window.View.UpdateLayout();
+        foreach(var name in new[]{"Shared","Organizer"}) {
+            var box=Part<CheckBox>(name);
+            Require(box.IsVisible,"Not offered: "+name);
+            for(DependencyObject x=box;x!=null;x=VisualTreeHelper.GetParent(x))Require(!(x is ScrollViewer),name+" can scroll away");
+            double bottom=box.TransformToAncestor(frame).Transform(new Point(0,box.ActualHeight)).Y;
+            Require(bottom<=Part<Button>("Go").TransformToAncestor(frame).Transform(new Point(0,0)).Y,name+" is covered");
+        }
+        foreach(var language in new[]{"ko","en"}) {
+            Part<TextBlock>("Runtime").Text="Skyrim SE 1.6.1170";window.View.UpdateLayout(); // The longest version.
+            foreach(var text in Texts(frame).Where(x=>x.IsVisible && x.TextTrimming==TextTrimming.None))
+                Require(LayoutInformation.GetLayoutClip(text)==null,"Cut text ("+language+"): "+Plain(text.Text));
+            Click("Language");window.View.UpdateLayout();
+        }
+        var order=new List<string>();
+        Part<Button>("Language").Focus();
+        for(int i=0;i<20;i++) {
+            var f=FocusManager.GetFocusedElement(window.View) as FrameworkElement;
+            if(f==null || f.Name!="" && order.Contains(f.Name))break;
+            order.Add(f.Name);
+            f.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
+        }
+        Require(order.IndexOf("Shared")>order.IndexOf("Profiles") && order.IndexOf("Organizer")>order.IndexOf("Shared") && order.Last()=="Go","Tab order: "+String.Join(" > ",order));
+        window.View.Width=w;window.View.Height=h;window.View.UpdateLayout();
     }
     static void Copies() {
         Launch("");
@@ -261,7 +316,7 @@ static class SetupSelectionTests {
         window.View.WindowStartupLocation=WindowStartupLocation.Manual;
         window.View.Show();
         try {
-            foreach(var test in new Action[]{Choices,SwitchToRecommended,Results,Reasons,Copies,CopiedProfile,Previews,Failures,Names,DoubleClick}) {
+            foreach(var test in new Action[]{Choices,SmallWindow,SwitchToRecommended,Results,Reasons,Copies,CopiedProfile,Previews,Failures,Names,DoubleClick}) {
                 try {test();}catch(Exception e){throw new Exception(test.Method.Name+": "+e.Message,e);}
                 Console.WriteLine("PASS "+test.Method.Name);
             }

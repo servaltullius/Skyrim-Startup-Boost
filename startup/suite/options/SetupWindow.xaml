@@ -65,7 +65,7 @@
                   BorderBrush="{StaticResource Ash}" BorderThickness="1" Background="{StaticResource Soot}">
             <Path x:Name="Mark" Data="M3,8 L7,12 L13,4" Stroke="{StaticResource Soot}" StrokeThickness="2" Visibility="Hidden"/>
           </Border>
-          <ContentPresenter VerticalAlignment="Center"/>
+          <TextBlock Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" TextWrapping="Wrap" VerticalAlignment="Center"/>
         </DockPanel>
         <ControlTemplate.Triggers>
           <Trigger Property="IsChecked" Value="True">
@@ -171,18 +171,24 @@
 
     <!-- One feature of the last launch. The mark repeats what the text says, so color is never the only cue. -->
     <DataTemplate x:Key="Feature">
-      <UserControl AutomationProperties.Name="{Binding Spoken}" Focusable="False"><Grid Margin="0,5">
+      <UserControl AutomationProperties.Name="{Binding Spoken}" Focusable="False"><Border BorderBrush="{StaticResource Raised}" BorderThickness="0,0,0,1"><Grid Margin="0,4">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
         <Grid.ColumnDefinitions><ColumnDefinition Width="21"/><ColumnDefinition Width="172"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
         <Path Data="M4.5,0 L9,4.5 L4.5,9 L0,4.5 Z" Fill="{Binding Mark}" VerticalAlignment="Top" Margin="1,6,0,0"/>
-        <TextBlock Grid.Column="1" Text="{Binding Name}" TextWrapping="Wrap" Margin="0,0,12,0"/>
+        <TextBlock Grid.Column="1" Text="{Binding Name}" FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap" Margin="0,0,8,0"/>
         <TextBlock Grid.Column="2" Text="{Binding Work}" Style="{StaticResource Soft}" LineHeight="NaN"/>
-        <TextBlock Grid.Column="3" Text="{Binding Count}" Foreground="{StaticResource Ash}" Margin="12,0,0,0"/>
-      </Grid></UserControl>
+        <TextBlock Grid.Column="3" Text="{Binding Count}" FontSize="15" Margin="12,0,0,0"/>
+        <TextBlock Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2" Text="{Binding Detail}" FontSize="13" Margin="0,2,0,1">
+          <TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource Soft}"><Setter Property="LineHeight" Value="NaN"/><Style.Triggers>
+            <Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+          </Style.Triggers></Style></TextBlock.Style>
+        </TextBlock>
+      </Grid></Border></UserControl>
     </DataTemplate>
     <DataTemplate x:Key="Mod">
       <UserControl AutomationProperties.Name="{Binding Spoken}" Focusable="False"><Grid Margin="0,5,8,5">
         <Path Data="M4.5,0 L9,4.5 L4.5,9 L0,4.5 Z" Fill="{Binding Mark}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="1,6,0,0"/>
-        <TextBlock Text="{Binding Name}" TextWrapping="Wrap" Margin="21,0,0,0"/>
+        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="21,0,0,0"/>
       </Grid></UserControl>
     </DataTemplate>
     <DataTemplate x:Key="Change">
@@ -201,10 +207,11 @@
     </DataTemplate>
   </Window.Resources>
 
+  <!-- The picture lies behind the content instead of reaching out of it: WPF cuts anything that leaves a panel whose height was rounded. -->
+  <Grid>
+  <Border x:Name="SceneHost" VerticalAlignment="Top"/>
   <DockPanel Margin="36,22,36,24">
-    <Grid DockPanel.Dock="Top">
-      <Border x:Name="SceneHost" Margin="-36,-22,-36,9"/>
-      <StackPanel>
+      <StackPanel x:Name="Header" DockPanel.Dock="Top" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="0">
       <DockPanel>
         <Button x:Name="Language" DockPanel.Dock="Right" Style="{StaticResource Link}" Margin="0,-4,-8,0"/>
         <Path DockPanel.Dock="Left" Data="M8.5,.5 L16.5,8.5 L8.5,16.5 L.5,8.5 Z M5,9 L8.5,5.5 L12,9 M5,12.2 L8.5,8.7 L12,12.2" Stroke="#E9CF9A" StrokeThickness="1.3"
@@ -215,9 +222,9 @@
       <TextBlock x:Name="Hint" Style="{StaticResource Soft}" FontSize="15" LineHeight="23" Margin="0,7,0,0" MinHeight="23"/>
       <Border x:Name="MeterHost" Height="20" Margin="0,18,0,0"/>
       </StackPanel>
-    </Grid>
 
-    <Grid DockPanel.Dock="Bottom" Margin="0,18,0,0">
+    <!-- Docked before the middle, reached after it: the options come before the button that acts on them. -->
+    <Grid DockPanel.Dock="Bottom" Margin="0,18,0,0" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="2">
       <Button x:Name="Details" Style="{StaticResource Link}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-8,0,0,0"/>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
         <Button x:Name="Cancel" Padding="22,9,22,10" FontSize="15"/>
@@ -226,12 +233,15 @@
       </StackPanel>
     </Grid>
 
-    <Grid Margin="0,20,0,0">
+    <Grid Margin="0,20,0,0" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1">
       <Grid x:Name="Main">
         <Grid.ColumnDefinitions><ColumnDefinition Width="43*"/><ColumnDefinition Width="57*"/></Grid.ColumnDefinitions>
-        <ScrollViewer Margin="0,0,26,0"><StackPanel>
+        <!-- The options stay outside the scrolling part, so a short window never hides what Install will do. -->
+        <Grid Margin="0,0,26,0" VerticalAlignment="Top">
+        <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <ScrollViewer><StackPanel>
           <StackPanel x:Name="Start" Margin="0,0,0,26">
-            <Button x:Name="Choose" Style="{StaticResource Primary}" HorizontalAlignment="Left" Margin="3,3,0,0"/>
+            <Button x:Name="Choose" Style="{StaticResource Primary}" FontSize="17" Padding="40,13,40,14" HorizontalAlignment="Left" Margin="3,3,0,0"/>
             <TextBlock x:Name="Again" Style="{StaticResource Soft}" Margin="0,12,0,0"/>
           </StackPanel>
           <Grid x:Name="Target" Margin="0,0,0,24">
@@ -244,7 +254,7 @@
             <ComboBox x:Name="Instances" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,0,0"/>
             <TextBlock x:Name="ProfileLabel" Grid.Row="2" Foreground="{StaticResource Ash}" VerticalAlignment="Center" Margin="0,8,16,0"/>
             <ComboBox x:Name="Profiles" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,0,0"/>
-            <TextBlock x:Name="Runtime" Grid.Row="3" Grid.Column="1" Foreground="{StaticResource Ash}" Margin="0,8,0,0"/>
+            <TextBlock x:Name="Runtime" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Foreground="{StaticResource Ash}" Margin="0,8,0,0"/>
           </Grid>
           <DockPanel>
             <Button x:Name="UndoCore" DockPanel.Dock="Right"/>
@@ -259,13 +269,17 @@
           </DockPanel>
           <TextBlock x:Name="SharedScope" Style="{StaticResource Soft}" Margin="0,5,0,0"/>
           <TextBlock x:Name="SharedState" TextWrapping="Wrap" LineHeight="21" Margin="0,8,0,0"/>
+        </StackPanel></ScrollViewer>
+        <StackPanel Grid.Row="1">
           <CheckBox x:Name="Shared" Margin="0,12,0,0"/>
           <CheckBox x:Name="Organizer" Margin="0,10,0,0"/>
-        </StackPanel></ScrollViewer>
+        </StackPanel>
+        </Grid>
         <Border Grid.Column="1" Background="{StaticResource Soot}" Padding="24,18,12,14">
           <DockPanel>
             <DockPanel DockPanel.Dock="Top" Margin="0,0,12,0">
-              <TextBlock x:Name="RunTime" DockPanel.Dock="Right" Foreground="{StaticResource Ash}" VerticalAlignment="Bottom"/>
+              <Button x:Name="More" DockPanel.Dock="Right" Margin="14,-3,0,-3"/>
+              <TextBlock x:Name="RunTime" DockPanel.Dock="Right" Foreground="{StaticResource Ash}" VerticalAlignment="Center"/>
               <TextBlock x:Name="RunTitle" Style="{StaticResource Section}"/>
             </DockPanel>
             <TextBlock x:Name="RunNote" DockPanel.Dock="Top" Style="{StaticResource Soft}" Margin="0,6,12,0"/>
@@ -295,4 +309,5 @@
                SelectionBrush="{StaticResource Ash}"/>
     </Grid>
   </DockPanel>
+  </Grid>
 </Window>
