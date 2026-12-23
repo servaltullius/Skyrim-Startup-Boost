@@ -45,13 +45,14 @@ class FullSetupTests(unittest.TestCase):
         self.assertEqual({a or b for a, b in asked} - set(names), set())
 
     def test_core_and_helper_belong_together(self):
-        self.assertEqual(full.FULL, "Boost-Full-1.2.3.8-rc.8.zip")
+        """RC 9 keeps the RC 8 core, so its mod folder and recovery record keep their names too."""
+        self.assertEqual(full.FULL, "Boost-Full-1.2.3.8-rc.9.zip")
         self.assertEqual(full.CORE, "Skyrim-Startup-Boost-SKSE-1.2.3.8-rc.8-MO2.zip")
         self.assertTrue({"RunResults.cs", "SetupScene.cs", "SetupWindow.cs"} <= set(full.CS))
         core = (full.SOURCE / "Setup.cs").read_text(encoding="utf8")
         for marker in ("SKSE 1.2.3.8 RC 8", "SkyrimStartupBoost-1238.restore", "SSB-RC8-1"):
             self.assertIn(marker, core)
-        self.assertIn("Full 1.2.3.8 RC 8", (full.SOURCE / "Full.md").read_text(encoding="utf8"))
+        self.assertIn("Full 1.2.3.8 RC 9", (full.SOURCE / "Full.md").read_text(encoding="utf8"))
 
     def test_core_substitution_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -77,3 +78,6 @@ class FullSetupTests(unittest.TestCase):
             self.assertIn(full.nexus.BUILDS[old] + " " + full.nexus.TEST7_INI, source)
         for h in full.opts.release_trials().values():
             self.assertIn(h, source)
+        self.assertIn('Release = "1.2.3.8 RC 9"', source)
+        for original, program in full.opts.load_programs().items():
+            self.assertIn(f'{{"{original}", "{program}"}}', source)

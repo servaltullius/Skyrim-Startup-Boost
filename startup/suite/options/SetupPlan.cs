@@ -15,6 +15,7 @@ public sealed class SetupPlan {
     public readonly string Facts; // The part of Details that never holds a path or a name: file hashes and parsed records.
     public readonly bool UndoOptions;
     public readonly bool KeptOrganizer;
+    public readonly bool OwnIcon; // ModOrganizer.exe is the supported program with a changed icon.
     public readonly List<string> Supported; // Null when the profile was not read.
     public bool RecommendStock {get{return Core!=null && Core.Runtime=="1.7.104";}}
     readonly string receipt,receiptHash;
@@ -52,23 +53,32 @@ public sealed class SetupPlan {
         } catch(Exception e){CoreError=e.Message;}
         if(CoreError!=null)note.AppendLine(CoreError);
         if(Core!=null && Core.Roots!=null)Supported=RunResults.Find(Core.Roots,Core.Runtime);
+        if(Core!=null)foreach(string program in Core.Programs){note.AppendLine(program);facts.AppendLine(program);}
         foreach(var n in Pins.Selected) {
             int group=n=="ModOrganizer.exe"?0:1;
             try {
-                string h=SetupIO.FileHash(Path.Combine(root,n));
+                string file=Path.Combine(root,n);
+                string h=SetupIO.FileHash(file);
                 string backup=Path.Combine(root,"SkyrimStartupBoost.backup-v1",n);
                 SetupIO.Safe(backup);
                 string saved=SetupIO.Exists(backup)?SetupIO.FileHash(backup):null;
                 state.AppendLine(n+" "+h+" "+saved);
                 bool applied=h==Pins.Trial[n];
                 if(applied){if(n=="ModOrganizer.exe")Mo++;else Us++;}
-                string label;
-                if(!Pins.OriginalNames.TryGetValue(h,out label)) label=applied?T("적용","Applied"):T("미지원","Unsupported");
+                string label,original=applied?null:Boost.Original(n,file,h);
+                if(original!=null) {
+                    label=Pins.OriginalNames[original];
+                    if(original!=h){label+=T(" (아이콘 등 변경)"," (edited, such as its icon)");OwnIcon=true;}
+                } else if(applied)label=T("적용","Applied");
+                else {
+                    string version=System.Diagnostics.FileVersionInfo.GetVersionInfo(file).FileVersion;
+                    label=T("미지원","Unsupported")+" ("+(String.IsNullOrWhiteSpace(version)?T("버전 정보 없음","no version"):version)+")";
+                }
                 note.AppendLine(n+"    "+label+"    "+h);
                 facts.AppendLine(n+"    "+label+"    "+h);
-                if(!applied && !Pins.Originals[n].Contains(h))
+                if(!applied && original==null)
                     FileIssues[group]=T("지원 원본과 다름 · ","Unsupported original · ")+n;
-                if((applied && saved==null) || (saved!=null && !Pins.Originals[n].Contains(saved))) {
+                if((applied && saved==null) || (saved!=null && Boost.Original(n,backup,saved)==null)) {
                     BackupProblem=true;
                     throw new IOException(T("원본 백업 누락 또는 손상 · ","Missing or invalid backup · ")+n);
                 }

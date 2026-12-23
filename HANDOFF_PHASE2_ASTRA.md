@@ -4,20 +4,23 @@
 
 ## 현재 상태
 
-배포 기준은 1.2.3.8 RC 8 Full이다. Steam 1.5.97, 1.6.1170, 1.7.104를 지원한다. 1.7.104의 Compass 결함과 글꼴 대조 누락을 고치고 많이 쓰는 이전 모드 버전까지 가속하는 새 본체이며 도우미 5가 설치한다. [설치 안내](startup/suite/options/Full.md) · [본체 안내](startup/suite/docs/RC8.md) · [검증](verification/suitePhase3/RESULTS.md#rc-8-full-본체-1238)
+배포 기준은 1.2.3.8 RC 9 Full이다. Steam 1.5.97, 1.6.1170, 1.7.104를 지원한다. 본체는 RC 8과 같다. 1.7.104의 Compass 결함과 글꼴 대조 누락을 고치고 많이 쓰는 이전 모드 버전까지 가속한다. 도우미 6이 설치하며, 아이콘만 바꾼 MO2와 버전이 맞는 SKSE 로더를 받아들인다. [설치 안내](startup/suite/options/Full.md) · [본체 안내](startup/suite/docs/RC8.md) · [본체 검증](verification/suitePhase3/RESULTS.md#rc-8-full-본체-1238) · [도우미 검증](verification/suitePhase3/RESULTS.md#rc-9-full-도우미-6)
 
-공개된 최신판은 [1.2.3.8 RC 8 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.8-rc.8) 사전 릴리스다. RC 4부터 RC 7까지는 본체 1.2.3.6을 함께 쓴다.
+공개된 최신판은 [1.2.3.8 RC 9 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.8-rc.9) 사전 릴리스다. RC 4부터 RC 7까지는 본체 1.2.3.6을 함께 쓴다.
 
 | 구성 | 파일 | SHA-256 |
 |---|---|---|
-| RC 8 본체 DLL | `ActiveStartupSuite.dll` | `C4BFAA9B9AD0EA1EB75269AFAE1E2EC78DE8A2273C492F263090930E5833647A` |
+| RC 8·RC 9 본체 DLL | `ActiveStartupSuite.dll` | `C4BFAA9B9AD0EA1EB75269AFAE1E2EC78DE8A2273C492F263090930E5833647A` |
 | RC 4~RC 7 본체 DLL | `ActiveStartupSuite.dll` | `3F0164C0B5D8483DF49E72FA85A86EA00915664228DBB8C7676A4FE4B759E47A` |
 | 본체 INI (공통) | `ActiveStartupSuite.ini` | `8CBC8B2402DB5076EA5D59B33D4C2A7888B60F72892D9985FE4D6F07F1C45D16` |
+| RC 9 Full ZIP | `Boost-Full-1.2.3.8-rc.9.zip` | `1BEB520069D0ECE5E53806C42DC512D31D378D1B015118A01BA8D2472914D14A` |
 | RC 8 Full ZIP | `Boost-Full-1.2.3.8-rc.8.zip` | `F42185504E06751A3939C5916EC4DAAAF702CE5A239AC5EF091101221140B557` |
 | RC 7 Full ZIP | `Boost-Full-1.2.3.6-rc.7.zip` | `4BE636CAFD0987AC2FA6ECF773CE8A28EB97A45044B44D5FE33FB19F7F4CA26B` |
 | 선택 옵션 MO2 | `ModOrganizer.exe` | `73F34ADE32E5100B83116F0837B90EB080FCB726F8FAFD2AC93757FA1371C1A8` |
 
 공용 파일과 본체 1.2.3.6은 대형 프로필(플러그인 4,261개)에서 기능, 저장·재로드, 복구 시험을 통과했다. 시간은 RC 2와 한 짝만 비교했다. [기록](verification/suitePhase3/RESULTS.md#rc-6-full-대형-프로필) 본체 1.2.3.7은 같은 프로필에서 이미지 전수 대조와 이전판 위 설치, 첫 로드, 되돌리기를 통과했다(T394, T399). 저장·재로드는 격리한 1.5.97과 1.7.104에서만 다시 확인했다. 본체 1.2.3.8도 같은 프로필에서 첫 로드까지 통과했다. 지금 모드로는 T417, 이전 모드 버전 아홉 개로는 T418(전수 대조)과 T419(가속)이다. T414~T416은 다시 빌드하기 전의 본체다.
+
+RC 8 Full의 적용 전후는 대형 프로필에서 번갈아 3번씩 쟀다. 메뉴까지 평균 133.0초에서 66.4초이고 첫 로드는 줄지 않았다. [기록](verification/suitePhase3/RESULTS.md#적용-전후의-시간)
 
 | 단계 | 버전 | 결과 |
 |---|---|---|

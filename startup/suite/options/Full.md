@@ -1,8 +1,12 @@
-# Skyrim Startup Boost · Full 1.2.3.8 RC 8 · 도우미 5
+# Skyrim Startup Boost · Full 1.2.3.8 RC 9 · 도우미 6
+
+**RC 8을 설치해 잘 쓰고 있다면** 바꾸지 않아도 됩니다. 게임 가속과 MO2 가속 파일은 RC 8과 같고 도우미만 바뀌었습니다. RC 8에서 MO2 가속이 막혀 게임 가속만 쓰고 있다면, 새 도우미에서 같은 MO2와 프로필을 고르고 **MO2 가속도 설치**에 체크한 뒤 **설치**를 누르세요. 이때는 이 칸이 처음에 비어 있습니다.
 
 **RC 4부터 RC 7까지를 이미 설치했다면** 이 ZIP을 새 폴더에 풀고 도우미에서 **설치**를 누르세요. 이전 게임 가속을 끄고 새 모드를 켭니다. MO2 가속을 이미 적용했다면 그대로 둡니다. 적용하지 않았다면 **MO2 가속** 칸이 기본으로 선택되어 있으니, 원하지 않으면 설치 전에 체크를 푸세요. 기존 모드 폴더와 백업은 지우지 마세요.
 
-**이번에 고친 것은 두 가지입니다.** 1.7.104에서 Compass Navigation Overhaul 2.2.0을 켜 두면 게임이 꺼지던 문제를 고쳤으니, 1.7.104를 쓰면 바꾸는 편이 좋습니다. 일부 글꼴 구성에서 SKSE Menu Framework 가속이 정상인데도 "확인 필요"로 나오던 것도 고쳤습니다. 1.5.97과 1.6.1170에서 문제없이 쓰고 있었다면 급하지 않습니다.
+**RC 9에서 고친 것은 도우미의 설치 검사입니다.** 모드팩 중에는 `ModOrganizer.exe`와 `skse64_loader.exe`의 아이콘을 바꿔 넣은 것이 있습니다. RC 8은 이런 파일을 지원하지 않는 파일로 보고 설치를 막았습니다. 이제는 설치할 수 있습니다. MO2 가속을 설치하면 MO2 아이콘이 기본 모양으로 바뀌고, 되돌리면 원래 아이콘으로 돌아옵니다. SKSE 파일이 없을 때와 다를 때의 안내도 나눴습니다.
+
+**RC 8에서 고친 것은 두 가지입니다.** 1.7.104에서 Compass Navigation Overhaul 2.2.0을 켜 두면 게임이 꺼지던 문제를 고쳤으니, 1.7.104를 쓰면 바꾸는 편이 좋습니다. 일부 글꼴 구성에서 SKSE Menu Framework 가속이 정상인데도 "확인 필요"로 나오던 것도 고쳤습니다. 1.5.97과 1.6.1170에서 문제없이 쓰고 있었다면 급하지 않습니다.
 
 **처음이라면** ZIP을 게임과 MO2 밖에 풀고 `설치 시작 - Start Setup.exe`를 실행하세요. 압축 파일을 통째로 MO2에 넣으면 설치되지 않습니다.
 
@@ -52,7 +56,7 @@ MO2 가속을 원하지 않으면 **MO2 가속도 설치**의 체크를 풉니�
 게임과 MO2를 닫고 같은 도우미를 엽니다. 되돌릴 항목 옆의 **되돌리기**를 누르고 목록을 확인합니다. 둘 다 설치했다면 각각 되돌립니다.
 
 - **게임 가속**은 선택한 프로필의 SkyrimStartupBoost-1238.restore 기록으로 되돌립니다. 설치할 때 바꾼 줄만 고치고, 꺼 두었던 이전판을 다시 켭니다. 이전판까지 없애려면 그 판을 설치한 도우미로 한 번 더 되돌립니다. 이전판이 없어졌거나 바뀌었으면 켜지 않고 알려 줍니다. 다른 프로필이 쓰는 모드 폴더, 설치 전부터 있던 폴더, 직접 고친 폴더는 남겨 둡니다. 설치한 뒤 복제한 프로필에서는 그 프로필의 목록만 바꿉니다.
-- **MO2 가속**은 MO2 옆 SkyrimStartupBoost.backup-v1의 원본으로 되돌립니다.
+- **MO2 가속**은 MO2 옆 SkyrimStartupBoost.backup-v1의 원본으로 되돌립니다. 아이콘을 바꾼 MO2에 설치했다면 RC 9 이상의 도우미로 되돌리세요. RC 8까지의 도우미는 이 백업을 손상된 것으로 봅니다.
 - 세이브와 캐시는 다루지 않습니다. 필요하면 복사해 둔 것으로 되돌리세요.
 
 **백업이 없거나 손상됐다고 나오면** 게임을 실행하지 말고 백업 폴더를 그대로 두세요. 모드팩 배포자에게 같은 버전의 원본을 요청하세요. 본체나 공용 파일을 임의로 지우거나 다른 관리 도구와 섞어 쓰지 마세요.
@@ -64,7 +68,7 @@ MO2 가속을 원하지 않으면 **MO2 가속도 설치**의 체크를 풉니�
 - Windows x64, .NET Framework 4.8, VC++ x64 14.50 이상
 - Steam 1.5.97, 1.6.1170, 1.7.104와 각각 SKSE64 2.0.20, 2.2.8, 2.3.1 및 스크립트, 맞는 Address Library(1.7.104는 V5)
 - MO2 가속은 MO2 2.5.2 공식판, 번들 USVFS 또는 0.5.7.2-pr99-alpha.9, VC++ x86 14.44 이상
-- 1.6.640, GOG, VR은 지원하지 않습니다. MO2 파일이 지원하는 원본과 다르면 바꾸지 않습니다. MO2를 낮은 버전으로 바꾸지 마세요.
+- 1.6.640, GOG, VR은 지원하지 않습니다. MO2 파일이 지원하는 원본과 다르면 바꾸지 않습니다. `ModOrganizer.exe`는 아이콘만 바뀐 것도 지원합니다. MO2를 낮은 버전으로 바꾸지 마세요.
 - 모드별 가속은 게임 버전과 모드 버전에 따라 꺼질 수 있습니다. [게임 버전별 가속 표](https://github.com/servaltullius/Skyrim-Startup-Boost#게임-버전별-가속)에서 확인하세요.
 - 로컬 고정 디스크의 일반 폴더를 쓰세요. 연결 폴더와 일부 긴 경로는 자동 설치하지 않습니다.
 
@@ -72,9 +76,13 @@ MO2 가속을 원하지 않으면 **MO2 가속도 설치**의 체크를 풉니�
 
 ## English
 
-**Already on RC 4 to RC 7?** Extract this ZIP to a new folder, open Setup 5 and select **Install**. It turns off the earlier game boost and turns on the new one. An MO2 boost that is already installed stays as it is. If you never installed it, the **MO2 boost** box is ticked by default. Clear it before installing if you do not want it. Keep the existing mod folder and backups.
+**Already on RC 8 and it works?** You can keep it. Only Setup changed, the game boost and the MO2 boost are the same files. If RC 8 refused the MO2 boost and you use only the game boost, open Setup 6, choose the same MO2 and profile, tick **Install the MO2 boost too** and select **Install**. The box starts empty in this case.
 
-**Two fixes.** On 1.7.104 the game no longer closes at startup when Compass Navigation Overhaul 2.2.0 is enabled, so update if you play on 1.7.104. Some font setups showed a working SKSE Menu Framework boost as needing a check. That is fixed too. On 1.5.97 and 1.6.1170 there is no hurry if everything works.
+**Already on RC 4 to RC 7?** Extract this ZIP to a new folder, open Setup 6 and select **Install**. It turns off the earlier game boost and turns on the new one. An MO2 boost that is already installed stays as it is. If you never installed it, the **MO2 boost** box is ticked by default. Clear it before installing if you do not want it. Keep the existing mod folder and backups.
+
+**Fixed in RC 9.** Some modpacks put their own icon on `ModOrganizer.exe` and `skse64_loader.exe`. Setup 5 treated those files as unsupported and refused to install. Setup 6 accepts them. While the MO2 boost is installed MO2 shows its standard icon, and undoing it brings yours back. A missing SKSE file and a different one now get their own message.
+
+**Fixed in RC 8.** On 1.7.104 the game no longer closes at startup when Compass Navigation Overhaul 2.2.0 is enabled, so update if you play on 1.7.104. Some font setups showed a working SKSE Menu Framework boost as needing a check. That is fixed too. On 1.5.97 and 1.6.1170 there is no hurry if everything works.
 
 **New install.** Extract Full outside MO2 and Skyrim and run **설치 시작 - Start Setup.exe**. Do not install the outer ZIP into MO2. Windows may show "Windows protected your PC" because the program has no paid code signature and few people have downloaded it yet. It does not mean a virus was found. If the ZIP matches the checksum on the release page, choose **More info** and then **Run anyway**. If it differs or your antivirus names a threat, do not run it.
 
@@ -87,6 +95,6 @@ MO2 가속을 원하지 않으면 **MO2 가속도 설치**의 체크를 풉니�
 
 The headline is the verdict and the line below it says what to do. The bar is full when everything you chose is installed and turns red on a problem. The list on the right is the last launch. All profiles share that record, so check the time. A mod version without acceleration is listed as Not applied. It works as usual and needs no action. The first launch after a PGLite update can take much longer, because PGLite rebuilds its cache. Numbers count accelerated calls, not time saved. The time shown runs from the game boost loading to the main menu. **Details** splits the total into common, dedicated, added and text conversion, and adds the text conversion count to each mod. **N other features** lists what this launch did not accelerate, with a reason and a next step for each. It does not mean something broke. **No work** needs no action. **Not applied** means the mod kept its original behavior, with the reason next to it. On **Error**, stop saving and keep the logs. **Show record** has the full record, and **Copy** leaves out paths and the profile name.
 
-**Undo** sits next to each installed part. Undo both if you installed both. Undoing the game boost turns the earlier version back on. To remove that one as well, undo it with the Setup that installed it. Setup never touches saves or caches. If a backup is reported missing or damaged, do not start the game, keep the folder and ask your pack maintainer for the same original files. Forced repeated travel has crashed both with and without Boost, so test on a copy of a save with no missing masters.
+**Undo** sits next to each installed part. Undo both if you installed both. If your MO2 had its own icon, undo the MO2 boost with Setup 6 or later, because earlier ones report that backup as damaged. Undoing the game boost turns the earlier version back on. To remove that one as well, undo it with the Setup that installed it. Setup never touches saves or caches. If a backup is reported missing or damaged, do not start the game, keep the folder and ask your pack maintainer for the same original files. Forced repeated travel has crashed both with and without Boost, so test on a copy of a save with no missing masters.
 
-Requires Windows x64, .NET Framework 4.8, VC++ x64 14.50+, and Steam 1.5.97 / 1.6.1170 / 1.7.104 with SKSE 2.0.20 / 2.2.8 / 2.3.1, matching scripts and Address Library (V5 for 1.7.104). The MO2 boost needs official MO2 2.5.2 with its bundled USVFS or 0.5.7.2-pr99-alpha.9, and VC++ x86 14.44+. Do not downgrade MO2. For a manual install of the game boost only, use the single -MO2.zip in Manual. [Core guide](Docs/RC8.md) Boosts for individual mods depend on the game and mod version. See the [support table](https://github.com/servaltullius/Skyrim-Startup-Boost#게임-버전별-가속).
+Requires Windows x64, .NET Framework 4.8, VC++ x64 14.50+, and Steam 1.5.97 / 1.6.1170 / 1.7.104 with SKSE 2.0.20 / 2.2.8 / 2.3.1, matching scripts and Address Library (V5 for 1.7.104). The MO2 boost needs official MO2 2.5.2 with its bundled USVFS or 0.5.7.2-pr99-alpha.9, and VC++ x86 14.44+. A `ModOrganizer.exe` with only its icon changed is supported too. Do not downgrade MO2. For a manual install of the game boost only, use the single -MO2.zip in Manual. [Core guide](Docs/RC8.md) Boosts for individual mods depend on the game and mod version. See the [support table](https://github.com/servaltullius/Skyrim-Startup-Boost#게임-버전별-가속).

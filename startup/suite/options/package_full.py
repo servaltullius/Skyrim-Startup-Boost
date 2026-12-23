@@ -1,6 +1,6 @@
-"""Build the offline RC 8 installer and publishable Full kit from pinned packages.
+"""Build the offline RC 9 installer and publishable Full kit from pinned packages.
 Run from repo root with Python -m startup.suite.options.package_full BASE OUT.
-RC 8 ships the 1.2.3.8 core with Setup 5. Everything is read from and written to fullRC8/release.
+RC 9 ships the unchanged RC 8 core 1.2.3.8 with Setup 6. The core is read from fullRC8/release, the kit is written to fullRC9/release.
 """
 import argparse
 import hashlib
@@ -16,7 +16,7 @@ from startup.suite.options import build_options as opts
 
 SOURCE = Path(__file__).parent
 EXE = "설치 시작 - Start Setup.exe"
-FULL = "Boost-Full-1.2.3.8-rc.8.zip"
+FULL = "Boost-Full-1.2.3.8-rc.9.zip"
 CORE = "Skyrim-Startup-Boost-SKSE-1.2.3.8-rc.8-MO2.zip"
 CS = ("Boost.cs", "Setup.cs", "SetupPlan.cs", "RunResults.cs", "SetupScene.cs", "SetupWindow.cs")
 ASSETS = ("SetupWindow.xaml", "Setup.ico")  # Embedded in the EXE.
@@ -43,8 +43,8 @@ def pins(core):
     require(opts.sha(core).lower() == INPUTS[CORE], "Core package drift")
     trials = opts.release_trials()
     originals, labels = opts.load_originals(trials)
-    head = opts.pins_source("MO2 Refresh + USVFS 2P.1", "1.2.3.8 RC 8",
-                            list(trials), originals, trials, labels)
+    head = opts.pins_source("MO2 Refresh + USVFS 2P.1", "1.2.3.8 RC 9",
+                            list(trials), originals, trials, labels, opts.load_programs())
     with zipfile.ZipFile(core) as archive:
         files = {n: digest(archive.read(n)).upper() for n in archive.namelist()}
     previous = [nexus.BUILDS[v] + " " + ini for v, ini in (
@@ -79,6 +79,7 @@ def build(base, dest, core):
     dest.mkdir(exist_ok=True, parents=True)
     trials = opts.release_trials()
     opts.load_originals(trials, base / "manager5/originals")
+    opts.load_programs(base / "manager5/originals")
     resources = {n: base / ("moAlways/build/modorganizer" if n == "ModOrganizer.exe"
                              else "usvfsOptional2p1/candidate") / n for n in trials}
     for name, file in resources.items():
@@ -101,7 +102,7 @@ def build(base, dest, core):
 
 def package(base, dest, release):
     prior = base / "release7/publish"
-    out = base / "fullRC8/release/github"
+    out = base / "fullRC9/release/github"
     out.mkdir(parents=True, exist_ok=True)
     require({p.name for p in out.iterdir()} <= {*INPUTS, FULL, "SHA256.txt"}, "Unexpected public files")
     for n, expected in INPUTS.items():
@@ -128,7 +129,7 @@ def package(base, dest, release):
     payload["SHA256.txt"] = "".join(digest(payload[n]) + "  " + n + "\n" for n in sorted(payload)).encode()
     with zipfile.ZipFile(out / FULL, "w") as z:
         for name in [EXE, *sorted(set(payload) - {EXE})]:
-            z.writestr(zipfile.ZipInfo(name, (2026, 12, 22, 0, 0, 0)), payload[name], zipfile.ZIP_DEFLATED, 9)
+            z.writestr(zipfile.ZipInfo(name, (2026, 12, 23, 0, 0, 0)), payload[name], zipfile.ZIP_DEFLATED, 9)
     with zipfile.ZipFile(out / FULL) as z:
         require(len(z.infolist()) == len(payload) and all(z.read(n) == data for n, data in payload.items()),
                 "Full payload mismatch")

@@ -97,6 +97,21 @@ foreach($reason in 'runtime','memory','worker','unready','unsupported'){
 }
 'PASS current and stale core versions, KID filter evidence, five native reasons'
 "Previous package "+[IO.Path]::GetFileName($Test7)+" "+(Get-FileHash -LiteralPath $Test7).Hash
+# Modpacks put their own icon on the programs. The 1.7.104 instance uses such an MO2 throughout.
+Add-Type -Namespace Qa -Name Resources -MemberDefinition @'
+[DllImport("kernel32",CharSet=CharSet.Unicode,SetLastError=true)] static extern IntPtr BeginUpdateResourceW(string file,bool clear);
+[DllImport("kernel32",SetLastError=true)] static extern bool UpdateResourceW(IntPtr update,IntPtr type,IntPtr name,ushort language,byte[] data,int size);
+[DllImport("kernel32",SetLastError=true)] static extern bool EndUpdateResourceW(IntPtr update,bool discard);
+public static void AddIcon(string file,byte[] image) {
+ IntPtr update=BeginUpdateResourceW(file,false);
+ if(update==IntPtr.Zero || !UpdateResourceW(update,(IntPtr)3,(IntPtr)900,1033,image,image.Length) || !EndUpdateResourceW(update,false))
+  throw new System.ComponentModel.Win32Exception();
+}
+'@
+$iconic="$Root\iconic"
+$null=[IO.Directory]::CreateDirectory($iconic)
+foreach($n in $names){[IO.File]::Copy("$Alpha\$n","$iconic\$n")}
+[Qa.Resources]::AddIcon("$iconic\ModOrganizer.exe",(New-Object byte[] 250000))
 Save-Preview 'start' $true
 foreach($key in 'prev','se','ae'){
  $dir="$Root\$key"
@@ -107,7 +122,7 @@ foreach($key in 'prev','se','ae'){
  foreach($path in 'mods','profiles\second',"profiles\$profile",'overwrite','dlls'){
   $null=[IO.Directory]::CreateDirectory("$dir\$path")
  }
- $source=if($key -eq 'ae'){$Alpha}else{$Stock}
+ $source=if($key -eq 'ae'){$iconic}else{$Stock}
  foreach($n in $names){[IO.File]::Copy("$source\$n","$dir\$n")}
  [IO.File]::Copy($Qt,"$dir\dlls\Qt6Core.dll")
  $game=[IO.Path]::GetFullPath("$Games\$key").Replace('\','\\')
@@ -141,6 +156,7 @@ foreach($key in 'prev','se','ae'){
  }
  if($key -eq 'ae'){
   Assert-Result $p.RecommendStock '1.7.104 should retain stock MO2 by default'
+  Assert-Result $p.OwnIcon 'changed icon not recognized'
   Save-Preview 'recommended' $true
   $null=$p.Execute('install',$true)
   $p=New-Plan
@@ -287,6 +303,75 @@ foreach($key in 'prev','se','ae'){
   'PASS unsupported shared file, core only, manual RC8 and missing game'
  }
 }
+# The reported modpack keeps MO2, the game and the mods in three places. Its loader has another icon too.
+$dir="$Root\pack\MO2";$files="$Root\pack\File Mod";$game="$Root\pack\STOCK GAME\Skyrim Special Edition"
+$exe="$dir\ModOrganizer.exe";$ini="$dir\ModOrganizer.ini";$list="$files\profiles\$profile\modlist.txt"
+foreach($path in "$dir\dlls","$game\Data","$files\profiles\$profile","$files\overwrite","$files\mods\SKSE\Scripts","$files\mods\SKSE\SKSE\Plugins","$files\mods\Rooted\Root"){
+ $null=[IO.Directory]::CreateDirectory($path)
+}
+foreach($n in $names){[IO.File]::Copy("$iconic\$n","$dir\$n")}
+[IO.File]::Copy($Qt,"$dir\dlls\Qt6Core.dll")
+foreach($n in 'SkyrimSE.exe','skse64_1_5_97.dll','skse64_loader.exe'){[IO.File]::Copy("$Games\se\$n","$game\$n")}
+[IO.File]::Copy("$Games\se\Data\SKSE\Plugins\version-1-5-97-0.bin","$files\mods\SKSE\SKSE\Plugins\version-1-5-97-0.bin")
+Write-Text "$files\mods\SKSE\Scripts\SKSE.pex" 'x'
+Write-Text $list "+Rooted$([Environment]::NewLine)+SKSE$([Environment]::NewLine)"
+Write-Text $ini ("[General]~gameName=Skyrim Special Edition~gamePath=@ByteArray($($game.Replace('\','\\')))~[Settings]~base_directory=$($files.Replace('\','/'))~".Replace('~',[Environment]::NewLine))
+$loader="$game\skse64_loader.exe"
+[Qa.Resources]::AddIcon($loader,(New-Object byte[] 20000))
+$before=@{};foreach($n in $names){$before[$n]=(Get-FileHash "$dir\$n").Hash}
+$originalList=(Get-FileHash $list).Hash
+Assert-Result ($before['ModOrganizer.exe'] -ne (Get-FileHash "$Alpha\ModOrganizer.exe").Hash -and (Get-FileHash $loader).Hash -ne (Get-FileHash "$Games\se\skse64_loader.exe").Hash) 'icons not changed'
+$p=New-Plan
+Assert-Result ($p.CanStart($true) -and $p.OwnIcon) ("changed icon rejected "+$p.CoreError+" "+$p.OptionError+" "+$p.Busy)
+foreach($known in $before['ModOrganizer.exe'],(Get-FileHash $loader).Hash){Assert-Result $p.Facts.Contains($known) 'the copied record lacks a program'}
+Assert-Result (!$p.Facts.Contains($Root) -and !$p.Facts.Contains($profile)) 'the copied record names a path'
+Save-Preview 'pack' $true
+$null=$p.Execute('install',$true)
+$p=New-Plan
+Assert-Result ($p.Core.Active -and $p.Mo -eq 1 -and $p.Us -eq 4 -and $p.UndoOptions -and !$p.OptionError) 'pack installation'
+$null=$p.Execute('restore-options',$false);$null=(New-Plan).Execute('restore-core',$false)
+foreach($n in $names){Assert-Result ((Get-FileHash "$dir\$n").Hash -eq $before[$n]) "pack restore $n"}
+Assert-Result ((Get-FileHash $list).Hash -eq $originalList -and (New-Plan).CanStart($true)) 'pack restore'
+'PASS separate folders and changed icons, full install, own icon restored byte for byte'
+# Everything except the icon still has to match.
+$bytes=[IO.File]::ReadAllBytes($exe)
+foreach($at in 0x1000,([int]($bytes.Length*0.5))){
+ $edited=[byte[]]$bytes.Clone();$edited[$at]=$edited[$at] -bxor 1
+ [IO.File]::WriteAllBytes($exe,$edited)
+ $p=New-Plan
+ Assert-Result (!$p.CanStart($true) -and $p.CanStart($false) -and $p.FileIssues[0]) "changed MO2 code accepted at $at"
+ Assert-Result $p.Facts.Contains("ModOrganizer.exe    미지원 (2.5.2)    $((Get-FileHash $exe).Hash)") 'the copied record lacks the version of an unknown MO2'
+}
+Save-Preview 'othermo2' $true
+# A version field that holds only spaces counts as no version.
+$at=[Text.Encoding]::Unicode.GetString($edited).IndexOf('FileVersion');$at=[Text.Encoding]::Unicode.GetString($edited).IndexOf('2.5.2',$at)
+foreach($i in 0..4){$edited[2*($at+$i)]=32}
+[IO.File]::WriteAllBytes($exe,$edited)
+Assert-Result (New-Plan).Facts.Contains('ModOrganizer.exe    미지원 (버전 정보 없음)') 'a blank version is shown as it is'
+foreach($damaged in [byte[]]$bytes[0..99],[byte[]]$bytes[0..999999],[byte[]]@()){
+ [IO.File]::WriteAllBytes($exe,$damaged)
+ $p=New-Plan
+ Assert-Result (!$p.CanStart($true) -and $p.Facts.Contains('ModOrganizer.exe    미지원 (버전 정보 없음)')) "incomplete MO2: $($p.Facts)"
+}
+[IO.File]::WriteAllBytes($exe,$bytes)
+# A missing file and a wrong file need different answers, in the game folder and in a Root folder.
+[IO.File]::Move($loader,"$Root\pack\own-loader.exe")
+$p=New-Plan
+Assert-Result (!$p.CanStart($false) -and $p.CoreError.Contains('skse64_loader.exe') -and $p.CoreError.Contains('없습니다') -and $p.Facts.Contains('없음')) "missing loader: $($p.CoreError)"
+[IO.File]::Copy("$Root\pack\own-loader.exe","$files\mods\Rooted\Root\skse64_loader.exe")
+Assert-Result (New-Plan).CanStart($true) 'loader in a Root folder rejected'
+[IO.File]::Copy("$Games\prev\skse64_loader.exe",$loader)
+$p=New-Plan
+Assert-Result (!$p.CanStart($false) -and $p.CoreError.Contains('다릅니다(지금 2.2.8)')) "other loader: $($p.CoreError)"
+Save-Preview 'otherskse' $true
+[IO.File]::WriteAllBytes($loader,(New-Object byte[] 100))
+$p=New-Plan
+Assert-Result (!$p.CanStart($false) -and $p.CoreError.Contains('다릅니다(지금 버전 정보 없음)')) "loader without a version: $($p.CoreError)"
+[IO.File]::Delete($loader);[IO.File]::Move("$Root\pack\own-loader.exe",$loader)
+$dll="$game\skse64_1_5_97.dll";$bytes=[IO.File]::ReadAllBytes($dll);$bytes[0x1000]=$bytes[0x1000] -bxor 1;[IO.File]::WriteAllBytes($dll,$bytes)
+$p=New-Plan
+Assert-Result (!$p.CanStart($false) -and $p.CoreError.Contains('skse64_1_5_97.dll') -and $p.CoreError.Contains('다릅니다. ')) "changed SKSE: $($p.CoreError)"
+'PASS changed or incomplete MO2, missing, moved, damaged and other SKSE files'
 if($Log){
  $buffer=New-Object Text.StringBuilder
  $status=$plan::ReadLog($Log,[datetime]::MinValue,$buffer)

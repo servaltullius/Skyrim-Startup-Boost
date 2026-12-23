@@ -1,0 +1,213 @@
+{
+ "date": "2026-12-23",
+ "claim": "Time from starting MO2 to a usable main menu, with RC 8 Full and with no Boost file at all.",
+ "on": "Core 1.2.3.8 and the five MO2 files of the release.",
+ "off": "No core. ModOrganizer.exe of official MO2 2.5.2 and USVFS 0.5.7.2-pr99-alpha.9.",
+ "setup": "Steam 1.6.1170, 4,261 plugins. CRDW 1.1.5 and LoadAccel 0.3.3 are on in both states. 3840x2160 at 120 Hz, no remote connection, the same cloned profile and save.",
+ "rules": "Written before the first run: on and off in turn, other programs use at most 2 CPU cores at the start and at the menu, no compiler, the same screen, exit code 0, everything restored, at most three repeats, every run reported. Faster only if the ranges do not overlap.",
+ "void": {
+  "T424": "Stopped before the game started: GPU load above 15%.",
+  "no number": "The next try stopped for the same reason. An idle GPU ran at 405 to 495 of 3165 MHz and read 16 to 36%. The gate now weighs the reading by the clock and keeps the limit. Changed before any time of the third pair was known."
+ },
+ "columns": {
+  "menu": "MO2 start to closed loading screen and accepted input, s",
+  "mo2": "MO2 start to game start, s",
+  "load": "First load of the save, s",
+  "load_after_prompt": "The same after the missing master prompt was closed, s",
+  "cpu": "Cores used by other programs at the start and at the menu"
+ },
+ "runs": [
+  {
+   "tag": "T420",
+   "boost": "on",
+   "menu": 71.446,
+   "mo2": 11.803,
+   "load": 22.201,
+   "load_after_prompt": 19.417,
+   "cpu": [
+    0.4675,
+    0.5093
+   ],
+   "screen": [
+    [
+     3840,
+     2160,
+     120
+    ],
+    false
+   ],
+   "plugins": [
+    196,
+    4065
+   ],
+   "gpu_max": 41,
+   "free_gb_min": 19.1,
+   "active": [
+    "CRDW",
+    "KID",
+    "MenuFonts",
+    "Modex",
+    "OARNames",
+    "OARRefresh",
+    "PGLite",
+    "PhotoMode",
+    "Wheeler"
+   ],
+   "different": 0
+  },
+  {
+   "tag": "T421",
+   "boost": "off",
+   "menu": 135.508,
+   "mo2": 15.728,
+   "load": 20.102,
+   "load_after_prompt": 18.521,
+   "cpu": [
+    0.5399,
+    0.5309
+   ],
+   "screen": [
+    [
+     3840,
+     2160,
+     120
+    ],
+    false
+   ],
+   "plugins": [
+    196,
+    4065
+   ],
+   "gpu_max": 64,
+   "free_gb_min": 19.59
+  },
+  {
+   "tag": "T422",
+   "boost": "on",
+   "menu": 60.46,
+   "mo2": 6.746,
+   "load": 21.146,
+   "load_after_prompt": 18.55,
+   "cpu": [
+    0.7495,
+    0.5308
+   ],
+   "screen": [
+    [
+     3840,
+     2160,
+     120
+    ],
+    false
+   ],
+   "plugins": [
+    196,
+    4065
+   ],
+   "gpu_max": 61,
+   "free_gb_min": 19.66,
+   "active": [
+    "CRDW",
+    "KID",
+    "MenuFonts",
+    "Modex",
+    "OARNames",
+    "OARRefresh",
+    "PGLite",
+    "PhotoMode",
+    "Wheeler"
+   ],
+   "different": 0
+  },
+  {
+   "tag": "T423",
+   "boost": "off",
+   "menu": 131.753,
+   "mo2": 15.025,
+   "load": 21.609,
+   "load_after_prompt": 19.048,
+   "cpu": [
+    0.9294,
+    0.5428
+   ],
+   "screen": [
+    [
+     3840,
+     2160,
+     120
+    ],
+    false
+   ],
+   "plugins": [
+    196,
+    4065
+   ],
+   "gpu_max": 41,
+   "free_gb_min": 20.2
+  },
+  {
+   "tag": "T425",
+   "boost": "on",
+   "menu": 67.342,
+   "mo2": 7.82,
+   "load": 21.588,
+   "load_after_prompt": 18.977,
+   "cpu": [
+    0.4448,
+    0.3806
+   ],
+   "screen": [
+    [
+     3840,
+     2160,
+     120
+    ],
+    false
+   ],
+   "plugins": [
+    196,
+    4065
+   ],
+   "gpu_max": 58,
+   "free_gb_min": 17.18,
+   "active": [
+    "CRDW",
+    "KID",
+    "MenuFonts",
+    "Modex",
+    "OARNames",
+    "OARRefresh",
+    "PGLite",
+    "PhotoMode",
+    "Wheeler"
+   ],
+   "different": 0
+  },
+  {
+   "tag": "T426",
+   "boost": "off",
+   "menu": 131.821,
+   "mo2": 15.887,
+   "load": 19.87,
+   "load_after_prompt": 18.319,
+   "cpu": [
+    0.8018,
+    0.5199
+   ],
+   "screen": [
+    [
+     3840,
+     2160,
+     120
+    ],
+    false
+   ],
+   "plugins": [
+    196,
+    4065
+   ],
+   "gpu_max": 41,
+   "free_gb_min": 18.69
+  }
+ ]
+}

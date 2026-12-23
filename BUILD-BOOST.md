@@ -1,6 +1,12 @@
-# Skyrim Startup Boost – SKSE | RC 8 and previous test releases
+# Skyrim Startup Boost – SKSE | RC 9 and previous test releases
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
+
+## RC 9 Full · 1.2.3.8
+
+RC 9 replaces only the setup helper. The SKSE package, its sources and the shared binaries keep the RC 8 pins, and so do the mod name and the restore records. Setup 6 accepts a `ModOrganizer.exe` whose only change is its icon. `originals.json` lists the program hash for this check, which covers the signature, the number of sections, the build time, the entry point and every section except the resources. `Boost.ProgramHash` and `program_hash` in `build_options.py` compute the same value. `skse64_loader.exe` is checked by its version number when its hash is not the official one, because it only starts the game with SKSE. The game, the SKSE DLL, the Address Library and the USVFS files must still match exactly.
+
+Run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC9/installer` with the RC 8 inputs in place. The output is fullRC9/release/github. `qa_full.ps1` also installs and restores a modpack layout with changed icons.
 
 ## RC 8 · 1.2.3.8
 

@@ -39,7 +39,36 @@ public sealed class Boost {
     string Target(string n) { return Path.Combine(root,n); }
     string Saved(string n) { return Path.Combine(backup,n); }
     static bool Selected(string n) { return Pins.Selected.Contains(n); }
-    static bool IsOriginal(string n, string hash) { return Pins.Originals[n].Contains(hash); }
+    // Modpacks put their own icon on ModOrganizer.exe. Such an edit changes only the resources, so compare the program
+    // itself: signature, build time, entry point and every other section. Other header fields and appended data do not count.
+    // Returns null for a file that is not a complete program.
+    static string ProgramHash(string path) {
+        var image=File.ReadAllBytes(path);
+        try {
+            int header=BitConverter.ToInt32(image,60), optional=header+24;
+            int sections=optional+BitConverter.ToUInt16(image,header+20);
+            uint resources=BitConverter.ToUInt32(image,optional+128); // The third data directory of a 64-bit program.
+            using (var sha=SHA256.Create()) {
+                sha.TransformBlock(image,header,12,null,0);     // Signature, machine, number of sections and build time
+                sha.TransformBlock(image,optional+16,4,null,0); // Entry point
+                for (int i=0, count=BitConverter.ToUInt16(image,header+6); i<count; i++) {
+                    int section=sections+40*i;
+                    if (BitConverter.ToUInt32(image,section+12)==resources) continue;
+                    sha.TransformBlock(image,section,12,null,0); // Name and size in memory
+                    sha.TransformBlock(image,BitConverter.ToInt32(image,section+20),BitConverter.ToInt32(image,section+16),null,0);
+                }
+                sha.TransformFinalBlock(image,0,0);
+                return BitConverter.ToString(sha.Hash).Replace("-","");
+            }
+        } catch (ArgumentException) { return null; }
+    }
+    // The supported original that this file is, or null. It has another hash when only its icon was changed.
+    internal static string Original(string n, string path, string hash) {
+        if (Pins.Originals[n].Contains(hash)) return hash;
+        string program=null;
+        return Pins.Originals[n].FirstOrDefault(h => Pins.Programs.ContainsKey(h) && Pins.Programs[h]==(program=program??ProgramHash(path)));
+    }
+    static bool IsOriginal(string n, string path, string hash) { return Original(n,path,hash)!=null; }
     IOException Unsupported(string n, string file, string hash) {
         var version = FileVersionInfo.GetVersionInfo(file).FileVersion;
         var labels = Pins.Originals[n].Select(h => Pins.OriginalNames[h]).Distinct();
@@ -53,7 +82,7 @@ public sealed class Boost {
         if (!File.Exists(Saved(n))) throw new IOException("원본 백업이 없습니다. / Missing backup: " + n);
         Check(backup);
         var hash = Hash(Saved(n));
-        if (!IsOriginal(n,hash)) throw Unsupported(n,Saved(n),hash);
+        if (!IsOriginal(n,Saved(n),hash)) throw Unsupported(n,Saved(n),hash);
         return hash;
     }
     public int Inspect() {
@@ -69,7 +98,7 @@ public sealed class Boost {
             if (hash == Pins.Trial[n]) {
                 OriginalBackup(n);
                 count++;
-            } else if (!IsOriginal(n,hash)) {
+            } else if (!IsOriginal(n,Target(n),hash)) {
                 throw Unsupported(n,Target(n),hash);
             } else if (File.Exists(Saved(n))) {
                 olderBackups |= Hash(Saved(n)) != hash;
@@ -83,7 +112,7 @@ public sealed class Boost {
         foreach (var n in others) {
             var hash = Hash(Target(n));
             if (hash == Pins.Trial[n]) optimized.Add(n);
-            else if (!IsOriginal(n,hash)) throw Unsupported(n,Target(n),hash);
+            else if (!IsOriginal(n,Target(n),hash)) throw Unsupported(n,Target(n),hash);
         }
         if (optimized.Count > 0 && optimized.Count != others.Length)
             throw new IOException("다른 옵션을 먼저 복구하세요. / Restore the other option first.");
@@ -125,7 +154,7 @@ public sealed class Boost {
     }
     void Prepare(string n) {
         string real=Target(n), save=Saved(n), stock=Hash(real);
-        if (!IsOriginal(n,stock)) throw Unsupported(n,real,stock);
+        if (!IsOriginal(n,real,stock)) throw Unsupported(n,real,stock);
         if (File.Exists(save)) {
             string savedHash=Hash(save);
             if (savedHash==stock) return;
@@ -146,12 +175,12 @@ public sealed class Boost {
     void Switch(string n, bool install) {
         string dest=Target(n), before=Hash(dest), trial=Pins.Trial[n], after;
         if (install) {
-            if (!IsOriginal(n,before)) throw Unsupported(n,dest,before);
+            if (!IsOriginal(n,dest,before)) throw Unsupported(n,dest,before);
             if (OriginalBackup(n)!=before)
                 throw new IOException("원본 백업이 현재 파일과 일치하지 않습니다. / Backup does not match current file: " + n);
             after=trial;
         } else {
-            if (IsOriginal(n,before)) return;
+            if (IsOriginal(n,dest,before)) return;
             if (before != trial) throw Unsupported(n,dest,before);
             after=OriginalBackup(n);
         }
@@ -202,7 +231,7 @@ public sealed class Boost {
                 }
                 try {
                     foreach(var n in files) Switch(n,install);
-                    if(keepOrganizer && !IsOriginal("ModOrganizer.exe",Hash(Target("ModOrganizer.exe"))))
+                    if(keepOrganizer && !IsOriginal("ModOrganizer.exe",Target("ModOrganizer.exe"),Hash(Target("ModOrganizer.exe"))))
                         throw new IOException("ModOrganizer.exe changed during installation.");
                     if(Inspect()!=expected) throw new IOException("상태 재확인 필요 / Check the installation again.");
                 } catch(Exception fault) {

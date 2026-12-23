@@ -9,6 +9,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
@@ -216,6 +217,7 @@ static class SetupSelectionTests {
         copied=null;
         Click("Go");
         Require(copied==window.Shareable() && copied.Contains("usvfs_x64.dll    ") && !copied.Contains(":\\"),"Copy button");
+        Require(copied.Contains("\r\n게임 가속: 설치됨\r\n"),"The copied record hides that the game boost is installed");
         Click("Cancel");
     }
     static void CopiedProfile() {
@@ -287,6 +289,21 @@ static class SetupSelectionTests {
         Require(Headline=="작업을 끝내지 못했습니다" && Hint.Contains("저장하지 마세요"),"Failure hides the launch error");
         window.SelectPath(Path.Combine(home,"ModOrganizer.exe"));Wait();
         Require(Headline=="설치할 수 있습니다" && Shared.IsChecked==true,"New target");
+        Require(window.Shareable().Contains("\r\n게임 가속: 설치 전\r\n"),"The copied record hides that the game boost is missing");
+        Set(window.Preview,"CoreError","G:\\Secret");
+        Require(window.Shareable().Contains("\r\n게임 가속: 확인 필요\r\n") && !window.Shareable().Contains("Secret"),"The copied record hides a problem or names a path");
+        Set(window.Preview,"CoreError",null);
+        // An unknown MO2 leaves the game boost usable, but only where the window does not ask for something else first.
+        const string usable="게임 가속은 그대로 쓸 수 있습니다";
+        Func<string> note=()=>AutomationProperties.GetName(Part<TextBlock>("SharedState"));
+        var core=window.Preview.Core;
+        Set(window.Preview,"OptionError","x");Call("Paint");
+        Require(note().Contains(usable),"An unknown MO2 hides that the game boost works: "+note());
+        core.Undo=core.Interrupted=true;Call("Paint");
+        Require(Headline.Contains("멈춘 기록") && !note().Contains(usable),"A halted setup is called usable");
+        core.Interrupted=false;core.Disabled=true;Call("Paint");
+        Require(Headline.Contains("꺼져 있습니다") && !note().Contains(usable),"A game boost that is off is called usable");
+        window.SelectPath(Path.Combine(home,"ModOrganizer.exe"));Wait();
     }
     static void Names() {
         // A mod name can look like a record. It must stay out of the shared text.

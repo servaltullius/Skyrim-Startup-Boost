@@ -203,6 +203,7 @@ public sealed class CoreInstall {
     bool OtherProvider;
     public string Before,After,Current,Stamp,PreviousPair,Manual;
     public readonly List<string> Roots; // Every folder that provides files to this profile. Read only.
+    public readonly List<string> Programs=new List<string>(); // The game and SKSE files with their hashes, without paths.
     public DateTime InstalledAt;
     static string T(string kr,string en){return SetupIO.T(kr,en);}
     static void Need(bool ok,string kr,string en){SetupIO.Need(ok,T(kr,en));}
@@ -231,29 +232,50 @@ public sealed class CoreInstall {
         }
         return true;
     }
+    static string SkseVersion(string file) {
+        var v=FileVersionInfo.GetVersionInfo(file);
+        if(String.IsNullOrWhiteSpace(v.FileVersion))return T("버전 정보 없음","no version");
+        return v.FileMinorPart+"."+v.FileBuildPart+"."+v.FilePrivatePart; // SKSE writes 0, 2, 0, 20 for 2.0.20.
+    }
     static IEnumerable<string> AllFiles(string root) {
         foreach(string file in Directory.GetFiles(root))yield return SetupIO.Safe(file);
         foreach(string sub in Directory.GetDirectories(root))
             foreach(string file in AllFiles(SetupIO.Safe(sub)))yield return file;
     }
-    static void CheckDependencies(Instance target,List<string> roots, List<string> rootBuilder,out string runtime) {
+    void CheckDependencies(Instance target,List<string> roots, List<string> rootBuilder,out string runtime) {
         string game=SetupIO.Safe(target.Game);
         var image=Path.Combine(game,"SkyrimSE.exe");
         Need(File.Exists(image),"MO2 게임 경로에서 SkyrimSE.exe를 찾지 못했습니다.","Check the game path in MO2.");
         string gameHash=SetupIO.FileHash(image);
         string[] pins;
-        Need(FullPins.Games.TryGetValue(gameHash,out pins),
+        bool known=FullPins.Games.TryGetValue(gameHash,out pins);
+        Programs.Add("SkyrimSE.exe    "+(known?"Steam "+pins[0]:T("미지원","Unsupported"))+"    "+gameHash);
+        Need(known,
              "검증한 Steam 실행 파일이 아닙니다. 게임 버전을 확인하세요.",
              "Unrecognized Steam executable. Check your Skyrim version.");
         runtime=pins[0];
         var actual=new List<string>(rootBuilder);
         actual.Add(game);
+        // List both files before stopping, so that a copied record always shows which one differs.
+        string problem=null,problemEn=null;
         foreach(var pair in new[]{new[]{ "skse64_loader.exe",pins[1]},new[]{ "skse64_"+runtime.Replace('.','_')+".dll",pins[2]}}) {
-            var versions=actual.Select(dir=>Path.Combine(dir,pair[0])).Where(p=>File.Exists(p)).ToArray();
-            Need(versions.Length>0 && versions.All(p=>SetupIO.FileHash(p)==pair[1]),
-                 "게임과 맞는 SKSE "+pins[5]+"를 확인하세요. "+pair[0],
-                 "Check SKSE "+pins[5]+" for this game. "+pair[0]);
+            var copies=actual.Select(dir=>Path.Combine(dir,pair[0])).Where(p=>File.Exists(p)).ToArray();
+            if(copies.Length==0) {
+                Programs.Add(pair[0]+"    "+T("없음","Missing"));
+                problem=problem??pair[0]+" 파일이 없습니다. SKSE "+pins[5]+" 파일을 게임 폴더에 넣으세요.";
+                problemEn=problemEn??pair[0]+" is missing. Put the files of SKSE "+pins[5]+" in the game folder.";
+            }
+            foreach(string copy in copies) {
+                string hash=SetupIO.FileHash(copy), version=SkseVersion(copy);
+                // The loader only starts the game with SKSE. Modpacks change its icon, so its version is what counts.
+                bool same=hash==pair[1], fits=same || pair[0]=="skse64_loader.exe" && version==pins[5];
+                Programs.Add(pair[0]+"    SKSE "+version+(same?"":fits?T(" (아이콘 등 변경)"," (edited, such as its icon)"):T(" (미지원)"," (unsupported)"))+"    "+hash);
+                if(fits)continue;
+                problem=problem??pair[0]+" 파일이 SKSE "+pins[5]+"의 공식 파일과 다릅니다"+(version==pins[5]?"":"(지금 "+version+")")+". 공식 파일로 바꾸세요.";
+                problemEn=problemEn??pair[0]+" is not the official file of SKSE "+pins[5]+(version==pins[5]?"":" (now "+version+")")+". Replace it with the official one.";
+            }
         }
+        Need(problem==null,problem,problemEn);
         var data=Path.Combine(game,"Data");
         roots.Add(data);
         Need(Pair(data)==null,"게임 Data에 별도의 Boost가 있습니다. 먼저 확인하세요.",

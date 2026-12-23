@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import re
+import struct
 import subprocess
 
 ORIGINALS = Path(__file__).with_name("originals.json")
@@ -42,7 +43,39 @@ def load_originals(trials, root=None, *, manifest=ORIGINALS):
     return originals, labels
 
 
-def pins_source(title, release, selected, originals, trials, labels):
+def program_hash(data):
+    """SHA-256 of a 64-bit program without its resources, as Boost.ProgramHash computes it.
+
+    A changed icon keeps this value. A change to any other section, the number of sections, the build time
+    or the entry point does not. The remaining header fields and data after the last section do not count.
+    """
+    header = struct.unpack_from("<I", data, 60)[0]
+    optional = header + 24
+    count, size = struct.unpack_from("<H", data, header + 6)[0], struct.unpack_from("<H", data, header + 20)[0]
+    resources = struct.unpack_from("<I", data, optional + 128)[0]
+    digest = hashlib.sha256(data[header:header + 12] + data[optional + 16:optional + 20])
+    for section in range(optional + size, optional + size + 40 * count, 40):
+        address, length, start = struct.unpack_from("<3I", data, section + 12)
+        if address != resources:
+            digest.update(data[section:section + 12] + data[start:start + length])
+    return digest.hexdigest().upper()
+
+
+def load_programs(root=None, *, manifest=ORIGINALS):
+    """Original hash to program hash, for the files whose icon may differ."""
+    data = json.loads(manifest.read_bytes())
+    programs = {}
+    for name, sources in data.get("programs", {}).items():
+        for source, digest in sources.items():
+            if not re.fullmatch("[A-F0-9]{64}", digest):
+                raise ValueError(f"Invalid program hash: {source}/{name}")
+            if root is not None and program_hash((root / source / name).read_bytes()) != digest:
+                raise ValueError(f"Unexpected original program: {source}/{name}")
+            programs[data["files"][name][source]] = digest
+    return programs
+
+
+def pins_source(title, release, selected, originals, trials, labels, programs):
     def array(items):
         return 'new string[]{' + ', '.join(map(json.dumps, items)) + '}'
 
@@ -54,6 +87,7 @@ def pins_source(title, release, selected, originals, trials, labels):
         ("Originals", originals, "string[]", array),
         ("Trial", trials, "string", json.dumps),
         ("OriginalNames", labels, "string", json.dumps),
+        ("Programs", programs, "string", json.dumps),
     ):
         dictionary = f'Dictionary<string, {value_type}>'
         lines.append(f'    public static readonly {dictionary} {field} = new {dictionary} {{')
@@ -65,6 +99,7 @@ def pins_source(title, release, selected, originals, trials, labels):
 def build(base, out, originals_root=None, release="TEST 05"):
     trials = release_trials()
     originals, labels = load_originals(trials, originals_root)
+    programs = load_programs(originals_root)
     launcher = "ModOrganizer.exe"
     usvfs = [name for name in trials if name != launcher]
     bins = {name: base / "usvfsOptional2p1/candidate" / name for name in usvfs}
@@ -80,7 +115,8 @@ def build(base, out, originals_root=None, release="TEST 05"):
         dest = out / key
         dest.mkdir(exist_ok=True,parents=True)
         meta = dest / "Pins.cs"
-        meta.write_text(pins_source(title, release, selected, originals, trials, labels), encoding="utf-8")
+        meta.write_text(pins_source(title, release, selected, originals, trials, labels, programs),
+                        encoding="utf-8")
         exe = dest / "BoostManager.exe"
         subprocess.run([str(csc),"/nologo","/codepage:65001","/target:winexe","/platform:x64","/optimize+","/debug-","/out:"+str(exe),
                         *["/resource:"+str(bins[n])+","+n for n in selected],str(meta),str(Path(__file__).with_name("Boost.cs"))],check=True)

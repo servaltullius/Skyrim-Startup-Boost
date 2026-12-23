@@ -276,7 +276,8 @@ public sealed class SetupWindow {
                 Path=root+(install?"\n"+T("백업: ","Backup: "):"\n"+T("원본: ","Originals: "))+Path.Combine(root,"SkyrimStartupBoost.backup-v1"),
                 Work=install?T("원본을 백업하고 빠른 버전으로 교체합니다.","Backs up the originals and replaces them with the faster build."):
                     T("백업해 둔 원본으로 되돌립니다.","Puts the backed-up originals back."),
-                Caution=T("같은 MO2를 쓰는 다른 게임과 모든 프로필에 적용됩니다.","Applies to every game and profile that uses this MO2.")});
+                Caution=T("같은 MO2를 쓰는 다른 게임과 모든 프로필에 적용됩니다.","Applies to every game and profile that uses this MO2.")+
+                    (install && !four && plan.OwnIcon?T(" MO2 아이콘은 기본 모양이 되고, 되돌리면 지금 아이콘으로 돌아옵니다."," MO2 shows its standard icon until you undo this."):"")});
         }
         return rows;
     }
@@ -411,6 +412,7 @@ public sealed class SetupWindow {
         else if(plan.KeptOrganizer){tone="Stamina";text=T("USVFS 설치됨. MO2는 원본을 유지합니다.","USVFS installed. MO2 stays original.");}
         else if(plan.Mo+plan.Us==5){tone="Stamina";text=T("설치됨","Installed");}
         else if(plan.OptionError!=null)text=T("지금 쓰는 파일은 지원하는 원본과 달라 바꾸지 않습니다. ","These files differ from the supported originals and stay as they are. ")+
+            (plan.Core!=null && (plan.Core.CanInstall || plan.Core.Active)?T("게임 가속은 그대로 쓸 수 있습니다. ","The game boost still works. "):"")+
             First(plan.FileIssues[0]??plan.FileIssues[1]??plan.OptionError);
         else text=T("설치 전","Not installed")+(plan.RecommendStock?T(". 1.7.104에서는 MO2 원본을 유지하는 편이 좋습니다.",". Keeping the original MO2 is recommended on 1.7.104."):"");
         State(sharedState,tone,text);
@@ -573,7 +575,10 @@ public sealed class SetupWindow {
     }
     // Hashes, counters and known names only. Error texts stay out, because they may contain paths or names.
     public string Shareable() {
-        return "Full "+Pins.Release+", Skyrim "+(plan.Core==null?"?":plan.Core.Runtime)+"\r\n"+plan.Log+"\r\n\r\n"+
+        var c=plan.Core;
+        string core=c==null || plan.CoreError!=null || c.Interrupted || c.Changed?T("확인 필요","needs attention"):
+            c.Active?T("설치됨","installed"):c.Disabled?T("MO2에서 꺼짐","turned off in MO2"):T("설치 전","not installed");
+        return "Full "+Pins.Release+", Skyrim "+(c==null?"?":c.Runtime)+"\r\n"+coreName.Text+": "+core+"\r\n"+plan.Log+"\r\n\r\n"+
             plan.Facts+"\r\n"+plan.Report.Diagnostics();
     }
     void Copy() {
