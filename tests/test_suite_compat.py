@@ -182,6 +182,8 @@ class SuiteCompatibility(unittest.TestCase):
             self.assertIn(line[4:], report)
         self.assertRegex(report, r"OARBatch\s+unreported")
         self.assertRegex(report, r"OARExit\s+unreported")
+        compass = "SUITE_MODULE1 module=CompassWait native=runtime_170104"
+        self.assertEqual(compass, dict(compat.extra_evidence("[I] " + compass))["CNO"])
         self.assertNotIn("OAR_NAMES_SCAN", dict(compat.extra_evidence("[I] OAR_NAMES_SCAN installed=1"))["OARProjects"])
 
     def test_mismatch_and_cleanup(self):

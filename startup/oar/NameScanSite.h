@@ -4,9 +4,50 @@
 #include <hde64.h>
 
 namespace startup::suite::OarNameScan {
-    // Both compiler forms keep the live query in two nonvolatile registers.
+    // Every compiler form keeps the live query in two nonvolatile registers.
     // Only the path to the original, side-effect-free data() call is eligible.
-    enum class Loop { none, bx, di };
+    // The names are the registers of the index and, where two forms share it,
+    // of the query or the array.
+    enum class Loop { none, bx, di, bx_r14, di_rdx };
+    constexpr const char* name(Loop loop) noexcept {
+        constexpr const char* names[]{"none","BX","DI","BX_R14","DI_RDX"};
+        return names[static_cast<int>(loop)];
+    }
+
+    // One compiled form of the loop that compares a path with each known path.
+    // `setup` runs once before the first round and only NOPs may follow it.
+    // See PluginImage::pattern for the notation. The names are:
+    // o = field of the owner that holds the array, reloaded on every round
+    // a, b = stack copy of the query, p = loop, n = next round, e = array end
+    // m = exit on an equal path, g = data(), s = strlen, c = memcmp
+    // v = limit setting, l = exit when the array is full
+    struct Form {
+        Loop loop;
+        std::string_view setup,round;
+    };
+    inline constexpr Form forms[]{
+        // 3.0.2
+        {Loop::bx,"41 0F B7 DF 49 8B 96 =o 83 7A 38 00 7E +e 41 0F 10 04 24 0F 29 45 .a 48 8B 7D .b 4C 8B 7D .a",
+            ":p 0F B7 CB 48 8B 42 30 48 8D 0C C8 E8 @g 48 8B F0 48 8B C8 E8 @s 48 3B F8 75 +n 48 85 FF 74 +m "
+            "4C 8B C7 48 8B D6 49 8B CF E8 @c 85 C0 74 +m :n 66 FF C3 49 8B 96 =o 0F B7 C3 3B 42 38 7C +p :e "
+            "0F B7 7A 38 66 3B 3D @v 0F 83 @l"},
+        // 3.2.1
+        {Loop::di,"0F B7 FE 49 8B 9F =o 83 7B 38 00 7E +e 41 0F 10 04 24 0F 29 45 .a 48 8B 75 .b 4C 8B 75 .a",
+            ":p 0F B7 CF 48 8B 43 30 48 8D 0C C8 E8 @g 48 8B D8 48 8B C8 E8 @s 48 3B F0 75 +n 48 85 F6 0F 84 @m "
+            "4C 8B C6 48 8B D3 49 8B CE E8 @c 85 C0 0F 84 @m :n 66 FF C7 49 8B 9F =o 0F B7 C7 3B 43 38 7C +p :e "
+            "44 0F B7 73 38 66 44 89 75 ?? 66 44 3B 35 @v 0F 83 @l"},
+        // 3.1.5, 3.1.6 and 3.2.0
+        {Loop::bx_r14,"41 0F B7 DE 49 8B 97 =o 83 7A 38 00 7E +e 0F 10 06 0F 29 45 .a 48 8B 7D .b 4C 8B 75 .a",
+            ":p 0F B7 CB 48 8B 42 30 48 8D 0C C8 E8 @g 48 8B F0 48 8B C8 E8 @s 48 3B F8 75 +n 48 85 FF 0F 84 @m "
+            "4C 8B C7 48 8B D6 49 8B CE E8 @c 85 C0 0F 84 @m :n 66 FF C3 49 8B 97 =o 0F B7 C3 3B 42 38 7C +p :e "
+            "0F B7 7A 38 66 89 7D ?? 66 3B 3D @v 0F 83 @l"},
+        // 2.3.6. strlen is inlined. The index register is zero from the entry.
+        {Loop::di_rdx,"49 8B 94 24 =o 39 7A 38 7E +e 41 0F 10 06 0F 29 45 .a 48 8B 5D .b 48 8B 75 .a",
+            ":p 0F B7 CF 48 8B 42 30 48 8D 0C C8 E8 @g 48 C7 C1 FF FF FF FF 48 FF C1 80 3C 08 00 75 F7 48 3B D9 75 +n "
+            "4C 8B C3 48 8B D0 48 8B CE E8 @c 85 C0 74 +m :n 66 FF C7 49 8B 94 24 =o 0F B7 C7 3B 42 38 7C +p :e "
+            "0F B7 7A 38 66 3B 3D @v 0F 83 @l"},
+    };
+
     struct Site {
         Loop loop{};
         std::uintptr_t getter{},after{};
@@ -34,9 +75,8 @@ namespace startup::suite::OarNameScan {
                        slot(Symbol::Compare,L"vcruntime140.dll","memcmp")};
         }
 
-        bool calls(Index pc,Index slot) const {
-            const auto thunk=relative(pc+5);
-            return is(pc,{0xe8}) && is(thunk,{0xff,0x25}) && relative(thunk+6)==slot;
+        bool imports(Index thunk,Index slot) const {
+            return slot && is(thunk,{0xff,0x25}) && relative(thunk+6)==slot;
         }
 
         // Alignment varies with the surrounding code. Accept only complete
@@ -60,74 +100,35 @@ namespace startup::suite::OarNameScan {
         }
 
         Site match(Index p,Index begin,Index end) const {
-            if (p < begin+49 || p+100>end || !is(p,{0x0f,0xb7})) return {};
-            const bool di=data[p+2]==0xcf;
-            if (!di && data[p+2]!=0xcb) return {};
-            const Index fixed=di?33:34;
-            Index h{};
-            for (Index n=0;n<=15;++n) {
-                const auto at=p-fixed-n;
-                if (!(di?is(at,{0x0f,0xb7,0xfe}):is(at,{0x41,0x0f,0xb7,0xdf})) ||
-                    !padding(at+fixed,p)) continue;
-                if (h) return {};
-                h=at;
+            for (const auto& form:forms) {
+                Names names;
+                const auto round=size(form.round),setup=size(form.setup);
+                if (p<begin+setup+15 || round>end-p || !pattern(p,form.round,names)) continue;
+                // The caller supplies a nonempty array and a live string_view.
+                Index entry{};
+                for (Index n=0;n<=15;++n) {
+                    const auto at=p-setup-n;
+                    auto linked=names;
+                    if (!pattern(at,form.setup,linked) || !padding(at+setup,p)) continue;
+                    if (entry) return {};
+                    entry=at;
+                    if (linked['a']+8!=linked['b']) return {};
+                }
+                const auto getter=names['g'],limit=names['v'];
+                if (!entry || !is(getter,{0x48,0x8b,0x01,0x48,0x83,0xe0,0xfe,0xc3}) ||
+                    // Empty and byte-equal paths leave through one exit.
+                    names['m']<names['n']+18 || names['m']>=end ||
+                    !imports(names['c'],compare) || (names['s'] && !imports(names['s'],length)) ||
+                    // A completed miss must go to the original limit check. Its
+                    // setting may move, but the branch must remain in this function.
+                    limit>data.size()-2 || limit%2 || names['l']<=p+round || names['l']>=end) return {};
+                return {form.loop,base+getter,base+p+16};
             }
-            if (!h) return {};
-            const auto owner=h+(di?3:4);
-            // The caller supplies a nonempty array and a live string_view.
-            // Validate that the very same owner is reloaded on each iteration.
-            if (!(di ? is(h,{0x0f,0xb7,0xfe,0x49,0x8b,0x9f}) :
-                       is(h,{0x41,0x0f,0xb7,0xdf,0x49,0x8b,0x96}))) return {};
-            const auto load=owner+13;
-            if (!(di ? is(owner+7,{0x83,0x7b,0x38,0,0x7e}) :
-                       is(owner+7,{0x83,0x7a,0x38,0,0x7e})) ||
-                load+data[load-1]!=p+(di?81:73) ||
-                !is(load,{0x41,0x0f,0x10,4,0x24,0x0f,0x29,0x45}) ||
-                !(di ? is(load+9,{0x48,0x8b,0x75}) && is(load+13,{0x4c,0x8b,0x75}) :
-                       is(load+9,{0x48,0x8b,0x7d}) && is(load+13,{0x4c,0x8b,0x7d})) ||
-                data[load+8]!=data[load+16] || data[load+8]+8!=data[load+12]) return {};
-
-            if (!(di ? is(p+3,{0x48,0x8b,0x43,0x30}) : is(p+3,{0x48,0x8b,0x42,0x30})) ||
-                !is(p+7,{0x48,0x8d,0x0c,0xc8,0xe8})) return {};
-            const auto getter=relative(p+16);
-            if (!is(getter,{0x48,0x8b,0x01,0x48,0x83,0xe0,0xfe,0xc3}) ||
-                !(di ? is(p+16,{0x48,0x8b,0xd8,0x48,0x8b,0xc8}) :
-                       is(p+16,{0x48,0x8b,0xf0,0x48,0x8b,0xc8})) ||
-                !calls(p+22,length)) return {};
-            // A mismatch only increments the zero-extended 16-bit index.
-            // Empty and byte-equal paths must have the same success exit.
-            const auto bytes=p+(di?50:46);
-            const auto inc=p+(di?63:55);
-            if (di) {
-                if (!is(p+27,{0x48,0x3b,0xf0,0x75,0x1f,0x48,0x85,0xf6,0x0f,0x84}) ||
-                    !is(p+41,{0x4c,0x8b,0xc6,0x48,0x8b,0xd3,0x49,0x8b,0xce}) ||
-                    !is(p+55,{0x85,0xc0,0x0f,0x84}) || relative(p+41)!=relative(inc) ||
-                    relative(inc)<inc+18 || relative(inc)>=end ||
-                    !is(inc,{0x66,0xff,0xc7}) ||
-                    !is(inc+10,{0x0f,0xb7,0xc7,0x3b,0x43,0x38,0x7c,0xaf,0x44,0x0f,0xb7,0x73,0x38}))
-                    return {};
-            } else {
-                if (!is(p+27,{0x48,0x3b,0xf8,0x75,0x17,0x48,0x85,0xff,0x74}) ||
-                    !is(p+37,{0x4c,0x8b,0xc7,0x48,0x8b,0xd6,0x49,0x8b,0xcf}) ||
-                    !is(p+51,{0x85,0xc0,0x74}) || p+37+data[p+36]!=inc+data[p+54] ||
-                    inc+data[p+54]<inc+18 || inc+data[p+54]>=end || data[p+36]>127 ||
-                    !is(inc,{0x66,0xff,0xc3}) ||
-                    !is(inc+10,{0x0f,0xb7,0xc3,0x3b,0x42,0x38,0x7c,0xb7,0x0f,0xb7,0x7a,0x38}))
-                    return {};
-            }
-            if (!calls(bytes,compare) || std::memcmp(data.data()+owner,data.data()+inc+3,7)) return {};
-            // A completed miss must go to the original limit check. Its
-            // setting may move, but the branch must remain in this function.
-            const auto limit=p+(di?99:84);
-            if (!(di ? is(p+86,{0x66,0x44,0x89,0x75}) && is(p+91,{0x66,0x44,0x3b,0x35}) :
-                       is(p+77,{0x66,0x3b,0x3d})) || !is(limit,{0x0f,0x83}) ||
-                !relative(limit) || relative(limit)>data.size()-2 || relative(limit)%2 ||
-                relative(limit+6)<=limit+6 || relative(limit+6)>=end) return {};
-            return {di?Loop::di:Loop::bx,base+getter,base+p+16};
+            return {};
         }
 
         Site find() const {
-            if (!length || !compare || length==compare) return {};
+            if (!compare || length==compare) return {};
             Site result{};
             for (const auto& row:functions) {
                 const Index begin=row.BeginAddress,end=row.EndAddress;

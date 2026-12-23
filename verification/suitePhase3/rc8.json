@@ -1,0 +1,1400 @@
+{
+ "date": "2026-12-22",
+ "core": "1.2.3.7",
+ "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+ "setup_sha256": "f800c09e3a99f78e306352d6e114a681eb27c8d98e1446157a27cfed29f5c9eb",
+ "note": "Isolated launches. Times are not benchmarks.",
+ "void": {
+  "cases": [
+   "se125",
+   "mods126",
+   "ae127",
+   "mods145",
+   "mods153",
+   "T393",
+   "T395",
+   "T396",
+   "T397",
+   "T398"
+  ],
+  "why": "se125, mods126, ae127: MO2 could not start the game because the launch was wrapped in a Git bash job. mods145, mods153: the mod set did not fit the test profile and the game never started. T393: other programs kept the PC busy, so the game never started. T395: the PC was short of memory (the core logged IMAGES skipped=memory), OAR read its animation files for about ten minutes and the tester's limit passed. The game then reached the main menu and closed with exit code 0. Everything was restored. T396, T397, T398: the source profile was played after T394, which moved the screenshot counter in SkyrimPrefs.ini and let PGLite rewrite its cache. The tester stopped before the game started. It now accepts those two changes only."
+ },
+ "runs": {
+  "ae124": {
+   "core_sha256": "b1bd259e0ef9b2f94b3ee72ecbb7c9cb7f85f4cfb261202193f9a5beb381f25e",
+   "modules": 25,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [
+    "RaceModelProbe",
+    "CompassWait"
+   ],
+   "features": {
+    "MenuFonts.swf": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 3,
+     "used": 0,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 1424,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 121,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "MENU_FACE_RESULT ready=1 visits=11 eligible=3 used=0 checked=3 different=0 glyphs=19623 mask=100 sequence=e1fd581870fcf301 other=0 disable=0"
+   ],
+   "shared_files_restored": 2352,
+   "setup_sha256": "27059b6a00ad29c2a58251a3a10fa8d233199fcc702cddf8d266b7103a449bd1",
+   "note": "Same mods as ae142 with Audit=1. Everything is compared, nothing is reused. Run with the setup helper from before the review, same core file."
+  },
+  "plain179c": {
+   "core_sha256": null,
+   "exit_code": "0xC0000005",
+   "shared_files_restored": 2352,
+   "note": "Control without the core and the MO2 boost: the mods of plain184."
+  },
+  "ae180c": {
+   "core_sha256": null,
+   "exit_code": "0xC0000005",
+   "shared_files_restored": 2352,
+   "note": "Control without the core and the MO2 boost: the mods of ae185."
+  },
+  "plain181": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 2045,
+     "used": 129719,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE installed=1 audit=true",
+    "RDF_RESULT calls=783 hits=0 released=0 missing=0 empty=6 other=0 different=0 invalid=0 paths=1ad1cd2622dbdb99 decisions=1ad1cd2622dbdb99"
+   ],
+   "shared_files_restored": 2352,
+   "setup_sha256": "27059b6a00ad29c2a58251a3a10fa8d233199fcc702cddf8d266b7103a449bd1",
+   "note": "RDF 1.6.0 and PGLite 2.6.0 with Audit=1 in [RaceModelProbe]. Community Shaders 2.0.3 runs without EngineFixes here. The same mods end with this exit code without the core as well (plain179c)."
+  },
+  "ae182": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 26,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [
+    "CompassWait"
+   ],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 2211,
+     "used": 150753,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE installed=1 audit=true",
+    "RDF_RESULT calls=791 hits=0 released=0 missing=0 empty=6 other=0 different=0 invalid=0 paths=f22b09c7ba6f6b64 decisions=f22b09c7ba6f6b64"
+   ],
+   "shared_files_restored": 2352,
+   "setup_sha256": "27059b6a00ad29c2a58251a3a10fa8d233199fcc702cddf8d266b7103a449bd1",
+   "note": "RDF 1.6.0 and PGLite 2.6.0 with Audit=1 in [RaceModelProbe]. The same mods end with this exit code without the core as well (ae180c)."
+  },
+  "plain183": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 2045,
+     "used": 129719,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE installed=1 audit=true",
+    "RDF_RESULT calls=783 hits=0 released=0 missing=0 empty=6 other=0 different=0 invalid=0 paths=1ad1cd2622dbdb99 decisions=1ad1cd2622dbdb99"
+   ],
+   "shared_files_restored": 2352,
+   "setup_sha256": "27059b6a00ad29c2a58251a3a10fa8d233199fcc702cddf8d266b7103a449bd1",
+   "note": "RDF 1.5.8 and PGLite 2.6.0 with Audit=1 in [RaceModelProbe]. The same mods end with this exit code without the core as well (plain179c, with RDF 1.6.0)."
+  },
+  "plain184": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 2045,
+     "used": 129719,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "RDF_RESULT calls=783 hits=777 released=777 missing=0 empty=6 other=0 different=0 invalid=0 paths=1ad1cd2622dbdb99 decisions=1ad1cd2622dbdb99"
+   ],
+   "shared_files_restored": 2352,
+   "setup_sha256": "27059b6a00ad29c2a58251a3a10fa8d233199fcc702cddf8d266b7103a449bd1",
+   "setup": {
+    "headline": "모드 기능 2개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 7초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "PGLite | 경로 판정 | 129,719회",
+     "RDF | 모델 경로 | 777회 | 추가 연동"
+    ],
+    "others": "그 외 기능 12개 · 확인 불가 4 · 모드 미감지 8"
+   },
+   "note": "RDF 1.6.0 and PGLite 2.6.0. The same mods end with this exit code without the core as well (plain179c)."
+  },
+  "ae185": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 26,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [
+    "CompassWait"
+   ],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 2211,
+     "used": 150753,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "RDF_RESULT calls=791 hits=785 released=785 missing=0 empty=6 other=0 different=0 invalid=0 paths=f22b09c7ba6f6b64 decisions=f22b09c7ba6f6b64"
+   ],
+   "shared_files_restored": 2352,
+   "setup_sha256": "27059b6a00ad29c2a58251a3a10fa8d233199fcc702cddf8d266b7103a449bd1",
+   "setup": {
+    "headline": "모드 기능 2개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 7초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "PGLite | 경로 판정 | 150,753회",
+     "RDF | 모델 경로 | 785회 | 추가 연동"
+    ],
+    "others": "그 외 기능 12개 · 미적용 1 · 확인 불가 3 · 모드 미감지 8"
+   },
+   "note": "RDF 1.6.0 and PGLite 2.6.0. The same mods end with this exit code without the core as well (ae180c)."
+  },
+  "plain186": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 2045,
+     "used": 129719,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "RDF_RESULT calls=783 hits=777 released=777 missing=0 empty=6 other=0 different=0 invalid=0 paths=1ad1cd2622dbdb99 decisions=1ad1cd2622dbdb99"
+   ],
+   "shared_files_restored": 2352,
+   "setup_sha256": "27059b6a00ad29c2a58251a3a10fa8d233199fcc702cddf8d266b7103a449bd1",
+   "setup": {
+    "headline": "모드 기능 2개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 8초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "PGLite | 경로 판정 | 129,719회",
+     "RDF | 모델 경로 | 777회 | 추가 연동"
+    ],
+    "others": "그 외 기능 12개 · 확인 불가 4 · 모드 미감지 8"
+   },
+   "note": "RDF 1.5.8 and PGLite 2.6.0. The same mods end with this exit code without the core as well (plain179c, with RDF 1.6.0)."
+  },
+  "plain187": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {
+    "Wheeler.svg": {
+     "state": "native",
+     "reason": "unsupported",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent"
+   ],
+   "shared_files_restored": 2352,
+   "setup_sha256": "27059b6a00ad29c2a58251a3a10fa8d233199fcc702cddf8d266b7103a449bd1",
+   "setup": {
+    "headline": "작동했지만 확인할 기능이 1개 있습니다",
+    "hint": "오른쪽 목록 맨 위에 이유와 할 일이 있습니다.",
+    "used": [
+     "Wheeler | 미적용. 모드 구조 미지원 / 원래 처리를 사용했습니다. 게임과 모드 버전을 확인하세요. | ",
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | "
+    ],
+    "others": "그 외 기능 13개 · 확인 불가 4 · 모드 미감지 9"
+   },
+   "note": "Wheeler Refined 1.3.4. Its own log shows about 0.10 s for all icons on 1.6.1170. The boost stays off."
+  },
+  "plain188": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {
+    "Wheeler.svg": {
+     "state": "native",
+     "reason": "no_eligible_input",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent",
+    "PIXIMAGE1 67 17563648 16 51 0 0 0 6984500"
+   ],
+   "shared_files_restored": 2352,
+   "setup_sha256": "27059b6a00ad29c2a58251a3a10fa8d233199fcc702cddf8d266b7103a449bd1",
+   "setup": {
+    "headline": "공통 가속이 작동했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 7초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | "
+    ],
+    "others": "그 외 기능 14개 · 대상 없음 1 · 확인 불가 4 · 모드 미감지 9"
+   },
+   "note": "Wheeler ctd-fix 1.0.1."
+  },
+  "ae189": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 26,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [
+    "CompassWait"
+   ],
+   "features": {
+    "Wheeler.svg": {
+     "state": "native",
+     "reason": "unsupported",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent"
+   ],
+   "shared_files_restored": 2352,
+   "setup_sha256": "27059b6a00ad29c2a58251a3a10fa8d233199fcc702cddf8d266b7103a449bd1",
+   "setup": {
+    "headline": "작동했지만 확인할 기능이 1개 있습니다",
+    "hint": "오른쪽 목록 맨 위에 이유와 할 일이 있습니다.",
+    "used": [
+     "Wheeler | 미적용. 모드 구조 미지원 / 원래 처리를 사용했습니다. 게임과 모드 버전을 확인하세요. | ",
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | "
+    ],
+    "others": "그 외 기능 13개 · 미적용 1 · 확인 불가 3 · 모드 미감지 9"
+   },
+   "note": "Wheeler Refined 1.3.4. Its own log shows about 0.10 s for all icons on 1.6.1170. The boost stays off."
+  },
+  "se190": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": true,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {
+    "Wheeler.svg": {
+     "state": "native",
+     "reason": "runtime",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "native",
+     "reason": "runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "native",
+     "reason": "absent_runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=runtime",
+    "CNO_DONE skipped_waits=0 disable=0",
+    "CNO_EXIT installed=true",
+    "OAR_EXIT installed=true",
+    "PIXIMAGE1 67 17563648 16 51 0 0 0 6774300",
+    "FCL_DONE skipped=0 polls=0 joined=1 disable=0",
+    "KID_DONE items=1041 candidates=968 total=2082 accepted=968 missed=0 fallback=0 disable=0",
+    "OAR_DONE disable=0"
+   ],
+   "shared_files_restored": 2352,
+   "setup_sha256": "27059b6a00ad29c2a58251a3a10fa8d233199fcc702cddf8d266b7103a449bd1",
+   "setup": {
+    "headline": "모드 기능 2개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 7초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "KID | 키워드 인덱스 | 968회",
+     "OAR · 일괄 처리 | 중복 작업 생략 | 780회 | 추가 연동"
+    ],
+    "others": "그 외 기능 12개 · 미적용 4 · 대상 없음 3 · 모드 미감지 5"
+   }
+  },
+  "mods191": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {
+    "Modex.cell_stream": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 1,
+     "used": 7,
+     "different": 0
+    },
+    "PhotoMode.wic_icons": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 8,
+     "used": 129,
+     "different": 0
+    },
+    "KID.plugin_filter": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 21,
+     "used": 2063,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent"
+   ],
+   "shared_files_restored": 2352,
+   "setup_sha256": "27059b6a00ad29c2a58251a3a10fa8d233199fcc702cddf8d266b7103a449bd1",
+   "setup": {
+    "headline": "모드 기능 3개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 13초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "Modex | 셀 목록 | 7회 | 문자 변환 981회",
+     "KID | 플러그인 필터 | 2,063회 | 문자 변환 대상 없음",
+     "Photo Mode | 시작 아이콘 | 129회 | 문자 변환 936회"
+    ],
+    "others": "그 외 기능 11개 · 확인 불가 3 · 모드 미감지 8"
+   }
+  },
+  "ae192": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 26,
+   "main_menu": true,
+   "world_save_reload": true,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [
+    "CompassWait"
+   ],
+   "features": {},
+   "done": [
+    "RDF_PROBE skipped=absent"
+   ],
+   "shared_files_restored": 2352,
+   "setup_sha256": "27059b6a00ad29c2a58251a3a10fa8d233199fcc702cddf8d266b7103a449bd1",
+   "setup": {
+    "headline": "공통 가속이 작동했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 6초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | "
+    ],
+    "others": "그 외 기능 14개 · 미적용 1 · 확인 불가 3 · 모드 미감지 10"
+   }
+  },
+  "ae193": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 26,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [
+    "CompassWait"
+   ],
+   "features": {},
+   "done": [
+    "RDF_PROBE skipped=absent"
+   ],
+   "shared_files_restored": 2352,
+   "message_box": "title: SKSE Plugin Loader (2.3.1) 예(&Y) 아니요(&N) A DLL plugin has failed to load correctly. If a new version of Skyrim was just released, the plugin needs to be updated. Please check the mod's webpage for updates. CompassNavigationOverhaul.dll: must be recompiled for new address library Continuing to load may result in lost save data or other undesired behavior. Exit game? (yes highly suggested)",
+   "setup_sha256": "27059b6a00ad29c2a58251a3a10fa8d233199fcc702cddf8d266b7103a449bd1",
+   "setup": {
+    "headline": "공통 가속이 작동했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 7초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | "
+    ],
+    "others": "그 외 기능 14개 · 미적용 1 · 확인 불가 3 · 모드 미감지 10"
+   },
+   "note": "Only Compass Navigation Overhaul 2.2.0. The tester chose No in the SKSE message, which asks whether to exit."
+  },
+  "ae194": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 26,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [
+    "CompassWait"
+   ],
+   "features": {
+    "MenuFonts.swf": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 1,
+     "used": 2,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "verified",
+     "reason": "sample",
+     "checked": 1420,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 16,
+     "used": 177267,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent",
+    "MENU_FACE_RESULT ready=1 visits=11 eligible=3 used=2 checked=1 different=0 glyphs=19623 mask=100 sequence=e1fd581870fcf301 other=0 disable=0"
+   ],
+   "shared_files_restored": 2352,
+   "setup_sha256": "27059b6a00ad29c2a58251a3a10fa8d233199fcc702cddf8d266b7103a449bd1",
+   "setup": {
+    "headline": "모드 기능 2개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 12초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "SKSE Menu Framework | 메뉴 글꼴 | 2회",
+     "OAR · 이름 | 이름 검색 | 177,267회"
+    ],
+    "others": "그 외 기능 12개 · 미적용 1 · 비교만 1 · 확인 불가 4 · 모드 미감지 6"
+   },
+   "note": "OAR 3.2.1 and SKSE Menu Framework 3.24. The same exit code without the core as well (ae117c in boost-170104.json). The cause is unknown."
+  },
+  "ae195": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 26,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [
+    "CompassWait"
+   ],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 2228,
+     "used": 152912,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent",
+    "FCL_DONE skipped=1 polls=1 joined=1 disable=0"
+   ],
+   "shared_files_restored": 2352,
+   "setup_sha256": "27059b6a00ad29c2a58251a3a10fa8d233199fcc702cddf8d266b7103a449bd1",
+   "setup": {
+    "headline": "모드 기능 2개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 13초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "PGLite | 경로 판정 | 152,912회",
+     "Faster Cell Lookup | 대기 생략 | 1회 | 추가 연동"
+    ],
+    "others": "그 외 기능 12개 · 미적용 1 · 확인 불가 2 · 모드 미감지 9"
+   },
+   "note": "PGLite 2.6.0, Faster Cell Lookup 1.7.2 and Community Shaders 2.0.3. The same exit code without the core with PGLite 2.5.0 (ae114c in boost-170104.json)."
+  },
+  "plain204": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": true,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 2045,
+     "used": 129719,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE installed=1 audit=true",
+    "RDF_RESULT calls=783 hits=0 released=0 missing=0 empty=6 other=0 different=0 invalid=0 paths=1ad1cd2622dbdb99 decisions=1ad1cd2622dbdb99"
+   ],
+   "shared_files_restored": 2353,
+   "setup_sha256": "f800c09e3a99f78e306352d6e114a681eb27c8d98e1446157a27cfed29f5c9eb",
+   "note": "RDF 1.6.0 really changes races here. Every answer was also checked with the original code."
+  },
+  "plain205c": {
+   "core_sha256": null,
+   "exit_code": "0xC0000005",
+   "shared_files_restored": 2353,
+   "note": "Reference for plain204 and plain213 without the core and the MO2 boost. The 44 recorded part changes of five named NPCs are the same."
+  },
+  "ae206": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 26,
+   "main_menu": true,
+   "world_save_reload": true,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [
+    "CompassWait"
+   ],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 2211,
+     "used": 150753,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "RDF_RESULT calls=791 hits=785 released=785 missing=0 empty=6 other=0 different=0 invalid=0 paths=f22b09c7ba6f6b64 decisions=f22b09c7ba6f6b64"
+   ],
+   "shared_files_restored": 2353,
+   "setup_sha256": "f800c09e3a99f78e306352d6e114a681eb27c8d98e1446157a27cfed29f5c9eb",
+   "setup": {
+    "headline": "모드 기능 2개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 12초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "PGLite | 경로 판정 | 150,753회",
+     "RDF | 모델 경로 | 785회 | 추가 연동"
+    ],
+    "others": "그 외 기능 12개 · 미적용 1 · 확인 불가 3 · 모드 미감지 8"
+   },
+   "note": "RDF 1.6.0 really changes races here, with the boost in use."
+  },
+  "ae207c": {
+   "core_sha256": null,
+   "exit_code": "0xC0000005",
+   "shared_files_restored": 2353,
+   "note": "Reference for ae206 without the core and the MO2 boost. The 44 recorded part changes of five named NPCs are the same."
+  },
+  "ae208c": {
+   "core_sha256": null,
+   "exit_code": "0xC0000005",
+   "shared_files_restored": 2353,
+   "note": "Open Animation Replacer 3.2.1 and SKSE Menu Framework without the core."
+  },
+  "ae209c": {
+   "core_sha256": null,
+   "exit_code": "0xC0000005",
+   "shared_files_restored": 2353,
+   "note": "Open Animation Replacer 3.2.1 alone, without the core."
+  },
+  "ae210c": {
+   "core_sha256": null,
+   "exit_code": "0x00000000",
+   "shared_files_restored": 2353,
+   "note": "SKSE Menu Framework alone, without the core."
+  },
+  "plain212": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {
+    "Wheeler.svg": {
+     "state": "native",
+     "reason": "no_eligible_input",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent",
+    "PIXIMAGE1 67 17563648 16 51 0 0 0 10977900"
+   ],
+   "shared_files_restored": 2353,
+   "setup_sha256": "f800c09e3a99f78e306352d6e114a681eb27c8d98e1446157a27cfed29f5c9eb",
+   "setup": {
+    "headline": "모드 기능 1개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 7초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "Wheeler | 아이콘 색 변환 | 51회"
+    ],
+    "others": "그 외 기능 13개 · 확인 불가 4 · 모드 미감지 9"
+   },
+   "note": "Wheeler ctd-fix with the final Setup."
+  },
+  "plain213": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": true,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 2045,
+     "used": 129719,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "RDF_RESULT calls=783 hits=777 released=777 missing=0 empty=6 other=0 different=0 invalid=0 paths=1ad1cd2622dbdb99 decisions=1ad1cd2622dbdb99"
+   ],
+   "shared_files_restored": 2354,
+   "setup_sha256": "f800c09e3a99f78e306352d6e114a681eb27c8d98e1446157a27cfed29f5c9eb",
+   "setup": {
+    "headline": "모드 기능 2개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 7초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "PGLite | 경로 판정 | 129,719회",
+     "RDF | 모델 경로 | 777회 | 추가 연동"
+    ],
+    "others": "그 외 기능 12개 · 확인 불가 4 · 모드 미감지 8"
+   },
+   "note": "RDF 1.6.0 really changes races here, with the boost in use. Community Shaders is loaded, which ends the game with this exit code without the core as well."
+  },
+  "plain214": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {
+    "Wheeler.svg": {
+     "state": "native",
+     "reason": "unsupported",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent"
+   ],
+   "shared_files_restored": 2354,
+   "setup_sha256": "f800c09e3a99f78e306352d6e114a681eb27c8d98e1446157a27cfed29f5c9eb",
+   "setup": {
+    "headline": "공통 가속이 작동했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 6초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "Wheeler | 미적용. 가속을 지원하지 않는 모드 버전 / 이 버전은 가속하지 않으므로 모드의 원래 방식으로 처리했습니다. 이상이 아니며 할 일은 없습니다. | "
+    ],
+    "others": "그 외 기능 13개 · 확인 불가 4 · 모드 미감지 9"
+   },
+   "note": "Wheeler Refined with the final Setup."
+  },
+  "ae215": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 26,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [
+    "CompassWait"
+   ],
+   "features": {
+    "Wheeler.svg": {
+     "state": "native",
+     "reason": "unsupported",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent"
+   ],
+   "shared_files_restored": 2354,
+   "setup_sha256": "f800c09e3a99f78e306352d6e114a681eb27c8d98e1446157a27cfed29f5c9eb",
+   "setup": {
+    "headline": "공통 가속이 작동했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 5초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "Wheeler | 미적용. 가속을 지원하지 않는 모드 버전 / 이 버전은 가속하지 않으므로 모드의 원래 방식으로 처리했습니다. 이상이 아니며 할 일은 없습니다. | "
+    ],
+    "others": "그 외 기능 13개 · 미적용 1 · 확인 불가 3 · 모드 미감지 9"
+   },
+   "note": "Wheeler Refined with the final Setup."
+  },
+  "se216": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": true,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {
+    "Wheeler.svg": {
+     "state": "native",
+     "reason": "runtime",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "native",
+     "reason": "runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "native",
+     "reason": "absent_runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=runtime",
+    "CNO_DONE skipped_waits=0 disable=0",
+    "CNO_EXIT installed=true",
+    "OAR_EXIT installed=true",
+    "PIXIMAGE1 67 17563648 16 51 0 0 0 6840600",
+    "FCL_DONE skipped=0 polls=0 joined=1 disable=0",
+    "KID_DONE items=1041 candidates=968 total=2082 accepted=968 missed=0 fallback=0 disable=0",
+    "OAR_DONE disable=0"
+   ],
+   "shared_files_restored": 2354,
+   "setup_sha256": "f800c09e3a99f78e306352d6e114a681eb27c8d98e1446157a27cfed29f5c9eb",
+   "setup": {
+    "headline": "모드 기능 3개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 5초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "KID | 키워드 인덱스 | 968회",
+     "Wheeler | 아이콘 색 변환 | 51회",
+     "OAR · 일괄 처리 | 중복 작업 생략 | 780회 | 추가 연동"
+    ],
+    "others": "그 외 기능 11개 · 미적용 3 · 대상 없음 3 · 모드 미감지 5"
+   }
+  },
+  "mods217": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {
+    "Modex.cell_stream": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 1,
+     "used": 7,
+     "different": 0
+    },
+    "PhotoMode.wic_icons": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 8,
+     "used": 129,
+     "different": 0
+    },
+    "KID.plugin_filter": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 25,
+     "used": 2059,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent"
+   ],
+   "shared_files_restored": 2354,
+   "setup_sha256": "f800c09e3a99f78e306352d6e114a681eb27c8d98e1446157a27cfed29f5c9eb",
+   "setup": {
+    "headline": "모드 기능 3개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 8초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "Modex | 셀 목록 | 7회 | 문자 변환 981회",
+     "KID | 플러그인 필터 | 2,059회 | 문자 변환 대상 없음",
+     "Photo Mode | 시작 아이콘 | 129회 | 문자 변환 936회"
+    ],
+    "others": "그 외 기능 11개 · 확인 불가 3 · 모드 미감지 8"
+   }
+  },
+  "ae218": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 26,
+   "main_menu": true,
+   "world_save_reload": true,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [
+    "CompassWait"
+   ],
+   "features": {},
+   "done": [
+    "RDF_PROBE skipped=absent"
+   ],
+   "shared_files_restored": 2354,
+   "setup_sha256": "f800c09e3a99f78e306352d6e114a681eb27c8d98e1446157a27cfed29f5c9eb",
+   "setup": {
+    "headline": "공통 가속이 작동했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 5초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | "
+    ],
+    "others": "그 외 기능 14개 · 미적용 1 · 확인 불가 3 · 모드 미감지 10"
+   }
+  },
+  "plain220c": {
+   "core_sha256": "e0c1c90951641948036a370c5346954ef41c83a9795f90d315f53993a922126e",
+   "exit_code": "0xC0000005",
+   "shared_files_restored": 2354,
+   "note": "A one-off test build of the core that never finds the menu event source. RDF_PROBE ended when the game data loaded, before the first model check, and the race changes match plain205c."
+  },
+  "se221": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": true,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {
+    "Wheeler.svg": {
+     "state": "native",
+     "reason": "runtime",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "native",
+     "reason": "runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "native",
+     "reason": "absent_runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=runtime",
+    "CNO_DONE skipped_waits=0 disable=0",
+    "CNO_EXIT installed=true",
+    "OAR_EXIT installed=true",
+    "PIXIMAGE1 67 17563648 16 51 0 0 0 7263600",
+    "FCL_DONE skipped=0 polls=0 joined=1 disable=0",
+    "KID_DONE items=1041 candidates=968 total=2082 accepted=968 missed=0 fallback=0 disable=0",
+    "OAR_DONE disable=0"
+   ],
+   "shared_files_restored": 2357,
+   "setup_sha256": "f800c09e3a99f78e306352d6e114a681eb27c8d98e1446157a27cfed29f5c9eb",
+   "setup": {
+    "headline": "모드 기능 3개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 5초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "KID | 키워드 인덱스 | 968회",
+     "Wheeler | 아이콘 색 변환 | 51회",
+     "OAR · 일괄 처리 | 중복 작업 생략 | 780회 | 추가 연동"
+    ],
+    "others": "그 외 기능 11개 · 미적용 3 · 대상 없음 3 · 모드 미감지 5"
+   }
+  },
+  "mods222": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {
+    "Modex.cell_stream": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 1,
+     "used": 7,
+     "different": 0
+    },
+    "PhotoMode.wic_icons": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 8,
+     "used": 129,
+     "different": 0
+    },
+    "KID.plugin_filter": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 23,
+     "used": 2061,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent"
+   ],
+   "shared_files_restored": 2357,
+   "setup_sha256": "f800c09e3a99f78e306352d6e114a681eb27c8d98e1446157a27cfed29f5c9eb",
+   "setup": {
+    "headline": "모드 기능 3개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 8초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "Modex | 셀 목록 | 7회 | 문자 변환 981회",
+     "KID | 플러그인 필터 | 2,061회 | 문자 변환 대상 없음",
+     "Photo Mode | 시작 아이콘 | 129회 | 문자 변환 936회"
+    ],
+    "others": "그 외 기능 11개 · 확인 불가 3 · 모드 미감지 8"
+   }
+  },
+  "ae223": {
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "modules": 26,
+   "main_menu": true,
+   "world_save_reload": true,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [
+    "CompassWait"
+   ],
+   "features": {},
+   "done": [
+    "RDF_PROBE skipped=absent"
+   ],
+   "shared_files_restored": 2357,
+   "setup_sha256": "f800c09e3a99f78e306352d6e114a681eb27c8d98e1446157a27cfed29f5c9eb",
+   "setup": {
+    "headline": "공통 가속이 작동했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 5초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | "
+    ],
+    "others": "그 외 기능 14개 · 미적용 1 · 확인 불가 3 · 모드 미감지 10"
+   }
+  },
+  "T394": {
+   "mode": "image-audit",
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "restored": true,
+   "menu_s": 74.094,
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "MENU_FACE_RESULT ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+    "IMAGES installed=1 audit=true tid=69496",
+    "PHOTO_RESIZE installed=1 native=0 checked=21 used=0 different=0 disable=0",
+    "IMAGE_RESULT ready=1 other=0 disable=0",
+    "RDF_RESULT calls=33290 hits=30226 released=30226 missing=1625 empty=1439 other=0 different=0 invalid=0 paths=84ff2ad86f0ee8d6 decisions=a7513c3f337d9eb8"
+   ],
+   "exit_code": "0x00000000",
+   "note": "Image audit of the final core file. Does not use the setup helper."
+  },
+  "T399": {
+   "mode": "image-trial",
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "restored": true,
+   "menu_s": 80.603,
+   "passed": true,
+   "replaced": "Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "exe_sha256": "27059b6a00ad29c2a58251a3a10fa8d233199fcc702cddf8d266b7103a449bd1",
+   "core_state_before": "설치 전. 설치하면 이전판을 끕니다: Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "core_state_after": "설치됨. 이전판은 꺼 두었습니다: Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "core_state_undone": "설치 전. 설치하면 이전판을 끕니다: Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "first_load_s": 21.995,
+   "list_identical_after_undo": true,
+   "headline": "모드 기능 12개를 가속했습니다",
+   "features": [
+    "공통 가속. 파일 읽기, 문자열, 형 변환",
+    "Modex. 셀 목록. 4,194회",
+    "KID. 키워드 인덱스. 853,298회",
+    "Photo Mode. 오버레이. 20회",
+    "CRDW. 파일 검색. 19,142회",
+    "PGLite. 경로 판정. 737,877회",
+    "SKSE Menu Framework. 메뉴 글꼴. 6회",
+    "Wheeler. 아이콘. 1,829회",
+    "OAR · 정렬. 목록 정렬. 10,115,362회",
+    "OAR · 이름. 이름 검색. 512,462,642회",
+    "Compass Navigation. 대기 생략. 1회",
+    "Faster Cell Lookup. 대기 생략. 1회",
+    "RDF. 모델 경로. 30,226회",
+    "Modex",
+    "KID",
+    "Photo Mode",
+    "CRDW",
+    "PGLite",
+    "SKSE Menu Framework",
+    "Wheeler",
+    "Open Animation Replacer",
+    "Compass Navigation",
+    "Faster Cell Lookup",
+    "RDF"
+   ],
+   "result_check": null,
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "MENU_FACE_RESULT ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+    "IMAGES installed=1 audit=false tid=5564",
+    "PHOTO_RESIZE installed=1 native=0 checked=1 used=20 different=0 disable=0",
+    "IMAGE_RESULT ready=1 other=0 disable=0",
+    "RDF_RESULT calls=33290 hits=30226 released=30226 missing=1625 empty=1439 other=0 different=0 invalid=0 paths=84ff2ad86f0ee8d6 decisions=a7513c3f337d9eb8"
+   ],
+   "exit_code": "0x00000000",
+   "note": "RDF 1.5.8 and PGLite 2.5.0, the profile's own versions."
+  },
+  "T400": {
+   "mode": "image-trial",
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "restored": true,
+   "menu_s": 161.989,
+   "passed": false,
+   "replaced": "Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "exe_sha256": "27059b6a00ad29c2a58251a3a10fa8d233199fcc702cddf8d266b7103a449bd1",
+   "core_state_before": "설치 전. 설치하면 이전판을 끕니다: Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "core_state_after": "설치됨. 이전판은 꺼 두었습니다: Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "core_state_undone": "설치 전. 설치하면 이전판을 끕니다: Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "first_load_s": null,
+   "list_identical_after_undo": true,
+   "headline": "작동했지만 확인할 기능이 2개 있습니다",
+   "features": null,
+   "result_check": "ValueError('Inactive or unverified feature Wheeler')",
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "MENU_FACE_RESULT ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+    "IMAGES skipped=memory",
+    "RDF_RESULT calls=33290 hits=30226 released=30226 missing=1625 empty=1439 other=0 different=0 invalid=0 paths=84ff2ad86f0ee8d6 decisions=a7513c3f337d9eb8"
+   ],
+   "exit_code": "0x00000000",
+   "note": "RDF 1.6.0 and PGLite 2.6.0. PGLite rebuilt its cache, free memory fell below 6 GB and the core skipped the image boosts by design. The tester needs those boosts, so it stopped before the first load. The game closed normally."
+  },
+  "T401": {
+   "mode": "image-trial",
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "restored": true,
+   "menu_s": 167.628,
+   "passed": false,
+   "replaced": "Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "exe_sha256": "27059b6a00ad29c2a58251a3a10fa8d233199fcc702cddf8d266b7103a449bd1",
+   "core_state_before": "설치 전. 설치하면 이전판을 끕니다: Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "core_state_after": "설치됨. 이전판은 꺼 두었습니다: Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "core_state_undone": "설치 전. 설치하면 이전판을 끕니다: Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "first_load_s": null,
+   "list_identical_after_undo": true,
+   "headline": "모드 기능 12개를 가속했습니다",
+   "features": [
+    "공통 가속. 파일 읽기, 문자열, 형 변환",
+    "Modex. 셀 목록. 4,194회",
+    "KID. 키워드 인덱스. 853,298회",
+    "Photo Mode. 오버레이. 20회",
+    "CRDW. 파일 검색. 19,142회",
+    "PGLite. 경로 판정. 737,877회",
+    "SKSE Menu Framework. 메뉴 글꼴. 6회",
+    "Wheeler. 아이콘. 1,829회",
+    "OAR · 정렬. 목록 정렬. 10,115,328회",
+    "OAR · 이름. 이름 검색. 512,462,642회",
+    "Compass Navigation. 대기 생략. 1회",
+    "Faster Cell Lookup. 대기 생략. 1회",
+    "RDF. 모델 경로. 30,226회",
+    "Modex",
+    "KID",
+    "Photo Mode",
+    "CRDW",
+    "PGLite",
+    "SKSE Menu Framework",
+    "Wheeler",
+    "Open Animation Replacer",
+    "Compass Navigation",
+    "Faster Cell Lookup",
+    "RDF"
+   ],
+   "result_check": null,
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "MENU_FACE_RESULT ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+    "IMAGES installed=1 audit=false tid=103872",
+    "PHOTO_RESIZE installed=0 native=0 checked=0 used=0 different=0 disable=0",
+    "IMAGE_RESULT ready=1 other=0 disable=0",
+    "RDF_RESULT calls=33290 hits=30226 released=30226 missing=1625 empty=1439 other=0 different=0 invalid=0 paths=84ff2ad86f0ee8d6 decisions=a7513c3f337d9eb8"
+   ],
+   "exit_code": "0x00000000",
+   "note": "Same as T400. Free memory was below 8 GB, so only the resize boost was skipped. The tester stopped before the first load for that reason."
+  },
+  "T402": {
+   "mode": "image-trial",
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "restored": true,
+   "menu_s": 82.803,
+   "passed": false,
+   "replaced": "Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "exe_sha256": "f800c09e3a99f78e306352d6e114a681eb27c8d98e1446157a27cfed29f5c9eb",
+   "core_state_before": "설치 전. 설치하면 이전판을 끕니다: Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "core_state_after": "설치됨. 이전판은 꺼 두었습니다: Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "core_state_undone": "설치 전. 설치하면 이전판을 끕니다: Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "first_load_s": null,
+   "list_identical_after_undo": true,
+   "headline": "모드 기능 12개를 가속했습니다",
+   "features": [
+    "공통 가속. 파일 읽기, 문자열, 형 변환",
+    "Modex. 셀 목록. 4,194회",
+    "KID. 키워드 인덱스. 853,298회",
+    "Photo Mode. 오버레이. 20회",
+    "CRDW. 파일 검색. 19,142회",
+    "PGLite. 경로 판정. 737,877회",
+    "SKSE Menu Framework. 메뉴 글꼴. 6회",
+    "Wheeler. 아이콘. 1,829회",
+    "OAR · 정렬. 목록 정렬. 10,115,329회",
+    "OAR · 이름. 이름 검색. 512,462,642회",
+    "Compass Navigation. 대기 생략. 1회",
+    "Faster Cell Lookup. 대기 생략. 1회",
+    "RDF. 모델 경로. 30,226회",
+    "Modex",
+    "KID",
+    "Photo Mode",
+    "CRDW",
+    "PGLite",
+    "SKSE Menu Framework",
+    "Wheeler",
+    "Open Animation Replacer",
+    "Compass Navigation",
+    "Faster Cell Lookup",
+    "RDF"
+   ],
+   "result_check": null,
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "MENU_FACE_RESULT ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+    "IMAGES installed=1 audit=false tid=93804",
+    "PHOTO_RESIZE installed=0 native=0 checked=0 used=0 different=0 disable=0",
+    "IMAGE_RESULT ready=1 other=0 disable=0",
+    "RDF_RESULT calls=33290 hits=30226 released=30226 missing=1625 empty=1439 other=0 different=0 invalid=0 paths=84ff2ad86f0ee8d6 decisions=a7513c3f337d9eb8"
+   ],
+   "exit_code": "0x00000000",
+   "note": "RDF 1.6.0 and PGLite 2.6.0 with the cache that PGLite 2.6.0 built in T401, which is the second start after the update. The screen changed from 2560x1440 to 3840x2160 during the installation, so the resize boost stayed off by design. The tester expected it and stopped before the first load. The game closed normally."
+  },
+  "T403": {
+   "mode": "image-audit",
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "restored": true,
+   "menu_s": 69.133,
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "MENU_FACE_RESULT ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+    "IMAGES installed=1 audit=true tid=106884",
+    "PHOTO_RESIZE installed=0 native=0 checked=0 used=0 different=0 disable=0",
+    "IMAGE_RESULT ready=1 other=0 disable=0",
+    "RDF_RESULT calls=33290 hits=30226 released=30226 missing=1625 empty=1439 other=0 different=0 invalid=0 paths=84ff2ad86f0ee8d6 decisions=a7513c3f337d9eb8"
+   ],
+   "exit_code": "0x00000000",
+   "note": "Every image compared with the original decoder at 3840x2160."
+  },
+  "T404": {
+   "mode": "image-trial",
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "restored": true,
+   "menu_s": 62.738,
+   "passed": false,
+   "replaced": "Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "exe_sha256": "f800c09e3a99f78e306352d6e114a681eb27c8d98e1446157a27cfed29f5c9eb",
+   "core_state_before": "설치 전. 설치하면 이전판을 끕니다: Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "core_state_after": "설치됨. 이전판은 꺼 두었습니다: Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "core_state_undone": "설치 전. 설치하면 이전판을 끕니다: Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "first_load_s": null,
+   "list_identical_after_undo": true,
+   "headline": "모드 기능 12개를 가속했습니다",
+   "features": [
+    "공통 가속. 파일 읽기, 문자열, 형 변환",
+    "Modex. 셀 목록. 4,194회",
+    "KID. 키워드 인덱스. 853,298회",
+    "Photo Mode. 오버레이. 20회",
+    "CRDW. 파일 검색. 19,142회",
+    "PGLite. 경로 판정. 737,877회",
+    "SKSE Menu Framework. 메뉴 글꼴. 6회",
+    "Wheeler. 아이콘. 1,829회",
+    "OAR · 정렬. 목록 정렬. 10,115,322회",
+    "OAR · 이름. 이름 검색. 512,462,642회",
+    "Compass Navigation. 대기 생략. 1회",
+    "Faster Cell Lookup. 대기 생략. 1회",
+    "RDF. 모델 경로. 30,226회",
+    "Modex",
+    "KID",
+    "Photo Mode",
+    "CRDW",
+    "PGLite",
+    "SKSE Menu Framework",
+    "Wheeler",
+    "Open Animation Replacer",
+    "Compass Navigation",
+    "Faster Cell Lookup",
+    "RDF"
+   ],
+   "result_check": null,
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "MENU_FACE_RESULT ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+    "IMAGES installed=1 audit=false tid=108068",
+    "PHOTO_RESIZE installed=0 native=0 checked=0 used=0 different=0 disable=0",
+    "IMAGE_RESULT ready=1 other=0 disable=0",
+    "RDF_RESULT calls=33290 hits=30226 released=30226 missing=1625 empty=1439 other=0 different=0 invalid=0 paths=84ff2ad86f0ee8d6 decisions=a7513c3f337d9eb8"
+   ],
+   "exit_code": "0x00000000",
+   "note": "Same mods as T402 at 3840x2160. The tester wanted every mod DLL to match the audit, but PGLite is newer here on purpose, so it stopped before the first load. The game closed normally."
+  },
+  "T405": {
+   "mode": "image-trial",
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "restored": true,
+   "menu_s": 69.219,
+   "passed": true,
+   "replaced": "Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "exe_sha256": "f800c09e3a99f78e306352d6e114a681eb27c8d98e1446157a27cfed29f5c9eb",
+   "core_state_before": "설치 전. 설치하면 이전판을 끕니다: Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "core_state_after": "설치됨. 이전판은 꺼 두었습니다: Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "core_state_undone": "설치 전. 설치하면 이전판을 끕니다: Skyrim Startup Boost - SKSE 1.2.3.6 RC 4",
+   "first_load_s": 21.502,
+   "list_identical_after_undo": true,
+   "headline": "모드 기능 12개를 가속했습니다",
+   "features": [
+    "공통 가속. 파일 읽기, 문자열, 형 변환",
+    "Modex. 셀 목록. 4,194회",
+    "KID. 키워드 인덱스. 853,298회",
+    "Photo Mode. 오버레이. 20회",
+    "CRDW. 파일 검색. 19,142회",
+    "PGLite. 경로 판정. 737,877회",
+    "SKSE Menu Framework. 메뉴 글꼴. 6회",
+    "Wheeler. 아이콘. 1,829회",
+    "OAR · 정렬. 목록 정렬. 10,115,338회",
+    "OAR · 이름. 이름 검색. 512,462,642회",
+    "Compass Navigation. 대기 생략. 1회",
+    "Faster Cell Lookup. 대기 생략. 1회",
+    "RDF. 모델 경로. 30,226회",
+    "Modex",
+    "KID",
+    "Photo Mode",
+    "CRDW",
+    "PGLite",
+    "SKSE Menu Framework",
+    "Wheeler",
+    "Open Animation Replacer",
+    "Compass Navigation",
+    "Faster Cell Lookup",
+    "RDF"
+   ],
+   "result_check": null,
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "MENU_FACE_RESULT ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+    "IMAGES installed=1 audit=false tid=84692",
+    "PHOTO_RESIZE installed=0 native=0 checked=0 used=0 different=0 disable=0",
+    "IMAGE_RESULT ready=1 other=0 disable=0",
+    "RDF_RESULT calls=33290 hits=30226 released=30226 missing=1625 empty=1439 other=0 different=0 invalid=0 paths=84ff2ad86f0ee8d6 decisions=a7513c3f337d9eb8"
+   ],
+   "exit_code": "0x00000000",
+   "note": "Same mods as T404 through the first load. PGLite 2.6.0 rebuilt two cached textures during the load. The tester had no backup of them, so its recovery was finished by hand."
+  },
+  "T407": {
+   "mode": "installed",
+   "core_sha256": "9808065d2976f11f4d29986c43f58f464d856a5865ff7de43e0bbe14dc00b313",
+   "restored": true,
+   "menu_s": 62.775,
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "MENU_FACE_RESULT ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+    "IMAGES installed=1 audit=false tid=97760",
+    "PHOTO_RESIZE installed=0 native=0 checked=0 used=0 different=0 disable=0",
+    "IMAGE_RESULT ready=1 other=0 disable=0",
+    "RDF_RESULT calls=33290 hits=30226 released=30226 missing=1625 empty=1439 other=0 different=0 invalid=0 paths=84ff2ad86f0ee8d6 decisions=a7513c3f337d9eb8"
+   ],
+   "exit_code": "0x00000000",
+   "note": "Main profile with PGLite 2.6.0, RDF 1.6.0, Photo Mode 3.0.4 and Modex 3.0.2. KID 3.4.0. World, race results and KID rows match T405."
+  }
+ }
+}

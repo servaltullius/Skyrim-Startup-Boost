@@ -68,6 +68,8 @@ OarSearch&member endp
 endm
 nameLoop BX, rbx, rdx, r15, rdi
 nameLoop DI, rdi, rbx, r14, rsi
+nameLoop BX_R14, rbx, rdx, r14, rdi
+nameLoop DI_RDX, rdi, rdx, rsi, rbx
 
 ; AVX2, called only for a private, terminated query with at least 64
 ; nonzero bytes. rcx = tagged slots, edx = exclusive bound, r8 = query.

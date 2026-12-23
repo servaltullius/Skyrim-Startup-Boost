@@ -1,26 +1,26 @@
 # Skyrim Startup Boost – SKSE
 
-## 1.2.3.6 RC 7 · Full 베타
+## 1.2.3.8 RC 8 · Full 베타
 
-Steam Windows x64 1.5.97 / 1.6.1170 / 1.7.104용입니다. [필수 파일과 버전 조합](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.6-rc.7/startup/suite/options/Full.md)을 먼저 확인하세요.
+Steam Windows x64 1.5.97 / 1.6.1170 / 1.7.104용입니다. [필수 파일과 버전 조합](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.8-rc.8/startup/suite/options/Full.md)을 먼저 확인하세요.
 
-**[RC 7 Full ZIP 다운로드](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.6-rc.7/Boost-Full-1.2.3.6-rc.7.zip)** · [체크섬](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.6-rc.7/SHA256.txt) · [도우미 4 화면 7장](verification/suitePhase3/rc7-setup/README.md) · [릴리스와 소스](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.7)
+**[RC 8 Full ZIP 다운로드](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.8-rc.8/Boost-Full-1.2.3.8-rc.8.zip)** · [체크섬](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.8-rc.8/SHA256.txt) · [도우미 화면 7장](verification/suitePhase3/rc7-setup/README.md) · [릴리스와 소스](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.8-rc.8)
 
-**RC 4·RC 5·RC 6 사용자**는 재설치할 필요가 없습니다. 모드 폴더와 백업을 그대로 두고, 새 도우미에서 기존 MO2와 프로필을 선택하면 설치 상태와 마지막 실행 결과가 나옵니다. 같은 본체를 사용하므로 MO2에 RC 4라고 표시해도 정상입니다.
+**RC 4부터 RC 7까지 쓰고 있었다면 다시 설치하세요.** SKSE 본체가 바뀌었습니다. 새 도우미에서 기존 MO2와 프로필을 선택하고 **설치**를 누르면 이전 본체를 끄고 새 본체를 켭니다. 되돌리면 이전 본체가 다시 켜집니다. MO2 가속을 이미 적용했다면 그대로 둡니다. 적용하지 않았다면 **MO2 가속** 칸이 기본으로 선택되어 있으니, 원하지 않으면 설치 전에 체크를 푸세요. 1.7.104에서 Compass Navigation Overhaul 2.2.0을 켜 두면 게임이 꺼지던 문제를 고쳤습니다.
 
 1. 새 설치 전에는 프로필을 복제하고 세이브 쌍과 캐시를 백업하세요. 게임과 MO2를 닫고 두 폴더 밖에 압축을 풉니다. Full ZIP을 MO2로 설치하거나 Manual의 본체를 중복 설치하지 마세요. 서명되지 않은 실행 파일이므로 배포처와 ZIP의 SHA-256을 대조하세요.
 2. **설치 시작 - Start Setup.exe**에서 MO2와 복제한 프로필을 선택하고 **설치**를 누릅니다. 바꿀 파일과 백업 위치를 확인한 뒤 한 번 더 누릅니다.
-3. 이 프로필에서 SKSE로 메뉴까지 진입한 뒤 게임과 MO2를 닫고 도우미로 돌아오면 가속한 모드가 나옵니다. 공용 기록이므로 시각을 확인하세요. [시험 범위와 한계](verification/suitePhase3/RESULTS.md#rc-7-full-도우미-4)
+3. 이 프로필에서 SKSE로 메뉴까지 진입한 뒤 게임과 MO2를 닫고 도우미로 돌아오면 가속한 모드가 나옵니다. 공용 기록이므로 시각을 확인하세요. [시험 범위와 한계](verification/suitePhase3/RESULTS.md#rc-8-full-본체-1238)
 
 **MO2 가속**(이전 이름은 공용 옵션)은 같은 MO2의 모든 게임과 프로필에 영향을 줍니다. 원치 않으면 체크를 풀고 게임 가속만 설치하세요. 1.7.104에서는 MO2 원본을 유지하고 USVFS만 바꾸는 구성이 기본값입니다.
 
-**Steam Full beta.** RC 7 ships Setup 4, a new single-window helper. RC 4, RC 5 and RC 6 users can open it without reinstalling. Back up first and choose a cloned profile. The MO2 boost affects all games and profiles using this MO2. [Installation and recovery](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.6-rc.7/startup/suite/options/Full.md#english) · [Core compatibility](startup/suite/docs/RC4.md#english)
+**Steam Full beta.** RC 8 ships a new core, 1.2.3.8. If you use RC 4 to RC 7, open the new helper and choose **Install**. It turns the old core off and the new one on. An MO2 boost that is already installed stays as it is. If you never installed it, the **MO2 boost** box is ticked by default. Clear it before installing if you do not want it. The game no longer closes at startup when Compass Navigation Overhaul 2.2.0 is enabled on 1.7.104. Back up first and choose a cloned profile. The MO2 boost affects all games and profiles using this MO2. [Installation and recovery](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.8-rc.8/startup/suite/options/Full.md#english) · [Core compatibility](startup/suite/docs/RC8.md#english)
 
 ### Windows 경고가 뜨는 이유
 
-도우미를 처음 열면 **Windows의 PC 보호** 창이 뜰 수 있습니다. 바이러스가 발견됐다는 뜻이 아닙니다. 유료 코드 서명이 없고 받은 사람이 아직 적은 새 파일이라, Windows가 잘 모르는 파일이라고 알려 주는 것입니다. 공개한 파일을 Microsoft Defender로 검사했을 때 위협은 나오지 않았고(2026-12-22), [도우미 소스](https://github.com/servaltullius/Skyrim-Startup-Boost/tree/v1.2.3.6-rc.7/startup/suite/options)도 공개돼 있습니다.
+도우미를 처음 열면 **Windows의 PC 보호** 창이 뜰 수 있습니다. 바이러스가 발견됐다는 뜻이 아닙니다. 유료 코드 서명이 없고 받은 사람이 아직 적은 새 파일이라, Windows가 잘 모르는 파일이라고 알려 주는 것입니다. 공개한 파일을 Microsoft Defender로 검사했을 때 위협은 나오지 않았고(2026-12-23), [도우미 소스](https://github.com/servaltullius/Skyrim-Startup-Boost/tree/v1.2.3.8-rc.8/startup/suite/options)도 공개돼 있습니다.
 
-1. 위 링크에서 받은 ZIP인지 확인합니다. PowerShell에서 `Get-FileHash .\Boost-Full-1.2.3.6-rc.7.zip`을 실행해 나온 값이 [체크섬](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.6-rc.7/SHA256.txt)과 같으면(대소문자 무관) 올린 그대로의 파일입니다.
+1. 위 링크에서 받은 ZIP인지 확인합니다. PowerShell에서 `Get-FileHash .\Boost-Full-1.2.3.8-rc.8.zip`을 실행해 나온 값이 [체크섬](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.8-rc.8/SHA256.txt)과 같으면(대소문자 무관) 올린 그대로의 파일입니다.
 2. 경고 창에서 **추가 정보**를 누른 뒤 **실행**을 누르면 됩니다.
 
 값이 다르거나 백신이 위협 이름을 표시하며 막으면 실행하지 말고 [알려 주세요](https://github.com/servaltullius/Skyrim-Startup-Boost/issues).
@@ -35,30 +35,40 @@ Steam판 세 버전만 지원합니다. **1.6.640, GOG, VR과 표에 없는 게�
 |---|:---:|:---:|:---:|
 | **공통 가속** (게임 데이터 로딩) | 확인 | 확인 | 확인 |
 | **MO2 가속** (MO2 2.5.2) | 확인 | 확인 | 확인 (USVFS만) |
-| KID 3.4.0 | 확인 | 확인 | 미확인 |
-| KID 5.0.1 (플러그인 조건만) | 꺼짐 | 확인 | 꺼짐 |
-| Open Animation Replacer 3.0.2 | 확인 | 미확인 | 미확인 |
-| Open Animation Replacer 3.2.1 | 꺼짐 | 확인 | 미확인 |
-| Modex 2.2.1, 3.0.2 | 꺼짐 | 확인 | 꺼짐 |
-| Photo Mode 2.0.3.1 | 꺼짐 | 확인 | 미확인 |
-| Photo Mode 3.0.4 | 꺼짐 | 확인 | 꺼짐 |
-| PGLite 2.5.0 | 꺼짐 | 확인 | 미확인 |
-| CRDW 1.1.5 | 꺼짐 | 확인 | 미확인 |
-| SKSE Menu Framework 3.24 | 꺼짐 | 확인 | 미확인 |
-| Wheeler 1.0.0 (ctd-fix) | 꺼짐 | 확인 | 미확인 |
-| Race Distribution Framework 1.5.8 (PGLite 필요) | 꺼짐 | 확인 | 꺼짐 |
-| Faster Cell Lookup 1.7.2 | 미확인 | 확인 | 미확인 |
-| Compass Navigation Overhaul 2.2.0 | 미확인 | 확인 | 미확인 |
+| KID 3.4.0 | 확인 | 확인 | 모드 미지원 |
+| KID 4.1.0 (플러그인 조건만) | 꺼짐 | 확인 | 꺼짐 |
+| KID 5.0.1 (플러그인 조건만) | 꺼짐 | 확인 | 모드 미지원 |
+| Open Animation Replacer 2.3.6, 3.1.5, 3.1.6, 3.2.0 | 꺼짐 | 확인 | 모드 미지원 |
+| Open Animation Replacer 3.0.2 | 확인 | 확인 | 모드 미지원 |
+| Open Animation Replacer 3.2.1 | 꺼짐 | 확인 | 확인 (이름 검색) |
+| Modex 2.2.1, 3.0.0 | 꺼짐 | 확인 | 모드 미지원 |
+| Modex 3.0.2 | 꺼짐 | 확인 | 꺼짐 |
+| Photo Mode 1.9.1, 2.0.2, 2.0.3.1, 3.0.4 | 꺼짐 | 확인 | 모드 미지원 |
+| PGLite 2.3.1, 2.4.0, 2.5.0, 2.6.0 | 꺼짐 | 확인 | 확인 |
+| CRDW 1.1.4, 1.1.5 | 꺼짐 | 확인 | 모드 미지원 |
+| SKSE Menu Framework 3.23, 3.24 | 꺼짐 | 확인 | 확인 |
+| Wheeler 1.2 | 꺼짐 | 확인 | 모드 미지원 |
+| Wheeler ctd-fix 1.0.1 | 확인 (아이콘 색 변환) | 확인 | 모드 미지원 |
+| Wheeler Refined 1.3.4 | 꺼짐 | 꺼짐 | 꺼짐 |
+| Race Distribution Framework 1.5.1, 1.5.6, 1.5.8 (PGLite 필요) | 꺼짐 | 확인 | 모드 미지원 |
+| Race Distribution Framework 1.6.0 (PGLite 필요) | 꺼짐 | 확인 | 확인 |
+| Faster Cell Lookup 1.6 | 확인 | 확인 | 모드 미지원 |
+| Faster Cell Lookup 1.7.1, 1.7.2 | 확인 | 확인 | 확인 |
+| Compass Navigation Overhaul 2.2.0 | 확인 | 확인 | 모드 미지원 |
 
 - **확인**은 지금 배포하는 본체로 게임에서 작동한 것을 봤다는 뜻입니다. 줄어든 시간을 뜻하지는 않습니다.
-- **미확인**은 켜질 수도 있지만 그 게임 버전에서 작동하는지 확인하지 않았다는 뜻입니다.
-- **꺼짐**은 이 가속만 쉬고 모드가 원래 방식으로 작동한다는 뜻입니다.
+- **꺼짐**은 그 게임 버전에서 이 가속이 켜지지 않는다는 뜻입니다. 1.5.97에서 모드 자체가 작동하는지는 확인하지 않았습니다.
+- **모드 미지원**은 적힌 모드 버전이 그 게임 버전에서 로드되지 않는다는 뜻입니다. 이 가속을 빼도 같습니다. 모드의 다른 버전은 다를 수 있으니 모드 페이지에서 확인하세요.
 
-**모드를 업데이트해도 공통 가속은 유지됩니다.** 모드별 가속은 모드 DLL의 관련 코드가 바뀌면 꺼지고, 모드는 원래 방식으로 작동합니다. 표에 없는 모드 버전은 확인하지 않았습니다. Modex 3.0.2, KID 5.0.1, Photo Mode 3.0.4는 작은 시험 구성에서만 확인했습니다. 내 게임에서 무엇이 작동했는지는 도우미의 결과 화면에 나옵니다.
+**1.7.104와 Compass Navigation Overhaul 2.2.0.** 이 모드 버전은 1.7.104에서 작동하지 않으므로 MO2에서 끄는 것이 좋습니다. 켜 두면 SKSE가 게임을 끝낼지 묻고, **아니요**를 누르면 계속 실행됩니다. RC 7까지는 이때 게임이 꺼졌습니다.
 
-**Supported versions.** Only Steam 1.5.97, 1.6.1170 and 1.7.104 are supported. 1.6.640, GOG and VR are not. In the table, 확인 means it worked in game with the current core, 미확인 means it may turn on but is untested there, and 꺼짐 means the mod runs its own code without this boost. After a mod update the common boost stays on. The boost for that mod turns off if the related code changed, and the mod then works as usual.
+**모드를 업데이트해도 공통 가속은 유지됩니다.** 모드별 가속은 모드 DLL의 관련 코드가 바뀌면 꺼지고, 모드는 원래 방식으로 작동합니다. KID 3.4.0, Open Animation Replacer 3.0.2의 프로젝트 연동, Compass Navigation Overhaul 2.2.0, Wheeler ctd-fix 1.0.1의 아이콘 색 변환은 확인한 파일에서만 켜지므로 어떤 업데이트든 하면 꺼집니다. Faster Cell Lookup은 표의 세 버전에서만 켜집니다. 그 사이의 업데이트에서는 계속 켜지고, 1.7.2보다 새 버전으로 바꾸면 꺼집니다. 표에 없는 모드 버전은 확인하지 않았습니다. 1.5.97과 1.7.104의 모드별 가속은 작은 시험 구성에서만 확인했습니다. 1.6.1170의 Open Animation Replacer 3.1.5·3.1.6·3.2.0, Photo Mode 2.0.2, Race Distribution Framework 1.5.1, PGLite 2.3.1·2.4.0, Faster Cell Lookup 1.7.1도 그렇습니다. 내 게임에서 무엇이 작동했는지는 도우미의 결과 화면에 나옵니다.
 
-[RC 6 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.6) · [RC 5 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.5) · [RC 4 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.4) · [RC 3 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.5-rc.3) · [RC 2 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.4-rc.2)
+**많이 쓰지만 가속하지 않는 버전.** SKSE Menu Framework 3.18과 Modex 1.2.3은 내부 구조가 달라 이 가속이 꺼집니다. SKSE Menu Framework 3.8과 3.13-Hotfix2에는 게임 글꼴을 읽는 기능이 없고, Compass Navigation Overhaul 2.1과 2.1.1에는 2.2.0의 시작 대기가 없어서 줄일 시간이 없습니다. KID 4.0.6과 Wheeler Refined 1.3.3.0은 줄어드는 시간이 너무 작아 지원을 더하지 않았습니다. 모두 모드는 그대로 작동하고 공통 가속은 유지됩니다.
+
+**Supported versions.** Only Steam 1.5.97, 1.6.1170 and 1.7.104 are supported. 1.6.640, GOG and VR are not. In the table, 확인 means it worked in game with the current core, 꺼짐 means this boost does not turn on there, and 모드 미지원 means that mod version itself does not load on that game version, with or without this boost. Compass Navigation Overhaul 2.2.0 does not work on 1.7.104, so disable it. If you leave it enabled, SKSE asks whether to exit, and **No** continues. Up to RC 7 the game closed instead. After a mod update the common boost stays on. The boost for that mod turns off if the related code changed, and the mod then works as usual. The KID 3.4.0 index, the Open Animation Replacer 3.0.2 project integration, the Compass Navigation Overhaul 2.2.0 boost and the icon color conversion for Wheeler ctd-fix 1.0.1 need the exact tested file, so any update turns them off. Faster Cell Lookup works with the three versions in the table. It stays on when you update from one of them to another and turns off with anything newer than 1.7.2. On 1.5.97 Wheeler ctd-fix 1.0.1 gets only the icon color conversion. All mod boosts on 1.5.97 and 1.7.104 were checked only in small test setups. On 1.6.1170 the same goes for Open Animation Replacer 3.1.5, 3.1.6 and 3.2.0, Photo Mode 2.0.2, Race Distribution Framework 1.5.1, PGLite 2.3.1 and 2.4.0 and Faster Cell Lookup 1.7.1. SKSE Menu Framework 3.8, 3.13-Hotfix2 and 3.18, Modex 1.2.3, KID 4.0.6, Wheeler Refined 1.3.3.0 and Compass Navigation Overhaul 2.1 and 2.1.1 get no dedicated boost. The mods and the common boost keep working.
+
+[RC 7 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.7) · [RC 6 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.6) · [RC 5 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.5) · [RC 4 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.4) · [RC 3 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.5-rc.3) · [RC 2 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.4-rc.2)
 
 ## 이전 배포판 · Test 7
 

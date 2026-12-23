@@ -27,6 +27,10 @@ namespace startup::suite::OarRefresh {
 
         bool shape(Index begin,Index size,std::uint64_t expected,
                    std::initializer_list<Index> ends={}) const noexcept {
+            return shape(begin,size,expected,std::span<const Index>{ends.begin(),ends.size()});
+        }
+        // `ends` are the ascending ends of the 4-byte displacements to ignore.
+        bool shape(Index begin,Index size,std::uint64_t expected,std::span<const Index> ends) const noexcept {
             if (!code.contains(begin,size)) return false;
             auto reloc=ends.begin();
             std::uint64_t h=14695981039346656037ull;

@@ -14,27 +14,32 @@ int main() {
     auto broken=addDelay;
     broken[3]^=1;
     std::int64_t t=900000000;
-    c.sample(0x2e04f,t,true,true,false,broken);
-    c.sample(0x2e04f,t,false,true,false,addDelay);
-    c.sample(0x2e04f,t,true,false,false,addDelay);
-    c.sample(0x332e5,t,false,true,false,addDelay);
+    c.sample(Read::delay,t,true,true,false,broken);
+    c.sample(Read::delay,t,false,true,false,addDelay);
+    c.sample(Read::delay,t,true,false,false,addDelay);
+    c.sample(Read::joined,t,false,true,false,addDelay);
     CHECK(!c.skipped && !c.joined && t==900000000);
     std::thread ui([&]{
-        c.sample(0x2e04f,t,true,true,false,addDelay);
+        c.sample(Read::delay,t,true,true,false,addDelay);
         CHECK(t+600000000==900000000);
         std::int64_t now=900000001;
-        c.sample(0x2e069,now,true,true,false,addDelay);
+        c.sample(Read::poll,now,true,true,false,addDelay);
         CHECK(now==900000001 && now>=t+600000000);
     });
     std::thread worker([&]{
         std::int64_t n=900000000;
-        for (int i=0;i<1000;++i) c.sample(0x2e04f,n,false,true,false,addDelay);
+        for (int i=0;i<1000;++i) c.sample(Read::delay,n,false,true,false,addDelay);
         CHECK(n==900000000);
     });
     ui.join();
     worker.join();
-    c.sample(0x332e5,t,false,true,true,addDelay);
+    c.sample(Read::joined,t,false,true,true,addDelay);
     CHECK(c.skipped==1 && c.polls==1 && c.joined==1);
+    Completion native;  // An audit counts the same delay and leaves it in place.
+    native.audit=true;
+    t=900000000;
+    native.sample(Read::delay,t,true,true,false,addDelay);
+    CHECK(t==900000000 && !native.skipped && native.kept==1 && !c.kept);
     ProjectBatch first,second;
     Entry rows[]={{&first,4,false,true},{&second,4,true,false}};
     Order order;

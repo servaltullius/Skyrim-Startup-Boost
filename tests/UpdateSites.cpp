@@ -5,14 +5,27 @@
 #include "../startup/suite/RaceProbeSite.h"
 #include "../startup/suite/ScopedImport.h"
 #include "../startup/kid/PluginFilter.h"
+#include "../startup/oar/NameScanSite.h"
+#include "../startup/fonts/MenuSite.h"
+#include "../startup/walkcache/LiveSite.h"
 #include <cstdio>
 
 using namespace startup::suite;
+
+// An unresolved import still holds its own hint/name offset, which is unique per
+// function. Use it where the live check compares against the kernel address.
+static std::uintptr_t unresolved(HMODULE mod, const char* name) {
+    ScopedImport call{name, nullptr};
+    return call.locate(mod, "kernel32.dll") ? reinterpret_cast<std::uintptr_t>(*call.slot) : 0;
+}
 
 static int inspect(HMODULE mod, std::wstring_view feature) {
     auto image = PluginImage::mapped(mod);
     if (!image.base) return 6;
     bool match = false, resize = false;
+    // The file contains absolute vtable entries relative to its preferred base.
+    const auto preferred = static_cast<std::uintptr_t>(image.read<IMAGE_NT_HEADERS64>(
+        image.read<DWORD>(offsetof(IMAGE_DOS_HEADER, e_lfanew))).OptionalHeader.ImageBase);
     if (feature == L"Modex") {
         // CRT imports are unresolved in an offline image.
         match = bool(ModexCells::Reader{{image}}.find(false));
@@ -23,14 +36,28 @@ static int inspect(HMODULE mod, std::wstring_view feature) {
         const Images::Reader reader{{image}};
         const auto photo = reader.photo();
         match = bool(photo);
-        resize = reader.cubic(photo) != 0;
+        resize = bool(reader.cubic(photo));
+    } else if (feature == L"Wheeler") {
+        match = bool(Images::Reader{{image}}.wheel());
     } else if (feature == L"RaceSwapper") {
-        // The file contains absolute vtable entries relative to its preferred base.
-        const auto nt = image.read<IMAGE_NT_HEADERS64>(image.read<DWORD>(offsetof(IMAGE_DOS_HEADER, e_lfanew)));
-        image.base = nt.OptionalHeader.ImageBase;
+        image.base = preferred;
         match = bool(RaceModelProbe::Image{image}.find());
     } else if (feature == L"KID") {
         match = bool(KidFilter::Reader{{image}}.find());
+    } else if (feature == L"OARNames") {
+        match = bool(OarNameScan::Reader::inspect(mod, false).find());
+    } else if (feature == L"OARRefresh") {
+        const OarRefresh::Reader::Locks locks{unresolved(mod, "AcquireSRWLockShared"), unresolved(mod, "ReleaseSRWLockShared"),
+                                              unresolved(mod, "AcquireSRWLockExclusive"), unresolved(mod, "ReleaseSRWLockExclusive")};
+        image.base = preferred;
+        const auto site = OarRefresh::Reader{image}.find(locks);
+        match = bool(site);
+        resize = match && site.partition;
+    } else if (feature == L"MenuFonts") {
+        match = bool(MenuFaces::Reader{{image}}.find());
+    } else if (feature == L"CRDW") {
+        match = bool(LiveWalk::Reader{{image}}.find()) && unresolved(mod, "FindFirstFileA") &&
+                unresolved(mod, "FindNextFileA") && unresolved(mod, "FindClose");
     } else return 7;
     ScopedImport widen{"MultiByteToWideChar", nullptr}, narrow{"WideCharToMultiByte", nullptr};
     const bool conversions = widen.locate(mod, "kernel32.dll") && narrow.locate(mod, "kernel32.dll");

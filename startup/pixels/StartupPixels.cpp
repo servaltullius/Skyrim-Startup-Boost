@@ -244,6 +244,13 @@ namespace {
 #ifdef STARTUP_SUITE_MODULE
 namespace startup::suite::WheelerPixels {
     void onEvent(Message* m) { onMessage(m); }
+    std::array<CallGraph::Redirect,2> redirects() noexcept {
+        // The separate plugins that this module replaces redirect the same calls.
+        bool taken=session.nativeImage!=nullptr;
+        for (const auto& old:legacyFiles) taken|=old.module==Module::WheelerPixels && GetModuleHandleW(old.filename);
+        if (!taken) return {};
+        return {{{imageCall+5,imageEntry},{lineCall+5,lineEntry}}};
+    }
 }
 #else
 SKSE_PLUGIN_VERSION = [] {

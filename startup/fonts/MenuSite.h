@@ -12,14 +12,20 @@ namespace startup::suite::MenuFaces {
     // vector. Other consumers still call the original parser synchronously.
     struct Reader : OarRefresh::Reader {
         Site find() const {
+            // The owner differs in registers and frame only. `release` is the
+            // end of its call to the vector's destructor.
+            struct Form { Index size; std::uint64_t head; Index release; };
+            static constexpr Form forms[]{
+                {0x96f,0x26bcb3cc0b4341d4ull,0x800},   // 3.24
+                {0x8d9,0xa56ce648e04896ebull,0x76a}};  // 3.23
             Site found;
-            for (auto row:functions) {
+            for (auto row:functions) for (const auto& form:forms) {
                 const Index p=row.BeginAddress;
-                if (row.EndAddress!=p+0x96f ||
-                    !shape(p,0x312,0x26bcb3cc0b4341d4ull,{0x16,0x4d,0x5d,0x70,0x80,0x18d,0x1ec,0x21d,0x23b,0x24e,0x276,0x28a,
+                if (row.EndAddress!=p+form.size ||
+                    !shape(p,0x312,form.head,{0x16,0x4d,0x5d,0x70,0x80,0x18d,0x1ec,0x21d,0x23b,0x24e,0x276,0x28a,
                         0x2b4,0x2d7,0x2dc,0x312}) ||
-                    !shape(p+0x7f3,0xd,0x2626c1bf1526877bull,{0xd})) continue;
-                const auto parse=relative(p+0x312),destroy=relative(p+0x800);
+                    !shape(p+form.release-0xd,0xd,0x2626c1bf1526877bull,{0xd})) continue;
+                const auto parse=relative(p+0x312),destroy=relative(p+form.release);
                 if (!functionStart(parse,0x509) || !functionStart(destroy,0x19) ||
                     !shape(parse,0x509,0x0fb4c9981221c39full,{0x20,0x53,0x75,0x185,0x1a8,0x1bc,0x1dc,0x254,0x271,0x28a,0x29a,0x2a3,
                         0x2ac,0x2b5,0x2d8,0x349,0x390,0x397,0x3f1,0x400,0x41b,0x424,0x433,0x43a,

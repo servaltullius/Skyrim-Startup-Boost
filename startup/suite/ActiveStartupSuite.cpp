@@ -42,7 +42,7 @@ namespace startup::suite {
             return candidate == runtime;
         }
 #ifdef STARTUP_RUNTIME_170104
-        constexpr REL::Version version{1, 2, 3, 6};
+        constexpr REL::Version version{1, 2, 3, 8};
         static_assert(moduleCount == 27);
 #elif defined(STARTUP_LIVE_WALK)
         constexpr REL::Version version{1, 2, 3, 1};
@@ -423,6 +423,11 @@ namespace startup::suite {
                         registered = true;
                     } else SKSE::log::warn("Startup menu event source unavailable");
                 }
+#ifdef STARTUP_RACE_PROBE
+                // It started at kPostLoad. Without the menu event nothing else ends it.
+                if (!registered && config.allows(Module::RaceModelProbe))
+                    invokeModule(Module::RaceModelProbe, RaceModelProbe::finish);
+#endif
 #ifdef STARTUP_RUNTIME_170104
                 if (!registered) {
                     text::finish();
@@ -487,11 +492,12 @@ namespace startup::suite {
             SKSE::Init(skse, {.logName = name, .trampoline = true, .trampolineSize = 512});
 #ifdef STARTUP_RUNTIME_170104
             if (skse->RuntimeVersion() == steam104) {
-                // The RaceSwapper probe needs a verified game resource resolver ABI.
-                constexpr auto i = static_cast<std::size_t>(Module::RaceModelProbe);
-                if (config.modules[i].enabled)
-                    SKSE::log::info("SUITE_MODULE1 module={} native=runtime_170104", moduleNames[i]);
-                config.modules[i].enabled = false;
+                for (const auto id : native104) {
+                    const auto i = static_cast<std::size_t>(id);
+                    if (config.modules[i].enabled)
+                        SKSE::log::info("SUITE_MODULE1 module={} native=runtime_170104", moduleNames[i]);
+                    config.modules[i].enabled = false;
+                }
                 SKSE::log::info("SUITE_RUNTIME version=1.7.104 address_library=5");
             }
 #endif

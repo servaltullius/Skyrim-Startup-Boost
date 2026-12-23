@@ -450,16 +450,16 @@ public sealed class SetupWindow {
             bool all=r.Common=="3/3";
             used.Add(new Row{Name=T("공통 가속","Common"),Mark=Tone(all?"Stamina":"Septim"),
                 Work=all?T("파일 읽기, 문자열, 형 변환","File reads, strings and casts"):T("기록 부족: ","Incomplete record: ")+r.Common});
-            foreach(var e in r.Rows.OrderByDescending(x=>x.NeedsReview)) {
-                bool shown=e.NeedsReview || e.Status==RunResults.State.Used || e.TextStatus==RunResults.State.Used;
+            foreach(var e in r.Rows.OrderByDescending(x=>x.NeedsReview).ThenBy(x=>x.Unsupported)) {
+                bool shown=e.NeedsReview || e.Unsupported || e.Status==RunResults.State.Used || e.TextStatus==RunResults.State.Used;
                 string work=shown && e.Status==RunResults.State.Used?e.Task:RunResults.Caption(e.Status)+". "+e.Evidence;
                 if(e.TextStatus==RunResults.State.Used && e.Status!=RunResults.State.Used)work+=T(", 문자 변환 ",", text conversion ")+RunResults.Times(e.TextUses);
                 // Missing mods share one line below the list instead of repeating it on every row.
                 bool missing=!shown && (e.Status==RunResults.State.Missing || e.Status==RunResults.State.Unknown);
-                if(e.NeedsReview || !shown && !missing)work+="\n"+e.Guidance;
+                if(e.NeedsReview || e.Unsupported || !shown && !missing)work+="\n"+e.Guidance;
                 absent|=missing;
                 string kind=!detailed || !shown?"":String.Join(" · ",new[]{e.Extra?T("추가 연동","Added"):null,e.TextStatus.HasValue?T("문자 변환 ","Text conversion: ")+e.TextLabel:null}.Where(x=>x!=null));
-                var row=new Row{Name=e.Name,Detail=Whole(kind),Work=Whole(work),Count=!e.Failed && (e.Status==RunResults.State.Used || e.Status==RunResults.State.Partial)?RunResults.Times(e.Uses):null,Mark=Tone(e.Failed?"Health":e.NeedsReview?"Septim":shown?"Stamina":"Pewter")};
+                var row=new Row{Name=e.Name,Detail=Whole(kind),Work=Whole(work),Count=!e.Failed && (e.Status==RunResults.State.Used || e.Status==RunResults.State.Partial)?RunResults.Times(e.Uses):null,Mark=Tone(e.Failed?"Health":e.NeedsReview?"Septim":!shown || e.Unsupported && e.Status==RunResults.State.Off?"Pewter":"Stamina")};
                 if(e.NeedsReview)used.Insert(problems++,row); // Above everything that works.
                 else (shown?used:idle).Add(row);
                 if(!shown)states.Add(e.Status);

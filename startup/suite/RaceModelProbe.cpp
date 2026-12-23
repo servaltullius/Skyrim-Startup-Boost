@@ -18,7 +18,7 @@ namespace startup::suite::RaceModelProbe {
         Resolve resolve{};
         Site site{};
         bool audit{};
-        std::atomic_bool active{};
+        std::atomic_bool active{}, finished{};
         thread_local Owner<Binary> owner{};
         std::atomic_uint64_t calls{}, hits{}, released{}, missing{}, empty{}, other{}, different{}, invalid{};
         std::atomic_uint64_t decisions{}, paths{};
@@ -34,6 +34,13 @@ namespace startup::suite::RaceModelProbe {
             for (unsigned char c : path) hash=(hash ^ c)*1099511628211ULL;
             paths.fetch_add(hash, std::memory_order_relaxed);
             if (result) decisions.fetch_add(hash, std::memory_order_relaxed);
+        }
+        // The game's own direct call confirms the Address Library entry.
+        Resolve resolver() {
+            const auto open=REL::Relocation<std::uintptr_t>{REL::ID(71014)}.address();
+            const auto target=REL::Relocation<std::uintptr_t>{REL::ID(69839)}.address();
+            return callsResolver(reinterpret_cast<const std::uint8_t*>(open),target) ?
+                reinterpret_cast<Resolve>(target) : nullptr;
         }
         Binary* onConstruct(Binary* out, const std::string& name) {
             if (!active.load() || reinterpret_cast<std::uintptr_t>(_ReturnAddress())!=site.afterCtor)
@@ -82,7 +89,7 @@ namespace startup::suite::RaceModelProbe {
             // Cleanup must survive the menu boundary and any fail-closed
             // transition. Never ask the game's dtor to close an unopened file.
             if (owner.release(stream)) {
-                if (reinterpret_cast<std::uintptr_t>(_ReturnAddress())!=site.afterDtor) fail();
+                if (!site.closes(reinterpret_cast<std::uintptr_t>(_ReturnAddress()))) fail();
                 ++released;
             }
             destroy(stream);
@@ -105,7 +112,7 @@ namespace startup::suite::RaceModelProbe {
             return;
         }
         audit=settings().audit(Module::RaceModelProbe);
-        resolve=REL::Relocation<Resolve>{REL::ID(69839)}.get();
+        resolve=resolver();
         void* targets[]{reinterpret_cast<void*>(site.dtor),reinterpret_cast<void*>(site.ctor)};
         if (!resolve || SuiteMinHook::initialize()!=MH_OK ||
             MH_CreateHook(targets[0],reinterpret_cast<void*>(&onDestroy),reinterpret_cast<void**>(&destroy))!=MH_OK ||
@@ -122,7 +129,7 @@ namespace startup::suite::RaceModelProbe {
         // Leave the two *private* entry points forwarding after startup so
         // a concurrent destructor can always release an outstanding reference.
         active.store(false);
-        if (!site) return;
+        if (!site || finished.exchange(true)) return;
         SKSE::log::info("RDF_RESULT calls={} hits={} released={} missing={} empty={} other={} different={} invalid={} paths={:016x} decisions={:016x}",
             calls.load(),hits.load(),released.load(),missing.load(),empty.load(),other.load(),
             different.load(),invalid.load(),paths.load(),decisions.load());

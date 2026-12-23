@@ -1,19 +1,23 @@
 # 통합 본체 인수인계
 
-2026-12-22 KST 기준이다. 이 문서는 12월 15일에 Phase 2 착수 지시서로 시작했다. 당시의 해시, 명령, 제약은 더 이상 맞지 않으므로 새로 썼다. 이전 내용은 `git log -- HANDOFF_PHASE2_ASTRA.md`에서 볼 수 있다. 회차별 근거는 각 단계의 검증 기록에 있다.
+2026-12-23 KST 기준이다. 이 문서는 12월 15일에 Phase 2 착수 지시서로 시작했다. 당시의 해시, 명령, 제약은 더 이상 맞지 않으므로 새로 썼다. 이전 내용은 `git log -- HANDOFF_PHASE2_ASTRA.md`에서 볼 수 있다. 회차별 근거는 각 단계의 검증 기록에 있다.
 
 ## 현재 상태
 
-공개된 최신판은 [1.2.3.6 RC 7 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.6-rc.7) 사전 릴리스다. Steam 1.5.97, 1.6.1170, 1.7.104를 지원한다. RC 5부터 RC 7까지는 설치 도우미만 바꿨고 본체는 RC 4와 같다. [설치 안내](startup/suite/options/Full.md) · [도우미 4 검증](verification/suitePhase3/RESULTS.md#rc-7-full-도우미-4)
+배포 기준은 1.2.3.8 RC 8 Full이다. Steam 1.5.97, 1.6.1170, 1.7.104를 지원한다. 1.7.104의 Compass 결함과 글꼴 대조 누락을 고치고 많이 쓰는 이전 모드 버전까지 가속하는 새 본체이며 도우미 5가 설치한다. [설치 안내](startup/suite/options/Full.md) · [본체 안내](startup/suite/docs/RC8.md) · [검증](verification/suitePhase3/RESULTS.md#rc-8-full-본체-1238)
+
+공개된 최신판은 [1.2.3.8 RC 8 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.8-rc.8) 사전 릴리스다. RC 4부터 RC 7까지는 본체 1.2.3.6을 함께 쓴다.
 
 | 구성 | 파일 | SHA-256 |
 |---|---|---|
-| 본체 DLL | `ActiveStartupSuite.dll` | `3F0164C0B5D8483DF49E72FA85A86EA00915664228DBB8C7676A4FE4B759E47A` |
-| 본체 INI | `ActiveStartupSuite.ini` | `8CBC8B2402DB5076EA5D59B33D4C2A7888B60F72892D9985FE4D6F07F1C45D16` |
-| 공개 Full ZIP | `Boost-Full-1.2.3.6-rc.7.zip` | `4BE636CAFD0987AC2FA6ECF773CE8A28EB97A45044B44D5FE33FB19F7F4CA26B` |
+| RC 8 본체 DLL | `ActiveStartupSuite.dll` | `C4BFAA9B9AD0EA1EB75269AFAE1E2EC78DE8A2273C492F263090930E5833647A` |
+| RC 4~RC 7 본체 DLL | `ActiveStartupSuite.dll` | `3F0164C0B5D8483DF49E72FA85A86EA00915664228DBB8C7676A4FE4B759E47A` |
+| 본체 INI (공통) | `ActiveStartupSuite.ini` | `8CBC8B2402DB5076EA5D59B33D4C2A7888B60F72892D9985FE4D6F07F1C45D16` |
+| RC 8 Full ZIP | `Boost-Full-1.2.3.8-rc.8.zip` | `F42185504E06751A3939C5916EC4DAAAF702CE5A239AC5EF091101221140B557` |
+| RC 7 Full ZIP | `Boost-Full-1.2.3.6-rc.7.zip` | `4BE636CAFD0987AC2FA6ECF773CE8A28EB97A45044B44D5FE33FB19F7F4CA26B` |
 | 선택 옵션 MO2 | `ModOrganizer.exe` | `73F34ADE32E5100B83116F0837B90EB080FCB726F8FAFD2AC93757FA1371C1A8` |
 
-공개 RC 6의 본체와 공용 파일은 대형 프로필(플러그인 4,261개)에서도 기능, 저장·재로드, 복구 시험을 통과했다. 시간은 RC 2와 한 짝만 비교했다. [기록](verification/suitePhase3/RESULTS.md#rc-6-full-대형-프로필)
+공용 파일과 본체 1.2.3.6은 대형 프로필(플러그인 4,261개)에서 기능, 저장·재로드, 복구 시험을 통과했다. 시간은 RC 2와 한 짝만 비교했다. [기록](verification/suitePhase3/RESULTS.md#rc-6-full-대형-프로필) 본체 1.2.3.7은 같은 프로필에서 이미지 전수 대조와 이전판 위 설치, 첫 로드, 되돌리기를 통과했다(T394, T399). 저장·재로드는 격리한 1.5.97과 1.7.104에서만 다시 확인했다. 본체 1.2.3.8도 같은 프로필에서 첫 로드까지 통과했다. 지금 모드로는 T417, 이전 모드 버전 아홉 개로는 T418(전수 대조)과 T419(가속)이다. T414~T416은 다시 빌드하기 전의 본체다.
 
 | 단계 | 버전 | 결과 |
 |---|---|---|
@@ -34,7 +38,7 @@
 | OAR 사전 탐색 | 이름 검색과 정렬 갱신은 원본 OAR 3.2.1에서 동작한다. `OarProjects`와 `OarBatch`는 이 버전에서 적용되지 않는다. | `OarNameScan` 외 |
 | 공개 라이선스 | GPL-3.0-or-later로 정했다. [LICENSE](LICENSE) | 해당 없음 |
 
-기본 INI에는 모듈 27개가 있다. 1.7.104에서는 `RaceModelProbe`를 제외한 26개다. 모드별 적용 버전은 [RC 4 안내](startup/suite/docs/RC4.md)를 따른다.
+기본 INI에는 모듈 27개가 있다. 1.7.104에서는 `CompassWait`를 제외한 26개다. 목록은 `SuiteConfig.h`의 `native104`에 있다. 모드별 적용 버전은 [RC 8 안내](startup/suite/docs/RC8.md)를 따른다.
 
 ## 소스 위치
 
@@ -45,11 +49,11 @@
 
 ## 빌드와 검사
 
-[빌드 안내](BUILD-BOOST.md)의 RC 7, RC 6, RC 4, RC 3, Test 6 절을 차례로 읽는다. VS 2026의 MSVC 14.50과 별도 빌드 루트를 쓴다. 다시 빌드한 DLL은 해시가 달라질 수 있으며 패키지 도구는 실측한 해시만 받는다. 본체를 바꾸면 세 런타임 시험과 대형 프로필 시험을 다시 한 뒤 고정 해시를 갱신한다.
+[빌드 안내](BUILD-BOOST.md)의 RC 8, RC 7, Test 6 절을 차례로 읽는다. VS 2026의 MSVC 14.50과 별도 빌드 루트를 쓴다. 다시 빌드한 DLL은 해시가 달라질 수 있으며 패키지 도구는 실측한 해시만 받는다. 본체를 바꾸면 세 런타임 시험과 대형 프로필 시험을 다시 한 뒤 고정 해시를 갱신한다.
 
 ```powershell
 python -B -X utf8 -m unittest discover -s tests -p "test_*.py"
-python -B tests/check_universal_exports.py --rc4 <DLL>
+python -B tests/check_universal_exports.py --rc8 <DLL>
 ```
 
 공개 저장소의 CI는 `main` 푸시, PR, 수동 실행에서만 돈다. RC 브랜치 `codex/mod-update-compat`에 푸시해도 자동으로 돌지 않는다.
@@ -64,8 +68,8 @@ python -B tests/check_universal_exports.py --rc4 <DLL>
 
 ## 남은 확인
 
-- 대형 프로필에서 최신 Modex, KID, Photo Mode의 전용 가속은 시험하지 않았다.
-- 1.7.104에서 업데이트된 모드의 전용 가속, PGLite 2.6.0의 실제 동작, Photo Mode 촬영과 갤러리, RDF 종족 교체는 시험하지 않았다.
+- 1.7.104의 모드별 가속은 작은 구성에서만 [확인했다](verification/suitePhase3/RESULTS.md#17104-모드별-가속). 대형 모드팩과 셰이더 기능을 켠 PGLite는 시험하지 않았다.
+- Photo Mode 촬영과 갤러리는 시험하지 않았다. RDF가 이름 있는 NPC 5명의 종족을 바꾼 기록은 본체가 있을 때와 없을 때 같았지만, 화면의 얼굴은 비교하지 않았다.
 - 대형 구성에서 반복 로드 후 강제 이동할 때 설치와 미설치 양쪽에서 충돌한 이력이 있다. 원인은 미확정이다.
 - KID의 HighHeel 배포 수가 실행마다 499건과 503건으로 갈린다. 미설치에서도 나타난다. 원인은 미확정이다.
 - 다른 PC, 다른 모드팩, 장기 저장은 외부 사용자의 시험이 필요하다.

@@ -19,6 +19,8 @@ class Runtime7(unittest.TestCase):
         self.assertNotEqual(installed.RC2_DLL, installed.RC1_DLL)
         self.assertEqual(installed.RC4_DLL, pn.BUILDS[pn.RC4].lower())
         self.assertNotIn(installed.RC4_DLL, installed.PRIVATE_BUILDS)
+        self.assertEqual(installed.RC8_DLL, pn.BUILDS[pn.RC8].lower())
+        self.assertNotIn(installed.RC8_DLL, installed.PRIVATE_BUILDS)
         with TemporaryDirectory() as tmp, patch.object(pkg, 'pe_exports', return_value=pkg.EXPORTS):
             folder = Path(tmp)
             (folder / 'ActiveStartupSuite.dll').write_bytes(b'LoaderWindow1')
@@ -79,6 +81,14 @@ class Runtime7(unittest.TestCase):
         for text in (line, skip, line[:-1] + '2 ' + skip):
             with self.assertRaisesRegex(ValueError, '1.7.104'):
                 check_features(Path(), text, 'ae')
+        compass = ' module=CompassWait native=runtime_170104'
+        check_features(Path(), line + compass, 'ae', pn.RC8)
+        with self.assertRaisesRegex(ValueError, 'Compass ran'):
+            check_features(Path(), line + compass + '\nCNO_WAIT installed=true', 'ae', pn.RC8)
+        for text, release in ((line, pn.RC8), (line + ' ' + skip, pn.RC8), (line + ' ' + skip + compass, pn.RC8),
+                              (line + ' ' + skip + compass, pn.RC4)):
+            with self.assertRaisesRegex(ValueError, '1.7.104'):
+                check_features(Path(), text, 'ae', release)
 
     def test_compass_requires_both_se_objects(self):
         with TemporaryDirectory() as tmp:

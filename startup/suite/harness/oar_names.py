@@ -42,7 +42,7 @@ def evidence(mode, suite, tid):
             and "OAR_PROJECTS installed=" not in suite and "OAR_BATCH_START installed=" not in suite,
             "Missing or conflicting name scan")
     audit = mode == "audit"
-    init = re.search(rf"\] OAR_NAMES_SCAN installed=1 audit={str(audit).lower()} tid={tid} form=(BX|DI)$",
+    init = re.search(rf"\] OAR_NAMES_SCAN installed=1 audit={str(audit).lower()} tid={tid} form=(BX|DI|BX_R14|DI_RDX)$",
                      activations[0])
     counts = re.search(r"\] OAR_NAMES_RESULT loops=(\d+) visits=(\d+) checked=(\d+) skipped=(\d+) "
                        r"possible=(\d+) largest=(\d+) fallback=0 different=0 other=0 disable=0$", results[0])

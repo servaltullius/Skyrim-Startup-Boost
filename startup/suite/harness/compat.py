@@ -85,7 +85,7 @@ EXTRA = {
     "OARBatch": r"OAR_BATCH_START |OAR_BATCH ",
     "OARExit": r"OAR_EXIT ",
     "FCL": r"FCL_COMPLETION |FCL_DONE ",
-    "CNO": r"CNO_WAIT |CNO_DONE |CNO_EXIT ",
+    "CNO": r"CNO_WAIT |CNO_DONE |CNO_EXIT |SUITE_MODULE1 module=CompassWait native=",
     "SkyPatcher": r"StartupForms |FORM1 |FORMEND1 ",
 }
 

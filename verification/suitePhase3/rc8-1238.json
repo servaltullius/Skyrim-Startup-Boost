@@ -1,0 +1,1672 @@
+{
+ "date": "2026-12-23",
+ "core": "1.2.3.8",
+ "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+ "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+ "note": "Isolated launches. Times are not benchmarks.",
+ "void": {
+  "cases": [
+   "plain265",
+   "plain266",
+   "plain267",
+   "plain268"
+  ],
+  "why": "A test plugin that reports a 2560x1440 screen to the core had no name in its version data. SKSE asked whether to go on and the tester closed the game. plain298 to plain301 repeat them with the plugin fixed. The runs of the first build of 1.2.3.8 (58B06A47) are not listed: the core was built again after the independent review and every launch was repeated."
+ },
+ "runs": {
+  "plain243c": {
+   "core_sha256": null,
+   "exit_code": "0xC0000005",
+   "shared_files_restored": 2387,
+   "note": "Control without the core and the MO2 boost: the mods of plain300 with one more plugin and without the 4K overlays and the test plugin."
+  },
+  "plain244c": {
+   "core_sha256": null,
+   "exit_code": "0xC0000005",
+   "shared_files_restored": 2389,
+   "note": "Control without the core and the MO2 boost: the mods of plain270."
+  },
+  "plain245c": {
+   "core_sha256": null,
+   "exit_code": "0xC0000005",
+   "shared_files_restored": 2389,
+   "note": "Control without the core and the MO2 boost: the mods of plain272."
+  },
+  "plain246c": {
+   "core_sha256": null,
+   "exit_code": "0xC0000005",
+   "shared_files_restored": 2389,
+   "note": "Control without the core and the MO2 boost: the mods of plain298 without the 4K overlays and the test plugin."
+  },
+  "plain298": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "CRDW.FindFirstFileA": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 109,
+     "used": 0,
+     "different": 0
+    },
+    "MenuFonts.swf": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 5,
+     "used": 0,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "native",
+     "reason": "unsupported",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "Modex.cell_stream": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 7,
+     "used": 0,
+     "different": 0
+    },
+    "Wheeler.svg": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 67,
+     "used": 0,
+     "different": 0
+    },
+    "PhotoMode.wic": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 6,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 121,
+     "used": 0,
+     "different": 0
+    },
+    "KID.plugin_filter": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 2084,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent",
+    "MENU_FACE_RESULT ready=1 visits=10 eligible=5 used=0 checked=5 different=0 glyphs=37324 mask=124 sequence=9c9e832513d4817a other=0 disable=0",
+    "OAR_NAMES_RESULT loops=121 visits=203988 checked=121 skipped=0 possible=203867 largest=1719 fallback=0 different=0 other=0 disable=0",
+    "FCL_DONE skipped=0 polls=0 joined=1 disable=0 kept=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "note": "OAR 2.3.6, Wheeler 1.2, Photo Mode 1.9.1, SKSE Menu Framework 3.23, Modex 3.0.0, CRDW 1.1.4, KID 4.1.0 and Faster Cell Lookup 1.6 with Audit=1. Photo Mode shrinks six 4K overlays for a 2560x1440 screen. Everything is compared with the original and nothing is reused. The same mods end with this exit code without the core and the MO2 boost as well (plain246c)."
+  },
+  "plain299": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "CRDW.FindFirstFileA": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 4,
+     "used": 105,
+     "different": 0
+    },
+    "MenuFonts.swf": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 1,
+     "used": 4,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "native",
+     "reason": "unsupported",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "Modex.cell_stream": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 1,
+     "used": 6,
+     "different": 0
+    },
+    "Wheeler.svg": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 33,
+     "used": 34,
+     "different": 0
+    },
+    "PhotoMode.wic": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 1,
+     "used": 5,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 16,
+     "used": 177267,
+     "different": 0
+    },
+    "KID.plugin_filter": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 29,
+     "used": 2055,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent",
+    "MENU_FACE_RESULT ready=1 visits=10 eligible=5 used=4 checked=1 different=0 glyphs=37324 mask=124 sequence=9c9e832513d4817a other=0 disable=0",
+    "OAR_NAMES_RESULT loops=121 visits=26721 checked=16 skipped=177267 possible=203867 largest=1719 fallback=0 different=0 other=0 disable=0",
+    "FCL_DONE skipped=0 polls=0 joined=1 disable=0 kept=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 7개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 11초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "Modex | 셀 목록 | 6회 | 문자 변환 1,005회",
+     "KID | 플러그인 필터 | 2,055회 | 문자 변환 대상 없음",
+     "Photo Mode | 오버레이 | 5회",
+     "CRDW | 파일 검색 | 105회",
+     "SKSE Menu Framework | 메뉴 글꼴 | 4회",
+     "Wheeler | 아이콘 | 34회",
+     "OAR · 이름 | 이름 검색 | 177,267회",
+     "OAR · 정렬 | 미적용. 가속을 지원하지 않는 모드 버전 / 이 버전은 가속하지 않으므로 모드의 원래 방식으로 처리했습니다. 이상이 아니며 할 일은 없습니다. | "
+    ],
+    "others": "그 외 기능 6개 · 대상 없음 1 · 확인 불가 3 · 모드 미감지 2"
+   },
+   "note": "The mods of plain298 with the boosts in use. No cell table had to be built. The same mods end with this exit code without the core and the MO2 boost as well (plain246c)."
+  },
+  "plain300": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "PhotoMode.wic": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 2,
+     "used": 0,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 1424,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 121,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent",
+    "OAR_NAMES_RESULT loops=121 visits=203988 checked=121 skipped=0 possible=203867 largest=1719 fallback=0 different=0 other=0 disable=0",
+    "FCL_DONE skipped=0 polls=0 joined=1 disable=0 kept=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "note": "OAR 3.1.5, Photo Mode 2.0.2 and Faster Cell Lookup 1.7.1 with Audit=1. Photo Mode shrinks six 4K overlays for a 2560x1440 screen. Everything is compared with the original and nothing is reused. The same mods end with this exit code without the core and the MO2 boost as well (plain243c)."
+  },
+  "plain301": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "PhotoMode.wic": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 1,
+     "used": 1,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "verified",
+     "reason": "sample",
+     "checked": 1424,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 16,
+     "used": 177267,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent",
+    "OAR_NAMES_RESULT loops=121 visits=26721 checked=16 skipped=177267 possible=203867 largest=1719 fallback=0 different=0 other=0 disable=0",
+    "FCL_DONE skipped=0 polls=0 joined=1 disable=0 kept=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 2개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 8초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "Photo Mode | 오버레이 | 1회",
+     "OAR · 이름 | 이름 검색 | 177,267회"
+    ],
+    "others": "그 외 기능 12개 · 대상 없음 1 · 비교만 1 · 확인 불가 4 · 모드 미감지 6"
+   },
+   "note": "The mods of plain300 with the boosts in use. No cell table had to be built. The same mods end with this exit code without the core and the MO2 boost as well (plain243c)."
+  },
+  "plain269": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "OARRefresh.sort": {
+     "state": "native",
+     "reason": "runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "native",
+     "reason": "absent_runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "Modex.cell_stream": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 1,
+     "used": 5,
+     "different": 0
+    },
+    "PhotoMode.wic": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 1,
+     "used": 5,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent",
+    "OAR_DONE disable=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 3개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 14초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "Modex | 셀 목록 | 5회",
+     "Photo Mode | 오버레이 | 5회",
+     "OAR · 일괄 처리 | 중복 작업 생략 | 780회 | 추가 연동"
+    ],
+    "others": "그 외 기능 11개 · 미적용 2 · 확인 불가 4 · 모드 미감지 5"
+   },
+   "note": "Newer versions that already had their boosts: Photo Mode 2.0.3.1, Modex 2.2.1 and OAR 3.0.2."
+  },
+  "plain270": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "OARRefresh.sort": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 1424,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 121,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent",
+    "OAR_NAMES_RESULT loops=121 visits=203988 checked=121 skipped=0 possible=203867 largest=1719 fallback=0 different=0 other=0 disable=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "note": "OAR 3.1.6 with Audit=1. Everything is compared with the original and nothing is reused. The same mods end with this exit code without the core and the MO2 boost as well (plain244c)."
+  },
+  "plain271": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "OARRefresh.sort": {
+     "state": "verified",
+     "reason": "sample",
+     "checked": 1424,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 16,
+     "used": 177267,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent",
+    "OAR_NAMES_RESULT loops=121 visits=26721 checked=16 skipped=177267 possible=203867 largest=1719 fallback=0 different=0 other=0 disable=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 1개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 7초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "OAR · 이름 | 이름 검색 | 177,267회"
+    ],
+    "others": "그 외 기능 13개 · 비교만 1 · 확인 불가 5 · 모드 미감지 7"
+   },
+   "note": "OAR 3.1.6. The same mods end with this exit code without the core and the MO2 boost as well (plain244c)."
+  },
+  "plain272": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "OARRefresh.sort": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 1424,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 121,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent",
+    "OAR_NAMES_RESULT loops=121 visits=203988 checked=121 skipped=0 possible=203867 largest=1719 fallback=0 different=0 other=0 disable=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "note": "OAR 3.2.0 with Audit=1. Everything is compared with the original and nothing is reused. The same mods end with this exit code without the core and the MO2 boost as well (plain245c)."
+  },
+  "plain273": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "OARRefresh.sort": {
+     "state": "verified",
+     "reason": "sample",
+     "checked": 1424,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 16,
+     "used": 177267,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent",
+    "OAR_NAMES_RESULT loops=121 visits=26721 checked=16 skipped=177267 possible=203867 largest=1719 fallback=0 different=0 other=0 disable=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 1개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 6초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "OAR · 이름 | 이름 검색 | 177,267회"
+    ],
+    "others": "그 외 기능 13개 · 비교만 1 · 확인 불가 5 · 모드 미감지 7"
+   },
+   "note": "OAR 3.2.0. The same mods end with this exit code without the core and the MO2 boost as well (plain245c)."
+  },
+  "plain274": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 2045,
+     "used": 129719,
+     "different": 0
+    },
+    "Wheeler.svg": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 33,
+     "used": 34,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "PIXIMAGE1 33 8650752 16 17 0 0 0 3188700",
+    "RDF_RESULT calls=783 hits=777 released=777 missing=0 empty=6 other=0 different=0 invalid=0 paths=1ad1cd2622dbdb99 decisions=1ad1cd2622dbdb99",
+    "KID_DONE items=1042 candidates=968 total=2084 accepted=968 missed=0 fallback=0 disable=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 4개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 8초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "KID | 키워드 인덱스 | 968회",
+     "PGLite | 경로 판정 | 129,719회",
+     "Wheeler | 아이콘 | 34회",
+     "RDF | 모델 경로 | 777회 | 추가 연동"
+    ],
+    "others": "그 외 기능 10개 · 확인 불가 3 · 모드 미감지 7"
+   },
+   "note": "KID 3.4.0, RDF 1.5.8, PGLite 2.5.0 and Wheeler ctd-fix 1.0.1: listed versions that no other small run of this core uses on 1.6.1170. Community Shaders ends the game with this exit code without the core as well (plain179c and ae180c in rc8.json)."
+  },
+  "plain275": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 131764,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE installed=1 audit=true",
+    "RDF_RESULT calls=783 hits=0 released=0 missing=0 empty=6 other=0 different=0 invalid=0 paths=1ad1cd2622dbdb99 decisions=1ad1cd2622dbdb99"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "note": "RDF 1.5.6 and PGLite 2.4.0 with Audit=1. Everything is compared with the original and nothing is reused. Community Shaders ends the game with this exit code without the core as well (plain179c and ae180c in rc8.json)."
+  },
+  "plain276": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 2045,
+     "used": 129719,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "RDF_RESULT calls=783 hits=777 released=777 missing=0 empty=6 other=0 different=0 invalid=0 paths=1ad1cd2622dbdb99 decisions=1ad1cd2622dbdb99"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 2개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 7초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "PGLite | 경로 판정 | 129,719회",
+     "RDF | 모델 경로 | 777회 | 추가 연동"
+    ],
+    "others": "그 외 기능 12개 · 확인 불가 4 · 모드 미감지 8"
+   },
+   "note": "RDF 1.5.6 and PGLite 2.4.0. Community Shaders ends the game with this exit code without the core as well (plain179c and ae180c in rc8.json)."
+  },
+  "plain277": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 131764,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE installed=1 audit=true",
+    "RDF_RESULT calls=783 hits=0 released=0 missing=0 empty=6 other=0 different=0 invalid=0 paths=1ad1cd2622dbdb99 decisions=1ad1cd2622dbdb99"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "note": "RDF 1.5.1 and PGLite 2.3.1 with Audit=1. Everything is compared with the original and nothing is reused. Community Shaders ends the game with this exit code without the core as well (plain179c and ae180c in rc8.json)."
+  },
+  "plain278": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 2045,
+     "used": 129719,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "RDF_RESULT calls=783 hits=777 released=777 missing=0 empty=6 other=0 different=0 invalid=0 paths=1ad1cd2622dbdb99 decisions=1ad1cd2622dbdb99"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 2개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 8초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "PGLite | 경로 판정 | 129,719회",
+     "RDF | 모델 경로 | 777회 | 추가 연동"
+    ],
+    "others": "그 외 기능 12개 · 확인 불가 4 · 모드 미감지 8"
+   },
+   "note": "RDF 1.5.1 and PGLite 2.3.1. Community Shaders ends the game with this exit code without the core as well (plain179c and ae180c in rc8.json)."
+  },
+  "plain279": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 2045,
+     "used": 129719,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "RDF_RESULT calls=783 hits=777 released=777 missing=0 empty=6 other=0 different=0 invalid=0 paths=1ad1cd2622dbdb99 decisions=1ad1cd2622dbdb99"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 2개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 7초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "PGLite | 경로 판정 | 129,719회",
+     "RDF | 모델 경로 | 777회 | 추가 연동"
+    ],
+    "others": "그 외 기능 12개 · 확인 불가 4 · 모드 미감지 8"
+   },
+   "note": "RDF 1.6.0 and PGLite 2.6.0. Community Shaders ends the game with this exit code without the core as well (plain179c and ae180c in rc8.json)."
+  },
+  "plain280": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {},
+   "done": [
+    "RDF_PROBE skipped=absent",
+    "FCL_DONE skipped=0 polls=31 joined=1 disable=0 kept=1"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "note": "Faster Cell Lookup 1.7.1 with five plugins that add many cells. Audit=1 leaves the wait in place."
+  },
+  "plain281": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {},
+   "done": [
+    "RDF_PROBE skipped=absent",
+    "FCL_DONE skipped=1 polls=1 joined=1 disable=0 kept=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 1개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 9초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "Faster Cell Lookup | 대기 생략 | 1회 | 추가 연동"
+    ],
+    "others": "그 외 기능 13개 · 확인 불가 3 · 모드 미감지 10"
+   },
+   "note": "The mods of plain280 with the wait skipped. All 42 cell tables have the same bytes as in plain280."
+  },
+  "mods282": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {
+    "Modex.cell_stream": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 1,
+     "used": 7,
+     "different": 0
+    },
+    "PhotoMode.wic_icons": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 8,
+     "used": 129,
+     "different": 0
+    },
+    "KID.plugin_filter": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 19,
+     "used": 2065,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 3개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 10초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "Modex | 셀 목록 | 7회 | 문자 변환 981회",
+     "KID | 플러그인 필터 | 2,065회 | 문자 변환 대상 없음",
+     "Photo Mode | 시작 아이콘 | 129회 | 문자 변환 936회"
+    ],
+    "others": "그 외 기능 11개 · 확인 불가 3 · 모드 미감지 8"
+   },
+   "note": "1.6.1170 with the default mod set."
+  },
+  "se283": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": true,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {
+    "Wheeler.svg": {
+     "state": "native",
+     "reason": "runtime",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "native",
+     "reason": "runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "native",
+     "reason": "absent_runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=runtime",
+    "CNO_DONE skipped_waits=0 disable=0",
+    "CNO_EXIT installed=true",
+    "OAR_EXIT installed=true",
+    "PIXIMAGE1 67 17563648 16 51 0 0 0 6484500",
+    "FCL_DONE skipped=0 polls=0 joined=1 disable=0 kept=0",
+    "KID_DONE items=1041 candidates=968 total=2082 accepted=968 missed=0 fallback=0 disable=0",
+    "OAR_DONE disable=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 3개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 5초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "KID | 키워드 인덱스 | 968회",
+     "Wheeler | 아이콘 색 변환 | 51회",
+     "OAR · 일괄 처리 | 중복 작업 생략 | 780회 | 추가 연동"
+    ],
+    "others": "그 외 기능 11개 · 미적용 3 · 대상 없음 3 · 모드 미감지 5"
+   },
+   "note": "1.5.97 with the default mod set, through a world save and reload."
+  },
+  "se284": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {
+    "Wheeler.svg": {
+     "state": "native",
+     "reason": "runtime",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "native",
+     "reason": "runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "native",
+     "reason": "absent_runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=runtime",
+    "CNO_DONE skipped_waits=1 disable=0",
+    "CNO_EXIT installed=true",
+    "OAR_EXIT installed=true",
+    "PIXIMAGE1 67 17563648 67 0 0 0 0 13431100",
+    "FCL_DONE skipped=0 polls=31 joined=1 disable=0 kept=1",
+    "KID_DONE items=1624 candidates=968 total=3248 accepted=968 missed=0 fallback=0 disable=0",
+    "OAR_DONE disable=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "note": "Faster Cell Lookup 1.7.2 and Compass Navigation Overhaul 2.2.0 with five plugins that add many cells. Audit=1 leaves the wait of Faster Cell Lookup in place and compares every icon color."
+  },
+  "se285": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {
+    "Wheeler.svg": {
+     "state": "native",
+     "reason": "runtime",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "native",
+     "reason": "runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "native",
+     "reason": "absent_runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=runtime",
+    "CNO_DONE skipped_waits=1 disable=0",
+    "CNO_EXIT installed=true",
+    "OAR_EXIT installed=true",
+    "PIXIMAGE1 67 17563648 16 51 0 0 0 7659100",
+    "FCL_DONE skipped=1 polls=1 joined=1 disable=0 kept=0",
+    "KID_DONE items=1624 candidates=968 total=3248 accepted=968 missed=0 fallback=0 disable=0",
+    "OAR_DONE disable=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 5개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 8초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "KID | 키워드 인덱스 | 968회",
+     "Wheeler | 아이콘 색 변환 | 51회",
+     "Compass Navigation | 대기 생략 | 1회 | 추가 연동",
+     "Faster Cell Lookup | 대기 생략 | 1회 | 추가 연동",
+     "OAR · 일괄 처리 | 중복 작업 생략 | 780회 | 추가 연동"
+    ],
+    "others": "그 외 기능 9개 · 미적용 3 · 대상 없음 1 · 모드 미감지 5"
+   },
+   "note": "The mods of se284 with the boosts in use. All 42 cell tables have the same bytes as in se284."
+  },
+  "se286": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {
+    "Wheeler.svg": {
+     "state": "native",
+     "reason": "runtime",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "native",
+     "reason": "runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "native",
+     "reason": "absent_runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=runtime",
+    "CNO_DONE skipped_waits=0 disable=0",
+    "CNO_EXIT installed=true",
+    "OAR_EXIT installed=true",
+    "PIXIMAGE1 67 17563648 67 0 0 0 0 11376400",
+    "FCL_DONE skipped=0 polls=31 joined=1 disable=0 kept=1",
+    "KID_DONE items=1624 candidates=968 total=3248 accepted=968 missed=0 fallback=0 disable=0",
+    "OAR_DONE disable=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "note": "Faster Cell Lookup 1.7.1 with five plugins that add many cells. Audit=1."
+  },
+  "se287": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {
+    "Wheeler.svg": {
+     "state": "native",
+     "reason": "runtime",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "native",
+     "reason": "runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "native",
+     "reason": "absent_runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=runtime",
+    "CNO_DONE skipped_waits=0 disable=0",
+    "CNO_EXIT installed=true",
+    "OAR_EXIT installed=true",
+    "PIXIMAGE1 67 17563648 16 51 0 0 0 6590800",
+    "FCL_DONE skipped=1 polls=1 joined=1 disable=0 kept=0",
+    "KID_DONE items=1624 candidates=968 total=3248 accepted=968 missed=0 fallback=0 disable=0",
+    "OAR_DONE disable=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 4개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 7초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "KID | 키워드 인덱스 | 968회",
+     "Wheeler | 아이콘 색 변환 | 51회",
+     "Faster Cell Lookup | 대기 생략 | 1회 | 추가 연동",
+     "OAR · 일괄 처리 | 중복 작업 생략 | 780회 | 추가 연동"
+    ],
+    "others": "그 외 기능 10개 · 미적용 3 · 대상 없음 2 · 모드 미감지 5"
+   },
+   "note": "The mods of se286 with the wait skipped. All 42 cell tables have the same bytes as in se286."
+  },
+  "se288": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {
+    "Wheeler.svg": {
+     "state": "native",
+     "reason": "runtime",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "native",
+     "reason": "runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "native",
+     "reason": "absent_runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=runtime",
+    "CNO_DONE skipped_waits=0 disable=0",
+    "CNO_EXIT installed=true",
+    "OAR_EXIT installed=true",
+    "PIXIMAGE1 67 17563648 67 0 0 0 0 10246000",
+    "FCL_DONE skipped=0 polls=31 joined=1 disable=0 kept=1",
+    "KID_DONE items=1624 candidates=968 total=3248 accepted=968 missed=0 fallback=0 disable=0",
+    "OAR_DONE disable=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "note": "Faster Cell Lookup 1.6 with five plugins that add many cells. Audit=1."
+  },
+  "se289": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 27,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [],
+   "features": {
+    "Wheeler.svg": {
+     "state": "native",
+     "reason": "runtime",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "native",
+     "reason": "runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "native",
+     "reason": "absent_runtime_or_existing",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=runtime",
+    "CNO_DONE skipped_waits=0 disable=0",
+    "CNO_EXIT installed=true",
+    "OAR_EXIT installed=true",
+    "PIXIMAGE1 67 17563648 16 51 0 0 0 6941400",
+    "FCL_DONE skipped=1 polls=1 joined=1 disable=0 kept=0",
+    "KID_DONE items=1624 candidates=968 total=3248 accepted=968 missed=0 fallback=0 disable=0",
+    "OAR_DONE disable=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 4개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 6초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "KID | 키워드 인덱스 | 968회",
+     "Wheeler | 아이콘 색 변환 | 51회",
+     "Faster Cell Lookup | 대기 생략 | 1회 | 추가 연동",
+     "OAR · 일괄 처리 | 중복 작업 생략 | 780회 | 추가 연동"
+    ],
+    "others": "그 외 기능 10개 · 미적용 3 · 대상 없음 2 · 모드 미감지 5"
+   },
+   "note": "The mods of se288 with the wait skipped. All 42 cell tables have the same bytes as in se288."
+  },
+  "ae290": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 26,
+   "main_menu": true,
+   "world_save_reload": true,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [
+    "CompassWait"
+   ],
+   "features": {},
+   "done": [
+    "RDF_PROBE skipped=absent"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "공통 가속이 작동했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 7초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | "
+    ],
+    "others": "그 외 기능 14개 · 미적용 1 · 확인 불가 3 · 모드 미감지 10"
+   },
+   "note": "1.7.104 with the default mod set, through a world save and reload."
+  },
+  "ae291": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 26,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [
+    "CompassWait"
+   ],
+   "features": {
+    "MenuFonts.swf": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 1,
+     "used": 2,
+     "different": 0
+    },
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 2774,
+     "used": 222326,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent",
+    "MENU_FACE_RESULT ready=1 visits=11 eligible=3 used=2 checked=1 different=0 glyphs=19623 mask=100 sequence=e1fd581870fcf301 other=0 disable=0",
+    "FCL_DONE skipped=1 polls=1 joined=1 disable=0 kept=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 3개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 18초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "PGLite | 경로 판정 | 222,326회",
+     "SKSE Menu Framework | 메뉴 글꼴 | 2회",
+     "Faster Cell Lookup | 대기 생략 | 1회 | 추가 연동"
+    ],
+    "others": "그 외 기능 11개 · 미적용 1 · 확인 불가 2 · 모드 미감지 8"
+   },
+   "note": "PGLite 2.4.0, SKSE Menu Framework 3.23 and Faster Cell Lookup 1.7.1 with five plugins that add many cells. Community Shaders ends the game with this exit code without the core as well (plain179c and ae180c in rc8.json)."
+  },
+  "ae292": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 26,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [
+    "CompassWait"
+   ],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 2211,
+     "used": 150753,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 1개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 17초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "PGLite | 경로 판정 | 150,753회"
+    ],
+    "others": "그 외 기능 13개 · 미적용 1 · 확인 불가 3 · 모드 미감지 9"
+   },
+   "note": "PGLite 2.3.1. Community Shaders ends the game with this exit code without the core as well (plain179c and ae180c in rc8.json)."
+  },
+  "ae293": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 26,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "native_by_runtime": [
+    "CompassWait"
+   ],
+   "features": {},
+   "done": [
+    "RDF_PROBE skipped=absent"
+   ],
+   "shared_files_restored": 2399,
+   "message_box": "title: SKSE Plugin Loader (2.3.1) 예(&Y) 아니요(&N) A DLL plugin has failed to load correctly. If a new version of Skyrim was just released, the plugin needs to be updated. Please check the mod's webpage for updates. CompassNavigationOverhaul.dll: must be recompiled for new address library Continuing to load may result in lost save data or other undesired behavior. Exit game? (yes highly suggested)",
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "공통 가속이 작동했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 9초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | "
+    ],
+    "others": "그 외 기능 14개 · 미적용 1 · 확인 불가 3 · 모드 미감지 10"
+   },
+   "note": "Only Compass Navigation Overhaul 2.2.0. The tester chose No in the SKSE message, which asks whether to exit."
+  },
+  "ae294": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 26,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [
+    "CompassWait"
+   ],
+   "features": {
+    "MenuFonts.swf": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 1,
+     "used": 2,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "verified",
+     "reason": "sample",
+     "checked": 1424,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 16,
+     "used": 177267,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent",
+    "MENU_FACE_RESULT ready=1 visits=11 eligible=3 used=2 checked=1 different=0 glyphs=19623 mask=100 sequence=e1fd581870fcf301 other=0 disable=0",
+    "OAR_NAMES_RESULT loops=121 visits=26721 checked=16 skipped=177267 possible=203867 largest=1719 fallback=0 different=0 other=0 disable=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 2개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 11초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "SKSE Menu Framework | 메뉴 글꼴 | 2회",
+     "OAR · 이름 | 이름 검색 | 177,267회"
+    ],
+    "others": "그 외 기능 12개 · 미적용 1 · 비교만 1 · 확인 불가 4 · 모드 미감지 6"
+   },
+   "note": "OAR 3.2.1 and SKSE Menu Framework 3.24. The same exit code without the core as well (ae208c in rc8.json)."
+  },
+  "ae295": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 26,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [
+    "CompassWait"
+   ],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 2228,
+     "used": 152912,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent",
+    "FCL_DONE skipped=1 polls=1 joined=1 disable=0 kept=0"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 2개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 17초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "PGLite | 경로 판정 | 152,912회",
+     "Faster Cell Lookup | 대기 생략 | 1회 | 추가 연동"
+    ],
+    "others": "그 외 기능 12개 · 미적용 1 · 확인 불가 2 · 모드 미감지 9"
+   },
+   "note": "PGLite 2.6.0, Faster Cell Lookup 1.7.2 and Community Shaders 2.0.3. A cell table took long enough to need the wait, which was skipped. Community Shaders ends the game with this exit code without the core as well (plain179c and ae180c in rc8.json)."
+  },
+  "ae296": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 26,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [
+    "CompassWait"
+   ],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 2211,
+     "used": 150753,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "RDF_RESULT calls=791 hits=785 released=785 missing=0 empty=6 other=0 different=0 invalid=0 paths=f22b09c7ba6f6b64 decisions=f22b09c7ba6f6b64"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 2개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 9초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "PGLite | 경로 판정 | 150,753회",
+     "RDF | 모델 경로 | 785회 | 추가 연동"
+    ],
+    "others": "그 외 기능 12개 · 미적용 1 · 확인 불가 3 · 모드 미감지 8"
+   },
+   "note": "RDF 1.6.0 and PGLite 2.6.0. Community Shaders ends the game with this exit code without the core as well (plain179c and ae180c in rc8.json)."
+  },
+  "ae297": {
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "modules": 26,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "native_by_runtime": [
+    "CompassWait"
+   ],
+   "features": {
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 2211,
+     "used": 150753,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE skipped=absent"
+   ],
+   "shared_files_restored": 2399,
+   "setup_sha256": "9e060cb60a2471c9bdadd7bfe835ab4db06eecc6ef5a28eb482dbdcbadb2dc3a",
+   "setup": {
+    "headline": "모드 기능 1개를 가속했습니다",
+    "hint": "게임 가속이 로드된 뒤 메인 메뉴까지 6초 걸렸습니다. 더 할 일은 없습니다.",
+    "used": [
+     "공통 가속 | 파일 읽기, 문자열, 형 변환 | ",
+     "PGLite | 경로 판정 | 150,753회"
+    ],
+    "others": "그 외 기능 13개 · 미적용 1 · 확인 불가 3 · 모드 미감지 9"
+   },
+   "note": "PGLite 2.5.0. Community Shaders ends the game with this exit code without the core as well (plain179c and ae180c in rc8.json)."
+  },
+  "T417": {
+   "mode": "installed",
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "restored": true,
+   "menu_s": 64.188,
+   "features": {
+    "CRDW.FindFirstFileA": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 158,
+     "used": 19149,
+     "different": 0
+    },
+    "MenuFonts.swf": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 1,
+     "used": 6,
+     "different": 0
+    },
+    "Modex.cell_stream": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 67,
+     "used": 4194,
+     "different": 0
+    },
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 6834,
+     "used": 737885,
+     "different": 0
+    },
+    "PhotoMode.wic_icons": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 5,
+     "used": 132,
+     "different": 0
+    },
+    "Wheeler.svg": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 61,
+     "used": 1829,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 47871,
+     "used": 10118524,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 102,
+     "used": 512635499,
+     "different": 0
+    },
+    "KID.plugin_filter": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 340,
+     "used": 76292,
+     "different": 0
+    }
+   },
+   "first_load_s": 22.525,
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "MENU_FACE_RESULT ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+    "IMAGES installed=1 audit=false tid=73996",
+    "PHOTO_RESIZE installed=0 native=0 checked=0 used=0 different=0 disable=0",
+    "IMAGE_RESULT ready=1 other=0 disable=0",
+    "OAR_NAMES_RESULT loops=22141 visits=2311173 checked=102 skipped=512635499 possible=514924531 largest=29041 fallback=0 different=0 other=0 disable=0",
+    "RDF_RESULT calls=33290 hits=30226 released=30226 missing=1625 empty=1439 other=0 different=0 invalid=0 paths=84ff2ad86f0ee8d6 decisions=a7513c3f337d9eb8",
+    "FCL_DONE skipped=1 polls=1 joined=1 disable=0 kept=0"
+   ],
+   "exit_code": "0x00000000",
+   "note": "Main profile with its own mods, only the core replaced. KID 5.0.1 gave every keyword to the same number of items as with the first build of this core (T414)."
+  },
+  "T418": {
+   "mode": "installed",
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "restored": true,
+   "menu_s": 119.3,
+   "features": {
+    "CRDW.FindFirstFileA": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 19307,
+     "used": 0,
+     "different": 0
+    },
+    "MenuFonts.swf": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 7,
+     "used": 0,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "native",
+     "reason": "unsupported",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "Modex.cell_stream": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 4261,
+     "used": 0,
+     "different": 0
+    },
+    "PGLite.PathMatchSpecW": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 744719,
+     "used": 0,
+     "different": 0
+    },
+    "Wheeler.svg": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 1890,
+     "used": 0,
+     "different": 0
+    },
+    "PhotoMode.wic": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 21,
+     "used": 0,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 22141,
+     "used": 0,
+     "different": 0
+    },
+    "KID.plugin_filter": {
+     "state": "verified",
+     "reason": "audit",
+     "checked": 455582,
+     "used": 0,
+     "different": 0
+    }
+   },
+   "done": [
+    "RDF_PROBE installed=1 audit=true",
+    "MENU_FACE_RESULT ready=1 visits=16 eligible=7 used=0 checked=7 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+    "IMAGES installed=1 audit=true tid=106024",
+    "PHOTO_RESIZE installed=1 native=0 checked=21 used=0 different=0 disable=0",
+    "IMAGE_RESULT ready=1 other=0 disable=0",
+    "OAR_NAMES_RESULT loops=22141 visits=514946672 checked=22141 skipped=0 possible=514924531 largest=29041 fallback=0 different=0 other=0 disable=0",
+    "RDF_RESULT calls=33290 hits=0 released=0 missing=1625 empty=1439 other=0 different=0 invalid=0 paths=84ff2ad86f0ee8d6 decisions=a7513c3f337d9eb8",
+    "FCL_DONE skipped=0 polls=31 joined=1 disable=0 kept=1"
+   ],
+   "exit_code": "0x00000000",
+   "note": "Main profile with nine older mod versions on a 2560x1440 screen. Every boost compares everything with the original and nothing is reused. Photo Mode 1.9.1 shrank 21 4K overlays."
+  },
+  "T419": {
+   "mode": "installed",
+   "core_sha256": "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a",
+   "restored": true,
+   "menu_s": 81.0,
+   "features": {
+    "CRDW.FindFirstFileA": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 158,
+     "used": 19149,
+     "different": 0
+    },
+    "MenuFonts.swf": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 1,
+     "used": 6,
+     "different": 0
+    },
+    "OARRefresh.sort": {
+     "state": "native",
+     "reason": "unsupported",
+     "checked": 0,
+     "used": 0,
+     "different": 0
+    },
+    "Modex.cell_stream": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 67,
+     "used": 4194,
+     "different": 0
+    },
+    "PGLite.PathMatchSpecW": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 6834,
+     "used": 737885,
+     "different": 0
+    },
+    "Wheeler.svg": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 61,
+     "used": 1829,
+     "different": 0
+    },
+    "PhotoMode.wic": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 1,
+     "used": 20,
+     "different": 0
+    },
+    "OARNames.first_match": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 102,
+     "used": 512635499,
+     "different": 0
+    },
+    "KID.plugin_filter": {
+     "state": "active",
+     "reason": "applied",
+     "checked": 1931,
+     "used": 453651,
+     "different": 0
+    }
+   },
+   "first_load_s": 21.924,
+   "done": [
+    "RDF_PROBE installed=1 audit=false",
+    "MENU_FACE_RESULT ready=1 visits=16 eligible=7 used=6 checked=1 different=0 glyphs=49517 mask=127 sequence=b36633e703a80ad7 other=0 disable=0",
+    "IMAGES installed=1 audit=false tid=111200",
+    "PHOTO_RESIZE installed=1 native=0 checked=1 used=20 different=0 disable=0",
+    "IMAGE_RESULT ready=1 other=0 disable=0",
+    "OAR_NAMES_RESULT loops=22141 visits=2311173 checked=102 skipped=512635499 possible=514924531 largest=29041 fallback=0 different=0 other=0 disable=0",
+    "RDF_RESULT calls=33290 hits=30226 released=30226 missing=1625 empty=1439 other=0 different=0 invalid=0 paths=84ff2ad86f0ee8d6 decisions=a7513c3f337d9eb8",
+    "FCL_DONE skipped=1 polls=1 joined=1 disable=0 kept=0"
+   ],
+   "exit_code": "0x00000000",
+   "note": "The mods of T418 with the boosts in use, through the first load. All 2,243 cell tables have the same bytes as in T418. KID 4.1.0 gave two keywords to other numbers of items than in T418 (HighHeel 503 and 499, HT_ArmorFaceMask 11 and 62): KID orders its keywords before it distributes them and that order changes between launches. The boost only answers rules made of plugin names."
+  }
+ }
+}

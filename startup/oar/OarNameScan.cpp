@@ -13,6 +13,8 @@ namespace startup::suite::OarNameScan {
     extern "C" {
         void OarEntryBX();
         void OarEntryDI();
+        void OarEntryBX_R14();
+        void OarEntryDI_RDX();
         void* OarNameNative{};
         std::uintptr_t OarNameReturn{};
     }
@@ -105,7 +107,8 @@ namespace startup::suite::OarNameScan {
         }
         target=reinterpret_cast<void*>(site.getter);
         OarNameReturn=site.after;
-        auto entry=site.loop==Loop::di ? &OarEntryDI : &OarEntryBX;
+        constexpr decltype(&OarEntryBX) entries[]{nullptr,&OarEntryBX,&OarEntryDI,&OarEntryBX_R14,&OarEntryDI_RDX};
+        const auto entry=entries[static_cast<int>(site.loop)];
         void* targets[]{target};
         HookAttempt trace;
         if (SuiteMinHook::initialize()!=MH_OK ||
@@ -120,7 +123,7 @@ namespace startup::suite::OarNameScan {
             gate.session.blocks=&OarBlockPrefix;
         gate.start(owner,settings().audit(Module::OarNameScan));
         SKSE::log::info("OAR_NAMES_SCAN installed=1 audit={} tid={} form={}",
-                        gate.session.audit,owner,site.loop==Loop::di?"DI":"BX");
+                        gate.session.audit,owner,name(site.loop));
     }
 
     void finish() {

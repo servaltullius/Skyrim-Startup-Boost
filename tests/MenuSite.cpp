@@ -121,9 +121,10 @@ int check(HMODULE mod) {
     return 0;
 }
 
+// Any number of supported builds.
 int wmain(int argc,wchar_t** argv) {
-    if (argc!=2) return 1;
-    for (int i=1;i<=1;++i) {
+    if (argc<2) return 1;
+    for (int i=1;i<argc;++i) {
         const auto file=CreateFileW(argv[i],GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,
                                     nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr);
         if (file==INVALID_HANDLE_VALUE) return 2;
@@ -135,7 +136,7 @@ int wmain(int argc,wchar_t** argv) {
         if (!base) return 4;
         const auto rc=check(static_cast<HMODULE>(base));
         if (!UnmapViewOfFile(base)) return 5;
-        if (rc) return rc;
+        if (rc) { std::printf("file %d failed with %d\n",i,rc); return rc; }
     }
     return 0;
 }

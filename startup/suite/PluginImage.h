@@ -46,6 +46,46 @@ namespace startup::suite {
             return false;
         }
 
+        // A readable description of compiled code. Two hex digits are a literal
+        // byte and ?? is any byte. The other tokens name a value by one letter,
+        // and every use of one name must agree:
+        //   @x  target of a rel32      +x  target of a rel8     :x  this position
+        //   =x  a disp32               .x  a signed disp8
+        // Zero is never a valid value.
+        struct Names {
+            Index value[26]{};
+            Index operator[](char name) const { return value[name-'a']; }
+            bool agree(char name, Index found) {
+                auto& known = value[name-'a'];
+                if (!found || (known && known != found)) return false;
+                known = found;
+                return true;
+            }
+        };
+        static constexpr Index size(std::string_view text) {
+            Index n{};
+            for (std::size_t i=0; i<text.size(); i+=3)
+                n += text[i]==':' ? 0 : text[i]=='@' || text[i]=='=' ? 4 : 1;
+            return n;
+        }
+        bool pattern(Index at, std::string_view text, Names& names) const {
+            const auto digit = [](char c) { return c<='9' ? c-'0' : c-'A'+10; };
+            if (!code.contains(at,size(text))) return false;
+            for (std::size_t i=0; i<text.size(); i+=3) {
+                const auto kind = text[i], name = text[i+1];
+                switch (kind) {
+                case ':': if (!names.agree(name,at)) return false; break;
+                case '@': at+=4; if (!names.agree(name,relative(at))) return false; break;
+                case '=': if (!names.agree(name,read<std::uint32_t>(at))) return false; at+=4; break;
+                case '+': ++at; if (!names.agree(name,at+static_cast<std::int8_t>(data[at-1]))) return false; break;
+                case '.': if (!names.agree(name,static_cast<Index>(static_cast<std::int8_t>(data[at])))) return false; ++at; break;
+                case '?': ++at; break;
+                default: if (data[at++] != digit(kind)*16+digit(name)) return false;
+                }
+            }
+            return true;
+        }
+
         static bool readable(const void* address, std::size_t size, HMODULE image) {
             MEMORY_BASIC_INFORMATION info{};
             if (!size || !VirtualQuery(address,&info,sizeof(info)) || info.AllocationBase != image ||

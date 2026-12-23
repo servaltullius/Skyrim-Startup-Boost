@@ -1,6 +1,12 @@
-# Skyrim Startup Boost – SKSE | RC 7 and previous test releases
+# Skyrim Startup Boost – SKSE | RC 8 and previous test releases
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
+
+## RC 8 · 1.2.3.8
+
+Use `Boost-1.2.3.8-rc.8-Sources.zip` with the Test 6 dependencies and follow the Test 6 build with `-Runtime170104`. The build runs the native tests before it links the DLL. `tests/Universal.cpp` checks every order of the seven menu font requests. Check the result with `python -B tests/check_universal_exports.py --rc8 <DLL>` and pack the MO2 archive with `python -B -X utf8 -m startup.suite.package_nexus <DLL-directory> --rc8`. The packager accepts only the tested DLL and INI.
+
+For Full, put the core archive, the sources and the Test 6 dependencies in BASE/fullRC8/release/publish, create BASE/fullRC8/installer and run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC8/installer`. The output is fullRC8/release/github. Setup 5 is Setup 4 with the new core pins. The installer sources ship in Docs/Manager. The RC 7 section covers the compiler and the helper tests.
 
 ## RC 7 Full · 1.2.3.6
 
@@ -105,7 +111,7 @@ $trial = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGui
 ./startup/trace/build-msvc.ps1 -ActiveStartupSuite -TestStartupSuite -NexusTrial -Universal -RaceProbeTrial -ArchiveTrial -BuildRoot $trial.FullName -PrebuiltLibDir $lib
 ```
 
-Keep the generated ActiveStartupSuite.dll and ActiveStartupSuite.ini together. The DLL contains the model check. No separately patched RaceSwapper DLL or private symbols are required. On Steam 1.6.1170, the check requires both PGLite and RaceSwapper and a single recognizable existence test. Unsupported patterns keep the original file access. The check stays inactive on 1.5.97. In an isolated profile set Audit=1 in [RaceModelProbe] to compare the original file opens, then Audit=0 to measure acceleration. See the [later measurements](verification/suitePhase3/full1231.json). Public Test 5 package pins remain unchanged.
+Keep the generated ActiveStartupSuite.dll and ActiveStartupSuite.ini together. The DLL contains the model check. No separately patched RaceSwapper DLL or private symbols are required. On Steam 1.6.1170, the check requires both PGLite and RaceSwapper and a single recognizable existence test. Unsupported patterns keep the original file access. The check stays inactive on 1.5.97. The 1.2.3.8 core also recognizes RDF 1.5.1, 1.5.6 and 1.6.0, and runs on 1.7.104 with RDF 1.6.0. In an isolated profile set Audit=1 in [RaceModelProbe] to compare the original file opens, then Audit=0 to measure acceleration. See the [later measurements](verification/suitePhase3/full1231.json). Public Test 5 package pins remain unchanged.
 
 ## Test 4 · one SKSE plugin for Steam 1.5.97 and 1.6.1170
 

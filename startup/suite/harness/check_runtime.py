@@ -7,9 +7,10 @@ import re
 
 from .check_exit import check_exit, check_oar_exit
 from .compat import ROUTES, decisions, text_decisions
-from ..package_nexus import BUILDS, RC1, RC2, RC3, RC4, TEST7, TEST7_INI
+from ..package_nexus import BUILDS, RC1, RC2, RC3, RC4, RC8, TEST7, TEST7_INI
 
-METADATA = {TEST7: "01020032", RC1: "01020033", RC2: "01020034", RC3: "01020035", RC4: "01020036"}
+METADATA = {TEST7: "01020032", RC1: "01020033", RC2: "01020034", RC3: "01020035", RC4: "01020036", RC8: "01020038"}
+DEDICATED = (RC4, RC8)  # Cell stream, KID file filter and startup icons.
 
 RUNTIMES = {
     'se': ('1.5.97', '2.0.20', '01050610', 27),
@@ -31,7 +32,7 @@ def check_runtime(run: Path, fixture: str, *, release=TEST7, mods=None):
     require(release in METADATA, "Unknown runtime build")
     require(mods is None or (fixture == 'prev' and (
             (release == RC1 and mods in ('before', 'after')) or
-            (release == RC4 and mods in ('before', 'combined')) or
+            (release in DEDICATED and mods in ('before', 'combined')) or
             (release in (RC2, RC3) and mods in ('before', 'after', 'combined')))),
             'Unexpected update profile')
     version, skse, packed, modules = RUNTIMES[fixture]
@@ -82,16 +83,16 @@ def check_runtime(run: Path, fixture: str, *, release=TEST7, mods=None):
     loader = read(logs / 'ActiveStartupSuite.Loader.log')
     mapped = re.search(r'\[PluginFileMap\] SUMMARY at kPostLoadGame: on, files mapped ([1-9]\d*) ', loader)
     require(mapped and not re.search(r'(?:MISMATCHES|pageErrors|iatTamper) [1-9]', loader), 'Loader mismatch')
-    if release in (RC1, RC2, RC3, RC4):
+    if release in (RC1, RC2, RC3, *DEDICATED):
         require('LoaderWindow1' not in suite, 'Experimental loader window in RC')
         check_rc_routes(suite, fixture, mods, release)
         if mods:
             check_mod_update(logs, overlay, mods, release)
-    if release in (RC2, RC3, RC4):
+    if release in (RC2, RC3, *DEDICATED):
         check_text_routes(suite, mods, release)
         if mods:
             check_shared_work(loader)
-    check_features(logs, suite, fixture)
+    check_features(logs, suite, fixture, release)
     if fixture == 'se':
         check_oar_exit(run, menu_preload=True, reload=True, modules=modules)
     start, ready = (datetime.fromisoformat(read(run / name).strip()) for name in ('start.utc', 'menu-ready.utc'))
@@ -138,10 +139,12 @@ def check_counters(suite, fixture):
     return dict(child_calls=int(cols[0]), child_direct=int(cols[6]), font_hits=hits)
 
 
-def check_features(logs: Path, suite: str, fixture: str):
+def check_features(logs: Path, suite: str, fixture: str, release=TEST7):
     if fixture == 'ae':
         require('SUITE_RUNTIME version=1.7.104 address_library=5' in suite and
-                'module=RaceModelProbe native=runtime_170104' in suite, 'Missing 1.7.104 policy')
+                re.findall(r'module=(\w+) native=runtime_170104', suite) ==
+                ['CompassWait' if release == RC8 else 'RaceModelProbe'], 'Missing 1.7.104 policy')
+        require(release != RC8 or not re.search(r'\bCNO_(?:WAIT|DONE|EXIT) ', suite), 'Compass ran on 1.7.104')
     if fixture == 'se':
         require(re.search(r'CNO_DONE skipped_waits=\d+ disable=0\b', suite) and
                 'CNO_EXIT installed=true' in suite and
@@ -164,7 +167,7 @@ def check_shared_work(loader):
 def check_text_routes(suite, mods, release=RC2):
     rows = text_decisions(suite)
     expected = {'Modex', 'PhotoMode'} if mods == 'combined' else {'Modex'} if mods == 'after' else set()
-    if release in (RC3, RC4) and mods in ('combined', 'after'):
+    if release in (RC3, *DEDICATED) and mods in ('combined', 'after'):
         expected.add('KID')
     require(rows.keys() == expected, 'Unexpected or missing text integration')
     for name, row in rows.items():
@@ -180,8 +183,8 @@ def check_text_routes(suite, mods, release=RC2):
 
 def check_rc_routes(suite, fixture, mods=None, release=RC3):
     rows = decisions(suite)
-    updated = release == RC4 and mods == 'combined'
-    dedicated = release == RC4 and mods in ('before', 'combined')
+    updated = release in DEDICATED and mods == 'combined'
+    dedicated = release in DEDICATED and mods in ('before', 'combined')
     expected_routes = dict(ROUTES)
     if updated:
         expected_routes.update(PhotoMode='wic_icons', KID='plugin_filter')
@@ -215,7 +218,7 @@ def check_mod_update(logs, overlay, mods, release=RC3):
     skse = read(logs / 'skse64.log')
     binaries = {'Modex.dll': pair[0], 'po3_KeywordItemDistributor.dll': pair[1],
                 'po3_Tweaks.dll': '41a1bf46ce1f44784e112da46b6092a9335f80016d7b4359d68c509ee639864b'}
-    if release == RC4 and old:
+    if release in DEDICATED and old:
         binaries['po3_PhotoMode.dll'] = 'a3599e46d8b7321075d795ba881d265cd543ffc515c3b041f4b6e90f3a63d024'
     if mods == 'combined':
         binaries.update({
@@ -237,16 +240,16 @@ def check_mod_update(logs, overlay, mods, release=RC3):
             re.findall(r'(BoostTestBook\w*) .*?added to (\d+/\d+)', kid) ==
             [('BoostTestBook', '821/1042'), ('BoostTestBookTwo', '147/1042')], 'KID distribution changed')
     suite = read(logs / 'ActiveStartupSuite.log')
-    require(('KID_INDEX skipped=absent_or_unsupported' in suite) == (not old and release != RC4)
+    require(('KID_INDEX skipped=absent_or_unsupported' in suite) == (not old and release not in DEDICATED)
             and ('KID_INDEX installed=true' in suite) == old, 'Unexpected KID activation')
-    if release == RC4:
+    if release in DEDICATED:
         require('MODEX_CELL_RESULT visits=8 eligible=8 used=7 checked=1 records=76682 named=3489 '
-                'different=0 other=0 disable=0 sequence=1cc94d810c1d0693' in suite, 'Changed RC4 cell stream')
+                'different=0 other=0 disable=0 sequence=1cc94d810c1d0693' in suite, 'Changed cell stream')
     if old:
         require('KID_DONE items=1042 candidates=968 total=2084 accepted=968 missed=0 fallback=0 disable=0' in suite
-                and (release == RC4 or 'MODEX_CELL_RESULT visits=5 eligible=5 used=4 checked=1' in suite),
+                and (release in DEDICATED or 'MODEX_CELL_RESULT visits=5 eligible=5 used=4 checked=1' in suite),
                 'Missing active feature evidence')
-    elif release == RC4:
+    elif release in DEDICATED:
         require('KID_DONE' not in suite and re.search(r'KID_FILTER workers=[1-9]\d* criteria=1 disable=0\b', suite)
                 and sum(decisions(suite)['KID'][k] for k in ('checked', 'used')) == 2084,
                 'New dedicated routes missing or legacy KID unexpectedly active')

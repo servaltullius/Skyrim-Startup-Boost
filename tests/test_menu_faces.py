@@ -1,6 +1,26 @@
+import re
 import unittest
+from pathlib import Path
 
 from startup.suite.harness import installed, oar_names
+
+
+class NativeModules(unittest.TestCase):
+    def test_modules_that_map_a_mod_early_stay_native_on_170104(self):
+        # SKSE 2.3.1 refuses mods without Address Library 5. Mapping such a DLL
+        # ourselves runs its startup code anyway and closes the game.
+        root = Path(__file__).parents[1] / "startup"
+        config = (root / "suite/SuiteConfig.h").read_text(encoding="utf-8")
+        native = re.search(r"native104\{(.*?)\};", config)[1]
+        namespaces = set()
+        for folder in ("suite", "compass", "fonts", "kid", "oar", "patterns", "pixels", "records", "walkcache"):
+            for path in (root / folder).glob("*.cpp"):
+                text = path.read_text(encoding="utf-8")
+                if re.search(r"\bLoadLibrary(Ex)?[AW]?\(", text):
+                    namespaces.add(re.search(r"namespace startup::suite::(\w+)", text)[1])
+        self.assertEqual(namespaces, {"CompassWait"})
+        for name in namespaces:
+            self.assertIn("Module::" + name, native)
 
 
 class MenuFaces(unittest.TestCase):

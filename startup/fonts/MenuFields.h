@@ -29,6 +29,12 @@ namespace startup::suite::MenuFaces {
         std::memcpy(&v,p,sizeof(v));
         return v;
     }
+    // No session reuses a prepared face before one live comparison with the
+    // original parser. The font setup decides which request comes first. Also
+    // compare the first prepared request and each newly recompressed library.
+    inline bool needsComparison(bool audit,unsigned checked,unsigned index,bool newLayout) noexcept {
+        return audit || !checked || !index || newLayout;
+    }
     inline std::size_t glyphCount(const Buffer& faces) noexcept {
         const auto n=faces.count(144);
         if (n>8) return SIZE_MAX;

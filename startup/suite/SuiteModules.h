@@ -1,6 +1,8 @@
 #pragma once
 
 #include "SuiteConfig.h"
+#include "CallGraph.h"
+#include <array>
 
 namespace startup::suite {
     struct LegacyFile {
@@ -199,7 +201,11 @@ namespace startup::suite {
 #endif
     using Message = SKSE::MessagingInterface::Message;
 #ifdef STARTUP_PHASE3
-    namespace WheelerPixels { void onEvent(Message*); }
+    namespace WheelerPixels {
+        void onEvent(Message*);
+        // The two calls inside Wheeler's rasterizer that lead out of its DLL now.
+        std::array<CallGraph::Redirect,2> redirects() noexcept;
+    }
 #endif
     namespace ActiveStartup {
         void onLoad();

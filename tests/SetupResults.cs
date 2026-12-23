@@ -7,6 +7,8 @@ using System.Text;
 using State=RunResults.State;
 
 static class SetupResultsTests {
+    // The helper ignores the log of any other core, so the record names the core inside the tested EXE.
+    static readonly string Banner="ActiveStartupSuite v"+CoreInstall.Name.Split(' ')[5].Replace('.','-');
     static string log,summary;
     static StringBuilder detail;
     static bool warning;
@@ -17,12 +19,52 @@ static class SetupResultsTests {
     }
     static RunResults Read(string rows,bool menu=true) {
         var report=new RunResults();
-        File.WriteAllText(log,"[10:15:01.001] [1] [I] ActiveStartupSuite v1-2-3-6\n"+
+        File.WriteAllText(log,"[10:15:01.001] [1] [I] "+Banner+"\n"+
             "SUITE_INIT1 disabled=0 pid=7401\n"+rows+"\nSUITE_MENU1 pid="+(menu?7401:5)+"\n");
         summary=SetupPlan.ReadLaunch(log,DateTime.MinValue,detail=new StringBuilder(),out warning,"1.6.1170",report);
         return report;
     }
     static RunResults.Entry Get(this RunResults r,string name){return r.Rows.Single(row=>row.Id==name);}
+    // Wheeler converts icon colors apart from the early icons that SUITE_COMPAT counts. Both launches below are real.
+    static void Pixels(string idle) {
+        const string image="PIXIMAGE1 67 17563648 16 51 0 0 0 6984500",line="PIXLINE1 32390 7180298 1055 31335 0 0 0 2348300",end="PIXEND1 false 0";
+        string pixels=image+"\n"+line+"\n"+end+"\n";
+        var r=Read(pixels+idle);
+        Require(r.Get("Wheeler").Status==State.Used && r.Get("Wheeler").Uses==51 && r.Active==1 && !warning,"Icon colors without early icons");
+        Require(r.Diagnostics().Contains("아이콘 색 변환  ·  51회") && detail.ToString().Contains("Wheeler    가속 사용"),"Icon colors in the record");
+        r=Read(pixels+idle.Replace("native reason=no_eligible_input checked=0 used=0","active reason=applied checked=61 used=1829"));
+        Require(r.Get("Wheeler").Uses==1829 && r.Get("Wheeler").Task=="아이콘" && r.Active==1,"Early icons keep their own count");
+        r=Read(pixels+idle.Replace("no_eligible_input","memory"));
+        Require(r.Get("Wheeler").Status==State.Partial && r.Get("Wheeler").NeedsReview && r.Get("Wheeler").Guidance.Contains("메모리 부족"),"Early icons skipped for memory");
+        r=Read(pixels+idle.Replace("no_eligible_input","runtime"));
+        Require(r.Get("Wheeler").Status==State.Used && r.Get("Wheeler").Uses==51 && r.ReviewCount==0 && r.Active==1,"Early icons are left out on 1.5.97");
+        r=Read(pixels+idle.Replace("no_eligible_input","unsupported"));
+        Require(r.Get("Wheeler").Status==State.Partial && r.ReviewCount==0,"Only the colors are supported");
+        r=Read(pixels.Replace(" 16 51 "," 9 0 ").Replace(" 1055 31335 "," 900 0 ")+idle);
+        Require(r.Get("Wheeler").Status==State.Compared && r.Active==0,"Only compared");
+        r=Read(pixels.Replace(" 16 51 "," 9 0 ")+idle);
+        Require(r.Get("Wheeler").Uses==31335,"Few icons, drawn faster");
+        r=Read(pixels.Replace(" 16 51 "," 0 0 ").Replace(" 1055 31335 "," 0 0 ")+idle);
+        Require(r.Get("Wheeler").Status==State.Idle,"No icons at all");
+        foreach(string bad in new[]{pixels.Replace(" 51 0 0 "," 51 0 1 "),pixels.Replace(" 51 0 0 "," 51 1 0 "),pixels.Replace(" 31335 0 0 "," 31335 0 1 "),
+                                    pixels.Replace("false 0","true 0"),pixels+image+"\n"}) {
+            r=Read(bad+idle);
+            Require(warning && r.Get("Wheeler").Failed && r.Active==0,"Wrong icon colors accepted");
+        }
+        foreach(string bad in new[]{image+"\n"+line+"\n",image+"\n"+end+"\n",pixels.Replace(" 6984500",""),pixels.Replace("17563648","x")}) {
+            r=Read(bad+idle);
+            Require(!warning && r.Get("Wheeler").Status==State.Incomplete && r.Active==0,"Broken icon record accepted");
+        }
+        // A record that contradicts itself stays open even when the colors look fine.
+        foreach(string bad in new[]{"active reason=missing checked=61 used=1829","native reason=no_eligible_input checked=0 used=3","native reason=? checked=0 used=0"}) {
+            r=Read(pixels+idle.Replace("native reason=no_eligible_input checked=0 used=0",bad));
+            Require(r.Get("Wheeler").Status==State.Incomplete && r.Active==0,"Contradicting early icon record accepted");
+        }
+        const string legacy="SUITE_MODULE1 module=WheelerPixels skipped_legacy=1\n";
+        r=Read(legacy+idle.Replace("native reason=no_eligible_input checked=0 used=0","active reason=applied checked=61 used=1829"));
+        Require(!warning && r.Get("Wheeler").Uses==1829,"An older pixel plugin beside the early icons is not an error");
+        Require(Read(idle+"\nSUITE_MODULE1 module=WheelerPixels callback_failed=1").Get("Wheeler").Failed && warning,"A failed pixel module");
+    }
     // Only a file in SKSE\Plugins counts, from any provider, and RDF needs both of its files.
     static void Supported(string root) {
         Func<string,string,string> mod=(name,file)=>{
@@ -36,9 +78,12 @@ static class SetupResultsTests {
         var race=mod("Race",@"SKSE\Plugins\RaceSwapper.dll");
         var paper=mod("PG",@"SKSE\Plugins\PGLite.dll");
         summary="supported";
-        Require(String.Join(",",RunResults.Find(new[]{modex,modex,loose,race,Path.Combine(root,"Gone")}))=="Modex","Files of enabled mods");
-        Require(String.Join(",",RunResults.Find(new[]{race,paper}))=="PGLite,RDF","RDF needs PGLite");
-        Require(RunResults.Find(new string[0]).Count==0,"Nothing supported");
+        Require(String.Join(",",RunResults.Find(new[]{modex,modex,loose,race,Path.Combine(root,"Gone")},"1.6.1170"))=="Modex","Files of enabled mods");
+        Require(String.Join(",",RunResults.Find(new[]{race,paper},"1.6.1170"))=="PGLite,RDF","RDF needs PGLite");
+        var compass=mod("CNO",@"SKSE\Plugins\CompassNavigationOverhaul.dll");
+        Require(String.Join(",",RunResults.Find(new[]{compass},"1.6.1170"))=="Compass Navigation","Compass on 1.6.1170");
+        Require(String.Join(",",RunResults.Find(new[]{compass,race,paper},"1.7.104"))=="PGLite,RDF","Listed a mod that 1.7.104 never accelerates");
+        Require(RunResults.Find(new string[0],"1.6.1170").Count==0,"Nothing supported");
     }
     public static void Main(string[] args){
         if(args.Length!=1 || Directory.Exists(args[0]))throw new ArgumentException("New test directory required");
@@ -54,7 +99,7 @@ static class SetupResultsTests {
         const string compare="SUITE_COMPAT feature=MenuFonts route=swf state=verified reason=sample checked=1 used=0 different=0";
         var r=Read(String.Join("\n",unused,work,kid,off,missing,none,compare));
         Require(!warning && r.Menu && r.Active==1 && r.Conversions==1,"Independent counters");
-        Require(r.ReviewCount==1 && r.Get("PhotoMode").NeedsReview,"First actionable item");
+        Require(r.ReviewCount==0 && r.Get("PhotoMode").Unsupported,"An unsupported version is not a task for the user");
         Require(!r.Get("CRDW").NeedsReview && !r.Get("Wheeler").NeedsReview,"Missing or idle not an error");
         var k=r.Get("KID");
         Require(k.Status==State.Used && k.TextStatus==State.Idle && k.Uses==2058 && k.Guidance.Contains("정상 작동"),"Text obscures KID");
@@ -65,11 +110,20 @@ static class SetupResultsTests {
         Require(r.Rows.First().Id=="PhotoMode","Exceptions first");
         r=Read(none.Replace("native reason=no_eligible_input checked=0 used=0","active reason=unsupported_path checked=1 used=18")+"\n"+kid);
         Require(r.Get("CRDW").Status==State.Partial && r.Active==1,"Partial processing");
-        Require(r.ReviewCount==1 && r.Get("CRDW").NeedsReview && r.Get("CRDW").Uses==18,"Partial needs a look");
+        Require(r.ReviewCount==0 && r.Get("CRDW").Uses==18 && r.Get("CRDW").Guidance.Contains("할 일은 없습니다"),"An unsupported path is not a task for the user");
+        r=Read(off.Replace("unsupported","memory")+"\n"+kid);
+        Require(r.ReviewCount==1 && r.Get("PhotoMode").NeedsReview && r.Rows.First().Id=="PhotoMode" && r.Get("PhotoMode").Guidance.Contains("다른 프로그램"),"First actionable item");
+        r=Read(off+"\n"+unused.Replace("KID","PhotoMode").Replace("unused","unavailable"));
+        Require(r.ReviewCount==0 && r.Get("PhotoMode").TextStatus==State.Off,"An unsupported version without text conversion");
+        r=Read("RDF_PROBE skipped=no_unique_expression\n"+kid);
+        Require(r.ReviewCount==0 && r.Get("RDF").Status==State.Off && r.Get("RDF").Unsupported,"An unsupported RDF version");
+        foreach(string cause in new[]{"hook","imports","worker","unready","changed","unsupported_or_unready"})
+            Require(Read(off.Replace("unsupported",cause)).ReviewCount==1,"Hidden problem "+cause);
+        Pixels(missing.Replace("missing","no_eligible_input"));
         r=Read(kid+"\n"+unused.Replace("unused","unavailable"));
         Require(r.ReviewCount==1 && r.Get("KID").NeedsReview && r.Get("KID").Guidance.Contains("문자 변환만"),"Text-only action");
         Require(r.Get("KID").Status==State.Used && r.Get("KID").TextLabel=="미적용","Text unavailable");
-        r=Read(off+"\n"+kid.Replace("2058","bad"));
+        r=Read(off.Replace("unsupported","memory")+"\n"+kid.Replace("2058","bad"));
         Require(r.ReviewCount==2 && r.Get("PhotoMode").Status==State.Off && r.Get("KID").Status==State.Incomplete,"Both issues visible");
         r=Read(kid+"\n"+unused+"\n[E] x");
         Require(warning && r.Warning && r.WarningSource=="게임 가속 기록 오류" && summary.Contains("저장을 멈추고"),"Global warning");
@@ -114,21 +168,29 @@ static class SetupResultsTests {
         Require(r.Get("SkyPatcher").Uses==20 && r.Get("RDF").Uses==10 && r.Get("FCL").Uses==1,"Auxiliary evidence");
         Require(!Read(kid,false).Menu && summary.Contains("메뉴 미확인"),"Menu PID");
         Require(!Read(kid+"\nSUITE_INIT1 disabled=0 pid=7402").Menu && warning,"Mixed runs");
-        Require(Read(kid+"\nActiveStartupSuite v1-2-3-6\nSUITE_INIT1 disabled=0 pid=7401\n"+none).Active==0,"Earlier launch leaked");
+        Require(Read(kid+"\n"+Banner+"\nSUITE_INIT1 disabled=0 pid=7401\n"+none).Active==0,"Earlier launch leaked");
         r=Read(kid+"\nSUITE_MODULE1 module=KidIndex callback_failed=1");
         Require(warning && r.Get("KID").Failed && r.Active==0,"Failed callback overrides activity");
         r=Read("SUITE_MODULE1 module=WheelerPixels skipped_legacy=1");
         Require(r.Get("Wheeler").Status==State.Off && r.Get("Wheeler").Cause=="legacy","Existing plugin");
-        File.WriteAllText(log,"ActiveStartupSuite v1-2-3-6\nSUITE_MODULE1 module=RaceModelProbe native=runtime_170104\n"+
+        File.WriteAllText(log,Banner+"\nSUITE_MODULE1 module=CompassWait native=runtime_170104\n"+
             "SUITE_RUNTIME version=1.7.104 address_library=5\nSUITE_INIT1 disabled=0 pid=7401\nSUITE_MENU1 pid=7401\n");
         r=new RunResults();
         summary=SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.7.104",r);
         r.Common="3/3";
-        Require(r.ReviewCount==0 && r.Get("RDF").ExpectedSkip && r.Get("RDF").Guidance.Contains("재설치"),"Expected runtime skip");
-        Require(r.Menu && !warning && r.Get("RDF").Status==State.Off && r.Get("RDF").Cause=="runtime","Exclusion before initialization");
+        Require(r.ReviewCount==0 && r.Get("CNO").Guidance.Contains("재설치"),"Expected runtime skip");
+        Require(r.Menu && !warning && r.Get("RDF").Cause!="runtime","Exclusion before initialization");
+        Require(r.Get("CNO").Status==State.Off && r.Get("CNO").Cause=="runtime" && r.Get("CNO").ExpectedSkip,"Compass stays with the mod on 1.7.104");
+        Require(r.Get("CNO").Guidance.Contains("SKSE 로그") && !r.Get("CNO").Guidance.Contains("원래"),"Claims that an unloaded Compass works");
         r=new RunResults();
         summary=SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.6.1170",r);
         Require(!r.Menu && summary.Contains("다른 게임 버전"),"Wrong game without loader");
+        File.WriteAllText(log,Banner+"\nSUITE_INIT1 disabled=0 pid=7401\nCNO_WAIT installed=true\nCNO_DONE skipped_waits=1 disable=0\nSUITE_MENU1 pid=7401\n");
+        r=new RunResults();
+        summary=SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.7.104",r);
+        Require(!r.Menu && r.Active+r.Extras==0 && summary.Contains("다른 게임 버전"),"Another game's launch shown on 1.7.104");
+        summary=SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.6.1170",r);
+        Require(r.Menu && r.Get("CNO").Uses==1,"The same launch in its own version");
         File.WriteAllText(log,"SUITE_INIT1 disabled=1\r\n");
         r=new RunResults();
         summary=SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.6.1170",r);
@@ -148,14 +210,14 @@ static class SetupResultsTests {
             "[PluginFileMap] SUMMARY at kDataLoaded: on, reads 3, checks 1, MISMATCHES 1\n");
         r=Read(kid+"\n"+unused);
         Require(warning && r.Active==1 && r.WarningSource=="공통 가속 오류" && summary.Contains("저장을 멈추고"),"Common warning");
-        File.WriteAllText(log,"[23:59:50.500] ActiveStartupSuite v1-2-3-6\n[23:59:50.500] SUITE_INIT1 disabled=0 pid=7401\n[00:00:20.750] SUITE_MENU1 pid=7401\n");
+        File.WriteAllText(log,"[23:59:50.500] "+Banner+"\n[23:59:50.500] SUITE_INIT1 disabled=0 pid=7401\n[00:00:20.750] SUITE_MENU1 pid=7401\n");
         File.Delete(Path.Combine(args[0],"ActiveStartupSuite.Loader.log"));
         SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.6.1170",r);
         Require(r.Menu && Math.Abs(r.Seconds-30.25)<.001,"Menu time across midnight");
-        File.WriteAllText(log,"[10:00:00.000] ActiveStartupSuite v1-2-3-6\n[10:00:00.000] SUITE_INIT1 disabled=0 pid=7401\n[10:00:09.000] SUITE_MENU1 pid=5\n[10:00:40.000] SUITE_MENU1 pid=7401\n");
+        File.WriteAllText(log,"[10:00:00.000] "+Banner+"\n[10:00:00.000] SUITE_INIT1 disabled=0 pid=7401\n[10:00:09.000] SUITE_MENU1 pid=5\n[10:00:40.000] SUITE_MENU1 pid=7401\n");
         SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.6.1170",r);
         Require(r.Menu && r.Seconds==40,"Menu time of another process");
-        File.WriteAllText(log,"[10:00:00.000] ActiveStartupSuite v1-2-3-6\n[10:00:00.000] SUITE_INIT1 disabled=0 pid=7401\n[E] x\n[99:99:99.000] SUITE_MENU1 pid=7401\n");
+        File.WriteAllText(log,"[10:00:00.000] "+Banner+"\n[10:00:00.000] SUITE_INIT1 disabled=0 pid=7401\n[E] x\n[99:99:99.000] SUITE_MENU1 pid=7401\n");
         SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.6.1170",r);
         Require(warning && r.Warning && r.Menu && r.Seconds==0,"A damaged time hides an error");
         Supported(args[0]);

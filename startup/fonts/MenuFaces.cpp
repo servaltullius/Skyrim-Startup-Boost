@@ -83,8 +83,7 @@ namespace startup::suite::MenuFaces {
                     bits|=1u<<index;
                     sequence=(sequence^(index+1))*1099511628211ull;
                     glyphs+=glyphCount(r.result);
-                    // Keep the first (negative) lookup as a live control.
-                    if (audit || !index || (s.recompressed && !verified[r.source])) {
+                    if (needsComparison(audit,checked,index,s.recompressed && !verified[r.source])) {
                         auto value=native(out,input,file,mapping);
                         ++checked;
                         if (!identical(*out,r.result)) ++different;

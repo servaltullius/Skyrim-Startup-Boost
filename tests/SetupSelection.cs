@@ -63,7 +63,7 @@ static class SetupSelectionTests {
     // The record of a launch that the window would have read from the game's log.
     static void Launch(string rows,bool warning=false,bool loader=true) {
         var log=Path.Combine(home,"launch.log");
-        File.WriteAllText(log,"ActiveStartupSuite v1-2-3-6\nSUITE_INIT1 disabled=0 pid=7401\n"+rows+"\nSUITE_MENU1 pid=7401\n");
+        File.WriteAllText(log,"ActiveStartupSuite v"+CoreInstall.Name.Split(' ')[5].Replace('.','-')+"\nSUITE_RUNTIME version=1.7.104 address_library=5\nSUITE_INIT1 disabled=0 pid=7401\n"+rows+"\nSUITE_MENU1 pid=7401\n");
         bool bad;
         SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out bad,"1.7.104",window.Preview.Report);
         if(loader){window.Preview.Report.CommonCount=3;window.Preview.Report.Common="3/3";}
@@ -118,9 +118,14 @@ static class SetupSelectionTests {
         Require(Headline=="모드 기능 1개를 가속했습니다" && Go=="닫기","Accelerated");
         Launch("");
         Require(Headline=="공통 가속이 작동했습니다" && Go=="닫기","Common only");
-        Launch(kid+"\n"+off);
+        Launch(kid+"\n"+off.Replace("unsupported","memory"));
         Require(Headline=="작동했지만 확인할 기능이 1개 있습니다" && Go=="기록 보기","Working with a review");
-        Launch(off,false,false);
+        Launch(kid+"\n"+off);
+        Require(Headline=="모드 기능 1개를 가속했습니다" && Go=="닫기","An unsupported version is not a problem");
+        var rows=Lines("Features");
+        Require(rows.Last().StartsWith("Photo Mode|미적용") && rows.Last().Contains("할 일은 없습니다") && !Lines("OtherFeatures").Any(x=>x.StartsWith("Photo Mode|")),
+            "The unsupported version stays in sight: "+String.Join(" / ",rows));
+        Launch(off.Replace("unsupported","memory"),false,false);
         Require(Headline=="확인할 기능이 1개 있습니다" && Go=="기록 보기","Nothing proves that it worked");
         Launch(text,false,false);
         Require(Headline=="문자 변환만 작동했습니다","Text only");
@@ -137,7 +142,7 @@ static class SetupSelectionTests {
     static string TextOf(string name){return Plain(Part<TextBlock>(name).Text);}
     // A row keeps everything the counters and the reasons say, also when the feature did nothing.
     static void Reasons() {
-        Launch("SUITE_MODULE1 module=RaceModelProbe native=runtime_170104\n"+
+        Launch("SUITE_MODULE1 module=CompassWait native=runtime_170104\n"+
             "SUITE_COMPAT feature=CRDW route=FindFirstFileA state=native reason=no_eligible_input checked=0 used=0 different=0\n"+
             "SUITE_COMPAT feature=PhotoMode route=wic_icons state=active reason=applied checked=1 used=129 different=0\n"+
             "SUITE_TEXT feature=PhotoMode state=active checked=1 used=936 different=0 restored=1");
@@ -148,7 +153,7 @@ static class SetupSelectionTests {
         Click("More");
         Require(!TextOf("RunNote").Contains("모드 전용") && (string)Part<Button>("More").Content=="자세히","Back to the short list");
         var idle=Lines("OtherFeatures");
-        Require(idle.Any(x=>x.StartsWith("RDF|미적용") && x.Contains("재설치할 필요가 없습니다")),"Reason of a version skip: "+String.Join(" / ",idle));
+        Require(idle.Any(x=>x.StartsWith("Compass Navigation|미적용") && x.Contains("재설치할 필요가 없습니다")),"Reason of a version skip: "+String.Join(" / ",idle));
         Require(idle.Any(x=>x.StartsWith("CRDW|대상 없음") && x.Contains("설정을 바꿀 필요가 없습니다")),"Reason of no work");
         Require(idle.Where(x=>x.Contains("미감지")).All(x=>!x.Contains("\n")) && TextOf("OthersNote").Contains("SKSE 로그") &&
             Part<TextBlock>("OthersNote").Visibility==Visibility.Visible,"One shared line for missing mods");
@@ -216,7 +221,7 @@ static class SetupSelectionTests {
     static void CopiedProfile() {
         string clone=Path.Combine(home,"profiles","복제");
         Directory.CreateDirectory(clone);
-        foreach(var file in new[]{"modlist.txt","SkyrimStartupBoost-1236.restore"})
+        foreach(var file in new[]{"modlist.txt",Path.GetFileName(window.Preview.Core.Journal)})
             File.Copy(Path.Combine(home,"profiles","시험 01",file),Path.Combine(clone,file));
         Recheck();
         Profile("복제");

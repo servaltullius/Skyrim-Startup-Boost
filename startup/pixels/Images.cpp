@@ -45,6 +45,7 @@ namespace startup::suite::Images {
         constexpr unsigned cubicFilter=0x300000;
         Resize resizeNative{};
         void* resizeTarget{};
+        std::uintptr_t resizeFrom{};
         bool resizeActive{};
         using Release=void(*)(Scratch*);
         using Move=Scratch*(*)(Scratch*,Scratch*);
@@ -247,7 +248,7 @@ namespace startup::suite::Images {
         } nextResize;
         Counts resizes;
         HRESULT onResize(const Surface* src,std::size_t w,std::size_t h,unsigned flags,Scratch* dst) {
-            if (reinterpret_cast<std::uintptr_t>(_ReturnAddress())!=photo.caller+0xd8 ||
+            if (reinterpret_cast<std::uintptr_t>(_ReturnAddress())!=resizeFrom ||
                 !photoGate.begin(GetCurrentThreadId())) return resizeNative(src,w,h,flags,dst);
             Leave leave{photoGate};
             const auto current=nextResize;
@@ -471,13 +472,15 @@ namespace startup::suite::Images {
 #ifdef STARTUP_RUNTIME_170104
         if (!photo || photo.buttons) text::start(Module::Images);
 #endif
-        wheel=Reader{{PluginImage::mapped(GetModuleHandleW(L"wheeler.dll"))}}.wheel();
+        wheel=Reader{{PluginImage::mapped(GetModuleHandleW(L"wheeler.dll"))}}.wheel(WheelerPixels::redirects());
         const bool hooks=(wheel || (photo && !photo.buttons)) && SuiteMinHook::initialize()==MH_OK;
         iconActive=hooks && installIcons();
         photoActive=hooks && !photo.buttons && installPhotos();
         if (photoActive && mem.ullAvailPhys>=(8ull<<30) && mem.ullAvailPageFile>=(8ull<<30) &&
             GetSystemMetrics(SM_CXSCREEN)==2560 && GetSystemMetrics(SM_CYSCREEN)==1440) {
-            resizeTarget=reinterpret_cast<void*>(reader.cubic(photo));
+            const auto cubic=reader.cubic(photo);
+            resizeTarget=reinterpret_cast<void*>(cubic.resize);
+            resizeFrom=cubic.from;
             resizeActive=resizeTarget && MH_CreateHook(resizeTarget,reinterpret_cast<void*>(&onResize),
                 reinterpret_cast<void**>(&resizeNative))==MH_OK && resizeNative &&
                 SuiteMinHook::enableTargets({&resizeTarget,1})==MH_OK;

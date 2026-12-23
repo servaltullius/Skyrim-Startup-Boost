@@ -44,14 +44,14 @@ class FullSetupTests(unittest.TestCase):
         self.assertGreater(len(asked), 30)
         self.assertEqual({a or b for a, b in asked} - set(names), set())
 
-    def test_helper_only_update(self):
-        self.assertEqual(full.FULL, "Boost-Full-1.2.3.6-rc.7.zip")
-        self.assertEqual(full.CORE, "Skyrim-Startup-Boost-SKSE-1.2.3.6-rc.4-MO2.zip")
+    def test_core_and_helper_belong_together(self):
+        self.assertEqual(full.FULL, "Boost-Full-1.2.3.8-rc.8.zip")
+        self.assertEqual(full.CORE, "Skyrim-Startup-Boost-SKSE-1.2.3.8-rc.8-MO2.zip")
         self.assertTrue({"RunResults.cs", "SetupScene.cs", "SetupWindow.cs"} <= set(full.CS))
         core = (full.SOURCE / "Setup.cs").read_text(encoding="utf8")
-        for marker in ("SKSE 1.2.3.6 RC 4", "SkyrimStartupBoost-1236.restore", "SSB-RC4-1"):
+        for marker in ("SKSE 1.2.3.8 RC 8", "SkyrimStartupBoost-1238.restore", "SSB-RC8-1"):
             self.assertIn(marker, core)
-        self.assertIn("Full 1.2.3.6 RC 7", (full.SOURCE / "Full.md").read_text(encoding="utf8"))
+        self.assertIn("Full 1.2.3.8 RC 8", (full.SOURCE / "Full.md").read_text(encoding="utf8"))
 
     def test_core_substitution_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -73,6 +73,7 @@ class FullSetupTests(unittest.TestCase):
             self.assertIn('"' + version + '"', source)
         self.assertNotIn('"1.6.640"', source)
         self.assertIn(full.digest(b"dll").upper(), source)
-        self.assertIn(full.nexus.BUILDS[full.nexus.TEST7] + " " + full.nexus.TEST7_INI, source)
+        for old in (full.nexus.TEST7, full.nexus.RC4):
+            self.assertIn(full.nexus.BUILDS[old] + " " + full.nexus.TEST7_INI, source)
         for h in full.opts.release_trials().values():
             self.assertIn(h, source)

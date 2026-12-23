@@ -1,7 +1,11 @@
 #include "../startup/suite/SuiteConfig.h"
 #include <fstream>
 #include <iterator>
+#include <algorithm>
 #include <cstdio>
+#ifdef STARTUP_MENU_FACES
+#include "../startup/fonts/MenuFields.h"
+#endif
 #ifdef STARTUP_RACE_PROBE
 #include "../startup/suite/RaceProbeOwner.h"
 #include <thread>
@@ -37,6 +41,38 @@ static_assert(moduleCount == 20);
 static_assert(moduleCount == 19);
 #endif
 static_assert(moduleNames[static_cast<std::size_t>(Module::OarBatch)] == "OarBatch");
+#ifdef STARTUP_MENU_FACES
+namespace MenuFaceControl {
+    // Every order of the seven prepared requests with every set of recompressed
+    // libraries. Checking each step also covers sessions that end early.
+    bool holds() {
+        constexpr unsigned source[]{0, 1, 0, 2, 2, 3, 3};
+        unsigned order[]{0, 1, 2, 3, 4, 5, 6};
+        do {
+            for (unsigned layouts = 0; layouts < 16; ++layouts) {
+                unsigned checked{}, used{}, verified{};
+                for (auto index : order) {
+                    const auto bit = 1u << source[index];
+                    const bool compare = startup::suite::MenuFaces::needsComparison(
+                        false, checked, index, (layouts & bit) && !(verified & bit));
+                    if (!startup::suite::MenuFaces::needsComparison(true, checked, index, false)) return false;
+                    // Request 0 is compared even when other requests came first.
+                    if (!index && !compare) return false;
+                    if (compare) { ++checked; verified |= bit; }
+                    else if (!checked || ((layouts & bit) && !(verified & bit))) return false;
+                    else ++used;
+                }
+                if (checked + used != 7) return false;
+                // The stock setup starts with request 0 and still reuses the other six.
+                if (!order[0] && !layouts && checked != 1) return false;
+            }
+        } while (std::next_permutation(std::begin(order), std::end(order)));
+        std::puts("PASS MenuFaces: 5040 orders compare before the first reuse");
+        return true;
+    }
+}
+#endif
+
 int main() {
     std::ifstream ini("startup/suite/Universal.ini");
     if (!ini) return 1;
@@ -111,5 +147,12 @@ int main() {
         const auto off = parseConfig(text + "\n[" + std::string(moduleNames[i]) + "]\nEnabled=0\n");
         if (off.config.allows(id)) return 4;
     }
+#ifdef STARTUP_MENU_FACES
+    if (!MenuFaceControl::holds()) return 19;
+#endif
+#ifdef STARTUP_RUNTIME_170104
+    static_assert(std::ranges::find(native104, Module::CompassWait) != native104.end());
+    static_assert(std::ranges::find(native104, Module::RaceModelProbe) == native104.end());
+#endif
     std::printf("PASS Universal: all %zu enabled, individual opt-outs honored\n", moduleCount);
 }

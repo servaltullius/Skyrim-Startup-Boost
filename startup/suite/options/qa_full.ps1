@@ -77,7 +77,7 @@ function Save-Preview($key,$korean){
 $inspect=$plan.GetMethod('InspectLog',[Reflection.BindingFlags]'NonPublic,Static')
 $tag=$asm.GetType('Pins').GetField('Release').GetRawConstantValue().Split(' ')[0].Replace('.','-')
 $sample="$Root\version.log"
-foreach($build in @($tag,'1-2-3-5',($tag+'0'))){
+foreach($build in @($tag,'1-2-3-6',($tag+'0'))){
  $buf=[Text.StringBuilder]::new()
  Write-Text $sample ("[I] ActiveStartupSuite v$build"+[Environment]::NewLine+
    "[I] SUITE_INIT1 disabled=0 pid=2"+[Environment]::NewLine+
@@ -102,7 +102,7 @@ foreach($key in 'prev','se','ae'){
  $dir="$Root\$key"
  $exe="$dir\ModOrganizer.exe";$ini="$dir\ModOrganizer.ini"
  $list="$dir\profiles\$profile\modlist.txt";$other="$dir\profiles\second\modlist.txt"
- $journal="$dir\profiles\$profile\SkyrimStartupBoost-1236.restore"
+ $journal="$dir\profiles\$profile\SkyrimStartupBoost-1238.restore"
  $folder="$dir\mods\$name"
  foreach($path in 'mods','profiles\second',"profiles\$profile",'overwrite','dlls'){
   $null=[IO.Directory]::CreateDirectory("$dir\$path")
@@ -212,7 +212,7 @@ foreach($key in 'prev','se','ae'){
   $copy="$dir\profiles\복제"
   $null=[IO.Directory]::CreateDirectory($copy)
   [IO.File]::Copy($list,"$copy\modlist.txt")
-  [IO.File]::Copy($journal,"$copy\SkyrimStartupBoost-1236.restore")
+  [IO.File]::Copy($journal,"$copy\SkyrimStartupBoost-1238.restore")
   $cloned=[Activator]::CreateInstance($plan,[object[]]@($exe,$ini,'복제'))
   Assert-Result ($cloned.Core.Relocated -and $cloned.Core.Active) 'copied record'
   $null=$cloned.Execute('restore-core',$false)
@@ -273,18 +273,18 @@ foreach($key in 'prev','se','ae'){
   $null=$p.Execute('install',$false)
   Assert-Result ((Read-Text "$dir\usvfs_x64.dll") -ceq 'unknown') 'unknown was replaced'
   $null=(New-Plan).Execute('restore-core',$false)
-  $manual="$dir\mods\Manual RC4"
+  $manual="$dir\mods\Manual RC8"
   $stream=$asm.GetManifestResourceStream('Core.zip')
   $manualZip=New-Object IO.Compression.ZipArchive($stream)
   try{[IO.Compression.ZipFileExtensions]::ExtractToDirectory($manualZip,$manual)}
   finally{$manualZip.Dispose();$stream.Dispose()}
-  Write-Text $list ("+Manual RC4"+[Environment]::NewLine+$old)
+  Write-Text $list ("+Manual RC8"+[Environment]::NewLine+$old)
   $p=New-Plan
-  Assert-Result ($p.Core.Active -and !$p.Core.Undo -and !$p.CanStart($false)) 'manual RC 4 duplicate'
+  Assert-Result ($p.Core.Active -and !$p.Core.Undo -and !$p.CanStart($false)) 'manual RC 8 duplicate'
   Write-Text $list $old
   Write-Text $ini ((Read-Text $ini).Replace('gamePath=@ByteArray(','gamePath=@ByteArray(Z:/missing/'))
   Assert-Result (!(New-Plan).CanStart($false)) 'missing game'
-  'PASS unsupported shared file, core only, manual RC4 and missing game'
+  'PASS unsupported shared file, core only, manual RC8 and missing game'
  }
 }
 if($Log){

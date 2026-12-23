@@ -16,10 +16,16 @@ extern "C" {
     Word OarNameReturn{};
     void ReturnBX();
     void ReturnDI();
+    void ReturnBX_R14();
+    void ReturnDI_RDX();
     void OarResumeBX();
     void OarResumeDI();
+    void OarResumeBX_R14();
+    void OarResumeDI_RDX();
     Word RunBX(State*);
     Word RunDI(State*);
+    Word RunBX_R14(State*);
+    Word RunDI_RDX(State*);
     std::uint64_t OarSelectPrefix(const void* element,const void* array,const char* path,
                                   std::size_t length,Word index) noexcept {
         const auto result=session.select(element,array,path,length,index);
@@ -27,6 +33,20 @@ extern "C" {
         return 0xDEADBEEF00000000ULL | result;
     }
 }
+
+// Positions in State: rdx=1, rbx=6, rsi=7, rdi=8, r14=9, r15=10.
+struct Form {
+    Word (*run)(State*);
+    void (*after)();
+    void (*resume)();
+    unsigned array,index,query,length;
+};
+static constexpr Form forms[]{
+    {RunBX,ReturnBX,OarResumeBX,1,6,10,8},
+    {RunDI,ReturnDI,OarResumeDI,6,8,9,7},
+    {RunBX_R14,ReturnBX_R14,OarResumeBX_R14,1,6,9,8},
+    {RunDI_RDX,ReturnDI_RDX,OarResumeDI_RDX,1,8,7,6},
+};
 
 static void unwind(Word pc) {
     DWORD64 base{};
@@ -45,23 +65,23 @@ static void unwind(Word pc) {
     CHECK(ctx.Rip==values[25] && ctx.Rsp==reinterpret_cast<DWORD64>(values+26));
     CHECK(ctx.Rbx==37 && ctx.Rdi==43);
 }
-static void test(bool di) {
+static void test(const Form& form) {
     alignas(8) char a[]="ab", b[]="abb", c[]="Ab", d[]="a";
     const auto ptr=[](const void* s) { return reinterpret_cast<Word>(s); };
     Word names[]{ptr(a)|1,ptr(b),ptr(c)|1,ptr(d)};
     struct Strings { unsigned char pad[48]; Array names; } list{{},{names,4,0x80000004}};
     auto invoke=[&](unsigned start,unsigned expected,bool match) {
-        OarNameReturn=match?reinterpret_cast<Word>(di?&ReturnDI:&ReturnBX):0;
+        OarNameReturn=match?reinterpret_cast<Word>(form.after):0;
         State state{};
         for (Word j=0;j<state.size();++j) state[j]=0x1020304050607080ull+j;
         state[0]=ptr(names+start);
-        state[di?6:1]=ptr(&list);
-        state[di?8:6]=start;
-        state[di?9:10]=ptr(c);
-        state[di?7:8]=2;
+        state[form.array]=ptr(&list);
+        state[form.index]=start;
+        state[form.query]=ptr(c);
+        state[form.length]=2;
         State want=state;
-        want[di?8:6]=expected;
-        const Word value=(di?RunDI:RunBX)(&state);
+        want[form.index]=expected;
+        const Word value=form.run(&state);
         CHECK(state==want && value==(names[expected]&~Word{1}));
     };
     session={};
@@ -152,9 +172,9 @@ static void blockTest() {
 }
 int main() {
     blockTest();
-    unwind(reinterpret_cast<Word>(&OarResumeBX));
-    unwind(reinterpret_cast<Word>(&OarResumeDI));
-    test(false);
-    test(true);
-    std::puts("PASS OAR name access: both register forms, passthrough, unwind, strict native visit checks");
+    for (const auto& form:forms) {
+        unwind(reinterpret_cast<Word>(form.resume));
+        test(form);
+    }
+    std::puts("PASS OAR name access: all four register forms, passthrough, unwind, strict native visit checks");
 }

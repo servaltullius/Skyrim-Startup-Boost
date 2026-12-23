@@ -26,8 +26,12 @@ public sealed class RunResults {
             TextStatus.HasValue && TextStatus!=State.Idle;}}
         public bool ExpectedSkip {get{return Status==State.Off &&
             (Cause=="runtime" || Cause=="runtime_or_existing" || Cause=="absent_runtime_or_existing" || Cause=="legacy");}}
-        public bool NeedsReview {get{return Failed || Status==State.Incomplete || Status==State.Partial ||
-            (Status==State.Off && !ExpectedSkip) || TextStatus==State.Off || TextStatus==State.Incomplete;}}
+        // The mod loaded, but this version or some of its paths are not supported. It stays that way on every
+        // launch and the mod works as usual, so there is nothing for the user to check.
+        public bool Unsupported {get{return (Status==State.Off || Status==State.Partial) &&
+            (Cause=="unsupported" || Cause=="unsupported_path" || Cause=="no_unique_expression");}}
+        public bool NeedsReview {get{return Failed || Status==State.Incomplete || TextStatus==State.Incomplete ||
+            !Unsupported && (Status==State.Partial || Status==State.Off && !ExpectedSkip || TextStatus==State.Off);}}
         public bool Failed {get{return Status==State.Error || TextStatus==State.Error;}}
         public string Evidence {
             get {
@@ -46,16 +50,19 @@ public sealed class RunResults {
                 if(Failed)return T("저장을 멈추고 기록과 게임 로그를 보관하세요.","Stop saving. Keep the record and the game logs.");
                 if(Status==State.Off && TextStatus==State.Used)
                     return T("전용 가속은 적용되지 않았고 문자 변환만 작동했습니다.","Only text conversion ran. Dedicated acceleration was not applied.");
-                if(Status==State.Partial)return T("일부 작업만 가속했습니다. 지원하지 않는 경로는 원래 처리를 사용합니다.",
-                    "Only some work ran faster. Unsupported paths use the original function.");
+                if(Status==State.Partial)return Unsupported?T("일부 작업만 가속하고 나머지는 모드의 원래 방식으로 처리했습니다. 이상이 아니며 할 일은 없습니다.",
+                    "Some work was accelerated and the rest used the mod's own code. This is normal and needs no action."):
+                    T("일부 작업만 가속했습니다. ","Only some work was accelerated. ")+Reason+T(". 다른 프로그램을 닫고 다음 실행에서 확인하세요.",". Close other programs and check the next run.");
+                if(Unsupported)return T("이 버전은 가속하지 않으므로 모드의 원래 방식으로 처리했습니다. 이상이 아니며 할 일은 없습니다.",
+                    "This version is not accelerated, so the mod used its own code. This is normal and needs no action.");
                 if(Status==State.Off) {
                     if(Cause=="legacy")return T("기존 플러그인과 중복되지 않도록 이 기능을 건너뛰었습니다.",
                         "Skipped to avoid duplicating an existing plugin.");
                     if(Cause=="runtime_or_existing" || Cause=="absent_runtime_or_existing")
                         return T("게임 버전 제한 또는 기존 처리와의 중복으로 건너뛰었습니다. 재설치할 필요가 없습니다.",
                             "Skipped due to the game version or an existing route. No reinstall needed.");
-                    if(Cause=="runtime")return T("이 게임 버전에서는 원래 기능을 사용합니다. 재설치할 필요가 없습니다.",
-                        "Uses the original function on this game version. No reinstall is needed.");
+                    if(Cause=="runtime")return T("이 게임 버전에서는 가속하지 않습니다. 이 모드를 쓴다면 SKSE 로그에서 모드가 로드됐는지 확인하세요. 재설치할 필요가 없습니다.",
+                        "Not accelerated on this game version. If you use this mod, check the SKSE log to see whether it loaded. No reinstall is needed.");
                     if(Cause=="memory" || Cause=="unready" || Cause=="worker")
                         return T("이번에는 원래 처리를 사용했습니다. 다른 프로그램을 닫고 다음 실행에서 확인하세요.",
                             "Used the original function. Close other programs and check the next run.");
@@ -80,7 +87,7 @@ public sealed class RunResults {
             }
         }
     }
-    // The mods that Docs/RC4.md lists and the file each one is recognized by. RDF also needs PGLite.
+    // The mods that Docs/RC8.md lists and the file each one is recognized by. RDF also needs PGLite.
     // SkyPatcher is left out: one exact DLL build is accelerated, so finding the file says little.
     public static readonly string[][] Targets={
         new[]{"Modex","Modex.dll"},new[]{"KID","po3_KeywordItemDistributor.dll"},new[]{"Photo Mode","po3_PhotoMode.dll"},
@@ -89,9 +96,12 @@ public sealed class RunResults {
         new[]{"Compass Navigation","CompassNavigationOverhaul.dll"},new[]{"Faster Cell Lookup","FasterCellLookup.dll"},
         new[]{"RDF","RaceSwapper.dll","PGLite.dll"}
     };
-    public static List<string> Find(IEnumerable<string> roots) {
+    // The core leaves these alone on 1.7.104, so finding their files there promises nothing.
+    static readonly string[] Not170104={"Compass Navigation"};
+    public static List<string> Find(IEnumerable<string> roots,string runtime) {
         var folders=roots.Select(x=>Path.Combine(x,@"SKSE\Plugins")).Where(Directory.Exists).ToList();
-        return Targets.Where(t=>t.Skip(1).All(dll=>folders.Any(x=>File.Exists(Path.Combine(x,dll))))).Select(t=>t[0]).ToList();
+        return Targets.Where(t=>(runtime!="1.7.104" || !Not170104.Contains(t[0])) &&
+            t.Skip(1).All(dll=>folders.Any(x=>File.Exists(Path.Combine(x,dll))))).Select(t=>t[0]).ToList();
     }
     static string T(string ko,string en){return SetupIO.T(ko,en);}
     public static string Times(long n){return n.ToString("N0",System.Globalization.CultureInfo.InvariantCulture)+T("회","");}
@@ -160,7 +170,7 @@ public sealed class RunResults {
         case "no_eligible_input":case "unused":return T("조건에 맞는 작업 없음","No eligible work");
         case "runtime":return T("이 게임 버전은 미지원","Unsupported game version");
         case "runtime_or_existing":case "absent_runtime_or_existing":return T("게임 버전 제한 또는 기존 처리 사용","Game version or existing route");
-        case "unsupported":case "no_unique_expression":return T("모드 구조 미지원","Unsupported mod layout");
+        case "unsupported":case "no_unique_expression":return T("가속을 지원하지 않는 모드 버전","Mod version without acceleration");
         case "unsupported_path":return T("지원하지 않는 경로","Unsupported path");
         case "unsupported_or_unready":return T("미지원 또는 준비 지연","Unsupported or not ready");
         case "memory":return T("사용 가능한 메모리 부족","Insufficient memory");
@@ -250,6 +260,40 @@ public sealed class RunResults {
     void Problem(Entry item) {
         item.Status=State.Error;item.Reason=T("오류 또는 기록 불일치","Error or conflicting records");Failures++;
     }
+    // Wheeler has two accelerated steps. SUITE_COMPAT reports the icons that were prepared early, and these
+    // records report the color conversion, which also runs when no icon was prepared.
+    void Pixels(Func<string,string[]> find,StringBuilder note) {
+        var item=items.First(x=>x.Id=="Wheeler");
+        var image=find("PIXIMAGE1");var line=find("PIXLINE1");var end=find("PIXEND1");
+        if(image.Length+line.Length+end.Length==0 || item.Status==State.Error)return;
+        if(image.Length>1 || line.Length>1 || end.Length>1){Problem(item);return;}
+        // calls pixels compared fast failed mismatch skip ns
+        Func<string[],long[]> read=rows=>{
+            var match=rows.Length==0?Match.Empty:Regex.Match(rows[0],@"\bPIX(?:IMAGE|LINE)1((?: \d+){8})\s*$");
+            var parts=match.Groups[1].Value.Split(new[]{' '},StringSplitOptions.RemoveEmptyEntries);
+            var values=new long[8];
+            for(int i=0;i<8;i++)if(parts.Length!=8 || !Count(parts[i],out values[i]))return null;
+            return values;
+        };
+        var icons=read(image);var spans=read(line);
+        if(icons==null || spans==null || end.Length==0) {
+            if(item.Status!=State.Used){item.Status=State.Incomplete;item.Reason=T("기록 형식 또는 수치 확인 필요","Check format or counts");}
+        } else {
+            if(icons[4]+icons[5]+spans[4]+spans[5]>0 || !Regex.IsMatch(end[0],@"\bPIXEND1 false \d+\s*$")){Problem(item);return;}
+            long fast=icons[3]>0?icons[3]:spans[3],compared=icons[2]+spans[2];
+            if(item.Status!=State.Used && item.Status!=State.Missing && item.Status!=State.Incomplete) {
+                if(fast>0) {
+                    // Keep the reason why the other step did not run, unless the game version leaves it out by design.
+                    item.Status=item.Status==State.Off && !item.ExpectedSkip?State.Partial:State.Used;
+                    item.Task=T("아이콘 색 변환","Icon colors");item.Uses=fast;item.Checks=compared;
+                } else if(compared>0 && item.Status==State.Idle) {
+                    item.Status=State.Compared;item.Checks=compared;
+                }
+            }
+            note.AppendLine("Wheeler / pixels    used="+icons[3]+"+"+spans[3]+" different="+(icons[5]+spans[5])+" checked="+compared);
+        }
+        note.AppendLine("Wheeler    "+Caption(item.Status)+"    "+item.Evidence);
+    }
     static void Work(Entry item,long n,bool audit) {
         if(n<0)return;
         item.Status=audit?State.Compared:n>0?State.Used:State.Idle;
@@ -266,8 +310,9 @@ public sealed class RunResults {
     // These earlier integrations emit only start/finish records. Registration
     // alone, including exit protection, does not prove any work took place.
     public void Complete(string log,string pid,StringBuilder note,string launch) {
-        var records=log.Split('\n').Where(l=>Regex.IsMatch(l,@"\b(KID_INDEX|KID_DONE|KID_FILTER|OAR_BATCH_START|OAR_BATCH|OAR_DONE|RDF_PROBE|RDF_RESULT|FCL_COMPLETION|FCL_DONE|CNO_WAIT|CNO_DONE|FORM1|FORMEND1|StartupForms) ")).ToList();
+        var records=log.Split('\n').Where(l=>Regex.IsMatch(l,@"\b(KID_INDEX|KID_DONE|KID_FILTER|OAR_BATCH_START|OAR_BATCH|OAR_DONE|RDF_PROBE|RDF_RESULT|FCL_COMPLETION|FCL_DONE|CNO_WAIT|CNO_DONE|FORM1|FORMEND1|StartupForms|PIXIMAGE1|PIXLINE1|PIXEND1) ")).ToList();
         Func<string,string[]> find=key=>records.Where(l=>Regex.IsMatch(l,@"\b"+key+" ")).ToArray();
+        Pixels(find,note);
         Action<string,string,string,string,string,string> inspect=(id,name,task,start,end,count)=>{
             bool kid=id=="KID",batch=id=="OARBatch",rdf=id=="RDF";
             var a=find(start);var b=find(end);
@@ -354,6 +399,8 @@ public sealed class RunResults {
             string reason=marker.Groups[2].Value;
             string[] ids;
             if(!Modules.TryGetValue(module,out ids))continue;
+            // An older standalone plugin can convert the colors while this core still prepares the icons.
+            if(module=="WheelerPixels" && reason=="skipped_legacy=1" && items.First(x=>x.Id=="Wheeler").Reported)continue;
             foreach(var row in items.Where(x=>ids.Contains(x.Id))) {
                 if(reason=="callback_failed=1" || row.Status!=State.Unknown)Problem(row);
                 else {

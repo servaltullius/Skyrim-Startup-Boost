@@ -51,7 +51,7 @@ public sealed class SetupPlan {
             state.AppendLine(Core.Stamp+" "+Core.Runtime);
         } catch(Exception e){CoreError=e.Message;}
         if(CoreError!=null)note.AppendLine(CoreError);
-        if(Core!=null && Core.Roots!=null)Supported=RunResults.Find(Core.Roots);
+        if(Core!=null && Core.Roots!=null)Supported=RunResults.Find(Core.Roots,Core.Runtime);
         foreach(var n in Pins.Selected) {
             int group=n=="ModOrganizer.exe"?0:1;
             try {
@@ -154,14 +154,15 @@ public sealed class SetupPlan {
             // The installer and core are pinned together. Never report a
             // previous release as a successful launch of the installed pair.
             string build=Regex.Escape(Pins.Release.Split(' ')[0].Replace('.','-'));
-            string versions=runtime==null?"(?:1-2-3-[45]|"+build+")":build;
+            string versions=runtime==null?"(?:1-2-3-[456]|"+build+")":build;
             if(start<0 || !Regex.IsMatch(data.Substring(start),"^ActiveStartupSuite v"+versions+@"(\s|$)"))return pending;
             var last=data.Substring(start);
             var game=Regex.Match(last,@"\bSUITE_RUNTIME version=([0-9.]+)\b");
-            if(runtime!=null && game.Success && game.Groups[1].Value!=runtime)
+            var init=Regex.Match(last,@"SUITE_INIT1 disabled=(\d+) pid=(\d+)\b");
+            // Only 1.7.104 names its version, always before this line. A record without it is from another version.
+            if(runtime!=null && (game.Success?game.Groups[1].Value!=runtime:init.Success && runtime=="1.7.104"))
                 return T("다른 게임 버전의 기록 · 해당 프로필로 실행 후 다시 확인하세요.",
                     "Different game version. Launch the selected profile and refresh.");
-            var init=Regex.Match(last,@"SUITE_INIT1 disabled=(\d+) pid=(\d+)\b");
             if(!init.Success)return pending;
             if(init.Groups[1].Value!="0"){warning=true;return stamp+T("실행 설정에서 게임 가속이 꺼져 있습니다.","Disabled at runtime.");}
             bool menu=Regex.IsMatch(last.Substring(init.Index),@"SUITE_MENU1 pid="+init.Groups[2].Value+@"\b");

@@ -1,0 +1,677 @@
+{
+ "game": "1.7.104",
+ "skse": "2.3.1",
+ "core_sha256": "3f0164c0b5d8483df49e72fa85a86ea00915664228dbb8c7676a4fe4b759e47a",
+ "date": "2026-12-22",
+ "note": "A name ending in c is the same mod set without the boost.",
+ "runs": {
+  "ae101": {
+   "boost": true,
+   "dlls": {
+    "CRDW.dll": "1eac84a1493d1bf460054078cf6f60385a189e326f94beb0d1388e0e93f36803",
+    "FasterCellLookup.dll": "d254a8040307e7eb54aa27496578c765ce26075042f65169281e629827f1eefd",
+    "OpenAnimationReplacer.dll": "db61b8b691e709bede355514871918baa63eabe8f6d0734bf17ffcf793b4c894",
+    "PGLite.dll": "51595d65a3853c30bec3dacc7aa792f23ace5bfdda476cc801438fa888e1107d",
+    "SKSEMenuFramework.dll": "780a5d0ba85582601fc640ef27ed3e30b48cb1be92c335b37758b684851744ac"
+   },
+   "plugins": 0,
+   "main_menu": false,
+   "world_save_reload": false,
+   "exit_code": null,
+   "message_box": "title: CRDW.dll REL/ID.h(166): Unsupported address library format: 5 This means this script extender plugin is incompatible with the address library available for this version of the game, and thus does not support it.",
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352,
+   "mods": {
+    "CRDW 1.1.5": {
+     "verdict": "모드 미지원",
+     "log": "REL/ID.h(166): Unsupported address library format: 5 This means this script extender plugin is incompatible with the address library available for this version of the game, and thus does not support it."
+    }
+   }
+  },
+  "ae102": {
+   "boost": true,
+   "dlls": {
+    "OpenAnimationReplacer.dll": "a433cf83af7878dcad14177fd6ff209fbe5dba5059741f18b4df82e24400af4e"
+   },
+   "plugins": 0,
+   "main_menu": false,
+   "world_save_reload": false,
+   "exit_code": null,
+   "message_box": "title: OpenAnimationReplacer.dll REL/ID.h(223): failed to open address library file",
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352,
+   "mods": {
+    "OAR 3.0.2": {
+     "verdict": "모드 미지원",
+     "log": "REL/ID.h(223): failed to open address library file"
+    }
+   }
+  },
+  "ae103": {
+   "boost": true,
+   "dlls": {
+    "po3_PhotoMode.dll": "a3599e46d8b7321075d795ba881d265cd543ffc515c3b041f4b6e90f3a63d024"
+   },
+   "plugins": 1,
+   "main_menu": false,
+   "world_save_reload": false,
+   "exit_code": null,
+   "message_box": "title: po3_PhotoMode.dll REL/ID.h(166): Unsupported address library format: 5 This means this script extender plugin is incompatible with the address library available for this version of the game, and thus does not support it.",
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352,
+   "mods": {
+    "Photo Mode 2.0.3.1": {
+     "verdict": "모드 미지원",
+     "log": "REL/ID.h(166): Unsupported address library format: 5 This means this script extender plugin is incompatible with the address library available for this version of the game, and thus does not support it."
+    }
+   }
+  },
+  "ae104": {
+   "boost": true,
+   "dlls": {
+    "CompassNavigationOverhaul.dll": "4449723b381fa111fa8f21bfde4e899dce53001308f0cc1920c55033bf0f51ba",
+    "po3_KeywordItemDistributor.dll": "e7526b84193e04cab0b73735698311a36c0851c3726c7ef6cf57e2c6aa2065ce",
+    "wheeler.dll": "84c335ca9dc56e10354cc9d005dc7e547f4315eb0600b0ca7f19c36fbfe0923d"
+   },
+   "plugins": 0,
+   "main_menu": false,
+   "world_save_reload": false,
+   "exit_code": null,
+   "message_box": "title: CompassNavigationOverhaul.dll REL/Relocation.h(1181): failed to open address library file",
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352,
+   "mods": {
+    "KID 3.4.0": {
+     "verdict": "모드 미지원",
+     "log": "plugin po3_KeywordItemDistributor.dll (00000001 Keyword Item Distributor 03000000) must be recompiled for new address library 0 (handle 0)"
+    },
+    "Wheeler ctd-fix 1.0.1": {
+     "verdict": "모드 미지원",
+     "log": "plugin wheeler.dll (00000001 wheeler 01000000) must be recompiled for new address library 0 (handle 0)"
+    },
+    "Compass Navigation Overhaul 2.2.0": {
+     "verdict": "모드 미지원",
+     "log": "REL/Relocation.h(1181): failed to open address library file"
+    }
+   }
+  },
+  "ae106": {
+   "boost": true,
+   "dlls": {
+    "Modex.dll": "f8dc4af473b89131eecbdbe1ff19e33149b22ff73fcbb035fe5bbce0dd4bd712"
+   },
+   "plugins": 0,
+   "main_menu": false,
+   "world_save_reload": false,
+   "exit_code": null,
+   "message_box": "title: Modex.dll REL/ID.h(223): failed to open address library file",
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352,
+   "mods": {
+    "Modex 2.2.1": {
+     "verdict": "모드 미지원",
+     "log": "REL/ID.h(223): failed to open address library file"
+    }
+   }
+  },
+  "ae107": {
+   "boost": true,
+   "dlls": {
+    "RaceSwapper.dll": "150aa59ecc7e7a20d3cf528f68edbd48385740c610e41002773d99eab9d2f26c"
+   },
+   "plugins": 0,
+   "main_menu": false,
+   "world_save_reload": false,
+   "exit_code": null,
+   "message_box": "title: RaceSwapper.dll REL/ID.h(223): failed to open address library file",
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352,
+   "mods": {
+    "RDF 1.5.8": {
+     "verdict": "모드 미지원",
+     "log": "REL/ID.h(223): failed to open address library file"
+    }
+   }
+  },
+  "ae108": {
+   "boost": true,
+   "dlls": {
+    "po3_KeywordItemDistributor.dll": "5191d62c0baf864146c5c4dfed9b5d3143f48013d4fa936e309a1244297b6496"
+   },
+   "plugins": 0,
+   "main_menu": false,
+   "world_save_reload": false,
+   "exit_code": null,
+   "message_box": "title: po3_KeywordItemDistributor.dll main.cpp(139): You are using a newer version of Skyrim than this version of po3_KeywordItemDistributor supports. Install the correct version of po3_KeywordItemDistributor for your game version. Runtime: 1.7.104.0 Supported: 1.6.1170 (Steam) / 1.6.1179 (GOG)",
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352,
+   "mods": {
+    "KID 5.0.1": {
+     "verdict": "모드 미지원",
+     "log": "main.cpp(139): You are using a newer version of Skyrim than this version of po3_KeywordItemDistributor supports. Install the correct version of po3_KeywordItemDistributor for your game version. Runtime: 1.7.104.0 Supported: 1.6.1170 (Steam) / 1.6.1179 (GOG)"
+    }
+   }
+  },
+  "ae109": {
+   "boost": true,
+   "dlls": {
+    "Modex.dll": "bdca47f63131972a0767bf1f6be44084dc4e85dca04f6811e83822759086f5a4"
+   },
+   "plugins": 0,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "message_box": null,
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352,
+   "mods": {
+    "Modex 3.0.2": {
+     "verdict": "꺼짐",
+     "log": "SUITE_COMPAT feature=Modex route=cell_stream image=6ac520db-00315000 state=native reason=runtime checked=0 used=0 different=0"
+    }
+   }
+  },
+  "ae110": {
+   "boost": true,
+   "dlls": {
+    "po3_PhotoMode.dll": "a0d431489c68858ccb2e022bf3e512859bfe2e4fe82f133132f82028f3451956"
+   },
+   "plugins": 1,
+   "main_menu": false,
+   "world_save_reload": false,
+   "exit_code": null,
+   "message_box": "title: po3_PhotoMode.dll main.cpp(109): You are using a newer version of Skyrim than this version of po3_PhotoMode supports. Install the correct version of po3_PhotoMode for your game version. Runtime: 1.7.104.0 Supported: 1.6.1170 (Steam) / 1.6.1179 (GOG)",
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352,
+   "mods": {
+    "Photo Mode 3.0.4": {
+     "verdict": "모드 미지원",
+     "log": "main.cpp(109): You are using a newer version of Skyrim than this version of po3_PhotoMode supports. Install the correct version of po3_PhotoMode for your game version. Runtime: 1.7.104.0 Supported: 1.6.1170 (Steam) / 1.6.1179 (GOG)"
+    }
+   }
+  },
+  "ae113": {
+   "boost": true,
+   "dlls": {
+    "FasterCellLookup.dll": "d254a8040307e7eb54aa27496578c765ce26075042f65169281e629827f1eefd",
+    "OpenAnimationReplacer.dll": "db61b8b691e709bede355514871918baa63eabe8f6d0734bf17ffcf793b4c894",
+    "PGLite.dll": "51595d65a3853c30bec3dacc7aa792f23ace5bfdda476cc801438fa888e1107d",
+    "SKSEMenuFramework.dll": "780a5d0ba85582601fc640ef27ed3e30b48cb1be92c335b37758b684851744ac"
+   },
+   "plugins": 0,
+   "main_menu": true,
+   "world_save_reload": true,
+   "exit_code": "0xC0000005",
+   "message_box": null,
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352,
+   "mods": {
+    "OAR 3.2.1 정렬": {
+     "verdict": "미확인",
+     "log": "SUITE_COMPAT feature=OARRefresh route=sort image=6a95a9e5-002f6000 state=verified reason=sample checked=1424 used=0 different=0"
+    },
+    "OAR 3.2.1 이름": {
+     "verdict": "확인",
+     "log": "SUITE_COMPAT feature=OARNames route=first_match image=6a95a9e5-002f6000 state=active reason=applied checked=16 used=177267 different=0"
+    },
+    "PGLite 2.5.0": {
+     "verdict": "미확인",
+     "log": "SUITE_COMPAT feature=PGLite route=PathMatchSpecW image=6b0dead4-00ceb000 state=native reason=no_eligible_input checked=0 used=0 different=0"
+    },
+    "SKSE Menu Framework 3.24": {
+     "verdict": "확인",
+     "log": "SUITE_COMPAT feature=MenuFonts route=swf image=6b15f0f4-0029e000 state=active reason=applied checked=0 used=3 different=0"
+    },
+    "Faster Cell Lookup 1.7.2": {
+     "verdict": "미확인",
+     "log": "FCL_DONE skipped=0 polls=0 joined=1 disable=0"
+    }
+   }
+  },
+  "ae113c": {
+   "boost": false,
+   "dlls": {
+    "FasterCellLookup.dll": "d254a8040307e7eb54aa27496578c765ce26075042f65169281e629827f1eefd",
+    "OpenAnimationReplacer.dll": "db61b8b691e709bede355514871918baa63eabe8f6d0734bf17ffcf793b4c894",
+    "PGLite.dll": "51595d65a3853c30bec3dacc7aa792f23ace5bfdda476cc801438fa888e1107d",
+    "SKSEMenuFramework.dll": "780a5d0ba85582601fc640ef27ed3e30b48cb1be92c335b37758b684851744ac"
+   },
+   "plugins": 0,
+   "main_menu": true,
+   "world_save_reload": true,
+   "exit_code": "0xC0000005",
+   "message_box": null,
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352
+  },
+  "ae114": {
+   "boost": true,
+   "dlls": {
+    "FasterCellLookup.dll": "d254a8040307e7eb54aa27496578c765ce26075042f65169281e629827f1eefd",
+    "PGLite.dll": "51595d65a3853c30bec3dacc7aa792f23ace5bfdda476cc801438fa888e1107d",
+    "CommunityShaders.dll": "70dbaaf400000c48b237fae7e9b1b8d7316fd0b0f3efe2102a9a53d1b47e552c"
+   },
+   "plugins": 80,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "message_box": null,
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352,
+   "mods": {
+    "PGLite 2.5.0": {
+     "verdict": "확인",
+     "log": "SUITE_COMPAT feature=PGLite route=PathMatchSpecW image=6b0dead4-00ceb000 state=active reason=applied checked=2228 used=152912 different=0"
+    },
+    "Faster Cell Lookup 1.7.2": {
+     "verdict": "확인",
+     "log": "FCL_DONE skipped=1 polls=1 joined=1 disable=0"
+    }
+   }
+  },
+  "ae114c": {
+   "boost": false,
+   "dlls": {
+    "FasterCellLookup.dll": "d254a8040307e7eb54aa27496578c765ce26075042f65169281e629827f1eefd",
+    "PGLite.dll": "51595d65a3853c30bec3dacc7aa792f23ace5bfdda476cc801438fa888e1107d",
+    "CommunityShaders.dll": "70dbaaf400000c48b237fae7e9b1b8d7316fd0b0f3efe2102a9a53d1b47e552c"
+   },
+   "plugins": 80,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "message_box": null,
+   "windows_errors": 2,
+   "dumps": 1,
+   "shared_files_restored": true,
+   "shared_files": 2352
+  },
+  "ae115": {
+   "boost": true,
+   "dlls": {
+    "FasterCellLookup.dll": "d254a8040307e7eb54aa27496578c765ce26075042f65169281e629827f1eefd"
+   },
+   "plugins": 80,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "message_box": null,
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352,
+   "mods": {
+    "Faster Cell Lookup 1.7.2": {
+     "verdict": "확인",
+     "log": "FCL_DONE skipped=1 polls=1 joined=1 disable=0"
+    }
+   }
+  },
+  "ae115c": {
+   "boost": false,
+   "dlls": {
+    "FasterCellLookup.dll": "d254a8040307e7eb54aa27496578c765ce26075042f65169281e629827f1eefd"
+   },
+   "plugins": 80,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "message_box": null,
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352
+  },
+  "ae116": {
+   "boost": true,
+   "dlls": {
+    "PGLite.dll": "51595d65a3853c30bec3dacc7aa792f23ace5bfdda476cc801438fa888e1107d",
+    "CommunityShaders.dll": "70dbaaf400000c48b237fae7e9b1b8d7316fd0b0f3efe2102a9a53d1b47e552c"
+   },
+   "plugins": 0,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "message_box": null,
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352,
+   "mods": {
+    "PGLite 2.5.0": {
+     "verdict": "확인",
+     "log": "SUITE_COMPAT feature=PGLite route=PathMatchSpecW image=6b0dead4-00ceb000 state=active reason=applied checked=2211 used=150753 different=0"
+    }
+   }
+  },
+  "ae116c": {
+   "boost": false,
+   "dlls": {
+    "PGLite.dll": "51595d65a3853c30bec3dacc7aa792f23ace5bfdda476cc801438fa888e1107d",
+    "CommunityShaders.dll": "70dbaaf400000c48b237fae7e9b1b8d7316fd0b0f3efe2102a9a53d1b47e552c"
+   },
+   "plugins": 0,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "message_box": null,
+   "windows_errors": 2,
+   "dumps": 1,
+   "shared_files_restored": true,
+   "shared_files": 2352
+  },
+  "ae117": {
+   "boost": true,
+   "dlls": {
+    "OpenAnimationReplacer.dll": "db61b8b691e709bede355514871918baa63eabe8f6d0734bf17ffcf793b4c894",
+    "SKSEMenuFramework.dll": "780a5d0ba85582601fc640ef27ed3e30b48cb1be92c335b37758b684851744ac"
+   },
+   "plugins": 0,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "message_box": null,
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352,
+   "mods": {
+    "OAR 3.2.1 정렬": {
+     "verdict": "미확인",
+     "log": "SUITE_COMPAT feature=OARRefresh route=sort image=6a95a9e5-002f6000 state=verified reason=sample checked=1424 used=0 different=0"
+    },
+    "OAR 3.2.1 이름": {
+     "verdict": "확인",
+     "log": "SUITE_COMPAT feature=OARNames route=first_match image=6a95a9e5-002f6000 state=active reason=applied checked=16 used=177267 different=0"
+    },
+    "SKSE Menu Framework 3.24": {
+     "verdict": "확인",
+     "log": "SUITE_COMPAT feature=MenuFonts route=swf image=6b15f0f4-0029e000 state=active reason=applied checked=0 used=3 different=0"
+    }
+   }
+  },
+  "ae117c": {
+   "boost": false,
+   "dlls": {
+    "OpenAnimationReplacer.dll": "db61b8b691e709bede355514871918baa63eabe8f6d0734bf17ffcf793b4c894",
+    "SKSEMenuFramework.dll": "780a5d0ba85582601fc640ef27ed3e30b48cb1be92c335b37758b684851744ac"
+   },
+   "plugins": 0,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "message_box": null,
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352
+  },
+  "ae101c": {
+   "boost": false,
+   "dlls": {
+    "CRDW.dll": "1eac84a1493d1bf460054078cf6f60385a189e326f94beb0d1388e0e93f36803",
+    "FasterCellLookup.dll": "d254a8040307e7eb54aa27496578c765ce26075042f65169281e629827f1eefd",
+    "OpenAnimationReplacer.dll": "db61b8b691e709bede355514871918baa63eabe8f6d0734bf17ffcf793b4c894",
+    "PGLite.dll": "51595d65a3853c30bec3dacc7aa792f23ace5bfdda476cc801438fa888e1107d",
+    "SKSEMenuFramework.dll": "780a5d0ba85582601fc640ef27ed3e30b48cb1be92c335b37758b684851744ac"
+   },
+   "plugins": 0,
+   "main_menu": false,
+   "world_save_reload": false,
+   "exit_code": null,
+   "message_box": "title: CRDW.dll REL/ID.h(166): Unsupported address library format: 5 This means this script extender plugin is incompatible with the address library available for this version of the game, and thus does not support it.",
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352
+  },
+  "ae102c": {
+   "boost": false,
+   "dlls": {
+    "OpenAnimationReplacer.dll": "a433cf83af7878dcad14177fd6ff209fbe5dba5059741f18b4df82e24400af4e"
+   },
+   "plugins": 0,
+   "main_menu": false,
+   "world_save_reload": false,
+   "exit_code": null,
+   "message_box": "title: OpenAnimationReplacer.dll REL/ID.h(223): failed to open address library file",
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352
+  },
+  "ae103c": {
+   "boost": false,
+   "dlls": {
+    "po3_PhotoMode.dll": "a3599e46d8b7321075d795ba881d265cd543ffc515c3b041f4b6e90f3a63d024"
+   },
+   "plugins": 1,
+   "main_menu": false,
+   "world_save_reload": false,
+   "exit_code": null,
+   "message_box": "title: po3_PhotoMode.dll REL/ID.h(166): Unsupported address library format: 5 This means this script extender plugin is incompatible with the address library available for this version of the game, and thus does not support it.",
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352
+  },
+  "ae104c": {
+   "boost": false,
+   "dlls": {
+    "CompassNavigationOverhaul.dll": "4449723b381fa111fa8f21bfde4e899dce53001308f0cc1920c55033bf0f51ba",
+    "po3_KeywordItemDistributor.dll": "e7526b84193e04cab0b73735698311a36c0851c3726c7ef6cf57e2c6aa2065ce",
+    "wheeler.dll": "84c335ca9dc56e10354cc9d005dc7e547f4315eb0600b0ca7f19c36fbfe0923d"
+   },
+   "plugins": 0,
+   "main_menu": false,
+   "world_save_reload": false,
+   "exit_code": null,
+   "message_box": "title: SKSE Plugin Loader (2.3.1) 예(&Y) 아니요(&N) A DLL plugin has failed to load correctly. If a new version of Skyrim was just released, the plugin needs to be updated. Please check the mod's webpage for updates. CompassNavigationOverhaul.dll: must be recompiled for new address library po3_KeywordItemDistributor.dll: must be recompiled for new address library wheeler.dll: must be recompiled for new address library Continuing to load may result in lost save data or other undesired behavior. Exit game? (yes highly suggested)",
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352
+  },
+  "ae106c": {
+   "boost": false,
+   "dlls": {
+    "Modex.dll": "f8dc4af473b89131eecbdbe1ff19e33149b22ff73fcbb035fe5bbce0dd4bd712"
+   },
+   "plugins": 0,
+   "main_menu": false,
+   "world_save_reload": false,
+   "exit_code": null,
+   "message_box": "title: Modex.dll REL/ID.h(223): failed to open address library file",
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352
+  },
+  "ae107c": {
+   "boost": false,
+   "dlls": {
+    "RaceSwapper.dll": "150aa59ecc7e7a20d3cf528f68edbd48385740c610e41002773d99eab9d2f26c"
+   },
+   "plugins": 0,
+   "main_menu": false,
+   "world_save_reload": false,
+   "exit_code": null,
+   "message_box": "title: RaceSwapper.dll REL/ID.h(223): failed to open address library file",
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352
+  },
+  "ae108c": {
+   "boost": false,
+   "dlls": {
+    "po3_KeywordItemDistributor.dll": "5191d62c0baf864146c5c4dfed9b5d3143f48013d4fa936e309a1244297b6496"
+   },
+   "plugins": 0,
+   "main_menu": false,
+   "world_save_reload": false,
+   "exit_code": null,
+   "message_box": "title: po3_KeywordItemDistributor.dll main.cpp(139): You are using a newer version of Skyrim than this version of po3_KeywordItemDistributor supports. Install the correct version of po3_KeywordItemDistributor for your game version. Runtime: 1.7.104.0 Supported: 1.6.1170 (Steam) / 1.6.1179 (GOG)",
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352
+  },
+  "ae110c": {
+   "boost": false,
+   "dlls": {
+    "po3_PhotoMode.dll": "a0d431489c68858ccb2e022bf3e512859bfe2e4fe82f133132f82028f3451956"
+   },
+   "plugins": 1,
+   "main_menu": false,
+   "world_save_reload": false,
+   "exit_code": null,
+   "message_box": "title: po3_PhotoMode.dll main.cpp(109): You are using a newer version of Skyrim than this version of po3_PhotoMode supports. Install the correct version of po3_PhotoMode for your game version. Runtime: 1.7.104.0 Supported: 1.6.1170 (Steam) / 1.6.1179 (GOG)",
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352
+  },
+  "ae118": {
+   "boost": true,
+   "dlls": {
+    "OpenAnimationReplacer.dll": "db61b8b691e709bede355514871918baa63eabe8f6d0734bf17ffcf793b4c894",
+    "SKSEMenuFramework.dll": "780a5d0ba85582601fc640ef27ed3e30b48cb1be92c335b37758b684851744ac"
+   },
+   "plugins": 0,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "message_box": null,
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352,
+   "compared_with_original": {
+    "MenuFonts": {
+     "checked": 3,
+     "different": 0
+    },
+    "OARRefresh": {
+     "checked": 1424,
+     "different": 0
+    },
+    "OARNames": {
+     "checked": 121,
+     "different": 0
+    }
+   }
+  },
+  "ae119": {
+   "boost": true,
+   "dlls": {
+    "FasterCellLookup.dll": "d254a8040307e7eb54aa27496578c765ce26075042f65169281e629827f1eefd",
+    "PGLite.dll": "51595d65a3853c30bec3dacc7aa792f23ace5bfdda476cc801438fa888e1107d",
+    "CommunityShaders.dll": "70dbaaf400000c48b237fae7e9b1b8d7316fd0b0f3efe2102a9a53d1b47e552c"
+   },
+   "plugins": 80,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0xC0000005",
+   "message_box": null,
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352,
+   "compared_with_original": {
+    "PGLite": {
+     "checked": 155140,
+     "different": 0
+    }
+   }
+  },
+  "ae120": {
+   "boost": true,
+   "dlls": {
+    "CompassNavigationOverhaul.dll": "4449723b381fa111fa8f21bfde4e899dce53001308f0cc1920c55033bf0f51ba"
+   },
+   "plugins": 0,
+   "main_menu": false,
+   "world_save_reload": false,
+   "exit_code": null,
+   "message_box": "title: CompassNavigationOverhaul.dll REL/Relocation.h(1181): failed to open address library file",
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352,
+   "pressed": "확인",
+   "game_continued": false,
+   "mods": {
+    "Compass Navigation Overhaul 2.2.0": {
+     "verdict": "모드 미지원",
+     "log": "REL/Relocation.h(1181): failed to open address library file"
+    }
+   }
+  },
+  "ae120c": {
+   "boost": false,
+   "dlls": {
+    "CompassNavigationOverhaul.dll": "4449723b381fa111fa8f21bfde4e899dce53001308f0cc1920c55033bf0f51ba"
+   },
+   "plugins": 0,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "message_box": "title: SKSE Plugin Loader (2.3.1) 예(&Y) 아니요(&N) A DLL plugin has failed to load correctly. If a new version of Skyrim was just released, the plugin needs to be updated. Please check the mod's webpage for updates. CompassNavigationOverhaul.dll: must be recompiled for new address library Continuing to load may result in lost save data or other undesired behavior. Exit game? (yes highly suggested)",
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352,
+   "pressed": "아니요(&N)",
+   "game_continued": true
+  },
+  "ae121": {
+   "boost": true,
+   "dlls": {
+    "CompassNavigationOverhaul.dll": "4449723b381fa111fa8f21bfde4e899dce53001308f0cc1920c55033bf0f51ba"
+   },
+   "plugins": 0,
+   "main_menu": true,
+   "world_save_reload": false,
+   "exit_code": "0x00000000",
+   "message_box": "title: SKSE Plugin Loader (2.3.1) 예(&Y) 아니요(&N) A DLL plugin has failed to load correctly. If a new version of Skyrim was just released, the plugin needs to be updated. Please check the mod's webpage for updates. CompassNavigationOverhaul.dll: must be recompiled for new address library Continuing to load may result in lost save data or other undesired behavior. Exit game? (yes highly suggested)",
+   "windows_errors": 0,
+   "dumps": 0,
+   "shared_files_restored": true,
+   "shared_files": 2352,
+   "pressed": "아니요(&N)",
+   "game_continued": true,
+   "setting": "[CompassWait] Enabled=0",
+   "mods": {
+    "Compass Navigation Overhaul 2.2.0": {
+     "verdict": "모드 미지원",
+     "log": "plugin CompassNavigationOverhaul.dll (00000001 CompassNavigationOverhaul 02020000) must be recompiled for new address library 0 (handle 0)"
+    }
+   }
+  }
+ }
+}

@@ -228,6 +228,12 @@ namespace startup::suite {
         }
     };
 
+#ifdef STARTUP_RUNTIME_170104
+    // Steam 1.7.104 keeps the original path for this module. SKSE 2.3.1 refuses
+    // the only supported CNO build, but CompassWait maps that DLL before SKSE decides.
+    inline constexpr std::array native104{Module::CompassWait};
+#endif
+
     inline constexpr DWORD maxIniBytes = 64 * 1024;
     enum class ReadStatus { ok, missing, tooLarge, ioError };
     struct ConfigResult {

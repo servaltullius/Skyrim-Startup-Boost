@@ -67,10 +67,11 @@ RELAY_BUILDS = (QHD_RELAY_DLL, QHD_WINDOW_DLL)
 PRIVATE_BUILDS = (QHD_DLL, QHD_FONTS_DLL, *RELAY_BUILDS)
 RC1_DLL = "b0c824538ad9d0e0fe14383cba0110f782832529838511e194c7bb211d19a375"
 RC2_DLL = "2dc5cf3c03edbb05d88c81a92d141b889e926d7a1666536502ee53dadea73dd9"
-# RC 5 and RC 6 ship this same RC 4 plugin.
+# RC 5 to RC 7 ship this same RC 4 plugin.
 RC4_DLL = "3f0164c0b5d8483df49e72fa85a86ea00915664228dbb8c7676a4fe4b759e47a"
+RC8_DLL = "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a"
 # These builds report the text path and the shared loader work separately.
-TEXT_BUILDS = (RC2_DLL, RC4_DLL)
+TEXT_BUILDS = (RC2_DLL, RC4_DLL, RC8_DLL)
 RC_BUILDS = (RC1_DLL, *TEXT_BUILDS)
 FULL_PAIRS = {
     FULL14: FULL14_PAIR,
@@ -1487,7 +1488,8 @@ class Trial:
         if plan["mode"] == NO_ADAPTERS:
             verify_no_adapters(suite, evidence)
         else:
-            require(re.search(r"KID_DONE .*?missed=0 fallback=0 disable=0\b", suite) and
+            # KID 3.4.0 reports its index. KID 5 has the plugin filter instead.
+            require(re.search(r"KID_DONE .*?missed=0 fallback=0 disable=0\b|KID_FILTER workers=\d+ criteria=\d+ disable=0\b", suite) and
                     re.search(r"FCL_DONE .*?disable=0\b", suite), "KID/FCL verification failed")
         modules = subprocess.check_output(["powershell.exe", "-NoProfile", "-Command",
                        f"(Get-Process -Id {game.pid}).Modules | Where-Object ModuleName -eq '{PAIR[0]}' | "

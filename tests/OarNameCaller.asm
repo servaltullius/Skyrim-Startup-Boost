@@ -1,6 +1,8 @@
 option casemap:none
 extern OarEntryBX:proc
 extern OarEntryDI:proc
+extern OarEntryBX_R14:proc
+extern OarEntryDI_RDX:proc
 .code
 RawName proc
     mov rax,[rcx]
@@ -91,5 +93,7 @@ Run&member endp
 endm
 runTest BX, OarEntryBX
 runTest DI, OarEntryDI
+runTest BX_R14, OarEntryBX_R14
+runTest DI_RDX, OarEntryDI_RDX
 runTest Attached, RawName
 end

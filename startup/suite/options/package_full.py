@@ -1,6 +1,6 @@
-"""Build the offline RC 7 installer and publishable Full kit from pinned packages.
+"""Build the offline RC 8 installer and publishable Full kit from pinned packages.
 Run from repo root with Python -m startup.suite.options.package_full BASE OUT.
-RC 7 changes the helper only. Keep RC 4 core pins and write Setup 4 to fullRC7/release/github.
+RC 8 ships the 1.2.3.8 core with Setup 5. Everything is read from and written to fullRC8/release.
 """
 import argparse
 import hashlib
@@ -16,13 +16,13 @@ from startup.suite.options import build_options as opts
 
 SOURCE = Path(__file__).parent
 EXE = "설치 시작 - Start Setup.exe"
-FULL = "Boost-Full-1.2.3.6-rc.7.zip"
-CORE = "Skyrim-Startup-Boost-SKSE-1.2.3.6-rc.4-MO2.zip"
+FULL = "Boost-Full-1.2.3.8-rc.8.zip"
+CORE = "Skyrim-Startup-Boost-SKSE-1.2.3.8-rc.8-MO2.zip"
 CS = ("Boost.cs", "Setup.cs", "SetupPlan.cs", "RunResults.cs", "SetupScene.cs", "SetupWindow.cs")
 ASSETS = ("SetupWindow.xaml", "Setup.ico")  # Embedded in the EXE.
 INPUTS = {
-    CORE: "3df5b05db2e5fb2b2852484253cbb3c4a8f04f1b846040e0440d10b1db56bcbd",
-    "Boost-1.2.3.6-rc.4-Sources.zip": "689b5593cafc7925a716868fa8ed06bca86ee01674831aba5e569863a8cd4b95",
+    CORE: "91b582ba2bfd39a9dc0d953379aa833fa89956a9765ec1f86f7418e9272f7b20",
+    "Boost-1.2.3.8-rc.8-Sources.zip": "5aa3afac848490a558d72f248c4f4453711d2c08503998d584cea228d56103f8",
     "Boost-Dependencies-1.2.3.1.zip": "19b4c857ad3edfb7685a91a6872fce144eed72f36e4671a5d745fc6f95e74605",
     "MO2-Refresh-Sources-B431433C54.zip": "b431433c54e90901230d875a975a3dd247d7162fafdf4619fd8882c53aaed8f8",
     "USVFS-2P.1-Sources-CDA6FB205B.zip": "cda6fb205b5080a4fb4980ae60c7ae2cdbafdf04accae94329d82a6d72eaca57",
@@ -43,12 +43,12 @@ def pins(core):
     require(opts.sha(core).lower() == INPUTS[CORE], "Core package drift")
     trials = opts.release_trials()
     originals, labels = opts.load_originals(trials)
-    head = opts.pins_source("MO2 Refresh + USVFS 2P.1", "1.2.3.6 RC 7",
+    head = opts.pins_source("MO2 Refresh + USVFS 2P.1", "1.2.3.8 RC 8",
                             list(trials), originals, trials, labels)
     with zipfile.ZipFile(core) as archive:
         files = {n: digest(archive.read(n)).upper() for n in archive.namelist()}
     previous = [nexus.BUILDS[v] + " " + ini for v, ini in (
-        (nexus.RC3, nexus.TEST7_INI), (nexus.RC2, nexus.TEST7_INI), (nexus.TEST7, nexus.TEST7_INI), (nexus.RC1, nexus.TEST7_INI),
+        (nexus.RC4, nexus.TEST7_INI), (nexus.RC3, nexus.TEST7_INI), (nexus.RC2, nexus.TEST7_INI), (nexus.TEST7, nexus.TEST7_INI), (nexus.RC1, nexus.TEST7_INI),
         (nexus.TEST6, nexus.TEST6_INI),
         (nexus.UNIVERSAL, "147A008B171A45A58A49C24DD7CF5A8E07D7AE028A995C311AC5E79F95FBF23C"))]
     fixtures = json.loads(Path("verification/suitePhase3/rc2.json").read_bytes())["fixtures"]
@@ -101,7 +101,7 @@ def build(base, dest, core):
 
 def package(base, dest, release):
     prior = base / "release7/publish"
-    out = base / "fullRC7/release/github"
+    out = base / "fullRC8/release/github"
     out.mkdir(parents=True, exist_ok=True)
     require({p.name for p in out.iterdir()} <= {*INPUTS, FULL, "SHA256.txt"}, "Unexpected public files")
     for n, expected in INPUTS.items():
@@ -122,7 +122,7 @@ def package(base, dest, release):
                     for n in (*CS, *ASSETS, "originals.json", "build_options.py", "package_full.py", "qa_full.ps1")})
     payload["Docs/Manager/Pins.cs"] = (dest / "Pins.cs").read_bytes()
     payload["Manual/" + CORE] = (out / CORE).read_bytes()
-    payload["Docs/RC4.md"] = (SOURCE.parent / "docs/RC4.md").read_bytes()
+    payload["Docs/RC8.md"] = (SOURCE.parent / "docs/RC8.md").read_bytes()
     payload["README.md"] = (SOURCE / "Full.md").read_bytes()
     payload[EXE] = (dest / EXE).read_bytes()
     payload["SHA256.txt"] = "".join(digest(payload[n]) + "  " + n + "\n" for n in sorted(payload)).encode()
@@ -144,7 +144,7 @@ if __name__ == "__main__":
     parser.add_argument("--package-only", action="store_true")
     parser.add_argument("--compile-only", action="store_true")
     args = parser.parse_args()
-    directory = args.base / "fullRC4/release"
+    directory = args.base / "fullRC8/release"
     if not args.package_only:
         build(args.base, args.dest, directory / "publish" / CORE)
     if not args.compile_only:

@@ -68,12 +68,12 @@ param(
     [switch]$Runtime170104,
     [string]$WalkTestImage,
     [switch]$MenuFaceTrial,
-    [string]$MenuTestImage,
+    [string[]]$MenuTestImage,
     [switch]$ImageTrial,
     [string]$ImageRoot,
     [string[]]$ImageTestFiles,
     [string]$PgTestImage,
-    [string]$ModexTestImage,
+    [string[]]$ModexTestImage,
     [string[]]$OarTestImages,
     [switch]$SceneRegistryTrial,
     [switch]$PipelineTrial,
@@ -146,8 +146,8 @@ if ($ModexCellTrial -and (!$OarNameTrial -or !$CompressionRoot -or
 }
 if ($OarNameTrial -and (!$ArchiveTrial -or $OarLengthTrial)) { throw 'OarNameTrial needs ArchiveTrial, without OarLengthTrial.' }
 if ($OarTestImages) {
-    if (!$OarNameTrial -or !$TestStartupSuite -or $OarTestImages.Count -ne 2) {
-        throw 'OarTestImages needs OarNameTrial, TestStartupSuite and two local OAR images (BX, DI).'
+    if (!$OarNameTrial -or !$TestStartupSuite -or $OarTestImages.Count -lt 2) {
+        throw 'OarTestImages needs OarNameTrial, TestStartupSuite and local OAR images, 3.0.2 (BX) and 3.2.1 (DI) first.'
     }
     $OarTestImages = @($OarTestImages | ForEach-Object { (Resolve-Path -LiteralPath $_ -ErrorAction Stop).Path })
 }
@@ -561,7 +561,7 @@ try {
         $mh=Find-StartupHeader 'MinHook.h'
         $mhSrc=Join-Path $mh.Directory.Parent.FullName 'src'
         $compile+="/I$($mh.DirectoryName)"
-        if ($RaceProbeTrial) { $compile += "/I$mhSrc\hde" }
+        if ($RaceProbeTrial -or $ModexCellTrial -or $ImageTrial) { $compile += "/I$mhSrc\hde" }
         $mhObj=@()
         foreach ($unit in 'buffer','hook','trampoline') {
             $o="$base.$unit.obj"
@@ -611,7 +611,7 @@ try {
                     if ($ImageTestFiles) {
                         cl.exe @testFlags /W4 /WX "/Fo$test.ImageSite.obj" "tests\ImageSite.cpp"
                         if ($LASTEXITCODE) { throw 'Image site test compilation failed' }
-                        link.exe /nologo /machine:x64 "/out:$test.ImageSite.exe" "$test.ImageSite.obj" @($sdkFlags.Library)
+                        link.exe /nologo /machine:x64 "/out:$test.ImageSite.exe" "$test.ImageSite.obj" $hde @($sdkFlags.Library)
                         if ($LASTEXITCODE) { throw 'Image site test link failed' }
                         & "$test.ImageSite.exe" @ImageTestFiles
                         if ($LASTEXITCODE) { throw 'Image site test failed' }
@@ -630,7 +630,7 @@ try {
                     if ($LASTEXITCODE) { throw 'Menu face test compilation failed' }
                     link.exe /nologo /machine:x64 "/out:$test.Menu.exe" "$test.Menu.obj" "$CompressionRoot\cmake-out\cellz.lib" @($sdkFlags.Library)
                     if ($LASTEXITCODE) { throw 'Menu face test link failed' }
-                    & "$test.Menu.exe" $MenuTestImage
+                    & "$test.Menu.exe" @MenuTestImage
                     if ($LASTEXITCODE) { throw 'Menu face test failed' }
                 }
                 if ($PgRuleTrial -and $PgTestImage) {
@@ -644,9 +644,9 @@ try {
                 if ($ModexCellTrial -and $ModexTestImage) {
                     cl.exe @testFlags /W4 /WX "/Fo$test.Modex.obj" "tests\ModexSite.cpp"
                     if ($LASTEXITCODE) { throw 'Modex site compilation failed' }
-                    link.exe /nologo /machine:x64 "/out:$test.Modex.exe" "$test.Modex.obj" @($sdkFlags.Library)
+                    link.exe /nologo /machine:x64 "/out:$test.Modex.exe" "$test.Modex.obj" $hde @($sdkFlags.Library)
                     if ($LASTEXITCODE) { throw 'Modex site link failed' }
-                    & "$test.Modex.exe" $ModexTestImage
+                    & "$test.Modex.exe" @ModexTestImage
                     if ($LASTEXITCODE) { throw "Modex site test failed: $LASTEXITCODE" }
                 }
                 cl.exe @testFlags /W4 /WX "/Fo$test.Refresh.obj" "tests\OarRefresh.cpp"
