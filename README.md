@@ -1,26 +1,30 @@
 # Skyrim Startup Boost – SKSE
 
-## 1.2.3.8 RC 8 · Full 베타
+## 1.2.3.8 RC 9 · Full 베타
 
-Steam Windows x64 1.5.97 / 1.6.1170 / 1.7.104용입니다. [필수 파일과 버전 조합](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.8-rc.8/startup/suite/options/Full.md)을 먼저 확인하세요.
+Steam Windows x64 1.5.97 / 1.6.1170 / 1.7.104용입니다. [필수 파일과 버전 조합](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.8-rc.9/startup/suite/options/Full.md)을 먼저 확인하세요.
 
-**[RC 8 Full ZIP 다운로드](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.8-rc.8/Boost-Full-1.2.3.8-rc.8.zip)** · [체크섬](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.8-rc.8/SHA256.txt) · [도우미 화면 7장](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.8-rc.8/verification/suitePhase3/rc7-setup/README.md) · [릴리스와 소스](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.8-rc.8)
+**[RC 9 Full ZIP 다운로드](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.8-rc.9/Boost-Full-1.2.3.8-rc.9.zip)** · [체크섬](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.8-rc.9/SHA256.txt) · [도우미 화면 7장](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.8-rc.9/verification/suitePhase3/rc7-setup/README.md) · [릴리스와 소스](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.8-rc.9)
 
-**RC 4부터 RC 7까지 쓰고 있었다면 다시 설치하세요.** SKSE 본체가 바뀌었습니다. 새 도우미에서 기존 MO2와 프로필을 선택하고 **설치**를 누르면 이전 본체를 끄고 새 본체를 켭니다. 되돌리면 이전 본체가 다시 켜집니다. MO2 가속을 이미 적용했다면 그대로 둡니다. 적용하지 않았다면 **MO2 가속** 칸이 기본으로 선택되어 있으니, 원하지 않으면 설치 전에 체크를 푸세요. 1.7.104에서 Compass Navigation Overhaul 2.2.0을 켜 두면 게임이 꺼지던 문제를 고쳤습니다.
+**RC 8 도우미가 설치를 막았다면 RC 9로 다시 설치하세요.** 모드팩 중에는 MO2의 아이콘을 바꾸거나 SKSE 실행 파일을 손봐서 넣은 것이 있습니다. RC 8은 이런 파일을 모르는 파일로 보고 막았습니다. RC 9는 아이콘만 바뀐 MO2와, 게임에 맞는 버전의 SKSE 실행 파일을 받아들입니다. RC 8에서 게임 가속만 설치했다면 새 도우미에서 **MO2 가속도 설치**에 체크하고 **설치**를 누르세요.
+
+**RC 8을 이미 잘 쓰고 있다면 바꾸지 않아도 됩니다.** 게임 가속과 MO2 가속 파일은 RC 8과 같고 도우미만 바뀌었습니다.
+
+**RC 4부터 RC 7까지 쓰고 있었다면 다시 설치하세요.** SKSE 본체가 RC 8에서 바뀌었습니다. 새 도우미에서 기존 MO2와 프로필을 선택하고 **설치**를 누르면 이전 본체를 끄고 새 본체를 켭니다. 되돌리면 이전 본체가 다시 켜집니다. MO2 가속을 이미 적용했다면 그대로 둡니다. 적용하지 않았다면 **MO2 가속** 칸이 기본으로 선택되어 있으니, 원하지 않으면 설치 전에 체크를 푸세요. 1.7.104에서 Compass Navigation Overhaul 2.2.0을 켜 두면 게임이 꺼지던 문제를 고쳤습니다.
 
 1. 새 설치 전에는 프로필을 복제하고 세이브 쌍과 캐시를 백업하세요. 게임과 MO2를 닫고 두 폴더 밖에 압축을 풉니다. Full ZIP을 MO2로 설치하거나 Manual의 본체를 중복 설치하지 마세요. 서명되지 않은 실행 파일이므로 배포처와 ZIP의 SHA-256을 대조하세요.
 2. **설치 시작 - Start Setup.exe**에서 MO2와 복제한 프로필을 선택하고 **설치**를 누릅니다. 바꿀 파일과 백업 위치를 확인한 뒤 한 번 더 누릅니다.
-3. 이 프로필에서 SKSE로 메뉴까지 진입한 뒤 게임과 MO2를 닫고 도우미로 돌아오면 가속한 모드가 나옵니다. 공용 기록이므로 시각을 확인하세요. [시험 범위와 한계](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.8-rc.8/verification/suitePhase3/RESULTS.md#rc-8-full-본체-1238)
+3. 이 프로필에서 SKSE로 메뉴까지 진입한 뒤 게임과 MO2를 닫고 도우미로 돌아오면 가속한 모드가 나옵니다. 공용 기록이므로 시각을 확인하세요. [본체의 시험 범위와 한계](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.8-rc.9/verification/suitePhase3/RESULTS.md#rc-8-full-본체-1238) · [RC 9 도우미에서 확인한 것](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.8-rc.9/verification/suitePhase3/RESULTS.md#rc-9-full-도우미-6)
 
 **MO2 가속**(이전 이름은 공용 옵션)은 같은 MO2의 모든 게임과 프로필에 영향을 줍니다. 원치 않으면 체크를 풀고 게임 가속만 설치하세요. 1.7.104에서는 MO2 원본을 유지하고 USVFS만 바꾸는 구성이 기본값입니다.
 
-**Steam Full beta.** RC 8 ships a new core, 1.2.3.8. If you use RC 4 to RC 7, open the new helper and choose **Install**. It turns the old core off and the new one on. An MO2 boost that is already installed stays as it is. If you never installed it, the **MO2 boost** box is ticked by default. Clear it before installing if you do not want it. The game no longer closes at startup when Compass Navigation Overhaul 2.2.0 is enabled on 1.7.104. Back up first and choose a cloned profile. The MO2 boost affects all games and profiles using this MO2. [Installation and recovery](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.8-rc.8/startup/suite/options/Full.md#english) · [Core compatibility](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.8-rc.8/startup/suite/docs/RC8.md#english)
+**Steam Full beta.** RC 9 changes only the setup helper. Some modpacks change the icon of MO2 or ship an altered SKSE loader, and RC 8 refused those files. RC 9 accepts an MO2 whose only change is its icon and an SKSE loader of the right version. If RC 8 works for you, keep it. If RC 8 refused the MO2 boost and you use only the game boost, tick **Install the MO2 boost too** in the new helper and choose **Install**. RC 8 brought a new core, 1.2.3.8. If you use RC 4 to RC 7, open the new helper and choose **Install**. It turns the old core off and the new one on. An MO2 boost that is already installed stays as it is. If you never installed it, the **MO2 boost** box is ticked by default. Clear it before installing if you do not want it. The game no longer closes at startup when Compass Navigation Overhaul 2.2.0 is enabled on 1.7.104. Back up first and choose a cloned profile. The MO2 boost affects all games and profiles using this MO2. [Installation and recovery](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.8-rc.9/startup/suite/options/Full.md#english) · [Core compatibility](https://github.com/servaltullius/Skyrim-Startup-Boost/blob/v1.2.3.8-rc.9/startup/suite/docs/RC8.md#english)
 
 ### Windows 경고가 뜨는 이유
 
-도우미를 처음 열면 **Windows의 PC 보호** 창이 뜰 수 있습니다. 바이러스가 발견됐다는 뜻이 아닙니다. 유료 코드 서명이 없고 받은 사람이 아직 적은 새 파일이라, Windows가 잘 모르는 파일이라고 알려 주는 것입니다. 공개한 파일을 Microsoft Defender로 검사했을 때 위협은 나오지 않았고(2026-12-23), [도우미 소스](https://github.com/servaltullius/Skyrim-Startup-Boost/tree/v1.2.3.8-rc.8/startup/suite/options)도 공개돼 있습니다.
+도우미를 처음 열면 **Windows의 PC 보호** 창이 뜰 수 있습니다. 바이러스가 발견됐다는 뜻이 아닙니다. 유료 코드 서명이 없고 받은 사람이 아직 적은 새 파일이라, Windows가 잘 모르는 파일이라고 알려 주는 것입니다. 공개한 파일을 Microsoft Defender로 검사했을 때 위협은 나오지 않았고(2026-12-23), [도우미 소스](https://github.com/servaltullius/Skyrim-Startup-Boost/tree/v1.2.3.8-rc.9/startup/suite/options)도 공개돼 있습니다.
 
-1. 위 링크에서 받은 ZIP인지 확인합니다. PowerShell에서 `Get-FileHash .\Boost-Full-1.2.3.8-rc.8.zip`을 실행해 나온 값이 [체크섬](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.8-rc.8/SHA256.txt)과 같으면(대소문자 무관) 올린 그대로의 파일입니다.
+1. 위 링크에서 받은 ZIP인지 확인합니다. PowerShell에서 `Get-FileHash .\Boost-Full-1.2.3.8-rc.9.zip`을 실행해 나온 값이 [체크섬](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/download/v1.2.3.8-rc.9/SHA256.txt)과 같으면(대소문자 무관) 올린 그대로의 파일입니다.
 2. 경고 창에서 **추가 정보**를 누른 뒤 **실행**을 누르면 됩니다.
 
 값이 다르거나 백신이 위협 이름을 표시하며 막으면 실행하지 말고 [알려 주세요](https://github.com/servaltullius/Skyrim-Startup-Boost/issues).
