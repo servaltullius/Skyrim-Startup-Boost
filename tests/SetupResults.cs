@@ -65,6 +65,24 @@ static class SetupResultsTests {
         Require(!warning && r.Get("Wheeler").Uses==1829,"An older pixel plugin beside the early icons is not an error");
         Require(Read(idle+"\nSUITE_MODULE1 module=WheelerPixels callback_failed=1").Get("Wheeler").Failed && warning,"A failed pixel module");
     }
+    // A second thread sends the rest of the OAR work to the mod's own code. The core reports it like a hook that stayed in place.
+    static void SecondThread() {
+        const string names="SUITE_COMPAT feature=OARNames route=first_match state=error reason=lifetime checked=16 used=900 different=0",
+            end="OAR_NAMES_RESULT loops=121 visits=26721 checked=16 skipped=900 possible=9000 largest=1719 fallback=0 different=0 other=1 disable=0";
+        var r=Read(names+"\n"+end);
+        Require(!warning && r.ReviewCount==0 && r.Get("OARNames").Status==State.Partial && r.Get("OARNames").Uses==900 &&
+            r.Get("OARNames").Guidance.Contains("할 일은 없습니다") && detail.ToString().Contains("다른 작업과 겹쳐"),"A second thread is not an error");
+        r=Read((names+"\n"+end).Replace("used=900","used=0"));
+        Require(!warning && r.ReviewCount==0 && r.Get("OARNames").Status==State.Off && r.Active==0,"A second thread before any use");
+        r=Read(names.Replace("OARNames route=first_match","OARRefresh route=sort")+"\nOAR_REFRESH_RESULT visits=9 eligible=9 checked=9 different=0 other=1 disable=0");
+        Require(!warning && r.ReviewCount==0 && r.Get("OARRefresh").Status==State.Partial,"A second thread in the sort");
+        foreach(string bad in new[]{names,names+"\n"+end.Replace("disable=0","disable=5"),names+"\n"+end.Replace("other=1","other=0"),names+"\n"+end+"\n"+end,
+                names+"\n"+end.Replace("different=0","different=1"),names.Replace("different=0","different=1")+"\n"+end,names+"\n"+names+"\n"+end,
+                names+"\nOAR_NAMES_RESULT busy=1 disable=0",names.Replace("lifetime","error")+"\n"+end}) {
+            r=Read(bad);
+            Require(warning && r.Get("OARNames").Failed && r.ReviewCount==1,"A real problem hidden as a second thread");
+        }
+    }
     // Only a file in SKSE\Plugins counts, from any provider, and RDF needs both of its files.
     static void Supported(string root) {
         Func<string,string,string> mod=(name,file)=>{
@@ -83,6 +101,10 @@ static class SetupResultsTests {
         var compass=mod("CNO",@"SKSE\Plugins\CompassNavigationOverhaul.dll");
         Require(String.Join(",",RunResults.Find(new[]{compass},"1.6.1170"))=="Compass Navigation","Compass on 1.6.1170");
         Require(String.Join(",",RunResults.Find(new[]{compass,race,paper},"1.7.104"))=="PGLite,RDF","Listed a mod that 1.7.104 never accelerates");
+        var known=RunResults.Targets.SelectMany(t=>t.Skip(1)).Distinct().Select(dll=>mod("All",@"SKSE\Plugins\"+dll)).Last();
+        Require(String.Join(",",RunResults.Find(new[]{known},"1.5.97"))=="KID,Wheeler,Open Animation Replacer,Compass Navigation,Faster Cell Lookup","Mods that 1.5.97 can accelerate");
+        Require(String.Join(",",RunResults.Find(new[]{known},"1.7.104"))=="Photo Mode,CRDW,PGLite,SKSE Menu Framework,Wheeler,Open Animation Replacer,Faster Cell Lookup,RDF","Mods that 1.7.104 can accelerate");
+        Require(RunResults.Find(new[]{known},"1.6.1170").Count==RunResults.Targets.Length && RunResults.Find(new[]{known},null).Count==RunResults.Targets.Length,"Every supported mod");
         Require(RunResults.Find(new string[0],"1.6.1170").Count==0,"Nothing supported");
     }
     public static void Main(string[] args){
@@ -120,6 +142,7 @@ static class SetupResultsTests {
         foreach(string cause in new[]{"hook","imports","worker","unready","changed","unsupported_or_unready"})
             Require(Read(off.Replace("unsupported",cause)).ReviewCount==1,"Hidden problem "+cause);
         Pixels(missing.Replace("missing","no_eligible_input"));
+        SecondThread();
         r=Read(kid+"\n"+unused.Replace("unused","unavailable"));
         Require(r.ReviewCount==1 && r.Get("KID").NeedsReview && r.Get("KID").Guidance.Contains("문자 변환만"),"Text-only action");
         Require(r.Get("KID").Status==State.Used && r.Get("KID").TextLabel=="미적용","Text unavailable");

@@ -87,11 +87,64 @@ static class SetupSelectionTests {
         Require(Shared.IsChecked==false,"A refusal must hold on the way back");
         Shared.IsChecked=true;Organizer.IsChecked=true;
         Require(Organizer.IsEnabled,"Organizer choice");
+        // This MO2 has its own icon. Say what happens to it and how to put it back without losing the boost.
+        Require(Review("Go").Contains("새 ModOrganizer.exe에 넣으세요"),"What to do about the icon");
+        Click("Cancel");
         Shared.IsChecked=false;Shared.IsChecked=true;
         Require(Organizer.IsChecked==false,"Turning the boost down also drops the MO2 choice");
         Organizer.IsChecked=true;
         Recheck();
         Require(Organizer.IsChecked==true,"A refresh keeps the choices of this profile");
+    }
+    // The steps before an install tell what Setup has checked from what is left to you.
+    static void Checklist() {
+        Func<SetupWindow.Row[]> steps=()=>Part<ItemsControl>("Features").Items.Cast<SetupWindow.Row>().ToArray();
+        var rows=steps();
+        Require(rows.Length==3 && Lines("Features")[2].Contains("모두 닫혀 있습니다") && rows[2].Mark!=null && rows[2].Edge==null,"Closed programs are not shown as checked: "+Lines("Features")[2]);
+        foreach(int i in new[]{0,1})Require(Lines("Features")[i].Contains("직접 할 일") && rows[i].Mark==null && rows[i].Edge!=null,"Your own step looks checked: "+Lines("Features")[i]);
+        Require(Lines("Features")[1].Contains("백업되지 않") && TextOf("Hint").Contains("그 파일만 백업"),"The backup promise covers the saves: "+TextOf("Hint"));
+        var closed=rows[2].Mark;
+        Set(window.Preview,"Busy","x / Close SkyrimSE");Call("Paint");
+        Require(!Lines("Features")[2].Contains("모두 닫혀") && Lines("Features")[2].Contains("닫아야") && steps()[2].Mark!=closed,"A running program is shown as closed");
+        Set(window.Preview,"Busy",null);Call("Paint");
+        var found=window.Preview.Supported;
+        Set(window.Preview,"Supported",new System.Collections.Generic.List<string>{"KID"});Call("Paint");
+        Require(Part<TextBlock>("RunNote").Visibility!=Visibility.Visible && TextOf("FoundNote").Contains("게임을 한 번 실행하면"),"What comes after the install stands above the steps before it");
+        Set(window.Preview,"Supported",found);Call("Paint");
+        // Coming back to the window must not keep an old answer.
+        var back=typeof(Window).GetMethod("OnActivated",Any);
+        foreach(bool open in new[]{false,true}) {
+            var before=window.Preview;
+            Set(window,"running",new Func<bool>(()=>open));
+            back.Invoke(window.View,new object[]{EventArgs.Empty});Wait();
+            Require(ReferenceEquals(before,window.Preview)!=open,"Checked again on return: "+open);
+        }
+        Set(window,"running",new Func<bool>(()=>false));
+        // The first step is a copy of the profile. MO2 may already be closed again when you come back.
+        Func<bool> again=()=>{var before=window.Preview;back.Invoke(window.View,new object[]{EventArgs.Empty});Wait();return !ReferenceEquals(before,window.Preview);};
+        var copy=Path.GetDirectoryName(List("Copy"));
+        Directory.CreateDirectory(copy);
+        File.Copy(List(window.Preview.Profile),List("Copy"));
+        Require(again() && Part<ComboBox>("Profiles").Items.Contains("Copy"),"The new profile is missing");
+        Directory.Delete(copy,true);
+        Require(again() && !Part<ComboBox>("Profiles").Items.Contains("Copy"),"The deleted profile is still listed");
+        File.SetLastWriteTimeUtc(window.Preview.Ini,DateTime.UtcNow);
+        Require(again(),"MO2 settings changed");
+        Set(window,"outcome","done");
+        Require(!again() && Equals(typeof(SetupWindow).GetField("outcome",Any).GetValue(window),"done"),"Coming back drops the result of the last step");
+        Set(window,"outcome",null);
+        Require(Organizer.IsChecked==true,"Coming back drops the choices");
+        // Windows activates this window while the dialog closes, before the choice arrives.
+        string chosen=window.Preview.Exe;
+        foreach(string answer in new[]{chosen,null}) {
+            var before=window.Preview;
+            Set(window,"running",new Func<bool>(()=>true));
+            Set(window,"ask",new Func<string>(()=>{back.Invoke(window.View,new object[]{EventArgs.Empty});Require(!window.Working,"A check started behind the dialog");return answer;}));
+            Call("Browse");Wait();
+            Require(!ReferenceEquals(before,window.Preview) && window.Preview.Exe==chosen,"After the dialog: "+answer);
+        }
+        Organizer.IsChecked=true; // Choosing an MO2 starts over.
+        Set(window,"running",new Func<bool>(()=>false));
     }
     static void SwitchToRecommended() {
         Require(Review("Go").Contains("ModOrganizer.exe와"),"Full install listed");
@@ -338,7 +391,7 @@ static class SetupSelectionTests {
         window.View.WindowStartupLocation=WindowStartupLocation.Manual;
         window.View.Show();
         try {
-            foreach(var test in new Action[]{Choices,SmallWindow,SwitchToRecommended,Results,Reasons,Copies,CopiedProfile,Previews,Failures,Names,DoubleClick}) {
+            foreach(var test in new Action[]{Choices,Checklist,SmallWindow,SwitchToRecommended,Results,Reasons,Copies,CopiedProfile,Previews,Failures,Names,DoubleClick}) {
                 try {test();}catch(Exception e){throw new Exception(test.Method.Name+": "+e.Message,e);}
                 Console.WriteLine("PASS "+test.Method.Name);
             }

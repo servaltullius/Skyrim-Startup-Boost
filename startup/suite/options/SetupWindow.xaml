@@ -174,7 +174,7 @@
       <UserControl AutomationProperties.Name="{Binding Spoken}" Focusable="False"><Border BorderBrush="{StaticResource Raised}" BorderThickness="0,0,0,1"><Grid Margin="0,4">
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
         <Grid.ColumnDefinitions><ColumnDefinition Width="21"/><ColumnDefinition Width="172"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-        <Path Data="M4.5,0 L9,4.5 L4.5,9 L0,4.5 Z" Fill="{Binding Mark}" VerticalAlignment="Top" Margin="1,6,0,0"/>
+        <Path Data="M4.5,0 L9,4.5 L4.5,9 L0,4.5 Z" Fill="{Binding Mark}" Stroke="{Binding Edge}" VerticalAlignment="Top" Margin="1,6,0,0"/>
         <TextBlock Grid.Column="1" Text="{Binding Name}" FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap" Margin="0,0,8,0"/>
         <TextBlock Grid.Column="2" Text="{Binding Work}" Style="{StaticResource Soft}" LineHeight="NaN"/>
         <TextBlock Grid.Column="3" Text="{Binding Count}" FontSize="15" Margin="12,0,0,0"/>

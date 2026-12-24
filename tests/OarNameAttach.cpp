@@ -4,6 +4,7 @@
 #include <array>
 #include <cstdio>
 #include <thread>
+#include <vector>
 #include <cstdlib>
 
 #define CHECK(test) do { if (!(test)) {std::printf("FAIL line %d\n",__LINE__);std::abort();} } while(false)
@@ -43,6 +44,37 @@ static void races() {
     std::thread closer([&] {CHECK(finish.finish().busy);});
     closer.join();
     CHECK(!finish.commit(123) && !finish.begin(tid) && !finish.finish().busy);
+    Gate early;
+    early.start(Gate::firstCaller,false);
+    std::thread loader([&] {
+        const auto id=GetCurrentThreadId();
+        for (int i=0;i<3;++i) {CHECK(early.begin(id)); CHECK(early.commit(7)==7);}
+    });
+    loader.join();
+    CHECK(!early.begin(tid) && early.finish().other);
+    Gate idle;
+    idle.start(Gate::firstCaller,false);
+    const auto unused=idle.finish();
+    CHECK(!unused.busy && !unused.other && !idle.begin(tid));
+    for (int round=0;round<200;++round) {
+        Gate contested;
+        contested.start(Gate::firstCaller,false);
+        std::atomic_int ready{},decided{},owners{};
+        std::vector<std::thread> callers;
+        for (int i=0;i<4;++i) callers.emplace_back([&] {
+            ++ready;
+            while (ready.load()<4) std::this_thread::yield();
+            const auto id=GetCurrentThreadId();
+            const bool mine=contested.begin(id);
+            owners+=mine;
+            ++decided;
+            while (decided.load()<4) std::this_thread::yield();
+            if (mine) CHECK(!contested.commit(9));
+        });
+        for (auto& caller:callers) caller.join();
+        CHECK(owners<=1 && contested.finish().other);
+    }
+    std::puts("PASS OAR name session: first caller owns an early gate, any other thread ends it");
     std::puts("PASS OAR name session: cancellation of pending advances on reentry, foreign thread and shutdown");
 }
 

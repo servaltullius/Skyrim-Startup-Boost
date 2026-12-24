@@ -68,6 +68,11 @@ public sealed class Boost {
         string program=null;
         return Pins.Originals[n].FirstOrDefault(h => Pins.Programs.ContainsKey(h) && Pins.Programs[h]==(program=program??ProgramHash(path)));
     }
+    // The boosted file. ModOrganizer.exe stays recognized when its icon was changed after the install.
+    internal static bool Boosted(string n, string path, string hash) {
+        string program;
+        return hash==Pins.Trial[n] || Pins.Programs.TryGetValue(Pins.Trial[n],out program) && program==ProgramHash(path);
+    }
     static bool IsOriginal(string n, string path, string hash) { return Original(n,path,hash)!=null; }
     IOException Unsupported(string n, string file, string hash) {
         var version = FileVersionInfo.GetVersionInfo(file).FileVersion;
@@ -95,7 +100,7 @@ public sealed class Boost {
         int count=0;
         foreach(var n in Pins.Selected) {
             var hash=Hash(Target(n));
-            if (hash == Pins.Trial[n]) {
+            if (Boosted(n,Target(n),hash)) {
                 OriginalBackup(n);
                 count++;
             } else if (!IsOriginal(n,Target(n),hash)) {
@@ -111,7 +116,7 @@ public sealed class Boost {
         var optimized = new List<string>();
         foreach (var n in others) {
             var hash = Hash(Target(n));
-            if (hash == Pins.Trial[n]) optimized.Add(n);
+            if (Boosted(n,Target(n),hash)) optimized.Add(n);
             else if (!IsOriginal(n,Target(n),hash)) throw Unsupported(n,Target(n),hash);
         }
         if (optimized.Count > 0 && optimized.Count != others.Length)
@@ -181,7 +186,7 @@ public sealed class Boost {
             after=trial;
         } else {
             if (IsOriginal(n,dest,before)) return;
-            if (before != trial) throw Unsupported(n,dest,before);
+            if (!Boosted(n,dest,before)) throw Unsupported(n,dest,before);
             after=OriginalBackup(n);
         }
         var stage=Temp();

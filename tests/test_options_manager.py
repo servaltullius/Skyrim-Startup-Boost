@@ -99,6 +99,18 @@ class ProgramHashTests(unittest.TestCase):
         self.assertEqual(set(data["programs"]), {"ModOrganizer.exe"})
         self.assertEqual(set(build_options.load_programs()), set(data["files"]["ModOrganizer.exe"].values()))
 
+    def test_the_boosted_mo2_keeps_its_own_program_hash(self):
+        name = "ModOrganizer.exe"
+        trials = build_options.release_trials()
+        boosted = build_options.load_boosted(trials)
+        self.assertEqual(set(boosted), {trials[name]})
+        self.assertFalse(set(boosted.values()) & set(build_options.load_programs().values()))
+        with TemporaryDirectory() as folder:
+            file = Path(folder) / name
+            file.write_bytes(program(self.parts(random.Random(2))))
+            with self.assertRaisesRegex(ValueError, f"Unexpected boosted program: {name}"):
+                build_options.load_boosted(trials, {name: file})
+
     def test_manifest_must_match_the_original_program(self):
         name, source = "ModOrganizer.exe", "mo2-2.5.2-official"
         original = program(self.parts(random.Random(1)))

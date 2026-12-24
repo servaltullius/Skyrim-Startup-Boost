@@ -418,6 +418,11 @@ namespace startup::suite::OarProjects {
     bool usesProjectHooks() noexcept { return installed || image!=0; }
 #endif
     void start() {
+#ifdef STARTUP_UNIVERSAL
+        // The exit hooks do not depend on the plugin's build, unlike the rest.
+        if (const auto plugin=GetModuleHandleW(L"OpenAnimationReplacer.dll"); plugin && REL::Module::IsSE())
+            SKSE::log::info("OAR_EXIT installed={}",OarExit::install(plugin));
+#endif
         image = supportedImage();
         if (!image) {
             SKSE::log::info("OAR_PROJECTS skipped=absent_or_unsupported");
@@ -428,10 +433,6 @@ namespace startup::suite::OarProjects {
             return MH_CreateHook(targets[i],reinterpret_cast<void*>(callback),
                 reinterpret_cast<void**>(&orig))==MH_OK;
         };
-#ifdef STARTUP_UNIVERSAL
-        if (REL::Module::IsSE())
-            SKSE::log::info("OAR_EXIT installed={}", OarExit::install(image));
-#endif
         audit=settings().audit(Module::OarProjects);
         installed=SuiteMinHook::initialize()==MH_OK && hook(0,0x19f320,onLoad,load) &&
             hook(1,0x18d500,create,build) && hook(2,0x1dc260,append,add) &&

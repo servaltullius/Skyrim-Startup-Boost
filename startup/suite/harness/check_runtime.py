@@ -6,11 +6,11 @@ from pathlib import Path
 import re
 
 from .check_exit import check_exit, check_oar_exit
-from .compat import ROUTES, decisions, text_decisions
-from ..package_nexus import BUILDS, RC1, RC2, RC3, RC4, RC8, TEST7, TEST7_INI
+from .compat import ROUTES, decisions, require, text_decisions
+from ..package_nexus import BUILDS, RC1, RC2, RC3, RC4, RC8, RC10, TEST7, TEST7_INI
 
-METADATA = {TEST7: "01020032", RC1: "01020033", RC2: "01020034", RC3: "01020035", RC4: "01020036", RC8: "01020038"}
-DEDICATED = (RC4, RC8)  # Cell stream, KID file filter and startup icons.
+METADATA = {TEST7: "01020032", RC1: "01020033", RC2: "01020034", RC3: "01020035", RC4: "01020036", RC8: "01020038", RC10: "01020039"}
+DEDICATED = (RC4, RC8, RC10)  # Cell stream, KID file filter and startup icons.
 
 RUNTIMES = {
     'se': ('1.5.97', '2.0.20', '01050610', 27),
@@ -21,11 +21,6 @@ RUNTIMES = {
 
 def read(path):
     return path.read_text(encoding='utf-8-sig')
-
-
-def require(value, message):
-    if not value:
-        raise ValueError(message)
 
 
 def check_runtime(run: Path, fixture: str, *, release=TEST7, mods=None):
@@ -143,8 +138,8 @@ def check_features(logs: Path, suite: str, fixture: str, release=TEST7):
     if fixture == 'ae':
         require('SUITE_RUNTIME version=1.7.104 address_library=5' in suite and
                 re.findall(r'module=(\w+) native=runtime_170104', suite) ==
-                ['CompassWait' if release == RC8 else 'RaceModelProbe'], 'Missing 1.7.104 policy')
-        require(release != RC8 or not re.search(r'\bCNO_(?:WAIT|DONE|EXIT) ', suite), 'Compass ran on 1.7.104')
+                ['CompassWait' if release in (RC8, RC10) else 'RaceModelProbe'], 'Missing 1.7.104 policy')
+        require(release not in (RC8, RC10) or not re.search(r'\bCNO_(?:WAIT|DONE|EXIT) ', suite), 'Compass ran on 1.7.104')
     if fixture == 'se':
         require(re.search(r'CNO_DONE skipped_waits=\d+ disable=0\b', suite) and
                 'CNO_EXIT installed=true' in suite and

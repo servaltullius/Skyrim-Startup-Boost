@@ -32,6 +32,7 @@ public sealed class SetupWindow {
         public string Path {get;set;}
         public string Caution {get;set;}
         public Brush Mark {get;set;}
+        public Brush Edge {get;set;} // Alone it draws an empty mark: something Setup has not checked.
         public string Spoken {get{return String.Join(". ",new[]{Name,Work,Count,Detail,Path,Caution}.Where(x=>!String.IsNullOrEmpty(x)).Select(x=>x.TrimEnd('.'))).Replace("\u2060","");}}
     }
     enum Panel { Main, Review, Record }
@@ -54,11 +55,15 @@ public sealed class SetupWindow {
     string failure,outcome; // What the last step reported. Any new check clears both.
     bool refused; // You turned the MO2 boost down. That holds for every profile of this MO2.
     Action<string> clipboard=Clipboard.SetText;
+    Func<string> ask; // Asks for another MO2. Null when nothing was chosen.
+    Func<bool> running=()=>{try {Boost.Idle();return false;}catch(Exception){return true;}};
     SetupPlan plan;
     Panel panel=Panel.Main;
     bool changing;
     bool detailed; // The last launch with every state and text conversion, instead of the short list.
-    DateTime seen;
+    readonly List<string> watched=new List<string>(); // MO2 and the game change these while this window stays open.
+    string seen;
+    bool asking;
     public bool Working {get;private set;}
     public SetupPlan Preview {get{return plan;}}
 
@@ -114,7 +119,12 @@ public sealed class SetupWindow {
         View.PreviewDragOver+=(s,e)=>{e.Effects=!Working && Dropped(e)!=null?DragDropEffects.Copy:DragDropEffects.None;e.Handled=true;};
         View.Drop+=(s,e)=>{var file=Dropped(e);if(!Working && file!=null)SelectPath(file);};
         View.Closing+=(s,e)=>{if(Working)e.Cancel=true;};
-        View.Activated+=(s,e)=>{if(plan!=null && !Working && panel==Panel.Main && (plan.Busy!=null || LogTime()!=seen))SelectPath(exe,true);};
+        View.Activated+=(s,e)=>Returned();
+        ask=()=>{
+            var f=new Microsoft.Win32.OpenFileDialog{Title=T("사용 중인 MO2 선택","Select your MO2"),
+                Filter="Mod Organizer 2|ModOrganizer.exe",CheckFileExists=true};
+            return f.ShowDialog(View)==true?f.FileName:null;
+        };
         View.SourceInitialized+=(s,e)=>DarkTitle(new WindowInteropHelper(View).Handle);
         Paint();
     }
@@ -123,8 +133,11 @@ public sealed class SetupWindow {
         var list=e.Data.GetData(DataFormats.FileDrop) as string[];
         return list!=null && list.Length==1?list[0]:null;
     }
-    static DateTime LogTime() {
-        try {return File.GetLastWriteTimeUtc(SetupPlan.LogPath);}catch(Exception){return DateTime.MinValue;}
+    string Times() {
+        return String.Join(" ",watched.Select(x=>{try {return File.GetLastWriteTimeUtc(x).Ticks;}catch(Exception){return 0L;}}));
+    }
+    void Returned() {
+        if(plan!=null && !asking && !Working && panel==Panel.Main && (plan.Busy!=null || Times()!=seen || Before && running()))SelectPath(exe,true);
     }
     [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr window,int attribute,ref int value,int size);
     static void DarkTitle(IntPtr window) {
@@ -134,6 +147,7 @@ public sealed class SetupWindow {
 
     // ---- What the plan allows -------------------------------------------------------------------------------
     bool Usable {get{return plan!=null && plan.Core!=null;}}
+    bool Before {get{return !Working && (!Usable || plan.Core.CanInstall);}}
     bool SharedProblem {get{return plan!=null && (plan.BackupProblem || (plan.OptionError!=null && (plan.Mo+plan.Us>0 || plan.UndoOptions)));}}
     bool OfferShared {get{return Usable && plan.OfferOptions && (plan.Core.CanInstall || plan.Core.Active);}}
     bool WithShared {get{return OfferShared && shared.IsChecked==true;}}
@@ -145,9 +159,11 @@ public sealed class SetupWindow {
     bool Ran {get{return Usable && plan.Core.Active && plan.Report.Stamp!=null;}}
 
     void Browse() {
-        var f=new Microsoft.Win32.OpenFileDialog{Title=T("사용 중인 MO2 선택","Select your MO2"),
-            Filter="Mod Organizer 2|ModOrganizer.exe",CheckFileExists=true};
-        if(f.ShowDialog(View)==true)SelectPath(f.FileName);
+        string file;
+        asking=true; // Closing the dialog activates this window. A check started there would drop the choice.
+        try {file=ask();}finally {asking=false;}
+        if(file!=null)SelectPath(file);
+        else Returned();
     }
     // What the main button does. Its label and its click both come from here.
     enum Step { Run, Copy, Browse, Pick, Record, Install, Close, Check }
@@ -217,23 +233,28 @@ public sealed class SetupWindow {
         try {
             exe=SetupIO.Safe(Directory.Exists(file)?Path.Combine(file,"ModOrganizer.exe"):file);
             Paint();
-            seen=LogTime();
+            watched.Clear();watched.Add(SetupPlan.LogPath);
             var all=await Task.Run(()=>Instance.Find(exe));
             instances.ItemsSource=all;
             instances.SelectedItem=all.Contains(ini)?ini:all.Length==1?all[0]:null;
             ini=instances.SelectedItem as string;
             if(all.Length==0)error=T("MO2에서 Skyrim SE 인스턴스를 먼저 만드세요.","Create a Skyrim SE instance in MO2 first.");
             string[] names=new string[0];
+            string folder=null;
             if(ini!=null) {
+                watched.Add(ini);
                 try {
                     var found=await Task.Run(()=>new Instance(exe,ini));
                     names=found.Names;
+                    watched.Add(folder=found.Profiles);
                     profile=names.Contains(profile)?profile:names.Contains(found.Selected)?found.Selected:names.Length==1?names[0]:null;
                 } catch(Exception e){error=e.Message;}
             }
             profiles.ItemsSource=names;
             profiles.SelectedItem=names.Contains(profile)?profile:null;
             profile=profiles.SelectedItem as string;
+            if(profile!=null)watched.Add(Path.Combine(folder,profile,"modlist.txt"));
+            seen=Times(); // Before the plan reads them.
             plan=await Task.Run(()=>new SetupPlan(exe,ini,profile));
             inspectError=error;
             shared.IsChecked=plan.OfferOptions && plan.Core!=null && (plan.Core.CanInstall?!refused:added);
@@ -277,7 +298,9 @@ public sealed class SetupWindow {
                 Work=install?T("원본을 백업하고 빠른 버전으로 교체합니다.","Backs up the originals and replaces them with the faster build."):
                     T("백업해 둔 원본으로 되돌립니다.","Puts the backed-up originals back."),
                 Caution=T("같은 MO2를 쓰는 다른 게임과 모든 프로필에 적용됩니다.","Applies to every game and profile that uses this MO2.")+
-                    (install && !four && plan.OwnIcon?T(" MO2 아이콘은 기본 모양이 되고, 되돌리면 지금 아이콘으로 돌아옵니다."," MO2 shows its standard icon until you undo this."):"")});
+                    (four || !plan.OwnIcon?"":install?T("\nMO2 아이콘은 기본 모양이 되고, 되돌리면 지금 아이콘으로 돌아옵니다. 설치한 뒤 아이콘을 다시 넣으려면 새 ModOrganizer.exe에 넣으세요. 예전 ModOrganizer.exe로 덮어쓰면 MO2 가속이 풀립니다.",
+                        "\nMO2 shows its standard icon until you undo this. To use your icon again, add it to the new ModOrganizer.exe. Copying your old ModOrganizer.exe over it removes the boost."):
+                        T("\nMO2 아이콘은 설치하기 전 모양으로 돌아갑니다.","\nMO2 goes back to the icon it had before setup."))});
         }
         return rows;
     }
@@ -420,7 +443,7 @@ public sealed class SetupWindow {
     void PaintRun() {
         var r=plan==null?null:plan.Report;
         bool installed=plan!=null && !Working && plan.Core!=null && plan.Core.Active;
-        bool before=!Working && (!Usable || plan.Core.CanInstall);
+        bool before=Before;
         bool first=before && plan==null;
         runTitle.Text=first?T("진행 순서","How it works"):before?T("설치하기 전에","Before you install"):T("마지막 실행","Last launch");
         runTime.Text=Ran?Date(r.Stamp):"";
@@ -430,19 +453,23 @@ public sealed class SetupWindow {
         var idle=new List<Row>();
         var states=new List<RunResults.State>();
         if(!Ran) {
-            Put(runNote,Working || first?"":before?T("설치하고 게임을 한 번 실행하면 어떤 모드를 가속했는지 여기에 나옵니다.",
-                  "After setup and one launch, this side shows which mods were accelerated."):
-                !installed || plan.Log==SetupPlan.Pending?T("SKSE로 메인 메뉴까지 실행하면 어떤 모드를 가속했는지 여기에 나옵니다.",
+            Put(runNote,Working || before?"":!installed || plan.Log==SetupPlan.Pending?T("SKSE로 메인 메뉴까지 실행하면 어떤 모드를 가속했는지 여기에 나옵니다.",
                   "Launch SKSE to the main menu, and this side shows which mods were accelerated."):plan.Log);
-            if(before)foreach(var step in first?new[]{
+            if(first)foreach(var step in new[]{
                 new[]{T("1. MO2 선택","1. Choose MO2"),T("게임과 MO2를 먼저 닫으세요. 고르기만 해서는 파일이 바뀌지 않습니다.","Close the game and MO2 first. Choosing does not change any file.")},
                 new[]{T("2. 설치","2. Install"),T("바꿀 파일을 먼저 보여 주고, 원본을 백업한 뒤 바꿉니다.","You see every file first. Originals are backed up before they change.")},
                 new[]{T("3. 게임 실행","3. Launch the game"),T("설치한 프로필에서 SKSE로 메인 메뉴까지 갑니다.","Run SKSE to the main menu in the profile you installed to.")},
-                new[]{T("4. 결과 확인","4. See the result"),T("게임과 MO2를 닫고 돌아오면 가속한 모드가 나옵니다.","Close both and come back to see which mods were accelerated.")}}:new[]{
-                new[]{T("게임과 MO2 닫기","Close the game and MO2"),T("켜져 있으면 설치할 수 없습니다.","Setup does not run while they are open.")},
-                new[]{T("프로필 복제","Clone your profile"),T("MO2의 프로필 관리에서 복제본을 만들고 프로필별 저장을 켭니다.","Copy it in MO2's profile manager and turn on local saves.")},
-                new[]{T("세이브와 캐시 백업","Back up saves and caches"),T("이 도우미는 건드리지 않으니 직접 복사해 두세요. 캐시 위치:","This tool touches neither, so keep your own copies. The caches are in")+"\n%LOCALAPPDATA%\\SkyrimStartup"}})
+                new[]{T("4. 결과 확인","4. See the result"),T("게임과 MO2를 닫고 돌아오면 가속한 모드가 나옵니다.","Close both and come back to see which mods were accelerated.")}})
                 used.Add(new Row{Name=step[0],Work=Whole(step[1]),Mark=Tone("Ash")});
+            else if(before) {
+                string yours=T("직접 할 일(권장)\n","For you to do (recommended)\n");
+                foreach(var step in new[]{
+                    new[]{T("프로필 복제","Clone your profile"),T("MO2에서 복제해 프로필별 저장을 켜고, 왼쪽에서 그 복제본을 고릅니다.","Copy it in MO2, turn on local saves, then choose the copy on the left.")},
+                    new[]{T("세이브와 캐시 백업","Back up saves and caches"),T("설치할 때 백업되지 않으니 따로 복사해 두세요. 캐시 위치:","Setup does not back these up, so keep your own copies. The caches are in")+"\n%LOCALAPPDATA%\\SkyrimStartup"}})
+                    used.Add(new Row{Name=step[0],Work=Whole(yours+step[1]),Edge=Tone("Ash")});
+                used.Add(new Row{Name=T("게임과 MO2 닫기","Close game and MO2"),Mark=Tone(plan.Busy==null?"Stamina":"Septim"),
+                    Work=Whole(plan.Busy==null?T("확인됨. 모두 닫혀 있습니다.","Checked. Both are closed."):T("실행 중인 프로그램을 닫아야 설치할 수 있습니다.","Setup cannot install until the running program is closed."))});
+            }
         } else {
             Put(runNote,(detailed?T("공통 "+r.Common+" · 모드 전용 "+r.Active+" · 추가 연동 "+r.Extras+" · 문자 변환 "+r.Conversions+"\n",
                 "Common "+r.Common+" · dedicated "+r.Active+" · added "+r.Extras+" · text conversion "+r.Conversions+"\n"):"")+(r.Menu?"":T("메인 메뉴까지 간 기록이 없습니다. ","This launch did not reach the main menu. "))+
@@ -452,13 +479,13 @@ public sealed class SetupWindow {
             bool all=r.Common=="3/3";
             used.Add(new Row{Name=T("공통 가속","Common"),Mark=Tone(all?"Stamina":"Septim"),
                 Work=all?T("파일 읽기, 문자열, 형 변환","File reads, strings and casts"):T("기록 부족: ","Incomplete record: ")+r.Common});
-            foreach(var e in r.Rows.OrderByDescending(x=>x.NeedsReview).ThenBy(x=>x.Unsupported)) {
-                bool shown=e.NeedsReview || e.Unsupported || e.Status==RunResults.State.Used || e.TextStatus==RunResults.State.Used;
+            foreach(var e in r.Rows.OrderByDescending(x=>x.NeedsReview).ThenBy(x=>x.Unsupported || x.Shared)) {
+                bool shown=e.NeedsReview || e.Unsupported || e.Shared || e.Status==RunResults.State.Used || e.TextStatus==RunResults.State.Used;
                 string work=shown && e.Status==RunResults.State.Used?e.Task:RunResults.Caption(e.Status)+". "+e.Evidence;
                 if(e.TextStatus==RunResults.State.Used && e.Status!=RunResults.State.Used)work+=T(", 문자 변환 ",", text conversion ")+RunResults.Times(e.TextUses);
                 // Missing mods share one line below the list instead of repeating it on every row.
                 bool missing=!shown && (e.Status==RunResults.State.Missing || e.Status==RunResults.State.Unknown);
-                if(e.NeedsReview || e.Unsupported || !shown && !missing)work+="\n"+e.Guidance;
+                if(e.NeedsReview || e.Unsupported || e.Shared || !shown && !missing)work+="\n"+e.Guidance;
                 absent|=missing;
                 string kind=!detailed || !shown?"":String.Join(" · ",new[]{e.Extra?T("추가 연동","Added"):null,e.TextStatus.HasValue?T("문자 변환 ","Text conversion: ")+e.TextLabel:null}.Where(x=>x!=null));
                 var row=new Row{Name=e.Name,Detail=Whole(kind),Work=Whole(work),Count=!e.Failed && (e.Status==RunResults.State.Used || e.Status==RunResults.State.Partial)?RunResults.Times(e.Uses):null,Mark=Tone(e.Failed?"Health":e.NeedsReview?"Septim":!shown || e.Unsupported && e.Status==RunResults.State.Off?"Pewter":"Stamina")};
@@ -489,7 +516,8 @@ public sealed class SetupWindow {
         foundTitle.Text=all?T("가속하는 모드","Mods it accelerates"):names.Count==0?T("이 프로필에는 지원 모드가 없습니다","No supported mods in this profile"):
             T("이 프로필의 지원 모드 "+names.Count+"개",names.Count+" supported mod"+(names.Count==1?"":"s")+" in this profile");
         Put(foundNote,!all && names.Count==0?T("모든 모드에 쓰는 공통 가속은 그대로 적용합니다.","The common acceleration still applies to every mod."):
-            T("게임이나 모드 버전이 맞지 않으면 그 모드는 원래 방식으로 처리합니다.","A mod keeps its original behavior when its version or the game's is not supported."));
+            T("게임이나 모드 버전이 맞지 않으면 그 모드는 원래 방식으로 처리합니다.","A mod keeps its original behavior when its version or the game's is not supported.")+
+            (all || !Before?"":T(" 실제로 가속한 모드는 설치하고 게임을 한 번 실행하면 여기에 나옵니다."," After setup and one launch, this side shows which ones were accelerated.")));
         foundMods.ItemsSource=names.Select(x=>new Row{Name=x,Mark=Tone("Ash")}).ToList();
     }
     static string Date(string stamp) {
@@ -539,7 +567,7 @@ public sealed class SetupWindow {
               "Its install record came from another profile. Check that the time of the result is a launch of this profile. Undo changes this profile only."));return;}
         if(!c.Active){Say("Frost",T("설치할 수 있습니다","Ready to install"),
             plan.OptionError!=null?T("게임 가속만 설치합니다. MO2 파일은 그대로 둡니다.","Installs the game boost only. MO2 files stay as they are."):
-            T("설치를 누르면 바꿀 파일을 먼저 보여 줍니다. 원본은 모두 백업합니다.","You will see every file it changes before anything happens. All originals are backed up."));return;}
+            T("설치를 누르면 바꿀 파일을 먼저 보여 주고, 그 파일만 백업합니다.","You will see every file it changes first. Only those files are backed up."));return;}
         if(!plan.Report.Menu){Say("Frost",T("설치했습니다","Installed"),
             T("MO2에서 이 프로필을 고르고 SKSE로 메인 메뉴까지 실행하세요. 게임과 MO2를 닫고 돌아오면 결과가 나옵니다.",
               "In MO2, choose this profile and run SKSE to the main menu. Close both and come back to see the result."));return;}

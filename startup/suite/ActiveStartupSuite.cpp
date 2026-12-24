@@ -42,7 +42,7 @@ namespace startup::suite {
             return candidate == runtime;
         }
 #ifdef STARTUP_RUNTIME_170104
-        constexpr REL::Version version{1, 2, 3, 8};
+        constexpr REL::Version version{1, 2, 3, 9};
         static_assert(moduleCount == 27);
 #elif defined(STARTUP_LIVE_WALK)
         constexpr REL::Version version{1, 2, 3, 1};
@@ -360,7 +360,12 @@ namespace startup::suite {
 #ifdef STARTUP_FILE_TRIAL
                 if (config.allows(Module::PluginFiles)) invokeModule(Module::PluginFiles, PluginFiles::input);
 #endif
-                if (earlyListeners) armListeners();
+                if (earlyListeners) {
+                    armListeners();
+#ifdef STARTUP_OAR_NAME_SCAN
+                    if (canStart(Module::OarNameScan)) invokeModule(Module::OarNameScan, OarNameScan::start);
+#endif
+                }
                 run(Module::ActiveStartup, ActiveStartup::onInputLoaded);
                 if (config.allows(Module::Placement)) {
                     canStart(Module::Placement); // Always release an existing main-thread placement.
@@ -446,7 +451,11 @@ namespace startup::suite {
 #ifdef STARTUP_IMAGE_TRIAL
                 if (registered && canStart(Module::Images)) invokeModule(Module::Images, Images::start);
 #endif
-                if (registered && canStart(Module::OarNameScan)) invokeModule(Module::OarNameScan, OarNameScan::start);
+                if (earlyListeners) {
+                    // It started at kInputLoaded. Without the menu event nothing else ends it.
+                    if (!registered && config.allows(Module::OarNameScan))
+                        invokeModule(Module::OarNameScan, OarNameScan::finish);
+                } else if (registered && canStart(Module::OarNameScan)) invokeModule(Module::OarNameScan, OarNameScan::start);
 #elif defined(STARTUP_OAR_LENGTH)
                 if (registered && canStart(Module::OarStringLength)) invokeModule(Module::OarStringLength, OarStringLength::start);
 #endif

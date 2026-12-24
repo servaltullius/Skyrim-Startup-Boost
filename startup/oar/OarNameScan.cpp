@@ -90,14 +90,14 @@ namespace startup::suite::OarNameScan {
         std::scoped_lock lock(lifetime);
         if (closed || target || refreshSite) return;
         const auto mod=GetModuleHandleW(L"OpenAnimationReplacer.dll");
-        if (!mod || !REL::Module::IsAE() ||
-            OarProjects::usesProjectHooks()) {
+        if (!mod || OarProjects::usesProjectHooks()) {
             if (settings().allows(Module::OarBatch)) compat::refresh.report("runtime_or_existing");
             compat::names.report("absent_runtime_or_existing");
             SKSE::log::info("OAR_NAMES_SCAN skipped=absent_runtime_or_existing");
             return;
         }
-        const auto owner=GetCurrentThreadId();
+        // On 1.5.97 this runs at InputLoaded, not on the data-loading thread.
+        const auto owner=REL::Module::IsSE()?Gate::firstCaller:GetCurrentThreadId();
         const auto site=Reader::inspect(mod,true).find();
         startRefresh(mod,owner);
         if (!site) {

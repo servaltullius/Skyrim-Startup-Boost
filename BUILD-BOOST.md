@@ -1,12 +1,26 @@
-# Skyrim Startup Boost – SKSE | RC 9 and previous test releases
+# Skyrim Startup Boost – SKSE | RC 10 and previous test releases
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
+
+## RC 10 Full · 1.2.3.9
+
+RC 10 has a new core and a new setup helper. The core INI, the dependencies and the shared MO2 and USVFS files keep the RC 8 pins.
+
+Core 1.2.3.9 runs the animation name search and the list sort of Open Animation Replacer on game version 1.5.97 as well. The search works with 2.3.6 and 3.1.5 to 3.2.1, the sort with 3.1.5 to 3.2.1. OAR can handle its data message there before the core does, and on another thread than the one that sends the input message. The core therefore attaches at `kInputLoaded` on 1.5.97, and the first thread that searches owns the scan. `startup/oar/NameScanGate.h` holds this decision and `tests/OarNameAttach.cpp` tests it with racing threads. The other two game versions attach as before.
+
+The core also prevents the exit crash that Open Animation Replacer causes on 1.5.97. It does not check the build of that mod. The game launches covered 2.3.6, 3.0.2, 3.1.5, 3.1.6, 3.2.0 and 3.2.1. `startup/oar/OarExit.h` hooks three engine functions and checks their code first. `startup/oar/ExitGuard.h` acts only on calls that come from the mod's own code. It leaves out the last hook if another mod changed that function during play. The build runs `tests/OarExitGuard.cpp`, which drives these callbacks through real hooks in random orders.
+
+Use `Boost-1.2.3.9-rc.10-Sources.zip` with the Test 6 dependencies and follow the Test 6 build with `-Runtime170104`. The ZIP holds everything that the build, the packager and the export check read. It leaves out the trial tools for the author's own load order. Check the result with `python -B tests/check_universal_exports.py --rc10 <DLL>` and pack the MO2 archive with `python -B -X utf8 -m startup.suite.package_nexus <DLL-directory> --rc10`.
+
+Setup 7 tells what it has checked before an install from what is left to the user, recognizes the boosted or retained ModOrganizer.exe after an icon change, and lists only mods that the core can accelerate on the game version. `originals.json` holds the program hash of the boosted ModOrganizer.exe.
+
+For Full, put the core archive, the sources and the Test 6 dependencies in BASE/fullRC10/release/publish, create BASE/fullRC10/installer and run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC10/installer`. The output is fullRC10/release/github. Setup refuses to work while MO2 or a game is open and allows one operation at a time, so run `qa_full.ps1` and the window tests one after another with both closed.
 
 ## RC 9 Full · 1.2.3.8
 
 RC 9 replaces only the setup helper. The SKSE package, its sources and the shared binaries keep the RC 8 pins, and so do the mod name and the restore records. Setup 6 accepts a `ModOrganizer.exe` whose only change is its icon. `originals.json` lists the program hash for this check, which covers the signature, the number of sections, the build time, the entry point and every section except the resources. `Boost.ProgramHash` and `program_hash` in `build_options.py` compute the same value. `skse64_loader.exe` is checked by its version number when its hash is not the official one, because it only starts the game with SKSE. The game, the SKSE DLL, the Address Library and the USVFS files must still match exactly.
 
-Run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC9/installer` with the RC 8 inputs in place. The output is fullRC9/release/github. `qa_full.ps1` also installs and restores a modpack layout with changed icons.
+Build it from the tag `v1.2.3.8-rc.9` with `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC9/installer`. The output is fullRC9/release/github. `qa_full.ps1` also installs and restores a modpack layout with changed icons.
 
 ## RC 8 · 1.2.3.8
 

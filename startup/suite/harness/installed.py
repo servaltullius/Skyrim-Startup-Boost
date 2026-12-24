@@ -70,8 +70,9 @@ RC2_DLL = "2dc5cf3c03edbb05d88c81a92d141b889e926d7a1666536502ee53dadea73dd9"
 # RC 5 to RC 7 ship this same RC 4 plugin.
 RC4_DLL = "3f0164c0b5d8483df49e72fa85a86ea00915664228dbb8c7676a4fe4b759e47a"
 RC8_DLL = "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a"
+RC10_DLL = "f1c39a5e4c7112f13ec9128510398f5f8f3633f92f4f45ee22d6fbc55ccb12fc"
 # These builds report the text path and the shared loader work separately.
-TEXT_BUILDS = (RC2_DLL, RC4_DLL, RC8_DLL)
+TEXT_BUILDS = (RC2_DLL, RC4_DLL, RC8_DLL, RC10_DLL)
 RC_BUILDS = (RC1_DLL, *TEXT_BUILDS)
 FULL_PAIRS = {
     FULL14: FULL14_PAIR,

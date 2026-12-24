@@ -77,7 +77,7 @@ function Save-Preview($key,$korean){
 $inspect=$plan.GetMethod('InspectLog',[Reflection.BindingFlags]'NonPublic,Static')
 $tag=$asm.GetType('Pins').GetField('Release').GetRawConstantValue().Split(' ')[0].Replace('.','-')
 $sample="$Root\version.log"
-foreach($build in @($tag,'1-2-3-6',($tag+'0'))){
+foreach($build in @($tag,'1-2-3-8',($tag+'0'))){
  $buf=[Text.StringBuilder]::new()
  Write-Text $sample ("[I] ActiveStartupSuite v$build"+[Environment]::NewLine+
    "[I] SUITE_INIT1 disabled=0 pid=2"+[Environment]::NewLine+
@@ -117,7 +117,7 @@ foreach($key in 'prev','se','ae'){
  $dir="$Root\$key"
  $exe="$dir\ModOrganizer.exe";$ini="$dir\ModOrganizer.ini"
  $list="$dir\profiles\$profile\modlist.txt";$other="$dir\profiles\second\modlist.txt"
- $journal="$dir\profiles\$profile\SkyrimStartupBoost-1238.restore"
+ $journal="$dir\profiles\$profile\SkyrimStartupBoost-1239.restore"
  $folder="$dir\mods\$name"
  foreach($path in 'mods','profiles\second',"profiles\$profile",'overwrite','dlls'){
   $null=[IO.Directory]::CreateDirectory("$dir\$path")
@@ -163,6 +163,21 @@ foreach($key in 'prev','se','ae'){
   Assert-Result ($p.Core.Active -and $p.Core.Undo -and $p.KeptOrganizer -and !$p.Mo -and $p.Us -eq 4 -and $p.UndoOptions -and !$p.OptionError) 'recommended installation'
   Assert-Result ((Get-FileHash $exe).Hash -eq (Get-FileHash "$source\ModOrganizer.exe").Hash) 'changed MO2'
   Save-Preview 'retained' $true
+  # MO2 itself was not replaced here. A new icon on it must not look like a damaged install.
+  $kept=[IO.File]::ReadAllBytes($exe)
+  [Qa.Resources]::AddIcon($exe,(New-Object byte[] 40000))
+  $newIcon=(Get-FileHash $exe).Hash
+  $p=New-Plan
+  Assert-Result ($p.KeptOrganizer -and !$p.OptionError -and !$p.Mo -and $p.Us -eq 4 -and $p.UndoOptions) "icon on the retained MO2: $($p.OptionError)"
+  $null=$p.Execute('restore-options',$false)
+  $p=New-Plan
+  Assert-Result ($p.OfferOptions -and (Get-FileHash $exe).Hash -eq $newIcon -and !(Test-Path "$dir\SkyrimStartupBoost.backup-v1\usvfs-only.restore")) 'undo with a new icon on the retained MO2'
+  $null=$p.Execute('install',$true)
+  $broken=[byte[]]$kept.Clone();$broken[0x1000]=$broken[0x1000] -bxor 1
+  [IO.File]::WriteAllBytes($exe,$broken)
+  $p=New-Plan
+  Assert-Result ($p.OptionError -and !$p.KeptOrganizer) 'changed code in the retained MO2 accepted'
+  [IO.File]::WriteAllBytes($exe,$kept)
   $mark="$dir\SkyrimStartupBoost.backup-v1\usvfs-only.restore"
   $saved=Read-Text $mark
   Write-Text $mark ($saved+'!')
@@ -228,7 +243,7 @@ foreach($key in 'prev','se','ae'){
   $copy="$dir\profiles\복제"
   $null=[IO.Directory]::CreateDirectory($copy)
   [IO.File]::Copy($list,"$copy\modlist.txt")
-  [IO.File]::Copy($journal,"$copy\SkyrimStartupBoost-1238.restore")
+  [IO.File]::Copy($journal,"$copy\SkyrimStartupBoost-1239.restore")
   $cloned=[Activator]::CreateInstance($plan,[object[]]@($exe,$ini,'복제'))
   Assert-Result ($cloned.Core.Relocated -and $cloned.Core.Active) 'copied record'
   $null=$cloned.Execute('restore-core',$false)
@@ -289,18 +304,18 @@ foreach($key in 'prev','se','ae'){
   $null=$p.Execute('install',$false)
   Assert-Result ((Read-Text "$dir\usvfs_x64.dll") -ceq 'unknown') 'unknown was replaced'
   $null=(New-Plan).Execute('restore-core',$false)
-  $manual="$dir\mods\Manual RC8"
+  $manual="$dir\mods\Manual RC10"
   $stream=$asm.GetManifestResourceStream('Core.zip')
   $manualZip=New-Object IO.Compression.ZipArchive($stream)
   try{[IO.Compression.ZipFileExtensions]::ExtractToDirectory($manualZip,$manual)}
   finally{$manualZip.Dispose();$stream.Dispose()}
-  Write-Text $list ("+Manual RC8"+[Environment]::NewLine+$old)
+  Write-Text $list ("+Manual RC10"+[Environment]::NewLine+$old)
   $p=New-Plan
-  Assert-Result ($p.Core.Active -and !$p.Core.Undo -and !$p.CanStart($false)) 'manual RC 8 duplicate'
+  Assert-Result ($p.Core.Active -and !$p.Core.Undo -and !$p.CanStart($false)) 'manual RC 10 duplicate'
   Write-Text $list $old
   Write-Text $ini ((Read-Text $ini).Replace('gamePath=@ByteArray(','gamePath=@ByteArray(Z:/missing/'))
   Assert-Result (!(New-Plan).CanStart($false)) 'missing game'
-  'PASS unsupported shared file, core only, manual RC8 and missing game'
+  'PASS unsupported shared file, core only, manual RC10 and missing game'
  }
 }
 # The reported modpack keeps MO2, the game and the mods in three places. Its loader has another icon too.
@@ -324,15 +339,32 @@ Assert-Result ($before['ModOrganizer.exe'] -ne (Get-FileHash "$Alpha\ModOrganize
 $p=New-Plan
 Assert-Result ($p.CanStart($true) -and $p.OwnIcon) ("changed icon rejected "+$p.CoreError+" "+$p.OptionError+" "+$p.Busy)
 foreach($known in $before['ModOrganizer.exe'],(Get-FileHash $loader).Hash){Assert-Result $p.Facts.Contains($known) 'the copied record lacks a program'}
+Assert-Result $p.Facts.Contains("skse64_loader.exe    SKSE 2.0.20 (공식 파일과 다름)") 'the copied record guesses why the loader differs'
 Assert-Result (!$p.Facts.Contains($Root) -and !$p.Facts.Contains($profile)) 'the copied record names a path'
 Save-Preview 'pack' $true
 $null=$p.Execute('install',$true)
 $p=New-Plan
 Assert-Result ($p.Core.Active -and $p.Mo -eq 1 -and $p.Us -eq 4 -and $p.UndoOptions -and !$p.OptionError) 'pack installation'
+# A reported user put the icon back after the install, on the new MO2 or by copying the old one over it.
+$boosted=[IO.File]::ReadAllBytes($exe)
+$broken=[byte[]]$boosted.Clone();$broken[0x1000]=$broken[0x1000] -bxor 1
+[IO.File]::WriteAllBytes($exe,$broken)
+$p=New-Plan
+Assert-Result ($p.OptionError -and !$p.Mo -and $p.FileIssues[0]) 'changed boosted MO2 code accepted'
+[IO.File]::Copy("$iconic\ModOrganizer.exe",$exe,$true)
+$p=New-Plan
+Assert-Result ($p.OptionError -and !$p.Mo -and $p.Us -eq 4 -and $p.UndoOptions) 'old MO2 over the boosted one'
+[IO.File]::WriteAllBytes($exe,$boosted)
+[Qa.Resources]::AddIcon($exe,(New-Object byte[] 30000))
+$known=(Get-FileHash $exe).Hash
+$p=New-Plan
+Assert-Result ($p.Core.Active -and $p.Mo -eq 1 -and $p.Us -eq 4 -and $p.UndoOptions -and $p.OwnIcon -and !$p.OptionError) "icon on the boosted MO2: $($p.OptionError)"
+Assert-Result $p.Facts.Contains("ModOrganizer.exe    적용 (아이콘 등 변경)    $known") 'the copied record hides the changed icon'
+Save-Preview 'newicon' $true
 $null=$p.Execute('restore-options',$false);$null=(New-Plan).Execute('restore-core',$false)
 foreach($n in $names){Assert-Result ((Get-FileHash "$dir\$n").Hash -eq $before[$n]) "pack restore $n"}
 Assert-Result ((Get-FileHash $list).Hash -eq $originalList -and (New-Plan).CanStart($true)) 'pack restore'
-'PASS separate folders and changed icons, full install, own icon restored byte for byte'
+'PASS separate folders and changed icons, full install, icon changed again, own icon restored byte for byte'
 # Everything except the icon still has to match.
 $bytes=[IO.File]::ReadAllBytes($exe)
 foreach($at in 0x1000,([int]($bytes.Length*0.5))){

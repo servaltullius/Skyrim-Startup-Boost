@@ -46,10 +46,12 @@ def check_oar_exit(run: Path, *, menu_preload: bool, reload: bool, modules: int 
     count = 2 if menu_preload else 0
     expected = (['OAR exit armed'] + ['dummy created'] * count +
                 ['scene manager live'] + ['dummy detached'] * count + ['engine stopped'])
-    if events[:len(expected)] != expected or any(e != 'retired project' for e in events[len(expected):]):
+    late = set(events[len(expected):])
+    # Cores before 1.2.3.9 wrote one other line for the same step.
+    if events[:len(expected)] != expected or late not in (set(), {'late reference ignored'}, {'retired project'}):
         raise ValueError('Unexpected OAR shutdown sequence')
     if (menu_preload or reload) and len(events) == len(expected):
-        raise ValueError('Missing project teardown')
+        raise ValueError('Missing late release')
 
 
 def check_full_se(run: Path, candidate: Path, *, menu_preload=True):

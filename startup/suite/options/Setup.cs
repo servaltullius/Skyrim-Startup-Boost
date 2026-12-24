@@ -195,7 +195,7 @@ public sealed class ProfileList {
 }
 
 public sealed class CoreInstall {
-    public const string Name="Skyrim Startup Boost - SKSE 1.2.3.8 RC 8";
+    public const string Name="Skyrim Startup Boost - SKSE 1.2.3.9 RC 10";
     const string Dll=@"SKSE\Plugins\ActiveStartupSuite.dll",Ini=@"SKSE\Plugins\ActiveStartupSuite.ini";
     public readonly Instance Instance;
     public string Profile,Folder,List,Destination,Journal,Previous,Problem,Runtime;
@@ -267,9 +267,9 @@ public sealed class CoreInstall {
             }
             foreach(string copy in copies) {
                 string hash=SetupIO.FileHash(copy), version=SkseVersion(copy);
-                // The loader only starts the game with SKSE. Modpacks change its icon, so its version is what counts.
+                // The loader only starts the game with SKSE. Modpacks ship their own, so its version is what counts.
                 bool same=hash==pair[1], fits=same || pair[0]=="skse64_loader.exe" && version==pins[5];
-                Programs.Add(pair[0]+"    SKSE "+version+(same?"":fits?T(" (아이콘 등 변경)"," (edited, such as its icon)"):T(" (미지원)"," (unsupported)"))+"    "+hash);
+                Programs.Add(pair[0]+"    SKSE "+version+(same?"":fits?T(" (공식 파일과 다름)"," (not the official file)"):T(" (미지원)"," (unsupported)"))+"    "+hash);
                 if(fits)continue;
                 problem=problem??pair[0]+" 파일이 SKSE "+pins[5]+"의 공식 파일과 다릅니다"+(version==pins[5]?"":"(지금 "+version+")")+". 공식 파일로 바꾸세요.";
                 problemEn=problemEn??pair[0]+" is not the official file of SKSE "+pins[5]+(version==pins[5]?"":" (now "+version+")")+". Replace it with the official one.";
@@ -291,7 +291,7 @@ public sealed class CoreInstall {
     }
     string Location {get{return Hash((List+"\n"+Destination).ToUpperInvariant());}}
     string Ticket(bool created,string before,string after,string prior,string origin=null) {
-        string body=String.Join("\n",new[]{"SSB-RC8-1",origin??Location,created?"1":"0",
+        string body=String.Join("\n",new[]{"SSB-RC10-1",origin??Location,created?"1":"0",
             prior??"",Convert.ToBase64String(SetupIO.Utf.GetBytes(before)),Convert.ToBase64String(SetupIO.Utf.GetBytes(after)),PreviousPair??""});
         return body+"\n"+Hash(body);
     }
@@ -321,7 +321,7 @@ public sealed class CoreInstall {
         Folder=SetupIO.Safe(Path.Combine(i.Profiles,profile));
         List=SetupIO.Safe(Path.Combine(Folder,"modlist.txt"));
         Destination=SetupIO.Safe(Path.Combine(i.Mods,Name));
-        Journal=SetupIO.Safe(Path.Combine(Folder,"SkyrimStartupBoost-1238.restore"));
+        Journal=SetupIO.Safe(Path.Combine(Folder,"SkyrimStartupBoost-1239.restore"));
         Current=SetupIO.Read(List);
         var list=new ProfileList(List,Current);
         if(SetupIO.Exists(Journal))ReadTicket();

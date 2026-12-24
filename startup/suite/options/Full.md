@@ -1,10 +1,12 @@
-# Skyrim Startup Boost · Full 1.2.3.8 RC 9 · 도우미 6
+# Skyrim Startup Boost · Full 1.2.3.9 RC 10 · 도우미 7
 
-**RC 8을 설치해 잘 쓰고 있다면** 바꾸지 않아도 됩니다. 게임 가속과 MO2 가속 파일은 RC 8과 같고 도우미만 바뀌었습니다. RC 8에서 MO2 가속이 막혀 게임 가속만 쓰고 있다면, 새 도우미에서 같은 MO2와 프로필을 고르고 **MO2 가속도 설치**에 체크한 뒤 **설치**를 누르세요. 이때는 이 칸이 처음에 비어 있습니다.
+**RC 8이나 RC 9를 설치해 잘 쓰고 있다면** 1.6.1170과 1.7.104에서는 바꾸지 않아도 됩니다. 1.5.97에서 Open Animation Replacer를 쓴다면 바꾸는 편이 좋습니다. 이 모드의 이름 검색과 목록 정렬 가속이 1.5.97에서도 켜집니다. 애니메이션 파일 약 3만 7천 개로 쟀을 때 0.7초쯤 줄었습니다. 이 게임 버전에서 Open Animation Replacer 때문에 게임을 끌 때 나던 충돌도 막습니다. Boost가 없어도 나던 충돌이며, RC 9까지는 3.0.2에서만 막았습니다. 막히는 것은 작은 시험 구성에서 확인했고, 1.5.97 대형 모드팩에서는 아직 확인하지 못했습니다. 1.6.1170과 1.7.104에는 이 기능이 없습니다.
 
-**RC 4부터 RC 7까지를 이미 설치했다면** 이 ZIP을 새 폴더에 풀고 도우미에서 **설치**를 누르세요. 이전 게임 가속을 끄고 새 모드를 켭니다. MO2 가속을 이미 적용했다면 그대로 둡니다. 적용하지 않았다면 **MO2 가속** 칸이 기본으로 선택되어 있으니, 원하지 않으면 설치 전에 체크를 푸세요. 기존 모드 폴더와 백업은 지우지 마세요.
+**RC 4부터 RC 9까지를 이미 설치했다면** 이 ZIP을 새 폴더에 풀고 도우미에서 **설치**를 누르세요. 이전 게임 가속을 끄고 새 모드를 켭니다. MO2 가속을 이미 적용했다면 그대로 둡니다. 적용하지 않았다면 **MO2 가속** 칸이 기본으로 선택되어 있으니, 원하지 않으면 설치 전에 체크를 푸세요. 기존 모드 폴더와 백업은 지우지 마세요.
 
-**RC 9에서 고친 것은 도우미의 설치 검사입니다.** 모드팩 중에는 `ModOrganizer.exe`와 `skse64_loader.exe`의 아이콘을 바꿔 넣은 것이 있습니다. RC 8은 이런 파일을 지원하지 않는 파일로 보고 설치를 막았습니다. 이제는 설치할 수 있습니다. MO2 가속을 설치하면 MO2 아이콘이 기본 모양으로 바뀌고, 되돌리면 원래 아이콘으로 돌아옵니다. SKSE 파일이 없을 때와 다를 때의 안내도 나눴습니다.
+**RC 10에서는 1.5.97의 가속을 하나 더하고, 게임을 끌 때의 충돌을 막고, 도우미를 고쳤습니다.** 1.5.97에서도 Open Animation Replacer의 애니메이션 이름 검색과 목록 정렬을 가속합니다. 1.5.97에서 이 모드 때문에 끌 때 나던 충돌은 2.3.6, 3.0.2, 3.1.5, 3.1.6, 3.2.0, 3.2.1에서 막습니다. 도우미는 설치하기 전 화면에서 확인한 것과 직접 할 일을 나눠 보여 줍니다. 자기가 바꾸는 파일만 백업하고, 세이브와 캐시는 백업하지 않는다고 분명히 적었습니다. MO2 가속을 설치한 뒤 새 `ModOrganizer.exe`의 아이콘을 바꿔도 가속과 되돌리기가 그대로 됩니다. RC 9까지는 지원하지 않는 파일로 보고 되돌리기도 막았습니다. 예전 `ModOrganizer.exe`를 덮어쓰면 MO2 가속이 풀리니, 아이콘은 새 파일에 넣으세요. 1.7.104의 권장 구성처럼 MO2를 원본으로 둔 경우에도 아이콘을 바꾸면 오류로 나오던 것을 고쳤습니다. 지원 모드 목록에서는 1.5.97과 1.7.104에서 본체가 켜지 않는 모드를 뺐습니다. MO2에서 프로필을 복제하고 돌아오면 새 프로필이 바로 목록에 나옵니다.
+
+**RC 9에서 고친 것은 도우미의 설치 검사입니다.** 모드팩 중에는 `ModOrganizer.exe`의 아이콘을 바꾸거나 공식 파일과 다른 `skse64_loader.exe`를 넣은 것이 있습니다. RC 8은 이런 파일을 지원하지 않는 파일로 보고 설치를 막았습니다. 이제는 아이콘만 바뀐 MO2와 버전이 맞는 로더로도 설치할 수 있습니다. MO2 가속을 설치하면 MO2 아이콘이 기본 모양으로 바뀌고, 되돌리면 원래 아이콘으로 돌아옵니다. SKSE 파일이 없을 때와 다를 때의 안내도 나눴습니다.
 
 **RC 8에서 고친 것은 두 가지입니다.** 1.7.104에서 Compass Navigation Overhaul 2.2.0을 켜 두면 게임이 꺼지던 문제를 고쳤으니, 1.7.104를 쓰면 바꾸는 편이 좋습니다. 일부 글꼴 구성에서 SKSE Menu Framework 가속이 정상인데도 "확인 필요"로 나오던 것도 고쳤습니다. 1.5.97과 1.6.1170에서 문제없이 쓰고 있었다면 급하지 않습니다.
 
@@ -32,7 +34,7 @@ MO2 가속을 원하지 않으면 **MO2 가속도 설치**의 체크를 풉니�
 
 제목이 결론이고 바로 아래가 할 일입니다. 그 아래 막대는 설치 상태입니다. 고른 항목을 모두 설치하면 가득 차고, 문제가 있으면 빨간색이 됩니다. 오른쪽 목록은 마지막 실행의 기록입니다. 문제가 있는 항목이 맨 위에 옵니다. 모든 프로필이 한 기록을 함께 쓰므로 시각을 확인하세요.
 
-- **설치 전의 지원 모드 목록**은 이 프로필에서 찾은 모드입니다. 실제로 가속했는지는 게임을 한 번 실행한 뒤에 나옵니다.
+- **설치 전의 지원 모드 목록**은 이 프로필에서 찾은 모드입니다. 이 게임 버전에서 본체가 켜지 않는 모드는 뺍니다. 실제로 가속했는지는 게임을 한 번 실행한 뒤에 나옵니다.
 - **공통 가속**은 파일 읽기, 문자열, 형 변환입니다. 모든 모드에 적용됩니다.
 - **오른쪽 숫자**는 가속한 처리 수입니다. 줄어든 시간이 아닙니다.
 - **걸린 시간**은 게임 가속이 로드된 뒤 메인 메뉴까지입니다. MO2가 뜨는 시간은 들어 있지 않습니다. PGLite를 업데이트한 뒤의 첫 실행은 PGLite가 캐시를 새로 만들기 때문에 훨씬 오래 걸릴 수 있습니다.
@@ -49,14 +51,14 @@ MO2 가속을 원하지 않으면 **MO2 가속도 설치**의 체크를 풉니�
 | 확인 필요 | 기록이 불완전합니다. 시각을 확인하고 다시 실행하세요. |
 | 오류 | 게임에서 저장하지 말고 기록과 로그를 보관하세요. |
 
-**기록 보기**에서 자세한 내용을 보고 **복사**합니다. 확인할 항목이 있으면 이 버튼이 오른쪽 아래에 크게 나옵니다. 복사한 내용에는 경로와 프로필 이름이 없으므로 문제를 알릴 때 그대로 붙여 넣으면 됩니다. 원본 기록은 문서 폴더의 My Games\Skyrim Special Edition\SKSE\ActiveStartupSuite.log입니다. [기능별 설명](Docs/RC8.md)
+**기록 보기**에서 자세한 내용을 보고 **복사**합니다. 확인할 항목이 있으면 이 버튼이 오른쪽 아래에 크게 나옵니다. 복사한 내용에는 경로와 프로필 이름이 없으므로 문제를 알릴 때 그대로 붙여 넣으면 됩니다. 원본 기록은 문서 폴더의 My Games\Skyrim Special Edition\SKSE\ActiveStartupSuite.log입니다. [기능별 설명](Docs/RC10.md)
 
 ## 되돌리기
 
 게임과 MO2를 닫고 같은 도우미를 엽니다. 되돌릴 항목 옆의 **되돌리기**를 누르고 목록을 확인합니다. 둘 다 설치했다면 각각 되돌립니다.
 
-- **게임 가속**은 선택한 프로필의 SkyrimStartupBoost-1238.restore 기록으로 되돌립니다. 설치할 때 바꾼 줄만 고치고, 꺼 두었던 이전판을 다시 켭니다. 이전판까지 없애려면 그 판을 설치한 도우미로 한 번 더 되돌립니다. 이전판이 없어졌거나 바뀌었으면 켜지 않고 알려 줍니다. 다른 프로필이 쓰는 모드 폴더, 설치 전부터 있던 폴더, 직접 고친 폴더는 남겨 둡니다. 설치한 뒤 복제한 프로필에서는 그 프로필의 목록만 바꿉니다.
-- **MO2 가속**은 MO2 옆 SkyrimStartupBoost.backup-v1의 원본으로 되돌립니다. 아이콘을 바꾼 MO2에 설치했다면 RC 9 이상의 도우미로 되돌리세요. RC 8까지의 도우미는 이 백업을 손상된 것으로 봅니다.
+- **게임 가속**은 선택한 프로필의 SkyrimStartupBoost-1239.restore 기록으로 되돌립니다. 설치할 때 바꾼 줄만 고치고, 꺼 두었던 이전판을 다시 켭니다. 이전판까지 없애려면 그 판을 설치한 도우미로 한 번 더 되돌립니다. 이전판이 없어졌거나 바뀌었으면 켜지 않고 알려 줍니다. 다른 프로필이 쓰는 모드 폴더, 설치 전부터 있던 폴더, 직접 고친 폴더는 남겨 둡니다. 설치한 뒤 복제한 프로필에서는 그 프로필의 목록만 바꿉니다.
+- **MO2 가속**은 MO2 옆 SkyrimStartupBoost.backup-v1의 원본으로 되돌립니다. 아이콘을 바꾼 MO2에 설치했다면 RC 9 이상의 도우미로 되돌리세요. RC 8까지의 도우미는 이 백업을 손상된 것으로 봅니다. **설치한 뒤에** 아이콘을 바꿨다면 RC 10 이상의 도우미(도우미 7)가 필요합니다.
 - 세이브와 캐시는 다루지 않습니다. 필요하면 복사해 둔 것으로 되돌리세요.
 
 **백업이 없거나 손상됐다고 나오면** 게임을 실행하지 말고 백업 폴더를 그대로 두세요. 모드팩 배포자에게 같은 버전의 원본을 요청하세요. 본체나 공용 파일을 임의로 지우거나 다른 관리 도구와 섞어 쓰지 마세요.
@@ -76,11 +78,13 @@ MO2 가속을 원하지 않으면 **MO2 가속도 설치**의 체크를 풉니�
 
 ## English
 
-**Already on RC 8 and it works?** You can keep it. Only Setup changed, the game boost and the MO2 boost are the same files. If RC 8 refused the MO2 boost and you use only the game boost, open Setup 6, choose the same MO2 and profile, tick **Install the MO2 boost too** and select **Install**. The box starts empty in this case.
+**Already on RC 8 or RC 9 and it works?** You can keep it on 1.6.1170 and 1.7.104. Update if you play on 1.5.97 with Open Animation Replacer. Its name search and list sort are now accelerated there too, which saved about 0.7 seconds with 37,000 animation files. RC 10 also prevents the crash that this mod causes on 1.5.97 when you quit. It happens without Boost too, and up to RC 9 only 3.0.2 was covered. We checked this in small test setups, not yet in a large 1.5.97 modpack. The other two game versions have no exit protection.
 
-**Already on RC 4 to RC 7?** Extract this ZIP to a new folder, open Setup 6 and select **Install**. It turns off the earlier game boost and turns on the new one. An MO2 boost that is already installed stays as it is. If you never installed it, the **MO2 boost** box is ticked by default. Clear it before installing if you do not want it. Keep the existing mod folder and backups.
+**Already on RC 4 to RC 9?** Extract this ZIP to a new folder, open Setup 7 and select **Install**. It turns off the earlier game boost and turns on the new one. An MO2 boost that is already installed stays as it is. If you never installed it, the **MO2 boost** box is ticked by default. Clear it before installing if you do not want it. Keep the existing mod folder and backups.
 
-**Fixed in RC 9.** Some modpacks put their own icon on `ModOrganizer.exe` and `skse64_loader.exe`. Setup 5 treated those files as unsupported and refused to install. Setup 6 accepts them. While the MO2 boost is installed MO2 shows its standard icon, and undoing it brings yours back. A missing SKSE file and a different one now get their own message.
+**New in RC 10.** On 1.5.97 the animation name search and list sort of Open Animation Replacer are accelerated too, and the crash on exit is prevented with 2.3.6, 3.0.2, 3.1.5, 3.1.6, 3.2.0 and 3.2.1. The screen before an install separates what Setup has checked from what is left to you. It also says that Setup backs up only the files it changes, not your saves or caches. You can now put your own icon on the new `ModOrganizer.exe` after installing the MO2 boost, and the boost and Undo keep working. Up to RC 9, Setup called that file unsupported and blocked Undo. Copying your old `ModOrganizer.exe` over it still removes the boost. The same goes for an MO2 that Setup left as it was, which is the recommended choice on 1.7.104. On 1.5.97 and 1.7.104 the list of supported mods leaves out mods that the core never accelerates there. A profile you copy in MO2 shows up as soon as you come back to Setup.
+
+**Fixed in RC 9.** Some modpacks put their own icon on `ModOrganizer.exe` or ship another `skse64_loader.exe`. Setup 5 treated those files as unsupported and refused to install. Setup 6 and later accept an MO2 whose only change is its icon and a loader of the right version. While the MO2 boost is installed MO2 shows its standard icon, and undoing it brings yours back. A missing SKSE file and a different one now get their own message.
 
 **Fixed in RC 8.** On 1.7.104 the game no longer closes at startup when Compass Navigation Overhaul 2.2.0 is enabled, so update if you play on 1.7.104. Some font setups showed a working SKSE Menu Framework boost as needing a check. That is fixed too. On 1.5.97 and 1.6.1170 there is no hurry if everything works.
 
@@ -95,6 +99,6 @@ MO2 가속을 원하지 않으면 **MO2 가속도 설치**의 체크를 풉니�
 
 The headline is the verdict and the line below it says what to do. The bar is full when everything you chose is installed and turns red on a problem. The list on the right is the last launch. All profiles share that record, so check the time. A mod version without acceleration is listed as Not applied. It works as usual and needs no action. The first launch after a PGLite update can take much longer, because PGLite rebuilds its cache. Numbers count accelerated calls, not time saved. The time shown runs from the game boost loading to the main menu. **Details** splits the total into common, dedicated, added and text conversion, and adds the text conversion count to each mod. **N other features** lists what this launch did not accelerate, with a reason and a next step for each. It does not mean something broke. **No work** needs no action. **Not applied** means the mod kept its original behavior, with the reason next to it. On **Error**, stop saving and keep the logs. **Show record** has the full record, and **Copy** leaves out paths and the profile name.
 
-**Undo** sits next to each installed part. Undo both if you installed both. If your MO2 had its own icon, undo the MO2 boost with Setup 6 or later, because earlier ones report that backup as damaged. Undoing the game boost turns the earlier version back on. To remove that one as well, undo it with the Setup that installed it. Setup never touches saves or caches. If a backup is reported missing or damaged, do not start the game, keep the folder and ask your pack maintainer for the same original files. Forced repeated travel has crashed both with and without Boost, so test on a copy of a save with no missing masters.
+**Undo** sits next to each installed part. Undo both if you installed both. If your MO2 had its own icon, undo the MO2 boost with Setup 6 or later, because earlier ones report that backup as damaged. If you changed the icon **after** the install, you need Setup 7 or later. Undoing the game boost turns the earlier version back on. To remove that one as well, undo it with the Setup that installed it. Setup never touches saves or caches. If a backup is reported missing or damaged, do not start the game, keep the folder and ask your pack maintainer for the same original files. Forced repeated travel has crashed both with and without Boost, so test on a copy of a save with no missing masters.
 
-Requires Windows x64, .NET Framework 4.8, VC++ x64 14.50+, and Steam 1.5.97 / 1.6.1170 / 1.7.104 with SKSE 2.0.20 / 2.2.8 / 2.3.1, matching scripts and Address Library (V5 for 1.7.104). The MO2 boost needs official MO2 2.5.2 with its bundled USVFS or 0.5.7.2-pr99-alpha.9, and VC++ x86 14.44+. A `ModOrganizer.exe` with only its icon changed is supported too. Do not downgrade MO2. For a manual install of the game boost only, use the single -MO2.zip in Manual. [Core guide](Docs/RC8.md) Boosts for individual mods depend on the game and mod version. See the [support table](https://github.com/servaltullius/Skyrim-Startup-Boost#게임-버전별-가속).
+Requires Windows x64, .NET Framework 4.8, VC++ x64 14.50+, and Steam 1.5.97 / 1.6.1170 / 1.7.104 with SKSE 2.0.20 / 2.2.8 / 2.3.1, matching scripts and Address Library (V5 for 1.7.104). The MO2 boost needs official MO2 2.5.2 with its bundled USVFS or 0.5.7.2-pr99-alpha.9, and VC++ x86 14.44+. A `ModOrganizer.exe` with only its icon changed is supported too. Do not downgrade MO2. For a manual install of the game boost only, use the single -MO2.zip in Manual. [Core guide](Docs/RC10.md) Boosts for individual mods depend on the game and mod version. See the [support table](https://github.com/servaltullius/Skyrim-Startup-Boost#게임-버전별-가속).

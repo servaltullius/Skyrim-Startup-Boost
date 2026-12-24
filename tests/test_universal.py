@@ -30,10 +30,13 @@ class ExitEvidenceTests(unittest.TestCase):
                 'OAR_DONE disable=0\nSUITE_MENU1 pid=22')
             exit_log = logs / 'ActiveStartupSuite.exit.log'
             events = ['OAR exit armed', 'dummy created', 'dummy created', 'scene manager live',
-                      'dummy detached', 'dummy detached', 'engine stopped', 'retired project']
+                      'dummy detached', 'dummy detached', 'engine stopped', 'late reference ignored']
             exit_log.write_text('\n'.join(events))
             check_oar_exit(run, menu_preload=True, reload=True)
-            for bad in (events[:-1], events[:4] + events[5:], events[:-2] + events[-2:][::-1]):
+            exit_log.write_text('\n'.join(events[:-1] + ['retired project'] * 2))  # Written by earlier cores.
+            check_oar_exit(run, menu_preload=True, reload=True)
+            for bad in (events[:-1], events[:4] + events[5:], events[:-2] + events[-2:][::-1],
+                        events + ['retired project'], events + ['dummy detached']):
                 exit_log.write_text('\n'.join(bad))
                 with self.assertRaises(ValueError):
                     check_oar_exit(run, menu_preload=True, reload=True)

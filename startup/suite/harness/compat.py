@@ -3,12 +3,15 @@ import argparse
 from pathlib import Path
 import re
 
-from .installed_guard import require
-
 ROUTES = dict(PGLite="PathMatchSpecW", CRDW="FindFirstFileA", Modex="cell_stream", Wheeler="svg",
               PhotoMode="wic", MenuFonts="swf", OARNames="first_match", OARRefresh="sort")
 ROW = re.compile(r"feature=(\w+) route=(\w+) image=([0-9a-f]{8}-[0-9a-f]{8}) "
                  r"state=(active|verified|native|mismatch|error) reason=(\w+) checked=(\d+) used=(\d+) different=(\d+)")
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
 
 
 def decisions(log):

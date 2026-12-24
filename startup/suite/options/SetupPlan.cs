@@ -15,16 +15,21 @@ public sealed class SetupPlan {
     public readonly string Facts; // The part of Details that never holds a path or a name: file hashes and parsed records.
     public readonly bool UndoOptions;
     public readonly bool KeptOrganizer;
-    public readonly bool OwnIcon; // ModOrganizer.exe is the supported program with a changed icon.
+    public readonly bool OwnIcon; // ModOrganizer.exe is the supported or the boosted program with a changed icon.
     public readonly List<string> Supported; // Null when the profile was not read.
     public bool RecommendStock {get{return Core!=null && Core.Runtime=="1.7.104";}}
     readonly string receipt,receiptHash;
     // An interrupted five-file install is not the four-file configuration.
     // The latter is recorded only after inspecting the installed files.
-    string StockReceipt() {
-        return "SSB-USVFS-ONLY-1\n"+SetupIO.FileHash(Exe)+"\n"+String.Join("\n",
+    string StockReceipt(string organizer) {
+        return "SSB-USVFS-ONLY-1\n"+organizer+"\n"+String.Join("\n",
             Pins.Selected.Where(n=>n!="ModOrganizer.exe").OrderBy(n=>n,StringComparer.Ordinal)
             .Select(n=>n+" "+Pins.Trial[n]+" "+SetupIO.FileHash(Path.Combine(Path.GetDirectoryName(receipt),n))));
+    }
+    // A new icon changes the hash of ModOrganizer.exe but not the program, which Inspect has already checked.
+    bool KeptReceipt() {
+        var organizer=Regex.Match(File.ReadAllText(receipt),"\n([A-F0-9]{64})\n");
+        return organizer.Success && receiptHash==SetupIO.Digest(SetupIO.Utf.GetBytes(StockReceipt(organizer.Groups[1].Value)));
     }
     public readonly bool LogWarning,BackupProblem;
     public readonly string[] FileIssues=new string[2];
@@ -63,14 +68,13 @@ public sealed class SetupPlan {
                 SetupIO.Safe(backup);
                 string saved=SetupIO.Exists(backup)?SetupIO.FileHash(backup):null;
                 state.AppendLine(n+" "+h+" "+saved);
-                bool applied=h==Pins.Trial[n];
+                bool applied=Boost.Boosted(n,file,h);
                 if(applied){if(n=="ModOrganizer.exe")Mo++;else Us++;}
                 string label,original=applied?null:Boost.Original(n,file,h);
-                if(original!=null) {
-                    label=Pins.OriginalNames[original];
-                    if(original!=h){label+=T(" (아이콘 등 변경)"," (edited, such as its icon)");OwnIcon=true;}
-                } else if(applied)label=T("적용","Applied");
-                else {
+                if(applied || original!=null) {
+                    label=applied?T("적용","Applied"):Pins.OriginalNames[original];
+                    if(h!=(original??Pins.Trial[n])){label+=T(" (아이콘 등 변경)"," (edited, such as its icon)");OwnIcon=true;}
+                } else {
                     string version=System.Diagnostics.FileVersionInfo.GetVersionInfo(file).FileVersion;
                     label=T("미지원","Unsupported")+" ("+(String.IsNullOrWhiteSpace(version)?T("버전 정보 없음","no version"):version)+")";
                 }
@@ -91,8 +95,7 @@ public sealed class SetupPlan {
             receiptHash=SetupIO.Exists(receipt)?SetupIO.FileHash(receipt):null;
             state.AppendLine(receiptHash??"-");
             if(receiptHash!=null && OptionError==null)UndoOptions=true;
-            KeptOrganizer=count==4 && Mo==0 && Us==4 && receiptHash!=null &&
-                receiptHash==SetupIO.Digest(SetupIO.Utf.GetBytes(StockReceipt()));
+            KeptOrganizer=count==4 && Mo==0 && Us==4 && receiptHash!=null && KeptReceipt();
             if(receiptHash!=null && !KeptOrganizer)
                 OptionError=T("공용 설치 기록과 파일이 다릅니다. 백업을 확인하세요.","Shared files differ from the install record. Check backups.");
             else if(count>0 && count<5 && !KeptOrganizer)
@@ -164,7 +167,7 @@ public sealed class SetupPlan {
             // The installer and core are pinned together. Never report a
             // previous release as a successful launch of the installed pair.
             string build=Regex.Escape(Pins.Release.Split(' ')[0].Replace('.','-'));
-            string versions=runtime==null?"(?:1-2-3-[456]|"+build+")":build;
+            string versions=runtime==null?"(?:1-2-3-[4568]|"+build+")":build;
             if(start<0 || !Regex.IsMatch(data.Substring(start),"^ActiveStartupSuite v"+versions+@"(\s|$)"))return pending;
             var last=data.Substring(start);
             var game=Regex.Match(last,@"\bSUITE_RUNTIME version=([0-9.]+)\b");
@@ -288,7 +291,7 @@ public sealed class SetupPlan {
                         bool keep=next.RecommendStock && !forceRefresh;
                         boost.Apply(true,keep);
                         if(keep) {
-                            try {SetupIO.Write(next.receipt,SetupIO.Utf.GetBytes(next.StockReceipt()));}
+                            try {SetupIO.Write(next.receipt,SetupIO.Utf.GetBytes(next.StockReceipt(SetupIO.FileHash(Exe))));}
                             catch {boost.Apply(false);throw;}
                         }
                     }

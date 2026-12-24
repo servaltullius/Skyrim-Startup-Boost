@@ -30,8 +30,10 @@ public sealed class RunResults {
         // launch and the mod works as usual, so there is nothing for the user to check.
         public bool Unsupported {get{return (Status==State.Off || Status==State.Partial) &&
             (Cause=="unsupported" || Cause=="unsupported_path" || Cause=="no_unique_expression");}}
+        // Another thread used the same OAR routine, so the core handed the rest back to the mod. Nothing went wrong.
+        public bool Shared {get{return (Status==State.Off || Status==State.Partial) && Cause=="other_thread";}}
         public bool NeedsReview {get{return Failed || Status==State.Incomplete || TextStatus==State.Incomplete ||
-            !Unsupported && (Status==State.Partial || Status==State.Off && !ExpectedSkip || TextStatus==State.Off);}}
+            !Unsupported && !Shared && (Status==State.Partial || Status==State.Off && !ExpectedSkip || TextStatus==State.Off);}}
         public bool Failed {get{return Status==State.Error || TextStatus==State.Error;}}
         public string Evidence {
             get {
@@ -50,6 +52,8 @@ public sealed class RunResults {
                 if(Failed)return T("저장을 멈추고 기록과 게임 로그를 보관하세요.","Stop saving. Keep the record and the game logs.");
                 if(Status==State.Off && TextStatus==State.Used)
                     return T("전용 가속은 적용되지 않았고 문자 변환만 작동했습니다.","Only text conversion ran. Dedicated acceleration was not applied.");
+                if(Shared)return T("다른 작업이 같은 처리를 함께 써서 나머지는 모드의 원래 방식으로 처리했습니다. 이상이 아니며 할 일은 없습니다.",
+                    "Another thread used the same routine, so the mod's own code did the rest. This is normal and needs no action.");
                 if(Status==State.Partial)return Unsupported?T("일부 작업만 가속하고 나머지는 모드의 원래 방식으로 처리했습니다. 이상이 아니며 할 일은 없습니다.",
                     "Some work was accelerated and the rest used the mod's own code. This is normal and needs no action."):
                     T("일부 작업만 가속했습니다. ","Only some work was accelerated. ")+Reason+T(". 다른 프로그램을 닫고 다음 실행에서 확인하세요.",". Close other programs and check the next run.");
@@ -87,7 +91,7 @@ public sealed class RunResults {
             }
         }
     }
-    // The mods that Docs/RC8.md lists and the file each one is recognized by. RDF also needs PGLite.
+    // The mods that Docs/RC10.md lists and the file each one is recognized by. RDF also needs PGLite.
     // SkyPatcher is left out: one exact DLL build is accelerated, so finding the file says little.
     public static readonly string[][] Targets={
         new[]{"Modex","Modex.dll"},new[]{"KID","po3_KeywordItemDistributor.dll"},new[]{"Photo Mode","po3_PhotoMode.dll"},
@@ -96,11 +100,16 @@ public sealed class RunResults {
         new[]{"Compass Navigation","CompassNavigationOverhaul.dll"},new[]{"Faster Cell Lookup","FasterCellLookup.dll"},
         new[]{"RDF","RaceSwapper.dll","PGLite.dll"}
     };
-    // The core leaves these alone on 1.7.104, so finding their files there promises nothing.
-    static readonly string[] Not170104={"Compass Navigation"};
+    // The core leaves these alone on that game version, so finding their files there promises nothing.
+    static readonly Dictionary<string,string[]> Never=new Dictionary<string,string[]>{
+        {"1.5.97",new[]{"Modex","Photo Mode","CRDW","PGLite","SKSE Menu Framework","RDF"}},
+        {"1.7.104",new[]{"Modex","KID","Compass Navigation"}}
+    };
     public static List<string> Find(IEnumerable<string> roots,string runtime) {
         var folders=roots.Select(x=>Path.Combine(x,@"SKSE\Plugins")).Where(Directory.Exists).ToList();
-        return Targets.Where(t=>(runtime!="1.7.104" || !Not170104.Contains(t[0])) &&
+        string[] never;
+        if(!Never.TryGetValue(runtime??"",out never))never=new string[0];
+        return Targets.Where(t=>!never.Contains(t[0]) &&
             t.Skip(1).All(dll=>folders.Any(x=>File.Exists(Path.Combine(x,dll))))).Select(t=>t[0]).ToList();
     }
     static string T(string ko,string en){return SetupIO.T(ko,en);}
@@ -245,7 +254,7 @@ public sealed class RunResults {
             item.TextStatus=verdict;item.TextUses=n;item.TextReason=reason;
         } else {
             if(id=="PhotoMode")item.Task=route=="wic_icons"?T("시작 아이콘","Startup icons"):T("오버레이","Overlays");
-            item.Cause=why;item.Reported=true;item.Status=verdict;item.Uses=n;item.Checks=c;item.Reason=reason;
+            item.Cause=duplicate || repeated || d>0?null:why;item.Reported=true;item.Status=verdict;item.Uses=n;item.Checks=c;item.Reason=reason;
         }
         // Only normalized identifiers and counters can reach the shareable summary.
         string description=text && verdict==State.Idle?T("문자 변환 대상 없음","No eligible text"):Caption(verdict);
@@ -294,6 +303,18 @@ public sealed class RunResults {
         }
         note.AppendLine("Wheeler    "+Caption(item.Status)+"    "+item.Evidence);
     }
+    // The core marks both of these cases with the same reason: a hook that stayed in place, which is an error, and
+    // a second thread, after which it only used the original. The result record of the feature tells them apart.
+    void SecondThread(Func<string,string[]> find,StringBuilder note) {
+        foreach(var pair in new[]{new[]{"OARNames","OAR_NAMES_RESULT"},new[]{"OARRefresh","OAR_REFRESH_RESULT"}}) {
+            var item=items.First(x=>x.Id==pair[0]);var rows=find(pair[1]);
+            if(item.Status!=State.Error || item.Cause!="lifetime" || rows.Length!=1 || Number(rows[0],"other")!=1 ||
+                Number(rows[0],"different")!=0 || Number(rows[0],"disable")!=0)continue;
+            item.Status=item.Uses>0?State.Partial:State.Off;item.Cause="other_thread";Failures--;
+            item.Reason=T("다른 작업과 겹쳐 원래 방식 사용","Shared with another thread");
+            note.AppendLine(item.Id+"    "+Caption(item.Status)+"    "+item.Reason);
+        }
+    }
     static void Work(Entry item,long n,bool audit) {
         if(n<0)return;
         item.Status=audit?State.Compared:n>0?State.Used:State.Idle;
@@ -310,9 +331,10 @@ public sealed class RunResults {
     // These earlier integrations emit only start/finish records. Registration
     // alone, including exit protection, does not prove any work took place.
     public void Complete(string log,string pid,StringBuilder note,string launch) {
-        var records=log.Split('\n').Where(l=>Regex.IsMatch(l,@"\b(KID_INDEX|KID_DONE|KID_FILTER|OAR_BATCH_START|OAR_BATCH|OAR_DONE|RDF_PROBE|RDF_RESULT|FCL_COMPLETION|FCL_DONE|CNO_WAIT|CNO_DONE|FORM1|FORMEND1|StartupForms|PIXIMAGE1|PIXLINE1|PIXEND1) ")).ToList();
+        var records=log.Split('\n').Where(l=>Regex.IsMatch(l,@"\b(KID_INDEX|KID_DONE|KID_FILTER|OAR_BATCH_START|OAR_BATCH|OAR_DONE|RDF_PROBE|RDF_RESULT|FCL_COMPLETION|FCL_DONE|CNO_WAIT|CNO_DONE|FORM1|FORMEND1|StartupForms|PIXIMAGE1|PIXLINE1|OAR_NAMES_RESULT|OAR_REFRESH_RESULT|PIXEND1) ")).ToList();
         Func<string,string[]> find=key=>records.Where(l=>Regex.IsMatch(l,@"\b"+key+" ")).ToArray();
         Pixels(find,note);
+        SecondThread(find,note);
         Action<string,string,string,string,string,string> inspect=(id,name,task,start,end,count)=>{
             bool kid=id=="KID",batch=id=="OARBatch",rdf=id=="RDF";
             var a=find(start);var b=find(end);

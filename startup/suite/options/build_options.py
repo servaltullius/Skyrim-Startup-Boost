@@ -75,6 +75,18 @@ def load_programs(root=None, *, manifest=ORIGINALS):
     return programs
 
 
+def load_boosted(trials, files=None, *, manifest=ORIGINALS):
+    """Hash of a boosted file to its program hash, so that a new icon after the install does not hide the boost."""
+    programs = {}
+    for name, digest in json.loads(manifest.read_bytes()).get("boosted", {}).items():
+        if not re.fullmatch("[A-F0-9]{64}", digest):
+            raise ValueError(f"Invalid program hash: boosted {name}")
+        if files is not None and program_hash(files[name].read_bytes()) != digest:
+            raise ValueError(f"Unexpected boosted program: {name}")
+        programs[trials[name]] = digest
+    return programs
+
+
 def pins_source(title, release, selected, originals, trials, labels, programs):
     def array(items):
         return 'new string[]{' + ', '.join(map(json.dumps, items)) + '}'
@@ -99,7 +111,6 @@ def pins_source(title, release, selected, originals, trials, labels, programs):
 def build(base, out, originals_root=None, release="TEST 05"):
     trials = release_trials()
     originals, labels = load_originals(trials, originals_root)
-    programs = load_programs(originals_root)
     launcher = "ModOrganizer.exe"
     usvfs = [name for name in trials if name != launcher]
     bins = {name: base / "usvfsOptional2p1/candidate" / name for name in usvfs}
@@ -108,6 +119,7 @@ def build(base, out, originals_root=None, release="TEST 05"):
         if sha(path) != trials[name]:
             raise ValueError("Unexpected trial binary: " + name)
         print("Trial", name, trials[name])
+    programs = {**load_programs(originals_root), **load_boosted(trials, bins)}
     csc = Path(os.environ["WINDIR"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
     managers = [("Full", "MO2 Refresh + USVFS 2P.1", list(trials)),
                 ("USVFS", "USVFS 2P.1", usvfs), ("MO2", "MO2 Refresh", [launcher])]

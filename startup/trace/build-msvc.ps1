@@ -672,6 +672,13 @@ try {
                 if ($LASTEXITCODE) { throw 'OAR name frame test link failed' }
                 & "$test.NameFrame.exe"
                 if ($LASTEXITCODE) { throw 'OAR name frame test failed' }
+                cl.exe @testFlags /W4 /WX "/Fo$test.ExitGuard.obj" "tests\OarExitGuard.cpp"
+                if ($LASTEXITCODE) { throw 'OAR exit test compilation failed' }
+                $exitLink = @('/nologo','/machine:x64',"/out:$test.ExitGuard.exe","$test.ExitGuard.obj",$hde) + $mhObj + $sdkFlags.Library
+                link.exe @exitLink
+                if ($LASTEXITCODE) { throw 'OAR exit test link failed' }
+                & "$test.ExitGuard.exe"
+                if ($LASTEXITCODE) { throw 'OAR exit test failed' }
                 cl.exe @testFlags /W4 /WX "/Fo$test.NameAttach.obj" "tests\OarNameAttach.cpp"
                 if ($LASTEXITCODE) { throw 'OAR name session test compilation failed' }
                 $attachLink = @('/nologo','/machine:x64',"/out:$test.NameAttach.exe","$test.NameAttach.obj",
