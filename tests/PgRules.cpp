@@ -3,6 +3,7 @@
 #include <shlwapi.h>
 #include <cstdio>
 #include <string>
+#include <thread>
 #include <vector>
 #pragma comment(lib,"shlwapi.lib")
 
@@ -13,6 +14,48 @@ using namespace startup::suite::PgRules;
 // executing any code from the inspected game plugin.
 static BOOL WINAPI control(LPCWSTR,LPCWSTR) { return 77; }
 __declspec(noinline) static BOOL shellCall() { return PathMatchSpecW(L"abc",L"*xyz"); }
+
+static int threads() {
+    const auto me=GetCurrentThreadId();
+    const auto elsewhere=[](auto job) {std::thread(job).join();};
+    Turn single;
+    if (single.apply(me,L"file",L"*xyz*",PathMatchSpecW) || single.finish().visits) return 20;
+    single.start(me,false);
+    elsewhere([&] {single.apply(GetCurrentThreadId(),L"file",L"*xyz*",PathMatchSpecW);});
+    single.apply(me,L"file",L"*xyz*",PathMatchSpecW);
+    if (single.finish().visits!=1) return 21;
+    single.apply(me,L"file",L"*xyz*",PathMatchSpecW);
+    if (single.finish().visits!=1) return 22;
+
+    // While one thread is inside, another gets the answer of Windows at once.
+    Turn taken;
+    taken.start(0,true);
+    int inner{};
+    taken.apply(me,L"file.nif",L"*xyz*",[&](auto path,auto rule) {
+        elsewhere([&] {inner=taken.apply(GetCurrentThreadId(),L"a.nif",L"*.nif",PathMatchSpecW);});
+        return PathMatchSpecW(path,rule);
+    });
+    if (!inner || taken.finish().visits!=1) return 23;
+
+    // A worker comes first, as in PGLite. The data thread still uses the rules.
+    Turn shared;
+    shared.start(0,false);
+    elsewhere([&] {shared.apply(GetCurrentThreadId(),L"file",L"*xyz*",PathMatchSpecW);});
+    std::atomic<int> wrong{};
+    std::vector<std::thread> workers;
+    for (unsigned n=0;n<4;++n) workers.emplace_back([&,n] {
+        for (unsigned i=0;i<20000;++i) {
+            const auto path=L"meshes\\test_"+std::to_wstring(i*4+n)+(i%5?L"\\item.nif":L"\\lod\\item.nif");
+            for (const auto rule:{L"*\\LOD\\*",L"*_lod.*",L"*.nif"})
+                if (shared.apply(GetCurrentThreadId(),path.c_str(),rule,PathMatchSpecW)!=PathMatchSpecW(path.c_str(),rule)) ++wrong;
+        }
+    });
+    for (auto& worker:workers) worker.join();
+    const auto sum=shared.finish();
+    if (wrong || sum.different || !sum.used || sum.used+sum.checked!=sum.eligible || sum.visits<=1 || sum.visits>240001) return 24;
+    std::puts("PASS PGLite turns: one owner, a taken turn, a worker first, four threads and closed sessions");
+    return 0;
+}
 
 int check(HMODULE mod) {
     ScopedImport local{"PathMatchSpecW",reinterpret_cast<void*>(&control)};
@@ -60,7 +103,7 @@ int check(HMODULE mod) {
     for (int i=0;i<3000;++i) if (!broken.apply(L"file",L"*xyz*",always)) return 16;
     if (broken.different!=1 || broken.used || calls!=3000) return 17;
     std::puts("PASS PGLite Windows parity, Unicode, limits and permanent fallback");
-    return 0;
+    return threads();
 }
 int wmain(int argc,wchar_t** argv) {
     if (argc!=2) return 1;

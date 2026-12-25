@@ -96,7 +96,7 @@ int check(HMODULE mod,Plugin expected) {
         }
     }
     const std::vector<std::uintptr_t> changes=wheel?
-        std::vector<std::uintptr_t>{w.parse,w.raster,w.fromParse-1,w.fromRaster-1,w.fromRaster-20}:
+        std::vector<std::uintptr_t>{w.parse,w.raster,w.fromParse-1,w.fromParse-5,w.fromRaster-1,w.fromRaster-20}:
         std::vector<std::uintptr_t>{p.caller-1,p.move,p.release,p.load,p.caller-16};
     for (auto address:changes) {
         if (!address) continue;  // No move function in the icon path.

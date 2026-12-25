@@ -202,6 +202,14 @@ def stamp(p):
     return [sha(p), p.stat().st_mtime_ns]
 
 
+def without_wsl(paths):
+    """Drop the WSL shares that an editable install puts on the module path.
+
+    A stopped distribution fails every later import, also the ones that end the game (T436).
+    """
+    return [p for p in paths if not p.lower().startswith(("\\\\wsl.localhost\\", "\\\\wsl$\\"))]
+
+
 def fingerprint(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 

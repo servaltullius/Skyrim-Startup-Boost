@@ -25,6 +25,7 @@ namespace startup::suite::ModexCells {
         bool installed{},closed{},started{},audit{};
         OarNameScan::Gate gate;
         std::unique_ptr<Collection> source;
+        bool waiting{};  // The index is still being built. The first call takes it.
         Fingerprint sequence;
         unsigned visits{},eligible{},used{},checked{},recordsSeen{},named{},different{};
 
@@ -112,6 +113,7 @@ namespace startup::suite::ModexCells {
             const auto caller=reinterpret_cast<std::uintptr_t>(_ReturnAddress());
             if (!file || !map || (caller!=site.first && caller!=site.second) ||
                 !gate.begin(GetCurrentThreadId())) return originalCache(self,file,map);
+            if (std::exchange(waiting,false)) source=take();
             Frame frame{file,map};
             current=&frame;
             struct Leave { ~Leave() { current=nullptr; gate.commit(0); } } leave;
@@ -169,8 +171,7 @@ namespace startup::suite::ModexCells {
         const auto image=GetModuleHandleW(L"Modex.dll");
         if (!image) return;
         const auto found=Reader{{PluginImage::mapped(image)}}.find(false);
-        if (!found || found.seekReturn!=found.cache+0x4d1 ||
-            REL::Module::get().version()!=SKSE::RUNTIME_SSE_1_6_1170)
+        if (!found || found.seekReturn!=found.cache+0x4d1)
             text::start(Module::ModexCells);
     }
 #endif
@@ -178,13 +179,6 @@ namespace startup::suite::ModexCells {
     void begin() {
         std::scoped_lock lock(lifetime);
         if (closed || started) return;
-        // A matching Modex image does not validate the game's TESFile layout.
-        // Restrict both the index job and all three callbacks to the tested ABI.
-        if (REL::Module::get().version()!=SKSE::RUNTIME_SSE_1_6_1170) {
-            SKSE::log::info("MODEX_CELLS skipped=unverified_runtime");
-            compat::cells.report("runtime");
-            return;
-        }
         if (!inspect()) {
 #ifdef STARTUP_RUNTIME_170104
             text::start(Module::ModexCells);
@@ -199,9 +193,10 @@ namespace startup::suite::ModexCells {
     void start() {
         std::scoped_lock lock(lifetime);
         if (closed || installed || !started) return;
-        source=take();
+        waiting=connectsEarly();
+        if (!waiting) source=take();
         site=inspect();
-        if (!site || !source) {
+        if (!site || (!source && !waiting)) {
             source.reset();
 #ifdef STARTUP_RUNTIME_170104
             text::start(Module::ModexCells);
@@ -243,10 +238,10 @@ namespace startup::suite::ModexCells {
         }
         installed=true;
         audit=settings().audit(Module::ModexCells);
-        const auto owner=GetCurrentThreadId();
+        const auto owner=dataThread();
         gate.start(owner,audit);
         SKSE::log::info("MODEX_CELLS installed=1 audit={} tid={} indexed={} ms={}",
-                        audit,owner,source->files.size(),source->ms);
+                        audit,owner,source?source->files.size():0,source?source->ms:0);
     }
 
     void finish() {
@@ -264,8 +259,11 @@ namespace startup::suite::ModexCells {
             SKSE::log::error("MODEX_CELL_RESULT busy=1 disable={}",int(disabled));
             return;
         }
+        const bool failed=end.other || disabled!=MH_OK;
+        if (source || waiting) compat::cells.finish(audit,checked,used,different,failed);
+        else compat::cells.report("unready",0,0,0,failed);
+        if (std::exchange(waiting,false)) take();  // Modex never asked. Stop the index.
         source.reset();
-        compat::cells.finish(audit,checked,used,different,end.other || disabled!=MH_OK);
         SKSE::log::info("MODEX_CELL_RESULT visits={} eligible={} used={} checked={} records={} named={} different={} other={} disable={} sequence={:016x}",
             visits,eligible,used,checked,recordsSeen,named,different,int(end.other),int(disabled),sequence.value);
     }

@@ -130,7 +130,7 @@ namespace startup::suite::RaceModelProbe {
                 open['t']!=close['t'] || open['y']!=close['y'] || open['z']!=close['z'] || open['y']==open['z'] ||
                 !code.contains(open['y'],1) || !code.contains(open['z'],1)) return false;
             // Address Library IDs of the constructor and the destructor. The
-            // middle one is used on this game.
+            // first one is used on 1.5.97, the middle one on later games.
             const auto lists=[&](const Names& names, std::uint64_t se, std::uint64_t ae) {
                 const auto ids=names['i'];
                 return constants.contains(ids,24) && names['j']==ids+16 && read<std::uint64_t>(ids)==se &&

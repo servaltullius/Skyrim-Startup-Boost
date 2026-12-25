@@ -1,5 +1,7 @@
 #pragma once
+#include <atomic>
 #include <cstdint>
+#include <mutex>
 #include <string_view>
 
 namespace startup::suite::PgRules {
@@ -55,6 +57,36 @@ namespace startup::suite::PgRules {
             matched+=result!=0;
             sequence=(sequence^static_cast<unsigned>(result!=0))*1099511628211ull;
             return result;
+        }
+    };
+    // One call at a time uses the trial. A call that finds it taken goes to
+    // Windows instead of waiting.
+    class Turn {
+        std::mutex busy;
+        std::atomic<std::uint32_t> only{};
+        bool open{};
+        Trial trial;
+    public:
+        // Zero lets every thread take a turn.
+        void start(std::uint32_t thread,bool audit) {
+            std::scoped_lock lock(busy);
+            only.store(thread,std::memory_order_release);
+            trial.audit=audit;
+            open=true;
+        }
+        Trial finish() {
+            std::scoped_lock lock(busy);
+            open=false;
+            return trial;
+        }
+        template<class Native>
+        int apply(std::uint32_t thread,const wchar_t* path,const wchar_t* rule,Native native) {
+            const auto owner=only.load(std::memory_order_acquire);
+            if (path && rule && (!owner || owner==thread)) {
+                std::unique_lock lock(busy,std::try_to_lock);
+                if (lock && open) return trial.apply(path,rule,native);
+            }
+            return native(path,rule);
         }
     };
 }

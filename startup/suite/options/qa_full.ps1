@@ -77,7 +77,7 @@ function Save-Preview($key,$korean){
 $inspect=$plan.GetMethod('InspectLog',[Reflection.BindingFlags]'NonPublic,Static')
 $tag=$asm.GetType('Pins').GetField('Release').GetRawConstantValue().Split(' ')[0].Replace('.','-')
 $sample="$Root\version.log"
-foreach($build in @($tag,'1-2-3-8',($tag+'0'))){
+foreach($build in @($tag,'1-2-3-9',($tag+'0'))){
  $buf=[Text.StringBuilder]::new()
  Write-Text $sample ("[I] ActiveStartupSuite v$build"+[Environment]::NewLine+
    "[I] SUITE_INIT1 disabled=0 pid=2"+[Environment]::NewLine+
@@ -117,7 +117,7 @@ foreach($key in 'prev','se','ae'){
  $dir="$Root\$key"
  $exe="$dir\ModOrganizer.exe";$ini="$dir\ModOrganizer.ini"
  $list="$dir\profiles\$profile\modlist.txt";$other="$dir\profiles\second\modlist.txt"
- $journal="$dir\profiles\$profile\SkyrimStartupBoost-1239.restore"
+ $journal="$dir\profiles\$profile\SkyrimStartupBoost-12311.restore"
  $folder="$dir\mods\$name"
  foreach($path in 'mods','profiles\second',"profiles\$profile",'overwrite','dlls'){
   $null=[IO.Directory]::CreateDirectory("$dir\$path")
@@ -243,7 +243,7 @@ foreach($key in 'prev','se','ae'){
   $copy="$dir\profiles\복제"
   $null=[IO.Directory]::CreateDirectory($copy)
   [IO.File]::Copy($list,"$copy\modlist.txt")
-  [IO.File]::Copy($journal,"$copy\SkyrimStartupBoost-1239.restore")
+  [IO.File]::Copy($journal,"$copy\SkyrimStartupBoost-12311.restore")
   $cloned=[Activator]::CreateInstance($plan,[object[]]@($exe,$ini,'복제'))
   Assert-Result ($cloned.Core.Relocated -and $cloned.Core.Active) 'copied record'
   $null=$cloned.Execute('restore-core',$false)
@@ -304,18 +304,18 @@ foreach($key in 'prev','se','ae'){
   $null=$p.Execute('install',$false)
   Assert-Result ((Read-Text "$dir\usvfs_x64.dll") -ceq 'unknown') 'unknown was replaced'
   $null=(New-Plan).Execute('restore-core',$false)
-  $manual="$dir\mods\Manual RC10"
+  $manual="$dir\mods\Manual RC12"
   $stream=$asm.GetManifestResourceStream('Core.zip')
   $manualZip=New-Object IO.Compression.ZipArchive($stream)
   try{[IO.Compression.ZipFileExtensions]::ExtractToDirectory($manualZip,$manual)}
   finally{$manualZip.Dispose();$stream.Dispose()}
-  Write-Text $list ("+Manual RC10"+[Environment]::NewLine+$old)
+  Write-Text $list ("+Manual RC12"+[Environment]::NewLine+$old)
   $p=New-Plan
-  Assert-Result ($p.Core.Active -and !$p.Core.Undo -and !$p.CanStart($false)) 'manual RC 10 duplicate'
+  Assert-Result ($p.Core.Active -and !$p.Core.Undo -and !$p.CanStart($false)) 'manual RC 12 duplicate'
   Write-Text $list $old
   Write-Text $ini ((Read-Text $ini).Replace('gamePath=@ByteArray(','gamePath=@ByteArray(Z:/missing/'))
   Assert-Result (!(New-Plan).CanStart($false)) 'missing game'
-  'PASS unsupported shared file, core only, manual RC10 and missing game'
+  'PASS unsupported shared file, core only, manual RC12 and missing game'
  }
 }
 # The reported modpack keeps MO2, the game and the mods in three places. Its loader has another icon too.
@@ -325,6 +325,9 @@ foreach($path in "$dir\dlls","$game\Data","$files\profiles\$profile","$files\ove
  $null=[IO.Directory]::CreateDirectory($path)
 }
 foreach($n in $names){[IO.File]::Copy("$iconic\$n","$dir\$n")}
+# Only the two DLLs were updated, to alpha.5. The proxies are still the ones of MO2 2.5.2.
+$releases=Split-Path $Alpha
+foreach($n in $names -like 'usvfs_*'){[IO.File]::Copy("$(if($n -like '*.dll'){"$releases\usvfs-alpha.5"}else{$Stock})\$n","$dir\$n",$true)}
 [IO.File]::Copy($Qt,"$dir\dlls\Qt6Core.dll")
 foreach($n in 'SkyrimSE.exe','skse64_1_5_97.dll','skse64_loader.exe'){[IO.File]::Copy("$Games\se\$n","$game\$n")}
 [IO.File]::Copy("$Games\se\Data\SKSE\Plugins\version-1-5-97-0.bin","$files\mods\SKSE\SKSE\Plugins\version-1-5-97-0.bin")
@@ -338,6 +341,7 @@ $originalList=(Get-FileHash $list).Hash
 Assert-Result ($before['ModOrganizer.exe'] -ne (Get-FileHash "$Alpha\ModOrganizer.exe").Hash -and (Get-FileHash $loader).Hash -ne (Get-FileHash "$Games\se\skse64_loader.exe").Hash) 'icons not changed'
 $p=New-Plan
 Assert-Result ($p.CanStart($true) -and $p.OwnIcon) ("changed icon rejected "+$p.CoreError+" "+$p.OptionError+" "+$p.Busy)
+Assert-Result ($p.Facts.Contains('usvfs_x64.dll    USVFS 0.5.7.2-pr99-alpha.5    ') -and $p.Facts.Contains('usvfs_proxy_x64.exe    MO2 2.5.2 official    ')) 'the copied record lacks a USVFS release'
 foreach($known in $before['ModOrganizer.exe'],(Get-FileHash $loader).Hash){Assert-Result $p.Facts.Contains($known) 'the copied record lacks a program'}
 Assert-Result $p.Facts.Contains("skse64_loader.exe    SKSE 2.0.20 (공식 파일과 다름)") 'the copied record guesses why the loader differs'
 Assert-Result (!$p.Facts.Contains($Root) -and !$p.Facts.Contains($profile)) 'the copied record names a path'
@@ -474,6 +478,27 @@ Assert-Result ((Get-FileHash $list).Hash -eq $originalList) 'restore on SKSE 2.2
 $p=New-Plan
 Assert-Result ($p.CanStart($true) -and $p.Facts.Contains('skse64_loader.exe    SKSE 2.2.6 (공식 파일과 다름)')) "2.2.6 loader with another icon: $($p.CoreError)"
 'PASS SKSE 2.2.6 and 2.2.8 on 1.6.1170, mixed, changed, missing and other SKSE releases'
+# Every public release of the updated USVFS, complete and with only its two DLLs.
+$labels=$asm.GetType('Pins').GetField('OriginalNames').GetValue($null).Values|Where-Object{$_ -like 'USVFS *'}|Sort-Object -Unique
+foreach($label in $labels){
+ $release="$releases\usvfs-"+$label.Substring($label.IndexOf('alpha.'))
+ foreach($proxies in $release,$Stock){
+  foreach($n in $names -like 'usvfs_*'){[IO.File]::Copy("$(if($n -like '*.dll'){$release}else{$proxies})\$n","$dir\$n",$true)}
+  $before=@{};foreach($n in $names){$before[$n]=(Get-FileHash "$dir\$n").Hash}
+  $p=New-Plan
+  Assert-Result ($p.CanStart($true) -and $p.Facts.Contains("usvfs_x64.dll    $label    ")) "$label rejected: $($p.CoreError) $($p.OptionError) $($p.Busy)"
+  $null=$p.Execute('install',$true);$p=New-Plan
+  Assert-Result ($p.Core.Active -and $p.Mo -eq 1 -and $p.Us -eq 4 -and $p.UndoOptions -and !$p.OptionError) "$label installation: $($p.OptionError)"
+  $null=$p.Execute('restore-options',$false);$null=(New-Plan).Execute('restore-core',$false)
+  foreach($n in $names){Assert-Result ((Get-FileHash "$dir\$n").Hash -eq $before[$n]) "$label restore $n"}
+ }
+}
+Assert-Result ($labels.Count -eq 9) "USVFS releases: $labels"
+$unknown=[IO.File]::ReadAllBytes("$dir\usvfs_x64.dll");$unknown[0x1000]=$unknown[0x1000] -bxor 1
+[IO.File]::WriteAllBytes("$dir\usvfs_x64.dll",$unknown)
+$p=New-Plan
+Assert-Result (!$p.CanStart($true) -and $p.CanStart($false) -and $p.FileIssues[1] -and $p.Facts.Contains('usvfs_x64.dll    미지원 (')) 'changed USVFS accepted'
+'PASS nine USVFS releases, complete and DLL only, and a changed DLL'
 if($Log){
  $buffer=New-Object Text.StringBuilder
  $status=$plan::ReadLog($Log,[datetime]::MinValue,$buffer)

@@ -96,8 +96,8 @@ namespace startup::suite::OarNameScan {
             SKSE::log::info("OAR_NAMES_SCAN skipped=absent_runtime_or_existing");
             return;
         }
-        // On 1.5.97 this runs at InputLoaded, not on the data-loading thread.
-        const auto owner=REL::Module::IsSE()?Gate::firstCaller:GetCurrentThreadId();
+        static_assert(Gate::firstCaller==0);
+        const auto owner=dataThread();
         const auto site=Reader::inspect(mod,true).find();
         startRefresh(mod,owner);
         if (!site) {

@@ -42,7 +42,7 @@ namespace startup::suite {
             return candidate == runtime;
         }
 #ifdef STARTUP_RUNTIME_170104
-        constexpr REL::Version version{1, 2, 3, 9};
+        constexpr REL::Version version{1, 2, 3, 11};
         static_assert(moduleCount == 27);
 #elif defined(STARTUP_LIVE_WALK)
         constexpr REL::Version version{1, 2, 3, 1};
@@ -131,6 +131,9 @@ namespace startup::suite {
         using Bus = SKSE::MessagingInterface;
         Config config;
         bool d3dStarted{};
+#ifdef STARTUP_UNIVERSAL
+        bool early{};
+#endif
         std::atomic_flag menuDone{};
 
         void skipLegacy(Module id) {
@@ -260,13 +263,6 @@ namespace startup::suite {
             auto start = [m](Module id, auto callback) {
                 if (canStart(id)) invokeModule(id, callback, m);
             };
-            // In MO2, a virtual plugin may be enumerated after physical DLLs.
-            // Install before their DataLoaded listeners can consume the work.
-#ifdef STARTUP_UNIVERSAL
-            const bool earlyListeners = REL::Module::IsSE();
-#else
-            constexpr bool earlyListeners = false;
-#endif
             auto armListeners = [&] {
 #ifdef STARTUP_OAR_TRIAL
                 if (config.allows(Module::OarProjects)) invokeModule(Module::OarProjects, OarProjects::start);
@@ -277,6 +273,23 @@ namespace startup::suite {
 #endif
 #ifdef STARTUP_PHASE3
                 start(Module::WheelerPixels, WheelerPixels::onEvent);
+#endif
+            };
+            // Only the menu event ends these.
+            auto armMods = [&] {
+#ifdef STARTUP_OAR_NAME_SCAN
+#ifdef STARTUP_MODEX_CELLS
+                if (canStart(Module::ModexCells)) invokeModule(Module::ModexCells, ModexCells::start);
+#endif
+#ifdef STARTUP_PG_RULES
+                if (canStart(Module::PgRules)) invokeModule(Module::PgRules, PgRules::start);
+#endif
+#ifdef STARTUP_IMAGE_TRIAL
+                if (canStart(Module::Images)) invokeModule(Module::Images, Images::start);
+#endif
+                if (canStart(Module::OarNameScan)) invokeModule(Module::OarNameScan, OarNameScan::start);
+#elif defined(STARTUP_OAR_LENGTH)
+                if (canStart(Module::OarStringLength)) invokeModule(Module::OarStringLength, OarStringLength::start);
 #endif
             };
             switch (m->type) {
@@ -360,11 +373,9 @@ namespace startup::suite {
 #ifdef STARTUP_FILE_TRIAL
                 if (config.allows(Module::PluginFiles)) invokeModule(Module::PluginFiles, PluginFiles::input);
 #endif
-                if (earlyListeners) {
+                if (connectsEarly()) {
                     armListeners();
-#ifdef STARTUP_OAR_NAME_SCAN
-                    if (canStart(Module::OarNameScan)) invokeModule(Module::OarNameScan, OarNameScan::start);
-#endif
+                    armMods();
                 }
                 run(Module::ActiveStartup, ActiveStartup::onInputLoaded);
                 if (config.allows(Module::Placement)) {
@@ -412,7 +423,7 @@ namespace startup::suite {
                 if (config.allows(Module::DynamicCastCache))
                     invokeModule(Module::DynamicCastCache, DynamicCastCache::finish);
 #endif
-                if (!earlyListeners) armListeners();
+                if (!connectsEarly()) armListeners();
                 run(Module::FontCache, FontCache::onDataLoaded);
                 if (d3dStarted) invokeModule(Module::D3DCache, D3DCache::onDataLoaded, m);
                 run(Module::VMSync, VMSync::onDataLoaded);
@@ -441,23 +452,24 @@ namespace startup::suite {
 #endif
                 }
 #endif
-#ifdef STARTUP_OAR_NAME_SCAN
+                if (!connectsEarly()) {
+                    if (registered) armMods();
+                }
+#ifdef STARTUP_UNIVERSAL
+                else if (!registered) {
 #ifdef STARTUP_MODEX_CELLS
-                if (registered && canStart(Module::ModexCells)) invokeModule(Module::ModexCells, ModexCells::start);
+                    if (config.allows(Module::ModexCells)) invokeModule(Module::ModexCells, ModexCells::finish);
 #endif
 #ifdef STARTUP_PG_RULES
-                if (registered && canStart(Module::PgRules)) invokeModule(Module::PgRules, PgRules::start);
+                    if (config.allows(Module::PgRules)) invokeModule(Module::PgRules, PgRules::finish);
 #endif
 #ifdef STARTUP_IMAGE_TRIAL
-                if (registered && canStart(Module::Images)) invokeModule(Module::Images, Images::start);
+                    if (config.allows(Module::Images)) invokeModule(Module::Images, Images::finish);
 #endif
-                if (earlyListeners) {
-                    // It started at kInputLoaded. Without the menu event nothing else ends it.
-                    if (!registered && config.allows(Module::OarNameScan))
-                        invokeModule(Module::OarNameScan, OarNameScan::finish);
-                } else if (registered && canStart(Module::OarNameScan)) invokeModule(Module::OarNameScan, OarNameScan::start);
-#elif defined(STARTUP_OAR_LENGTH)
-                if (registered && canStart(Module::OarStringLength)) invokeModule(Module::OarStringLength, OarStringLength::start);
+#ifdef STARTUP_OAR_NAME_SCAN
+                    if (config.allows(Module::OarNameScan)) invokeModule(Module::OarNameScan, OarNameScan::finish);
+#endif
+                }
 #endif
 #ifdef STARTUP_ATTR_TRIAL
                 if (registered && config.allows(Module::AttrTrial)) invokeModule(Module::AttrTrial, AttrTrial::start);
@@ -510,6 +522,12 @@ namespace startup::suite {
                 SKSE::log::info("SUITE_RUNTIME version=1.7.104 address_library=5");
             }
 #endif
+#ifdef STARTUP_UNIVERSAL
+            // SKSE loads one plugin at a time, so a mod that is here already comes first.
+            early = REL::Module::IsSE() || std::ranges::any_of(std::array{
+                L"Modex.dll", L"OpenAnimationReplacer.dll", L"PGLite.dll", L"po3_KeywordItemDistributor.dll",
+                L"po3_PhotoMode.dll", L"wheeler.dll"}, [](auto mod) { return GetModuleHandleW(mod) != nullptr; });
+#endif
             const auto capacity = SKSE::GetTrampoline().capacity();
             if (capacity < 256) {
                 for (auto id : {Module::FontCache, Module::VMSync, Module::Placement, Module::InitWait, Module::ChildWalk})
@@ -535,6 +553,9 @@ namespace startup::suite {
                     SKSE::log::error("Suite MinHook initialization failed: {}", MH_StatusToString(status));
                 }
             }
+#ifdef STARTUP_UNIVERSAL
+            SKSE::log::info("SUITE_ORDER early={}", int(early));
+#endif
             SKSE::log::info("SUITE_INIT1 disabled=0 pid={} modules={} ini_audit={} extended={}",
                 GetCurrentProcessId(), std::count_if(config.modules.begin(), config.modules.end(),
                     [](const auto& module) { return module.enabled; }),
@@ -554,6 +575,9 @@ namespace startup::suite {
     }
 
     const Config& settings() noexcept { return config; }
+#ifdef STARTUP_UNIVERSAL
+    bool connectsEarly() noexcept { return early; }
+#endif
 }
 
 SKSE_PLUGIN_VERSION = [] {

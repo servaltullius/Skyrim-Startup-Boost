@@ -195,7 +195,7 @@ public sealed class ProfileList {
 }
 
 public sealed class CoreInstall {
-    public const string Name="Skyrim Startup Boost - SKSE 1.2.3.9 RC 10";
+    public const string Name="Skyrim Startup Boost - SKSE 1.2.3.11 RC 12";
     const string Dll=@"SKSE\Plugins\ActiveStartupSuite.dll",Ini=@"SKSE\Plugins\ActiveStartupSuite.ini";
     public readonly Instance Instance;
     public string Profile,Folder,List,Destination,Journal,Previous,Problem,Runtime;
@@ -311,7 +311,7 @@ public sealed class CoreInstall {
     }
     string Location {get{return Hash((List+"\n"+Destination).ToUpperInvariant());}}
     string Ticket(bool created,string before,string after,string prior,string origin=null) {
-        string body=String.Join("\n",new[]{"SSB-RC10-1",origin??Location,created?"1":"0",
+        string body=String.Join("\n",new[]{"SSB-RC12-1",origin??Location,created?"1":"0",
             prior??"",Convert.ToBase64String(SetupIO.Utf.GetBytes(before)),Convert.ToBase64String(SetupIO.Utf.GetBytes(after)),PreviousPair??""});
         return body+"\n"+Hash(body);
     }
@@ -341,7 +341,7 @@ public sealed class CoreInstall {
         Folder=SetupIO.Safe(Path.Combine(i.Profiles,profile));
         List=SetupIO.Safe(Path.Combine(Folder,"modlist.txt"));
         Destination=SetupIO.Safe(Path.Combine(i.Mods,Name));
-        Journal=SetupIO.Safe(Path.Combine(Folder,"SkyrimStartupBoost-1239.restore"));
+        Journal=SetupIO.Safe(Path.Combine(Folder,"SkyrimStartupBoost-12311.restore"));
         Current=SetupIO.Read(List);
         var list=new ProfileList(List,Current);
         if(SetupIO.Exists(Journal))ReadTicket();

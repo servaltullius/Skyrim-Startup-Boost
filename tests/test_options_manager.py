@@ -12,7 +12,7 @@ from startup.suite.options import build_options, package_options, package_univer
 
 
 class OriginalsTests(unittest.TestCase):
-    def test_generated_pins_allow_both_usvfs_originals_and_one_mo2_exe(self):
+    def test_generated_pins_allow_the_public_usvfs_originals_and_one_mo2_exe(self):
         trials = build_options.release_trials()
         originals, labels = build_options.load_originals(trials)
         pins = build_options.pins_source('Full options', 'TEST 05', trials, originals, trials, labels, build_options.load_programs())
@@ -23,11 +23,13 @@ class OriginalsTests(unittest.TestCase):
         self.assertIn('Dictionary<string, string> Trial', pins)
         self.assertEqual(originals['ModOrganizer.exe'], [old_mo2['stock_sha256']])
         for name, item in old_usvfs.items():
-            official, alpha = originals[name]
+            official, alpha, *older = originals[name]
             self.assertEqual(item['stock']['sha256'], alpha)
-            self.assertEqual(labels[alpha], 'USVFS 0.5.7.2-pr99-alpha.9')
             self.assertEqual(labels[official], 'MO2 2.5.2 official')
-            self.assertIn(f'{{"{name}", new string[]{{"{official}", "{alpha}"}}}}', pins)
+            self.assertEqual([labels[digest] for digest in (alpha, *older)],
+                             [f'USVFS 0.5.7.2-pr99-alpha.{release}' for release in range(9, 0, -1)])
+            accepted = ', '.join(f'"{digest}"' for digest in originals[name])
+            self.assertIn(f'{{"{name}", new string[]{{{accepted}}}}}', pins)
             self.assertIn(f'{{"{name}", "{item["candidate"]["sha256"]}"}}', pins)
         self.assertIn(f'{{"ModOrganizer.exe", new string[]{{"{old_mo2["stock_sha256"]}"}}}}', pins)
         self.assertIn('"USVFS 0.5.7.2-pr99-alpha.9"', pins)

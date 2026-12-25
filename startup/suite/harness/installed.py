@@ -18,12 +18,13 @@ import time
 
 from . import backup, diagnostics, save_guard, menu_metrics, mo2_ui, oar_length, oar_names
 from .installed_guard import (MISSING, exact_warning, missing_plugins, install_recovery, observed_file, copy_file, exact, fingerprint, normal_ini, owned_move,
-                              profile_copy, read, record, redirected, require, restore_file, sha, stamp, verify_pair)
+                              profile_copy, read, record, redirected, require, restore_file, sha, stamp, verify_pair, without_wsl)
 from .clone import audit
 from .support.pg_cache import SMART_TALK, classification
 from ..options.build_options import release_trials
 from ...engine.combat import INDOOR
 
+sys.path[:] = without_wsl(sys.path)
 HERE = Path(__file__).resolve().parent
 BENCH = Path.home() / ".agents/skills/skyrim-devbench/scripts/session.ps1"
 BUILD = Path("G:/skyrim-build/SkyrimStartup")
@@ -71,8 +72,9 @@ RC2_DLL = "2dc5cf3c03edbb05d88c81a92d141b889e926d7a1666536502ee53dadea73dd9"
 RC4_DLL = "3f0164c0b5d8483df49e72fa85a86ea00915664228dbb8c7676a4fe4b759e47a"
 RC8_DLL = "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a"
 RC10_DLL = "f1c39a5e4c7112f13ec9128510398f5f8f3633f92f4f45ee22d6fbc55ccb12fc"
+RC12_DLL = "21458c9d955d3f536c3ddb948d25369ef7874bcc8da2ce486378405633690a7d"
 # These builds report the text path and the shared loader work separately.
-TEXT_BUILDS = (RC2_DLL, RC4_DLL, RC8_DLL, RC10_DLL)
+TEXT_BUILDS = (RC2_DLL, RC4_DLL, RC8_DLL, RC10_DLL, RC12_DLL)
 RC_BUILDS = (RC1_DLL, *TEXT_BUILDS)
 FULL_PAIRS = {
     FULL14: FULL14_PAIR,
@@ -1316,7 +1318,7 @@ class Trial:
             require(r.status == 200, f"DevBench {tool} failed ({r.status})")
             data = json.loads(r.read())
             require(isinstance(data, dict) and not data.get("error") and data.get("ok") is not False,
-                    "Invalid " + tool + " response")
+                    "Invalid " + tool + " response: " + str(isinstance(data, dict) and data.get("error") or data)[:300])
             return data.get("result", data)
 
     def start(self, diagnostic=False, ui=None, manager=None):

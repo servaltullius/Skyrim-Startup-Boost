@@ -157,7 +157,7 @@ public sealed class SetupWindow {
     bool Ready {get{return plan!=null && !SharedProblem && plan.CanStart(WithShared);}}
     bool Pick {get{return instances.Items.Count>0 && instances.SelectedIndex<0 || profiles.Items.Count>0 && profiles.SelectedIndex<0;}}
     // Installed, launched and nothing to look at.
-    bool Settled {get{return Ran && plan.Report.Menu && plan.Report.Worked && plan.Report.CommonCount==3 && !plan.Core.Relocated && plan.Report.ReviewCount==0 && !plan.LogWarning && plan.Busy==null && !SharedProblem && failure==null && outcome==null;}}
+    bool Settled {get{return Ran && plan.Report.Menu && plan.Report.Worked && plan.Report.CommonDone && !plan.Core.Relocated && plan.Report.ReviewCount==0 && !plan.LogWarning && plan.Busy==null && !SharedProblem && failure==null && outcome==null;}}
     bool Ran {get{return Usable && plan.Core.Active && plan.Report.Stamp!=null;}}
 
     void Browse() {
@@ -480,8 +480,10 @@ public sealed class SetupWindow {
             int problems=0;
             bool absent=false;
             bool all=r.Common=="3/3";
-            used.Add(new Row{Name=T("공통 가속","Common"),Mark=Tone(all?"Stamina":"Septim"),
-                Work=all?T("파일 읽기, 문자열, 형 변환","File reads, strings and casts"):T("기록 부족: ","Incomplete record: ")+r.Common});
+            used.Add(new Row{Name=T("공통 가속","Common"),Mark=Tone(r.CommonDone?"Stamina":"Septim"),
+                Work=all?T("파일 읽기, 문자열, 형 변환","File reads, strings and casts"):
+                    r.CommonDone?T("문자열, 형 변환. 파일 읽기는 먼저 쓰고 있던 "+r.Reader+"에 맡겼습니다. 할 일은 없습니다.",
+                        "Strings and casts. File reads are left to "+r.Reader+", which had them first. This needs no action."):T("기록 부족: ","Incomplete record: ")+r.Common});
             foreach(var e in r.Rows.OrderByDescending(x=>x.NeedsReview).ThenBy(x=>x.Unsupported || x.Shared)) {
                 bool shown=e.NeedsReview || e.Unsupported || e.Shared || e.Status==RunResults.State.Used || e.TextStatus==RunResults.State.Used;
                 string work=shown && e.Status==RunResults.State.Used?e.Task:RunResults.Caption(e.Status)+". "+e.Evidence;
@@ -587,9 +589,9 @@ public sealed class SetupWindow {
         }
         Say("Frost",used>0?T("모드 기능 "+used+"개를 가속했습니다","Accelerated "+used+" mod feature"+(used==1?"":"s")):
             r.CommonCount==0?T("문자 변환만 작동했습니다","Only text conversion ran"):
-            r.CommonCount<3?T("공통 가속이 일부만 확인됐습니다","Common acceleration is partly confirmed"):T("공통 가속이 작동했습니다","Common acceleration is working"),
+            !r.CommonDone?T("공통 가속이 일부만 확인됐습니다","Common acceleration is partly confirmed"):T("공통 가속이 작동했습니다","Common acceleration is working"),
             // The headline counts mods, so a gap in the common record needs its own words here.
-            r.CommonCount<3?T("공통 가속은 이 기록으로 확인하지 못했습니다. 게임을 한 번 더 실행해 보세요.",
+            !r.CommonDone?T("공통 가속은 이 기록으로 확인하지 못했습니다. 게임을 한 번 더 실행해 보세요.",
                 "This record does not confirm the common acceleration. Launch the game once more."):
             plan.RecommendStock && plan.Mo==1?T("메뉴가 늦게 뜨면 MO2 가속을 되돌린 뒤 USVFS만 다시 설치하세요.","If the menu opens late, undo the MO2 boost and install it again with USVFS only."):
             r.Seconds>0?T("게임 가속이 로드된 뒤 메인 메뉴까지 "+r.Seconds.ToString("0")+"초 걸렸습니다. 더 할 일은 없습니다.",

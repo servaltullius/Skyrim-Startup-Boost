@@ -2,7 +2,6 @@
 #include "../suite/SuiteModules.h"
 #include "../suite/ScopedImport.h"
 #include "../suite/Compatibility.h"
-#include "../oar/NameScanGate.h"
 #include "PgRules.h"
 #include <shlwapi.h>
 #pragma comment(lib,"shlwapi.lib")
@@ -11,17 +10,11 @@
 namespace startup::suite::PgRules {
     namespace {
         std::mutex lifetime;
-        std::atomic<DWORD> owner{};
-        Trial trial;
-        OarNameScan::Gate gate;
+        Turn turn;
         bool closed{},active{};
 
         BOOL WINAPI match(LPCWSTR path,LPCWSTR rule) {
-            const auto id=GetCurrentThreadId();
-            if (owner.load(std::memory_order_acquire)!=id || !path || !rule || !gate.begin(id))
-                return PathMatchSpecW(path,rule);
-            struct Leave { ~Leave() { gate.commit(0); } } leave;
-            return trial.apply(path,rule,PathMatchSpecW);
+            return turn.apply(GetCurrentThreadId(),path,rule,PathMatchSpecW);
         }
         ScopedImport call{"PathMatchSpecW",reinterpret_cast<void*>(&match)};
     }
@@ -29,10 +22,6 @@ namespace startup::suite::PgRules {
     void start() {
         std::scoped_lock lock(lifetime);
         if (closed || active) return;
-        if (!REL::Module::IsAE()) {
-            compat::pg.report("runtime");
-            return;
-        }
         const auto mod=GetModuleHandleW(L"PGLite.dll");
         if (!call.resolve(mod,"SHLWAPI.dll") || !call.change(true)) {
             const bool restored=!call.attached || call.change(false);
@@ -41,11 +30,12 @@ namespace startup::suite::PgRules {
             return;
         }
         active=true;
-        trial.audit=settings().audit(Module::PgRules);
-        const auto tid=GetCurrentThreadId();
-        gate.start(tid,trial.audit);
-        owner.store(tid,std::memory_order_release);
-        SKSE::log::info("PG_RULES installed=1 audit={} tid={}",trial.audit,tid);
+        const bool audit=settings().audit(Module::PgRules);
+        // PGLite also matches a few paths on worker threads, and those can
+        // come first. Without the data thread's ID every thread takes turns.
+        const auto tid=dataThread();
+        turn.start(tid,audit);
+        SKSE::log::info("PG_RULES installed=1 audit={} tid={}",audit,tid);
     }
 
     void finish() {
@@ -53,17 +43,10 @@ namespace startup::suite::PgRules {
         if (closed) return;
         closed=true;
         if (!active) return;
-        owner.store(0,std::memory_order_release);
-        const auto end=gate.finish();
         const int disabled=call.change(false)?0:1;
-        if (end.busy) {
-            compat::pg.report("busy",0,0,0,true);
-            SKSE::log::error("PG_RULE_RESULT busy=1 disable={}",disabled);
-            return;
-        }
-        compat::pg.finish(trial.audit,trial.checked,trial.used,trial.different,end.other || disabled!=0);
-        SKSE::log::info("PG_RULE_RESULT visits={} eligible={} used={} checked={} matched={} different={} other={} disable={} sequence={:016x}",
-            trial.visits,trial.eligible,trial.used,trial.checked,trial.matched,trial.different,
-            int(end.other),int(disabled),trial.sequence);
+        const auto trial=turn.finish();
+        compat::pg.finish(trial.audit,trial.checked,trial.used,trial.different,disabled!=0);
+        SKSE::log::info("PG_RULE_RESULT visits={} eligible={} used={} checked={} matched={} different={} other=0 disable={} sequence={:016x}",
+            trial.visits,trial.eligible,trial.used,trial.checked,trial.matched,trial.different,disabled,trial.sequence);
     }
 }

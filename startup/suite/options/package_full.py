@@ -1,6 +1,6 @@
-"""Build the offline RC 11 installer and publishable Full kit from pinned packages.
+"""Build the offline RC 12 installer and publishable Full kit from pinned packages.
 Run from repo root with Python -m startup.suite.options.package_full BASE OUT.
-RC 11 ships the unchanged RC 10 core 1.2.3.9 with Setup 8. The core is read from fullRC10/release, the kit is written to fullRC11/release.
+RC 12 ships the core 1.2.3.11 with Setup 9. Everything is read from and written to fullRC12/release.
 """
 import argparse
 import hashlib
@@ -16,13 +16,13 @@ from startup.suite.options import build_options as opts
 
 SOURCE = Path(__file__).parent
 EXE = "설치 시작 - Start Setup.exe"
-FULL = "Boost-Full-1.2.3.9-rc.11.zip"
-CORE = "Skyrim-Startup-Boost-SKSE-1.2.3.9-rc.10-MO2.zip"
+FULL = "Boost-Full-1.2.3.11-rc.12.zip"
+CORE = "Skyrim-Startup-Boost-SKSE-1.2.3.11-rc.12-MO2.zip"
 CS = ("Boost.cs", "Setup.cs", "SetupPlan.cs", "RunResults.cs", "SetupScene.cs", "SetupWindow.cs")
 ASSETS = ("SetupWindow.xaml", "Setup.ico")  # Embedded in the EXE.
 INPUTS = {
-    CORE: "d1199a695294c9cd50f8ec968028c39c1a7b7b8f51a8f8ce82e07a2dbf54d560",
-    "Boost-1.2.3.9-rc.10-Sources.zip": "9aeaaf9f45f59181c31b444b05da9ac7c605b4f19908493b7a71a8e591281184",
+    CORE: "c89269adb63dd8e1522f46431d1c455ee5607fa4d282af8c09f91e230ac1b929",
+    "Boost-1.2.3.11-rc.12-Sources.zip": "34fb3cd357019b7790a920ecfda384ebd55eae5cf2ce234215692f368926b64d",
     "Boost-Dependencies-1.2.3.1.zip": "19b4c857ad3edfb7685a91a6872fce144eed72f36e4671a5d745fc6f95e74605",
     "MO2-Refresh-Sources-B431433C54.zip": "b431433c54e90901230d875a975a3dd247d7162fafdf4619fd8882c53aaed8f8",
     "USVFS-2P.1-Sources-CDA6FB205B.zip": "cda6fb205b5080a4fb4980ae60c7ae2cdbafdf04accae94329d82a6d72eaca57",
@@ -47,12 +47,12 @@ def pins(core):
     require(opts.sha(core).lower() == INPUTS[CORE], "Core package drift")
     trials = opts.release_trials()
     originals, labels = opts.load_originals(trials)
-    head = opts.pins_source("MO2 Refresh + USVFS 2P.1", "1.2.3.9 RC 11",
+    head = opts.pins_source("MO2 Refresh + USVFS 2P.1", "1.2.3.11 RC 12",
                             list(trials), originals, trials, labels, {**opts.load_programs(), **opts.load_boosted(trials)})
     with zipfile.ZipFile(core) as archive:
         files = {n: digest(archive.read(n)).upper() for n in archive.namelist()}
     previous = [nexus.BUILDS[v] + " " + ini for v, ini in (
-        (nexus.RC8, nexus.TEST7_INI), (nexus.RC4, nexus.TEST7_INI), (nexus.RC3, nexus.TEST7_INI), (nexus.RC2, nexus.TEST7_INI), (nexus.TEST7, nexus.TEST7_INI), (nexus.RC1, nexus.TEST7_INI),
+        (nexus.RC10, nexus.TEST7_INI), (nexus.RC8, nexus.TEST7_INI), (nexus.RC4, nexus.TEST7_INI), (nexus.RC3, nexus.TEST7_INI), (nexus.RC2, nexus.TEST7_INI), (nexus.TEST7, nexus.TEST7_INI), (nexus.RC1, nexus.TEST7_INI),
         (nexus.TEST6, nexus.TEST6_INI),
         (nexus.UNIVERSAL, "147A008B171A45A58A49C24DD7CF5A8E07D7AE028A995C311AC5E79F95FBF23C"))]
     fixtures = json.loads(Path("verification/suitePhase3/rc2.json").read_bytes())["fixtures"]
@@ -107,7 +107,7 @@ def build(base, dest, core):
 
 def package(base, dest, release):
     prior = base / "release7/publish"
-    out = base / "fullRC11/release/github"
+    out = base / "fullRC12/release/github"
     out.mkdir(parents=True, exist_ok=True)
     require({p.name for p in out.iterdir()} <= {*INPUTS, FULL, "SHA256.txt"}, "Unexpected public files")
     for n, expected in INPUTS.items():
@@ -128,7 +128,7 @@ def package(base, dest, release):
                     for n in (*CS, *ASSETS, "originals.json", "build_options.py", "package_full.py", "qa_full.ps1")})
     payload["Docs/Manager/Pins.cs"] = (dest / "Pins.cs").read_bytes()
     payload["Manual/" + CORE] = (out / CORE).read_bytes()
-    payload["Docs/RC10.md"] = (SOURCE.parent / "docs/RC10.md").read_bytes()
+    payload["Docs/RC12.md"] = (SOURCE.parent / "docs/RC12.md").read_bytes()
     payload["README.md"] = (SOURCE / "Full.md").read_bytes()
     payload[EXE] = (dest / EXE).read_bytes()
     payload["SHA256.txt"] = "".join(digest(payload[n]) + "  " + n + "\n" for n in sorted(payload)).encode()
@@ -150,7 +150,7 @@ if __name__ == "__main__":
     parser.add_argument("--package-only", action="store_true")
     parser.add_argument("--compile-only", action="store_true")
     args = parser.parse_args()
-    directory = args.base / "fullRC10/release"
+    directory = args.base / "fullRC12/release"
     if not args.package_only:
         build(args.base, args.dest, directory / "publish" / CORE)
     if not args.compile_only:

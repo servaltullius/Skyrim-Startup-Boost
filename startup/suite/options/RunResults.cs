@@ -91,7 +91,7 @@ public sealed class RunResults {
             }
         }
     }
-    // The mods that Docs/RC10.md lists and the file each one is recognized by. RDF also needs PGLite.
+    // The mods that Docs/RC12.md lists and the file each one is recognized by. RDF also needs PGLite.
     // SkyPatcher is left out: one exact DLL build is accelerated, so finding the file says little.
     public static readonly string[][] Targets={
         new[]{"Modex","Modex.dll"},new[]{"KID","po3_KeywordItemDistributor.dll"},new[]{"Photo Mode","po3_PhotoMode.dll"},
@@ -100,16 +100,10 @@ public sealed class RunResults {
         new[]{"Compass Navigation","CompassNavigationOverhaul.dll"},new[]{"Faster Cell Lookup","FasterCellLookup.dll"},
         new[]{"RDF","RaceSwapper.dll","PGLite.dll"}
     };
-    // The core leaves these alone on that game version, so finding their files there promises nothing.
-    static readonly Dictionary<string,string[]> Never=new Dictionary<string,string[]>{
-        {"1.5.97",new[]{"Modex","Photo Mode","CRDW","PGLite","SKSE Menu Framework","RDF"}},
-        {"1.7.104",new[]{"Modex","KID","Compass Navigation"}}
-    };
+    // The core leaves Compass Navigation alone on 1.7.104, so finding its file there promises nothing.
     public static List<string> Find(IEnumerable<string> roots,string runtime) {
         var folders=roots.Select(x=>Path.Combine(x,@"SKSE\Plugins")).Where(Directory.Exists).ToList();
-        string[] never;
-        if(!Never.TryGetValue(runtime??"",out never))never=new string[0];
-        return Targets.Where(t=>!never.Contains(t[0]) &&
+        return Targets.Where(t=>!(runtime=="1.7.104" && t[0]=="Compass Navigation") &&
             t.Skip(1).All(dll=>folders.Any(x=>File.Exists(Path.Combine(x,dll))))).Select(t=>t[0]).ToList();
     }
     static string T(string ko,string en){return SetupIO.T(ko,en);}
@@ -136,11 +130,13 @@ public sealed class RunResults {
     public int Extras {get{return items.Count(x=>x.Extra && x.Status==State.Used);}}
     public int ReviewCount {get{return items.Count(x=>x.NeedsReview);}}
     // The clipboard includes older and supplementary routes, built only from
-    // known names, localized status strings and parsed counts. Never copy raw log lines.
+    // known names, localized status strings, parsed counts and the checked file name in Reader.
+    // Never copy raw log lines.
     public string Diagnostics() {
         if(Stamp==null)return "";
         var lines=new StringBuilder();
         if(Warning)lines.AppendLine(WarningSource);
+        if(Reader!=null)lines.AppendLine(T("파일 읽기","File reads")+"    "+T("맡김","Left to")+"    "+Reader);
         foreach(var item in Rows) {
             lines.Append(item.Name+"    "+Caption(item.Status)+"    "+item.Evidence);
             if(item.TextStatus.HasValue)lines.Append("    TEXT "+item.TextLabel);
@@ -153,13 +149,15 @@ public sealed class RunResults {
     public int Conversions {get{return items.Count(x=>x.TextStatus==State.Used);}}
     public int Failures,Hooks;
     public int CommonCount; // Common features with proof of work, 0 to 3.
+    public string Reader; // The plugin that replaced the game's file reads first. The core leaves them to it on every launch.
+    public bool CommonDone {get{return CommonCount==3 || CommonCount==2 && Reader!=null;}}
     public bool Worked {get{return CommonCount>0 || Conversions>0 || items.Any(x=>x.Status==State.Used || x.Status==State.Partial);}}
     public bool OnlyCompared {get{return !Worked && items.Any(x=>x.Status==State.Compared);}}
     public double Seconds; // From the core's first log line to the main menu. 0 when unknown.
     public RunResults(){Reset();}
     internal void Reset(){
         items.Clear();
-        Stamp=Common=WarningSource=null;
+        Stamp=Common=WarningSource=Reader=null;
         Menu=Warning=false;
         Failures=Hooks=CommonCount=0;
         Seconds=0;

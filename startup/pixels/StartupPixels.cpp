@@ -228,7 +228,7 @@ namespace {
 #endif
         if (m->type==Bus::kDataLoaded
 #ifdef STARTUP_UNIVERSAL
-            || (m->type==Bus::kInputLoaded && REL::Module::IsSE())
+            || (m->type==Bus::kInputLoaded && startup::suite::connectsEarly())
 #endif
         ) {
             try {

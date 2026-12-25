@@ -69,12 +69,9 @@ namespace startup::suite::KidFilter {
     }
     inline bool start(bool compare) {
         if (!GetModuleHandleW(feature.dll)) return false;
-        // This adapter reads the engine's form, file flags and indices.
+        // This adapter reads the engine's form, file flags and indices. They sit
+        // at the same offsets in every game version that the core supports.
         // The legacy 3.4.0 route is selected independently in SuiteKid.
-        if (REL::Module::get().version()!=SKSE::RUNTIME_SSE_1_6_1170) {
-            feature.report("runtime");
-            return false;
-        }
         site=inspectFilter();
         if (!site) {
             feature.report("unsupported");

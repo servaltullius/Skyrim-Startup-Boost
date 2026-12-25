@@ -179,13 +179,15 @@ int game(const wchar_t* path, std::size_t open, std::size_t target) {
 }
 int wmain(int argc, wchar_t** argv) {
     // MSVC build (RDF 1.5.8), modified plugin, Clang build (RDF 1.6.0), the
-    // game with the RVAs of Address Library IDs 71014 and 69839, then any
-    // number of earlier MSVC builds (RDF 1.5.1 and 1.5.6).
-    if (argc<7) return 20;
+    // game with the RVAs of Address Library IDs 71014 and 69839, game 1.5.97
+    // with those of 69636 and 68484, then any number of earlier MSVC builds
+    // (RDF 1.5.1 and 1.5.6).
+    if (argc<10) return 20;
     if (auto e=check(argv[1],Build::msvc)) return e;
     if (auto e=check(argv[2],Build::none)) return 20+e;
     if (auto e=check(argv[3],Build::clang)) return 40+e;
     if (auto e=game(argv[4],std::wcstoul(argv[5],nullptr,16),std::wcstoul(argv[6],nullptr,16))) return 60+e;
-    for (int i=7;i<argc;++i) if (auto e=check(argv[i],Build::older)) return 80+e;
+    if (auto e=game(argv[7],std::wcstoul(argv[8],nullptr,16),std::wcstoul(argv[9],nullptr,16))) return 80+e;
+    for (int i=10;i<argc;++i) if (auto e=check(argv[i],Build::older)) return 100+e;
     std::puts("PASS all stock builds, relocated local, modified plugin, ambiguous and unsafe expressions, game constructor");
 }

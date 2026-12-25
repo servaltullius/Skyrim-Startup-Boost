@@ -5,6 +5,7 @@
 namespace startup::suite::Images {
     struct Wheel {
         std::uintptr_t parse{},raster{},fromParse{},fromRaster{};
+        bool sized{};  // The text reaches the parser through withSize.
         explicit operator bool() const noexcept { return parse!=0; }
         bool operator==(const Wheel&) const = default;
     };
@@ -39,7 +40,10 @@ namespace startup::suite::Images {
             static constexpr Form forms[]{
                 {0xd8,0xd0e154865d681c00ull,0x74,0xbad1921dd0fb58f2ull},   // 2.0.3.1
                 {0xd8,0xf1acb277b2c53094ull,0x74,0xe51d935046d06f4bull},   // 2.0.2
-                {0x190,0x8d0a677b70f58d3bull,0x73,0xf0da4946c58281f4ull}}; // 1.9.1
+                {0x190,0x8d0a677b70f58d3bull,0x73,0xf0da4946c58281f4ull},  // 1.9.1
+                {0xd8,0x410b425997ae92b3ull,0x74,0x5a687a3001501738ull},   // 2.0.3 for 1.5.97
+                {0xd8,0xc01bcf44b8b2c2f3ull,0x74,0x12f299b4a33dc686ull},   // 2.0.2 for 1.5.97
+                {0x190,0x469fce2a677e0ceeull,0x73,0x022525308cb3ddffull}}; // 1.9.1 for 1.5.97
             if (!site || site.caller<base || site.caller-base>UINT32_MAX-0x190) return {};
             const Index begin=static_cast<Index>(site.caller-base);
             for (const auto& form:forms) {
@@ -56,27 +60,40 @@ namespace startup::suite::Images {
             // rasterizes at scale 1. `at` is where the parse call is prepared.
             // The code ends with the raster call. A prepared icon replaces
             // both, so everything that they call has to be the known code.
+            // Refined first adds a missing size to the text. It does that and
+            // parses in `reader`, the function that the code at `at` calls
+            // first. `dpi` and `parsed` are the ends of the resolution and of
+            // the parse call, in the reader if there is one.
             struct Form {
                 Index owner,at,scale;
                 Shape part;
                 std::uint64_t graph;
+                Index dpi=0x8,parsed=0x17;
+                Shape reader{};
             };
             static constexpr Form forms[]{
                 // The CTD fix 1.0.1
                 {0x63b,0x318,0xd2,{0xe9,0x976e907cf5af5e62ull,{0x8,0xf,0x17,0x23,0x2e,0x3c,0x4a,0xa8,0xd2,0xe9}},0x1e5915c57d54d21aull},
                 // 1.2
-                {0x599,0x2c1,0xd5,{0xec,0x62e88c12030278d9ull,{0x8,0xf,0x17,0x23,0x2e,0x3c,0x4a,0xab,0xd5,0xec}},0x9bfd32f661d39977ull}};
+                {0x599,0x2c1,0xd5,{0xec,0x62e88c12030278d9ull,{0x8,0xf,0x17,0x23,0x2e,0x3c,0x4a,0xab,0xd5,0xec}},0x9bfd32f661d39977ull},
+                // Refined 1.3.4
+                {0x1246,0xba9,0x319,{0x330,0x4af2b808536293b4ull,{0x22,0x33,0x3a,0x5b,0x69,0xac,0xb1,0xbc,0xc8,0x140,
+                    0x147,0x15a,0x162,0x180,0x192,0x19b,0x1a2,0x1b2,0x1ce,0x241,0x25f,0x273,0x27b,0x280,0x29c,0x2ee,
+                    0x2f3,0x319,0x330}},0x40266fb423b50584ull,0x19f,0x1ab,{0x282,0x90ac9b793a546249ull,{0x25,0x47,0x68,
+                    0x80,0xb0,0xed,0x151,0x189,0x19f,0x1a6,0x1ab,0x1f6,0x1ff,0x21f,0x241,0x24c,0x256,0x268}}}};
             Wheel result;
             for (auto row:functions) for (const auto& form:forms) {
                 const Index p=row.BeginAddress+form.at,end=p+form.part.size;
                 if (row.EndAddress!=row.BeginAddress+form.owner || !matches(p,form.part)) continue;
-                const auto parser=relative(p+0x17),raster=relative(end);
-                const auto dpi=relative(p+8),scale=relative(p+form.scale);
-                if (!literal(p+8,"px") || !constants.contains(dpi,4) || read<float>(dpi)!=96 ||
+                const auto text=form.reader.size?relative(p+form.part.ends[0]):p;
+                if (form.reader.size && (!functionStart(text,form.reader.size) || !matches(text,form.reader))) continue;
+                const auto parser=relative(text+form.parsed),raster=relative(end);
+                const auto dpi=relative(text+form.dpi),scale=relative(p+form.scale);
+                if (!literal(text+form.dpi,"px") || !constants.contains(dpi,4) || read<float>(dpi)!=96 ||
                     !constants.contains(scale,4) || read<float>(scale)!=1 ||
                     CallGraph::hash(*this,std::array{parser,raster},true,redirects)!=form.graph) continue;
                 if (result) return {};
-                result={base+parser,base+raster,base+p+0x17,base+end};
+                result={base+parser,base+raster,base+text+form.parsed,base+end,form.reader.size!=0};
             }
             return result;
         }

@@ -216,6 +216,9 @@ static class SetupSelectionTests {
         Require(Headline=="모드 기능 1개를 가속했습니다" && Go=="닫기","Skips are not problems");
         window.Preview.Report.CommonCount=0;window.Preview.Report.Common="미확인";Call("Paint");
         Require(Headline=="모드 기능 1개를 가속했습니다" && Hint.Contains("공통 가속은 이 기록으로 확인하지 못했습니다") && Go=="다시 확인","Common acceleration without proof");
+        window.Preview.Report.CommonCount=2;window.Preview.Report.Common="2/3";window.Preview.Report.Reader="StreamCeilingFix.dll";Call("Paint");
+        Require(Lines("Features").Any(x=>x.StartsWith("공통 가속|") && x.Contains("StreamCeilingFix.dll에 맡겼습니다") && x.Contains("할 일은 없습니다")),"File reads of another plugin: "+String.Join(" / ",Lines("Features")));
+        Require(Headline=="모드 기능 1개를 가속했습니다" && !Hint.Contains("확인하지 못했습니다") && Go=="닫기","File reads of another plugin are not a problem");
     }
     static IEnumerable<TextBlock> Texts(DependencyObject root) {
         for(int i=0;i<VisualTreeHelper.GetChildrenCount(root);i++) {

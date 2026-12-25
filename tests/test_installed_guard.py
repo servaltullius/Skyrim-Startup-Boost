@@ -18,6 +18,11 @@ class InstalledGuardTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
 
+    def test_wsl_shares_leave_the_module_path(self):
+        kept = ['', r'G:\project', r'\\server\share\lib']
+        shares = [r'\\wsl.localhost\Ubuntu\home\src', r'\\WSL$\Ubuntu\src']
+        self.assertEqual(guard.without_wsl([shares[0], *kept, shares[1]]), kept)
+
     def make_profile(self, listing, settings=b'[General]\r\nLocalSaves=true\r\nLocalSettings=true\r\n'):
         source = self.root / 'Original Profile'
         saves = source / 'saves'

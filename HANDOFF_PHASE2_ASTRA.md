@@ -4,16 +4,18 @@
 
 ## 현재 상태
 
-배포 기준은 1.2.3.9 RC 11 Full이다. 본체는 RC 10과 같고 도우미만 다르다. Steam 1.5.97, 1.6.1170, 1.7.104를 지원한다. 1.5.97에서 OAR 이름 검색과 목록 정렬을 가속하고, 그 게임 버전에서 OAR 때문에 끌 때 나던 충돌을 막는다(OAR 여섯 버전에서 확인). 1.6.1170과 1.7.104에서 본체가 하는 일은 RC 8, RC 9와 같다. 도우미 8이 설치하며, 1.6.1170에서 SKSE 2.2.6도 받는다. [설치 안내](startup/suite/options/Full.md) · [본체 안내](startup/suite/docs/RC10.md) · [도우미 검증](verification/suitePhase3/RESULTS.md#rc-11-full-도우미-8) · [본체 검증](verification/suitePhase3/RESULTS.md#rc-10-full-본체-1239-도우미-7)
+배포 기준은 1.2.3.11 RC 12 Full이다. Steam 1.5.97, 1.6.1170, 1.7.104를 지원한다. RC 11까지 시험하지 않아 꺼 두었던 모드별 가속을 1.5.97과 1.7.104에서 켰고, Wheeler Refined 1.3.4의 아이콘을 세 게임 버전에서 미리 만든다. 1.6.1170의 나머지 처리는 1.2.3.9와 같다. 도우미 9가 설치하며, 공통 가속에서 파일 읽기가 빠진 이유를 보여 준다. [설치 안내](startup/suite/options/Full.md) · [본체 안내](startup/suite/docs/RC12.md) · [검증](verification/suitePhase3/RESULTS.md#rc-12-full-본체-12311-도우미-9)
 
-공개된 최신판은 [1.2.3.9 RC 11 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.9-rc.11) 사전 릴리스다. 본체가 같은 앞선 판은 [1.2.3.9 RC 10 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.9-rc.10) 사전 릴리스다(2026-12-25). 앞선 판은 [1.2.3.8 RC 9 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.8-rc.9)이다(2026-12-23). RC 4부터 RC 7까지는 본체 1.2.3.6을 함께 쓴다.
+공개된 최신판은 [1.2.3.11 RC 12 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.11-rc.12) 사전 릴리스다. 앞선 판은 [1.2.3.9 RC 11 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.9-rc.11)(2026-12-25), [1.2.3.9 RC 10 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.9-rc.10)(2026-12-25)과 [1.2.3.8 RC 9 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.8-rc.9)이다(2026-12-23). RC 4부터 RC 7까지는 본체 1.2.3.6을 함께 쓴다.
 
 | 구성 | 파일 | SHA-256 |
 |---|---|---|
+| RC 12 본체 DLL | `ActiveStartupSuite.dll` | `21458C9D955D3F536C3DDB948D25369EF7874BCC8DA2CE486378405633690A7D` |
 | RC 10·RC 11 본체 DLL | `ActiveStartupSuite.dll` | `F1C39A5E4C7112F13EC9128510398F5F8F3633F92F4F45EE22D6FBC55CCB12FC` |
 | RC 8·RC 9 본체 DLL | `ActiveStartupSuite.dll` | `C4BFAA9B9AD0EA1EB75269AFAE1E2EC78DE8A2273C492F263090930E5833647A` |
 | RC 4~RC 7 본체 DLL | `ActiveStartupSuite.dll` | `3F0164C0B5D8483DF49E72FA85A86EA00915664228DBB8C7676A4FE4B759E47A` |
 | 본체 INI (공통) | `ActiveStartupSuite.ini` | `8CBC8B2402DB5076EA5D59B33D4C2A7888B60F72892D9985FE4D6F07F1C45D16` |
+| RC 12 Full ZIP | `Boost-Full-1.2.3.11-rc.12.zip` | `9BA2B1B975ABA6FAA6039A7E87F1EF832B1C728E18B177B2AD73EDE5EA971E19` |
 | RC 11 Full ZIP | `Boost-Full-1.2.3.9-rc.11.zip` | `B06CDC19DC3A51023E6483F26065189F7669ED9CDE227BE4751D65146E8E27D2` |
 | RC 10 Full ZIP | `Boost-Full-1.2.3.9-rc.10.zip` | `C08A8CE34EF5B5D42826C5664F5EEA7ED1B3A0CBC61B715E1EED0372BCD7F170` |
 | RC 9 Full ZIP | `Boost-Full-1.2.3.8-rc.9.zip` | `1BEB520069D0ECE5E53806C42DC512D31D378D1B015118A01BA8D2472914D14A` |
@@ -35,7 +37,7 @@ RC 8 Full의 적용 전후는 대형 프로필에서 번갈아 3번씩 쟀다. �
 
 | 계획 | 결과 | 설정 |
 |---|---|---|
-| KID 분배 가속 | 구현했다. KID 3.4.0은 인덱스, 5.0.1은 1.6.1170에서 플러그인 필터를 쓴다. | `KidIndex`, `KidTrial` |
+| KID 분배 가속 | 구현했다. KID 3.4.0은 인덱스, 4.1.0과 5.0.1은 플러그인 필터를 쓴다. | `KidIndex`, `KidTrial` |
 | Compass 6초 대기 생략 | 구현했다. CNO 2.2.0에서 동작한다. | `CompassWait` |
 | 폼 조회 표 `FormPages` | 본체에 넣지 않았다. Engine Fixes의 폼 캐시가 같은 지점을 이미 고친다. | 없음 |
 | 플러그인 파일 매핑, 형변환 캐시 | FasterSaveAndStartupLoading 2.0.1 기반으로 구현했다. 원본 DLL이 보이면 건너뛴다. | `DataLoader` |
@@ -44,7 +46,7 @@ RC 8 Full의 적용 전후는 대형 프로필에서 번갈아 3번씩 쟀다. �
 | OAR 사전 탐색 | 이름 검색과 정렬 갱신은 원본 OAR 3.2.1에서 동작한다. `OarProjects`와 `OarBatch`는 이 버전에서 적용되지 않는다. | `OarNameScan` 외 |
 | 공개 라이선스 | GPL-3.0-or-later로 정했다. [LICENSE](LICENSE) | 해당 없음 |
 
-기본 INI에는 모듈 27개가 있다. 1.7.104에서는 `CompassWait`를 제외한 26개다. 목록은 `SuiteConfig.h`의 `native104`에 있다. 모드별 적용 버전은 [RC 8 안내](startup/suite/docs/RC8.md)를 따른다.
+기본 INI에는 모듈 27개가 있다. 1.7.104에서는 `CompassWait`를 제외한 26개다. 목록은 `SuiteConfig.h`의 `native104`에 있다. 모드별 적용 버전은 [RC 12 안내](startup/suite/docs/RC12.md)를 따른다.
 
 ## 소스 위치
 
@@ -55,14 +57,14 @@ RC 8 Full의 적용 전후는 대형 프로필에서 번갈아 3번씩 쟀다. �
 
 ## 빌드와 검사
 
-[빌드 안내](BUILD-BOOST.md)의 RC 11, RC 10, RC 8, RC 7, Test 6 절을 차례로 읽는다. VS 2026의 MSVC 14.50과 별도 빌드 루트를 쓴다. 다시 빌드한 DLL은 해시가 달라질 수 있으며 패키지 도구는 실측한 해시만 받는다. 본체를 바꾸면 세 런타임 시험과 대형 프로필 시험을 다시 한 뒤 고정 해시를 갱신한다.
+[빌드 안내](BUILD-BOOST.md)의 RC 12, RC 11, RC 10, RC 8, RC 7, Test 6 절을 차례로 읽는다. VS 2026의 MSVC 14.50과 별도 빌드 루트를 쓴다. 다시 빌드한 DLL은 해시가 달라질 수 있으며 패키지 도구는 실측한 해시만 받는다. 본체를 바꾸면 세 런타임 시험과 대형 프로필 시험을 다시 한 뒤 고정 해시를 갱신한다.
 
 ```powershell
 python -B -X utf8 -m unittest discover -s tests -p "test_*.py"
-python -B tests/check_universal_exports.py --rc10 <DLL>
+python -B tests/check_universal_exports.py --rc12 <DLL>
 ```
 
-공개된 RC 8과 RC 9의 본체는 `--rc8`로 확인한다.
+RC 10과 RC 11의 본체는 `--rc10`, RC 8과 RC 9의 본체는 `--rc8`로 확인한다.
 
 공개 저장소의 CI는 `main` 푸시, PR, 수동 실행에서만 돈다. RC 브랜치 `codex/mod-update-compat`에 푸시해도 자동으로 돌지 않는다.
 
@@ -76,7 +78,7 @@ python -B tests/check_universal_exports.py --rc10 <DLL>
 
 ## 남은 확인
 
-- 1.7.104의 모드별 가속은 작은 구성에서만 [확인했다](verification/suitePhase3/RESULTS.md#17104-모드별-가속). 대형 모드팩과 셰이더 기능을 켠 PGLite는 시험하지 않았다.
+- 1.5.97과 1.7.104의 모드별 가속은 작은 구성에서만 [확인했다](verification/suitePhase3/RESULTS.md#rc-12-full-본체-12311-도우미-9). 대형 모드팩과 셰이더 기능을 켠 PGLite는 시험하지 않았다.
 - Photo Mode 촬영과 갤러리는 시험하지 않았다. RDF가 이름 있는 NPC 5명의 종족을 바꾼 기록은 본체가 있을 때와 없을 때 같았지만, 화면의 얼굴은 비교하지 않았다.
 - 대형 구성에서 반복 로드 후 강제 이동할 때 설치와 미설치 양쪽에서 충돌한 이력이 있다. 원인은 미확정이다.
 - KID의 HighHeel 배포 수가 실행마다 499건과 503건으로 갈린다. 미설치에서도 나타난다. 원인은 미확정이다.

@@ -48,7 +48,6 @@ public sealed class SetupPlan {
         var note=new StringBuilder();
         var facts=new StringBuilder();
         var state=new StringBuilder();
-        var families=new HashSet<string>();
         try {Boost.Idle();}catch(Exception e){Busy=e.Message;}
         try {
             SetupIO.Need(ini!=null && profile!=null,T("인스턴스와 프로필을 선택하세요.","Choose an instance and profile."));
@@ -86,7 +85,6 @@ public sealed class SetupPlan {
                     BackupProblem=true;
                     throw new IOException(T("원본 백업 누락 또는 손상 · ","Missing or invalid backup · ")+n);
                 }
-                if(n!="ModOrganizer.exe" && Pins.OriginalNames.TryGetValue(applied?saved??"":h,out label))families.Add(label);
             } catch(Exception e){FileIssues[group]=OptionError=e.Message;note.AppendLine(e.Message);}
         }
         try {
@@ -100,8 +98,6 @@ public sealed class SetupPlan {
                 OptionError=T("공용 설치 기록과 파일이 다릅니다. 백업을 확인하세요.","Shared files differ from the install record. Check backups.");
             else if(count>0 && count<5 && !KeptOrganizer)
                 OptionError=T("MO2 가속이 일부만 적용됨 · 먼저 되돌리세요.","The MO2 boost is only partly installed · undo it first.");
-            else if(families.Count!=1)
-                OptionError=T("USVFS 원본 버전이 섞여 있습니다.","Mixed USVFS originals.");
             if(OptionError==null)boost.CanInstall();
         } catch(Exception e){OptionError=OptionError??e.Message;note.AppendLine(e.Message);}
         if(OptionError!=null)note.AppendLine(OptionError);
@@ -167,7 +163,7 @@ public sealed class SetupPlan {
             // The installer and core are pinned together. Never report a
             // previous release as a successful launch of the installed pair.
             string build=Regex.Escape(Pins.Release.Split(' ')[0].Replace('.','-'));
-            string versions=runtime==null?"(?:1-2-3-[4568]|"+build+")":build;
+            string versions=runtime==null?"(?:1-2-3-[45689]|"+build+")":build;
             if(start<0 || !Regex.IsMatch(data.Substring(start),"^ActiveStartupSuite v"+versions+@"(\s|$)"))return pending;
             var last=data.Substring(start);
             var game=Regex.Match(last,@"\bSUITE_RUNTIME version=([0-9.]+)\b");
@@ -209,7 +205,7 @@ public sealed class SetupPlan {
                         note.AppendLine(T("공통 가속 · 시작 시각을 대조한 Loader 기록 ","Common acceleration · time-matched Loader log ")+starts[0].Groups[1].Value);
                         foreach(string row in data2.Substring(starts[0].Index).Split('\n')) {
                             if(Regex.IsMatch(row,@"\b(MISMATCHES|pageErrors|iatTamper) [1-9]"))errors++;
-                            var m=Regex.Match(row,@"\[(PluginFileMap|BSStringPoolFast|DynamicCastCache)\] SUMMARY at kDataLoaded: (on|off),.*checks (\d+), MISMATCHES (\d+)\b");
+                            var m=Regex.Match(row,@"\[(PluginFileMap|BSStringPoolFast|DynamicCastCache)\] SUMMARY at kDataLoaded: (on|off|OFF),.*checks (\d+), MISMATCHES (\d+)\b");
                             if(!m.Success)continue;
                             string id=m.Groups[1].Value;
                             bool bad=!seen.Add(id) || m.Groups[4].Value!="0" || Regex.IsMatch(row,@"(pageErrors|iatTamper) [1-9]");
@@ -220,10 +216,16 @@ public sealed class SetupPlan {
                             note.AppendLine(id+"    "+(bad?T("비교 오류","Error"):used?T("작동 확인","Verified"):T("미확인","Unconfirmed"))+
                                 "    checks="+m.Groups[3].Value+" different="+m.Groups[4].Value);
                         }
+                        var taken=Regex.Match(data2.Substring(starts[0].Index),@"\[PluginFileMap\] import slot '\w+' is already hooked by ([^\r\n]+?) \(e\.g\.");
+                        if(taken.Success && !seen.Contains("PluginFileMap")) {
+                            string name=taken.Groups[1].Value;
+                            report.Reader=Regex.IsMatch(name,@"\A[\w .+&'()-]{1,80}\.dll\z",RegexOptions.IgnoreCase)?name:T("다른 플러그인","another plugin");
+                            note.AppendLine("PluginFileMap    "+T("맡김","Left to")+"    "+report.Reader);
+                        }
                     }
                 }
-            } catch(Exception){common.Clear();seen.Clear();}
-            if(seen.Count<3)note.AppendLine(T("공통 가속 기록이 부족합니다. 같은 실행의 Loader 로그를 확인하세요.",
+            } catch(Exception){common.Clear();seen.Clear();report.Reader=null;}
+            if(seen.Count+(report.Reader==null?0:1)<3)note.AppendLine(T("공통 가속 기록이 부족합니다. 같은 실행의 Loader 로그를 확인하세요.",
                 "Incomplete common counts. Check the Loader log from this launch."));
             bool commonError=errors>suiteErrors;
             foreach(string row in last.Substring(init.Index).Split('\n'))
@@ -236,7 +238,7 @@ public sealed class SetupPlan {
             report.Menu=menu;
             if(menu)report.Seconds=MenuSeconds(last,init.Groups[2].Value);
             report.CommonCount=common.Count;
-            report.Common=seen.Count==0?T("미확인","?"):seen.Count<3?
+            report.Common=seen.Count==0?T("미확인","?"):seen.Count+(report.Reader==null?0:1)<3?
                 T(common.Count+"개 확인 · 일부 미확인",common.Count+" confirmed · incomplete"):common.Count+"/3";
             report.Warning=errors>0;
             if(errors>0){

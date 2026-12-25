@@ -1,11 +1,54 @@
 #pragma once
 #include <algorithm>
+#include <charconv>
 #include <cstdint>
 #include <cstring>
+#include <format>
 #include <span>
+#include <string>
+#include <string_view>
 #include <vector>
 
 namespace startup::suite::Images {
+    // Wheeler Refined writes both sizes into the tag before it parses the text.
+    // They come from the viewBox if one of them is missing or a percentage.
+    // Icons are found by the text that is parsed, so any other form of the tag
+    // only leaves the icon to Wheeler.
+    inline std::string withSize(std::string text) {
+        const auto begin=text.find("<svg"),end=text.find('>',begin);
+        if (end==text.npos) return text;
+        auto tag=text.substr(begin,end-begin);
+        const auto value=[&tag](std::string_view name) {
+            const std::string_view all(tag);
+            for (auto at=all.find(name);at!=all.npos;at=all.find(name,at+1)) {
+                const auto rest=all.substr(at+name.size());
+                if (!std::string_view(" \t\r\n").contains(all[at-1]) || !rest.starts_with("=\"")) continue;
+                if (const auto close=rest.find('"',2);close!=rest.npos) return rest.substr(2,close-2);
+            }
+            return std::string_view{};
+        };
+        const auto fixed=[&value](std::string_view name) {
+            const auto size=value(name);
+            return size.data() && !size.ends_with('%');
+        };
+        constexpr std::string_view origin="0 0 ";
+        const auto box=value("viewBox");
+        if ((fixed("width") && fixed("height")) || !box.starts_with(origin)) return text;
+        const auto* last=box.data()+box.size();
+        int w{},h{};
+        const auto wide=std::from_chars(box.data()+origin.size(),last,w);
+        if (wide.ec!=std::errc{} || wide.ptr==last || *wide.ptr!=' ') return text;
+        const auto high=std::from_chars(wide.ptr+1,last,h);
+        if (high.ec!=std::errc{} || high.ptr!=last || w<1 || h<1) return text;
+        const auto set=[&tag,&value](std::string_view name,int size) {
+            const auto old=value(name);
+            if (old.data()) tag.replace(old.data()-tag.data(),old.size(),std::to_string(size));
+            else tag.insert(4,std::format(" {}=\"{}\"",name,size));
+        };
+        set("width",w);
+        set("height",h);
+        return text.replace(begin,end-begin,tag);
+    }
     // In-memory only. A run of at least three pixels gets one color and a
     // length. Other pixels are literal blocks. Nothing is persisted to disk.
     struct Icon {

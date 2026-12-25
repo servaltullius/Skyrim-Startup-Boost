@@ -102,10 +102,37 @@ static class SetupResultsTests {
         Require(String.Join(",",RunResults.Find(new[]{compass},"1.6.1170"))=="Compass Navigation","Compass on 1.6.1170");
         Require(String.Join(",",RunResults.Find(new[]{compass,race,paper},"1.7.104"))=="PGLite,RDF","Listed a mod that 1.7.104 never accelerates");
         var known=RunResults.Targets.SelectMany(t=>t.Skip(1)).Distinct().Select(dll=>mod("All",@"SKSE\Plugins\"+dll)).Last();
-        Require(String.Join(",",RunResults.Find(new[]{known},"1.5.97"))=="KID,Wheeler,Open Animation Replacer,Compass Navigation,Faster Cell Lookup","Mods that 1.5.97 can accelerate");
-        Require(String.Join(",",RunResults.Find(new[]{known},"1.7.104"))=="Photo Mode,CRDW,PGLite,SKSE Menu Framework,Wheeler,Open Animation Replacer,Faster Cell Lookup,RDF","Mods that 1.7.104 can accelerate");
-        Require(RunResults.Find(new[]{known},"1.6.1170").Count==RunResults.Targets.Length && RunResults.Find(new[]{known},null).Count==RunResults.Targets.Length,"Every supported mod");
+        foreach(var game in new[]{"1.5.97","1.6.1170",null})Require(RunResults.Find(new[]{known},game).Count==RunResults.Targets.Length,"Every supported mod on "+game);
+        Require(String.Join(",",RunResults.Find(new[]{known},"1.7.104"))=="Modex,KID,Photo Mode,CRDW,PGLite,SKSE Menu Framework,Wheeler,Open Animation Replacer,Faster Cell Lookup,RDF","Mods that 1.7.104 can accelerate");
         Require(RunResults.Find(new string[0],"1.6.1170").Count==0,"Nothing supported");
+    }
+    // Another plugin can own the game's file reads before the loader starts. A new launch would not change that.
+    static void FileReads(string root,string kid) {
+        const string start="[10:15:01.000] FasterSaveAndStartupLoading v1 runtime 1.6.1170.0, start\n",
+            strings="[BSStringPoolFast] SUMMARY at kDataLoaded: on, CI 9 (hits 7), checks 5, MISMATCHES 0\n",
+            casts="[DynamicCastCache] SUMMARY at kDataLoaded: on, hits ~21, checks 4, MISMATCHES 0\n",
+            files="[PluginFileMap] SUMMARY at kDataLoaded: on, reads 3, checks 1, MISMATCHES 0, pageErrors 0, iatTamper 0\n";
+        Func<string,string> taken=name=>"[PluginFileMap] import slot 'fread' is already hooked by "+name+" (e.g. SLOPPY/StreamCeilingFix or another plugin): PluginFileMap disabled cleanly to avoid conflict\n";
+        Func<string,RunResults> read=rows=>{
+            File.WriteAllText(Path.Combine(root,"ActiveStartupSuite.Loader.log"),start+rows);
+            return Read(kid);
+        };
+        var r=read(files+strings+casts);
+        Require(!warning && r.Common=="3/3" && r.CommonDone && r.Reader==null,"All common features");
+        r=read(taken("StreamCeilingFix.dll")+strings+casts);
+        Require(!warning && r.Common=="2/3" && r.CommonDone && r.Reader=="StreamCeilingFix.dll","File reads of another plugin");
+        Require(detail.ToString().Contains("StreamCeilingFix.dll") && !detail.ToString().Contains("부족"),"The record names that plugin");
+        Require(r.Diagnostics().Contains("파일 읽기    맡김    StreamCeilingFix.dll"),"The copied record names that plugin");
+        r=read(taken("<unknown module>")+strings+casts);
+        Require(r.CommonDone && r.Reader=="다른 플러그인" && !detail.ToString().Contains("<unknown"),"Plugin without a name");
+        r=read(taken("StreamCeilingFix.dll")+strings);
+        Require(!r.CommonDone && r.CommonCount==1 && detail.ToString().Contains("부족"),"Another feature is missing as well");
+        r=read(strings+casts);
+        Require(!r.CommonDone && r.Reader==null && r.Common.Contains("일부 미확인"),"Missing without a reason");
+        r=read(files.Replace(": on,",": OFF,")+strings+casts);
+        Require(!r.CommonDone && r.Common=="2/3" && detail.ToString().Contains("PluginFileMap    미확인"),"A feature that switched itself off");
+        r=Read(kid,false);
+        Require(r.Reader==null,"Reused report");
     }
     public static void Main(string[] args){
         if(args.Length!=1 || Directory.Exists(args[0]))throw new ArgumentException("New test directory required");
@@ -233,6 +260,7 @@ static class SetupResultsTests {
             "[PluginFileMap] SUMMARY at kDataLoaded: on, reads 3, checks 1, MISMATCHES 1\n");
         r=Read(kid+"\n"+unused);
         Require(warning && r.Active==1 && r.WarningSource=="공통 가속 오류" && summary.Contains("저장을 멈추고"),"Common warning");
+        FileReads(args[0],kid);
         File.WriteAllText(log,"[23:59:50.500] "+Banner+"\n[23:59:50.500] SUITE_INIT1 disabled=0 pid=7401\n[00:00:20.750] SUITE_MENU1 pid=7401\n");
         File.Delete(Path.Combine(args[0],"ActiveStartupSuite.Loader.log"));
         SetupPlan.ReadLaunch(log,DateTime.MinValue,new StringBuilder(),out warning,"1.6.1170",r);

@@ -37,8 +37,8 @@ namespace startup::suite::RaceModelProbe {
         }
         // The game's own direct call confirms the Address Library entry.
         Resolve resolver() {
-            const auto open=REL::Relocation<std::uintptr_t>{REL::ID(71014)}.address();
-            const auto target=REL::Relocation<std::uintptr_t>{REL::ID(69839)}.address();
+            const auto open=REL::Relocation<std::uintptr_t>{REL::RelocationID(69636,71014)}.address();
+            const auto target=REL::Relocation<std::uintptr_t>{REL::RelocationID(68484,69839)}.address();
             return callsResolver(reinterpret_cast<const std::uint8_t*>(open),target) ?
                 reinterpret_cast<Resolve>(target) : nullptr;
         }
@@ -97,10 +97,6 @@ namespace startup::suite::RaceModelProbe {
     }
 
     void start() {
-        if (!REL::Module::IsAE()) {
-            SKSE::log::info("RDF_PROBE skipped=runtime");
-            return;
-        }
         const auto mod=GetModuleHandleW(L"RaceSwapper.dll");
         if (!mod || !GetModuleHandleW(L"PGLite.dll")) {
             SKSE::log::info("RDF_PROBE skipped=absent");

@@ -23,6 +23,23 @@ int wmain(int argc,wchar_t** argv) {
     icon.data={0xffffffff,1};
     if (icon.emit(data.data(),false) || icon.pack(2049,1,data) || icon.pack(0,0,{})) return 3;
     std::puts("PASS icon runs, literals, exact RGBA, malformed bounds");
+    constexpr const char* sizes[][2]{
+        // Without a size, as Wheeler Refined 1.3.4 writes it.
+        {"<?xml?>\n<svg viewBox=\"0 0 512 256\" a=\"1\"><g/></svg>",
+         "<?xml?>\n<svg height=\"256\" width=\"512\" viewBox=\"0 0 512 256\" a=\"1\"><g/></svg>"},
+        {"<svg\r\n style=\"width: 9px\" stroke-width=\"2\"\r\n viewBox=\"0 0 64 64\"/>",
+         "<svg height=\"64\" width=\"64\"\r\n style=\"width: 9px\" stroke-width=\"2\"\r\n viewBox=\"0 0 64 64\"/>"},
+        {"<svg width=\"100%\" height=\"100%\" viewBox=\"0 0 512 256\"/>","<svg width=\"512\" height=\"256\" viewBox=\"0 0 512 256\"/>"},
+        {"<svg height=\"9\" width=\"50%\" viewBox=\"0 0 8 4\"/>","<svg height=\"4\" width=\"8\" viewBox=\"0 0 8 4\"/>"},
+        {"<svg width=\"512\" viewBox=\"0 0 64 32\"/>","<svg height=\"32\" width=\"64\" viewBox=\"0 0 64 32\"/>"},
+        {"<svg height=\"5\" viewBox=\"0 0 64 32\"/>","<svg width=\"64\" height=\"32\" viewBox=\"0 0 64 32\"/>"},
+        // With both sizes, or in a form that stays with Wheeler.
+        {"<svg width=\"512\" height=\"9\" viewBox=\"0 0 64 64\"/>",nullptr},{"<svg width=\"100%\" height=\"100%\"/>",nullptr},
+        {"<svg><g viewBox=\"0 0 64 64\"/></svg>",nullptr},{"<svg viewBox=\"0 0 64\"/>",nullptr},
+        {"<svg viewBox=\"1 0 64 64\"/>",nullptr},{"<svg viewBox=\"0 0 6.5 64\"/>",nullptr},
+        {"<svg viewBox=\"0 0 -4 64\"/>",nullptr},{"<svg viewBox=\"0 0 64 64",nullptr},{"",nullptr}};
+    for (const auto& [text,expected]:sizes) if (withSize(text)!=(expected?expected:text)) return 6;
+    std::puts("PASS icons without a size");
     if (argc<2) return 0;
     std::ifstream paths{std::filesystem::path(argv[1])};
     std::string line;

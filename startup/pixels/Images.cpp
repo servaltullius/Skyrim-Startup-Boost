@@ -73,7 +73,7 @@ namespace startup::suite::Images {
             Icons icons;
             Photos photos;
             std::atomic_bool iconsReady{},photosReady{},cancel{};
-            bool collectIcons() {
+            bool collectIcons(bool sized) {
                 std::size_t allocated{},count{};
                 for (auto dir:{L"icons",L"icons_custom"}) {
                     auto path=fs::path(L"Data\\SKSE\\Plugins\\Wheeler\\resources")/dir;
@@ -90,7 +90,9 @@ namespace startup::suite::Images {
                         std::string text(id.info.nFileSizeLow,0);
                         DWORD n{};
                         if (!ReadFile(file.h,text.data(),id.info.nFileSizeLow,&n,nullptr) || n!=text.size() ||
-                            !id.matches(file.h) || icons.contains(text)) continue;
+                            !id.matches(file.h)) continue;
+                        if (sized) text=withSize(std::move(text));
+                        if (icons.contains(text)) continue;
                         Icon icon;
                         if (!render(text,icon)) continue;
                         allocated+=icon.data.capacity()*4+text.capacity()+sizeof(Icon);
@@ -159,7 +161,7 @@ namespace startup::suite::Images {
                 auto& w=*task->state;
                 try {
                     if (w.cancel.load()) return 0;
-                    const bool ok=task->svg?w.collectIcons():w.collectPhotos();
+                    const bool ok=task->svg?w.collectIcons(wheel.sized):w.collectPhotos();
                     auto& ready=task->svg?w.iconsReady:w.photosReady;
                     if (ok && !w.cancel.load()) ready.store(true,std::memory_order_release);
                 } catch (...) { /* This consumer remains native. */ }
@@ -409,15 +411,13 @@ namespace startup::suite::Images {
     }
     void prepare() {
         std::scoped_lock lock(lifetime);
-        if (closed || buttonHandled || !REL::Module::IsAE()) return;
+        if (closed || buttonHandled) return;
         const auto module=GetModuleHandleW(L"po3_PhotoMode.dll");
         const auto candidate=Reader{{PluginImage::mapped(module)}}.photo();
         if (!candidate.buttons) return;
         // The icon path is consumed before DataLoaded. Once identified it
         // owns the sole PhotoMode decision, even if preparation fails.
         buttonHandled=true;
-        if (REL::Module::get().version()!=SKSE::RUNTIME_SSE_1_6_1170)
-            return buttonsFeature.report("runtime");
         MEMORYSTATUSEX mem{};
         mem.dwLength=sizeof(mem);
         if (!GlobalMemoryStatusEx(&mem) || mem.ullAvailPhys<(6ull<<30) || mem.ullAvailPageFile<(6ull<<30))
@@ -448,11 +448,6 @@ namespace startup::suite::Images {
     void start() {
         std::scoped_lock lock(lifetime);
         if (closed || active) return;
-        if (!REL::Module::IsAE()) {
-            compat::icons.report("runtime");
-            compat::photos.report("runtime");
-            return;
-        }
         MEMORYSTATUSEX mem{};
         mem.dwLength=sizeof(mem);
         if (!GlobalMemoryStatusEx(&mem) || mem.ullAvailPhys<(6ull<<30) || mem.ullAvailPageFile<(6ull<<30)) {
@@ -489,7 +484,7 @@ namespace startup::suite::Images {
         if (!photoActive && !buttonHandled) compat::photos.report(photo?"hook":"unsupported");
         if (!iconActive && !photoActive) return;
         audit=settings().audit(Module::Images);
-        const auto owner=GetCurrentThreadId();
+        const auto owner=dataThread();
         try { work=std::make_shared<Work>(); } catch (...) {}
         if (iconActive && (!work || !Task::launch(true))) {
             compat::icons.report("worker",0,0,0,SuiteMinHook::disableTargets(iconTargets)!=MH_OK);

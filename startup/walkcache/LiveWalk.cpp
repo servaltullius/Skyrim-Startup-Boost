@@ -59,10 +59,6 @@ namespace startup::suite::LiveWalk {
     void start() {
         std::scoped_lock guard(lifetime);
         if (closed || trial) return;
-        if (!REL::Module::IsAE()) {
-            compat::walk.report("runtime");
-            return;
-        }
         auto image=GetModuleHandleW(L"CRDW.dll");
         site=Reader{{PluginImage::mapped(image)}}.find();
         char path[MAX_PATH]{};

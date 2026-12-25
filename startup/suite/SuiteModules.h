@@ -131,6 +131,18 @@ namespace startup::suite {
 
 #ifdef STARTUP_SUITE_MODULE
     const Config& settings() noexcept;
+#ifdef STARTUP_UNIVERSAL
+    // SKSE sends DataLoaded to the plugins in the order in which it loaded
+    // them: first the ones in the game folder, then the ones that MO2 adds.
+    // A mod that came before the core has already used up its DataLoaded
+    // work when the core gets the message. Its hooks go in at InputLoaded.
+    bool connectsEarly() noexcept;
+#else
+    constexpr bool connectsEarly() noexcept { return false; }
+#endif
+    // The owner of a gate for DataLoaded work. Zero is Gate::firstCaller,
+    // because InputLoaded does not run on the thread that loads the data.
+    inline std::uint32_t dataThread() noexcept { return connectsEarly()?0:GetCurrentThreadId(); }
 #ifdef STARTUP_RUNTIME_170104
     namespace text { void start(Module); void finish(); }
 #endif

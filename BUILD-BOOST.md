@@ -1,6 +1,28 @@
-# Skyrim Startup Boost – SKSE | RC 11 and previous test releases
+# Skyrim Startup Boost – SKSE | RC 12 and previous test releases
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
+
+## RC 12 Full · 1.2.3.11
+
+RC 12 has a new core and a new setup helper. The core INI, the dependencies and the shared MO2 and USVFS files keep the RC 10 pins.
+
+Core 1.2.3.11 runs the boosts for individual mods on all three game versions. Up to 1.2.3.9 the code left them off where nobody had compared the results. `MenuFaces.cpp`, `PgRules.cpp`, `LiveWalk.cpp`, `Images.cpp` and `RaceModelProbe.cpp` did not run on 1.5.97. `ModexCells.cpp`, `PluginFilterRuntime.h` and the startup icons of Photo Mode 3 ran only on 1.6.1170. The trials on 1.5.97 and 1.7.104 compared every result with `Audit=1`. A boost still turns itself off when it does not recognize the code of the mod, and `CompassWait` stays off on 1.7.104.
+
+SKSE sends DataLoaded to the plugins in the order in which it loaded them, first the ones in the game folder and then the ones that MO2 adds. A mod in the game folder has finished its work before the core hears of it. `load` in `ActiveStartupSuite.cpp` therefore looks for the DLLs of six mods. If one of them is already there, `connectsEarly()` is true and their hooks go in at InputLoaded, as they always do on 1.5.97. The log shows it as `SUITE_ORDER early=1`. InputLoaded does not run on the thread that loads the data, so the first caller owns such a hook. `PgRules.cpp` lets all threads take turns instead, because PGLite calls it from worker threads first.
+
+Two places needed addresses for 1.5.97. `RaceModelProbe.cpp` finds the constructor and the path resolver of the game by the Address Library numbers 69636 and 68484, and `RaceProbeSite.h` checks the call between them. `ImageSite.h` lists the resize function of Photo Mode 1.9.1, 2.0.2 and 2.0.3 for that game version.
+
+The core also prepares the icons of Wheeler Refined 1.3.4. That build parses and draws an icon in two functions, so `Reader::wheel` in `startup/pixels/ImageSite.h` checks both of them and everything that the two NanoSVG calls reach. Refined writes a size into an icon whose `width` or `height` is missing or a percentage, and takes it from the `viewBox`. `withSize` in `startup/pixels/PreparedIcons.h` writes the same text, because an icon is found by the text that reaches the parser.
+
+Use `Boost-1.2.3.11-rc.12-Sources.zip` with the Test 6 dependencies and `cellz.lib`. Call `startup/trace/build-msvc.ps1` with the switches that `startup/suite/build-test6.ps1` lists, `-Runtime170104` and `-ImageTestFiles`. The wrapper itself has no `-ImageTestFiles` parameter. Give `-ImageTestFiles` a supported `wheeler.dll` first, a `po3_PhotoMode.dll` second and any further DLLs of the two mods after them. Without this parameter the build still passes, but it does not check the code of those DLLs. `-PgTestImage` takes a supported `PGLite.dll`, and `tests/PgRules.cpp` runs only with it. `tests/RaceProbeSite.cpp` is compiled by hand, and its first lines name the arguments.
+
+Check the result with `python -B tests/check_universal_exports.py --rc12 <DLL>` and pack the MO2 archive with `python -B -X utf8 -m startup.suite.package_nexus <DLL-directory> --rc12`.
+
+Setup 9 says why the common boost is not complete. If another plugin already replaced the game's file reads, the core leaves them alone and writes the name of that plugin to `ActiveStartupSuite.Loader.log`. `SetupPlan.cs` reads the name from there, and the result screen and the copied record show it.
+
+Setup 9 also takes every public release of USVFS 0.5.7.2-pr99, alpha.1 to alpha.9, as an original. `startup/suite/options/originals.json` lists them with the archive that each one comes from. `package_full.py` compares them with the files in BASE/manager5/originals, so put the four USVFS files of each release there in a folder named after its key. The proxies and the DLLs may come from different releases, because Setup saves and restores each file by itself.
+
+For Full, put the core archive, the sources and the Test 6 dependencies in BASE/fullRC12/release/publish, create BASE/fullRC12/installer and run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC12/installer`. The output is fullRC12/release/github.
 
 ## RC 11 Full · 1.2.3.9
 

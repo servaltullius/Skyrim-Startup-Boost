@@ -128,10 +128,6 @@ namespace startup::suite::MenuFaces {
     void start() {
         std::scoped_lock lock(lifetime);
         if (closed || active) return;
-        if (!REL::Module::IsAE()) {
-            compat::faces.report("runtime");
-            return;
-        }
         const auto plugin=GetModuleHandleW(L"SKSEMenuFramework.dll");
         module=reinterpret_cast<std::uintptr_t>(plugin);
         site=Reader{{PluginImage::mapped(plugin)}}.find();
