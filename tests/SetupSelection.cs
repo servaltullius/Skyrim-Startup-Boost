@@ -352,11 +352,27 @@ static class SetupSelectionTests {
         var core=window.Preview.Core;
         Set(window.Preview,"OptionError","x");Call("Paint");
         Require(note().Contains(usable),"An unknown MO2 hides that the game boost works: "+note());
+        // A profile that cannot be used gets the reason, not a promise about results or supported mods.
+        core.Problem="x";Set(window.Preview,"CoreError","x");Call("Paint");
+        Action refused=()=>Require(TextOf("RunNote").Contains("이유는 왼쪽") && Part<FrameworkElement>("Found").Visibility!=Visibility.Visible && Lines("Features").Length==0,
+            "A refused profile looks usable: "+TextOf("RunTitle")+" / "+TextOf("RunNote"));
+        refused();
+        core.Problem=null;Set(window.Preview,"CoreError",null);Call("Paint");
+        Require(Part<FrameworkElement>("Found").Visibility==Visibility.Visible,"The supported mods stay hidden");
         core.Undo=core.Interrupted=true;Call("Paint");
         Require(Headline.Contains("멈춘 기록") && !note().Contains(usable),"A halted setup is called usable");
         core.Interrupted=false;core.Disabled=true;Call("Paint");
         Require(Headline.Contains("꺼져 있습니다") && !note().Contains(usable),"A game boost that is off is called usable");
         window.SelectPath(Path.Combine(home,"ModOrganizer.exe"));Wait();
+        // The same for a profile that cannot even be read.
+        string good=File.ReadAllText(List("시험 01"));
+        File.WriteAllText(List("시험 01"),good+"\r\n?x");
+        Recheck();
+        Require(window.Preview.Core==null && Headline=="이 프로필에는 설치할 수 없습니다","An unreadable profile: "+Headline);
+        refused();
+        File.WriteAllText(List("시험 01"),good);
+        Recheck();
+        Require(Headline=="설치할 수 있습니다" && Part<FrameworkElement>("Found").Visibility==Visibility.Visible,"A repaired profile stays refused: "+Headline);
     }
     static void Names() {
         // A mod name can look like a record. It must stay out of the shared text.

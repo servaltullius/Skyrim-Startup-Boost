@@ -1,6 +1,6 @@
-"""Build the offline RC 10 installer and publishable Full kit from pinned packages.
+"""Build the offline RC 11 installer and publishable Full kit from pinned packages.
 Run from repo root with Python -m startup.suite.options.package_full BASE OUT.
-RC 10 ships the core 1.2.3.9 with Setup 7. Everything is read from and written to fullRC10/release.
+RC 11 ships the unchanged RC 10 core 1.2.3.9 with Setup 8. The core is read from fullRC10/release, the kit is written to fullRC11/release.
 """
 import argparse
 import hashlib
@@ -16,7 +16,7 @@ from startup.suite.options import build_options as opts
 
 SOURCE = Path(__file__).parent
 EXE = "설치 시작 - Start Setup.exe"
-FULL = "Boost-Full-1.2.3.9-rc.10.zip"
+FULL = "Boost-Full-1.2.3.9-rc.11.zip"
 CORE = "Skyrim-Startup-Boost-SKSE-1.2.3.9-rc.10-MO2.zip"
 CS = ("Boost.cs", "Setup.cs", "SetupPlan.cs", "RunResults.cs", "SetupScene.cs", "SetupWindow.cs")
 ASSETS = ("SetupWindow.xaml", "Setup.ico")  # Embedded in the EXE.
@@ -38,12 +38,16 @@ def require(ok, message):
     if not ok:
         raise ValueError(message)
 
+# SKSE releases that Setup accepts next to the recommended one, as version, loader and DLL.
+OLDER_SKSE = {"1.6.1170": [("2.2.6", "730C2743F6871FBAEB8606C1D3B7A55FECA045C3D74858A41B0C6D03CD989FBC",
+                            "C9A2C8A80DF6BF2372C5F49468BB2E5AB67786157265B6F29ECE9F4EAC075D54")]}
+
 
 def pins(core):
     require(opts.sha(core).lower() == INPUTS[CORE], "Core package drift")
     trials = opts.release_trials()
     originals, labels = opts.load_originals(trials)
-    head = opts.pins_source("MO2 Refresh + USVFS 2P.1", "1.2.3.9 RC 10",
+    head = opts.pins_source("MO2 Refresh + USVFS 2P.1", "1.2.3.9 RC 11",
                             list(trials), originals, trials, labels, {**opts.load_programs(), **opts.load_boosted(trials)})
     with zipfile.ZipFile(core) as archive:
         files = {n: digest(archive.read(n)).upper() for n in archive.namelist()}
@@ -58,8 +62,8 @@ def pins(core):
         game = fixtures[key]
         library = next(n for n in game if n.startswith("version") and n.endswith(".bin"))
         library_dll = "skse64_" + runtime.replace(".", "_") + ".dll"
-        games[game["SkyrimSE.exe"].upper()] = [runtime, game["skse64_loader.exe"].upper(),
-                                               game[library_dll].upper(), library, game[library].upper(), skse]
+        releases = [(skse, game["skse64_loader.exe"].upper(), game[library_dll].upper()), *OLDER_SKSE.get(runtime, [])]
+        games[game["SkyrimSE.exe"].upper()] = [runtime, library, game[library].upper(), *(x for r in releases for x in r)]
 
     def array(items):
         return "new string[]{" + ", ".join(map(json.dumps, items)) + "}"
@@ -103,7 +107,7 @@ def build(base, dest, core):
 
 def package(base, dest, release):
     prior = base / "release7/publish"
-    out = base / "fullRC10/release/github"
+    out = base / "fullRC11/release/github"
     out.mkdir(parents=True, exist_ok=True)
     require({p.name for p in out.iterdir()} <= {*INPUTS, FULL, "SHA256.txt"}, "Unexpected public files")
     for n, expected in INPUTS.items():
@@ -130,7 +134,7 @@ def package(base, dest, release):
     payload["SHA256.txt"] = "".join(digest(payload[n]) + "  " + n + "\n" for n in sorted(payload)).encode()
     with zipfile.ZipFile(out / FULL, "w") as z:
         for name in [EXE, *sorted(set(payload) - {EXE})]:
-            z.writestr(zipfile.ZipInfo(name, (2026, 12, 23, 0, 0, 0)), payload[name], zipfile.ZIP_DEFLATED, 9)
+            z.writestr(zipfile.ZipInfo(name, (2026, 12, 25, 0, 0, 0)), payload[name], zipfile.ZIP_DEFLATED, 9)
     with zipfile.ZipFile(out / FULL) as z:
         require(len(z.infolist()) == len(payload) and all(z.read(n) == data for n, data in payload.items()),
                 "Full payload mismatch")

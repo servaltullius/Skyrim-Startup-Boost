@@ -1,4 +1,5 @@
 import io
+import json
 from pathlib import Path
 import re
 import tempfile
@@ -45,14 +46,14 @@ class FullSetupTests(unittest.TestCase):
         self.assertEqual({a or b for a, b in asked} - set(names), set())
 
     def test_core_and_helper_belong_together(self):
-        """The mod folder and the recovery record are named after the core they belong to."""
-        self.assertEqual(full.FULL, "Boost-Full-1.2.3.9-rc.10.zip")
+        """RC 11 keeps the RC 10 core, so its mod folder and recovery record keep their names too."""
+        self.assertEqual(full.FULL, "Boost-Full-1.2.3.9-rc.11.zip")
         self.assertEqual(full.CORE, "Skyrim-Startup-Boost-SKSE-1.2.3.9-rc.10-MO2.zip")
         self.assertTrue({"RunResults.cs", "SetupScene.cs", "SetupWindow.cs"} <= set(full.CS))
         core = (full.SOURCE / "Setup.cs").read_text(encoding="utf8")
         for marker in ("SKSE 1.2.3.9 RC 10", "SkyrimStartupBoost-1239.restore", "SSB-RC10-1"):
             self.assertIn(marker, core)
-        self.assertIn("Full 1.2.3.9 RC 10", (full.SOURCE / "Full.md").read_text(encoding="utf8"))
+        self.assertIn("Full 1.2.3.9 RC 11", (full.SOURCE / "Full.md").read_text(encoding="utf8"))
 
     def test_core_substitution_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -73,11 +74,15 @@ class FullSetupTests(unittest.TestCase):
         for version in ("1.5.97", "1.6.1170", "1.7.104"):
             self.assertIn('"' + version + '"', source)
         self.assertNotIn('"1.6.640"', source)
+        rows = [json.loads("[" + r + "]") for r in re.findall(r"new string\[\]\{([^{}]*\.bin[^{}]*)\}", source)]
+        self.assertEqual({r[0]: r[3::3] for r in rows}, {"1.5.97": ["2.0.20"], "1.6.1170": ["2.2.8", "2.2.6"], "1.7.104": ["2.3.1"]})
+        for row in rows:
+            self.assertTrue(all(re.fullmatch("[0-9A-F]{64}", h) for h in (row[2], *row[4::3], *row[5::3])), row)
         self.assertIn(full.digest(b"dll").upper(), source)
         for old in (full.nexus.TEST7, full.nexus.RC4, full.nexus.RC8):
             self.assertIn(full.nexus.BUILDS[old] + " " + full.nexus.TEST7_INI, source)
         for h in full.opts.release_trials().values():
             self.assertIn(h, source)
-        self.assertIn('Release = "1.2.3.9 RC 10"', source)
+        self.assertIn('Release = "1.2.3.9 RC 11"', source)
         for original, program in {**full.opts.load_programs(), **full.opts.load_boosted(full.opts.release_trials())}.items():
             self.assertIn(f'{{"{original}", "{program}"}}', source)

@@ -1,6 +1,12 @@
-# Skyrim Startup Boost – SKSE | RC 10 and previous test releases
+# Skyrim Startup Boost – SKSE | RC 11 and previous test releases
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
+
+## RC 11 Full · 1.2.3.9
+
+RC 11 replaces only the setup helper. The SKSE package, its sources and the shared binaries keep the RC 10 pins, and so do the mod name and the restore records. Setup 8 accepts SKSE 2.2.6 next to 2.2.8 on game version 1.6.1170. `OLDER_SKSE` in `package_full.py` holds the hashes, and the loader and the DLL must come from the same release. Setup 8 also names the game version when it refuses `SkyrimSE.exe`.
+
+With the RC 10 inputs in place, create BASE/fullRC11/installer and run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC11/installer`. The output is fullRC11/release/github. `qa_full.ps1` needs the two SKSE releases in GAMES/prev and GAMES/prev226.
 
 ## RC 10 Full · 1.2.3.9
 
@@ -14,7 +20,7 @@ Use `Boost-1.2.3.9-rc.10-Sources.zip` with the Test 6 dependencies and follow th
 
 Setup 7 tells what it has checked before an install from what is left to the user, recognizes the boosted or retained ModOrganizer.exe after an icon change, and lists only mods that the core can accelerate on the game version. `originals.json` holds the program hash of the boosted ModOrganizer.exe.
 
-For Full, put the core archive, the sources and the Test 6 dependencies in BASE/fullRC10/release/publish, create BASE/fullRC10/installer and run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC10/installer`. The output is fullRC10/release/github. Setup refuses to work while MO2 or a game is open and allows one operation at a time, so run `qa_full.ps1` and the window tests one after another with both closed.
+For Full, put the core archive, the sources and the Test 6 dependencies in BASE/fullRC10/release/publish, create BASE/fullRC10/installer and run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC10/installer` from the tag `v1.2.3.9-rc.10`. The output is fullRC10/release/github. Setup refuses to work while MO2 or a game is open and allows one operation at a time, so run `qa_full.ps1` and the window tests one after another with both closed.
 
 ## RC 9 Full · 1.2.3.8
 

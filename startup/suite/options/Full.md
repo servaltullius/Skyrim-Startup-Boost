@@ -1,4 +1,8 @@
-# Skyrim Startup Boost · Full 1.2.3.9 RC 10 · 도우미 7
+# Skyrim Startup Boost · Full 1.2.3.9 RC 11 · 도우미 8
+
+**RC 10을 설치해 잘 쓰고 있다면** 바꾸지 않아도 됩니다. RC 11은 도우미만 고쳤고 게임 가속과 MO2 가속의 파일은 RC 10과 같습니다.
+
+**RC 10까지의 도우미가 설치를 막았다면** 이 판으로 다시 해 보세요. 1.6.1170에서 SKSE 2.2.6을 써도 설치할 수 있습니다. 게임 버전 때문에 막히면 화면에 지금 버전과 지원하는 버전이 나옵니다. 1.6.640처럼 지원하지 않는 버전에는 이 판으로도 설치할 수 없습니다.
 
 **RC 8이나 RC 9를 설치해 잘 쓰고 있다면** 1.6.1170과 1.7.104에서는 바꾸지 않아도 됩니다. 1.5.97에서 Open Animation Replacer를 쓴다면 바꾸는 편이 좋습니다. 이 모드의 이름 검색과 목록 정렬 가속이 1.5.97에서도 켜집니다. 애니메이션 파일 약 3만 7천 개로 쟀을 때 0.7초쯤 줄었습니다. 이 게임 버전에서 Open Animation Replacer 때문에 게임을 끌 때 나던 충돌도 막습니다. Boost가 없어도 나던 충돌이며, RC 9까지는 3.0.2에서만 막았습니다. 막히는 것은 작은 시험 구성에서 확인했고, 1.5.97 대형 모드팩에서는 아직 확인하지 못했습니다. 1.6.1170과 1.7.104에는 이 기능이 없습니다.
 
@@ -69,18 +73,24 @@ MO2 가속을 원하지 않으면 **MO2 가속도 설치**의 체크를 풉니�
 
 - Windows x64, .NET Framework 4.8, VC++ x64 14.50 이상
 - Steam 1.5.97, 1.6.1170, 1.7.104와 각각 SKSE64 2.0.20, 2.2.8, 2.3.1 및 스크립트, 맞는 Address Library(1.7.104는 V5)
+- 1.6.1170에서는 SKSE64 2.2.6도 됩니다. SKSE 파일과 스크립트는 모두 같은 버전이어야 합니다. RC 10까지의 도우미는 2.2.8만 받았습니다. 본체 안내(Docs/RC10.md)도 그때 쓴 문서라 2.2.8만 적혀 있습니다.
 - MO2 가속은 MO2 2.5.2 공식판, 번들 USVFS 또는 0.5.7.2-pr99-alpha.9, VC++ x86 14.44 이상
 - 1.6.640, GOG, VR은 지원하지 않습니다. MO2 파일이 지원하는 원본과 다르면 바꾸지 않습니다. `ModOrganizer.exe`는 아이콘만 바뀐 것도 지원합니다. MO2를 낮은 버전으로 바꾸지 마세요.
 - 모드별 가속은 게임 버전과 모드 버전에 따라 꺼질 수 있습니다. [게임 버전별 가속 표](https://github.com/servaltullius/Skyrim-Startup-Boost#게임-버전별-가속)에서 확인하세요.
+- 1.6.1170에서 Wheeler 1.2나 ctd-fix 1.0.1을 쓰면 세이브를 불러올 때 로딩이 끝나지 않거나 게임이 꺼질 수 있습니다. Wheeler의 문제이고 Wheeler Refined 1.3.4에는 없습니다.
 - 로컬 고정 디스크의 일반 폴더를 쓰세요. 연결 폴더와 일부 긴 경로는 자동 설치하지 않습니다.
 
 도우미가 마지막으로 성공한 대상은 %LOCALAPPDATA%\SkyrimStartup\Setup-RC2.txt에 저장합니다. 직접 설치하려면 Manual의 -MO2.zip 하나만 MO2에 설치하세요. 이 방법은 게임 가속만 설치하며 되돌릴 때도 MO2에서 합니다. 공용 파일 라이선스는 Docs/NOTICE.md, 도우미 코드는 Docs/Manager에 있습니다.
 
 ## English
 
+**Already on RC 10 and it works?** You can keep it. RC 11 changes only Setup. The files of the game boost and the MO2 boost are the same.
+
+**Did Setup refuse to install up to RC 10?** Try again with this one. It accepts SKSE 2.2.6 on 1.6.1170. If the game version is the reason, the screen now shows the version you have and the ones that are supported. Unsupported versions such as 1.6.640 still cannot be installed.
+
 **Already on RC 8 or RC 9 and it works?** You can keep it on 1.6.1170 and 1.7.104. Update if you play on 1.5.97 with Open Animation Replacer. Its name search and list sort are now accelerated there too, which saved about 0.7 seconds with 37,000 animation files. RC 10 also prevents the crash that this mod causes on 1.5.97 when you quit. It happens without Boost too, and up to RC 9 only 3.0.2 was covered. We checked this in small test setups, not yet in a large 1.5.97 modpack. The other two game versions have no exit protection.
 
-**Already on RC 4 to RC 9?** Extract this ZIP to a new folder, open Setup 7 and select **Install**. It turns off the earlier game boost and turns on the new one. An MO2 boost that is already installed stays as it is. If you never installed it, the **MO2 boost** box is ticked by default. Clear it before installing if you do not want it. Keep the existing mod folder and backups.
+**Already on RC 4 to RC 9?** Extract this ZIP to a new folder, open Setup 8 and select **Install**. It turns off the earlier game boost and turns on the new one. An MO2 boost that is already installed stays as it is. If you never installed it, the **MO2 boost** box is ticked by default. Clear it before installing if you do not want it. Keep the existing mod folder and backups.
 
 **New in RC 10.** On 1.5.97 the animation name search and list sort of Open Animation Replacer are accelerated too, and the crash on exit is prevented with 2.3.6, 3.0.2, 3.1.5, 3.1.6, 3.2.0 and 3.2.1. The screen before an install separates what Setup has checked from what is left to you. It also says that Setup backs up only the files it changes, not your saves or caches. You can now put your own icon on the new `ModOrganizer.exe` after installing the MO2 boost, and the boost and Undo keep working. Up to RC 9, Setup called that file unsupported and blocked Undo. Copying your old `ModOrganizer.exe` over it still removes the boost. The same goes for an MO2 that Setup left as it was, which is the recommended choice on 1.7.104. On 1.5.97 and 1.7.104 the list of supported mods leaves out mods that the core never accelerates there. A profile you copy in MO2 shows up as soon as you come back to Setup.
 
@@ -101,4 +111,4 @@ The headline is the verdict and the line below it says what to do. The bar is fu
 
 **Undo** sits next to each installed part. Undo both if you installed both. If your MO2 had its own icon, undo the MO2 boost with Setup 6 or later, because earlier ones report that backup as damaged. If you changed the icon **after** the install, you need Setup 7 or later. Undoing the game boost turns the earlier version back on. To remove that one as well, undo it with the Setup that installed it. Setup never touches saves or caches. If a backup is reported missing or damaged, do not start the game, keep the folder and ask your pack maintainer for the same original files. Forced repeated travel has crashed both with and without Boost, so test on a copy of a save with no missing masters.
 
-Requires Windows x64, .NET Framework 4.8, VC++ x64 14.50+, and Steam 1.5.97 / 1.6.1170 / 1.7.104 with SKSE 2.0.20 / 2.2.8 / 2.3.1, matching scripts and Address Library (V5 for 1.7.104). The MO2 boost needs official MO2 2.5.2 with its bundled USVFS or 0.5.7.2-pr99-alpha.9, and VC++ x86 14.44+. A `ModOrganizer.exe` with only its icon changed is supported too. Do not downgrade MO2. For a manual install of the game boost only, use the single -MO2.zip in Manual. [Core guide](Docs/RC10.md) Boosts for individual mods depend on the game and mod version. See the [support table](https://github.com/servaltullius/Skyrim-Startup-Boost#게임-버전별-가속).
+Requires Windows x64, .NET Framework 4.8, VC++ x64 14.50+, and Steam 1.5.97 / 1.6.1170 / 1.7.104 with SKSE 2.0.20 / 2.2.8 / 2.3.1, matching scripts and Address Library (V5 for 1.7.104). SKSE 2.2.6 works on 1.6.1170 too. The SKSE files and scripts all have to be the same version. Setup accepted only 2.2.8 up to RC 10, and the table in the core guide from that time lists only 2.2.8. The MO2 boost needs official MO2 2.5.2 with its bundled USVFS or 0.5.7.2-pr99-alpha.9, and VC++ x86 14.44+. A `ModOrganizer.exe` with only its icon changed is supported too. Do not downgrade MO2. On 1.6.1170, Wheeler 1.2 and ctd-fix 1.0.1 can hang or close the game when you load a save. That is a flaw in Wheeler, and Wheeler Refined 1.3.4 does not have it. For a manual install of the game boost only, use the single -MO2.zip in Manual. [Core guide](Docs/RC10.md) Boosts for individual mods depend on the game and mod version. See the [support table](https://github.com/servaltullius/Skyrim-Startup-Boost#게임-버전별-가속).

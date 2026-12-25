@@ -147,7 +147,9 @@ public sealed class SetupWindow {
 
     // ---- What the plan allows -------------------------------------------------------------------------------
     bool Usable {get{return plan!=null && plan.Core!=null;}}
-    bool Before {get{return !Working && (!Usable || plan.Core.CanInstall);}}
+    bool Before {get{return !Working && !Refused && (!Usable || plan.Core.CanInstall);}}
+    // The game boost cannot be used here, so nothing on the result side may read as if it were.
+    bool Refused {get{return plan!=null && !Working && plan.CoreError!=null;}}
     bool SharedProblem {get{return plan!=null && (plan.BackupProblem || (plan.OptionError!=null && (plan.Mo+plan.Us>0 || plan.UndoOptions)));}}
     bool OfferShared {get{return Usable && plan.OfferOptions && (plan.Core.CanInstall || plan.Core.Active);}}
     bool WithShared {get{return OfferShared && shared.IsChecked==true;}}
@@ -453,7 +455,8 @@ public sealed class SetupWindow {
         var idle=new List<Row>();
         var states=new List<RunResults.State>();
         if(!Ran) {
-            Put(runNote,Working || before?"":!installed || plan.Log==SetupPlan.Pending?T("SKSE로 메인 메뉴까지 실행하면 어떤 모드를 가속했는지 여기에 나옵니다.",
+            Put(runNote,Working || before?"":Refused?T("게임 가속을 쓸 수 없어 보여 줄 결과가 없습니다. 이유는 왼쪽에 있습니다.",
+                  "The game boost cannot be used, so there is no result to show. The left side says why."):!installed || plan.Log==SetupPlan.Pending?T("SKSE로 메인 메뉴까지 실행하면 어떤 모드를 가속했는지 여기에 나옵니다.",
                   "Launch SKSE to the main menu, and this side shows which mods were accelerated."):plan.Log);
             if(first)foreach(var step in new[]{
                 new[]{T("1. MO2 선택","1. Choose MO2"),T("게임과 MO2를 먼저 닫으세요. 고르기만 해서는 파일이 바뀌지 않습니다.","Close the game and MO2 first. Choosing does not change any file.")},
@@ -500,7 +503,7 @@ public sealed class SetupWindow {
         Show(runNote,runNote.Text!="");
         Put(countNote,used.Any(x=>x.Count!=null)?T("횟수는 가속한 처리 수입니다. 줄어든 시간은 아닙니다.","The numbers count accelerated calls, not time saved."):"");
         Show(countNote,countNote.Text!="");
-        PaintFound(!Ran && !Working);
+        PaintFound(!Ran && !Working && !Refused);
         features.ItemsSource=used;
         otherFeatures.ItemsSource=idle;
         Show(others,idle.Count>0);

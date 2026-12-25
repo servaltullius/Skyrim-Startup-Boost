@@ -4,16 +4,17 @@
 
 ## 현재 상태
 
-배포 기준은 1.2.3.9 RC 10 Full이다. Steam 1.5.97, 1.6.1170, 1.7.104를 지원한다. 1.5.97에서 OAR 이름 검색과 목록 정렬을 가속하고, 그 게임 버전에서 OAR 때문에 끌 때 나던 충돌을 막는다(OAR 여섯 버전에서 확인). 1.6.1170과 1.7.104에서 본체가 하는 일은 RC 8, RC 9와 같다. 도우미 7이 설치한다. [설치 안내](startup/suite/options/Full.md) · [본체 안내](startup/suite/docs/RC10.md) · [검증](verification/suitePhase3/RESULTS.md#rc-10-full-본체-1239-도우미-7)
+배포 기준은 1.2.3.9 RC 11 Full이다. 본체는 RC 10과 같고 도우미만 다르다. Steam 1.5.97, 1.6.1170, 1.7.104를 지원한다. 1.5.97에서 OAR 이름 검색과 목록 정렬을 가속하고, 그 게임 버전에서 OAR 때문에 끌 때 나던 충돌을 막는다(OAR 여섯 버전에서 확인). 1.6.1170과 1.7.104에서 본체가 하는 일은 RC 8, RC 9와 같다. 도우미 8이 설치하며, 1.6.1170에서 SKSE 2.2.6도 받는다. [설치 안내](startup/suite/options/Full.md) · [본체 안내](startup/suite/docs/RC10.md) · [도우미 검증](verification/suitePhase3/RESULTS.md#rc-11-full-도우미-8) · [본체 검증](verification/suitePhase3/RESULTS.md#rc-10-full-본체-1239-도우미-7)
 
-공개된 최신판은 [1.2.3.9 RC 10 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.9-rc.10) 사전 릴리스다. RC 4부터 RC 7까지는 본체 1.2.3.6을 함께 쓴다.
+공개된 최신판은 [1.2.3.9 RC 11 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.9-rc.11) 사전 릴리스다. 본체가 같은 앞선 판은 [1.2.3.9 RC 10 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.9-rc.10) 사전 릴리스다(2026-12-25). 앞선 판은 [1.2.3.8 RC 9 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.8-rc.9)이다(2026-12-23). RC 4부터 RC 7까지는 본체 1.2.3.6을 함께 쓴다.
 
 | 구성 | 파일 | SHA-256 |
 |---|---|---|
-| RC 10 본체 DLL | `ActiveStartupSuite.dll` | `F1C39A5E4C7112F13EC9128510398F5F8F3633F92F4F45EE22D6FBC55CCB12FC` |
+| RC 10·RC 11 본체 DLL | `ActiveStartupSuite.dll` | `F1C39A5E4C7112F13EC9128510398F5F8F3633F92F4F45EE22D6FBC55CCB12FC` |
 | RC 8·RC 9 본체 DLL | `ActiveStartupSuite.dll` | `C4BFAA9B9AD0EA1EB75269AFAE1E2EC78DE8A2273C492F263090930E5833647A` |
 | RC 4~RC 7 본체 DLL | `ActiveStartupSuite.dll` | `3F0164C0B5D8483DF49E72FA85A86EA00915664228DBB8C7676A4FE4B759E47A` |
 | 본체 INI (공통) | `ActiveStartupSuite.ini` | `8CBC8B2402DB5076EA5D59B33D4C2A7888B60F72892D9985FE4D6F07F1C45D16` |
+| RC 11 Full ZIP | `Boost-Full-1.2.3.9-rc.11.zip` | `B06CDC19DC3A51023E6483F26065189F7669ED9CDE227BE4751D65146E8E27D2` |
 | RC 10 Full ZIP | `Boost-Full-1.2.3.9-rc.10.zip` | `C08A8CE34EF5B5D42826C5664F5EEA7ED1B3A0CBC61B715E1EED0372BCD7F170` |
 | RC 9 Full ZIP | `Boost-Full-1.2.3.8-rc.9.zip` | `1BEB520069D0ECE5E53806C42DC512D31D378D1B015118A01BA8D2472914D14A` |
 | RC 8 Full ZIP | `Boost-Full-1.2.3.8-rc.8.zip` | `F42185504E06751A3939C5916EC4DAAAF702CE5A239AC5EF091101221140B557` |
@@ -54,7 +55,7 @@ RC 8 Full의 적용 전후는 대형 프로필에서 번갈아 3번씩 쟀다. �
 
 ## 빌드와 검사
 
-[빌드 안내](BUILD-BOOST.md)의 RC 10, RC 8, RC 7, Test 6 절을 차례로 읽는다. VS 2026의 MSVC 14.50과 별도 빌드 루트를 쓴다. 다시 빌드한 DLL은 해시가 달라질 수 있으며 패키지 도구는 실측한 해시만 받는다. 본체를 바꾸면 세 런타임 시험과 대형 프로필 시험을 다시 한 뒤 고정 해시를 갱신한다.
+[빌드 안내](BUILD-BOOST.md)의 RC 11, RC 10, RC 8, RC 7, Test 6 절을 차례로 읽는다. VS 2026의 MSVC 14.50과 별도 빌드 루트를 쓴다. 다시 빌드한 DLL은 해시가 달라질 수 있으며 패키지 도구는 실측한 해시만 받는다. 본체를 바꾸면 세 런타임 시험과 대형 프로필 시험을 다시 한 뒤 고정 해시를 갱신한다.
 
 ```powershell
 python -B -X utf8 -m unittest discover -s tests -p "test_*.py"

@@ -237,6 +237,21 @@ public sealed class CoreInstall {
         if(String.IsNullOrWhiteSpace(v.FileVersion))return T("버전 정보 없음","no version");
         return v.FileMinorPart+"."+v.FileBuildPart+"."+v.FilePrivatePart; // SKSE writes 0, 2, 0, 20 for 2.0.20.
     }
+    static string GameVersion(string file) {
+        // SKSE reads this text as well. The numeric field of Steam 1.5.97 says 1.0.0.0.
+        var v=Regex.Match(FileVersionInfo.GetVersionInfo(file).ProductVersion??"",@"^\s*([0-9]{1,5}(?:\.[0-9]{1,5}){2})(?:\.[0-9]{1,5})?\s*$");
+        return v.Success?v.Groups[1].Value:null;
+    }
+    static string GameProblem(string version,bool korean) {
+        var supported=FullPins.Games.Values.Select(v=>v[0]).ToArray();
+        if(version==null)return korean?"SkyrimSE.exe에서 게임 버전을 읽지 못했습니다. 파일이 손상됐는지 확인하세요."
+            :"SkyrimSE.exe has no readable game version. Check whether the file is damaged.";
+        if(supported.Contains(version))return korean?"SkyrimSE.exe는 "+version+"이지만 Steam 원본과 다릅니다. Steam판이면 원본 파일로 바꾸세요. GOG판은 지원하지 않습니다."
+            :"SkyrimSE.exe is "+version+" but not the Steam original. Restore the original file. GOG is not supported.";
+        var list=String.Join(", ",supported);
+        return korean?"MO2에 연결된 게임은 "+version+"입니다. Steam "+list+"만 지원합니다."
+            :"The game in MO2 is "+version+". Only Steam "+list+" are supported.";
+    }
     static IEnumerable<string> AllFiles(string root) {
         foreach(string file in Directory.GetFiles(root))yield return SetupIO.Safe(file);
         foreach(string sub in Directory.GetDirectories(root))
@@ -249,30 +264,35 @@ public sealed class CoreInstall {
         string gameHash=SetupIO.FileHash(image);
         string[] pins;
         bool known=FullPins.Games.TryGetValue(gameHash,out pins);
-        Programs.Add("SkyrimSE.exe    "+(known?"Steam "+pins[0]:T("미지원","Unsupported"))+"    "+gameHash);
-        Need(known,
-             "검증한 Steam 실행 파일이 아닙니다. 게임 버전을 확인하세요.",
-             "Unrecognized Steam executable. Check your Skyrim version.");
+        string gameVersion=known?pins[0]:GameVersion(image);
+        Programs.Add("SkyrimSE.exe    "+(known?"Steam "+gameVersion:T("미지원","Unsupported")+" ("+(gameVersion??T("버전 정보 없음","no version"))+")")+"    "+gameHash);
+        Need(known,GameProblem(gameVersion,true),GameProblem(gameVersion,false));
         runtime=pins[0];
         var actual=new List<string>(rootBuilder);
         actual.Add(game);
         // List both files before stopping, so that a copied record always shows which one differs.
         string problem=null,problemEn=null;
-        foreach(var pair in new[]{new[]{ "skse64_loader.exe",pins[1]},new[]{ "skse64_"+runtime.Replace('.','_')+".dll",pins[2]}}) {
+        // After the game version and its Address Library, pins has the version, loader and DLL of each SKSE, the recommended one first.
+        // The files are compared with the SKSE that is installed. Any other version gets the answer for the recommended one.
+        string dll="skse64_"+runtime.Replace('.','_')+".dll";
+        var found=new[]{dll,"skse64_loader.exe"}.SelectMany(n=>actual.Select(dir=>Path.Combine(dir,n))).FirstOrDefault(p=>File.Exists(p));
+        int at=found==null?3:Math.Max(3,Array.IndexOf(pins,SkseVersion(found),3));
+        string skse=pins[at];
+        foreach(var pair in new[]{new[]{ "skse64_loader.exe",pins[at+1]},new[]{ dll,pins[at+2]}}) {
             var copies=actual.Select(dir=>Path.Combine(dir,pair[0])).Where(p=>File.Exists(p)).ToArray();
             if(copies.Length==0) {
                 Programs.Add(pair[0]+"    "+T("없음","Missing"));
-                problem=problem??pair[0]+" 파일이 없습니다. SKSE "+pins[5]+" 파일을 게임 폴더에 넣으세요.";
-                problemEn=problemEn??pair[0]+" is missing. Put the files of SKSE "+pins[5]+" in the game folder.";
+                problem=problem??pair[0]+" 파일이 없습니다. SKSE "+skse+" 파일을 게임 폴더에 넣으세요.";
+                problemEn=problemEn??pair[0]+" is missing. Put the files of SKSE "+skse+" in the game folder.";
             }
             foreach(string copy in copies) {
                 string hash=SetupIO.FileHash(copy), version=SkseVersion(copy);
                 // The loader only starts the game with SKSE. Modpacks ship their own, so its version is what counts.
-                bool same=hash==pair[1], fits=same || pair[0]=="skse64_loader.exe" && version==pins[5];
+                bool same=hash==pair[1], fits=same || pair[0]=="skse64_loader.exe" && version==skse;
                 Programs.Add(pair[0]+"    SKSE "+version+(same?"":fits?T(" (공식 파일과 다름)"," (not the official file)"):T(" (미지원)"," (unsupported)"))+"    "+hash);
                 if(fits)continue;
-                problem=problem??pair[0]+" 파일이 SKSE "+pins[5]+"의 공식 파일과 다릅니다"+(version==pins[5]?"":"(지금 "+version+")")+". 공식 파일로 바꾸세요.";
-                problemEn=problemEn??pair[0]+" is not the official file of SKSE "+pins[5]+(version==pins[5]?"":" (now "+version+")")+". Replace it with the official one.";
+                problem=problem??pair[0]+" 파일이 SKSE "+skse+"의 공식 파일과 다릅니다"+(version==skse?"":"(지금 "+version+")")+". 공식 파일로 바꾸세요.";
+                problemEn=problemEn??pair[0]+" is not the official file of SKSE "+skse+(version==skse?"":" (now "+version+")")+". Replace it with the official one.";
             }
         }
         Need(problem==null,problem,problemEn);
@@ -280,9 +300,9 @@ public sealed class CoreInstall {
         roots.Add(data);
         Need(Pair(data)==null,"게임 Data에 별도의 Boost가 있습니다. 먼저 확인하세요.",
              "Another copy of Boost is present in the game Data folder.");
-        var lib=roots.Select(dir=>Path.Combine(dir,@"SKSE\Plugins",pins[3])).FirstOrDefault(p=>File.Exists(p));
-        Need(lib!=null && SetupIO.FileHash(lib)==pins[4],"Address Library 파일 확인 필요 · "+pins[3],
-             "Check Address Library · "+pins[3]);
+        var lib=roots.Select(dir=>Path.Combine(dir,@"SKSE\Plugins",pins[1])).FirstOrDefault(p=>File.Exists(p));
+        Need(lib!=null && SetupIO.FileHash(lib)==pins[2],"Address Library 파일 확인 필요 · "+pins[1],
+             "Check Address Library · "+pins[1]);
         Need(roots.Any(p=>File.Exists(Path.Combine(p,@"Scripts\SKSE.pex"))),
              "SKSE의 Scripts 폴더도 설치하세요.","Install the scripts bundled with SKSE.");
         var vc=FileVersionInfo.GetVersionInfo(Path.Combine(Environment.SystemDirectory,"msvcp140.dll"));

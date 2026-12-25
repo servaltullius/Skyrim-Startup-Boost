@@ -404,6 +404,76 @@ $dll="$game\skse64_1_5_97.dll";$bytes=[IO.File]::ReadAllBytes($dll);$bytes[0x100
 $p=New-Plan
 Assert-Result (!$p.CanStart($false) -and $p.CoreError.Contains('skse64_1_5_97.dll') -and $p.CoreError.Contains('다릅니다. ')) "changed SKSE: $($p.CoreError)"
 'PASS changed or incomplete MO2, missing, moved, damaged and other SKSE files'
+# Another Steam version, a changed original and a damaged file need different answers as well.
+$image="$game\SkyrimSE.exe";$utf16=[Text.Encoding]::Unicode
+function Set-Version([byte[]]$program,[string]$old,[string]$new){
+ # Only the text is replaced. The numeric field of Steam 1.5.97 says 1.0.0.0.
+ $text=[Text.Encoding]::GetEncoding(28591).GetString($program)
+ $from=[Text.Encoding]::GetEncoding(28591).GetString($utf16.GetBytes($old));$to=[Text.Encoding]::GetEncoding(28591).GetString($utf16.GetBytes($new.PadRight($old.Length,[char]0)))
+ Assert-Result $text.Contains($from) "no version text $old"
+ return ,[Text.Encoding]::GetEncoding(28591).GetBytes($text.Replace($from,$to))
+}
+$ae=[IO.File]::ReadAllBytes("$Games\prev\SkyrimSE.exe");$se=[IO.File]::ReadAllBytes("$Games\se\SkyrimSE.exe")
+$changed=[byte[]]$se.Clone();$changed[0x2000]=$changed[0x2000] -bxor 1
+foreach($case in @(
+ @('1.6.640',(Set-Version $ae '1.6.1170.0' '1.6.640.0'),'MO2에 연결된 게임은 1.6.640입니다. Steam 1.5.97, 1.6.1170, 1.7.104만 지원합니다.'),
+ @('1.7.99',(Set-Version $ae '1.6.1170.0' '1.7.99.0'),'MO2에 연결된 게임은 1.7.99입니다. '),
+ @('1.5.97',$changed,'SkyrimSE.exe는 1.5.97이지만 Steam 원본과 다릅니다. '),
+ @('버전 정보 없음',(Set-Version $ae '1.6.1170.0' '          '),'게임 버전을 읽지 못했습니다. '),
+ @('버전 정보 없음',[byte[]]$se[0..999999],'게임 버전을 읽지 못했습니다. '),
+ @('버전 정보 없음',[byte[]]@(),'게임 버전을 읽지 못했습니다. '))){
+ [IO.File]::WriteAllBytes($image,$case[1])
+ $p=New-Plan
+ Assert-Result (!$p.CanStart($false) -and $p.CoreError.Contains($case[2])) "game $($case[0]): $($p.CoreError)"
+ Assert-Result $p.Facts.Contains("SkyrimSE.exe    미지원 ($($case[0]))    $((Get-FileHash $image).Hash)") "record of game $($case[0]): $($p.Facts)"
+ if($case[0] -eq '1.6.640'){Save-Preview 'othergame' $true}
+}
+[IO.File]::WriteAllBytes($image,$se)
+Assert-Result (New-Plan).Facts.Contains('SkyrimSE.exe    Steam 1.5.97    ') 'the original game is not recognized'
+'PASS unsupported, changed and damaged game files'
+# Steam 1.6.1170 has two accepted SKSE releases. Both files have to come from the same one.
+[IO.File]::WriteAllBytes($image,$ae)
+[IO.File]::Delete("$files\mods\Rooted\Root\skse64_loader.exe")
+[IO.File]::Copy("$Games\prev\Data\SKSE\Plugins\versionlib-1-6-1170-0.bin","$files\mods\SKSE\SKSE\Plugins\versionlib-1-6-1170-0.bin")
+$dll="$game\skse64_1_6_1170.dll";$skse=@{}
+foreach($v in @('2.2.8','prev'),@('2.2.6','prev226')){$skse[$v[0]]=@([IO.File]::ReadAllBytes("$Games\$($v[1])\skse64_loader.exe"),[IO.File]::ReadAllBytes("$Games\$($v[1])\skse64_1_6_1170.dll"))}
+function Set-Skse($start,$library){
+ foreach($file in @($loader,$start),@($dll,$library)){if($null -eq $file[1]){[IO.File]::Delete($file[0])}else{[IO.File]::WriteAllBytes($file[0],[byte[]]$file[1])}}
+}
+function Set-Build([byte[]]$program,[byte]$build){
+ # The last part of the numeric file version, 0.2.2.x.
+ $text=[Text.Encoding]::GetEncoding(28591).GetString($program)
+ $at=$text.IndexOf([Text.Encoding]::GetEncoding(28591).GetString([byte[]](0xBD,4,0xEF,0xFE)))
+ Assert-Result ($at -gt 0 -and $program[$at+12] -in 6,8) 'no numeric SKSE version'
+ $copy=[byte[]]$program.Clone();$copy[$at+12]=$build
+ return ,$copy
+}
+$changed=[byte[]]$skse['2.2.6'][1].Clone();$changed[0x1000]=$changed[0x1000] -bxor 1
+foreach($case in @(
+ @('2.2.8 loader on 2.2.6',$skse['2.2.8'][0],$skse['2.2.6'][1],'skse64_loader.exe 파일이 SKSE 2.2.6의 공식 파일과 다릅니다(지금 2.2.8). '),
+ @('2.2.6 loader on 2.2.8',$skse['2.2.6'][0],$skse['2.2.8'][1],'skse64_loader.exe 파일이 SKSE 2.2.8의 공식 파일과 다릅니다(지금 2.2.6). '),
+ @('changed 2.2.6',$skse['2.2.6'][0],$changed,'skse64_1_6_1170.dll 파일이 SKSE 2.2.6의 공식 파일과 다릅니다. '),
+ @('only the 2.2.6 loader',$skse['2.2.6'][0],$null,'skse64_1_6_1170.dll 파일이 없습니다. SKSE 2.2.6 파일을 '),
+ @('only the 2.2.6 DLL',$null,$skse['2.2.6'][1],'skse64_loader.exe 파일이 없습니다. SKSE 2.2.6 파일을 '),
+ @('no SKSE',$null,$null,'skse64_loader.exe 파일이 없습니다. SKSE 2.2.8 파일을 '),
+ @('2.2.5',(Set-Build $skse['2.2.6'][0] 5),(Set-Build $skse['2.2.6'][1] 5),'skse64_loader.exe 파일이 SKSE 2.2.8의 공식 파일과 다릅니다(지금 2.2.5). '))){
+ Set-Skse $case[1] $case[2]
+ $p=New-Plan
+ Assert-Result (!$p.CanStart($false) -and $p.CoreError.Contains($case[3])) "SKSE $($case[0]): $($p.CoreError)"
+}
+foreach($v in '2.2.8','2.2.6'){
+ Set-Skse $skse[$v][0] $skse[$v][1]
+ $p=New-Plan
+ Assert-Result ($p.CanStart($true) -and $p.Facts.Contains("skse64_loader.exe    SKSE $v    ") -and $p.Facts.Contains("skse64_1_6_1170.dll    SKSE $v    ")) "SKSE $v rejected: $($p.CoreError) $($p.OptionError)"
+}
+$null=$p.Execute('install',$true);$p=New-Plan
+Assert-Result ($p.Core.Active -and $p.Mo -eq 1 -and $p.Us -eq 4 -and $p.UndoOptions -and !$p.CoreError) "installation on SKSE 2.2.6: $($p.CoreError)"
+$null=$p.Execute('restore-options',$false);$null=(New-Plan).Execute('restore-core',$false)
+Assert-Result ((Get-FileHash $list).Hash -eq $originalList) 'restore on SKSE 2.2.6'
+[Qa.Resources]::AddIcon($loader,(New-Object byte[] 20000))
+$p=New-Plan
+Assert-Result ($p.CanStart($true) -and $p.Facts.Contains('skse64_loader.exe    SKSE 2.2.6 (공식 파일과 다름)')) "2.2.6 loader with another icon: $($p.CoreError)"
+'PASS SKSE 2.2.6 and 2.2.8 on 1.6.1170, mixed, changed, missing and other SKSE releases'
 if($Log){
  $buffer=New-Object Text.StringBuilder
  $status=$plan::ReadLog($Log,[datetime]::MinValue,$buffer)
