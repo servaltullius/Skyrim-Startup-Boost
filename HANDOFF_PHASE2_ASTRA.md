@@ -1,20 +1,22 @@
 # 통합 본체 인수인계
 
-2026-12-25 KST 기준이다. 이 문서는 12월 15일에 Phase 2 착수 지시서로 시작했다. 당시의 해시, 명령, 제약은 더 이상 맞지 않으므로 새로 썼다. 이전 내용은 `git log -- HANDOFF_PHASE2_ASTRA.md`에서 볼 수 있다. 회차별 근거는 각 단계의 검증 기록에 있다.
+2026-12-26 KST 기준이다. 이 문서는 12월 15일에 Phase 2 착수 지시서로 시작했다. 당시의 해시, 명령, 제약은 더 이상 맞지 않으므로 새로 썼다. 이전 내용은 `git log -- HANDOFF_PHASE2_ASTRA.md`에서 볼 수 있다. 회차별 근거는 각 단계의 검증 기록에 있다.
 
 ## 현재 상태
 
-배포 기준은 1.2.3.11 RC 12 Full이다. Steam 1.5.97, 1.6.1170, 1.7.104를 지원한다. RC 11까지 시험하지 않아 꺼 두었던 모드별 가속을 1.5.97과 1.7.104에서 켰고, Wheeler Refined 1.3.4의 아이콘을 세 게임 버전에서 미리 만든다. 1.6.1170의 나머지 처리는 1.2.3.9와 같다. 도우미 9가 설치하며, 공통 가속에서 파일 읽기가 빠진 이유를 보여 준다. [설치 안내](startup/suite/options/Full.md) · [본체 안내](startup/suite/docs/RC12.md) · [검증](verification/suitePhase3/RESULTS.md#rc-12-full-본체-12311-도우미-9)
+배포 기준은 1.2.3.12 RC 13 Full이다. Steam 1.5.97, 1.6.1170, 1.7.104를 지원한다. 가속하는 모드는 RC 12와 같고, 대형 프로필에서 한 번씩 잰 시작 시간도 비슷했다. RC 12를 공개한 뒤 다시 받은 검수의 지적을 고쳤다. 도우미 10은 1.5.97과 1.6.1170에서 게임 폴더에 둔 Compass Navigation Overhaul의 대기가 남는 이유를 알려 주고, 여러 스레드가 겹친 정상 동작을 오류로 표시하지 않는다. [설치 안내](startup/suite/options/Full.md) · [본체 안내](startup/suite/docs/RC13.md) · [검증](verification/suitePhase3/RESULTS.md#rc-13-full-본체-12312-도우미-10)
 
-공개된 최신판은 [1.2.3.11 RC 12 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.11-rc.12) 사전 릴리스다. 앞선 판은 [1.2.3.9 RC 11 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.9-rc.11)(2026-12-25), [1.2.3.9 RC 10 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.9-rc.10)(2026-12-25)과 [1.2.3.8 RC 9 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.8-rc.9)이다(2026-12-23). RC 4부터 RC 7까지는 본체 1.2.3.6을 함께 쓴다.
+공개된 최신판은 [1.2.3.12 RC 13 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.12-rc.13) 사전 릴리스다. 앞선 판은 [1.2.3.11 RC 12 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.11-rc.12)(2026-12-26), [1.2.3.9 RC 11 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.9-rc.11)(2026-12-25), [1.2.3.9 RC 10 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.9-rc.10)(2026-12-25)과 [1.2.3.8 RC 9 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.8-rc.9)이다(2026-12-23). RC 4부터 RC 7까지는 본체 1.2.3.6을 함께 쓴다.
 
 | 구성 | 파일 | SHA-256 |
 |---|---|---|
+| RC 13 본체 DLL | `ActiveStartupSuite.dll` | `4C49DF5A1C6D743C8A5611815E638971C586A98E1A5CB707BC218E7026890DDF` |
 | RC 12 본체 DLL | `ActiveStartupSuite.dll` | `21458C9D955D3F536C3DDB948D25369EF7874BCC8DA2CE486378405633690A7D` |
 | RC 10·RC 11 본체 DLL | `ActiveStartupSuite.dll` | `F1C39A5E4C7112F13EC9128510398F5F8F3633F92F4F45EE22D6FBC55CCB12FC` |
 | RC 8·RC 9 본체 DLL | `ActiveStartupSuite.dll` | `C4BFAA9B9AD0EA1EB75269AFAE1E2EC78DE8A2273C492F263090930E5833647A` |
 | RC 4~RC 7 본체 DLL | `ActiveStartupSuite.dll` | `3F0164C0B5D8483DF49E72FA85A86EA00915664228DBB8C7676A4FE4B759E47A` |
 | 본체 INI (공통) | `ActiveStartupSuite.ini` | `8CBC8B2402DB5076EA5D59B33D4C2A7888B60F72892D9985FE4D6F07F1C45D16` |
+| RC 13 Full ZIP | `Boost-Full-1.2.3.12-rc.13.zip` | `FFF6EA3D588B5E652A4B367BE332852CBAE3F5C855F310E26584C049240535BA` |
 | RC 12 Full ZIP | `Boost-Full-1.2.3.11-rc.12.zip` | `9BA2B1B975ABA6FAA6039A7E87F1EF832B1C728E18B177B2AD73EDE5EA971E19` |
 | RC 11 Full ZIP | `Boost-Full-1.2.3.9-rc.11.zip` | `B06CDC19DC3A51023E6483F26065189F7669ED9CDE227BE4751D65146E8E27D2` |
 | RC 10 Full ZIP | `Boost-Full-1.2.3.9-rc.10.zip` | `C08A8CE34EF5B5D42826C5664F5EEA7ED1B3A0CBC61B715E1EED0372BCD7F170` |
@@ -46,7 +48,7 @@ RC 8 Full의 적용 전후는 대형 프로필에서 번갈아 3번씩 쟀다. �
 | OAR 사전 탐색 | 이름 검색과 정렬 갱신은 원본 OAR 3.2.1에서 동작한다. `OarProjects`와 `OarBatch`는 이 버전에서 적용되지 않는다. | `OarNameScan` 외 |
 | 공개 라이선스 | GPL-3.0-or-later로 정했다. [LICENSE](LICENSE) | 해당 없음 |
 
-기본 INI에는 모듈 27개가 있다. 1.7.104에서는 `CompassWait`를 제외한 26개다. 목록은 `SuiteConfig.h`의 `native104`에 있다. 모드별 적용 버전은 [RC 12 안내](startup/suite/docs/RC12.md)를 따른다.
+기본 INI에는 모듈 27개가 있다. 1.7.104에서는 `CompassWait`를 제외한 26개다. 목록은 `SuiteConfig.h`의 `native104`에 있다. 모드별 적용 버전은 [RC 13 안내](startup/suite/docs/RC13.md)를 따른다.
 
 ## 소스 위치
 
@@ -57,14 +59,14 @@ RC 8 Full의 적용 전후는 대형 프로필에서 번갈아 3번씩 쟀다. �
 
 ## 빌드와 검사
 
-[빌드 안내](BUILD-BOOST.md)의 RC 12, RC 11, RC 10, RC 8, RC 7, Test 6 절을 차례로 읽는다. VS 2026의 MSVC 14.50과 별도 빌드 루트를 쓴다. 다시 빌드한 DLL은 해시가 달라질 수 있으며 패키지 도구는 실측한 해시만 받는다. 본체를 바꾸면 세 런타임 시험과 대형 프로필 시험을 다시 한 뒤 고정 해시를 갱신한다.
+[빌드 안내](BUILD-BOOST.md)의 RC 13, RC 12, RC 11, RC 10, RC 8, RC 7, Test 6 절을 차례로 읽는다. VS 2026의 MSVC 14.50과 별도 빌드 루트를 쓴다. 다시 빌드한 DLL은 해시가 달라질 수 있으며 패키지 도구는 실측한 해시만 받는다. 본체를 바꾸면 세 런타임 시험과 대형 프로필 시험을 다시 한 뒤 고정 해시를 갱신한다.
 
 ```powershell
 python -B -X utf8 -m unittest discover -s tests -p "test_*.py"
-python -B tests/check_universal_exports.py --rc12 <DLL>
+python -B tests/check_universal_exports.py --rc13 <DLL>
 ```
 
-RC 10과 RC 11의 본체는 `--rc10`, RC 8과 RC 9의 본체는 `--rc8`로 확인한다.
+RC 12의 본체는 `--rc12`, RC 10과 RC 11의 본체는 `--rc10`, RC 8과 RC 9의 본체는 `--rc8`로 확인한다.
 
 공개 저장소의 CI는 `main` 푸시, PR, 수동 실행에서만 돈다. RC 브랜치 `codex/mod-update-compat`에 푸시해도 자동으로 돌지 않는다.
 

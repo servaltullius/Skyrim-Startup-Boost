@@ -15,6 +15,7 @@ public sealed class RunResults {
         public State Status=State.Unknown;
         public State? TextStatus;
         public string Reason,TextReason,Cause;
+        internal string Route,Record;
         public long Uses,Checks,TextUses;
         public bool Reported;
         public readonly bool Extra;
@@ -30,7 +31,7 @@ public sealed class RunResults {
         // launch and the mod works as usual, so there is nothing for the user to check.
         public bool Unsupported {get{return (Status==State.Off || Status==State.Partial) &&
             (Cause=="unsupported" || Cause=="unsupported_path" || Cause=="no_unique_expression");}}
-        // Another thread used the same OAR routine, so the core handed the rest back to the mod. Nothing went wrong.
+        // Another thread used the same routine, so the core handed the rest back to the mod. Nothing went wrong.
         public bool Shared {get{return (Status==State.Off || Status==State.Partial) && Cause=="other_thread";}}
         public bool NeedsReview {get{return Failed || Status==State.Incomplete || TextStatus==State.Incomplete ||
             !Unsupported && !Shared && (Status==State.Partial || Status==State.Off && !ExpectedSkip || TextStatus==State.Off);}}
@@ -67,6 +68,8 @@ public sealed class RunResults {
                             "Skipped due to the game version or an existing route. No reinstall needed.");
                     if(Cause=="runtime")return T("이 게임 버전에서는 가속하지 않습니다. 이 모드를 쓴다면 SKSE 로그에서 모드가 로드됐는지 확인하세요. 재설치할 필요가 없습니다.",
                         "Not accelerated on this game version. If you use this mod, check the SKSE log to see whether it loaded. No reinstall is needed.");
+                    if(Cause=="loaded_first")return T("모드가 Boost보다 먼저 로드되어 시작할 때의 6초 대기가 그대로 남았습니다. 모드가 게임의 Data 폴더에 있다면 MO2에 설치하세요. 모드는 정상 작동합니다.",
+                        "The mod loaded before Boost, so its 6 second wait at startup is still there. If it is in the Data folder of the game, install it through MO2. The mod itself works.");
                     if(Cause=="memory" || Cause=="unready" || Cause=="worker")
                         return T("이번에는 원래 처리를 사용했습니다. 다른 프로그램을 닫고 다음 실행에서 확인하세요.",
                             "Used the original function. Close other programs and check the next run.");
@@ -91,7 +94,7 @@ public sealed class RunResults {
             }
         }
     }
-    // The mods that Docs/RC12.md lists and the file each one is recognized by. RDF also needs PGLite.
+    // The mods that Docs/RC13.md lists and the file each one is recognized by. RDF also needs PGLite.
     // SkyPatcher is left out: one exact DLL build is accelerated, so finding the file says little.
     public static readonly string[][] Targets={
         new[]{"Modex","Modex.dll"},new[]{"KID","po3_KeywordItemDistributor.dll"},new[]{"Photo Mode","po3_PhotoMode.dll"},
@@ -256,9 +259,11 @@ public sealed class RunResults {
         }
         // Only normalized identifiers and counters can reach the shareable summary.
         string description=text && verdict==State.Idle?T("문자 변환 대상 없음","No eligible text"):Caption(verdict);
-        note.AppendLine((text?"TEXT ":"")+id+(text?"":" / "+route)+"    "+description+
+        string record=(text?"TEXT ":"")+id+(text?"":" / "+route)+"    "+description+
             "    "+state+(text?" · restored="+get("restored"):" · "+why)+
-            "    used="+get("used")+" different="+get("different")+" checked="+get("checked"));
+            "    used="+get("used")+" different="+get("different")+" checked="+get("checked");
+        if(!text){item.Route=route;item.Record=record;}
+        note.AppendLine(record);
     }
     static long Number(string line,string key) {
         long n;
@@ -288,7 +293,7 @@ public sealed class RunResults {
         } else {
             if(icons[4]+icons[5]+spans[4]+spans[5]>0 || !Regex.IsMatch(end[0],@"\bPIXEND1 false \d+\s*$")){Problem(item);return;}
             long fast=icons[3]>0?icons[3]:spans[3],compared=icons[2]+spans[2];
-            if(item.Status!=State.Used && item.Status!=State.Missing && item.Status!=State.Incomplete) {
+            if(item.Status!=State.Used && item.Status!=State.Partial && item.Status!=State.Missing && item.Status!=State.Incomplete) {
                 if(fast>0) {
                     // Keep the reason why the other step did not run, unless the game version leaves it out by design.
                     item.Status=item.Status==State.Off && !item.ExpectedSkip?State.Partial:State.Used;
@@ -303,14 +308,18 @@ public sealed class RunResults {
     }
     // The core marks both of these cases with the same reason: a hook that stayed in place, which is an error, and
     // a second thread, after which it only used the original. The result record of the feature tells them apart.
+    // IMAGE_RESULT covers the svg and wic routes only, so an error of the wic_icons route of Photo Mode 3 stays.
     void SecondThread(Func<string,string[]> find,StringBuilder note) {
-        foreach(var pair in new[]{new[]{"OARNames","OAR_NAMES_RESULT"},new[]{"OARRefresh","OAR_REFRESH_RESULT"}}) {
+        foreach(var pair in new[]{new[]{"OARNames","OAR_NAMES_RESULT"},new[]{"OARRefresh","OAR_REFRESH_RESULT"},
+            new[]{"Modex","MODEX_CELL_RESULT"},new[]{"Wheeler","IMAGE_RESULT"},new[]{"PhotoMode","IMAGE_RESULT"}}) {
             var item=items.First(x=>x.Id==pair[0]);var rows=find(pair[1]);
-            if(item.Status!=State.Error || item.Cause!="lifetime" || rows.Length!=1 || Number(rows[0],"other")!=1 ||
-                Number(rows[0],"different")!=0 || Number(rows[0],"disable")!=0)continue;
+            if(item.Status!=State.Error || item.Cause!="lifetime" || item.Route!=routes[item.Id] || rows.Length!=1 ||
+                Number(rows[0],"other")!=1 || Number(rows[0],"disable")!=0 ||
+                pair[1]!="IMAGE_RESULT" && Number(rows[0],"different")!=0)continue;
             item.Status=item.Uses>0?State.Partial:State.Off;item.Cause="other_thread";Failures--;
             item.Reason=T("다른 작업과 겹쳐 원래 방식 사용","Shared with another thread");
-            note.AppendLine(item.Id+"    "+Caption(item.Status)+"    "+item.Reason);
+            note.Replace(item.Record,item.Id+" / "+item.Route+"    "+Caption(item.Status)+"    "+item.Reason+
+                "    used="+item.Uses+" different=0 checked="+item.Checks);
         }
     }
     static void Work(Entry item,long n,bool audit) {
@@ -329,10 +338,10 @@ public sealed class RunResults {
     // These earlier integrations emit only start/finish records. Registration
     // alone, including exit protection, does not prove any work took place.
     public void Complete(string log,string pid,StringBuilder note,string launch) {
-        var records=log.Split('\n').Where(l=>Regex.IsMatch(l,@"\b(KID_INDEX|KID_DONE|KID_FILTER|OAR_BATCH_START|OAR_BATCH|OAR_DONE|RDF_PROBE|RDF_RESULT|FCL_COMPLETION|FCL_DONE|CNO_WAIT|CNO_DONE|FORM1|FORMEND1|StartupForms|PIXIMAGE1|PIXLINE1|OAR_NAMES_RESULT|OAR_REFRESH_RESULT|PIXEND1) ")).ToList();
+        var records=log.Split('\n').Where(l=>Regex.IsMatch(l,@"\b(KID_INDEX|KID_DONE|KID_FILTER|OAR_BATCH_START|OAR_BATCH|OAR_DONE|RDF_PROBE|RDF_RESULT|FCL_COMPLETION|FCL_DONE|CNO_WAIT|CNO_DONE|FORM1|FORMEND1|StartupForms|PIXIMAGE1|PIXLINE1|OAR_NAMES_RESULT|OAR_REFRESH_RESULT|MODEX_CELL_RESULT|IMAGE_RESULT|PIXEND1) ")).ToList();
         Func<string,string[]> find=key=>records.Where(l=>Regex.IsMatch(l,@"\b"+key+" ")).ToArray();
-        Pixels(find,note);
         SecondThread(find,note);
+        Pixels(find,note);
         Action<string,string,string,string,string,string> inspect=(id,name,task,start,end,count)=>{
             bool kid=id=="KID",batch=id=="OARBatch",rdf=id=="RDF";
             var a=find(start);var b=find(end);
@@ -379,6 +388,9 @@ public sealed class RunResults {
             }
             long n=Number(b[b.Length-1],count);
             if(n<0)return;
+            if(n==0 && Regex.IsMatch(b[0],@"\breason=loaded_first\b")) {
+                row.Status=State.Off;row.Cause="loaded_first";row.Reason=T("모드가 먼저 로드됨","The mod loaded first");return;
+            }
             if(kid && (Number(b[0],"total")<n || Number(b[0],"candidates")<n)) {
                 row.Reason=T("필터 통계가 불완전함","Incomplete filter counters");return;
             }

@@ -46,7 +46,7 @@ namespace startup::suite::PgRules {
         const int disabled=call.change(false)?0:1;
         const auto trial=turn.finish();
         compat::pg.finish(trial.audit,trial.checked,trial.used,trial.different,disabled!=0);
-        SKSE::log::info("PG_RULE_RESULT visits={} eligible={} used={} checked={} matched={} different={} other=0 disable={} sequence={:016x}",
-            trial.visits,trial.eligible,trial.used,trial.checked,trial.matched,trial.different,disabled,trial.sequence);
+        SKSE::log::info("PG_RULE_RESULT visits={} eligible={} used={} checked={} matched={} different={} passed={} disable={} sequence={:016x}",
+            trial.visits,trial.eligible,trial.used,trial.checked,trial.matched,trial.different,trial.passed,disabled,trial.sequence);
     }
 }

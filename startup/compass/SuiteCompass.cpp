@@ -12,7 +12,7 @@ namespace startup::suite::CompassWait {
         uintptr_t returnSite{};
         std::atomic<bool> pending{};
         std::atomic_uint hits{};
-        bool installed{};
+        bool installed{},loadedFirst{};
         HMODULE borrowed{};
         constexpr auto library=L"CompassNavigationOverhaul.dll";
         constexpr auto supported="4449723B381FA111FA8F21BFDE4E899DCE53001308F0CC1920C55033BF0F51BA";
@@ -102,6 +102,9 @@ namespace startup::suite::CompassWait {
     void start() {
         // Only the private std::this_thread::sleep_for<seconds> instantiation
         // at CNO's startup call. Never change OS waits or another caller.
+        // SKSE loads the game folder before the files that MO2 adds. A CNO in
+        // there has already waited when a core in MO2 gets here.
+        loadedFirst=GetModuleHandleW(library)!=nullptr;
         if (!prepare()) {
             SKSE::log::info("CNO_WAIT skipped=absent_or_unsupported");
             return;
@@ -127,7 +130,8 @@ namespace startup::suite::CompassWait {
         pending=false;
         if (installed) {
             auto status=SuiteMinHook::disableTargets({&target,1});
-            SKSE::log::info("CNO_DONE skipped_waits={} disable={}",hits.load(),int(status));
+            SKSE::log::info("CNO_DONE skipped_waits={} disable={}{}",hits.load(),int(status),
+                            loadedFirst && !hits ? " reason=loaded_first" : "");
             if (status!=MH_OK) return;
             installed=false;
         }

@@ -98,7 +98,7 @@ class FullPlaythrough(unittest.TestCase):
             "PIXEND1 false 0", "GRAPHICS_END queued=11 compiled=11 failed=0",
             "BSA_RESULT parsed=5 cancelled=false error=false complete=true", "RDF_RESULT calls=5",
             "OAR_NAMES_RESULT fallback=0 different=0 other=0 disable=0",
-            "MODEX_CELL_RESULT different=0 other=0 disable=0", "PG_RULE_RESULT different=0 other=0 disable=0",
+            "MODEX_CELL_RESULT different=0 other=0 disable=0", "PG_RULE_RESULT different=0 passed=0 disable=0",
             "IMAGE_RESULT ready=1 other=0 disable=0", "MENU_FACE_RESULT ready=1 different=0 other=0 disable=0",
             "LIVE_WALK_RESULT different=0 failed=0 restored=1", "StartupForms idle: mode",
             "OAR_PROJECTS skipped=absent_or_unsupported", "OAR_DISCOVERY skipped=absent_or_unsupported",

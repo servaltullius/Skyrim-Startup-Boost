@@ -65,23 +65,47 @@ static class SetupResultsTests {
         Require(!warning && r.Get("Wheeler").Uses==1829,"An older pixel plugin beside the early icons is not an error");
         Require(Read(idle+"\nSUITE_MODULE1 module=WheelerPixels callback_failed=1").Get("Wheeler").Failed && warning,"A failed pixel module");
     }
-    // A second thread sends the rest of the OAR work to the mod's own code. The core reports it like a hook that stayed in place.
+    // A second thread sends the rest of the work to the mod's own code. The core reports it like a hook that stayed in place.
     static void SecondThread() {
         const string names="SUITE_COMPAT feature=OARNames route=first_match state=error reason=lifetime checked=16 used=900 different=0",
             end="OAR_NAMES_RESULT loops=121 visits=26721 checked=16 skipped=900 possible=9000 largest=1719 fallback=0 different=0 other=1 disable=0";
         var r=Read(names+"\n"+end);
         Require(!warning && r.ReviewCount==0 && r.Get("OARNames").Status==State.Partial && r.Get("OARNames").Uses==900 &&
             r.Get("OARNames").Guidance.Contains("할 일은 없습니다") && detail.ToString().Contains("다른 작업과 겹쳐"),"A second thread is not an error");
+        Require(!detail.ToString().Contains("오류") && !detail.ToString().Contains("lifetime"),"The record still calls a second thread an error");
         r=Read((names+"\n"+end).Replace("used=900","used=0"));
         Require(!warning && r.ReviewCount==0 && r.Get("OARNames").Status==State.Off && r.Active==0,"A second thread before any use");
         r=Read(names.Replace("OARNames route=first_match","OARRefresh route=sort")+"\nOAR_REFRESH_RESULT visits=9 eligible=9 checked=9 different=0 other=1 disable=0");
         Require(!warning && r.ReviewCount==0 && r.Get("OARRefresh").Status==State.Partial,"A second thread in the sort");
         foreach(string bad in new[]{names,names+"\n"+end.Replace("disable=0","disable=5"),names+"\n"+end.Replace("other=1","other=0"),names+"\n"+end+"\n"+end,
                 names+"\n"+end.Replace("different=0","different=1"),names.Replace("different=0","different=1")+"\n"+end,names+"\n"+names+"\n"+end,
-                names+"\nOAR_NAMES_RESULT busy=1 disable=0",names.Replace("lifetime","error")+"\n"+end}) {
+                names+"\nOAR_NAMES_RESULT busy=1 disable=0",names.Replace("lifetime","error")+"\n"+end,
+                names+"\n"+end.Replace(" different=0",""),names+"\n"+end.Replace("different=0","different=x")}) {
             r=Read(bad);
             Require(warning && r.Get("OARNames").Failed && r.ReviewCount==1,"A real problem hidden as a second thread");
         }
+        const string cells="MODEX_CELL_RESULT visits=90 eligible=80 used=70 checked=10 records=900 named=800 different=0 other=1 disable=0 sequence=1cc94d810c1d0693",
+            pictures="IMAGE_RESULT ready=1 other=1 disable=0";
+        foreach(var x in new[]{new[]{"Modex","cell_stream",cells},new[]{"Wheeler","svg",pictures},new[]{"PhotoMode","wic",pictures}}) {
+            string row="SUITE_COMPAT feature="+x[0]+" route="+x[1]+" state=error reason=lifetime checked=10 used=70 different=0";
+            r=Read(row+"\n"+x[2]);
+            Require(!warning && r.ReviewCount==0 && r.Get(x[0]).Shared && r.Get(x[0]).Uses==70,x[0]+" with a second thread");
+            foreach(string bad in new[]{row,row+"\n"+x[2].Replace("disable=0","disable=1"),row+"\n"+x[2].Replace("other=1","other=0"),
+                    row.Replace("different=0","different=1")+"\n"+x[2],row+"\n"+x[2].Split(' ')[0]+" busy=1 disable=0"})
+                Require(Read(bad).Get(x[0]).Failed && warning,x[0]+" hides a real problem");
+        }
+        // The startup icons of Photo Mode 3 leave their hook earlier. IMAGE_RESULT says nothing about that hook.
+        const string early="SUITE_COMPAT feature=PhotoMode route=wic_icons state=error reason=lifetime checked=8 used=60 different=0\n",
+            wheel="SUITE_COMPAT feature=Wheeler route=svg state=error reason=lifetime checked=10 used=70 different=0\n";
+        r=Read(early+wheel+pictures);
+        Require(warning && r.Get("PhotoMode").Failed && r.Get("Wheeler").Shared && r.ReviewCount==1,"A second thread in Wheeler hides a hook that stayed in Photo Mode");
+        Require(detail.ToString().Contains("PhotoMode / wic_icons    오류") && !detail.ToString().Contains("Wheeler / svg    오류"),"The record mixes up the two features");
+        const string colors="PIXIMAGE1 67 17563648 16 51 0 0 0 6984500\nPIXLINE1 32390 7180298 1055 31335 0 0 0 2348300\nPIXEND1 false 0\n",
+            icons="SUITE_COMPAT feature=Wheeler route=svg state=error reason=lifetime checked=0 used=0 different=0\n";
+        r=Read(colors+icons+pictures);
+        Require(!warning && r.ReviewCount==0 && r.Get("Wheeler").Status==State.Partial && r.Get("Wheeler").Uses==51,"The icon colors still count");
+        r=Read(colors+icons.Replace("used=0","used=70")+pictures);
+        Require(!warning && r.Get("Wheeler").Shared && r.Get("Wheeler").Uses==70,"Early icons keep their own count beside a second thread");
     }
     // Only a file in SKSE\Plugins counts, from any provider, and RDF needs both of its files.
     static void Supported(string root) {
@@ -213,6 +237,10 @@ static class SetupResultsTests {
         Require(r.Get("KID").Status==State.Unknown && r.Get("CNO").Status==State.Idle && r.Get("OARBatch").Uses==12,"Cumulative counters");
         Require(r.Extras==1 && r.Active==0 && r.ReviewCount==0,"Extra is counted separately");
         Require(r.Diagnostics().Contains("OAR · 일괄 처리") && r.Diagnostics().Contains("12회"),"Diagnostic auxiliary count");
+        const string first="CNO_WAIT installed=true\nCNO_DONE skipped_waits=0 disable=0 reason=loaded_first";
+        r=Read(first);
+        Require(!warning && r.Get("CNO").Status==State.Off && r.ReviewCount==1 && r.Get("CNO").Guidance.Contains("MO2에 설치"),"A mod that loads before the core");
+        Require(Read(first.Replace("waits=0","waits=1")).Get("CNO").Uses==1 && Read(first.Replace("disable=0","disable=7")).Get("CNO").Failed,"Only a wait that was not skipped");
         r=Read("FORM1 7401 false 26\nFORMEND1 42 20 22 2 20 0 0 0 0 0 false 21 150\nRDF_PROBE installed=1 audit=false\n"+
             "RDF_RESULT calls=18 hits=10 released=10 different=0 invalid=0\nFCL_COMPLETION installed=1 audit=0\nFCL_DONE skipped=1 disable=0");
         Require(r.Get("SkyPatcher").Uses==20 && r.Get("RDF").Uses==10 && r.Get("FCL").Uses==1,"Auxiliary evidence");

@@ -25,6 +25,8 @@ class Runtime7(unittest.TestCase):
         self.assertNotIn(installed.RC10_DLL, installed.PRIVATE_BUILDS)
         self.assertEqual(installed.RC12_DLL, pn.BUILDS[pn.RC12].lower())
         self.assertNotIn(installed.RC12_DLL, installed.PRIVATE_BUILDS)
+        self.assertEqual(installed.RC13_DLL, pn.BUILDS[pn.RC13].lower())
+        self.assertNotIn(installed.RC13_DLL, installed.PRIVATE_BUILDS)
         with TemporaryDirectory() as tmp, patch.object(pkg, 'pe_exports', return_value=pkg.EXPORTS):
             folder = Path(tmp)
             (folder / 'ActiveStartupSuite.dll').write_bytes(b'LoaderWindow1')
@@ -65,9 +67,10 @@ class Runtime7(unittest.TestCase):
                 check_rc_routes(bad, "ae")
         with self.assertRaises(ValueError):
             check_rc_routes(stock + guard, "prev")
-        check_rc_routes(stock, "ae", release=pn.RC12)
-        with self.assertRaises(ValueError):
-            check_rc_routes(stock + guard, "ae", release=pn.RC12)
+        for latest in (pn.RC12, pn.RC13):
+            check_rc_routes(stock, "ae", release=latest)
+            with self.assertRaises(ValueError):
+                check_rc_routes(stock + guard, "ae", release=latest)
 
     def test_rc_mod_update_does_not_count_fallback_as_active(self):
         sample = "\n".join(
@@ -89,11 +92,11 @@ class Runtime7(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, '1.7.104'):
                 check_features(Path(), text, 'ae')
         compass = ' module=CompassWait native=runtime_170104'
-        for latest in (pn.RC8, pn.RC10, pn.RC12):
+        for latest in (pn.RC8, pn.RC10, pn.RC12, pn.RC13):
             check_features(Path(), line + compass, 'ae', latest)
             with self.assertRaisesRegex(ValueError, 'Compass ran'):
                 check_features(Path(), line + compass + '\nCNO_WAIT installed=true', 'ae', latest)
-        for text, release in ((line, pn.RC12), (line, pn.RC10), (line, pn.RC8), (line + ' ' + skip, pn.RC8),
+        for text, release in ((line, pn.RC13), (line, pn.RC12), (line, pn.RC10), (line, pn.RC8), (line + ' ' + skip, pn.RC8),
                               (line + ' ' + skip + compass, pn.RC8), (line + ' ' + skip + compass, pn.RC4)):
             with self.assertRaisesRegex(ValueError, '1.7.104'):
                 check_features(Path(), text, 'ae', release)

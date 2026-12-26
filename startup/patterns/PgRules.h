@@ -32,7 +32,7 @@ namespace startup::suite::PgRules {
         return std::wstring_view(lower,path.size()).find(std::wstring_view(literal,term.size()))==std::wstring_view::npos;
     }
     struct Trial {
-        std::uint64_t visits{},eligible{},checked{},used{},different{},matched{};
+        std::uint64_t visits{},eligible{},checked{},used{},different{},matched{},passed{};
         std::uint64_t sequence{14695981039346656037ull};
         bool audit{};
         void feed(std::wstring_view s) noexcept {
@@ -64,6 +64,7 @@ namespace startup::suite::PgRules {
     class Turn {
         std::mutex busy;
         std::atomic<std::uint32_t> only{};
+        std::atomic<std::uint64_t> passed{};
         bool open{};
         Trial trial;
     public:
@@ -77,6 +78,7 @@ namespace startup::suite::PgRules {
         Trial finish() {
             std::scoped_lock lock(busy);
             open=false;
+            trial.passed=passed.load(std::memory_order_relaxed);
             return trial;
         }
         template<class Native>
@@ -85,6 +87,7 @@ namespace startup::suite::PgRules {
             if (path && rule && (!owner || owner==thread)) {
                 std::unique_lock lock(busy,std::try_to_lock);
                 if (lock && open) return trial.apply(path,rule,native);
+                if (!lock) passed.fetch_add(1,std::memory_order_relaxed);
             }
             return native(path,rule);
         }

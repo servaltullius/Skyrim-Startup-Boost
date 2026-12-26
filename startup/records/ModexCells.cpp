@@ -160,6 +160,11 @@ namespace startup::suite::ModexCells {
         Site inspect() {
             return Reader{{PluginImage::mapped(GetModuleHandleW(L"Modex.dll"))}}.find();
         }
+        // Nothing will ask for the index any more. Stop it if it still runs.
+        void drop() {
+            if (std::exchange(waiting,false)) take();
+            source.reset();
+        }
     }
 
 #ifdef STARTUP_RUNTIME_170104
@@ -197,7 +202,7 @@ namespace startup::suite::ModexCells {
         if (!waiting) source=take();
         site=inspect();
         if (!site || (!source && !waiting)) {
-            source.reset();
+            drop();
 #ifdef STARTUP_RUNTIME_170104
             text::start(Module::ModexCells);
 #endif
@@ -228,7 +233,7 @@ namespace startup::suite::ModexCells {
             },[] { return inspect()==site; },[](HookAttempt& trace) {
                 return SuiteMinHook::enableTargets(targets,&trace);
             },report)) {
-            source.reset();
+            drop();
             compat::cells.report("hook",0,0,0,unsafe);
 #ifdef STARTUP_RUNTIME_170104
             if (!unsafe) text::start(Module::ModexCells);
@@ -262,8 +267,7 @@ namespace startup::suite::ModexCells {
         const bool failed=end.other || disabled!=MH_OK;
         if (source || waiting) compat::cells.finish(audit,checked,used,different,failed);
         else compat::cells.report("unready",0,0,0,failed);
-        if (std::exchange(waiting,false)) take();  // Modex never asked. Stop the index.
-        source.reset();
+        drop();
         SKSE::log::info("MODEX_CELL_RESULT visits={} eligible={} used={} checked={} records={} named={} different={} other={} disable={} sequence={:016x}",
             visits,eligible,used,checked,recordsSeen,named,different,int(end.other),int(disabled),sequence.value);
     }

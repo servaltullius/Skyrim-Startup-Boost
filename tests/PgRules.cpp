@@ -35,7 +35,8 @@ static int threads() {
         elsewhere([&] {inner=taken.apply(GetCurrentThreadId(),L"a.nif",L"*.nif",PathMatchSpecW);});
         return PathMatchSpecW(path,rule);
     });
-    if (!inner || taken.finish().visits!=1) return 23;
+    const auto held=taken.finish();
+    if (!inner || held.visits!=1 || held.passed!=1) return 23;
 
     // A worker comes first, as in PGLite. The data thread still uses the rules.
     Turn shared;
@@ -52,7 +53,7 @@ static int threads() {
     });
     for (auto& worker:workers) worker.join();
     const auto sum=shared.finish();
-    if (wrong || sum.different || !sum.used || sum.used+sum.checked!=sum.eligible || sum.visits<=1 || sum.visits>240001) return 24;
+    if (wrong || sum.different || !sum.used || sum.used+sum.checked!=sum.eligible || sum.visits<=1 || sum.visits+sum.passed!=240001) return 24;
     std::puts("PASS PGLite turns: one owner, a taken turn, a worker first, four threads and closed sessions");
     return 0;
 }

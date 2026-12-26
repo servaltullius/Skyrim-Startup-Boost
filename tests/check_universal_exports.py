@@ -29,7 +29,9 @@ def check(dll, runtimes, version):
     print('PASS metadata, SKSE Query, foreign runtime and editor refusal', Path(dll).name)
 
 if __name__ == '__main__':
-    if sys.argv[1] == '--rc12':
+    if sys.argv[1] == '--rc13':
+        check(sys.argv[2], [0x01050610, 0x01064920, 0x01070680], 0x0102003C)
+    elif sys.argv[1] == '--rc12':
         check(sys.argv[2], [0x01050610, 0x01064920, 0x01070680], 0x0102003B)
     elif sys.argv[1] == '--rc10':
         check(sys.argv[2], [0x01050610, 0x01064920, 0x01070680], 0x01020039)

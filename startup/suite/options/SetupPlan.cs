@@ -163,7 +163,7 @@ public sealed class SetupPlan {
             // The installer and core are pinned together. Never report a
             // previous release as a successful launch of the installed pair.
             string build=Regex.Escape(Pins.Release.Split(' ')[0].Replace('.','-'));
-            string versions=runtime==null?"(?:1-2-3-[45689]|"+build+")":build;
+            string versions=runtime==null?"(?:1-2-3-(?:[45689]|11)|"+build+")":build;
             if(start<0 || !Regex.IsMatch(data.Substring(start),"^ActiveStartupSuite v"+versions+@"(\s|$)"))return pending;
             var last=data.Substring(start);
             var game=Regex.Match(last,@"\bSUITE_RUNTIME version=([0-9.]+)\b");

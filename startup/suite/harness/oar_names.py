@@ -137,7 +137,7 @@ def pg_evidence(mode, log, tid):
             re.search(rf"\] PG_RULES installed=1 audit={str(audit).lower()} tid={tid}$", starts[0])
             and log.index(starts[0]) < log.index(ends[0]), "Missing PGLite rule activation")
     m = re.search(r"\] PG_RULE_RESULT visits=(\d+) eligible=(\d+) used=(\d+) checked=(\d+) "
-                  r"matched=(\d+) different=0 other=0 disable=0 sequence=([a-f0-9]{16})$", ends[0])
+                  r"matched=(\d+) different=0 (?:passed|other)=0 disable=0 sequence=([a-f0-9]{16})$", ends[0])
     require(m, "PGLite rule mismatch or unsuccessful cleanup")
     visits, eligible, used, checked, matched = map(int, m.groups()[:5])
     require(visits >= eligible + matched and eligible > 1024 and eligible == used + checked and

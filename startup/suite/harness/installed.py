@@ -73,8 +73,9 @@ RC4_DLL = "3f0164c0b5d8483df49e72fa85a86ea00915664228dbb8c7676a4fe4b759e47a"
 RC8_DLL = "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a"
 RC10_DLL = "f1c39a5e4c7112f13ec9128510398f5f8f3633f92f4f45ee22d6fbc55ccb12fc"
 RC12_DLL = "21458c9d955d3f536c3ddb948d25369ef7874bcc8da2ce486378405633690a7d"
+RC13_DLL = "4c49df5a1c6d743c8a5611815e638971c586a98e1a5cb707bc218e7026890ddf"
 # These builds report the text path and the shared loader work separately.
-TEXT_BUILDS = (RC2_DLL, RC4_DLL, RC8_DLL, RC10_DLL, RC12_DLL)
+TEXT_BUILDS = (RC2_DLL, RC4_DLL, RC8_DLL, RC10_DLL, RC12_DLL, RC13_DLL)
 RC_BUILDS = (RC1_DLL, *TEXT_BUILDS)
 FULL_PAIRS = {
     FULL14: FULL14_PAIR,
@@ -563,7 +564,7 @@ FULL_RESULTS = {
     "RaceModelProbe": r"RDF_RESULT calls=[1-9]",
     "OarNameScan": r"OAR_NAMES_RESULT .*fallback=0 different=0 other=0 disable=0\b",
     "ModexCells": r"MODEX_CELL_RESULT .*different=0 other=0 disable=0\b",
-    "PgRules": r"PG_RULE_RESULT .*different=0 other=0 disable=0\b",
+    "PgRules": r"PG_RULE_RESULT .*different=0 (?:passed=\d+|other=0) disable=0\b",  # Up to core 1.2.3.11 it was other=0.
     "Images": r"IMAGE_RESULT ready=1 other=0 disable=0\b",
     "MenuFaces": r"MENU_FACE_RESULT ready=1 .*different=0 .*other=0 disable=0\b",
     "LiveWalk": r"LIVE_WALK_RESULT .*different=0 failed=0 restored=1\b",

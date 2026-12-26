@@ -1,6 +1,20 @@
-# Skyrim Startup Boost – SKSE | RC 12 and previous test releases
+# Skyrim Startup Boost – SKSE | RC 13 and previous test releases
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
+
+## RC 13 Full · 1.2.3.12
+
+RC 13 has a new core and a new setup helper. The core INI, the dependencies and the shared MO2 and USVFS files keep the RC 12 pins. A review of RC 12 after its release found three small faults. None of them changes what a mod computes. Core 1.2.3.12 and Setup 10 fix them.
+
+- `SuiteCompass.cpp` writes `reason=loaded_first` to `CNO_DONE` if Compass Navigation Overhaul loaded before the core. The mod waits 6 seconds while it loads, so the core cannot remove a wait that is already over. The helper now says so and advises MO2. Before, it said that there was nothing to do.
+- `RunResults.cs` treated a second thread in Modex, Wheeler or Photo Mode as an error and told the user to stop saving. The core only hands the rest of the work back to the mod in that case. The helper already knew this for the two boosts of Open Animation Replacer.
+- `ModexCells.cpp` now stops the background index when it cannot place its hooks. With `early=1` the index kept running until the main menu.
+
+`PG_RULE_RESULT` ended with a fixed `other=0`. It now has `passed`, the number of calls that went to Windows because another thread was inside.
+
+Use `Boost-1.2.3.12-rc.13-Sources.zip` with the Test 6 dependencies and `cellz.lib`, and build it as the RC 12 section says. Check the result with `python -B tests/check_universal_exports.py --rc13 <DLL>` and pack the MO2 archive with `python -B -X utf8 -m startup.suite.package_nexus <DLL-directory> --rc13`.
+
+For Full, put the core archive, the sources and the Test 6 dependencies in BASE/fullRC13/release/publish, create BASE/fullRC13/installer and run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC13/installer`. The output is fullRC13/release/github.
 
 ## RC 12 Full · 1.2.3.11
 
@@ -22,7 +36,7 @@ Setup 9 says why the common boost is not complete. If another plugin already rep
 
 Setup 9 also takes every public release of USVFS 0.5.7.2-pr99, alpha.1 to alpha.9, as an original. `startup/suite/options/originals.json` lists them with the archive that each one comes from. `package_full.py` compares them with the files in BASE/manager5/originals, so put the four USVFS files of each release there in a folder named after its key. The proxies and the DLLs may come from different releases, because Setup saves and restores each file by itself.
 
-For Full, put the core archive, the sources and the Test 6 dependencies in BASE/fullRC12/release/publish, create BASE/fullRC12/installer and run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC12/installer`. The output is fullRC12/release/github.
+The RC 12 kit was packed from BASE/fullRC12/release/publish by the `package_full.py` of tag `v1.2.3.11-rc.12`.
 
 ## RC 11 Full · 1.2.3.9
 
