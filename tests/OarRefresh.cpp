@@ -1,6 +1,7 @@
 // Use the actual DLL as read-only PE data. Never execute code from it.
 #include "../startup/oar/Refresh.h"
 #include "../startup/oar/RefreshSite.h"
+#include <algorithm>
 #include <array>
 #include <cstdio>
 #include <stdexcept>
@@ -57,7 +58,7 @@ static bool inputs() {
     CHECK(!order.stable(&list,true));
     mods[Order::maximum-1].priority=mods[Order::maximum-2].priority;
     CHECK(order.stable(&list,true));
-    Trial longTrial;
+    static Trial longTrial;
     longTrial.apply(nullptr,&list,countCall);
     CHECK(calls==1 && !longTrial.large && !longTrial.eligible);
     longTrial.partition=true;
@@ -99,7 +100,7 @@ static bool inputs() {
     const bool contended=order.stable(&list);
     ReleaseSRWLockShared(&list.lock);
     CHECK(!contended);
-    Trial trial;
+    static Trial trial;
     for (unsigned i=0;i<4608;++i) trial.apply(nullptr,&list,countCall);
     CHECK(calls==4098 && trial.eligible==4608 && !trial.different);
     trial.audit=true;
@@ -110,6 +111,65 @@ static bool inputs() {
     CHECK(calls==4099 && trial.eligible==4609);
     anims[0].mod=nullptr;
     CHECK(!order.stable(&list));
+    return true;
+}
+
+// The trail only fetches early. Whatever it remembers, each list gets the same answer.
+static bool trails() {
+    struct Mod { char pad[0xd8]{}; int priority{}; char rest[0x100]{}; };
+    struct Animation { char pad[0x108]{}; Mod* mod{}; };
+    struct List { SRWLOCK lock=SRWLOCK_INIT; char pad[32]{}; void** first{}; void** end{}; char rest[16]{}; };
+    static Trail trail;
+    static char objects[Trail::maximum+100];
+    for (int walk=0;walk<3;++walk) for (unsigned i=0;i<std::size(objects);++i) {
+        const auto step=trail.visit(objects+i);
+        CHECK(i<Trail::maximum?step && step->list==objects+i:!step);
+    }
+    CHECK(trail.visit(objects+5)->list==objects+5 && trail.visit(objects)->list==objects && trail.visit(objects+9)->list==objects+9);
+
+    constexpr unsigned count=600;
+    const auto area=[](std::size_t n) { return static_cast<char*>(VirtualAlloc(nullptr,n,MEM_RESERVE|MEM_COMMIT,PAGE_READWRITE)); };
+    static Trial trial;
+    static Mod mods[2]{};
+    mods[1].priority=1;
+    std::array<char*,count> pages{};
+    std::vector<List> lists(count);
+    // An animation that is gone, a list that grows and one that is in the wrong order.
+    for (unsigned i=0;i<count;++i) {
+        CHECK(pages[i]=area(4096));
+        const auto items=reinterpret_cast<void**>(pages[i]);
+        for (unsigned k=0;k<8;++k) {
+            const auto animation=reinterpret_cast<Animation*>(pages[i]+0x100+k*sizeof(Animation));
+            animation->mod=&mods[0];
+            items[k]=animation;
+        }
+        lists[i].first=items;
+        lists[i].end=items+1+i%7;
+    }
+    calls=0;
+    for (int walk=0;walk<20;++walk) for (auto& list:lists) trial.apply(nullptr,&list,countCall);
+    const auto sampled=calls;
+    CHECK(trial.eligible==20*count && sampled==trial.checked && !trial.different);
+    for (unsigned i=0;i<count;i+=2) {
+        const auto moved=area(4096);
+        CHECK(moved);
+        std::memcpy(moved,pages[i],4096);
+        for (unsigned k=0;k<8;++k) reinterpret_cast<void**>(moved)[k]=moved+0x100+k*sizeof(Animation);
+        lists[i].first=reinterpret_cast<void**>(moved);
+        lists[i].end=lists[i].first+8;
+        CHECK(VirtualFree(pages[i],0,MEM_RELEASE));
+        pages[i]=moved;
+        if (i%4==0) reinterpret_cast<Animation*>(moved+0x100+7*sizeof(Animation))->mod=&mods[1];
+    }
+    const auto before=trial.eligible;
+    trial.audit=true;
+    calls=0;
+    for (auto& list:lists) trial.apply(nullptr,&list,countCall);
+    CHECK(trial.eligible-before==count-count/4 && calls==count && !trial.different);
+    std::reverse(lists.begin(),lists.begin()+count/2);
+    for (auto& list:lists) trial.apply(nullptr,&list,countCall);
+    CHECK(trial.eligible-before==2*(count-count/4) && calls==2*count && !trial.different);
+    for (const auto page:pages) CHECK(VirtualFree(page,0,MEM_RELEASE));
     return true;
 }
 
@@ -195,8 +255,8 @@ static bool inspect(HMODULE image) {
 }
 
 int wmain(int argc,wchar_t** argv) {
-    if (!inputs()) return 1;
-    std::puts("PASS OAR refresh order, flags, bounds, contended lock and sampled rollback");
+    if (!inputs() || !trails()) return 1;
+    std::puts("PASS OAR refresh order, flags, bounds, contended lock, sampled rollback and stale addresses");
     if (argc==1) return 0;
     if (argc!=2) return 2;
     const auto file=CreateFileW(argv[1],GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,0,nullptr);

@@ -83,8 +83,8 @@ def evidence(mode, suite, tid):
     if blocks or refresh or "ActiveStartupSuite v1-2-2-6" in suite:
         require(len(blocks) == 1 and suite.index(activations[0]) < suite.index(blocks[0]) < suite.index(results[0]),
                 "Missing or misplaced block search evidence")
-        block = re.search(r"\] OAR_NAMES_BLOCK avx2=1 loops=(\d+) possible=(\d+)$", blocks[0])
-        require(block, "Expected an AVX2 name scan for this trial")
+        block = re.search(r"\] OAR_NAMES_BLOCK (?:avx2=1 )?loops=(\d+) possible=(\d+)$", blocks[0])
+        require(block, "Expected a block search for this trial")
         runs, prefix = map(int, block.groups())
         require(0 < runs <= loops and 0 < prefix <= min(possible, runs * (largest - 1))
                 and possible - prefix <= (loops - runs) * (largest - 1), "Inconsistent name scan coverage")

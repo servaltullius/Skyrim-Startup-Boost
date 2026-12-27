@@ -8,7 +8,7 @@ using System.Text.RegularExpressions;
 // A result is evidence from one launch, never an inference from an installed DLL.
 // Keep the text converter separate even when the dedicated route did not run.
 public sealed class RunResults {
-    public enum State { Error, Off, Partial, Incomplete, Used, Idle, Compared, Unknown, Missing }
+    public enum State { Error, Off, Partial, Incomplete, Used, Idle, Compared, Timed, Unknown, Missing }
     public sealed class Entry {
         public readonly string Id,Name;
         public string Task;
@@ -18,10 +18,10 @@ public sealed class RunResults {
         internal string Route,Record;
         public long Uses,Checks,TextUses;
         public bool Reported;
-        public readonly bool Extra;
-        public Entry(string id,string name,string task,bool extra=false) {
-            Id=id;Name=name;Task=task;Extra=extra;
-            Reason=T("전용 처리 기록 없음","No dedicated record");
+        public readonly bool Extra,Common; // Common: it serves the game itself, not one mod of the list.
+        public Entry(string id,string name,string task,bool extra=false,bool common=false) {
+            Id=id;Name=name;Task=task;Extra=extra;Common=common;
+            Reason=common?T("기록 없음","No record"):T("전용 처리 기록 없음","No dedicated record");
         }
         public bool Important {get{return Status!=State.Missing && Status!=State.Unknown ||
             TextStatus.HasValue && TextStatus!=State.Idle;}}
@@ -34,13 +34,13 @@ public sealed class RunResults {
         // Another thread used the same routine, so the core handed the rest back to the mod. Nothing went wrong.
         public bool Shared {get{return (Status==State.Off || Status==State.Partial) && Cause=="other_thread";}}
         public bool NeedsReview {get{return Failed || Status==State.Incomplete || TextStatus==State.Incomplete ||
-            !Unsupported && !Shared && (Status==State.Partial || Status==State.Off && !ExpectedSkip || TextStatus==State.Off);}}
+            !Common && !Unsupported && !Shared && (Status==State.Partial || Status==State.Off && !ExpectedSkip || TextStatus==State.Off);}}
         public bool Failed {get{return Status==State.Error || TextStatus==State.Error;}}
         public string Evidence {
             get {
                 if(Status==State.Used)return Task+"  ·  "+Times(Uses);
                 if(Status==State.Partial)return Task+"  ·  "+Times(Uses);
-                if(Status==State.Compared && Checks==0)return Task;
+                if(Status==State.Timed)return Task;
                 if(Status==State.Compared)return Task+"  ·  "+T("비교 ","checked ")+Times(Checks);
                 return Reason;
             }
@@ -51,6 +51,11 @@ public sealed class RunResults {
         public string Guidance {
             get {
                 if(Failed)return T("저장을 멈추고 기록과 게임 로그를 보관하세요.","Stop saving. Keep the record and the game logs.");
+                if(Common && Status==State.Off)return Cause=="runtime"?T("이 게임 버전에는 필요 없는 가속입니다. 할 일은 없습니다.",
+                    "This game version does not need it. This needs no action."):T("원래 방식으로 처리했습니다. 이상이 아니며 할 일은 없습니다.",
+                    "It was done the original way. This is normal and needs no action.");
+                if(Common && Status==State.Unknown)return T("설정에서 껐거나 메인 메뉴까지 가지 않은 실행입니다.",
+                    "It is off in the INI, or this launch did not reach the main menu.");
                 if(Status==State.Off && TextStatus==State.Used)
                     return T("전용 가속은 적용되지 않았고 문자 변환만 작동했습니다.","Only text conversion ran. Dedicated acceleration was not applied.");
                 if(Shared)return T("다른 작업이 같은 처리를 함께 써서 나머지는 모드의 원래 방식으로 처리했습니다. 이상이 아니며 할 일은 없습니다.",
@@ -84,6 +89,8 @@ public sealed class RunResults {
                     "There was no eligible work in this run. No change is needed.");
                 if(Status==State.Compared)return T("원본과 비교만 했습니다. 실제 가속 사용 횟수에는 포함하지 않습니다.",
                     "Compared with the original only. No accelerated work was counted.");
+                if(Status==State.Timed)return T("가속하지 않고 걸린 시간만 쟀습니다. 진단 설정에서만 나오며 할 일은 없습니다.",
+                    "Only timed, not accelerated. This appears only with the diagnostic setting and needs no action.");
                 if(TextStatus==State.Idle)return T("전용 가속은 정상 작동했습니다. 별도 문자 변환이 필요한 작업은 없었습니다.",
                     "Dedicated acceleration ran. No eligible text conversion was needed.");
                 if(TextStatus==State.Off || TextStatus==State.Incomplete)
@@ -94,7 +101,7 @@ public sealed class RunResults {
             }
         }
     }
-    // The mods that Docs/RC13.md lists and the file each one is recognized by. RDF also needs PGLite.
+    // The mods that Docs/RC14.md lists and the file each one is recognized by. RDF also needs PGLite.
     // SkyPatcher is left out: one exact DLL build is accelerated, so finding the file says little.
     public static readonly string[][] Targets={
         new[]{"Modex","Modex.dll"},new[]{"KID","po3_KeywordItemDistributor.dll"},new[]{"Photo Mode","po3_PhotoMode.dll"},
@@ -119,6 +126,7 @@ public sealed class RunResults {
         case State.Off:return T("미적용","Not applied");
         case State.Partial:return T("일부 적용","Partial");
         case State.Compared:return T("비교만","Compared only");
+        case State.Timed:return T("시간만 측정","Timed only");
         case State.Error:return T("오류","Error");
         case State.Incomplete:return T("확인 필요","Check log");
         default:return T("확인 불가","Unknown");
@@ -148,10 +156,16 @@ public sealed class RunResults {
         return lines.ToString();
     }
     public bool Menu,Warning;
-    public int Active {get{return items.Count(x=>!x.Extra && x.Status==State.Used);}}
+    public int Active {get{return items.Count(x=>!x.Extra && !x.Common && x.Status==State.Used);}}
+    public List<string> CommonWork {get{return items.Where(x=>x.Common && x.Status==State.Used).Select(x=>x.Task).ToList();}}
     public int Conversions {get{return items.Count(x=>x.TextStatus==State.Used);}}
     public int Failures,Hooks;
-    public int CommonCount; // Common features with proof of work, 0 to 3.
+    public int CommonCount; // The features of the loader with proof of work, 0 to 3. Common says the same as text.
+    // With the core's own common features. The window, the record and the copied text all show this.
+    public string CommonLabel { get {
+        int own=CommonWork.Count,all=CommonCount+own;
+        return own==0?Common:CommonDone?all.ToString():T(all+"개 확인 · 일부 미확인",all+" confirmed · incomplete");
+    }}
     public string Reader; // The plugin that replaced the game's file reads first. The core leaves them to it on every launch.
     public bool CommonDone {get{return CommonCount==3 || CommonCount==2 && Reader!=null;}}
     public bool Worked {get{return CommonCount>0 || Conversions>0 || items.Any(x=>x.Status==State.Used || x.Status==State.Partial);}}
@@ -173,6 +187,10 @@ public sealed class RunResults {
         items.Add(new Entry("Wheeler","Wheeler",T("아이콘","Icons")));
         items.Add(new Entry("OARRefresh",T("OAR · 정렬","OAR · sort"),T("목록 정렬","List sorting")));
         items.Add(new Entry("OARNames",T("OAR · 이름","OAR · names"),T("이름 검색","Name matching")));
+        items.Add(new Entry("MissingFiles",T("없는 파일","Missing files"),T("없는 파일 확인","missing file checks"),common:true));
+        items.Add(new Entry("SteamInput",T("Steam 입력","Steam Input"),T("Steam 입력 시작","Steam Input start"),common:true));
+        items.Add(new Entry("AddressLists",T("주소 목록","Address lists"),T("주소 목록 메모리","address list memory"),common:true));
+        items.Add(new Entry("PluginMemory",T("모드 메모리","Mod memory"),T("모드 메모리","mod memory"),common:true));
     }
     static string Explain(string why) {
         switch(why) {
@@ -180,14 +198,18 @@ public sealed class RunResults {
         case "no_eligible_input":case "unused":return T("조건에 맞는 작업 없음","No eligible work");
         case "runtime":return T("이 게임 버전은 미지원","Unsupported game version");
         case "runtime_or_existing":case "absent_runtime_or_existing":return T("게임 버전 제한 또는 기존 처리 사용","Game version or existing route");
-        case "unsupported":case "no_unique_expression":return T("가속을 지원하지 않는 모드 버전","Mod version without acceleration");
+        case "unsupported":case "no_unique_expression":case "build":return T("가속을 지원하지 않는 모드 버전","Mod version without acceleration");
         case "unsupported_path":return T("지원하지 않는 경로","Unsupported path");
         case "unsupported_or_unready":return T("미지원 또는 준비 지연","Unsupported or not ready");
         case "memory":return T("사용 가능한 메모리 부족","Insufficient memory");
         case "worker":return T("작업 시작 실패","Worker failed to start");
         case "unready":return T("준비가 끝나지 않음","Not ready");
         case "changed":return T("원본이 변경됨","Original changed");
-        case "imports":case "hook":case "unavailable":return T("가속 기능 연결 실패","Could not connect");
+        case "game_path":return T("게임 폴더를 확인하지 못함","Game folder not found");
+        case "overwrite":return T("MO2의 overwrite 폴더를 확인하지 못함","MO2 overwrite folder not found");
+        case "changes":return T("폴더의 변경을 지켜보지 못함","Folder changes cannot be watched");
+        case "caller":return T("예상과 다른 코드가 Steam 입력을 시작함","Unexpected code started Steam Input");
+        case "imports":case "hook":case "unavailable":case "notification":return T("가속 기능 연결 실패","Could not connect");
         case "absent_or_unsupported":case "not_loaded_or_unsupported":
             return T("모드 미감지 또는 미지원","Not detected or unsupported");
         default:return null;
@@ -196,7 +218,8 @@ public sealed class RunResults {
     static readonly Dictionary<string,string> routes=new Dictionary<string,string>{
         {"PGLite","PathMatchSpecW"},{"CRDW","FindFirstFileA"},{"Modex","cell_stream"},
         {"Wheeler","svg"},{"PhotoMode","wic"},{"MenuFonts","swf"},{"OARNames","first_match"},
-        {"OARRefresh","sort"},{"KID","plugin_filter"}
+        {"OARRefresh","sort"},{"KID","plugin_filter"},{"MissingFiles","GetFileAttributesExA"},
+        {"SteamInput","SteamInput006"},{"AddressLists","versiondb"},{"PluginMemory","small_blocks"}
     };
     static bool Count(string value,out long n) {
         return long.TryParse(value,System.Globalization.NumberStyles.None,
@@ -234,12 +257,14 @@ public sealed class RunResults {
             reason=duplicate?T("중복된 실행 기록","Duplicate record"):d>0?T("원본과 결과가 다름","Result mismatch"):
                 T("처리 또는 복구 오류","Processing or restore error");
         } else if(counts && supported && (!text || get("restored")=="1")) {
-            if(state=="active" && c>0 && n>0 && (text || why=="applied"))verdict=State.Used;
+            // Of the common features only MissingFiles checks samples. The others count their checks in an audit.
+            if(state=="active" && (c>0 || item.Common && id!="MissingFiles") && n>0 && (text || why=="applied"))verdict=State.Used;
             else if(state=="verified" && c>0 && n==0 && (text || why=="sample" || why=="audit"))verdict=State.Compared;
             else if(!text && state=="active" && n>0 && c>0 && why=="unsupported_path")verdict=State.Partial;
             else if(!text && state=="verified" && n==0 && c>0 && why=="unsupported_path")verdict=State.Off;
             else if(n==0 && c==0) {
                 if(text && state=="unused" || !text && state=="native" && why=="no_eligible_input")verdict=State.Idle;
+                else if(id=="SteamInput" && state=="native" && why=="timed")verdict=State.Timed;
                 else if(text && state=="unavailable")verdict=State.Off;
                 else if(!text && state=="native" && why!="") {
                     if(why=="missing")verdict=State.Missing;
@@ -250,6 +275,7 @@ public sealed class RunResults {
         }
         if(verdict==State.Incomplete)reason=T("기록 형식 또는 수치 확인 필요","Check format or counts");
         if(verdict==State.Used)reason=T("가속 사용","Active");
+        if(verdict==State.Timed)reason=Caption(verdict);
         if(verdict==State.Compared)reason=T("원본과 비교만 수행","Comparison only");
         if(text) {
             item.TextStatus=verdict;item.TextUses=n;item.TextReason=reason;
@@ -333,7 +359,9 @@ public sealed class RunResults {
         {"SkyPatcherForms",new[]{"SkyPatcher"}},{"FclCompletion",new[]{"FCL"}},
         {"WheelerPixels",new[]{"Wheeler"}},{"ModexCells",new[]{"Modex"}},{"Images",new[]{"PhotoMode"}},
         {"PgRules",new[]{"PGLite"}},{"MenuFaces",new[]{"MenuFonts"}},{"LiveWalk",new[]{"CRDW"}},
-        {"OarNameScan",new[]{"OARNames","OARRefresh"}},{"OarProjects",new[]{"OARBatch"}}
+        {"OarNameScan",new[]{"OARNames","OARRefresh"}},{"OarProjects",new[]{"OARBatch"}},
+        {"MissingFiles",new[]{"MissingFiles"}},{"SteamInput",new[]{"SteamInput"}},
+        {"AddressLists",new[]{"AddressLists"}},{"PluginMemory",new[]{"PluginMemory"}}
     };
     // These earlier integrations emit only start/finish records. Registration
     // alone, including exit protection, does not prove any work took place.

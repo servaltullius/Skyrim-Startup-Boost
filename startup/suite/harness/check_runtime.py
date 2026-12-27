@@ -6,11 +6,11 @@ from pathlib import Path
 import re
 
 from .check_exit import check_exit, check_oar_exit
-from .compat import ROUTES, decisions, require, text_decisions
-from ..package_nexus import BUILDS, RC1, RC2, RC3, RC4, RC8, RC10, RC12, RC13, TEST7, TEST7_INI
+from .compat import COMMON, ROUTES, decisions, require, text_decisions
+from ..package_nexus import BUILDS, RC1, RC2, RC3, RC4, RC8, RC10, RC12, RC13, RC14, RC14_INI, TEST7, TEST7_INI
 
-METADATA = {TEST7: "01020032", RC1: "01020033", RC2: "01020034", RC3: "01020035", RC4: "01020036", RC8: "01020038", RC10: "01020039", RC12: "0102003B", RC13: "0102003C"}
-DEDICATED = (RC4, RC8, RC10, RC12, RC13)  # Cell stream, KID file filter and startup icons.
+METADATA = {TEST7: "01020032", RC1: "01020033", RC2: "01020034", RC3: "01020035", RC4: "01020036", RC8: "01020038", RC10: "01020039", RC12: "0102003B", RC13: "0102003C", RC14: "0102003D"}
+DEDICATED = (RC4, RC8, RC10, RC12, RC13, RC14)  # Cell stream, KID file filter and startup icons.
 
 RUNTIMES = {
     'se': ('1.5.97', '2.0.20', '01050610', 27),
@@ -31,6 +31,8 @@ def check_runtime(run: Path, fixture: str, *, release=TEST7, mods=None):
             (release in (RC2, RC3) and mods in ('before', 'after', 'combined')))),
             'Unexpected update profile')
     version, skse, packed, modules = RUNTIMES[fixture]
+    if release == RC14:
+        modules += len(COMMON)
     check_exit(run)
     restored = json.loads((run / 'restored.json').read_bytes())
     require({'cache/startup-v1.bin', 'fonts/fonts-v1.bin'} <= restored.keys(), 'Shared cache coverage')
@@ -44,7 +46,7 @@ def check_runtime(run: Path, fixture: str, *, release=TEST7, mods=None):
             not list(portable.rglob('crash-*.log')), 'Modal or crash evidence')
     overlay = portable / 'mods' / 'Startup Suite QA' / 'SKSE' / 'Plugins'
     for name, digest, field in [('ActiveStartupSuite.dll', BUILDS[release], 'candidateHash'),
-                                ('ActiveStartupSuite.ini', TEST7_INI, 'iniHash')]:
+                                ('ActiveStartupSuite.ini', RC14_INI if release == RC14 else TEST7_INI, 'iniHash')]:
         require(inputs[field] == digest == hashlib.sha256((overlay / name).read_bytes()).hexdigest().upper(),
                 'Unverified overlay file')
     require(menu['hash'] == BUILDS[release] and Path(menu['module']) ==
@@ -138,8 +140,8 @@ def check_features(logs: Path, suite: str, fixture: str, release=TEST7):
     if fixture == 'ae':
         require('SUITE_RUNTIME version=1.7.104 address_library=5' in suite and
                 re.findall(r'module=(\w+) native=runtime_170104', suite) ==
-                ['CompassWait' if release in (RC8, RC10, RC12, RC13) else 'RaceModelProbe'], 'Missing 1.7.104 policy')
-        require(release not in (RC8, RC10, RC12, RC13) or not re.search(r'\bCNO_(?:WAIT|DONE|EXIT) ', suite), 'Compass ran on 1.7.104')
+                ['CompassWait' if release in (RC8, RC10, RC12, RC13, RC14) else 'RaceModelProbe'], 'Missing 1.7.104 policy')
+        require(release not in (RC8, RC10, RC12, RC13, RC14) or not re.search(r'\bCNO_(?:WAIT|DONE|EXIT) ', suite), 'Compass ran on 1.7.104')
     if fixture == 'se':
         require(re.search(r'CNO_DONE skipped_waits=\d+ disable=0\b', suite) and
                 'CNO_EXIT installed=true' in suite and
@@ -177,10 +179,21 @@ def check_text_routes(suite, mods, release=RC2):
 
 
 def check_rc_routes(suite, fixture, mods=None, release=RC3):
+    # Two features of the core may use the same function of a mod. Neither may keep the other one out.
+    require(' skipped=imports' not in suite, 'A feature found its import taken')
     rows = decisions(suite)
+    common = {name: rows.pop(name) for name in COMMON if name in rows}
+    require(set(common) == (set(COMMON) if release == RC14 else set()), 'Missing or unexpected common decision')
+    for name, row in common.items():
+        # The game always asks for files that are absent. The fixtures may have no plugin for the last two.
+        allowed = {'MissingFiles': {('active', 'applied')},
+                   'SteamInput': {('native', 'runtime') if fixture == 'se' else ('active', 'applied')}}.get(
+                       name, {('active', 'applied'), ('native', 'no_eligible_input')})
+        require((row['state'], row['reason']) in allowed, f'Unexpected outcome for {name}')
+        require(name != 'MissingFiles' or row['checked'], 'Answers about absent files that nothing checked')
     updated = release in DEDICATED and mods == 'combined'
     dedicated = release in DEDICATED and mods in ('before', 'combined')
-    limited = release not in (RC12, RC13)  # These cores leave no feature out for the game version alone.
+    limited = release not in (RC12, RC13, RC14)  # These cores leave no feature out for the game version alone.
     expected_routes = dict(ROUTES)
     if updated:
         expected_routes.update(PhotoMode='wic_icons', KID='plugin_filter')

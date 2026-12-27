@@ -172,6 +172,15 @@ static class SetupSelectionTests {
         Require(Headline=="모드 기능 1개를 가속했습니다" && Go=="닫기","Accelerated");
         Launch("");
         Require(Headline=="공통 가속이 작동했습니다" && Go=="닫기","Common only");
+        Require(Lines("Features").Single()=="공통 가속|파일 읽기, 문자열, 형 변환||","Common features of an older core: "+String.Join(" / ",Lines("Features")));
+        // From 1.2.3.13 on there are up to seven. One line gives the number, and the detailed view names them.
+        Launch("SUITE_COMPAT feature=MissingFiles route=GetFileAttributesExA state=active reason=applied checked=3 used=9 different=0\n"+
+            "SUITE_COMPAT feature=SteamInput route=SteamInput006 state=active reason=applied checked=0 used=3 different=0");
+        Require(Lines("Features").Single()=="공통 가속|파일 읽기 등 5가지||","Number of common features: "+String.Join(" / ",Lines("Features")));
+        Click("More");
+        Require(Lines("Features").Single()=="공통 가속|파일 읽기 등 5가지||파일 읽기, 문자열, 형 변환, 없는 파일 확인, Steam 입력 시작","Names of common features: "+String.Join(" / ",Lines("Features")));
+        Require(TextOf("RunNote").StartsWith("공통 5 · 모드 전용 0 ·"),"The totals agree with the row: "+TextOf("RunNote"));
+        Click("More");
         Launch(kid+"\n"+off.Replace("unsupported","memory"));
         Require(Headline=="작동했지만 확인할 기능이 1개 있습니다" && Go=="기록 보기","Working with a review");
         Launch(kid+"\n"+off);
@@ -201,6 +210,7 @@ static class SetupSelectionTests {
             "SUITE_COMPAT feature=PhotoMode route=wic_icons state=active reason=applied checked=1 used=129 different=0\n"+
             "SUITE_TEXT feature=PhotoMode state=active checked=1 used=936 different=0 restored=1");
         Require(Lines("Features").Any(x=>x.StartsWith("Photo Mode|") && !x.Contains("문자 변환") && x.EndsWith("|129회|")),"Short list: "+String.Join(" / ",Lines("Features")));
+        Require(Part<ItemsControl>("Features").Items.Cast<SetupWindow.Row>().All(x=>!System.Text.RegularExpressions.Regex.IsMatch(x.Work,"[\uAC00-\uD7A3]{2}")),"A line breaks inside a Korean word");
         Click("More");
         Require(Lines("Features").Any(x=>x.StartsWith("Photo Mode|") && x.EndsWith("|129회|문자 변환 936회")),"Text count: "+String.Join(" / ",Lines("Features")));
         Require(TextOf("RunNote").StartsWith("공통 3/3 · 모드 전용 1 · 추가 연동 0 · 문자 변환 1") && (string)Part<Button>("More").Content=="간단히","Totals: "+TextOf("RunNote"));

@@ -108,6 +108,15 @@ namespace startup::suite {
 #ifdef STARTUP_LIVE_WALK
         if (cfg.allows(Module::LiveWalk)) return true;
 #endif
+#ifdef STARTUP_MISSING_FILES
+        if (cfg.allows(Module::MissingFiles)) return true;
+#endif
+#ifdef STARTUP_ADDRESS_LISTS
+        if (cfg.allows(Module::AddressLists) && cfg.audit(Module::AddressLists)) return true;
+#endif
+#ifdef STARTUP_PLUGIN_MEMORY
+        if (cfg.allows(Module::PluginMemory)) return true;
+#endif
 #ifdef STARTUP_MENU_FACES
         if (cfg.allows(Module::MenuFaces)) return true;
 #endif
@@ -151,6 +160,18 @@ namespace startup::suite {
 #endif
 #ifdef STARTUP_LIVE_WALK
     namespace LiveWalk { void start(); void inputLoaded(); void finish(); }
+#endif
+#ifdef STARTUP_MISSING_FILES
+    namespace MissingFiles { void start(); void finish(); bool owns(const void* function) noexcept; }
+#endif
+#ifdef STARTUP_STEAM_INPUT
+    namespace SteamInput { void start(); void finish(); }
+#endif
+#ifdef STARTUP_ADDRESS_LISTS
+    namespace AddressLists { void start(); void finish(); void finishAudit(); }
+#endif
+#ifdef STARTUP_PLUGIN_MEMORY
+    namespace PluginMemory { void start(); void finish(); }
 #endif
 #ifdef STARTUP_MENU_FACES
     namespace MenuFaces { void start(); void finish(); }

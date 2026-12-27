@@ -53,6 +53,18 @@ namespace startup::suite {
 #ifdef STARTUP_LIVE_WALK
         LiveWalk,
 #endif
+#ifdef STARTUP_MISSING_FILES
+        MissingFiles,
+#endif
+#ifdef STARTUP_STEAM_INPUT
+        SteamInput,
+#endif
+#ifdef STARTUP_ADDRESS_LISTS
+        AddressLists,
+#endif
+#ifdef STARTUP_PLUGIN_MEMORY
+        PluginMemory,
+#endif
 #ifdef STARTUP_MENU_FACES
         MenuFaces,
 #endif
@@ -118,6 +130,18 @@ namespace startup::suite {
 #endif
 #ifdef STARTUP_LIVE_WALK
         "LiveWalk",
+#endif
+#ifdef STARTUP_MISSING_FILES
+        "MissingFiles",
+#endif
+#ifdef STARTUP_STEAM_INPUT
+        "SteamInput",
+#endif
+#ifdef STARTUP_ADDRESS_LISTS
+        "AddressLists",
+#endif
+#ifdef STARTUP_PLUGIN_MEMORY
+        "PluginMemory",
 #endif
 #ifdef STARTUP_MENU_FACES
         "MenuFaces",

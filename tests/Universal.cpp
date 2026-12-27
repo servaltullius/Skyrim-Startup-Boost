@@ -16,7 +16,15 @@ using namespace startup::suite;
 #include "ArchivePages.h"
 #ifdef STARTUP_OAR_NAME_SCAN
 #include "OarNameScan.h"
-#ifdef STARTUP_LIVE_WALK
+#ifdef STARTUP_PLUGIN_MEMORY
+static_assert(moduleCount == 31);
+#elif defined(STARTUP_ADDRESS_LISTS)
+static_assert(moduleCount == 30);
+#elif defined(STARTUP_STEAM_INPUT)
+static_assert(moduleCount == 29);
+#elif defined(STARTUP_MISSING_FILES)
+static_assert(moduleCount == 28);
+#elif defined(STARTUP_LIVE_WALK)
 static_assert(moduleCount == 27);
 #elif defined(STARTUP_MENU_FACES)
 static_assert(moduleCount == 26);
@@ -130,6 +138,23 @@ int main() {
 #ifdef STARTUP_LIVE_WALK
     if (parseConfig(text).config.allows(Module::LiveWalk)) return 18;
     text += "\n[LiveWalk]\nEnabled=1\n";
+#endif
+#ifdef STARTUP_MISSING_FILES
+    // On without a section, so an INI from before 1.2.3.13 gets it too.
+    if (!parseConfig(text).config.allows(Module::MissingFiles)) return 24;
+    text += "\n[MissingFiles]\nEnabled=1\n";
+#endif
+#ifdef STARTUP_STEAM_INPUT
+    if (!parseConfig(text).config.allows(Module::SteamInput)) return 25;
+    text += "\n[SteamInput]\nEnabled=1\n";
+#endif
+#ifdef STARTUP_ADDRESS_LISTS
+    if (!parseConfig(text).config.allows(Module::AddressLists)) return 26;
+    text += "\n[AddressLists]\nEnabled=1\n";
+#endif
+#ifdef STARTUP_PLUGIN_MEMORY
+    if (!parseConfig(text).config.allows(Module::PluginMemory)) return 27;
+    text += "\n[PluginMemory]\nEnabled=1\n";
 #endif
 #ifdef STARTUP_MENU_FACES
     if (parseConfig(text).config.allows(Module::MenuFaces)) return 17;

@@ -65,6 +65,10 @@ param(
     [switch]$ModexCellTrial,
     [switch]$PgRuleTrial,
     [switch]$LiveWalkTrial,
+    [switch]$MissingFileTrial,
+    [switch]$SteamInputTrial,
+    [switch]$AddressListTrial,
+    [switch]$PluginMemoryTrial,
     [switch]$Runtime170104,
     [string]$WalkTestImage,
     [switch]$MenuFaceTrial,
@@ -127,7 +131,11 @@ function Restore-SuiteFixtures($Fixtures) {
     return $failed
 }
 
-if ($Runtime170104 -and (!$LiveWalkTrial -or !$Universal)) { throw 'Runtime170104 requires the universal LiveWalk build.' }
+if ($Runtime170104 -and (!$PluginMemoryTrial -or !$Universal)) { throw 'Runtime170104 requires the universal PluginMemory build.' }
+if ($SteamInputTrial -and !$MissingFileTrial) { throw 'SteamInputTrial needs MissingFileTrial.' }
+if ($AddressListTrial -and !$SteamInputTrial) { throw 'AddressListTrial needs SteamInputTrial.' }
+if ($PluginMemoryTrial -and !$AddressListTrial) { throw 'PluginMemoryTrial needs AddressListTrial.' }
+if ($MissingFileTrial -and !$LiveWalkTrial) { throw 'MissingFileTrial needs LiveWalkTrial.' }
 if ($LiveWalkTrial -and !$MenuFaceTrial) { throw 'LiveWalkTrial needs MenuFaceTrial.' }
 if ($MenuFaceTrial -and !$ImageTrial) { throw 'MenuFaceTrial needs ImageTrial.' }
 if ($ImageTrial) {
@@ -163,7 +171,7 @@ if ($NexusTrial) {
 }
 if ($Beta2) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','Beta2','NexusTrial','Universal','RaceProbeTrial','ArchiveTrial','OarLengthTrial','OarNameTrial','ModexCellTrial','PgRuleTrial','LiveWalkTrial','Runtime170104','MenuFaceTrial','ImageTrial','SceneRegistryTrial','PipelineTrial') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','Beta2','NexusTrial','Universal','RaceProbeTrial','ArchiveTrial','OarLengthTrial','OarNameTrial','ModexCellTrial','PgRuleTrial','LiveWalkTrial','MissingFileTrial','SteamInputTrial','AddressListTrial','PluginMemoryTrial','Runtime170104','MenuFaceTrial','ImageTrial','SceneRegistryTrial','PipelineTrial') {
             throw 'Beta2 excludes other build modes and experiments.'
         }
     }
@@ -196,7 +204,7 @@ if ($CastTrial -and !$OarTrial) { throw 'Use CastTrial with OarTrial and a separ
 if ($TestStartupSuite -and !$ActiveStartupSuite) { throw 'Use TestStartupSuite with ActiveStartupSuite.' }
 if ($ActiveStartupSuite) {
     foreach ($entry in $PSBoundParameters.GetEnumerator()) {
-        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Beta2','NexusTrial','Universal','RaceProbeTrial','ArchiveTrial','OarLengthTrial','OarNameTrial','ModexCellTrial','PgRuleTrial','LiveWalkTrial','Runtime170104','MenuFaceTrial','ImageTrial','SceneRegistryTrial','PipelineTrial','Phase3','QueryTrial','LoaderStudy','OverlapStudy','RootTrial','AttrTrial','KidTrial','OarFclTrial','ComboTrial','EngineTrial') {
+        if ($entry.Value -is [switch] -and $entry.Value -and $entry.Key -notin 'ActiveStartupSuite','TestStartupSuite','LocalBuild','OarTrial','CastTrial','FileTrial','SourceTrial','Beta1','Beta2','NexusTrial','Universal','RaceProbeTrial','ArchiveTrial','OarLengthTrial','OarNameTrial','ModexCellTrial','PgRuleTrial','LiveWalkTrial','MissingFileTrial','SteamInputTrial','AddressListTrial','PluginMemoryTrial','Runtime170104','MenuFaceTrial','ImageTrial','SceneRegistryTrial','PipelineTrial','Phase3','QueryTrial','LoaderStudy','OverlapStudy','RootTrial','AttrTrial','KidTrial','OarFclTrial','ComboTrial','EngineTrial') {
             throw 'Select the integrated startup suite only.'
         }
     }
@@ -543,6 +551,10 @@ try {
         if ($ArchiveTrial) { $compile += '/DSTARTUP_ARCHIVE_TRIAL=1' }
         if ($Runtime170104) { $compile += '/DSTARTUP_RUNTIME_170104=1' }
         if ($LiveWalkTrial) { $compile += '/DSTARTUP_LIVE_WALK=1' }
+        if ($MissingFileTrial) { $compile += '/DSTARTUP_MISSING_FILES=1' }
+        if ($SteamInputTrial) { $compile += '/DSTARTUP_STEAM_INPUT=1' }
+        if ($AddressListTrial) { $compile += '/DSTARTUP_ADDRESS_LISTS=1' }
+        if ($PluginMemoryTrial) { $compile += '/DSTARTUP_PLUGIN_MEMORY=1' }
         if ($MenuFaceTrial) { $compile += '/DSTARTUP_MENU_FACES=1' }
         if ($ImageTrial) { $compile += '/DSTARTUP_IMAGE_TRIAL=1' }
         if ($PgRuleTrial) { $compile += '/DSTARTUP_PG_RULES=1' }
@@ -566,6 +578,7 @@ try {
         foreach ($unit in 'buffer','hook','trampoline') {
             $o="$base.$unit.obj"
             $flags=@('/nologo','/MD','/external:W0','/O2','/DNDEBUG','/c',"/Fo$o","$mhSrc\$unit.c") + $sdkFlags.Include
+            if ($unit -eq 'hook') { $flags += "/FI$project\startup\suite\OwnThreads.h" }
             cl.exe @flags
             if ($LASTEXITCODE) { throw "MinHook $unit compile failed" }
             $mhObj+=$o
@@ -624,6 +637,56 @@ try {
                     if ($LASTEXITCODE) { throw 'Live walk test link failed' }
                     & "$test.Walk.exe" $WalkTestImage
                     if ($LASTEXITCODE) { throw 'Live walk test failed' }
+                }
+                foreach ($plain in 'OwnThreads','ChildWalk') {
+                    cl.exe @testFlags /W4 /WX "/Fo$test.$plain.obj" "tests\$plain.cpp"
+                    if ($LASTEXITCODE) { throw "$plain test compilation failed" }
+                    link.exe /nologo /machine:x64 "/out:$test.$plain.exe" "$test.$plain.obj" @($sdkFlags.Library)
+                    if ($LASTEXITCODE) { throw "$plain test link failed" }
+                    & "$test.$plain.exe"
+                    if ($LASTEXITCODE) { throw "$plain test failed: $LASTEXITCODE" }
+                }
+                if ($MissingFileTrial) {
+                    cl.exe @testFlags /W4 /WX "/Fo$test.Missing.obj" "tests\MissingFiles.cpp"
+                    if ($LASTEXITCODE) { throw 'Missing file test compilation failed' }
+                    link.exe /nologo /machine:x64 "/out:$test.Missing.exe" "$test.Missing.obj" @($sdkFlags.Library)
+                    if ($LASTEXITCODE) { throw 'Missing file test link failed' }
+                    & "$test.Missing.exe"
+                    if ($LASTEXITCODE) { throw "Missing file test failed: $LASTEXITCODE" }
+                }
+                if ($SteamInputTrial) {
+                    cl.exe @testFlags /W4 /WX "/Fo$test.Steam.obj" "tests\SteamInput.cpp"
+                    if ($LASTEXITCODE) { throw 'Steam Input test compilation failed' }
+                    link.exe /nologo /machine:x64 "/out:$test.Steam.exe" "$test.Steam.obj" @($sdkFlags.Library)
+                    if ($LASTEXITCODE) { throw 'Steam Input test link failed' }
+                    & "$test.Steam.exe"
+                    if ($LASTEXITCODE) { throw "Steam Input test failed: $LASTEXITCODE" }
+                }
+                if ($AddressListTrial) {
+                    # The plugin in this test has its own C runtime, like the plugins that it stands for.
+                    $ownRuntime=@($testFlags | Where-Object {$_ -ne '/MD'}) + '/MT'
+                    cl.exe @ownRuntime /W4 /WX /DOLD_PLUGIN "/Fo$test.OldPlugin.obj" "tests\AddressLists.cpp"
+                    if ($LASTEXITCODE) { throw 'Address list plugin compilation failed' }
+                    link.exe /nologo /machine:x64 /DLL "/out:$test.OldPlugin.dll" "$test.OldPlugin.obj" @($sdkFlags.Library)
+                    if ($LASTEXITCODE) { throw 'Address list plugin link failed' }
+                    cl.exe @testFlags /W4 /WX "/Fo$test.Lists.obj" "tests\AddressLists.cpp"
+                    if ($LASTEXITCODE) { throw 'Address list test compilation failed' }
+                    link.exe /nologo /machine:x64 "/out:$test.Lists.exe" "$test.Lists.obj" @($sdkFlags.Library)
+                    if ($LASTEXITCODE) { throw 'Address list test link failed' }
+                    & "$test.Lists.exe" "$test.OldPlugin.dll"
+                    if ($LASTEXITCODE) { throw "Address list test failed: $LASTEXITCODE" }
+                }
+                if ($PluginMemoryTrial) {
+                    cl.exe @ownRuntime /W4 /WX /DPLUGIN "/Fo$test.MemoryPlugin.obj" "tests\PluginMemory.cpp"
+                    if ($LASTEXITCODE) { throw 'Plugin memory library compilation failed' }
+                    link.exe /nologo /machine:x64 /DLL "/out:$test.MemoryPlugin.dll" "$test.MemoryPlugin.obj" @($sdkFlags.Library)
+                    if ($LASTEXITCODE) { throw 'Plugin memory library link failed' }
+                    cl.exe @testFlags /W4 /WX "/Fo$test.Memory.obj" "tests\PluginMemory.cpp"
+                    if ($LASTEXITCODE) { throw 'Plugin memory test compilation failed' }
+                    link.exe /nologo /machine:x64 "/out:$test.Memory.exe" "$test.Memory.obj" @($sdkFlags.Library)
+                    if ($LASTEXITCODE) { throw 'Plugin memory test link failed' }
+                    & "$test.Memory.exe" "$test.MemoryPlugin.dll"
+                    if ($LASTEXITCODE) { throw "Plugin memory test failed: $LASTEXITCODE" }
                 }
                 if ($MenuFaceTrial -and $MenuTestImage) {
                     cl.exe @testFlags /W4 /WX "/I$CompressionRoot\zlib" "/Fo$test.Menu.obj" "tests\MenuSite.cpp"
@@ -922,6 +985,10 @@ try {
         if ($OarNameTrial) {
             $suiteSources += '.\startup\oar\OarNameScan.cpp'
             if ($LiveWalkTrial) { $suiteSources += '.\startup\walkcache\LiveWalk.cpp' }
+            if ($MissingFileTrial) { $suiteSources += '.\startup\missing\MissingFiles.cpp' }
+            if ($SteamInputTrial) { $suiteSources += '.\startup\steam\SteamInput.cpp' }
+            if ($AddressListTrial) { $suiteSources += '.\startup\lists\AddressLists.cpp' }
+            if ($PluginMemoryTrial) { $suiteSources += '.\startup\memory\PluginMemory.cpp' }
             if ($MenuFaceTrial) { $suiteSources += '.\startup\fonts\MenuFaces.cpp' }
             if ($ImageTrial) { $suiteSources += '.\startup\pixels\Images.cpp','.\startup\pixels\RenderIcon.cpp' }
             if ($PgRuleTrial) { $suiteSources += '.\startup\patterns\PgRules.cpp' }
@@ -1005,7 +1072,7 @@ try {
         if ($ActiveStartupSuite) { Write-Output "PASS export $item" }
     }
     if ($ActiveStartupSuite) {
-        $iniSource = if ($LiveWalkTrial) { '.\startup\suite\Test6.ini' } elseif ($Universal) { '.\startup\suite\Universal.ini' } elseif ($NexusTrial) { '.\startup\suite\NexusTrial.ini' } elseif ($Beta2) { '.\startup\suite\Beta2.ini' } elseif ($Beta1) { '.\startup\suite\Beta1.ini' } else { '.\startup\suite\ActiveStartupSuite.ini' }
+        $iniSource = if ($PluginMemoryTrial) { '.\startup\suite\RC14.ini' } elseif ($LiveWalkTrial) { '.\startup\suite\Test6.ini' } elseif ($Universal) { '.\startup\suite\Universal.ini' } elseif ($NexusTrial) { '.\startup\suite\NexusTrial.ini' } elseif ($Beta2) { '.\startup\suite\Beta2.ini' } elseif ($Beta1) { '.\startup\suite\Beta1.ini' } else { '.\startup\suite\ActiveStartupSuite.ini' }
         if ($Runtime170104) {
             $ini = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $iniSource).ProviderPath)
             [IO.File]::WriteAllText("$base.ini", $ini.Replace('1.5.97 and 1.6.1170', '1.5.97, 1.6.1170 and 1.7.104'))

@@ -163,7 +163,7 @@ public sealed class SetupPlan {
             // The installer and core are pinned together. Never report a
             // previous release as a successful launch of the installed pair.
             string build=Regex.Escape(Pins.Release.Split(' ')[0].Replace('.','-'));
-            string versions=runtime==null?"(?:1-2-3-(?:[45689]|11)|"+build+")":build;
+            string versions=runtime==null?"(?:1-2-3-(?:[45689]|1[12])|"+build+")":build;
             if(start<0 || !Regex.IsMatch(data.Substring(start),"^ActiveStartupSuite v"+versions+@"(\s|$)"))return pending;
             var last=data.Substring(start);
             var game=Regex.Match(last,@"\bSUITE_RUNTIME version=([0-9.]+)\b");
@@ -243,14 +243,14 @@ public sealed class SetupPlan {
             report.Warning=errors>0;
             if(errors>0){
                 warning=true;
-                report.WarningSource=commonError?T("공통 가속 오류","Common acceleration error"):
+                report.WarningSource=commonError || report.Rows.Any(x=>x.Common && x.Failed)?T("공통 가속 오류","Common acceleration error"):
                     report.Failures>0?T("모드 처리 오류","Mod processing error"):T("게임 가속 기록 오류","Game boost log error");
                 note.AppendLine(report.WarningSource);
                 return stamp+T("오류 또는 비교 차이 · 저장을 멈추고 기록 보기를 확인하세요.","Difference or error · stop saving and check the record.");
             }
             if(!menu)return stamp+T("메뉴 미확인 · 게임을 종료한 뒤 다시 확인하세요.","No menu marker · refresh after exit.");
             int active=report.Active,conversions=report.Conversions,missed=report.Hooks;
-            string count=report.Common;
+            string count=report.CommonLabel;
             return stamp+T("메뉴 도달 · 공통 "+count+" · 모드 전용 "+active+" · 문자 변환 "+conversions,
                      "Menu · common "+count+" · dedicated "+active+" · text "+conversions)+
                    (missed>0?T(" · 연결 실패 "+missed," · failed "+missed):"");

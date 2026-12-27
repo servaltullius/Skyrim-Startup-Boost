@@ -87,7 +87,12 @@ namespace startup::suite {
         }
 
         static bool readable(const void* address, std::size_t size, HMODULE image) {
-            MEMORY_BASIC_INFORMATION info{};
+            MEMORY_BASIC_INFORMATION info;
+            return readable(address,size,image,info);
+        }
+        // Also describes the pages around the address.
+        static bool readable(const void* address, std::size_t size, HMODULE image, MEMORY_BASIC_INFORMATION& info) {
+            info = {};
             if (!size || !VirtualQuery(address,&info,sizeof(info)) || info.AllocationBase != image ||
                 info.State != MEM_COMMIT || info.Type != MEM_IMAGE ||
                 (info.Protect & (PAGE_NOACCESS | PAGE_GUARD))) return false;
@@ -96,7 +101,8 @@ namespace startup::suite {
             return offset < info.RegionSize && size <= info.RegionSize-offset;
         }
 
-        static PluginImage mapped(HMODULE mod) {
+        // Any 64-bit image, the game included, without its code and constants.
+        static PluginImage view(HMODULE mod) {
             if (!mod) return {};
             auto base = reinterpret_cast<const unsigned char*>(mod);
             if (!readable(base,sizeof(IMAGE_DOS_HEADER),mod)) return {};
@@ -109,18 +115,26 @@ namespace startup::suite {
                 nt->FileHeader.SizeOfOptionalHeader != sizeof(IMAGE_OPTIONAL_HEADER64) ||
                 nt->OptionalHeader.NumberOfRvaAndSizes <= IMAGE_DIRECTORY_ENTRY_EXCEPTION) return {};
             const auto size = nt->OptionalHeader.SizeOfImage;
+            if (!size || size > 256u*1024*1024) return {};
+            return {{base,size},{},{},{},reinterpret_cast<std::uintptr_t>(base)};
+        }
+
+        static PluginImage mapped(HMODULE mod) {
+            auto image = view(mod);
+            if (!image.base) return {};
+            const auto base = image.data.data();
+            const auto size = image.data.size();
+            const auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS64*>(base+reinterpret_cast<const IMAGE_DOS_HEADER*>(base)->e_lfanew);
             const auto sections = IMAGE_FIRST_SECTION(nt);
             const auto count = nt->FileHeader.NumberOfSections;
-            if (!size || size > 256u*1024*1024 || count>96 ||
+            if (count>96 ||
                 !readable(sections,count*sizeof(*sections),mod)) return {};
             auto mapped = [&](std::size_t at, std::size_t len) {
                 return at < size && len <= size-at && readable(base+at,len,mod);
             };
             const auto& dir = nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_EXCEPTION];
             if (!mapped(dir.VirtualAddress,dir.Size) || dir.Size % sizeof(RUNTIME_FUNCTION)) return {};
-            PluginImage image{{base,size},{},{},
-                {reinterpret_cast<const RUNTIME_FUNCTION*>(base+dir.VirtualAddress),dir.Size/sizeof(RUNTIME_FUNCTION)},
-                reinterpret_cast<std::uintptr_t>(base)};
+            image.functions = {reinterpret_cast<const RUNTIME_FUNCTION*>(base+dir.VirtualAddress),dir.Size/sizeof(RUNTIME_FUNCTION)};
             for (unsigned i=0; i<count; ++i) {
                 const auto& s = sections[i];
                 const bool text = !std::memcmp(s.Name,".text\0\0",8);

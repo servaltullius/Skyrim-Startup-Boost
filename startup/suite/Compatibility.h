@@ -30,4 +30,8 @@ namespace startup::suite::compat {
     inline constexpr Feature faces{"MenuFonts",L"SKSEMenuFramework.dll","swf"};
     inline constexpr Feature names{"OARNames",L"OpenAnimationReplacer.dll","first_match"};
     inline constexpr Feature refresh{"OARRefresh",L"OpenAnimationReplacer.dll","sort"};
+    inline constexpr Feature missing{"MissingFiles",nullptr,"GetFileAttributesExA"};
+    inline constexpr Feature steam{"SteamInput",nullptr,"SteamInput006"};
+    inline constexpr Feature lists{"AddressLists",nullptr,"versiondb"};
+    inline constexpr Feature memory{"PluginMemory",nullptr,"small_blocks"};
 }

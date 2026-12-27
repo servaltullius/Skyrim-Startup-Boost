@@ -3,6 +3,7 @@ from contextlib import ExitStack
 from datetime import datetime
 import os
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -498,6 +499,7 @@ class InstalledTrialTests(unittest.TestCase):
         block = "[I] OAR_NAMES_BLOCK avx2=1 loops=280 possible=1999\n"
         active = stamp + fast.replace("[I] OAR_NAMES_RESULT", block + "[I] OAR_NAMES_RESULT")
         self.assertEqual(verify("on", active, 725)["block_possible"], 1999)
+        self.assertEqual(verify("on", active.replace("avx2=1 ", ""), 725)["block_possible"], 1999)  # Since core 1.2.3.13.
         for wrong in (stamp + fast, active + block, stamp + fast + block, active.replace("avx2=1", "avx2=0"),
                       active.replace("280", "300"), active.replace("1999", "2101"), active.replace("280", "1")):
             with self.assertRaises(ValueError):
@@ -776,13 +778,32 @@ class InstalledTrialTests(unittest.TestCase):
                 t.recover()
             self.assertFalse(released)
             prior_cache.write_bytes(pristine)
+            earlier = t.d.with_name("T000") / "held/profile/saves"
+            earlier.mkdir(parents=True)
+            shutil.copy2(profile / "saves/Sample.skse", earlier)
+            shutil.copy2(profile / "saves/Sample.ess", earlier)
+            record(earlier.parents[2] / "saves-restored.json", {})
             t.recover()
+            kept = t.d / "held/profile/saves"
+            self.assertTrue(os.path.samefile(kept / "Sample.skse", earlier / "Sample.skse"))
+            self.assertEqual((kept / "Sample.ess").read_bytes(), b"modified clone")
+            for path in [*(profile / "saves").iterdir(), *Path(live.read(t.d / "recovery-saves.json")["path"]).iterdir()]:
+                self.assertEqual(path.stat().st_nlink, 1)
             self.assertEqual((t.d / "held" / prior_cache.name).read_bytes(), pristine + b"x" * 190)
             self.assertEqual(len(released), 1)
             self.assertIn("-Restored", released[0])
             self.assertEqual(baseline, original())
             self.assertEqual(stamp(ime), original_ime)
             self.assertFalse(t.overlay.exists() or t.clone.exists())
+
+            # A trial that fails before its folders go live reports that failure and gives the lock back.
+            stopped = live.Trial("T002")
+            lock["profile"] = stopped.profile
+            with patch.object(stopped, "register", side_effect=RuntimeError("no register")):
+                with self.assertRaisesRegex(RuntimeError, "no register"):
+                    stopped.prepare("no-discovery", None)
+            self.assertEqual(len(released), 2)
+            self.assertEqual(baseline, original())
 
 
     def test_series_counts_every_attempt_and_resets_on_changed_inputs(self):

@@ -16,7 +16,7 @@ import subprocess
 import sys
 import time
 
-from . import backup, diagnostics, save_guard, menu_metrics, mo2_ui, oar_length, oar_names
+from . import backup, diagnostics, held_saves, save_guard, menu_metrics, mo2_ui, oar_length, oar_names
 from .installed_guard import (MISSING, exact_warning, missing_plugins, install_recovery, observed_file, copy_file, exact, fingerprint, normal_ini, owned_move,
                               profile_copy, read, record, redirected, require, restore_file, sha, stamp, verify_pair, without_wsl)
 from .clone import audit
@@ -74,8 +74,9 @@ RC8_DLL = "c4bfaa9b9ad0ea1eb75269afae1e2ec78de8a2273c492f263090930e5833647a"
 RC10_DLL = "f1c39a5e4c7112f13ec9128510398f5f8f3633f92f4f45ee22d6fbc55ccb12fc"
 RC12_DLL = "21458c9d955d3f536c3ddb948d25369ef7874bcc8da2ce486378405633690a7d"
 RC13_DLL = "4c49df5a1c6d743c8a5611815e638971c586a98e1a5cb707bc218e7026890ddf"
+RC14_DLL = "fa79998ec99e9c330966186423c6ba12b28f4ff6de5011128856c1d59eb0b6e2"
 # These builds report the text path and the shared loader work separately.
-TEXT_BUILDS = (RC2_DLL, RC4_DLL, RC8_DLL, RC10_DLL, RC12_DLL, RC13_DLL)
+TEXT_BUILDS = (RC2_DLL, RC4_DLL, RC8_DLL, RC10_DLL, RC12_DLL, RC13_DLL, RC14_DLL)
 RC_BUILDS = (RC1_DLL, *TEXT_BUILDS)
 FULL_PAIRS = {
     FULL14: FULL14_PAIR,
@@ -1243,7 +1244,9 @@ class Trial:
         plan = read(d / "plan.json")
         require(not (d / "starting.json").exists() or (d / "launch.json").exists(),
                 "Interrupted launch, verify process and RootBuilder evidence before recovery")
-        require(ps(self.lock, "renew", "-Id", self.lease, "-LeaseMinutes", 60)["renewed"], "Cannot renew")
+        # Nobody can renew the lock once the queue turn is over. What is left of it still covers the recovery.
+        if ps(self.lock, "status")["lock"]["expiresUnix"] < time.time() + 20 * 60:
+            require(ps(self.lock, "renew", "-Id", self.lease, "-LeaseMinutes", 60)["renewed"], "Cannot renew")
         if (d / "launch.json").exists():
             self.capture_crashes()
             launch = read(d / "launch.json")
@@ -1282,10 +1285,11 @@ class Trial:
         if self.comparison is not None:
             self.comparison.complete(self)
             print("Restored under shared comparison", self.tag, flush=True)
-            return
-        require(ps(self.lock, "release", "-Id", self.lease, "-Restored")["released"], "Lease not released")
-        record(d / "released.json", {"time": time.time()})
-        print("Restored and released", self.tag, flush=True)
+        else:
+            require(ps(self.lock, "release", "-Id", self.lease, "-Restored")["released"], "Lease not released")
+            record(d / "released.json", {"time": time.time()})
+            print("Restored and released", self.tag, flush=True)
+        print("Kept saves", held_saves.share(d), flush=True)
 
     def probe(self, ready=False):
         mo = read(self.d / "launch.json")

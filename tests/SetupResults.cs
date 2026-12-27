@@ -107,6 +107,51 @@ static class SetupResultsTests {
         r=Read(colors+icons.Replace("used=0","used=70")+pictures);
         Require(!warning && r.Get("Wheeler").Shared && r.Get("Wheeler").Uses==70,"Early icons keep their own count beside a second thread");
     }
+    // The features that serve the game itself share the row of the common boost. All four rows are from one real launch.
+    static void Common(string kid) {
+        const string end=" state=active reason=applied ",none=" state=native reason=";
+        var rows=new[]{"SUITE_COMPAT feature=AddressLists route=versiondb"+end+"checked=0 used=10283184 different=0",
+            "SUITE_COMPAT feature=SteamInput route=SteamInput006"+end+"checked=0 used=3 different=0",
+            "SUITE_COMPAT feature=MissingFiles route=GetFileAttributesExA"+end+"checked=546 used=314948 different=0",
+            "SUITE_COMPAT feature=PluginMemory route=small_blocks"+end+"checked=0 used=19311339 different=0"};
+        Func<string,string> row=id=>rows.Single(x=>x.Contains("feature="+id+" "));
+        Func<string,string,string> native=(id,why)=>row(id).Substring(0,row(id).IndexOf(end))+none+why+" checked=0 used=0 different=0";
+        var r=Read(String.Join("\n",rows)+"\n"+kid);
+        Require(!warning && r.ReviewCount==0 && r.Active==1 && r.Extras==0,"The common features are not mods");
+        Require(String.Join(",",r.CommonWork)=="없는 파일 확인,Steam 입력 시작,주소 목록 메모리,모드 메모리","Common features at work");
+        Require(r.Get("MissingFiles").Uses==314948 && r.Diagnostics().Contains("없는 파일 확인  ·  314,948회"),"Their counts in the copied record");
+        Require(Read(String.Join("\n",rows)).Worked && r.Worked,"Common features alone are work");
+        foreach(var x in new[]{"MissingFiles game_path","MissingFiles overwrite","MissingFiles imports","MissingFiles changes","SteamInput imports","SteamInput caller",
+                "AddressLists notification","PluginMemory build","PluginMemory memory"}) {
+            var part=x.Split(' ');var e=Read(native(part[0],part[1])).Get(part[0]);
+            Require(!warning && e.Status==State.Off && !e.NeedsReview && e.Reason!=null && e.Guidance.Contains("할 일은 없습니다"),"A common feature that stayed off, "+x);
+        }
+        r=Read(native("SteamInput","runtime"));
+        Require(r.ReviewCount==0 && r.Get("SteamInput").ExpectedSkip && r.Get("SteamInput").Guidance.Contains("이 게임 버전에는") && r.Hooks==0,"Steam Input on 1.5.97");
+        foreach(var id in new[]{"MissingFiles","SteamInput","AddressLists","PluginMemory"}) {
+            Require(Read(native(id,"no_eligible_input")).Get(id).Status==State.Idle,"Nothing to do for "+id);
+            Require(Read(native(id,"new_reason")).Get(id).NeedsReview && Read(row(id).Replace("route=","route=x")).Get(id).NeedsReview,"A record that this Setup does not know, "+id);
+            r=Read(row(id).Replace("active reason=applied","mismatch reason=comparison").Replace("different=0","different=1"));
+            Require(warning && r.Get(id).Failed && r.WarningSource=="공통 가속 오류" && summary.Contains("저장을 멈추고"),"A difference in "+id);
+            Require(Read("SUITE_MODULE1 module="+id+" callback_failed=1").Get(id).Failed && warning,"A failed "+id);
+            r=Read(kid);
+            Require(!warning && r.ReviewCount==0 && r.Get(id).Status==State.Unknown && r.Get(id).Guidance.Contains("설정에서 껐거나"),"No record of "+id);
+        }
+        r=Read(native("SteamInput","timed"));
+        Require(r.Get("SteamInput").Status==State.Timed && !r.Get("SteamInput").NeedsReview && !(r.Get("SteamInput").Guidance+r.Diagnostics()+detail).Contains("비교"),"A timed call was not compared");
+        Require(Read(native("MissingFiles","timed")).Get("MissingFiles").NeedsReview,"Only Steam Input is timed");
+        // The first answers are always checked, so none at all means a broken record.
+        Require(Read(row("MissingFiles").Replace("checked=546","checked=0")).Get("MissingFiles").NeedsReview,"Answers that nothing checked");
+        // The window, the record and the copied text give the same number.
+        r=Read(String.Join("\n",rows)+"\n"+kid);
+        Require(r.CommonLabel=="4개 확인 · 일부 미확인" && summary.Contains("공통 4개 확인 · 일부 미확인 · 모드 전용 1"),"Without the loader's record: "+summary);
+        r.CommonCount=3;r.Common="3/3";
+        Require(r.CommonLabel=="7","All seven common features: "+r.CommonLabel);
+        r.CommonCount=2;r.Common="2/3";r.Reader="StreamCeilingFix.dll";
+        Require(r.CommonLabel=="6","File reads that belong to another plugin: "+r.CommonLabel);
+        r=Read(row("MissingFiles").Replace("active reason=applied checked=546 used=314948","verified reason=audit checked=16354 used=0"));
+        Require(r.Get("MissingFiles").Status==State.Compared && r.CommonWork.Count==0 && r.OnlyCompared,"An audit is no acceleration");
+    }
     // Only a file in SKSE\Plugins counts, from any provider, and RDF needs both of its files.
     static void Supported(string root) {
         Func<string,string,string> mod=(name,file)=>{
@@ -143,6 +188,11 @@ static class SetupResultsTests {
         };
         var r=read(files+strings+casts);
         Require(!warning && r.Common=="3/3" && r.CommonDone && r.Reader==null,"All common features");
+        Require(summary.Contains("공통 3/3 · 모드 전용"),"The summary of an older core: "+summary);
+        const string absent="SUITE_COMPAT feature=MissingFiles route=GetFileAttributesExA state=active reason=applied checked=3 used=9 different=0";
+        File.WriteAllText(Path.Combine(root,"ActiveStartupSuite.Loader.log"),start+files+strings+casts);
+        r=Read(kid+"\n"+absent);
+        Require(r.CommonLabel=="4" && summary.Contains("공통 4 · 모드 전용"),"The summary counts the new features too: "+summary);
         r=read(taken("StreamCeilingFix.dll")+strings+casts);
         Require(!warning && r.Common=="2/3" && r.CommonDone && r.Reader=="StreamCeilingFix.dll","File reads of another plugin");
         Require(detail.ToString().Contains("StreamCeilingFix.dll") && !detail.ToString().Contains("부족"),"The record names that plugin");
@@ -194,6 +244,7 @@ static class SetupResultsTests {
             Require(Read(off.Replace("unsupported",cause)).ReviewCount==1,"Hidden problem "+cause);
         Pixels(missing.Replace("missing","no_eligible_input"));
         SecondThread();
+        Common(kid);
         r=Read(kid+"\n"+unused.Replace("unused","unavailable"));
         Require(r.ReviewCount==1 && r.Get("KID").NeedsReview && r.Get("KID").Guidance.Contains("문자 변환만"),"Text-only action");
         Require(r.Get("KID").Status==State.Used && r.Get("KID").TextLabel=="미적용","Text unavailable");

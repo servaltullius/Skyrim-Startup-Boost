@@ -1,12 +1,14 @@
+import configparser
 from datetime import datetime, timedelta
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 from startup.suite import package_nexus as pn, package_suite as pkg
 from startup.suite.harness.check_runtime import RUNTIMES, check_features, check_counters, check_windows, check_rc_routes
-from startup.suite.harness.compat import ROUTES
+from startup.suite.harness.compat import COMMON, ROUTES
 
 
 class Runtime7(unittest.TestCase):
@@ -27,6 +29,8 @@ class Runtime7(unittest.TestCase):
         self.assertNotIn(installed.RC12_DLL, installed.PRIVATE_BUILDS)
         self.assertEqual(installed.RC13_DLL, pn.BUILDS[pn.RC13].lower())
         self.assertNotIn(installed.RC13_DLL, installed.PRIVATE_BUILDS)
+        self.assertEqual(installed.RC14_DLL, pn.BUILDS[pn.RC14].lower())
+        self.assertNotIn(installed.RC14_DLL, installed.PRIVATE_BUILDS)
         with TemporaryDirectory() as tmp, patch.object(pkg, 'pe_exports', return_value=pkg.EXPORTS):
             folder = Path(tmp)
             (folder / 'ActiveStartupSuite.dll').write_bytes(b'LoaderWindow1')
@@ -53,6 +57,45 @@ class Runtime7(unittest.TestCase):
                 reason = 'pinned pair' if contents == ini and version in (pn.TEST7, pn.RC1, pn.RC2) else 'Wrong trial'
                 with self.assertRaisesRegex(pkg.PackageError, reason):
                     pn.assemble(folder, version)
+
+    def test_rc14_settings(self):
+        old, new = ((pkg.SUITE / name).read_bytes() for name in ('Test6.ini', 'RC14.ini'))
+        self.assertEqual(pkg.digest(new), pn.RC14_INI)
+        before, after = configparser.ConfigParser(), configparser.ConfigParser()
+        before.read_string(old.decode('ascii'))
+        after.read_string(new.decode('ascii'))
+        self.assertEqual({n: dict(after[n]) for n in after.sections()},
+                         {n: dict(before[n]) for n in before.sections()} | {n: {'enabled': '1', 'audit': '0'} for n in COMMON})
+        # The core reads a section only under the name of one of its modules.
+        names = re.findall(r'^\s+"(\w+)",?$', (pkg.SUITE / 'SuiteConfig.h').read_text('utf-8'), re.M)
+        self.assertLessEqual(set(COMMON), set(names))
+        with TemporaryDirectory() as tmp, patch.object(pkg, 'pe_exports', return_value=pkg.EXPORTS):
+            folder = Path(tmp)
+            (folder / 'ActiveStartupSuite.dll').write_bytes(b'wrong dll')
+            for version, contents, reason in ((pn.RC14, new, 'pinned pair'), (pn.RC14, old, 'Wrong trial'), (pn.RC13, new, 'Wrong trial')):
+                (folder / 'ActiveStartupSuite.ini').write_bytes(contents)
+                with self.assertRaisesRegex(pkg.PackageError, reason):
+                    pn.assemble(folder, version)
+
+    def test_rc14_common_features(self):
+        line = "\n[I] SUITE_COMPAT feature={} route={} image=00000000-00000000 state={} reason={} checked={} used={} different=0".format
+        stock = "".join(line(n, r, "native", "missing", 0, 0) for n, r in ROUTES.items())
+        work = {n: line(n, r, "active", "applied", 3, 9) for n, r in COMMON.items()}
+        idle = {n: line(n, r, "native", "no_eligible_input", 0, 0) for n, r in COMMON.items()}
+        early = work | {"SteamInput": line("SteamInput", COMMON["SteamInput"], "native", "runtime", 0, 0)}
+        check = lambda rows, fixture, release=pn.RC14: check_rc_routes(stock + "".join(rows.values()), fixture, release=release)
+        check(work, "ae")
+        check(work | {n: idle[n] for n in ("AddressLists", "PluginMemory")}, "prev")
+        for rows, fixture, release in ((work, "prev", pn.RC13), ({}, "prev", pn.RC14), ({n: work[n] for n in list(work)[1:]}, "prev", pn.RC14),
+                                       (work | {"MissingFiles": idle["MissingFiles"]}, "prev", pn.RC14), (early, "prev", pn.RC14)):
+            with self.assertRaisesRegex(ValueError, "common|Unexpected outcome"):
+                check(rows, fixture, release)
+        with self.assertRaisesRegex(ValueError, "SteamInput"):
+            check(work, "se")
+        with self.assertRaisesRegex(ValueError, "nothing checked"):
+            check(work | {"MissingFiles": work["MissingFiles"].replace("checked=3", "checked=0")}, "prev")
+        with self.assertRaisesRegex(ValueError, "import taken"):
+            check(work | {"scan": "\n[W] OAR_SCAN skipped=imports restored=true"}, "prev")
 
     def test_rc_runtime_gate(self):
         stock = "\n".join(
@@ -92,11 +135,11 @@ class Runtime7(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, '1.7.104'):
                 check_features(Path(), text, 'ae')
         compass = ' module=CompassWait native=runtime_170104'
-        for latest in (pn.RC8, pn.RC10, pn.RC12, pn.RC13):
+        for latest in (pn.RC8, pn.RC10, pn.RC12, pn.RC13, pn.RC14):
             check_features(Path(), line + compass, 'ae', latest)
             with self.assertRaisesRegex(ValueError, 'Compass ran'):
                 check_features(Path(), line + compass + '\nCNO_WAIT installed=true', 'ae', latest)
-        for text, release in ((line, pn.RC13), (line, pn.RC12), (line, pn.RC10), (line, pn.RC8), (line + ' ' + skip, pn.RC8),
+        for text, release in ((line, pn.RC14), (line, pn.RC13), (line, pn.RC12), (line, pn.RC10), (line, pn.RC8), (line + ' ' + skip, pn.RC8),
                               (line + ' ' + skip + compass, pn.RC8), (line + ' ' + skip + compass, pn.RC4)):
             with self.assertRaisesRegex(ValueError, '1.7.104'):
                 check_features(Path(), text, 'ae', release)

@@ -16,7 +16,6 @@ namespace startup::suite::OarNameScan {
         std::uint64_t loops{},visits{},checked{},skipped{},possible{},fallback{},different{};
         std::uint32_t expected{},last{},largest{};
         bool pending{},audit{};
-        BlockSearch blocks{};
         std::uint64_t blockLoops{},blockSkipped{};
 
         void close() noexcept {
@@ -46,7 +45,7 @@ namespace startup::suite::OarNameScan {
                 return 0;
             }
             const Query q{element,live.size,path,length};
-            const auto result=unequalPrefix(q,blocks);
+            const auto result=unequalPrefix(q);
             if (!result.eligible) {
                 ++fallback;
                 return 0;
@@ -54,7 +53,7 @@ namespace startup::suite::OarNameScan {
             const auto n=static_cast<std::uint32_t>(live.size);
             if (largest<n) largest=n;
             expected=result.skip;
-            if (blocks && length>=64) {
+            if (length+1>=block) {
                 ++blockLoops;
                 blockSkipped+=expected;
             }

@@ -1,6 +1,34 @@
-# Skyrim Startup Boost – SKSE | RC 13 and previous test releases
+# Skyrim Startup Boost – SKSE | RC 14 and previous test releases
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
+
+## RC 14 Full · 1.2.3.13
+
+RC 14 has a new core, a new core INI and a new setup helper. The dependencies and the shared MO2 and USVFS files keep the RC 13 pins.
+
+The core shortens the start of a large mod setup. [The results](verification/suitePhase3/RESULTS.md#본체-12313--메뉴까지-60초-이하) list the trials.
+
+Four new sections of `startup/suite/RC14.ini` control the new parts. The rest of that file is `Test6.ini`, which every release from Test 7 to RC 13 shipped. Each one has `Enabled` and `Audit`. The defaults in the DLL turn them on.
+
+- `[MissingFiles]` answers when the game or an SKSE plugin asks for a file that does not exist. `startup/missing/Folders.h` lists a folder after Windows reported four absences in it. A name that the list lacks fails at once with the error that Windows gave before. Windows still answers for every name in the list, for every path with a name that a file or folder got or lost meanwhile, and for one absence in 1,024. `startup/missing/Changes.h` has Windows report the changes that any program makes below the game folder and below the folder `overwrite` of MO2. The reports go to an I/O completion port. Windows puts a report there before the call that made the change returns. Right before each answer, `Changes::update` asks `NtQueryIoCompletion` whether a report is waiting and handles it first, so a file that another program has only just made is not missed. A network drive can send its reports late, so the feature stays off if one of the two folders is on one. If one comparison differs, or Windows lost a report, the session stops. To find that folder, `newFiles` in `startup/missing/Install.h` makes a hidden file in `Data`, asks Windows where the file is, and removes it. The feature stays off if one of these steps fails. An earlier build also had other threads open the plugins of the Data folder ahead of the game. In three pairs of trials the game started 0.9 to 1.8 seconds later with it, so this core no longer has it. This feature replaces an import of Open Animation Replacer 3.0.2 that `startup/oar/SuiteAttributes.cpp` needs too. That part accepts the function of `[MissingFiles]` (`MissingFiles::owns`) as the original and calls it.
+- `[SteamInput]` makes the first three calls to Steam Input on another thread. Steam sleeps for about a second in them. The game does not get the results of the three calls. `startup/steam/Caller.h` therefore compares the code after the first call with the function of the game that has no use for them. The second and third calls are compared in the same way. Any other caller gets the calls in place, and it waits until the ones on the other thread are done. The other calls to that object, `SteamAPI_RunCallbacks`, and the calls to DirectInput, SetupAPI and XInput that could notice a controller wait until the three are done. Game versions before 1.6.1130 do not use Steam Input. On 1.5.97 the log therefore gives `reason=runtime` for this part.
+- `[AddressLists]` gives the plugins that read the address list with `versiondb.h` memory of their own for the nodes of their maps. It works only while SKSE loads the plugins, and only for the eight builds in `startup/lists/AddressLists.cpp`. Another build of such a plugin keeps the process heap. The core recognizes a build when Windows has mapped it and none of its code has run. S.L.A.C.K. (Save and Load Accelerator for SKSE Cosaves) changes five places in the code of PapyrusUtil just before SKSE starts it, so a later look finds a code that differs from the file.
+- `[PluginMemory]` gives PGLite and FloatingSubtitles memory of their own for blocks of up to 512 bytes. FloatingSubtitles also holds 440 MB of blocks of 992 bytes for a moment. They stay in the process heap, because with them the game needed up to 460 MB more at its peak and started only 0.1 seconds sooner. It serves the thread that loads the game data, until the main menu, and only PGLite 2.6.0 and FloatingSubtitles 3.2.0.1. It starts when the core gets `kDataLoaded`. SKSE sends that message first to the plugins that lie in the game folder, so a PGLite there has already done its work and keeps the process heap. The same order keeps `[AddressLists]` from plugins in the game folder. Both plugins contain their C runtime, so only they use the heap functions that it replaces in them. A build that imports `HeapValidate` or `HeapWalk`, or lacks one of the four functions, also keeps the process heap. After the menu their blocks come from the process heap again, and each 64 KB goes back to Windows when its last block is free. `Audit=1` leaves the blocks in the process heap, counts the ones that somebody else frees, and overwrites the ones that the plugins free.
+
+To add a build to the last two lists, start the game with `Audit=1` in the section. The log then names every build in `LISTS_IMAGE` or `MEMORY_IMAGE`, with the three numbers of its `ImageKey` (`startup/suite/ImageKey.h`). These are the link time, the size of the image and a hash of its code. Add the build only if the audit found no difference.
+
+One change has no setting, because MinHook gets the same threads. `startup/suite/OwnThreads.h` replaces the Toolhelp snapshot in MinHook. MinHook only needs the threads of its own process, and the snapshot holds those of the whole PC. More than 4,096 threads or an error leads back to the snapshot.
+
+Two parts that work on Open Animation Replacer do the same with fewer cache misses.
+
+- `startup/oar/NameScan.h` compares the last whole 16 bytes of the wanted name with the same bytes of every name in the list. In most cases it reads one cache line of a name. The search in blocks of 32 bytes is gone, and with it the need for AVX2.
+- `startup/oar/Refresh.h` remembers the addresses that the last pass over the animation lists read, and has the processor fetch them four lists ahead. It never reads them, so an address that is no longer valid does no harm.
+
+`startup/suite/build-test6.ps1` builds the four parts with `-Runtime170104` and then copies `RC14.ini` beside the DLL. Use `Boost-1.2.3.13-rc.14-Sources.zip` with the Test 6 dependencies and `cellz.lib`, and build it as the RC 12 section says. Check the result with `python -B tests/check_universal_exports.py --rc14 <DLL>` and pack the MO2 archive with `python -B -X utf8 -m startup.suite.package_nexus <DLL-directory> --rc14`.
+
+Setup 11 reads the four new `SUITE_COMPAT` rows as common features (`Entry.Common` in `RunResults.cs`). They serve the whole game, so they do not count as boosted mods. The common boost row counts the ones that the launch used, and the detailed view names them. One that did not apply gives its reason in the list of other features and asks for nothing. A different result still counts as an error.
+
+For Full, put the core archive, the sources and the Test 6 dependencies in BASE/fullRC14/release/publish, create BASE/fullRC14/installer and run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC14/installer`. The output is fullRC14/release/github.
 
 ## RC 13 Full · 1.2.3.12
 
@@ -14,7 +42,7 @@ RC 13 has a new core and a new setup helper. The core INI, the dependencies and 
 
 Use `Boost-1.2.3.12-rc.13-Sources.zip` with the Test 6 dependencies and `cellz.lib`, and build it as the RC 12 section says. Check the result with `python -B tests/check_universal_exports.py --rc13 <DLL>` and pack the MO2 archive with `python -B -X utf8 -m startup.suite.package_nexus <DLL-directory> --rc13`.
 
-For Full, put the core archive, the sources and the Test 6 dependencies in BASE/fullRC13/release/publish, create BASE/fullRC13/installer and run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC13/installer`. The output is fullRC13/release/github.
+The RC 13 kit was packed from BASE/fullRC13/release/publish by the `package_full.py` of tag `v1.2.3.12-rc.13`.
 
 ## RC 12 Full · 1.2.3.11
 

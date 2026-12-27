@@ -42,8 +42,8 @@ namespace startup::suite {
             return candidate == runtime;
         }
 #ifdef STARTUP_RUNTIME_170104
-        constexpr REL::Version version{1, 2, 3, 12};
-        static_assert(moduleCount == 27);
+        constexpr REL::Version version{1, 2, 3, 13};
+        static_assert(moduleCount == 31);
 #elif defined(STARTUP_LIVE_WALK)
         constexpr REL::Version version{1, 2, 3, 1};
         static_assert(moduleCount == 27);
@@ -175,6 +175,15 @@ namespace startup::suite {
 #ifdef STARTUP_LIVE_WALK
             if (config.allows(Module::LiveWalk)) invokeModule(Module::LiveWalk, LiveWalk::finish);
 #endif
+#ifdef STARTUP_MISSING_FILES
+            if (config.allows(Module::MissingFiles)) invokeModule(Module::MissingFiles, MissingFiles::finish);
+#endif
+#ifdef STARTUP_ADDRESS_LISTS
+            if (config.allows(Module::AddressLists)) invokeModule(Module::AddressLists, AddressLists::finishAudit);
+#endif
+#ifdef STARTUP_PLUGIN_MEMORY
+            if (config.allows(Module::PluginMemory)) invokeModule(Module::PluginMemory, PluginMemory::finish);
+#endif
 #ifdef STARTUP_MENU_FACES
             if (config.allows(Module::MenuFaces)) invokeModule(Module::MenuFaces, MenuFaces::finish);
 #endif
@@ -294,6 +303,9 @@ namespace startup::suite {
             };
             switch (m->type) {
             case Bus::kPostLoad:
+#ifdef STARTUP_ADDRESS_LISTS
+                if (config.allows(Module::AddressLists)) invokeModule(Module::AddressLists, AddressLists::finish);
+#endif
 #ifdef STARTUP_IMAGE_TRIAL
                 if (canStart(Module::Images)) invokeModule(Module::Images, Images::prepare);
 #endif
@@ -340,8 +352,17 @@ namespace startup::suite {
 #ifdef STARTUP_FILE_TRIAL
                 if (config.allows(Module::PluginFiles)) invokeModule(Module::PluginFiles, PluginFiles::start);
 #endif
+#ifdef STARTUP_MISSING_FILES
+                if (canStart(Module::MissingFiles)) invokeModule(Module::MissingFiles, MissingFiles::start);
+#endif
+#ifdef STARTUP_STEAM_INPUT
+                if (canStart(Module::SteamInput)) invokeModule(Module::SteamInput, SteamInput::start);
+#endif
                 break;
             case Bus::kInputLoaded:
+#ifdef STARTUP_STEAM_INPUT
+                if (config.allows(Module::SteamInput)) invokeModule(Module::SteamInput, SteamInput::finish);
+#endif
 #ifdef STARTUP_LIVE_WALK
                 if (config.allows(Module::LiveWalk)) invokeModule(Module::LiveWalk, LiveWalk::inputLoaded);
 #endif
@@ -439,6 +460,11 @@ namespace startup::suite {
                         registered = true;
                     } else SKSE::log::warn("Startup menu event source unavailable");
                 }
+#ifdef STARTUP_MISSING_FILES
+                // Nothing would end it at the menu.
+                if (!registered && config.allows(Module::MissingFiles))
+                    invokeModule(Module::MissingFiles, MissingFiles::finish);
+#endif
 #ifdef STARTUP_RACE_PROBE
                 // It started at kPostLoad. Without the menu event nothing else ends it.
                 if (!registered && config.allows(Module::RaceModelProbe))
@@ -451,6 +477,10 @@ namespace startup::suite {
                     if (config.allows(Module::Images)) invokeModule(Module::Images, Images::finish);
 #endif
                 }
+#endif
+#ifdef STARTUP_PLUGIN_MEMORY
+                // It belongs to the thread that gets this message.
+                if (registered && canStart(Module::PluginMemory)) invokeModule(Module::PluginMemory, PluginMemory::start);
 #endif
                 if (!connectsEarly()) {
                     if (registered) armMods();
@@ -567,6 +597,9 @@ namespace startup::suite {
             if (config.allows(Module::ActiveStartup)) invokeModule(Module::ActiveStartup, ActiveStartup::onLoad);
             if (config.allows(Module::ToolhelpFast)) invokeModule(Module::ToolhelpFast, ToolhelpFast::onLoad);
             if (config.allows(Module::Placement)) invokeModule(Module::Placement, Placement::onLoad);
+#ifdef STARTUP_ADDRESS_LISTS
+            if (config.allows(Module::AddressLists)) invokeModule(Module::AddressLists, AddressLists::start);
+#endif
 #ifdef STARTUP_OVERLAP_STUDY
             if (config.allows(Module::SourceLists)) invokeModule(Module::SourceLists, OverlapStudy::prepare);
 #endif

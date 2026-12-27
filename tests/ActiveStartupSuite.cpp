@@ -96,6 +96,18 @@ namespace {
 #ifdef STARTUP_LIVE_WALK
         "LiveWalk",
 #endif
+#ifdef STARTUP_MISSING_FILES
+        "MissingFiles",
+#endif
+#ifdef STARTUP_STEAM_INPUT
+        "SteamInput",
+#endif
+#ifdef STARTUP_ADDRESS_LISTS
+        "AddressLists",
+#endif
+#ifdef STARTUP_PLUGIN_MEMORY
+        "PluginMemory",
+#endif
 #ifdef STARTUP_MENU_FACES
         "MenuFaces",
 #endif
@@ -304,6 +316,12 @@ namespace {
 #ifdef STARTUP_LIVE_WALK
             trialMenu=trialMenu || one==Module::LiveWalk;
 #endif
+#ifdef STARTUP_MISSING_FILES
+            trialMenu=trialMenu || one==Module::MissingFiles;
+#endif
+#ifdef STARTUP_PLUGIN_MEMORY
+            trialMenu=trialMenu || one==Module::PluginMemory;
+#endif
 #ifdef STARTUP_MENU_FACES
             trialMenu=trialMenu || one==Module::MenuFaces;
 #endif
@@ -339,6 +357,10 @@ namespace {
 #endif
             CHECK(needsMenu(selected) == (trialMenu || one == Module::InitWait || one == Module::Placement ||
                                           one == Module::SkyPatcherForms || one == Module::KidIndex));
+#ifdef STARTUP_ADDRESS_LISTS
+            // It works before the menu. Only its audit goes on until then.
+            if (one == Module::AddressLists) CHECK(needsMenu(parseConfig(text + "Audit=1\n").config));
+#endif
             for (std::size_t j = 0; j < moduleCount; ++j) {
                 const auto id = static_cast<Module>(j);
                 CHECK(selected.allows(id) == (j == i));

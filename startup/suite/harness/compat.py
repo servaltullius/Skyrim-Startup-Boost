@@ -5,6 +5,8 @@ import re
 
 ROUTES = dict(PGLite="PathMatchSpecW", CRDW="FindFirstFileA", Modex="cell_stream", Wheeler="svg",
               PhotoMode="wic", MenuFonts="swf", OARNames="first_match", OARRefresh="sort")
+# Core 1.2.3.13 and later report these four on every launch. They serve the game itself, not one mod.
+COMMON = dict(MissingFiles="GetFileAttributesExA", SteamInput="SteamInput006", AddressLists="versiondb", PluginMemory="small_blocks")
 ROW = re.compile(r"feature=(\w+) route=(\w+) image=([0-9a-f]{8}-[0-9a-f]{8}) "
                  r"state=(active|verified|native|mismatch|error) reason=(\w+) checked=(\d+) used=(\d+) different=(\d+)")
 
@@ -22,7 +24,7 @@ def decisions(log):
         row = ROW.fullmatch(line.split("] SUITE_COMPAT ", 1)[1])
         require(row, "Malformed SUITE_COMPAT row")
         name, route, image, state, reason, *counts = row.groups()
-        require(name not in rows and (ROUTES.get(name) == route or
+        require(name not in rows and ((ROUTES | COMMON).get(name) == route or
                 (name, route) in {("PhotoMode", "wic_icons"), ("KID", "plugin_filter")}), "Unexpected or duplicate decision")
         checked, used, different = map(int, counts)
         expected = "mismatch" if different else "active" if used else "verified" if checked else "native"

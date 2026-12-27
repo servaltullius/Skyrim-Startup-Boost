@@ -114,7 +114,6 @@ static void test(const Form& form) {
     CHECK(session.loops==19);
 }
 static void blockTest() {
-    if (!IsProcessorFeaturePresent(PF_AVX2_INSTRUCTIONS_AVAILABLE)) return;
     // Two readable pages and one inaccessible page. A name or a query
     // can end exactly at the guard. The caller never promises a query NUL.
     constexpr std::size_t page=4096;
@@ -124,7 +123,7 @@ static void blockTest() {
     auto* end=region+2*page;
     alignas(16) char target[2050]{};
     auto address=[](const char* p){return reinterpret_cast<Word>(p);};
-    for (std::size_t n:{1u,62u,63u,64u,65u,127u,128u,2048u}) {
+    for (std::size_t n:{1u,14u,15u,16u,31u,63u,64u,65u,127u,128u,2048u}) {
         std::memset(target,'x',n);
         target[n]=0;
         Word names[]{0,address(target)|1,address(end),address(end)};
@@ -134,33 +133,32 @@ static void blockTest() {
             names[0]=address(candidate)|1;
             std::memset(candidate,'x',space-1);
             candidate[space-1]=0;
-            const auto hit=unequalPrefix(q,&OarBlockPrefix);
+            const auto hit=unequalPrefix(q);
             CHECK(hit.eligible && hit.skip==referenceEnd(q));
             for (unsigned i=0;i<space-1;++i) {
                 candidate[i]='X';
-                const auto diff=unequalPrefix(q,&OarBlockPrefix);
+                const auto diff=unequalPrefix(q);
                 CHECK(diff.eligible && diff.skip==1);
                 candidate[i]='x';
             }
         }
         names[0]=address(region+page-2);
         std::memcpy(region+page-2,target,n+1);
-        CHECK(unequalPrefix(q,&OarBlockPrefix).skip==0);
+        CHECK(unequalPrefix(q).skip==0);
         names[0]=1;
-        CHECK(!unequalPrefix(q,&OarBlockPrefix).eligible);
+        CHECK(!unequalPrefix(q).eligible);
         names[0]=address(target);
         std::memset(end-n,'x',n);
-        const auto edge=unequalPrefix({names,4,end-n,n},&OarBlockPrefix);
+        const auto edge=unequalPrefix({names,4,end-n,n});
         CHECK(edge.eligible && !edge.skip);
         target[n/2]=0;
-        CHECK(!unequalPrefix(q,&OarBlockPrefix).eligible);
+        CHECK(!unequalPrefix(q).eligible);
     }
     std::memset(target,'x',128);
     target[128]=0;
     Word slots[]{address(target+2),address(target+4)|1,address(target)};
     Array list{slots,3,3};
     Session s{};
-    s.blocks=&OarBlockPrefix;
     for (unsigned i=0;i<17;++i) {
         CHECK(s.select(slots,&list,target,128,0)==(i<16?0u:2u));
         if (i<16) for (unsigned j=1;j<3;++j) CHECK(s.select(slots+j,&list,target,128,j)==0);
@@ -168,7 +166,7 @@ static void blockTest() {
     s.close();
     CHECK(!s.different && !s.fallback && s.blockLoops==17 && s.blockSkipped==34 && s.skipped==2);
     CHECK(VirtualFree(region,0,MEM_RELEASE));
-    std::puts("PASS OAR AVX2 block search: byte changes, tags, page boundaries, exact lengths and native visits");
+    std::puts("PASS OAR block search: byte changes, tags, page boundaries, exact lengths and native visits");
 }
 int main() {
     blockTest();

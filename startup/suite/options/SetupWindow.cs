@@ -25,8 +25,9 @@ public sealed class SetupWindow {
     static readonly string prefs=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                                               "SkyrimStartup","Setup-RC2.txt");
     public sealed class Row {
+        string work;
         public string Name {get;set;}
-        public string Work {get;set;}
+        public string Work {get{return work;} set{work=Whole(value);}}
         public string Detail {get;set;} // Only in the detailed view.
         public string Count {get;set;}
         public string Path {get;set;}
@@ -463,37 +464,43 @@ public sealed class SetupWindow {
                 new[]{T("2. 설치","2. Install"),T("바꿀 파일을 먼저 보여 주고, 원본을 백업한 뒤 바꿉니다.","You see every file first. Originals are backed up before they change.")},
                 new[]{T("3. 게임 실행","3. Launch the game"),T("설치한 프로필에서 SKSE로 메인 메뉴까지 갑니다.","Run SKSE to the main menu in the profile you installed to.")},
                 new[]{T("4. 결과 확인","4. See the result"),T("게임과 MO2를 닫고 돌아오면 가속한 모드가 나옵니다.","Close both and come back to see which mods were accelerated.")}})
-                used.Add(new Row{Name=step[0],Work=Whole(step[1]),Mark=Tone("Ash")});
+                used.Add(new Row{Name=step[0],Work=step[1],Mark=Tone("Ash")});
             else if(before) {
                 string yours=T("직접 할 일(권장)\n","For you to do (recommended)\n");
                 foreach(var step in new[]{
                     new[]{T("프로필 복제","Clone your profile"),T("MO2에서 복제해 프로필별 저장을 켜고, 왼쪽에서 그 복제본을 고릅니다.","Copy it in MO2, turn on local saves, then choose the copy on the left.")},
                     new[]{T("세이브와 캐시 백업","Back up saves and caches"),T("설치할 때 백업되지 않으니 따로 복사해 두세요. 캐시 위치:","Setup does not back these up, so keep your own copies. The caches are in")+"\n%LOCALAPPDATA%\\SkyrimStartup"}})
-                    used.Add(new Row{Name=step[0],Work=Whole(yours+step[1]),Edge=Tone("Ash")});
+                    used.Add(new Row{Name=step[0],Work=yours+step[1],Edge=Tone("Ash")});
                 used.Add(new Row{Name=T("게임과 MO2 닫기","Close game and MO2"),Mark=Tone(plan.Busy==null?"Stamina":"Septim"),
-                    Work=Whole(plan.Busy==null?T("확인됨. 모두 닫혀 있습니다.","Checked. Both are closed."):T("실행 중인 프로그램을 닫아야 설치할 수 있습니다.","Setup cannot install until the running program is closed."))});
+                    Work=plan.Busy==null?T("확인됨. 모두 닫혀 있습니다.","Checked. Both are closed."):T("실행 중인 프로그램을 닫아야 설치할 수 있습니다.","Setup cannot install until the running program is closed.")});
             }
         } else {
-            Put(runNote,(detailed?T("공통 "+r.Common+" · 모드 전용 "+r.Active+" · 추가 연동 "+r.Extras+" · 문자 변환 "+r.Conversions+"\n",
-                "Common "+r.Common+" · dedicated "+r.Active+" · added "+r.Extras+" · text conversion "+r.Conversions+"\n"):"")+(r.Menu?"":T("메인 메뉴까지 간 기록이 없습니다. ","This launch did not reach the main menu. "))+
+            bool all=r.Common=="3/3";
+            var common=(all?new[]{T("파일 읽기","File reads"),T("문자열","strings"),T("형 변환","casts")}:new[]{T("문자열","Strings"),T("형 변환","casts")}).Concat(r.CommonWork).ToList();
+            string parts=String.Join(", ",common);
+            bool many=r.CommonWork.Count>0; // Too long for one line, so the names go into the detailed view.
+            string brief=many?T(common[0]+" 등 "+common.Count+"가지",common[0]+" and "+(common.Count-1)+" more"):parts;
+            Put(runNote,(detailed?T("공통 "+r.CommonLabel+" · 모드 전용 "+r.Active+" · 추가 연동 "+r.Extras+" · 문자 변환 "+r.Conversions+"\n",
+                "Common "+r.CommonLabel+" · dedicated "+r.Active+" · added "+r.Extras+" · text conversion "+r.Conversions+"\n"):"")+(r.Menu?"":T("메인 메뉴까지 간 기록이 없습니다. ","This launch did not reach the main menu. "))+
                 T("모든 프로필이 함께 쓰는 기록이므로 시각을 확인하세요.","All profiles share this record, so check the time."));
             int problems=0;
             bool absent=false;
-            bool all=r.Common=="3/3";
-            used.Add(new Row{Name=T("공통 가속","Common"),Mark=Tone(r.CommonDone?"Stamina":"Septim"),
-                Work=all?T("파일 읽기, 문자열, 형 변환","File reads, strings and casts"):
-                    r.CommonDone?T("문자열, 형 변환. 파일 읽기는 먼저 쓰고 있던 "+r.Reader+"에 맡겼습니다. 할 일은 없습니다.",
-                        "Strings and casts. File reads are left to "+r.Reader+", which had them first. This needs no action."):T("기록 부족: ","Incomplete record: ")+r.Common});
+            used.Add(new Row{Name=T("공통 가속","Common"),Mark=Tone(r.CommonDone?"Stamina":"Septim"),Detail=detailed && many && r.CommonDone?Whole(parts):"",
+                Work=all?brief:
+                    r.CommonDone?brief+T(". 파일 읽기는 먼저 쓰고 있던 "+r.Reader+"에 맡겼습니다. 할 일은 없습니다.",
+                        ". File reads are left to "+r.Reader+", which had them first. This needs no action."):
+                    T("기록 부족: ","Incomplete record: ")+r.Common+(many?T("\n작동 확인: ","\nConfirmed: ")+String.Join(", ",r.CommonWork):"")});
             foreach(var e in r.Rows.OrderByDescending(x=>x.NeedsReview).ThenBy(x=>x.Unsupported || x.Shared)) {
+                if(e.Common && e.Status==RunResults.State.Used)continue; // Named in the row above.
                 bool shown=e.NeedsReview || e.Unsupported || e.Shared || e.Status==RunResults.State.Used || e.TextStatus==RunResults.State.Used;
                 string work=shown && e.Status==RunResults.State.Used?e.Task:RunResults.Caption(e.Status)+". "+e.Evidence;
                 if(e.TextStatus==RunResults.State.Used && e.Status!=RunResults.State.Used)work+=T(", 문자 변환 ",", text conversion ")+RunResults.Times(e.TextUses);
                 // Missing mods share one line below the list instead of repeating it on every row.
-                bool missing=!shown && (e.Status==RunResults.State.Missing || e.Status==RunResults.State.Unknown);
+                bool missing=!shown && !e.Common && (e.Status==RunResults.State.Missing || e.Status==RunResults.State.Unknown);
                 if(e.NeedsReview || e.Unsupported || e.Shared || !shown && !missing)work+="\n"+e.Guidance;
                 absent|=missing;
                 string kind=!detailed || !shown?"":String.Join(" · ",new[]{e.Extra?T("추가 연동","Added"):null,e.TextStatus.HasValue?T("문자 변환 ","Text conversion: ")+e.TextLabel:null}.Where(x=>x!=null));
-                var row=new Row{Name=e.Name,Detail=Whole(kind),Work=Whole(work),Count=!e.Failed && (e.Status==RunResults.State.Used || e.Status==RunResults.State.Partial)?RunResults.Times(e.Uses):null,Mark=Tone(e.Failed?"Health":e.NeedsReview?"Septim":!shown || e.Unsupported && e.Status==RunResults.State.Off?"Pewter":"Stamina")};
+                var row=new Row{Name=e.Name,Detail=Whole(kind),Work=work,Count=!e.Failed && (e.Status==RunResults.State.Used || e.Status==RunResults.State.Partial)?RunResults.Times(e.Uses):null,Mark=Tone(e.Failed?"Health":e.NeedsReview?"Septim":!shown || e.Unsupported && e.Status==RunResults.State.Off?"Pewter":"Stamina")};
                 if(e.NeedsReview)used.Insert(problems++,row); // Above everything that works.
                 else (shown?used:idle).Add(row);
                 if(!shown)states.Add(e.Status);
@@ -588,7 +595,7 @@ public sealed class SetupWindow {
             return;
         }
         Say("Frost",used>0?T("모드 기능 "+used+"개를 가속했습니다","Accelerated "+used+" mod feature"+(used==1?"":"s")):
-            r.CommonCount==0?T("문자 변환만 작동했습니다","Only text conversion ran"):
+            r.CommonCount==0 && r.CommonWork.Count==0?T("문자 변환만 작동했습니다","Only text conversion ran"):
             !r.CommonDone?T("공통 가속이 일부만 확인됐습니다","Common acceleration is partly confirmed"):T("공통 가속이 작동했습니다","Common acceleration is working"),
             // The headline counts mods, so a gap in the common record needs its own words here.
             !r.CommonDone?T("공통 가속은 이 기록으로 확인하지 못했습니다. 게임을 한 번 더 실행해 보세요.",

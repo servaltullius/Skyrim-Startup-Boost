@@ -107,9 +107,11 @@ namespace startup::suite::OarProjects {
             if (current && !current->failed) current->entries.close(h);
             return FindClose(h);
         }
+        // What OAR called before. MissingFiles may have put its own function there.
+        decltype(&GetFileAttributesExW) attributes{&GetFileAttributesExW};
         BOOL WINAPI get(LPCWSTR path, GET_FILEEX_INFO_LEVELS level, LPVOID out) {
             auto* s = current;
-            if (!s || s->failed) return GetFileAttributesExW(path, level, out);
+            if (!s || s->failed) return attributes(path, level, out);
             ++s->queries;
             const auto* candidate = s->entries.take(path && out && level == GetFileExInfoStandard ? path : L"");
             if (candidate) {
@@ -121,7 +123,7 @@ namespace startup::suite::OarProjects {
                 }
             }
             const auto begin = Clock::now();
-            const auto ok = GetFileAttributesExW(path, level, out);
+            const auto ok = attributes(path, level, out);
             const auto error = GetLastError();
             if (candidate) {
                 s->status += Clock::now() - begin;
@@ -168,8 +170,13 @@ namespace startup::suite::OarProjects {
                 for (auto& i : items) {
                     i.slot = SKSE::GetIATPtr<void*>(module, "KERNEL32.dll", i.name);
                     i.original = reinterpret_cast<void*>(GetProcAddress(kernel, i.name));
-                    if (!i.slot || !i.original || *i.slot != i.original) return false;
+                    if (!i.slot || !i.original) return false;
+#ifdef STARTUP_MISSING_FILES
+                    if (MissingFiles::owns(*i.slot)) i.original = *i.slot;
+#endif
+                    if (*i.slot != i.original) return false;
                 }
+                attributes = reinterpret_cast<decltype(attributes)>(items[3].original);
                 for (auto& i : items) if (!i.swap(true)) return false;
                 return true;
             }

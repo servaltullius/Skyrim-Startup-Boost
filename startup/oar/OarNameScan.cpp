@@ -119,8 +119,6 @@ namespace startup::suite::OarNameScan {
             return;
         }
         installed=true;
-        if (IsProcessorFeaturePresent(PF_AVX2_INSTRUCTIONS_AVAILABLE))
-            gate.session.blocks=&OarBlockPrefix;
         gate.start(owner,settings().audit(Module::OarNameScan));
         SKSE::log::info("OAR_NAMES_SCAN installed=1 audit={} tid={} form={}",
                         gate.session.audit,owner,name(site.loop));
@@ -144,8 +142,7 @@ namespace startup::suite::OarNameScan {
         auto& session=gate.session;
         session.close();
         compat::names.finish(session.audit,session.checked,session.skipped,session.different,end.other || disabled!=MH_OK);
-        SKSE::log::info("OAR_NAMES_BLOCK avx2={} loops={} possible={}",int(session.blocks!=nullptr),
-                        session.blockLoops,session.blockSkipped);
+        SKSE::log::info("OAR_NAMES_BLOCK loops={} possible={}",session.blockLoops,session.blockSkipped);
         SKSE::log::info("OAR_NAMES_RESULT loops={} visits={} checked={} skipped={} possible={} largest={} "
                         "fallback={} different={} other={} disable={}",session.loops,session.visits,
                         session.checked,session.skipped,session.possible,session.largest,session.fallback,
