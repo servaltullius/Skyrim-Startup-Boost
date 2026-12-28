@@ -37,7 +37,8 @@ def stages(text):
 
 def distribution(text):
     # Keep duplicate rows and distinguish same-name entries from separate plugins.
-    rows = re.findall(r'^\[[^\]]+\]\s+(.+?) added to (\d+)/(\d+)\s*$', text, re.M)
+    # KID 5 writes the thread after the time.
+    rows = re.findall(r'^\[[^\]]+\]\s+(?:\[\d+\]\s+)?(.+?) added to (\d+)/(\d+)\s*$', text, re.M)
     require(rows, 'No KID distribution counts')
     # FFxxxxxx is allocated at runtime. Do not discard persistent plugin IDs,
     # the editor ID, denominators, or any count differences.

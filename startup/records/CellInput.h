@@ -10,7 +10,22 @@ namespace startup::records {
 // are handled on the game thread, after the original OpenTES call.
 enum class Status : unsigned { ok, absent, stream, fileSize, changed, mapping, parse, layout, limit };
 
-inline Status indexFile(RE::TESFile& file, CellIndex& result, Collection* source) {
+// The file behind a stream of the C runtime, or a handle without a file. The game can also hold a stream of its own kind from
+// StreamCeilingFix or from another PluginFileMap. Such a stream may have no memory or any number in it, and the
+// C runtime ends the game for a number that it does not know unless a handler takes the error.
+inline HANDLE runtimeFile(std::FILE* stream) {
+    unsigned char head[64];
+    SIZE_T read{};
+    if (!ReadProcessMemory(GetCurrentProcess(), stream, head, sizeof head, &read)) return nullptr;
+    const auto handler = _set_thread_local_invalid_parameter_handler(
+        [](const wchar_t*, const wchar_t*, const wchar_t*, unsigned, uintptr_t) {});
+    const auto file = ::_get_osfhandle(::_fileno(stream));
+    _set_thread_local_invalid_parameter_handler(handler);
+    return reinterpret_cast<HANDLE>(file);
+}
+
+// `opened` is the file behind the stream of `file`, if this core opened that stream.
+inline Status indexFile(RE::TESFile& file, CellIndex& result, Collection* source, HANDLE opened = nullptr) {
     if (!source) return Status::absent;
     if (file.fileOffset != 0 || file.formoffset != 0 || file.isBigEndian ||
         file.currentform.form != tag("TES4")) return Status::layout;
@@ -21,12 +36,11 @@ inline Status indexFile(RE::TESFile& file, CellIndex& result, Collection* source
     auto& entry = it->second;
     const auto& identity = entry.identity;
     if (file.filesize != identity.info.nFileSizeLow) return Status::fileSize;
-    if (file.file && file.file->file) {
-        const auto fd = ::_fileno(file.file->file);
-        if (fd < 0) return Status::stream;
-        const auto raw = ::_get_osfhandle(fd);
-        if (raw == -1 || raw == -2 || !raw) return Status::stream;
-        if (!identity.matches(reinterpret_cast<HANDLE>(raw))) return Status::changed;
+    if (const auto stream = file.file ? file.file->file : nullptr) {
+        // Only the stream tells which file the game reads. If it does not, the original search has to do the work.
+        if (!opened) opened = runtimeFile(stream);
+        if (!opened) return Status::stream;
+        if (!identity.matches(opened)) return Status::changed;
     } else {
         // Some masters are already supplied from an engine-owned memory buffer.
         // Require exact TES enumeration data as well as the current file identity.

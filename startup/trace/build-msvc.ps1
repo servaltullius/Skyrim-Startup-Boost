@@ -610,6 +610,12 @@ try {
                 if ($LASTEXITCODE) { throw 'Cell installation test link failed' }
                 & "$test.CellInstall.exe"
                 if ($LASTEXITCODE) { throw 'Cell installation test failed' }
+                cl.exe @testFlags /W4 /WX "/Fo$test.CellInput.obj" "tests\CellInput.cpp"
+                if ($LASTEXITCODE) { throw 'Cell input test compile failed' }
+                link.exe /nologo /machine:x64 "/out:$test.CellInput.exe" "$test.CellInput.obj" @($sdkFlags.Library)
+                if ($LASTEXITCODE) { throw 'Cell input test link failed' }
+                & "$test.CellInput.exe"
+                if ($LASTEXITCODE) { throw 'Cell input test failed' }
             }
             if ($OarNameTrial) {
                 if ($ImageTrial) {
@@ -750,6 +756,43 @@ try {
                 if ($LASTEXITCODE) { throw 'OAR name session test link failed' }
                 & "$test.NameAttach.exe"
                 if ($LASTEXITCODE) { throw 'OAR name session test failed' }
+            }
+            if ($NexusTrial) {
+                # The program, the DLL with PluginFileMap and a stand-in for StreamCeilingFix.dll.
+                $streams="$test.Streams"
+                python -B -m startup.suite.nexus_sources "$streams.sources"
+                if ($LASTEXITCODE) { throw 'Nexus dependency verification failed' }
+                $loader="$streams.sources\loader"
+                [void][IO.Directory]::CreateDirectory("$streams.below")
+                $streamFlags=$testFlags + '/W4','/WX','/wd4005','/D_CRT_SECURE_NO_WARNINGS',"/I$loader"  # These sources define NOMINMAX themselves.
+                cl.exe @streamFlags /DLOADER "/Fo$streams.Loader.obj" "tests\PluginStreams.cpp"
+                if ($LASTEXITCODE) { throw 'Plugin stream loader compilation failed' }
+                cl.exe @streamFlags "/Fo$streams.Map.obj" "$loader\plugin_file_map\plugin_file_map.cpp"
+                if ($LASTEXITCODE) { throw 'Plugin stream map compilation failed' }
+                cl.exe @streamFlags "/Fo$streams.Table.obj" "$loader\plugin_file_map\mapped_stream_table.cpp"
+                if ($LASTEXITCODE) { throw 'Plugin stream table compilation failed' }
+                link.exe /nologo /machine:x64 /DLL "/out:$streams.Loader.dll" "$streams.Loader.obj" "$streams.Map.obj" "$streams.Table.obj" shell32.lib ole32.lib @($sdkFlags.Library)
+                if ($LASTEXITCODE) { throw 'Plugin stream loader link failed' }
+                cl.exe @streamFlags /DCEILING "/Fo$streams.Ceiling.obj" "tests\PluginStreams.cpp"
+                if ($LASTEXITCODE) { throw 'Plugin stream stand-in compilation failed' }
+                link.exe /nologo /machine:x64 /DLL "/out:$streams.below\StreamCeilingFix.dll" "$streams.Ceiling.obj" @($sdkFlags.Library)
+                if ($LASTEXITCODE) { throw 'Plugin stream stand-in link failed' }
+                cl.exe @streamFlags "/Fo$streams.obj" "tests\PluginStreams.cpp"
+                if ($LASTEXITCODE) { throw 'Plugin stream test compilation failed' }
+                link.exe /nologo /machine:x64 "/out:$streams.exe" "$streams.obj" @($sdkFlags.Library)
+                if ($LASTEXITCODE) { throw 'Plugin stream test link failed' }
+                foreach ($case in @('-','on'),@("$streams.below\StreamCeilingFix.dll",'on'),@("$streams.below\StreamCeilingFix.dll",'aside')) {
+                    & "$streams.exe" "$streams.Loader.dll" @case
+                    if ($LASTEXITCODE) { throw "Plugin stream test failed: $LASTEXITCODE" }
+                }
+                cl.exe @streamFlags "/Fo$streams.Order.obj" "tests\FormOrder.cpp"
+                if ($LASTEXITCODE) { throw 'Form order test compilation failed' }
+                cl.exe @streamFlags "/Fo$streams.Forms.obj" "$loader\form_array_batch\form_array_batch.cpp"
+                if ($LASTEXITCODE) { throw 'Form array compilation failed' }
+                link.exe /nologo /machine:x64 "/out:$streams.Order.exe" "$streams.Order.obj" "$streams.Forms.obj" shell32.lib ole32.lib @($sdkFlags.Library)
+                if ($LASTEXITCODE) { throw 'Form order test link failed' }
+                & "$streams.Order.exe"
+                if ($LASTEXITCODE) { throw 'Form order test failed' }
             }
             if ($Universal) {
                 cl.exe @testFlags "/Fo$test.Universal.obj" "tests\Universal.cpp"

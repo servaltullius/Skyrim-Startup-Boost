@@ -31,6 +31,8 @@ class Runtime7(unittest.TestCase):
         self.assertNotIn(installed.RC13_DLL, installed.PRIVATE_BUILDS)
         self.assertEqual(installed.RC14_DLL, pn.BUILDS[pn.RC14].lower())
         self.assertNotIn(installed.RC14_DLL, installed.PRIVATE_BUILDS)
+        self.assertEqual(installed.RC15_DLL, pn.BUILDS[pn.RC15].lower())
+        self.assertNotIn(installed.RC15_DLL, installed.PRIVATE_BUILDS)
         with TemporaryDirectory() as tmp, patch.object(pkg, 'pe_exports', return_value=pkg.EXPORTS):
             folder = Path(tmp)
             (folder / 'ActiveStartupSuite.dll').write_bytes(b'LoaderWindow1')
@@ -72,7 +74,7 @@ class Runtime7(unittest.TestCase):
         with TemporaryDirectory() as tmp, patch.object(pkg, 'pe_exports', return_value=pkg.EXPORTS):
             folder = Path(tmp)
             (folder / 'ActiveStartupSuite.dll').write_bytes(b'wrong dll')
-            for version, contents, reason in ((pn.RC14, new, 'pinned pair'), (pn.RC14, old, 'Wrong trial'), (pn.RC13, new, 'Wrong trial')):
+            for version, contents, reason in ((pn.RC15, new, 'pinned pair'), (pn.RC15, old, 'Wrong trial'), (pn.RC14, new, 'pinned pair'), (pn.RC14, old, 'Wrong trial'), (pn.RC13, new, 'Wrong trial')):
                 (folder / 'ActiveStartupSuite.ini').write_bytes(contents)
                 with self.assertRaisesRegex(pkg.PackageError, reason):
                     pn.assemble(folder, version)
@@ -85,8 +87,9 @@ class Runtime7(unittest.TestCase):
         early = work | {"SteamInput": line("SteamInput", COMMON["SteamInput"], "native", "runtime", 0, 0)}
         check = lambda rows, fixture, release=pn.RC14: check_rc_routes(stock + "".join(rows.values()), fixture, release=release)
         check(work, "ae")
+        check(work, "ae", pn.RC15)
         check(work | {n: idle[n] for n in ("AddressLists", "PluginMemory")}, "prev")
-        for rows, fixture, release in ((work, "prev", pn.RC13), ({}, "prev", pn.RC14), ({n: work[n] for n in list(work)[1:]}, "prev", pn.RC14),
+        for rows, fixture, release in ((work, "prev", pn.RC13), ({}, "prev", pn.RC14), ({}, "prev", pn.RC15), ({n: work[n] for n in list(work)[1:]}, "prev", pn.RC14),
                                        (work | {"MissingFiles": idle["MissingFiles"]}, "prev", pn.RC14), (early, "prev", pn.RC14)):
             with self.assertRaisesRegex(ValueError, "common|Unexpected outcome"):
                 check(rows, fixture, release)
@@ -135,11 +138,11 @@ class Runtime7(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, '1.7.104'):
                 check_features(Path(), text, 'ae')
         compass = ' module=CompassWait native=runtime_170104'
-        for latest in (pn.RC8, pn.RC10, pn.RC12, pn.RC13, pn.RC14):
+        for latest in (pn.RC8, pn.RC10, pn.RC12, pn.RC13, pn.RC14, pn.RC15):
             check_features(Path(), line + compass, 'ae', latest)
             with self.assertRaisesRegex(ValueError, 'Compass ran'):
                 check_features(Path(), line + compass + '\nCNO_WAIT installed=true', 'ae', latest)
-        for text, release in ((line, pn.RC14), (line, pn.RC13), (line, pn.RC12), (line, pn.RC10), (line, pn.RC8), (line + ' ' + skip, pn.RC8),
+        for text, release in ((line, pn.RC15), (line, pn.RC14), (line, pn.RC13), (line, pn.RC12), (line, pn.RC10), (line, pn.RC8), (line + ' ' + skip, pn.RC8),
                               (line + ' ' + skip + compass, pn.RC8), (line + ' ' + skip + compass, pn.RC4)):
             with self.assertRaisesRegex(ValueError, '1.7.104'):
                 check_features(Path(), text, 'ae', release)

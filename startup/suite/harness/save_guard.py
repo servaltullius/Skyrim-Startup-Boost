@@ -8,6 +8,7 @@ import secrets
 import stat
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 
@@ -32,33 +33,35 @@ def content_stamp(info):
 
 
 def inventory(folder, salt):
-    files = {}
-    stamps = {}
+    paths = []
     for parent, dirs, names in os.walk(folder, onerror=_reraise):
         parent = Path(parent)
         for name in dirs:
             path = parent / name
             if path.is_symlink() or path.is_junction():
                 raise GuardError("linked save directory")
-        for name in names:
-            path = parent / name
-            file_id = fingerprint(salt, path.relative_to(folder).as_posix())
-            initial = path.lstat()
-            if not stat.S_ISREG(initial.st_mode) or path.is_junction():
-                raise GuardError(f"non-regular save entry {file_id}")
-            with path.open("rb") as stream:
-                opened = os.fstat(stream.fileno())
-                # On Windows the CRT descriptor and path stat can report different IDs.
-                if content_stamp(initial) != content_stamp(opened):
-                    raise GuardError(f"save changed before hashing {file_id}")
-                digest = hashlib.file_digest(stream, "sha256").hexdigest()
-                if stamp(opened) != stamp(os.fstat(stream.fileno())):
-                    raise GuardError(f"save changed during hashing {file_id}")
-            if stamp(initial) != stamp(path.lstat()):
-                raise GuardError(f"save changed after hashing {file_id}")
-            files[file_id] = {"bytes": initial.st_size, "sha256": digest}
-            stamps[file_id] = stamp(initial)
-    return files, stamps
+        paths += [parent / name for name in names]
+
+    def examine(path):
+        file_id = fingerprint(salt, path.relative_to(folder).as_posix())
+        initial = path.lstat()
+        if not stat.S_ISREG(initial.st_mode) or path.is_junction():
+            raise GuardError(f"non-regular save entry {file_id}")
+        with path.open("rb") as stream:
+            opened = os.fstat(stream.fileno())
+            # On Windows the CRT descriptor and path stat can report different IDs.
+            if content_stamp(initial) != content_stamp(opened):
+                raise GuardError(f"save changed before hashing {file_id}")
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+            if stamp(opened) != stamp(os.fstat(stream.fileno())):
+                raise GuardError(f"save changed during hashing {file_id}")
+        if stamp(initial) != stamp(path.lstat()):
+            raise GuardError(f"save changed after hashing {file_id}")
+        return file_id, {"bytes": initial.st_size, "sha256": digest}, stamp(initial)
+
+    with ThreadPoolExecutor(4) as pool:  # The cores of one game turn.
+        rows = list(pool.map(examine, paths))
+    return {k: found for k, found, _ in rows}, {k: when for k, _, when in rows}
 
 
 def _reraise(error):
@@ -94,6 +97,7 @@ def read_evidence(path, phase):
 
 
 def advance(phase, trial, saves, new_name=None):
+    """Check the saves and keep the evidence. An interrupted recovery may ask for the restored phase again."""
     trial = trial.resolve(strict=True)
     saves = saves.resolve(strict=True)
     if not trial.is_dir() or not saves.is_dir() or trial.is_relative_to(saves):
@@ -101,7 +105,8 @@ def advance(phase, trial, saves, new_name=None):
     prior = PHASES[:PHASES.index(phase)]
     present = tuple(p for p in PHASES if evidence_path(trial, p).exists()
                     or evidence_path(trial, p).is_symlink())
-    if prior != present:
+    again = phase == "restored" and present == PHASES
+    if prior != present and not again:
         raise GuardError(f"phase out of order: {phase} requires previous evidence and fresh output")
 
     folder_key = os.path.normcase(str(saves))
@@ -146,8 +151,17 @@ def advance(phase, trial, saves, new_name=None):
             raise GuardError("new save pair contains an empty file")
         record.update(baseline_sha256=baseline_hash, files=files, added=sorted(added))
 
-    with evidence_path(trial, phase).open("x", encoding="utf-8", newline="\n") as stream:
+    path = evidence_path(trial, phase)
+    if again:
+        if read_evidence(path, phase)[0] != record:
+            raise GuardError("restored evidence differs from the saves")
+        return record
+    part = path.with_suffix(".part")
+    with part.open("w", encoding="utf-8", newline="\n") as stream:
         stream.write(json.dumps(record, indent=2, sort_keys=True) + "\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.rename(part, path)  # Evidence is there completely or not at all.
     return record
 
 

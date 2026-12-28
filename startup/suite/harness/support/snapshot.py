@@ -1,6 +1,7 @@
 from pathlib import Path
 import sys, os, json, hashlib, shutil, gzip, stat
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from pg_cache import SMART_TALK, classification
 R=Path(os.environ["SPS_HARNESS_MO2"])
 L=Path(os.environ['LOCALAPPDATA'])/'Skyrim Special Edition'
@@ -20,15 +21,20 @@ def meta(p):
  return [s.st_size,s.st_mtime_ns]
 def bad(e):
  raise e
+def each(function,items):
+ # The results in order. The first failure is raised.
+ with ThreadPoolExecutor(4) as pool:return list(pool.map(function,items))
 def walk(base,key):
- with os.scandir(base) as entries:
-  for f in entries:
-   if f.is_symlink() or f.is_junction():raise ValueError(f.path)
-   if f.is_dir(follow_symlinks=False):
-    yield from walk(f.path,key+f.name+'/')
-   else:
-    info=f.stat(follow_symlinks=False)
-    yield key+f.name,f.path,[info.st_size,info.st_mtime_ns]
+ pending=[(base,key)]
+ while pending:
+  base,key=pending.pop()
+  with os.scandir(base) as entries:
+   for f in entries:
+    if f.is_symlink() or f.is_junction():raise ValueError(f.path)
+    if f.is_dir(follow_symlinks=False):pending.append((f.path,key+f.name+'/'))
+    else:
+     info=f.stat(follow_symlinks=False)
+     yield key+f.name,f.path,[info.st_size,info.st_mtime_ns]
 def files():
  for k,base in roots.items():
   if base.resolve()!=base:raise ValueError(base)
@@ -72,17 +78,19 @@ def run():
  if mode=='before':
   (d/'backup/extra').mkdir()
   prior=previous()
-  before={}
+  before,copies={},[]
   for k,p,row in files():
-   if mutable(k,p):
-    p=Path(p)
-    q=backup(k)
-    store(p,q,prior)
-    row.append(digest(q))
-    if meta(p)!=row[:2] or meta(q)!=row[:2] or row[2]!=digest(p):raise ValueError('Backup drift '+k)
    before[k]=row
+   if mutable(k,p):copies.append((k,Path(p),row))
+  def keep(item):
+   k,p,row=item
+   q=backup(k)
+   store(p,q,prior)
+   row.append(digest(q))
+   if meta(p)!=row[:2] or meta(q)!=row[:2] or row[2]!=digest(p):raise ValueError('Backup drift '+k)
+  each(keep,copies)
   if len(before['local/Plugins.sseviewsettings'])!=3:raise ValueError('missing settings')
-  with gzip.open(index,'xt',encoding='utf8',compresslevel=1) as out:json.dump(before,out,ensure_ascii=False)
+  with gzip.open(index,'xt',encoding='utf8',compresslevel=1) as out:out.write(json.dumps(before,ensure_ascii=False)) # json.dump encodes every value in Python
   print('Backup',len(before),sum(len(v)==3 for v in before.values()),flush=True)
   write(d/'classification.json',{k:[v[2],v[1]] for k,v in before.items() if classification(k)})
   write(d/'register.json',[dict(path=str(dest(k)),backup=str(backup(k))) for k,v in before.items() if len(v)==3 and
@@ -90,7 +98,9 @@ def run():
   return
  with gzip.open(index,'rt',encoding='utf8') as f:before=json.load(f)
  now=statmap()
- delta={k:[v,now.get(k)] for k,v in before.items() if v[:2]!=now.get(k) or (len(v)==3 and digest(dest(k))!=v[2])}
+ same_time=[k for k,v in before.items() if len(v)==3 and v[:2]==now.get(k)]
+ rewritten={k for k,value in zip(same_time,each(lambda k:digest(dest(k)),same_time)) if value!=before[k][2]}
+ delta={k:[v,now.get(k)] for k,v in before.items() if v[:2]!=now.get(k) or k in rewritten}
  added={k:now[k] for k in now.keys()-before.keys()}
  print(mode,'diff',Counter(k.split('/')[0] for k in delta),'added',list(added)[:8],flush=True)
  if mode=='inspect':
@@ -108,7 +118,9 @@ def run():
   return
  write(d/(mode+'.json'),dict(total=len(now),changed=delta,added=added,protected=sum(len(v)==3 for v in before.values())))
  if mode=='restored':
-  if delta or added:raise ValueError('remaining changes')
+  # Before the start somebody else may have changed files. Those changes stay.
+  others=json.loads((d/'others.json').read_text(encoding='utf8')) if (d/'others.json').exists() else {}
+  if added or any(others.get(k,0)!=row for k,(_,row) in delta.items()):raise ValueError('remaining changes')
   return
  if mode!='natural':raise ValueError(mode)
  extra=[]

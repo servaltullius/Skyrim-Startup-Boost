@@ -56,6 +56,17 @@ class SuiteCompatibility(unittest.TestCase):
         with self.assertRaises(ValueError):
             compat.loader_decisions(log + "\n" + log)
 
+    def test_every_loader_module_can_report_a_difference(self):
+        fine = ("[PluginFileMap] SUMMARY at kPostLoadGame: on, checks 4, MISMATCHES 0, pageErrors 0, iatTamper 0,\n"
+                "[ActiveEffectCompareFast] [kPostLoadGame] calls=10 checks=10 mismatches=0 active=1\n"
+                "[FormArray718BatchReverse] [kDataLoaded] calls=9 batched=8 rotates=7 anomalies=0 active=1")
+        self.assertIsNone(compat.LOADER_ERROR.search(fine))
+        for part in ("MISMATCHES 0", "pageErrors 0", "iatTamper 0", "mismatches=0", "anomalies=0"):
+            wrong = fine.replace(part, part[:-1] + "2")
+            self.assertEqual(len(compat.loader_errors(wrong)), 1, part)
+            self.assertTrue(any(row.startswith("loader error") for row in compat.update_report("", loader=wrong)), part)
+        self.assertFalse(any(row.startswith("loader error") for row in compat.update_report("", loader=fine)))
+
     def test_full_rejects_text_even_if_unused(self):
         row = "[I] SUITE_TEXT feature=Modex state=unused checked=0 used=0 different=0 restored=1"
         for dll in (installed.RC2_DLL, installed.RC4_DLL):

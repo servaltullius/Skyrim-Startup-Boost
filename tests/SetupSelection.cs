@@ -229,6 +229,21 @@ static class SetupSelectionTests {
         window.Preview.Report.CommonCount=2;window.Preview.Report.Common="2/3";window.Preview.Report.Reader="StreamCeilingFix.dll";Call("Paint");
         Require(Lines("Features").Any(x=>x.StartsWith("공통 가속|") && x.Contains("StreamCeilingFix.dll에 맡겼습니다") && x.Contains("할 일은 없습니다")),"File reads of another plugin: "+String.Join(" / ",Lines("Features")));
         Require(Headline=="모드 기능 1개를 가속했습니다" && !Hint.Contains("확인하지 못했습니다") && Go=="닫기","File reads of another plugin are not a problem");
+        var report=window.Preview.Report;
+        report.CommonCount=0;report.Common="원본 모드에 맡김";report.Reader=null;report.Original=true;Call("Paint");
+        string row=Lines("Features").Single(x=>x.StartsWith("공통 가속|"));
+        Require(row.StartsWith("공통 가속|파일 읽기, 문자열, 형 변환은 FasterSaveAndStartupLoading 같은 원본 모드에 맡겼습니다.") && row.Contains("StreamCeilingFix도 켰다면 원본 모드를 끄세요"),"The original mod: "+row);
+        Require(Headline=="모드 기능 1개를 가속했습니다" && Hint.Contains("공통 가속 줄을 확인") && !Hint.Contains("한 번 더") && !Hint.Contains("할 일은 없습니다") && Go=="닫기","The original mod is not a problem, but one step may be left: "+Hint);
+        const string beside="SUITE_MODULE1 module=DataLoader skipped_legacy=1\n"+
+            "SUITE_COMPAT feature=MissingFiles route=GetFileAttributesExA state=active reason=applied checked=3 used=9 different=0\n"+
+            "SUITE_COMPAT feature=SteamInput route=SteamInput006 state=active reason=applied checked=0 used=3 different=0";
+        Launch(beside,false,false);
+        row=Lines("Features").Single(x=>x.StartsWith("공통 가속|"));
+        Require(row.StartsWith("공통 가속|없는 파일 확인 등 2가지. 파일 읽기, 문자열, 형 변환은 FasterSaveAndStartupLoading 같은 원본 모드에 맡겼습니다."),"The core's own common features beside the original mod: "+row);
+        Require(Headline=="공통 가속이 작동했습니다" && Go=="닫기","Common features beside the original mod");
+        SetupIO.Korean=false;Launch(beside,false,false);row=Lines("Features").Single(x=>x.StartsWith("Common|")); // The language button reads the log again too.
+        SetupIO.Korean=true;Launch(beside,false,false);
+        Require(row.StartsWith("Common|Missing file checks and 1 more. File reads, strings and casts are left to the original mod,"),"The same row in English: "+row);
     }
     static IEnumerable<TextBlock> Texts(DependencyObject root) {
         for(int i=0;i<VisualTreeHelper.GetChildrenCount(root);i++) {
@@ -331,8 +346,9 @@ static class SetupSelectionTests {
         File.WriteAllText(List("시험 01"),active);
         Recheck();
         string plan=Review("UndoCore");
-        Require(plan.Contains("백업 폴더로 옮깁니다") && plan.Contains("이전판을 다시 켭니다: Old"),"Own folder");
+        Require(plan.Contains("백업 폴더로 옮깁니다") && plan.Contains("이전판을 다시 켭니다: Old") && plan.Contains("FasterSaveAndStartupLoading을 끄세요"),"Own folder");
         Click("Go");
+        Require(Headline=="게임 가속을 되돌렸습니다" && Hint.Contains("FasterSaveAndStartupLoading을 끄세요"),"Undo names the crash of the previous version: "+Hint);
         Require(!Directory.Exists(folder) && File.ReadAllText(List("시험 01")).Contains("+Old"),"Own folder moved");
     }
     static void Failures() {

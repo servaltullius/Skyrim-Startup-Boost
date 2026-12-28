@@ -8,6 +8,7 @@ import contextlib
 from concurrent.futures import ThreadPoolExecutor
 from threading import Event
 from datetime import datetime, timezone
+import gzip
 import json
 import os
 from pathlib import Path
@@ -75,8 +76,9 @@ RC10_DLL = "f1c39a5e4c7112f13ec9128510398f5f8f3633f92f4f45ee22d6fbc55ccb12fc"
 RC12_DLL = "21458c9d955d3f536c3ddb948d25369ef7874bcc8da2ce486378405633690a7d"
 RC13_DLL = "4c49df5a1c6d743c8a5611815e638971c586a98e1a5cb707bc218e7026890ddf"
 RC14_DLL = "fa79998ec99e9c330966186423c6ba12b28f4ff6de5011128856c1d59eb0b6e2"
+RC15_DLL = "65e51797f149a65b6bd1af4d6bbf2ce0d21ab6bf0ca5c386e8898ff431f7794e"
 # These builds report the text path and the shared loader work separately.
-TEXT_BUILDS = (RC2_DLL, RC4_DLL, RC8_DLL, RC10_DLL, RC12_DLL, RC13_DLL, RC14_DLL)
+TEXT_BUILDS = (RC2_DLL, RC4_DLL, RC8_DLL, RC10_DLL, RC12_DLL, RC13_DLL, RC14_DLL, RC15_DLL)
 RC_BUILDS = (RC1_DLL, *TEXT_BUILDS)
 FULL_PAIRS = {
     FULL14: FULL14_PAIR,
@@ -138,12 +140,18 @@ def smart_talk_rebuilt(after, trace, written):
     return times[0] <= written < times[1] + 1
 
 
-def ps(script, *args):
+def ps(script, *args, data=None):
     cmd = ["powershell.exe", "-NoProfile", "-NonInteractive", "-File", str(script), *map(str, args)]
-    p = subprocess.run(cmd, capture_output=True, timeout=90)
+    # The console code page does not matter, because json.dumps writes only ASCII.
+    feed = {} if data is None else {"input": json.dumps(data).encode("ascii")}
+    p = subprocess.run(cmd, capture_output=True, timeout=90, **feed)
     if p.returncode:
-        # Never surface the lease ID in a traceback.
-        raise RuntimeError(f"{script.name} {args[0]} failed ({p.returncode})")
+        # Give the reason, but never surface the lease ID in a traceback.
+        reason = next(iter(p.stderr.decode("mbcs", "replace").strip().splitlines()), "")
+        for name, value in zip(args, args[1:]):
+            if name in ("-LockId", "-Id"):
+                reason = reason.replace(str(value), "<lease>")
+        raise RuntimeError(f"{script.name} {args[0]} failed ({p.returncode}) {reason[:200]}".rstrip())
     return json.loads(p.stdout)
 
 
@@ -157,6 +165,14 @@ def protect(blob, decrypt=False):
 def busy():
     import psutil
     return any((p.info["name"] or "").lower() in PROCESSES for p in psutil.process_iter(["name"]))
+
+
+def just_started():
+    """SKSE creates the game suspended. Until it runs, Windows names no file for it and a probe refuses it."""
+    import psutil
+    games = [p.info["create_time"] or 0 for p in psutil.process_iter(["name", "create_time"])
+             if (p.info["name"] or "").lower() == "skyrimse.exe"]
+    return len(games) == 1 and time.time() - games[0] < 10
 
 
 def clock_ms(s):
@@ -244,18 +260,16 @@ def quiet_window(diagnostic, sample):
 def stock_tree(root):
     """Compare the physical game tree before launch and after RootBuilder cleanup."""
     require(exact(root).is_dir(), "Missing Stock Game")
-    entries = {}
-    for path in root.rglob("*"):
+    def entry(path):
         diagnostics.regular(path)
         key = path.relative_to(root).as_posix()
         if path.is_dir():
-            entries[key] = None
-            continue
+            return key, None
         stat = path.stat()
         # Avoid priming the game archives and plugin records before timing.
         digest = None if path.suffix.lower() in (".bsa", ".esm", ".esp", ".esl") else sha(path)
-        entries[key] = [stat.st_size, stat.st_mtime_ns, digest]
-    return fingerprint(entries)
+        return key, [stat.st_size, stat.st_mtime_ns, digest]
+    return fingerprint(dict(diagnostics.each(entry, root.rglob("*"))))
 
 
 def dirs_id(path):
@@ -823,11 +837,12 @@ class Trial:
             require(not busy() and not s["running"], "MO2 in use")
         return s
 
-    def register(self, path, backup):
-        r = ps(self.lock, "add-change", "-Id", self.lease, "-Path", path, "-Backup", backup,
+    def register(self, *changes):
+        """Each change is a path and its backup."""
+        r = ps(HERE / "support/lock_changes.ps1", "add-changes", "-Lock", self.lock, "-Id", self.lease,
                "-Note", "DPAPI/manifest; never copy directly. python -B -m startup.suite.harness.installed "
-               + self.tag + " recover")
-        require(r["added"], "Change not registered")
+               + self.tag + " recover", data=[{"path": str(p), "backup": str(b)} for p, b in changes])
+        require(r["added"] == len(changes), "Change not registered")
 
     def layout(self):
         roots = release_trials()
@@ -860,10 +875,24 @@ class Trial:
                             "settings.ini", "skyrim.ini", "skyrimprefs.ini", "skyrimcustom.ini")})
 
     def snapshot(self, action):
+        with self.snapshotting(action):
+            pass
+
+    @contextlib.contextmanager
+    def snapshotting(self, action):
+        """Take the snapshot beside the body. Neither may change the installed files."""
         env = dict(os.environ, SPS_HARNESS_MO2=str(self.root), SPS_HARNESS_PROFILE=self.original,
                    SPS_HARNESS_AUDIT=str(BUILD / "beta2/audit.json"))
-        subprocess.run([sys.executable, "-B", "-X", "utf8", HERE / "support/snapshot.py",
-                        action, self.d], check=True, env=env)
+        process = subprocess.Popen([sys.executable, "-B", "-X", "utf8", HERE / "support/snapshot.py",
+                                    action, self.d], env=env)
+        try:
+            yield
+            code = process.wait()
+        except BaseException:
+            process.kill()  # Nothing may still run when the lock goes back.
+            process.wait()
+            raise
+        require(code == 0, "Snapshot failed: " + action)
 
     def prepare(self, mode, candidate, reference=None, name_scan=None, name_reference=None, archive_scan=None,
                 cell_scan=False, pg_rules=False, image_prep=False, menu_faces=False, live_walk=False,
@@ -950,53 +979,54 @@ class Trial:
             cfg.write_bytes(protect(self.ini.read_bytes()))
             require(protect(cfg.read_bytes(), True) == self.ini.read_bytes(), "MO2 backup")
             record(d / "ini.json", stamp(self.ini))
-            evidence = save_guard.advance("before", d, self.src / "saves")
-            legacy = BUILD / "gate2-recovery/saves"
-            if legacy.is_dir() and save_guard.inventory(legacy, evidence["salt"])[0] == evidence["files"]:
-                safe = legacy
-            else:
-                safe = RUNS / ("saves-" + fingerprint(sorted(e["sha256"] for e in evidence["files"].values()))[:20])
-            backup.safeguard(d, self.src / "saves", safe)
-            for f in safe.rglob("*"):
-                if f.is_file():
-                    require(f.stat().st_nlink == 1, "Linked private backup")
-            record(d / "recovery-saves.json", {"path": str(safe)})
-            audit(self.src, d, LOGS)
-            base = suite_name(self.src)
-            profile_copy(self.src, d / "profile", base, self.profile, INDOOR, SLOT)
-            if mode == "release-no-modex":
-                order = d / "profile/modlist.txt"
-                order.write_bytes(without_modex(order.read_bytes()))
-            if mode in RDF_STOCK_MODES:
-                order = d / "profile/modlist.txt"
-                order.write_bytes(stock_rdf_order(order.read_bytes(), mode))
-                record(d / "stock.json", {"hash": verify_rdf(self.root, d / "profile", mode)})
-                if reference:
-                    require(layout == read(prior / "layout.json") and
-                            read(d / "stock.json") == read(prior / "stock.json"), "RDF audit inputs changed")
-                    record(d / "rdf-reference.json", dict(reference=reference, expected=compare))
-            pair = verify_pair(self.src, d / "profile", INDOOR, SLOT)
-            proposed = prepare_overlay(d / "mod/SKSE/Plugins", self.root / "mods" / base / "SKSE/Plugins",
-                                       candidate, mode, name_scan, archive_scan, cell_scan, pg_rules, image_prep, menu_faces, live_walk)
-            if mode == "image-trial":
-                require(read(prior / "layout.json") == layout and proposed[PAIR[0]] == read(prior / "winner.json")[PAIR[0]],
-                        "Image audit inputs changed")
-                record(d / "image-reference.json", dict(reference=reference, expected=compare))
-            if mode == "length-on":
-                oar_length.check_audit(exact(RUNS / reference), proposed[PAIR[0]], layout, pair,
-                                       sha(Path(os.environ["SystemRoot"]) / "System32/ucrtbase.dll"))
-                record(d / "length-reference.json", {"reference": reference})
-            source_mod = self.root / "mods" / base
-            for f in diagnostics.files(source_mod):
-                rel = f.relative_to(source_mod)
-                if rel.as_posix() not in {"SKSE/Plugins/" + n for n in PAIR}:
-                    require(rel.parts[0] == "Docs" or rel.as_posix() == "meta.ini", "Unexpected suite content")
-                    target = d / "mod" / rel
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    copy_file(f, target)
-            print("Protected saves", len(evidence["files"]), "Mode", mode, flush=True)
-            diagnostics.mirror("before", d, self.archive, self.logs, direct=direct_diagnostics)
-            self.snapshot("before")
+            # The list of the installed files and their copies only read the live folders. The rest here does too.
+            with self.snapshotting("before"):
+                evidence = save_guard.advance("before", d, self.src / "saves")
+                legacy = BUILD / "gate2-recovery/saves"
+                if legacy.is_dir() and save_guard.inventory(legacy, evidence["salt"])[0] == evidence["files"]:
+                    safe = legacy
+                else:
+                    safe = RUNS / ("saves-" + fingerprint(sorted(e["sha256"] for e in evidence["files"].values()))[:20])
+                backup.safeguard(d, self.src / "saves", safe)
+                for f in safe.rglob("*"):
+                    if f.is_file():
+                        require(f.stat().st_nlink == 1, "Linked private backup")
+                record(d / "recovery-saves.json", {"path": str(safe)})
+                audit(self.src, d, LOGS)
+                base = suite_name(self.src)
+                profile_copy(self.src, d / "profile", base, self.profile, INDOOR, SLOT)
+                if mode == "release-no-modex":
+                    order = d / "profile/modlist.txt"
+                    order.write_bytes(without_modex(order.read_bytes()))
+                if mode in RDF_STOCK_MODES:
+                    order = d / "profile/modlist.txt"
+                    order.write_bytes(stock_rdf_order(order.read_bytes(), mode))
+                    record(d / "stock.json", {"hash": verify_rdf(self.root, d / "profile", mode)})
+                    if reference:
+                        require(layout == read(prior / "layout.json") and
+                                read(d / "stock.json") == read(prior / "stock.json"), "RDF audit inputs changed")
+                        record(d / "rdf-reference.json", dict(reference=reference, expected=compare))
+                pair = verify_pair(self.src, d / "profile", INDOOR, SLOT)
+                proposed = prepare_overlay(d / "mod/SKSE/Plugins", self.root / "mods" / base / "SKSE/Plugins",
+                                           candidate, mode, name_scan, archive_scan, cell_scan, pg_rules, image_prep, menu_faces, live_walk)
+                if mode == "image-trial":
+                    require(read(prior / "layout.json") == layout and proposed[PAIR[0]] == read(prior / "winner.json")[PAIR[0]],
+                            "Image audit inputs changed")
+                    record(d / "image-reference.json", dict(reference=reference, expected=compare))
+                if mode == "length-on":
+                    oar_length.check_audit(exact(RUNS / reference), proposed[PAIR[0]], layout, pair,
+                                           sha(Path(os.environ["SystemRoot"]) / "System32/ucrtbase.dll"))
+                    record(d / "length-reference.json", {"reference": reference})
+                source_mod = self.root / "mods" / base
+                for f in diagnostics.files(source_mod):
+                    rel = f.relative_to(source_mod)
+                    if rel.as_posix() not in {"SKSE/Plugins/" + n for n in PAIR}:
+                        require(rel.parts[0] == "Docs" or rel.as_posix() == "meta.ini", "Unexpected suite content")
+                        target = d / "mod" / rel
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        copy_file(f, target)
+                print("Protected saves", len(evidence["files"]), "Mode", mode, flush=True)
+                diagnostics.mirror("before", d, self.archive, self.logs, direct=direct_diagnostics)
             self.own()
             owners = {"profile": dirs_id(d / "profile"), "mod": dirs_id(d / "mod")}
             record(d / "plan.json", dict(mode=mode, pair=pair, suite=proposed, owners=owners, name_scan=name_scan,
@@ -1010,16 +1040,12 @@ class Trial:
                 from .series import asset_signature
                 require(asset_signature(d) == asset_signature(prior),
                         "Assets changed since RDF audit, check series --changes before launch")
-            for target in (self.clone, self.overlay):
-                self.register(target, d / "plan.json")
-            self.register(self.ini, cfg)
-            self.register(self.src / "saves", safe)
-            for scope in ("mods", "overwrite", "profiles/" + self.original, "logs"):
-                self.register(self.root / scope, d / "before.gz")
-            for p in self.logs.values():
-                self.register(p, d / "diagnostic-backup.json")
-            for item in read(d / "register.json"):
-                self.register(item["path"], item["backup"])
+            scopes = ("mods", "overwrite", "profiles/" + self.original, "logs")
+            self.register(*((target, d / "plan.json") for target in (self.clone, self.overlay)),
+                          (self.ini, cfg), (self.src / "saves", safe),
+                          *((self.root / scope, d / "before.gz") for scope in scopes),
+                          *((p, d / "diagnostic-backup.json") for p in self.logs.values()),
+                          *((item["path"], item["backup"]) for item in read(d / "register.json")))
             self.own()
             for name, target in (("profile", self.clone), ("mod", self.overlay)):
                 owned_move(d / name, target, owners[name])
@@ -1111,6 +1137,29 @@ class Trial:
             self.snapshot("inspect")
         self._restore_delta(read(self.d / "inspect.json"))
 
+    def live_roots(self):
+        roots = {n: self.root / n for n in ("mods", "logs", "overwrite")}
+        return dict(roots, local=Path(os.environ["LOCALAPPDATA"]) / "Skyrim Special Edition")
+
+    def check_backups(self):
+        """Stop before the start if somebody changed a file after its backup. Recovery would undo that change."""
+        roots = dict(self.live_roots(), profile=self.src)
+        with gzip.open(self.d / "before.gz", "rt", encoding="utf8") as f:
+            backed = [(k, v[:2]) for k, v in json.load(f).items() if len(v) == 3]
+
+        def now(row):
+            label, relative = row[0].split("/", 1)
+            try:
+                info = (roots[label] / relative).stat()
+            except FileNotFoundError:
+                return None
+            return [info.st_size, info.st_mtime_ns]
+
+        changed = {k: found for (k, was), found in zip(backed, diagnostics.each(now, backed)) if found != was}
+        if changed:
+            record(self.d / "others.json", changed)
+        require(not changed, "Changed after its backup: " + next(iter(changed), ""))
+
     def _restore_delta(self, delta):
         import hashlib
         d = self.d
@@ -1118,8 +1167,7 @@ class Trial:
         known = {n.replace("\\", "/") for label in ("changed", "removed") for n in audit_data[label]}
         known.discard(SMART_TALK)
         known.add("overwrite/MCM/Settings/CalamityAffixes.ini")
-        roots = {n: self.root / n for n in ("mods", "logs", "overwrite")}
-        roots["local"] = Path(os.environ["LOCALAPPDATA"]) / "Skyrim Special Edition"
+        roots = self.live_roots()
         self.own()
         for key, (prior, observed) in delta["changed"].items():
             label, relative = key.split("/", 1)
@@ -1174,7 +1222,7 @@ class Trial:
             dest = d / "held" / hashlib.sha256(key.encode()).hexdigest()
             if path.exists():
                 require(path.is_relative_to(self.root) and observed_file(path) == observed, "Unexpected log change")
-                self.register(path, dest)
+                self.register((path, dest))
                 require(not dest.exists() and observed_file(path) == observed, "Log drift")
                 path.rename(dest)
             require(observed_file(dest) == observed, "Log archive mismatch")
@@ -1187,16 +1235,13 @@ class Trial:
         before = read(d / "diagnostic-backup.json")
         delta = d / "diagnostic-changes.json"
         if not delta.exists():
-            changes = {}
-            for k, (digest, mtime, _) in before.items():
+            def change(k):
                 label, relative = k.split("/", 1)
-                if label not in ("skse", "cache"):
-                    continue
                 p = exact(self.logs[label] / relative)
                 require(p.is_relative_to(self.logs[label]), "Invalid diagnostics")
-                if stamp(p) != [digest, mtime]:
-                    changes[k] = observed_file(p)
-            record(delta, changes)
+                return None if stamp(p) == before[k][:2] else (k, observed_file(p))
+            keys = [k for k in before if k.startswith(("skse/", "cache/"))]
+            record(delta, dict(filter(None, diagnostics.each(change, keys))))
         for k, observation in read(delta).items():
             label, relative = k.split("/", 1)
             p = exact(self.logs[label] / relative)
@@ -1204,8 +1249,9 @@ class Trial:
             prior = before[k][:2]
             dest = d / "held" / hashlib.sha256(k.encode()).hexdigest()
             restore_file(p, prior, self.archive / prior[0], observation, dest)
-        require(all(stamp(self.logs[k.split("/", 1)[0]] / k.split("/", 1)[1]) == v[:2]
-                    for k, v in before.items() if k.startswith(("skse/", "cache/"))), "Diagnostic drift")
+        kept = [(self.logs[k.split("/", 1)[0]] / k.split("/", 1)[1], v[:2])
+                for k, v in before.items() if k.startswith(("skse/", "cache/"))]
+        require(all(diagnostics.each(lambda x: stamp(x[0]) == x[1], kept)), "Diagnostic drift")
 
     def capture_crashes(self):
         d = self.d
@@ -1275,12 +1321,11 @@ class Trial:
                 diagnostics.mirror("recover", d, self.archive, self.logs)
             self.restore_diagnostics()
             self.restore_runtime()
-        self.snapshot("restored")
-        require(self.layout() == read(d / "layout.json") and stamp(self.ini) == read(d / "ini.json"),
-                "Installed layout or MO2 drift")
-        audit(self.src, d, LOGS)
-        if not (d / "saves-restored.json").exists():
-            save_guard.advance("restored", d, self.src / "saves")
+        with self.snapshotting("restored"):
+            require(self.layout() == read(d / "layout.json") and stamp(self.ini) == read(d / "ini.json"),
+                    "Installed layout or MO2 drift")
+            audit(self.src, d, LOGS)
+        save_guard.advance("restored", d, self.src / "saves")
         self.own()
         if self.comparison is not None:
             self.comparison.complete(self)
@@ -1326,6 +1371,10 @@ class Trial:
                     "Invalid " + tool + " response: " + str(isinstance(data, dict) and data.get("error") or data)[:300])
             return data.get("result", data)
 
+    def settle(self, diagnostic, plan):
+        """The work of other programs right before the launch. Trials that wait for a quiet moment replace this."""
+        return launch_background(diagnostic, plan)
+
     def start(self, diagnostic=False, ui=None, manager=None):
         import psutil
         d = self.d
@@ -1336,7 +1385,7 @@ class Trial:
             cpus = psutil.cpu_count()
             window = quiet_window(diagnostic, lambda: round(psutil.cpu_percent(interval=3)*cpus/100, 3))
             record(d / "idle.json", window)
-        load = launch_background(diagnostic, read(d / "plan.json"))
+        load = self.settle(diagnostic, read(d / "plan.json"))
         self.own()
         ram = memory()
         require(ram["headroom"] >= 45 * 1024**3, "Need 45 GiB system commit headroom")
@@ -1349,6 +1398,7 @@ class Trial:
             require(mode in IMAGE_TRIALS or (ui is not None and mode == "installed"),
                     "Expected a separate button or candidate trial")
             swap(self, manager)
+        self.check_backups()
         record(d / "starting.json", {"cpu": load, "memory": ram, "requested": time.time(),
                                      "diagnostic": diagnostic, **({"ui": True} if ui is not None else {})})
         if ui is None:
@@ -1375,7 +1425,12 @@ class Trial:
         end = time.monotonic() + 200
         while time.monotonic() < end:
             time.sleep(1.5)
-            session = self.probe()
+            try:
+                session = self.probe()
+            except RuntimeError:
+                if not just_started():
+                    raise
+                continue  # The next probe checks everything again.
             if session["status"] == "connected":
                 require(session["mo2ProcessId"] == mo.pid and session["profile"] == self.profile, "Unexpected session")
                 game = psutil.Process(session["gameProcessId"])
@@ -1781,6 +1836,7 @@ class Trial:
                 if not was_restored(d, self.comparison):
                     self.preserve_recovery()
         require(was_restored(d, self.comparison), "Restoration incomplete")
+        check_loader(d)
         if mode in IMAGE_TRIALS:
             from .series import display_mode
             require(display_mode(d) == plan.get("image_display", "2560x1440"), "Game resolution mismatch")
@@ -1794,6 +1850,21 @@ class Trial:
         marker = "diagnostic.json" if diagnostic else ("menu-only.json" if menu_only else "complete.json")
         record(d / marker, dict(under60=total < 60, event_under60=metrics["mo_to_event_sec"] < 60,
                                          low_load=metrics["cpu"] <= 2, oar_skipped=metrics["oar_skipped"]))
+
+
+def final_log(d, name):
+    """The log of SKSE as the game left it. The copy in logs/ is from the main menu."""
+    import hashlib
+    return d / "held" / hashlib.sha256(("skse/" + name).encode()).hexdigest()
+
+
+def check_loader(d):
+    """The loader goes on comparing while saves load, so look at its log from after the exit."""
+    from .compat import loader_errors
+    name = "ActiveStartupSuite.Loader.log"
+    if (d / "logs" / name).is_file():
+        errors = loader_errors(final_log(d, name).read_text(encoding="utf-8-sig"))
+        require(not errors, "The loader found a difference: " + "".join(errors[:1]))
 
 
 def ready_menu(s):

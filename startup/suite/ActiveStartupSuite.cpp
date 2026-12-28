@@ -1,5 +1,6 @@
 #include "PCH.h"
 #include "SuiteModules.h"
+#include "StreamCeiling.h"
 #include "SuiteMinHook.h"
 #ifdef STARTUP_SCENE_REGISTRY
 #include "SceneRegistry.h"
@@ -17,7 +18,7 @@ namespace startup::suite {
     namespace FontCache { void rollbackOnLegacyConflict(); }
 #ifdef STARTUP_NEXUS_TRIAL
     namespace Nexus {
-        void load(const void*);
+        void load(const void*, bool (*below)(const void*));
         void dispatch(std::uint32_t);
         void preparePlugins();
         void graphics(Message*);
@@ -42,7 +43,7 @@ namespace startup::suite {
             return candidate == runtime;
         }
 #ifdef STARTUP_RUNTIME_170104
-        constexpr REL::Version version{1, 2, 3, 13};
+        constexpr REL::Version version{1, 2, 3, 14};
         static_assert(moduleCount == 31);
 #elif defined(STARTUP_LIVE_WALK)
         constexpr REL::Version version{1, 2, 3, 1};
@@ -591,7 +592,7 @@ namespace startup::suite {
                     [](const auto& module) { return module.enabled; }),
                 int(config.audit(Module::IniCache)), int(config.extended));
 #ifdef STARTUP_NEXUS_TRIAL
-            if (config.allows(Module::DataLoader)) invokeModule(Module::DataLoader, Nexus::load, skse);
+            if (config.allows(Module::DataLoader)) invokeModule(Module::DataLoader, Nexus::load, skse, StreamCeiling::tested);
 #endif
             if (config.allows(Module::CompassWait)) invokeModule(Module::CompassWait, CompassWait::start);
             if (config.allows(Module::ActiveStartup)) invokeModule(Module::ActiveStartup, ActiveStartup::onLoad);

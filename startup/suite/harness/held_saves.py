@@ -1,8 +1,8 @@
 """Let the saves that finished trials keep share one copy on disk."""
 
-import filecmp
 import os
 
+from .diagnostics import digest, each
 from .installed_guard import exact
 
 NEAREST = 5  # A trial that stopped early may hold no saves, so look at a few.
@@ -21,7 +21,7 @@ def replace(path, old, spare):
     try:
         a, b = exact(path).stat(), exact(old).stat()
         if ([a.st_size, a.st_mtime_ns, a.st_mode] != [b.st_size, b.st_mtime_ns, b.st_mode] or
-                not filecmp.cmp(path, old, shallow=False)):
+                digest(path) != digest(old)):
             return False
         os.link(old, spare)
     except (OSError, ValueError):  # Missing, unreadable or at the NTFS link limit.
@@ -41,9 +41,13 @@ def share(trial):
     if not saves.is_dir():  # The trial failed before its profile went live.
         return counts
     before = earlier(trial)
-    for path in list(saves.iterdir()):
+
+    def linked(path):
         size = path.stat().st_size
-        kind = "linked" if any(replace(path, old / path.name, saves.with_name("saves.link")) for old in before) else "own"
+        spare = saves.with_name(path.name + ".link")
+        return ("linked" if any(replace(path, old / path.name, spare) for old in before) else "own"), size
+
+    for kind, size in each(linked, list(saves.iterdir())):
         counts[kind] += 1
         counts[kind + "_bytes"] += size
     return counts

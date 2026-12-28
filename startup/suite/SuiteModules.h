@@ -5,6 +5,10 @@
 #include <array>
 
 namespace startup::suite {
+#ifdef STARTUP_NEXUS_TRIAL
+    // The file behind a stream that PluginFileMap opened for the game, or null. It stays open as long as the stream.
+    namespace Nexus { void* openedFile(void* stream) noexcept; }
+#endif
     struct LegacyFile {
         Module module;
         const wchar_t* filename;

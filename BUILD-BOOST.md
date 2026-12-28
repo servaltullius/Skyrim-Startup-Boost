@@ -1,6 +1,39 @@
-# Skyrim Startup Boost – SKSE | RC 14 and previous test releases
+# Skyrim Startup Boost – SKSE | RC 15 and previous test releases
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
+
+## RC 15 Full · 1.2.3.14
+
+RC 15 has a new core, a new setup helper and a new dependency archive. The core INI and the shared MO2 and USVFS files keep the RC 14 pins.
+
+The core replaces FasterSaveAndStartupLoading 2.0.1 with 2.1.0. It also fixes the crash that RC 14 had next to that version of the mod and Modex. [The results](verification/suitePhase3/RESULTS.md#본체-12314--공통-가속을-210으로) list the trials.
+
+`Boost-Dependencies-1.2.3.14.zip` of the [release](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.14-rc.15) contains the source of 2.1.0 (SHA-256 `42726d5dfce844329c7ffdc6f58ca026568081526e8eae737d8b114aef957a8e`). The rest of the archive is the same as in `Boost-Dependencies-1.2.3.1.zip` of Test 6, which contains 2.0.1. To get the source from its author, keep the line endings that `PINS` in `startup/suite/nexus_sources.py` expects.
+
+```powershell
+git clone -c core.autocrlf=false -b v2.1.0 https://github.com/theosw/FasterSaveAndStartupLoading .local/audit8/FasterSaveAndStartupLoading-2.1.0
+```
+
+`nexus_sources.py` changes that source while it generates the build input. The checkout stays as it is.
+
+- `prepare_streams` lets PluginFileMap work together with StreamCeilingFix. Both replace the stream functions that the game imports, and 2.1.0 stands aside if another module came first. Now PluginFileMap goes on top if every changed import belongs to the C runtime or to a build of StreamCeilingFix that `startup/suite/StreamCeiling.h` lists (1.0.1 and 1.0.2). It calls the function below it for each stream that it did not open. It never looks into such a stream, because StreamCeilingFix hands out pointers that the C runtime does not know. It still stands aside for any other module and for any other build of StreamCeilingFix. The core recognizes a build by its link time, its size, and a hash of its functions (`ImageKey::ofFunctions`). The hash ends at the last function, because the rest of `.text` holds an address that differs in each start.
+- `prepare_streams` also makes the streams of PluginFileMap safe for other plugins. They are not C runtime streams either. Upstream keeps the read position where the C runtime expects the file number, so a plugin that calls `_fileno` and `_get_osfhandle` on a stream of the game ends the game. Here such a stream looks closed, with the file number -2. The C runtime then reports an error. It ends the program for -1.
+- The summary line of PluginFileMap keeps the format that every released Setup reads.
+- `prepare_forms` gives FormArray718BatchReverse an audit, because upstream has no comparison for it. The game then builds the array itself, and the core checks that a call only adds to the front. The summary ends with `order=`, a hash of the form IDs in the array. A start with the audit and one without it have to print the same value. An array that has entries but no memory counts as an anomaly. `tests/FormOrder.cpp` covers these cases.
+- `adapt` turns `IOManagerFastMap` and `AllFormsTablePresize` off unless the INI has `Enabled=1` in the section of that name. The first replaces a table of the engine for the whole session and compares only the number of entries. The second changes the order in which the game walks through all forms.
+- `Audit=1` in `[DataLoader]` makes every module compare each answer with the original function.
+
+The Modex boost had made that very call. `startup/records/CellInput.h` may use an index of cells only if the index belongs to the file that the game has open. `Nexus::openedFile` gives it the handle if PluginFileMap opened the stream. If the C runtime opened it, the C runtime gives the handle. Nobody can tell which file any other stream reads, so Modex then walks the cells itself. This is the case with the original FasterSaveAndStartupLoading 2.1.0. The core reads the memory of a stream with `ReadProcessMemory` before it asks the C runtime, so a stream without memory cannot end the game. `tests/CellInput.cpp` covers each kind of stream.
+
+`tests/PluginStreams.cpp` compares random stream calls with the C runtime. It runs without another module, above a stand-in for StreamCeilingFix, and beside a stand-in with the right name and another build. The streams of the stand-in point into memory without access, so a wrong call ends the test. The test also passes the streams of PluginFileMap to the C runtime itself. `startup/trace/build-msvc.ps1` runs it in every build with `-NexusTrial -TestStartupSuite`.
+
+Use `Boost-1.2.3.14-rc.15-Sources.zip` with `Boost-Dependencies-1.2.3.14.zip` and `cellz.lib`, and build it as the RC 12 section says. Check the result with `python -B tests/check_universal_exports.py --rc15 <DLL>` and pack the MO2 archive with `python -B -X utf8 -m startup.suite.package_nexus <DLL-directory> --rc15`.
+
+Setup 12 knows when the core leaves the common boost to the original mod. The core writes `SUITE_MODULE1 module=DataLoader skipped_legacy=1` if FasterSaveAndStartupLoading, PluginFileMap or EnableParentIndex is on, and it does not write `ActiveStartupSuite.Loader.log` in that launch. Up to Setup 11 the result screen called this an incomplete record and asked for another launch, which gave the same result. `RunResults.Original` now holds it, and the common boost row says who does the work.
+
+For Full, put the core archive, the sources and the dependencies in BASE/fullRC15/release/publish, create BASE/fullRC15/installer and run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC15/installer`. The output is fullRC15/release/github.
+
+`package_nexus` accepts only the released DLL, by its hash. A DLL that you build has another build time and debug identifier, so pack the one from the release instead. `package_full` runs in a checkout of tag `v1.2.3.14-rc.15`, because the source ZIP leaves out `verification` and parts of `startup/suite/options`. BASE also needs the MO2 and USVFS files that `build` and `package` in `package_full.py` name, such as BASE/manager5/originals and BASE/release7/publish. They are not part of the release, and each one is checked by its hash.
 
 ## RC 14 Full · 1.2.3.13
 
@@ -28,7 +61,7 @@ Two parts that work on Open Animation Replacer do the same with fewer cache miss
 
 Setup 11 reads the four new `SUITE_COMPAT` rows as common features (`Entry.Common` in `RunResults.cs`). They serve the whole game, so they do not count as boosted mods. The common boost row counts the ones that the launch used, and the detailed view names them. One that did not apply gives its reason in the list of other features and asks for nothing. A different result still counts as an error.
 
-For Full, put the core archive, the sources and the Test 6 dependencies in BASE/fullRC14/release/publish, create BASE/fullRC14/installer and run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC14/installer`. The output is fullRC14/release/github.
+The RC 14 kit was packed from BASE/fullRC14/release/publish by the `package_full.py` of tag `v1.2.3.13-rc.14`.
 
 ## RC 13 Full · 1.2.3.12
 

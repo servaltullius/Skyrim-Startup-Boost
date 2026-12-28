@@ -69,7 +69,7 @@ def switch(trial):
         copy_file(source, store / "official" / name)
         backup = store / "recovery" / name
         copy_file(target, backup)
-        trial.register(target, backup)
+        trial.register((target, backup))
     trial.own()
     record(trial.d / "switch.json", pins())
     for name, (installed, stock) in pins().items():

@@ -163,7 +163,7 @@ public sealed class SetupPlan {
             // The installer and core are pinned together. Never report a
             // previous release as a successful launch of the installed pair.
             string build=Regex.Escape(Pins.Release.Split(' ')[0].Replace('.','-'));
-            string versions=runtime==null?"(?:1-2-3-(?:[45689]|1[12])|"+build+")":build;
+            string versions=runtime==null?"(?:1-2-3-(?:[45689]|1[123])|"+build+")":build;
             if(start<0 || !Regex.IsMatch(data.Substring(start),"^ActiveStartupSuite v"+versions+@"(\s|$)"))return pending;
             var last=data.Substring(start);
             var game=Regex.Match(last,@"\bSUITE_RUNTIME version=([0-9.]+)\b");
@@ -187,6 +187,7 @@ public sealed class SetupPlan {
             // and near-identical time. Never count rows from a previous session.
             var common=new HashSet<string>();
             var seen=new HashSet<string>();
+            bool matched=false; // The loader log is from this launch.
             try {
                 var loader=Path.Combine(Path.GetDirectoryName(path),"ActiveStartupSuite.Loader.log");
                 if(File.Exists(loader) && File.GetLastWriteTimeUtc(loader)>=since) {
@@ -202,9 +203,10 @@ public sealed class SetupPlan {
                             return T("다른 게임 버전의 기록 · 해당 프로필로 실행 후 다시 확인하세요.",
                                 "Different game version. Launch the selected profile and refresh.");
                         }
+                        matched=true;
                         note.AppendLine(T("공통 가속 · 시작 시각을 대조한 Loader 기록 ","Common acceleration · time-matched Loader log ")+starts[0].Groups[1].Value);
                         foreach(string row in data2.Substring(starts[0].Index).Split('\n')) {
-                            if(Regex.IsMatch(row,@"\b(MISMATCHES|pageErrors|iatTamper) [1-9]"))errors++;
+                            if(Regex.IsMatch(row,@"\b(MISMATCHES |pageErrors |iatTamper |mismatches=|anomalies=)[1-9]"))errors++;
                             var m=Regex.Match(row,@"\[(PluginFileMap|BSStringPoolFast|DynamicCastCache)\] SUMMARY at kDataLoaded: (on|off|OFF),.*checks (\d+), MISMATCHES (\d+)\b");
                             if(!m.Success)continue;
                             string id=m.Groups[1].Value;
@@ -225,7 +227,15 @@ public sealed class SetupPlan {
                     }
                 }
             } catch(Exception){common.Clear();seen.Clear();report.Reader=null;}
-            if(seen.Count+(report.Reader==null?0:1)<3)note.AppendLine(T("공통 가속 기록이 부족합니다. 같은 실행의 Loader 로그를 확인하세요.",
+            // The core writes this line once and then does not start the loader. A loader log of the same launch contradicts it.
+            int left=Regex.Matches(last,@"\bSUITE_MODULE1 module=DataLoader skipped_legacy=1\b").Count;
+            report.Original=left==1 && !matched;
+            if(left>0 && !report.Original) {
+                common.Clear();seen.Clear();report.Reader=null;
+                note.AppendLine(T("공통 가속 기록이 서로 맞지 않습니다.","The common acceleration records contradict each other."));
+            }
+            if(report.Original)note.AppendLine(T("공통 가속    ","Common acceleration    ")+RunResults.LeftToOriginal);
+            else if(seen.Count+(report.Reader==null?0:1)<3)note.AppendLine(T("공통 가속 기록이 부족합니다. 같은 실행의 Loader 로그를 확인하세요.",
                 "Incomplete common counts. Check the Loader log from this launch."));
             bool commonError=errors>suiteErrors;
             foreach(string row in last.Substring(init.Index).Split('\n'))
@@ -238,7 +248,7 @@ public sealed class SetupPlan {
             report.Menu=menu;
             if(menu)report.Seconds=MenuSeconds(last,init.Groups[2].Value);
             report.CommonCount=common.Count;
-            report.Common=seen.Count==0?T("미확인","?"):seen.Count+(report.Reader==null?0:1)<3?
+            report.Common=report.Original?RunResults.LeftToOriginal:seen.Count==0?T("미확인","?"):seen.Count+(report.Reader==null?0:1)<3?
                 T(common.Count+"개 확인 · 일부 미확인",common.Count+" confirmed · incomplete"):common.Count+"/3";
             report.Warning=errors>0;
             if(errors>0){
@@ -251,11 +261,14 @@ public sealed class SetupPlan {
             if(!menu)return stamp+T("메뉴 미확인 · 게임을 종료한 뒤 다시 확인하세요.","No menu marker · refresh after exit.");
             int active=report.Active,conversions=report.Conversions,missed=report.Hooks;
             string count=report.CommonLabel;
-            return stamp+T("메뉴 도달 · 공통 "+count+" · 모드 전용 "+active+" · 문자 변환 "+conversions,
-                     "Menu · common "+count+" · dedicated "+active+" · text "+conversions)+
+            return stamp+T("메뉴 도달 · 공통 "+count+" · 모드 전용 "+active+" · 추가 연동 "+report.Extras+" · 문자 변환 "+conversions,
+                     "Menu · common "+count+" · dedicated "+active+" · added "+report.Extras+" · text "+conversions)+
                    (missed>0?T(" · 연결 실패 "+missed," · failed "+missed):"");
         } catch(Exception){return T("로그를 읽을 수 없습니다. 게임 종료 후 다시 확인하세요.","Log unreadable. Close the game and refresh.");}
     }
+    // Undo turns the previous version on again, and with it a crash that this version fixes.
+    public static string OldClash {get{return T("RC 14까지는 FasterSaveAndStartupLoading 2.1.0과 Modex를 함께 켜면 메뉴 전에 게임이 꺼질 수 있습니다. 둘 다 쓴다면 FasterSaveAndStartupLoading을 끄세요.",
+        "Up to RC 14, the game can close before the menu if FasterSaveAndStartupLoading 2.1.0 and Modex are both on. If you use both, turn off FasterSaveAndStartupLoading.");}}
     public string Execute(string action,bool options) {
         using(var mutex=new Mutex(false,@"Local\ActiveStartupSuite-USVFS-2P1")) {
             try {SetupIO.Need(mutex.WaitOne(0),T("다른 작업이 진행 중입니다.","Another operation is in progress."));}
@@ -280,9 +293,10 @@ public sealed class SetupPlan {
                     core.Restore();
                     if(core.SkipPrevious)return T("설치 기록을 정리했습니다. 이전판은 바꾸지 않았으니 MO2에서 확인하세요.",
                         "The install record is closed. The previous version was left alone, so check it in MO2.");
-                    return core.Shared || !core.OwnFolder ?
+                    return (core.Shared || !core.OwnFolder ?
                         T("프로필의 모드 목록을 복구했습니다. 모드 폴더는 그대로 두었습니다.","The mod list is restored. The mod folder stays in place."):
-                        T("프로필의 모드 목록과 모드 폴더를 설치 전 상태로 복구했습니다.","The mod list and the mod folder are back to how they were.");
+                        T("프로필의 모드 목록과 모드 폴더를 설치 전 상태로 복구했습니다.","The mod list and the mod folder are back to how they were."))+
+                        (core.Previous==null?"":" "+OldClash);
                 }
                 bool forceRefresh=action=="install-all" && options && next.RecommendStock;
                 SetupIO.Need((action=="install" || forceRefresh) && next.CanStart(options),T("대상을 다시 확인하세요.","Recheck the target."));

@@ -1,10 +1,12 @@
 """Negative tests for the already-installed Full trial path. No live MO2 required."""
+import contextlib
 from contextlib import ExitStack
 from datetime import datetime
 import os
 from pathlib import Path
 import shutil
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -21,6 +23,54 @@ class InstalledTrialTests(unittest.TestCase):
         self.d = Path(stack.enter_context(tempfile.TemporaryDirectory())).resolve()
         self.t = object.__new__(live.Trial)
         self.t.d = self.d
+
+    def test_snapshot_ends_with_its_trial_step(self):
+        script = self.d / "support/snapshot.py"
+        script.parent.mkdir()
+        script.write_text("import pathlib, sys, time\nd = pathlib.Path(sys.argv[2])\n(d / 'began').touch()\n"
+                          "time.sleep(float((d / 'seconds').read_text()))\n(d / 'ended').touch()\nsys.exit(sys.argv[1] == 'bad')\n")
+        self.t.root, self.t.original = self.d, "Live"
+        with patch.object(live, "HERE", self.d):
+            (self.d / "seconds").write_text("0.3")
+            with self.t.snapshotting("good"):
+                self.assertFalse((self.d / "ended").exists())
+            self.assertTrue((self.d / "ended").exists())
+            with self.assertRaisesRegex(ValueError, "Snapshot failed: bad"):
+                self.t.snapshot("bad")
+            for name in ("began", "ended"):
+                (self.d / name).unlink()
+            # A step that fails gives the lock back, so its snapshot may not go on reading and copying.
+            (self.d / "seconds").write_text("1")
+            with self.assertRaisesRegex(RuntimeError, "copy failed"), self.t.snapshotting("good"):
+                while not (self.d / "began").exists():
+                    live.time.sleep(0.01)
+                raise RuntimeError("copy failed")
+            live.time.sleep(1.3)
+            self.assertFalse((self.d / "ended").exists())
+
+    def test_every_change_reaches_the_lock(self):
+        lock = self.d / "lock.ps1"
+        lock.write_text("""param([Parameter(Position = 0)][string]$Action, [string]$Id, [string]$Path, [string]$Backup, [string]$Note)
+if ($Path -like '*refused*') { '{"error":"refused"}'; exit 6 }
+[IO.File]::AppendAllText("$PSScriptRoot\\calls.txt", "$Action|$Id|$Path|$Backup|$Note`n")
+'{"added":true}'
+exit 0
+""", encoding="utf-8")
+        self.t.tag, self.t.lock, self.t.key = "T123", lock, self.d / "key"
+        self.t.key.write_bytes(b"own")
+        changes = [(self.d / "모드 [한글] $x", self.d / "백업 'a'"), (self.d / "b", self.d / "c")]
+        with patch.object(live, "protect", side_effect=lambda data, *_: data):
+            self.t.register(*changes)
+            rows = [line.split("|") for line in (self.d / "calls.txt").read_text(encoding="utf-8").splitlines()]
+            self.assertEqual([row[:4] for row in rows], [["add-change", "own", str(p), str(b)] for p, b in changes])
+            self.assertTrue(all(row[4].endswith("startup.suite.harness.installed T123 recover") for row in rows))
+            with self.assertRaisesRegex(RuntimeError, "add-changes failed"):
+                self.t.register((self.d / "d", self.d / "c"), (self.d / "refused", self.d / "c"), (self.d / "e", self.d / "c"))
+        self.assertEqual([line.split("|")[2] for line in (self.d / "calls.txt").read_text(encoding="utf-8").splitlines()[2:]],
+                         [str(self.d / "d")])
+        with patch.object(live, "protect", side_effect=lambda data, *_: data), \
+                patch.object(live, "ps", return_value={"added": 1}), self.assertRaisesRegex(ValueError, "not registered"):
+            self.t.register(*changes)
 
     def test_freeze_or_watchdog_alone_blocks_success(self):
         log = self.d / "CrashLogger.log"
@@ -719,16 +769,16 @@ class InstalledTrialTests(unittest.TestCase):
                     for p in folder.rglob("*") if p.is_file()}
         baseline = original()
         lock = dict(id="own", profile="Boost QA T001", expiresUnix=9999999999)
-        released = []
+        released, refused = [], []
 
-        def fake_ps(_, action, *args):
-            if action == "release":
+        def fake_ps(_, action, *args, data=()):
+            if action == "release" and not refused:
                 released.append(args)
             return {
                 "Paths": dict(mo2_root=str(root), lock=str(self.d / "lock"), test_profile="Live"),
                 "acquire": dict(acquired=True, lock=lock),
                 "status": dict(locked=True, expired=False, lock=lock, running=[]),
-                "add-change": dict(added=True), "renew": dict(renewed=True), "release": dict(released=True)
+                "add-changes": dict(added=len(data)), "renew": dict(renewed=True), "release": dict(released=not refused)
             }[action]
 
         with patch.dict(os.environ, LOCALAPPDATA=str(local)), \
@@ -767,6 +817,9 @@ class InstalledTrialTests(unittest.TestCase):
             plugin.write_bytes(b"runtime change")
             os.utime(ime, ns=(original_ime[1], original_ime[1] + 10000000000))
             ini.write_bytes(b"selected_profile=@ByteArray(Boost QA T001)\nEndorseAll\\launchCount=10\n")
+            # A log that stays changed may not pass as restored.
+            with patch.object(live, "restore_file"), self.assertRaisesRegex(ValueError, "Diagnostic drift"):
+                t.recover()
             with patch.object(t, "restore_runtime", side_effect=RuntimeError("power failure")):
                 with self.assertRaisesRegex(RuntimeError, "power failure"):
                     t.recover()
@@ -778,11 +831,30 @@ class InstalledTrialTests(unittest.TestCase):
                 t.recover()
             self.assertFalse(released)
             prior_cache.write_bytes(pristine)
+            # Another file in the game folder may not pass as restored.
+            extra.write_bytes(b"left behind")
+            with self.assertRaisesRegex(ValueError, "Installed layout"):
+                t.recover()
+            extra.unlink()
+            self.assertFalse(released)
             earlier = t.d.with_name("T000") / "held/profile/saves"
             earlier.mkdir(parents=True)
             shutil.copy2(profile / "saves/Sample.skse", earlier)
             shutil.copy2(profile / "saves/Sample.ess", earlier)
             record(earlier.parents[2] / "saves-restored.json", {})
+            # The lock stays, so the recovery runs again. It may not take the saves on trust.
+            refused.append(True)
+            with self.assertRaisesRegex(ValueError, "Lease not released"):
+                t.recover()
+            save = profile / "saves/Sample.ess"
+            when = save.stat().st_mtime_ns
+            save.write_bytes(b"lost")
+            with patch.object(t, "snapshotting", return_value=contextlib.nullcontext()), \
+                 self.assertRaisesRegex(live.save_guard.GuardError, "mismatch"):
+                t.recover()
+            save.write_bytes(b"save")
+            os.utime(save, ns=(when, when))
+            refused.clear()
             t.recover()
             kept = t.d / "held/profile/saves"
             self.assertTrue(os.path.samefile(kept / "Sample.skse", earlier / "Sample.skse"))
@@ -804,6 +876,74 @@ class InstalledTrialTests(unittest.TestCase):
                     stopped.prepare("no-discovery", None)
             self.assertEqual(len(released), 2)
             self.assertEqual(baseline, original())
+
+            # Somebody edits an installed file after its backup. The trial may not start, and the edit stays.
+            edited = live.Trial("T003")
+            lock["profile"] = edited.profile
+            edited.prepare("no-discovery", None)
+            edited.check_backups()
+            with patch.object(edited, "settle", return_value=0), \
+                 patch.object(live, "memory", return_value=dict(headroom=64 * 1024**3)):
+                plugin.write_bytes(b"edited")
+                ime.unlink()
+                with self.assertRaisesRegex(ValueError, "Changed after its backup: mods/Sample"):
+                    edited.start()
+            self.assertEqual(len(live.read(edited.d / "others.json")), 2)
+            self.assertFalse((edited.d / "starting.json").exists())
+            edited.recover()
+            self.assertEqual(plugin.read_bytes(), b"edited")
+            self.assertFalse(ime.exists())
+            self.assertEqual(len(released), 3)
+
+    def test_a_difference_after_the_menu_fails_the_trial(self):
+        name = "ActiveStartupSuite.Loader.log"
+        menu = "[InlinedModLookupFast] [kDataLoaded] calls=9 checks=9 mismatches=0 active=1\n"
+        row = "[ActiveEffectCompareFast] [kPostLoadGame] calls=9 checks=9 mismatches=%d active=1\n"
+        game = SimpleNamespace(pid=7, create_time=lambda: 1000)
+        (self.d / "skse64.log").write_bytes(b"")
+
+        def play(tag, final):
+            t = object.__new__(live.Trial)
+            t.d, t.comparison = self.d / tag, None
+            for folder in ("logs", "held"):
+                (t.d / folder).mkdir(parents=True)
+            record(t.d / "plan.json", {"mode": "installed"})
+            record(t.d / "arrival.json", {})
+
+            def measure(*_):
+                record(t.d / "metrics.json", dict(mo_to_event_sec=50, cpu=1, oar_skipped=0))
+                record(t.d / "timing.json", dict(mo_to_ready_sec=55))
+                if final is not None:
+                    (t.d / "logs" / name).write_text(menu)
+
+            def recover():
+                if final is not None:
+                    live.final_log(t.d, name).write_text(menu + final)
+                record(t.d / "crashes.json", [])
+                record(t.d / "exit.json", {"pid": 7, "code": 0})
+                record(t.d / "released.json", {})
+            with patch.object(t, "start", return_value=game), patch.object(t, "measure", side_effect=measure), \
+                 patch.object(t, "first_load"), patch.object(t, "recover", side_effect=recover), \
+                 patch.object(live, "busy", return_value=False), patch.object(live, "LOGS", self.d), \
+                 patch("startup.dispatch.observe.capture"), patch("startup.dispatch.analyze.intervals", return_value=[]):
+                t.run()
+            return (t.d / "complete.json").is_file()
+
+        self.assertTrue(play("T001", row % 0))
+        self.assertTrue(play("T002", None))  # A trial without the core has no such log.
+        with self.assertRaisesRegex(ValueError, "ActiveEffectCompareFast"):
+            play("T003", row % 1)
+        self.assertFalse((self.d / "T003/complete.json").exists())
+
+    def test_a_record_is_complete_or_absent(self):
+        path = self.d / "sample.json"
+        with patch.object(os, "rename", side_effect=KeyboardInterrupt), self.assertRaises(KeyboardInterrupt):
+            record(path, {"a": 1})
+        self.assertFalse(path.exists())
+        record(path, {"a": 2})
+        with self.assertRaises(FileExistsError):
+            record(path, {"a": 3})
+        self.assertEqual(live.read(path), {"a": 2})
 
 
     def test_series_counts_every_attempt_and_resets_on_changed_inputs(self):

@@ -287,7 +287,7 @@ public sealed class SetupWindow {
                     T("설치할 때 바꾼 줄만 되돌립니다.","Reverts only the lines that setup changed."),
                 Caution=c.Previous==null?"":install?T("이 프로필에서는 이전판을 끕니다: ","Turns off the previous version in this profile: ")+c.Previous:
                     c.SkipPrevious?T("이전판은 지금 상태로 둡니다: ","The previous version stays as it is now: ")+c.Previous:
-                    T("이전판을 다시 켭니다: ","Turns the previous version back on: ")+c.Previous});
+                    T("이전판을 다시 켭니다: ","Turns the previous version back on: ")+c.Previous+"\n"+SetupPlan.OldClash});
             rows.Add(new Row{Name=T("게임 가속 모드 폴더","The game boost mod folder"),Path=c.Destination,Caution="",
                 Work=install?c.Present?T("이미 있는 폴더를 그대로 씁니다.","Uses the folder that is already there."):T("새로 만듭니다.","Creates it."):
                     c.KeepsFolder()?T("그대로 둡니다. 다른 곳에서 쓰거나, 설치 전부터 있었거나, 내용이 바뀐 폴더입니다.","Stays in place. It is used elsewhere, was there before setup, or has changed."):
@@ -476,9 +476,10 @@ public sealed class SetupWindow {
             }
         } else {
             bool all=r.Common=="3/3";
-            var common=(all?new[]{T("파일 읽기","File reads"),T("문자열","strings"),T("형 변환","casts")}:new[]{T("문자열","Strings"),T("형 변환","casts")}).Concat(r.CommonWork).ToList();
+            var common=(all?new[]{T("파일 읽기","File reads"),T("문자열","strings"),T("형 변환","casts")}:r.Original?new string[0]:new[]{T("문자열","Strings"),T("형 변환","casts")}).Concat(r.CommonWork).ToList();
+            if(common.Count>0)common[0]=Char.ToUpperInvariant(common[0][0])+common[0].Substring(1); // It starts the sentence.
             string parts=String.Join(", ",common);
-            bool many=r.CommonWork.Count>0; // Too long for one line, so the names go into the detailed view.
+            bool many=r.CommonWork.Count>0 && common.Count>1; // Too long for one line, so the names go into the detailed view.
             string brief=many?T(common[0]+" 등 "+common.Count+"가지",common[0]+" and "+(common.Count-1)+" more"):parts;
             Put(runNote,(detailed?T("공통 "+r.CommonLabel+" · 모드 전용 "+r.Active+" · 추가 연동 "+r.Extras+" · 문자 변환 "+r.Conversions+"\n",
                 "Common "+r.CommonLabel+" · dedicated "+r.Active+" · added "+r.Extras+" · text conversion "+r.Conversions+"\n"):"")+(r.Menu?"":T("메인 메뉴까지 간 기록이 없습니다. ","This launch did not reach the main menu. "))+
@@ -487,6 +488,8 @@ public sealed class SetupWindow {
             bool absent=false;
             used.Add(new Row{Name=T("공통 가속","Common"),Mark=Tone(r.CommonDone?"Stamina":"Septim"),Detail=detailed && many && r.CommonDone?Whole(parts):"",
                 Work=all?brief:
+                    r.Original?(brief==""?"":brief+". ")+T("파일 읽기, 문자열, 형 변환은 FasterSaveAndStartupLoading 같은 원본 모드에 맡겼습니다. StreamCeilingFix도 켰다면 원본 모드를 끄세요. 그래야 파일 읽기가 빨라집니다.",
+                        "File reads, strings and casts are left to the original mod, such as FasterSaveAndStartupLoading. If StreamCeilingFix is on too, turn the original mod off to speed up file reads."):
                     r.CommonDone?brief+T(". 파일 읽기는 먼저 쓰고 있던 "+r.Reader+"에 맡겼습니다. 할 일은 없습니다.",
                         ". File reads are left to "+r.Reader+", which had them first. This needs no action."):
                     T("기록 부족: ","Incomplete record: ")+r.Common+(many?T("\n작동 확인: ","\nConfirmed: ")+String.Join(", ",r.CommonWork):"")});
@@ -601,8 +604,9 @@ public sealed class SetupWindow {
             !r.CommonDone?T("공통 가속은 이 기록으로 확인하지 못했습니다. 게임을 한 번 더 실행해 보세요.",
                 "This record does not confirm the common acceleration. Launch the game once more."):
             plan.RecommendStock && plan.Mo==1?T("메뉴가 늦게 뜨면 MO2 가속을 되돌린 뒤 USVFS만 다시 설치하세요.","If the menu opens late, undo the MO2 boost and install it again with USVFS only."):
-            r.Seconds>0?T("게임 가속이 로드된 뒤 메인 메뉴까지 "+r.Seconds.ToString("0")+"초 걸렸습니다. 더 할 일은 없습니다.",
-                "The main menu opened "+r.Seconds.ToString("0")+" seconds after the game boost loaded. Nothing else to do."):T("더 할 일은 없습니다.","Nothing else to do."));
+            ((r.Seconds>0?T("게임 가속이 로드된 뒤 메인 메뉴까지 "+r.Seconds.ToString("0")+"초 걸렸습니다. ","The main menu opened "+r.Seconds.ToString("0")+" seconds after the game boost loaded. "):"")+
+            // The core's log does not say if StreamCeilingFix is on. The row on the right says what to do then.
+            (r.Original?T("오른쪽의 공통 가속 줄을 확인하세요.","Check the Common row on the right."):T("더 할 일은 없습니다.","Nothing else to do."))));
     }
     string Doing() {
         return exe==null || plan==null || action==null?null:action.StartsWith("install",StringComparison.Ordinal)?T("설치하고 있습니다","Installing"):T("되돌리고 있습니다","Undoing");

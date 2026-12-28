@@ -102,6 +102,15 @@ def extra_evidence(log):
         yield name, " / ".join(lines) or "unreported"
 
 
+# The older modules of the loader print "MISMATCHES 1". Those since 2.1.0 print "mismatches=1" or "anomalies=1".
+LOADER_ERROR = re.compile(r"\b(?:MISMATCHES |pageErrors |iatTamper |mismatches=|anomalies=)[1-9]")
+
+
+def loader_errors(log):
+    """Every line of the whole session in which a module of the loader reports a difference."""
+    return [line for line in log.splitlines() if LOADER_ERROR.search(line)]
+
+
 def loader_decisions(log):
     """Use the startup snapshot. A later save may already have retired the cache."""
     rows = {}
@@ -116,7 +125,7 @@ def loader_decisions(log):
         counts = re.findall(rf"\b{metric} ~?(\d+)\b", line)
         checks = re.search(r"\bchecks (\d+), MISMATCHES (\d+)\b", line)
         pages = re.search(r"\bpageErrors (\d+), iatTamper (\d+)\b", line)
-        if re.search(r"\b(?:MISMATCHES|pageErrors|iatTamper) [1-9]", line):
+        if LOADER_ERROR.search(line):
             rows[name] = "error " + line
         elif not line.startswith("on,"):
             rows[name] = "inactive " + line
@@ -149,6 +158,8 @@ def update_report(log, previous="", *, loader=None, previous_loader=None):
             yield f"{name:16} {status}"
             if name in prior:
                 yield f"{'previous':16} {prior[name]}"
+        for line in loader_errors(loader):
+            yield f"{'loader error':16} {line}"
 
 
 if __name__ == "__main__":

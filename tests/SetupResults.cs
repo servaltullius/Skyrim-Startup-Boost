@@ -205,8 +205,37 @@ static class SetupResultsTests {
         Require(!r.CommonDone && r.Reader==null && r.Common.Contains("일부 미확인"),"Missing without a reason");
         r=read(files.Replace(": on,",": OFF,")+strings+casts);
         Require(!r.CommonDone && r.Common=="2/3" && detail.ToString().Contains("PluginFileMap    미확인"),"A feature that switched itself off");
+        // The loader modules since 2.1.0 report a difference in another form.
+        const string effects="[ActiveEffectCompareFast] [kDataLoaded] calls=9 fast=9 fallback=0 checks=9 mismatches=0 active=1\n",
+            forms="[FormArray718BatchReverse] [kDataLoaded] calls=9 batched=8 rotates=7 anomalies=0 active=1 size=8 order=01\n";
+        read(files+strings+casts+effects+forms);
+        Require(!warning,"New loader modules without a difference");
+        foreach(var bad in new[]{effects.Replace("mismatches=0","mismatches=1"),forms.Replace("anomalies=0","anomalies=3")}) {
+            read(files+strings+casts+bad);
+            Require(warning && summary.Contains("저장을 멈추고"),"New loader module with a difference");
+        }
+        // The original mod does the common work, and the core leaves it alone. The loader log is then from an older launch.
+        const string original="SUITE_MODULE1 module=DataLoader skipped_legacy=1\n";
+        File.WriteAllText(Path.Combine(root,"ActiveStartupSuite.Loader.log"),(start+files+strings+casts).Replace("10:15:01.000","09:00:00.000"));
+        r=Read(original+kid);
+        Require(!warning && r.Original && r.CommonDone && r.CommonCount==0 && summary.Contains("공통 원본 모드에 맡김 · 모드 전용 1"),"The original mod: "+summary);
+        Require(detail.ToString().Contains("원본 모드에 맡김") && !detail.ToString().Contains("부족"),"The record says who does the common work");
+        Require(r.Diagnostics().Contains("공통 가속    원본 모드에 맡김"),"The copied record says it too");
+        r=Read(original+kid+"\n"+absent);
+        Require(r.CommonLabel=="1" && r.CommonDone,"The core's own common features still count: "+r.CommonLabel);
+        // Records that contradict each other prove neither that mod nor the core's own loader.
+        foreach(var rows in new[]{files.Replace(": on,",": OFF,")+strings+casts,files+strings+casts,""}) {
+            File.WriteAllText(Path.Combine(root,"ActiveStartupSuite.Loader.log"),start+rows);
+            r=Read(original+kid);
+            Require(!r.Original && !r.CommonDone && r.CommonCount==0 && detail.ToString().Contains("서로 맞지 않습니다"),"A loader log of the same launch: "+summary);
+        }
+        File.WriteAllText(Path.Combine(root,"ActiveStartupSuite.Loader.log"),(start+files+strings+casts).Replace("10:15:01.000","09:00:00.000"));
+        r=Read(original+original+kid);
+        Require(!r.Original && !r.CommonDone,"The line that leaves the common work to that mod appears twice");
+        r=Read(original.Replace("skipped_legacy","callback_failed")+kid);
+        Require(!r.Original && !r.CommonDone,"A common module that failed is not left to anyone");
         r=Read(kid,false);
-        Require(r.Reader==null,"Reused report");
+        Require(r.Reader==null && !r.Original,"Reused report");
     }
     public static void Main(string[] args){
         if(args.Length!=1 || Directory.Exists(args[0]))throw new ArgumentException("New test directory required");
@@ -286,7 +315,7 @@ static class SetupResultsTests {
             "OAR_BATCH projects=1 bypassed=7 different=0\nOAR_BATCH projects=2 bypassed=12 different=0\n"+
             "OAR_DONE disable=0\nCNO_WAIT installed=true\nCNO_DONE skipped_waits=0 disable=0");
         Require(r.Get("KID").Status==State.Unknown && r.Get("CNO").Status==State.Idle && r.Get("OARBatch").Uses==12,"Cumulative counters");
-        Require(r.Extras==1 && r.Active==0 && r.ReviewCount==0,"Extra is counted separately");
+        Require(r.Extras==1 && r.Active==0 && r.ReviewCount==0 && summary.Contains("모드 전용 0 · 추가 연동 1 · 문자 변환"),"Extra is counted separately: "+summary);
         Require(r.Diagnostics().Contains("OAR · 일괄 처리") && r.Diagnostics().Contains("12회"),"Diagnostic auxiliary count");
         const string first="CNO_WAIT installed=true\nCNO_DONE skipped_waits=0 disable=0 reason=loaded_first";
         r=Read(first);

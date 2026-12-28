@@ -101,7 +101,7 @@ public sealed class RunResults {
             }
         }
     }
-    // The mods that Docs/RC14.md lists and the file each one is recognized by. RDF also needs PGLite.
+    // The mods that Docs/RC15.md lists and the file each one is recognized by. RDF also needs PGLite.
     // SkyPatcher is left out: one exact DLL build is accelerated, so finding the file says little.
     public static readonly string[][] Targets={
         new[]{"Modex","Modex.dll"},new[]{"KID","po3_KeywordItemDistributor.dll"},new[]{"Photo Mode","po3_PhotoMode.dll"},
@@ -147,6 +147,7 @@ public sealed class RunResults {
         if(Stamp==null)return "";
         var lines=new StringBuilder();
         if(Warning)lines.AppendLine(WarningSource);
+        if(Original)lines.AppendLine(T("공통 가속","Common")+"    "+LeftToOriginal);
         if(Reader!=null)lines.AppendLine(T("파일 읽기","File reads")+"    "+T("맡김","Left to")+"    "+Reader);
         foreach(var item in Rows) {
             lines.Append(item.Name+"    "+Caption(item.Status)+"    "+item.Evidence);
@@ -167,7 +168,9 @@ public sealed class RunResults {
         return own==0?Common:CommonDone?all.ToString():T(all+"개 확인 · 일부 미확인",all+" confirmed · incomplete");
     }}
     public string Reader; // The plugin that replaced the game's file reads first. The core leaves them to it on every launch.
-    public bool CommonDone {get{return CommonCount==3 || CommonCount==2 && Reader!=null;}}
+    public bool Original; // The mod that the loader is based on is installed too. The core leaves all three to it on every launch.
+    public static string LeftToOriginal {get{return T("원본 모드에 맡김","left to the original mod");}}
+    public bool CommonDone {get{return Original || CommonCount==3 || CommonCount==2 && Reader!=null;}}
     public bool Worked {get{return CommonCount>0 || Conversions>0 || items.Any(x=>x.Status==State.Used || x.Status==State.Partial);}}
     public bool OnlyCompared {get{return !Worked && items.Any(x=>x.Status==State.Compared);}}
     public double Seconds; // From the core's first log line to the main menu. 0 when unknown.
@@ -175,7 +178,7 @@ public sealed class RunResults {
     internal void Reset(){
         items.Clear();
         Stamp=Common=WarningSource=Reader=null;
-        Menu=Warning=false;
+        Menu=Warning=Original=false;
         Failures=Hooks=CommonCount=0;
         Seconds=0;
         items.Add(new Entry("Modex","Modex",T("셀 목록","Cell lists")));

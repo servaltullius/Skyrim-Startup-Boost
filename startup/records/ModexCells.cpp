@@ -82,8 +82,12 @@ namespace startup::suite::ModexCells {
             }
             bool prepare() noexcept {
                 if (position || different || !source) return false;
+                HANDLE opened{};
+#ifdef STARTUP_NEXUS_TRIAL
+                if (file->file && file->file->file) opened=Nexus::openedFile(file->file->file);
+#endif
                 try {
-                    if (indexFile(*file,index,source.get())!=Status::ok) return false;
+                    if (indexFile(*file,index,source.get(),opened)!=Status::ok) return false;
                     for (const auto& cell:index.list) {
                         if (cell.found && cell.edid.empty()) return false;
                         expected+=cell.found;

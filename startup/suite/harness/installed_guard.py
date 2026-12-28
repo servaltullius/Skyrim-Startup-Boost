@@ -21,10 +21,14 @@ def read(path):
 
 def record(path, value):
     data = json.dumps(value, ensure_ascii=False, indent=2).encode()
-    with path.open("xb") as f:
+    if path.exists():
+        raise FileExistsError(path)
+    part = path.with_name(path.name + ".part")
+    with part.open("wb") as f:
         f.write(data)
         f.flush()
         os.fsync(f.fileno())
+    os.rename(part, path)  # A record is there completely or not at all.
 
 
 def exact(path):
@@ -91,8 +95,7 @@ def profile_copy(source, staged, name, mod, save, slot):
     listing.write_bytes(b"".join(raw))
     dst = staged / "saves"
     dst.mkdir()
-    for f in (source / "saves").iterdir():
-        copy_file(f, dst / f.name)
+    diagnostics.each(lambda f: copy_file(f, dst / f.name), list((source / "saves").iterdir()))
     for ext in save_guard.SAVE_SUFFIXES:
         src = dst / (save + ext)
         require(src.stat().st_size > 0, "Empty save pair")

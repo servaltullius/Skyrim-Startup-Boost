@@ -1,6 +1,6 @@
-"""Build the offline RC 14 installer and publishable Full kit from pinned packages.
+"""Build the offline RC 15 installer and publishable Full kit from pinned packages.
 Run from repo root with Python -m startup.suite.options.package_full BASE OUT.
-RC 14 ships the core 1.2.3.13 with Setup 11. Everything is read from and written to fullRC14/release.
+RC 15 ships the core 1.2.3.14 with Setup 12. Everything is read from and written to fullRC15/release.
 """
 import argparse
 import hashlib
@@ -16,14 +16,14 @@ from startup.suite.options import build_options as opts
 
 SOURCE = Path(__file__).parent
 EXE = "설치 시작 - Start Setup.exe"
-FULL = "Boost-Full-1.2.3.13-rc.14.zip"
-CORE = "Skyrim-Startup-Boost-SKSE-1.2.3.13-rc.14-MO2.zip"
+FULL = "Boost-Full-1.2.3.14-rc.15.zip"
+CORE = "Skyrim-Startup-Boost-SKSE-1.2.3.14-rc.15-MO2.zip"
 CS = ("Boost.cs", "Setup.cs", "SetupPlan.cs", "RunResults.cs", "SetupScene.cs", "SetupWindow.cs")
 ASSETS = ("SetupWindow.xaml", "Setup.ico")  # Embedded in the EXE.
 INPUTS = {
-    CORE: "291367bfca838ffe0fbef7365be627bfc0bc275dabe2b9c292d994500c8674c0",
-    "Boost-1.2.3.13-rc.14-Sources.zip": "70113c3fda9341aa7e4b6b05825efefbc1b9ccb0d723a1be2f7fdcdf3d40324a",
-    "Boost-Dependencies-1.2.3.1.zip": "19b4c857ad3edfb7685a91a6872fce144eed72f36e4671a5d745fc6f95e74605",
+    CORE: "6eddfc403179ebc9efd0b135dc3015f9f6e1c3a61fe7e44416c05d36ae4600a6",
+    "Boost-1.2.3.14-rc.15-Sources.zip": "b057c8638b76a2c0a093414eac74660f8675d6561667886808a8270a301476b6",
+    "Boost-Dependencies-1.2.3.14.zip": "42726d5dfce844329c7ffdc6f58ca026568081526e8eae737d8b114aef957a8e",
     "MO2-Refresh-Sources-B431433C54.zip": "b431433c54e90901230d875a975a3dd247d7162fafdf4619fd8882c53aaed8f8",
     "USVFS-2P.1-Sources-CDA6FB205B.zip": "cda6fb205b5080a4fb4980ae60c7ae2cdbafdf04accae94329d82a6d72eaca57",
 }
@@ -47,12 +47,12 @@ def pins(core):
     require(opts.sha(core).lower() == INPUTS[CORE], "Core package drift")
     trials = opts.release_trials()
     originals, labels = opts.load_originals(trials)
-    head = opts.pins_source("MO2 Refresh + USVFS 2P.1", "1.2.3.13 RC 14",
+    head = opts.pins_source("MO2 Refresh + USVFS 2P.1", "1.2.3.14 RC 15",
                             list(trials), originals, trials, labels, {**opts.load_programs(), **opts.load_boosted(trials)})
     with zipfile.ZipFile(core) as archive:
         files = {n: digest(archive.read(n)).upper() for n in archive.namelist()}
     previous = [nexus.BUILDS[v] + " " + ini for v, ini in (
-        (nexus.RC13, nexus.TEST7_INI), (nexus.RC12, nexus.TEST7_INI), (nexus.RC10, nexus.TEST7_INI), (nexus.RC8, nexus.TEST7_INI), (nexus.RC4, nexus.TEST7_INI), (nexus.RC3, nexus.TEST7_INI), (nexus.RC2, nexus.TEST7_INI), (nexus.TEST7, nexus.TEST7_INI), (nexus.RC1, nexus.TEST7_INI),
+        (nexus.RC14, nexus.RC14_INI), (nexus.RC13, nexus.TEST7_INI), (nexus.RC12, nexus.TEST7_INI), (nexus.RC10, nexus.TEST7_INI), (nexus.RC8, nexus.TEST7_INI), (nexus.RC4, nexus.TEST7_INI), (nexus.RC3, nexus.TEST7_INI), (nexus.RC2, nexus.TEST7_INI), (nexus.TEST7, nexus.TEST7_INI), (nexus.RC1, nexus.TEST7_INI),
         (nexus.TEST6, nexus.TEST6_INI),
         (nexus.UNIVERSAL, "147A008B171A45A58A49C24DD7CF5A8E07D7AE028A995C311AC5E79F95FBF23C"))]
     fixtures = json.loads(Path("verification/suitePhase3/rc2.json").read_bytes())["fixtures"]
@@ -107,7 +107,7 @@ def build(base, dest, core):
 
 def package(base, dest, release):
     prior = base / "release7/publish"
-    out = base / "fullRC14/release/github"
+    out = base / "fullRC15/release/github"
     out.mkdir(parents=True, exist_ok=True)
     require({p.name for p in out.iterdir()} <= {*INPUTS, FULL, "SHA256.txt"}, "Unexpected public files")
     for n, expected in INPUTS.items():
@@ -128,13 +128,13 @@ def package(base, dest, release):
                     for n in (*CS, *ASSETS, "originals.json", "build_options.py", "package_full.py", "qa_full.ps1")})
     payload["Docs/Manager/Pins.cs"] = (dest / "Pins.cs").read_bytes()
     payload["Manual/" + CORE] = (out / CORE).read_bytes()
-    payload["Docs/RC14.md"] = (SOURCE.parent / "docs/RC14.md").read_bytes()
+    payload["Docs/RC15.md"] = (SOURCE.parent / "docs/RC15.md").read_bytes()
     payload["README.md"] = (SOURCE / "Full.md").read_bytes()
     payload[EXE] = (dest / EXE).read_bytes()
     payload["SHA256.txt"] = "".join(digest(payload[n]) + "  " + n + "\n" for n in sorted(payload)).encode()
     with zipfile.ZipFile(out / FULL, "w") as z:
         for name in [EXE, *sorted(set(payload) - {EXE})]:
-            z.writestr(zipfile.ZipInfo(name, (2026, 12, 27, 0, 0, 0)), payload[name], zipfile.ZIP_DEFLATED, 9)
+            z.writestr(zipfile.ZipInfo(name, (2026, 12, 29, 0, 0, 0)), payload[name], zipfile.ZIP_DEFLATED, 9)
     with zipfile.ZipFile(out / FULL) as z:
         require(len(z.infolist()) == len(payload) and all(z.read(n) == data for n, data in payload.items()),
                 "Full payload mismatch")
@@ -150,7 +150,7 @@ if __name__ == "__main__":
     parser.add_argument("--package-only", action="store_true")
     parser.add_argument("--compile-only", action="store_true")
     args = parser.parse_args()
-    directory = args.base / "fullRC14/release"
+    directory = args.base / "fullRC15/release"
     if not args.package_only:
         build(args.base, args.dest, directory / "publish" / CORE)
     if not args.compile_only:

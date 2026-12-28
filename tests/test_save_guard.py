@@ -1,6 +1,9 @@
 import hashlib
 import io
 import json
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stderr
@@ -84,6 +87,19 @@ class SaveGuardTests(unittest.TestCase):
         with self.assertRaisesRegex(save_guard.GuardError, "between closed samples"):
             self.phase("closed", "new-slot")
 
+    def test_save_written_right_after_its_hash(self):
+        real, calls = os.fstat, []
+
+        def fstat(handle):
+            found = real(handle)
+            calls.append(found)
+            if len(calls) == 2:  # The last look at the open file. Only the look at its path can still see this.
+                os.utime(self.original, (1, 1))
+            return found
+        with patch.object(save_guard.os, "fstat", fstat), \
+                self.assertRaisesRegex(save_guard.GuardError, "changed after hashing"):
+            self.phase("before")
+
     def test_phase_order_and_modified_baseline(self):
         with self.assertRaisesRegex(save_guard.GuardError, "out of order"):
             self.phase("closed")
@@ -98,6 +114,26 @@ class SaveGuardTests(unittest.TestCase):
                             encoding="utf-8")
         with self.assertRaisesRegex(save_guard.GuardError, "does not refer"):
             self.phase("restored")
+
+    def test_a_second_recovery_checks_the_saves_again(self):
+        self.phase("before")
+        self.phase("closed")
+        with patch.object(save_guard.os, "rename", side_effect=KeyboardInterrupt), self.assertRaises(KeyboardInterrupt):
+            self.phase("restored")
+        self.assertFalse((self.trial / "saves-restored.json").exists())
+        first = self.phase("restored")
+        self.assertEqual(self.phase("restored"), first)
+        self.original.write_bytes(b"bad")
+        with self.assertRaisesRegex(save_guard.GuardError, "changed=1"):
+            self.phase("restored")
+        self.original.write_bytes(b"old")
+        (self.trial / "saves-restored.json").write_bytes(b"")
+        with self.assertRaisesRegex(save_guard.GuardError, "invalid restored"):
+            self.phase("restored")
+
+    def test_runs_as_a_file(self):
+        done = subprocess.run([sys.executable, "-B", save_guard.__file__, "before", self.trial, self.saves], capture_output=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
 
     def test_cli_failure_produces_private_diagnostic(self):
         with redirect_stderr(io.StringIO()) as stderr:

@@ -76,7 +76,7 @@ class Release(unittest.TestCase):
             (t.d/'held').mkdir(parents=True)
             t.own = lambda: None
             registered = []
-            t.register = lambda p, b: registered.append(p)
+            t.register = lambda *changes: registered.extend(p for p, _ in changes)
             key = 'mods/Provider/UpscalerBasePlugin/Apex Neural Rendering FG/dlssg/nr_fg-20261220-120000.log'
             log = t.root/key
             log.parent.mkdir(parents=True)

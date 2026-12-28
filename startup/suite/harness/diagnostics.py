@@ -1,5 +1,6 @@
 """Content-addressed recovery copies for the four rotating diagnostic directories."""
 
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import hashlib
 import os
@@ -17,6 +18,15 @@ def digest(path):
     regular(path)
     with path.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+WORKERS = 4  # The cores of one game turn. Reading and hashing leave the interpreter free.
+
+
+def each(function, items):
+    """The results in order. The first failure is raised, so no item can be left out unnoticed."""
+    with ThreadPoolExecutor(WORKERS) as pool:
+        return list(pool.map(function, items))
 
 
 DIRECT_BLOCK = 1024 * 1024
@@ -71,21 +81,30 @@ def mirror(action, trial, archive, roots, *, direct=False):
     archive.mkdir(exist_ok=True)
     manifest = trial / "diagnostic-backup.json"
     if action == "before":
-        index = {}
+        def hashed(path, size):
+            return direct_digest(path, size) if direct else digest(path)
+
+        found = []
         for label, base in roots.items():
             if not base.is_dir():
                 raise ValueError("Missing diagnostics")
-            for p in files(base):
-                st = p.stat()
-                sha = direct_digest(p, st.st_size) if direct else digest(p)
-                q = archive / sha
-                if not q.exists():
-                    with p.open("rb") as src, q.open("xb") as dst:
-                        shutil.copyfileobj(src, dst)
-                copy_sha = direct_digest(q, st.st_size) if direct else digest(q)
-                if copy_sha != sha or q.samefile(p) or p.stat().st_mtime_ns != st.st_mtime_ns:
-                    raise ValueError("Backup changed")
-                index[label + "/" + p.relative_to(base).as_posix()] = [sha, st.st_mtime_ns, st.st_size]
+            found += [(label + "/" + p.relative_to(base).as_posix(), p, p.stat()) for p in files(base)]
+        hashes = each(lambda x: hashed(x[1], x[2].st_size), found)
+        # Files with the same content share one copy, so only one thread makes them.
+        for (_, p, _), sha in zip(found, hashes):
+            q = archive / sha
+            if not q.exists():
+                with p.open("rb") as src, q.open("xb") as dst:
+                    shutil.copyfileobj(src, dst)
+
+        def verify(item):
+            (_, p, st), sha = item
+            q = archive / sha
+            if hashed(q, st.st_size) != sha or q.samefile(p) or p.stat().st_mtime_ns != st.st_mtime_ns:
+                raise ValueError("Backup changed")
+
+        each(verify, zip(found, hashes))
+        index = {key: [sha, st.st_mtime_ns, st.st_size] for (key, _, st), sha in zip(found, hashes)}
         with manifest.open("x") as output:
             json.dump(index, output)
         print("Diagnostics backed up", len(index))

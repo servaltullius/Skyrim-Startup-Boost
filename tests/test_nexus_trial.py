@@ -28,7 +28,7 @@ class NexusTrialTests(unittest.TestCase):
                              for name in trial.sections() if name!='General'),19)
 
     def test_single_listener_adapter(self):
-        if not (sources.ROOT/'.local/audit8/FasterSaveAndStartupLoading/src').exists():
+        if not (sources.ROOT/'.local/audit8'/sources.PROJECTS['loader']/'src').exists():
             self.skipTest('private dependency cache absent')
         files = sources.source_files('loader')
         self.assertEqual(sources.fingerprint(files),sources.PINS['loader'])
@@ -38,6 +38,30 @@ class NexusTrialTests(unittest.TestCase):
             self.assertNotIn(key,text)
         self.assertIn('g_cfg.epi.enabled = false;',text)
         self.assertIn('OnSkseMessage(&msg);',text)
+        # These two change more than the speed. The INI has to ask for them.
+        for key in sources.OPTIONAL:
+            self.assertIn(f'L"{key}", L"Enabled", false)',text)
+            self.assertNotIn(f'L"{key}", L"Enabled", true)',text)
+        # An audit has to reach every comparison that the modules have.
+        settings = text[text.index('L"DataLoader", L"Audit", false'):text.index('plo::pfm::Initialize(g_cfg.pfm);')]
+        header = b''.join(data for name,data in files.items() if name.endswith('.h') and not name.startswith('enable_parent'))
+        self.assertEqual(settings.count('.compareFirst'),header.count(b'int compareFirst'))
+        self.assertIn('g_cfg.iomgr.sampleEvery = 1;',settings)
+        self.assertIn('g_cfg.formbatch.audit = true;',settings)
+
+    def test_streams_of_streamceilingfix(self):
+        if not (sources.ROOT/'.local/audit8'/sources.PROJECTS['loader']/'src').exists():
+            self.skipTest('private loader source absent')
+        files = sources.source_files('loader')
+        sources.prepare_loader(files)
+        hooks = files['plugin_file_map/plugin_file_map.cpp']
+        # The core says whose streams it knows. The name of a file does not count.
+        self.assertIn(b'g_cfg.below && g_cfg.below(now)', hooks)
+        self.assertNotIn(b'_stricmp(owner', hooks)
+        self.assertIn(b'resolved.push_back({ spec, imp.iatSlot, now });', hooks)
+        # Every released Setup reads this line.
+        self.assertIn(b'"[PluginFileMap] SUMMARY at %s: %s, files mapped ', hooks)
+        self.assertIn(b'MISMATCHES %llu, pageErrors %llu, "', hooks)
 
     def test_refresh_without_local_marker(self):
         from startup.mo2native.refresh import sources
@@ -52,7 +76,7 @@ class NexusTrialTests(unittest.TestCase):
             sources(source, Path('event.flag'), always=True)
 
     def test_early_plugin_reads_retain_one_shot_and_budget(self):
-        if not (sources.ROOT/'.local/audit8/FasterSaveAndStartupLoading/src').exists():
+        if not (sources.ROOT/'.local/audit8'/sources.PROJECTS['loader']/'src').exists():
             self.skipTest('private loader source absent')
         files = sources.source_files('loader')
         sources.prepare_loader(files)
