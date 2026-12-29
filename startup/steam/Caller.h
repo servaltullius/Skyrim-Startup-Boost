@@ -16,18 +16,13 @@ namespace startup::suite::SteamInput {
             "8B D0 48 8D 0D @n E8 @p "                                        //     printf("\n#Controllers: %d", n);
             ":e 48 81 C4 A0 00 00 00 5B C3 ";                                 // }
         const auto game = GetModuleHandleW(nullptr);
-        auto image = PluginImage::view(game);
-        const auto at = reinterpret_cast<std::uintptr_t>(next) - image.base;
-        const auto mapped = [&](PluginImage::Index from, std::size_t size) {
-            return from < image.data.size() && PluginImage::readable(image.data.data() + from, size, game);
-        };
-        constexpr auto size = PluginImage::size(code);
-        if (!image.base || !mapped(at, size)) return false;
-        image.code = {at, at + size};
+        const auto image = PluginImage::around(game, reinterpret_cast<std::uintptr_t>(next), PluginImage::size(code));
         PluginImage::Names names;
-        if (!image.pattern(at, code, names)) return false;
+        if (!image.base || !image.pattern(image.code.begin, code, names)) return false;
         const auto text = [&](char name, std::string_view wanted) {
-            return mapped(names[name], wanted.size()) && !std::memcmp(image.data.data() + names[name], wanted.data(), wanted.size());
+            const auto at = names[name];
+            return at < image.data.size() && PluginImage::readable(image.data.data() + at, wanted.size(), game) &&
+                !std::memcmp(image.data.data() + at, wanted.data(), wanted.size());
         };
         return text('m', {"steam_input_manifest.vdf", 25}) && text('n', "\n#Controllers: %d");
     }

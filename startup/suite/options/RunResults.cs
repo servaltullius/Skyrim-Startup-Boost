@@ -85,6 +85,8 @@ public sealed class RunResults {
                     return Reason+T(" · 모드 활성화와 실행 시각을 확인하세요."," · Check the enabled mod and log time.");
                 if(Status==State.Missing)return T("실행 중 모드가 감지되지 않았습니다. 사용 중이라면 MO2와 SKSE 로그를 확인하세요.",
                     "Mod not detected during this run. If enabled, check MO2 and the SKSE log.");
+                if(Status==State.Idle && Id=="FolderLists")return T("CRDW처럼 폴더를 직접 읽는 모드가 있으면 게임은 읽지 않습니다. 설정을 바꿀 필요가 없습니다.",
+                    "The game does not read the folders itself beside a mod like CRDW, which does it instead. No change is needed.");
                 if(Status==State.Idle)return T("이번 실행에는 처리할 작업이 없었습니다. 설정을 바꿀 필요가 없습니다.",
                     "There was no eligible work in this run. No change is needed.");
                 if(Status==State.Compared)return T("원본과 비교만 했습니다. 실제 가속 사용 횟수에는 포함하지 않습니다.",
@@ -101,7 +103,7 @@ public sealed class RunResults {
             }
         }
     }
-    // The mods that Docs/RC15.md lists and the file each one is recognized by. RDF also needs PGLite.
+    // The mods that Docs/RC16.md lists and the file each one is recognized by. RDF also needs PGLite.
     // SkyPatcher is left out: one exact DLL build is accelerated, so finding the file says little.
     public static readonly string[][] Targets={
         new[]{"Modex","Modex.dll"},new[]{"KID","po3_KeywordItemDistributor.dll"},new[]{"Photo Mode","po3_PhotoMode.dll"},
@@ -190,6 +192,7 @@ public sealed class RunResults {
         items.Add(new Entry("Wheeler","Wheeler",T("아이콘","Icons")));
         items.Add(new Entry("OARRefresh",T("OAR · 정렬","OAR · sort"),T("목록 정렬","List sorting")));
         items.Add(new Entry("OARNames",T("OAR · 이름","OAR · names"),T("이름 검색","Name matching")));
+        items.Add(new Entry("FolderLists",T("폴더 목록","Folder lists"),T("폴더 목록 읽기","folder lists"),common:true));
         items.Add(new Entry("MissingFiles",T("없는 파일","Missing files"),T("없는 파일 확인","missing file checks"),common:true));
         items.Add(new Entry("SteamInput",T("Steam 입력","Steam Input"),T("Steam 입력 시작","Steam Input start"),common:true));
         items.Add(new Entry("AddressLists",T("주소 목록","Address lists"),T("주소 목록 메모리","address list memory"),common:true));
@@ -211,6 +214,7 @@ public sealed class RunResults {
         case "game_path":return T("게임 폴더를 확인하지 못함","Game folder not found");
         case "overwrite":return T("MO2의 overwrite 폴더를 확인하지 못함","MO2 overwrite folder not found");
         case "changes":return T("폴더의 변경을 지켜보지 못함","Folder changes cannot be watched");
+        case "search":return T("예상과 다른 코드가 폴더를 읽음","Unexpected code read the folders");
         case "caller":return T("예상과 다른 코드가 Steam 입력을 시작함","Unexpected code started Steam Input");
         case "imports":case "hook":case "unavailable":case "notification":return T("가속 기능 연결 실패","Could not connect");
         case "absent_or_unsupported":case "not_loaded_or_unsupported":
@@ -221,7 +225,7 @@ public sealed class RunResults {
     static readonly Dictionary<string,string> routes=new Dictionary<string,string>{
         {"PGLite","PathMatchSpecW"},{"CRDW","FindFirstFileA"},{"Modex","cell_stream"},
         {"Wheeler","svg"},{"PhotoMode","wic"},{"MenuFonts","swf"},{"OARNames","first_match"},
-        {"OARRefresh","sort"},{"KID","plugin_filter"},{"MissingFiles","GetFileAttributesExA"},
+        {"OARRefresh","sort"},{"KID","plugin_filter"},{"MissingFiles","GetFileAttributesExA"},{"FolderLists","FindFirstFileA"},
         {"SteamInput","SteamInput006"},{"AddressLists","versiondb"},{"PluginMemory","small_blocks"}
     };
     static bool Count(string value,out long n) {
@@ -260,8 +264,9 @@ public sealed class RunResults {
             reason=duplicate?T("중복된 실행 기록","Duplicate record"):d>0?T("원본과 결과가 다름","Result mismatch"):
                 T("처리 또는 복구 오류","Processing or restore error");
         } else if(counts && supported && (!text || get("restored")=="1")) {
-            // Of the common features only MissingFiles checks samples. The others count their checks in an audit.
-            if(state=="active" && (c>0 || item.Common && id!="MissingFiles") && n>0 && (text || why=="applied"))verdict=State.Used;
+            // Of the common features only these two check samples. The others count their checks in an audit.
+            bool samples=!item.Common || id=="MissingFiles" || id=="FolderLists";
+            if(state=="active" && (c>0 || !samples) && n>0 && (text || why=="applied"))verdict=State.Used;
             else if(state=="verified" && c>0 && n==0 && (text || why=="sample" || why=="audit"))verdict=State.Compared;
             else if(!text && state=="active" && n>0 && c>0 && why=="unsupported_path")verdict=State.Partial;
             else if(!text && state=="verified" && n==0 && c>0 && why=="unsupported_path")verdict=State.Off;
@@ -361,7 +366,7 @@ public sealed class RunResults {
         {"RaceModelProbe",new[]{"RDF"}},{"KidIndex",new[]{"KID"}},{"CompassWait",new[]{"CNO"}},
         {"SkyPatcherForms",new[]{"SkyPatcher"}},{"FclCompletion",new[]{"FCL"}},
         {"WheelerPixels",new[]{"Wheeler"}},{"ModexCells",new[]{"Modex"}},{"Images",new[]{"PhotoMode"}},
-        {"PgRules",new[]{"PGLite"}},{"MenuFaces",new[]{"MenuFonts"}},{"LiveWalk",new[]{"CRDW"}},
+        {"PgRules",new[]{"PGLite"}},{"MenuFaces",new[]{"MenuFonts"}},{"LiveWalk",new[]{"CRDW","FolderLists"}},
         {"OarNameScan",new[]{"OARNames","OARRefresh"}},{"OarProjects",new[]{"OARBatch"}},
         {"MissingFiles",new[]{"MissingFiles"}},{"SteamInput",new[]{"SteamInput"}},
         {"AddressLists",new[]{"AddressLists"}},{"PluginMemory",new[]{"PluginMemory"}}

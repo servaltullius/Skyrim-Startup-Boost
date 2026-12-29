@@ -89,6 +89,17 @@ class SuiteCompatibility(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "loader evidence"):
                     installed.audited_images(prior, "2560x1440")
 
+    def test_the_game_and_crdw_each_report_who_read_the_folders(self):
+        row = ("[I] SUITE_COMPAT feature={} route=FindFirstFileA image=00000000-00000000 state={} reason={} "
+               "checked={} used={} different=0").format
+        mod, game = row("CRDW", "native", "missing", 0, 0), row("FolderLists", "active", "applied", 159, 19153)
+        rows = compat.decisions(mod + "\n" + game)
+        self.assertEqual((rows["CRDW"]["state"], rows["FolderLists"]["state"]), ("native", "active"))
+        self.assertEqual(compat.decisions(row("FolderLists", "native", "no_eligible_input", 0, 0))["FolderLists"]["used"], 0)
+        for bad in (game + "\n" + game, game.replace("FindFirstFileA", "versiondb"), game.replace("active", "native")):
+            with self.assertRaises(ValueError):
+                compat.decisions(bad)
+
     def test_optional_text_route_is_separate_and_validated(self):
         from startup.suite.harness.check_runtime import check_text_routes
         row = ("[I] SUITE_TEXT feature=Modex state=active checked=3 used=5 "

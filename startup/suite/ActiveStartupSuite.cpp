@@ -43,7 +43,7 @@ namespace startup::suite {
             return candidate == runtime;
         }
 #ifdef STARTUP_RUNTIME_170104
-        constexpr REL::Version version{1, 2, 3, 14};
+        constexpr REL::Version version{1, 2, 3, 15};
         static_assert(moduleCount == 31);
 #elif defined(STARTUP_LIVE_WALK)
         constexpr REL::Version version{1, 2, 3, 1};
@@ -338,6 +338,9 @@ namespace startup::suite {
                 }
                 start(Module::FontCache, FontCache::onPostPostLoad);
                 start(Module::VMSync, VMSync::onPostPostLoad);
+#ifdef STARTUP_MISSING_FILES
+                if (canStart(Module::MissingFiles)) invokeModule(Module::MissingFiles, MissingFiles::start);
+#endif
 #ifdef STARTUP_LIVE_WALK
                 if (canStart(Module::LiveWalk)) {
 #ifdef STARTUP_NEXUS_TRIAL
@@ -352,9 +355,6 @@ namespace startup::suite {
 #endif
 #ifdef STARTUP_FILE_TRIAL
                 if (config.allows(Module::PluginFiles)) invokeModule(Module::PluginFiles, PluginFiles::start);
-#endif
-#ifdef STARTUP_MISSING_FILES
-                if (canStart(Module::MissingFiles)) invokeModule(Module::MissingFiles, MissingFiles::start);
 #endif
 #ifdef STARTUP_STEAM_INPUT
                 if (canStart(Module::SteamInput)) invokeModule(Module::SteamInput, SteamInput::start);

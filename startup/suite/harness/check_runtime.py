@@ -6,12 +6,12 @@ from pathlib import Path
 import re
 
 from .check_exit import check_exit, check_oar_exit
-from .compat import COMMON, LOADER_ERROR, ROUTES, decisions, require, text_decisions
-from ..package_nexus import BUILDS, RC1, RC2, RC3, RC4, RC8, RC10, RC12, RC13, RC14, RC14_INI, RC15, TEST7, TEST7_INI
+from .compat import COMMON, FOLDERS, LOADER_ERROR, ROUTES, decisions, require, text_decisions
+from ..package_nexus import BUILDS, RC1, RC2, RC3, RC4, RC8, RC10, RC12, RC13, RC14, RC14_INI, RC15, RC16, TEST7, TEST7_INI
 
-METADATA = {TEST7: "01020032", RC1: "01020033", RC2: "01020034", RC3: "01020035", RC4: "01020036", RC8: "01020038", RC10: "01020039", RC12: "0102003B", RC13: "0102003C", RC14: "0102003D", RC15: "0102003E"}
-DEDICATED = (RC4, RC8, RC10, RC12, RC13, RC14, RC15)  # Cell stream, KID file filter and startup icons.
-SHARED = (RC14, RC15)  # They report COMMON and ship RC14.ini.
+METADATA = {TEST7: "01020032", RC1: "01020033", RC2: "01020034", RC3: "01020035", RC4: "01020036", RC8: "01020038", RC10: "01020039", RC12: "0102003B", RC13: "0102003C", RC14: "0102003D", RC15: "0102003E", RC16: "0102003F"}
+DEDICATED = (RC4, RC8, RC10, RC12, RC13, RC14, RC15, RC16)  # Cell stream, KID file filter and startup icons.
+SHARED = (RC14, RC15, RC16)  # They report COMMON and ship RC14.ini.
 
 RUNTIMES = {
     'se': ('1.5.97', '2.0.20', '01050610', 27),
@@ -141,8 +141,8 @@ def check_features(logs: Path, suite: str, fixture: str, release=TEST7):
     if fixture == 'ae':
         require('SUITE_RUNTIME version=1.7.104 address_library=5' in suite and
                 re.findall(r'module=(\w+) native=runtime_170104', suite) ==
-                ['CompassWait' if release in (RC8, RC10, RC12, RC13, RC14, RC15) else 'RaceModelProbe'], 'Missing 1.7.104 policy')
-        require(release not in (RC8, RC10, RC12, RC13, RC14, RC15) or not re.search(r'\bCNO_(?:WAIT|DONE|EXIT) ', suite), 'Compass ran on 1.7.104')
+                ['CompassWait' if release in (RC8, RC10, RC12, RC13, RC14, RC15, RC16) else 'RaceModelProbe'], 'Missing 1.7.104 policy')
+        require(release not in (RC8, RC10, RC12, RC13, RC14, RC15, RC16) or not re.search(r'\bCNO_(?:WAIT|DONE|EXIT) ', suite), 'Compass ran on 1.7.104')
     if fixture == 'se':
         require(re.search(r'CNO_DONE skipped_waits=\d+ disable=0\b', suite) and
                 'CNO_EXIT installed=true' in suite and
@@ -183,18 +183,20 @@ def check_rc_routes(suite, fixture, mods=None, release=RC3):
     # Two features of the core may use the same function of a mod. Neither may keep the other one out.
     require(' skipped=imports' not in suite, 'A feature found its import taken')
     rows = decisions(suite)
-    common = {name: rows.pop(name) for name in COMMON if name in rows}
-    require(set(common) == (set(COMMON) if release in SHARED else set()), 'Missing or unexpected common decision')
+    wanted = {**(COMMON if release in SHARED else {}), **(FOLDERS if release == RC16 else {})}
+    common = {name: rows.pop(name) for name in COMMON | FOLDERS if name in rows}
+    require(set(common) == set(wanted), 'Missing or unexpected common decision')
     for name, row in common.items():
-        # The game always asks for files that are absent. The fixtures may have no plugin for the last two.
-        allowed = {'MissingFiles': {('active', 'applied')},
+        # The game always asks for files that are absent and, without CRDW, always reads its folders.
+        # The fixtures have no CRDW, and they may have no plugin for AddressLists and PluginMemory.
+        allowed = {'MissingFiles': {('active', 'applied')}, 'FolderLists': {('active', 'applied')},
                    'SteamInput': {('native', 'runtime') if fixture == 'se' else ('active', 'applied')}}.get(
                        name, {('active', 'applied'), ('native', 'no_eligible_input')})
         require((row['state'], row['reason']) in allowed, f'Unexpected outcome for {name}')
-        require(name != 'MissingFiles' or row['checked'], 'Answers about absent files that nothing checked')
+        require(name not in ('MissingFiles', 'FolderLists') or row['checked'], f'Answers of {name} that nothing checked')
     updated = release in DEDICATED and mods == 'combined'
     dedicated = release in DEDICATED and mods in ('before', 'combined')
-    limited = release not in (RC12, RC13, RC14, RC15)  # These cores leave no feature out for the game version alone.
+    limited = release not in (RC12, RC13, RC14, RC15, RC16)  # These cores leave no feature out for the game version alone.
     expected_routes = dict(ROUTES)
     if updated:
         expected_routes.update(PhotoMode='wic_icons', KID='plugin_filter')

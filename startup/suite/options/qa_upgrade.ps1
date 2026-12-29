@@ -57,7 +57,8 @@ foreach($case in 'prev full','se full','ae usvfs','ae full'){
  Assert-Result ($p.Core.Previous -eq $before.Name -and $text.Contains('-'+$before.Name) -and $text.Contains('+'+$after.Name)) "$case both cores or none enabled"
 
  # Undoing the update returns the exact state of the earlier install, so the earlier Setup can still undo that.
- $null=$p.Execute('restore-core',$false)
+ $said=$p.Execute('restore-core',$false)
+ Assert-Result ($said.Contains('FasterSaveAndStartupLoading') -eq ([int]($before.Release -replace '.*RC ') -lt 15)) "$case the undo names the wrong versions: $said"
  Assert-Result ((Get-State) -ceq $installed -and !(Test-Path "$dir\mods\$($after.Name)")) "$case the undo did not return the earlier install"
  $p=New-Plan $before
  Assert-Result ($p.Core.Active -and $p.Core.Undo -and $p.UndoOptions -and !$p.OptionError) "$case earlier record $($p.CoreError) $($p.OptionError)"

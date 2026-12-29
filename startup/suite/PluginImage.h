@@ -119,6 +119,16 @@ namespace startup::suite {
             return {{base,size},{},{},{},reinterpret_cast<std::uintptr_t>(base)};
         }
 
+        // The same with a few readable bytes of it as the only code. No image if they are elsewhere.
+        static PluginImage around(HMODULE mod, std::uintptr_t address, Index length) {
+            auto image = view(mod);
+            const auto at = address - image.base;
+            if (!image.base || at >= image.data.size() || length > image.data.size() - at ||
+                !readable(image.data.data() + at, length, mod)) return {};
+            image.code = {at, at + length};
+            return image;
+        }
+
         static PluginImage mapped(HMODULE mod) {
             auto image = view(mod);
             if (!image.base) return {};

@@ -287,7 +287,7 @@ public sealed class SetupWindow {
                     T("설치할 때 바꾼 줄만 되돌립니다.","Reverts only the lines that setup changed."),
                 Caution=c.Previous==null?"":install?T("이 프로필에서는 이전판을 끕니다: ","Turns off the previous version in this profile: ")+c.Previous:
                     c.SkipPrevious?T("이전판은 지금 상태로 둡니다: ","The previous version stays as it is now: ")+c.Previous:
-                    T("이전판을 다시 켭니다: ","Turns the previous version back on: ")+c.Previous+"\n"+SetupPlan.OldClash});
+                    T("이전판을 다시 켭니다: ","Turns the previous version back on: ")+c.Previous+(c.Clashes?"\n"+SetupPlan.OldClash:"")});
             rows.Add(new Row{Name=T("게임 가속 모드 폴더","The game boost mod folder"),Path=c.Destination,Caution="",
                 Work=install?c.Present?T("이미 있는 폴더를 그대로 씁니다.","Uses the folder that is already there."):T("새로 만듭니다.","Creates it."):
                     c.KeepsFolder()?T("그대로 둡니다. 다른 곳에서 쓰거나, 설치 전부터 있었거나, 내용이 바뀐 폴더입니다.","Stays in place. It is used elsewhere, was there before setup, or has changed."):

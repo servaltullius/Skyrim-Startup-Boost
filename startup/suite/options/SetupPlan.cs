@@ -163,7 +163,7 @@ public sealed class SetupPlan {
             // The installer and core are pinned together. Never report a
             // previous release as a successful launch of the installed pair.
             string build=Regex.Escape(Pins.Release.Split(' ')[0].Replace('.','-'));
-            string versions=runtime==null?"(?:1-2-3-(?:[45689]|1[123])|"+build+")":build;
+            string versions=runtime==null?"(?:1-2-3-(?:[45689]|1[1234])|"+build+")":build;
             if(start<0 || !Regex.IsMatch(data.Substring(start),"^ActiveStartupSuite v"+versions+@"(\s|$)"))return pending;
             var last=data.Substring(start);
             var game=Regex.Match(last,@"\bSUITE_RUNTIME version=([0-9.]+)\b");
@@ -266,7 +266,6 @@ public sealed class SetupPlan {
                    (missed>0?T(" · 연결 실패 "+missed," · failed "+missed):"");
         } catch(Exception){return T("로그를 읽을 수 없습니다. 게임 종료 후 다시 확인하세요.","Log unreadable. Close the game and refresh.");}
     }
-    // Undo turns the previous version on again, and with it a crash that this version fixes.
     public static string OldClash {get{return T("RC 14까지는 FasterSaveAndStartupLoading 2.1.0과 Modex를 함께 켜면 메뉴 전에 게임이 꺼질 수 있습니다. 둘 다 쓴다면 FasterSaveAndStartupLoading을 끄세요.",
         "Up to RC 14, the game can close before the menu if FasterSaveAndStartupLoading 2.1.0 and Modex are both on. If you use both, turn off FasterSaveAndStartupLoading.");}}
     public string Execute(string action,bool options) {
@@ -296,7 +295,7 @@ public sealed class SetupPlan {
                     return (core.Shared || !core.OwnFolder ?
                         T("프로필의 모드 목록을 복구했습니다. 모드 폴더는 그대로 두었습니다.","The mod list is restored. The mod folder stays in place."):
                         T("프로필의 모드 목록과 모드 폴더를 설치 전 상태로 복구했습니다.","The mod list and the mod folder are back to how they were."))+
-                        (core.Previous==null?"":" "+OldClash);
+                        (core.Clashes?" "+OldClash:"");
                 }
                 bool forceRefresh=action=="install-all" && options && next.RecommendStock;
                 SetupIO.Need((action=="install" || forceRefresh) && next.CanStart(options),T("대상을 다시 확인하세요.","Recheck the target."));

@@ -71,6 +71,7 @@ param(
     [switch]$PluginMemoryTrial,
     [switch]$Runtime170104,
     [string]$WalkTestImage,
+    [string[]]$GameTestImages=@(),
     [switch]$MenuFaceTrial,
     [string[]]$MenuTestImage,
     [switch]$ImageTrial,
@@ -641,7 +642,7 @@ try {
                     if ($LASTEXITCODE) { throw 'Live walk test compilation failed' }
                     link.exe /nologo /machine:x64 "/out:$test.Walk.exe" "$test.Walk.obj" @($sdkFlags.Library)
                     if ($LASTEXITCODE) { throw 'Live walk test link failed' }
-                    & "$test.Walk.exe" $WalkTestImage
+                    & "$test.Walk.exe" $WalkTestImage @GameTestImages
                     if ($LASTEXITCODE) { throw 'Live walk test failed' }
                 }
                 foreach ($plain in 'OwnThreads','ChildWalk') {

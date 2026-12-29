@@ -195,7 +195,7 @@ public sealed class ProfileList {
 }
 
 public sealed class CoreInstall {
-    public const string Name="Skyrim Startup Boost - SKSE 1.2.3.14 RC 15";
+    public const string Name="Skyrim Startup Boost - SKSE 1.2.3.15 RC 16";
     const string Dll=@"SKSE\Plugins\ActiveStartupSuite.dll",Ini=@"SKSE\Plugins\ActiveStartupSuite.ini";
     public readonly Instance Instance;
     public string Profile,Folder,List,Destination,Journal,Previous,Problem,Runtime;
@@ -311,7 +311,7 @@ public sealed class CoreInstall {
     }
     string Location {get{return Hash((List+"\n"+Destination).ToUpperInvariant());}}
     string Ticket(bool created,string before,string after,string prior,string origin=null) {
-        string body=String.Join("\n",new[]{"SSB-RC15-1",origin??Location,created?"1":"0",
+        string body=String.Join("\n",new[]{"SSB-RC16-1",origin??Location,created?"1":"0",
             prior??"",Convert.ToBase64String(SetupIO.Utf.GetBytes(before)),Convert.ToBase64String(SetupIO.Utf.GetBytes(after)),PreviousPair??""});
         return body+"\n"+Hash(body);
     }
@@ -341,7 +341,7 @@ public sealed class CoreInstall {
         Folder=SetupIO.Safe(Path.Combine(i.Profiles,profile));
         List=SetupIO.Safe(Path.Combine(Folder,"modlist.txt"));
         Destination=SetupIO.Safe(Path.Combine(i.Mods,Name));
-        Journal=SetupIO.Safe(Path.Combine(Folder,"SkyrimStartupBoost-12314.restore"));
+        Journal=SetupIO.Safe(Path.Combine(Folder,"SkyrimStartupBoost-12315.restore"));
         Current=SetupIO.Read(List);
         var list=new ProfileList(List,Current);
         if(SetupIO.Exists(Journal))ReadTicket();
@@ -502,6 +502,8 @@ public sealed class CoreInstall {
         Boost.Idle();
         Directory.Move(Destination,Path.Combine(store,Guid.NewGuid().ToString("N")));
     }
+    // Undo turns the previous version on again. Every one before RC 15 can close the game with FasterSaveAndStartupLoading 2.1.0 and Modex.
+    public bool Clashes {get{return Previous!=null && PreviousPair!=FullPins.Rc15;}}
     bool CanEnablePrevious(ProfileList list) {
         if(OtherProvider || list.Flag(Previous)!='-')return false;
         try {

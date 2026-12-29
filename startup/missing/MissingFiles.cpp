@@ -5,7 +5,9 @@
 
 namespace startup::suite::MissingFiles {
     // Another module that takes over such an import must call this function in turn.
-    bool owns(const void* function) noexcept { return function == reinterpret_cast<const void*>(&queryWide); }
+    bool owns(const void* function) noexcept {
+        return function == reinterpret_cast<const void*>(&queryWide) || function == reinterpret_cast<const void*>(&query);
+    }
 
     void start() {
         wchar_t path[MAX_PATH]{};

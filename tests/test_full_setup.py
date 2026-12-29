@@ -47,13 +47,13 @@ class FullSetupTests(unittest.TestCase):
 
     def test_core_and_helper_belong_together(self):
         """The mod folder and the recovery record are named after the core they belong to."""
-        self.assertEqual(full.FULL, "Boost-Full-1.2.3.14-rc.15.zip")
-        self.assertEqual(full.CORE, "Skyrim-Startup-Boost-SKSE-1.2.3.14-rc.15-MO2.zip")
+        self.assertEqual(full.FULL, "Boost-Full-1.2.3.15-rc.16.zip")
+        self.assertEqual(full.CORE, "Skyrim-Startup-Boost-SKSE-1.2.3.15-rc.16-MO2.zip")
         self.assertTrue({"RunResults.cs", "SetupScene.cs", "SetupWindow.cs"} <= set(full.CS))
         core = (full.SOURCE / "Setup.cs").read_text(encoding="utf8")
-        for marker in ("SKSE 1.2.3.14 RC 15", "SkyrimStartupBoost-12314.restore", "SSB-RC15-1"):
+        for marker in ("SKSE 1.2.3.15 RC 16", "SkyrimStartupBoost-12315.restore", "SSB-RC16-1"):
             self.assertIn(marker, core)
-        self.assertIn("Full 1.2.3.14 RC 15", (full.SOURCE / "Full.md").read_text(encoding="utf8"))
+        self.assertIn("Full 1.2.3.15 RC 16", (full.SOURCE / "Full.md").read_text(encoding="utf8"))
 
     def test_core_substitution_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -81,9 +81,10 @@ class FullSetupTests(unittest.TestCase):
         self.assertIn(full.digest(b"dll").upper(), source)
         for old in (full.nexus.TEST7, full.nexus.RC4, full.nexus.RC8, full.nexus.RC10, full.nexus.RC12, full.nexus.RC13):
             self.assertIn(full.nexus.BUILDS[old] + " " + full.nexus.TEST7_INI, source)
-        self.assertIn(full.nexus.BUILDS[full.nexus.RC14] + " " + full.nexus.RC14_INI, source)
+        for old in (full.nexus.RC14, full.nexus.RC15):
+            self.assertIn(full.nexus.BUILDS[old] + " " + full.nexus.RC14_INI, source)
         for h in full.opts.release_trials().values():
             self.assertIn(h, source)
-        self.assertIn('Release = "1.2.3.14 RC 15"', source)
+        self.assertIn('Release = "1.2.3.15 RC 16"', source)
         for original, program in {**full.opts.load_programs(), **full.opts.load_boosted(full.opts.release_trials())}.items():
             self.assertIn(f'{{"{original}", "{program}"}}', source)

@@ -1,6 +1,34 @@
-# Skyrim Startup Boost – SKSE | RC 15 and previous test releases
+# Skyrim Startup Boost – SKSE | RC 16 and previous test releases
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
+
+## RC 16 Full · 1.2.3.15
+
+RC 16 has a new core and a new setup helper. The dependencies, the core INI and the shared MO2 and USVFS files keep the RC 15 pins. The [results](verification/suitePhase3/RESULTS.md#본체-12315--crdw가-없을-때의-폴더-목록) list the trials.
+
+At the start the game walks through eight folders below `Data` and asks Windows for the size of every file. CRDW replaces that walk. Up to 1.2.3.14 the `LiveWalk` module only answered CRDW. Now it also answers the game itself, so a start without CRDW gets shorter too. The two never overlap, because the game does not walk if CRDW does.
+
+- `startup/walkcache/LiveWalk.cpp` puts its functions in the place of `FindFirstFileA`, `FindNextFileA`, `FindClose` and `GetFileAttributesExA` in the import table of the game. It changes no code of the game. The Windows functions are back in the table when the game is ready for input. Everything that can fail with an exception runs before the table changes.
+- `startup/walkcache/GameSearch.h` checks the function of the game that calls `FindFirstFileA`. Until then the functions in the table only pass the calls on. The header holds the length and a hash of that function for 1.5.97, 1.6.1170 and 1.7.104. If neither fits, the functions keep passing the calls on and the log says `reason=search`.
+- `startup/walkcache/LiveDirectories.h` reads the folders ahead on five threads. It reads them again in every start and stores nothing on the disk. The threads also ask for the size of each file with `GetFileAttributesExA`. The size in the row of a folder is not enough, because NTFS corrects it only under the name through which a file with several names was changed.
+- If the game needs a size before a thread has it, the game asks Windows itself. It never waits for one. The log counts these questions as `late`.
+- An answer about a size depends on the path alone, so the core does not check which function of the game asks. The path has to be the file that the search returned last, and the question has to come from the thread that walks.
+- An answer is what Windows said a moment earlier. If another program changes a file after a thread read it and before the game gets there, the game sees the earlier size or name. The game itself has the same gap for everything that changes after its own question. The core starts with a root only when the game opens it, and it stops reading ahead at 768 folders or 32,768 names.
+- If another mod already replaced `GetFileAttributesExA` in the table, the core leaves it alone. The threads then ask for no sizes.
+- A folder with a reparse point in it, such as a junction, goes to Windows with everything below it.
+- The core compares one of 128 folders and one of 1,024 sizes with Windows. `Audit=1` in `[LiveWalk]` compares all of them and answers nothing. After the first difference Windows answers for every size and for every folder that the game opens from then on. A folder that is already open ends with the names that were read with it.
+- The module also reads the animation files of Open Animation Replacer ahead if `OarNameScan` is on. Up to 1.2.3.14 it did so only next to CRDW. Now it does so without CRDW too.
+- `Enabled=0` in `[LiveWalk]` turns the module off for CRDW and for the game.
+
+The log has a new row, `SUITE_COMPAT feature=FolderLists`, and a new line, `LIVE_WALK_SIZES`. The row counts the answers about folders and sizes together. `RunResults.cs` shows it as part of the common boost.
+
+Use `Boost-1.2.3.15-rc.16-Sources.zip` with the `Boost-Dependencies-1.2.3.14.zip` of [RC 15](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.14-rc.15) and `cellz.lib`, and build it as the RC 12 section says. Check the result with `python -B tests/check_universal_exports.py --rc16 <DLL>` and pack the MO2 archive with `python -B -X utf8 -m startup.suite.package_nexus <DLL-directory> --rc16`. With `-TestStartupSuite`, the build runs `tests/LiveWalk.cpp` if `-WalkTestImage` names a `CRDW.dll`. `-GameTestImages` takes images of the game with readable code and checks `GameSearch.h` against them. The test passes without them.
+
+Setup 13 lists the folder lists as a part of the common boost and turns off a core from RC 4 to RC 15 when it installs the new one.
+
+For Full, put the core archive, the sources and the dependencies in BASE/fullRC16/release/publish, create BASE/fullRC16/installer and run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC16/installer`. The output is fullRC16/release/github.
+
+`package_nexus` accepts only the released DLL, by its hash. A DLL that you build has another build time and debug identifier, so pack the one from the release instead. `package_full` runs in a checkout of tag `v1.2.3.15-rc.16`, because the source ZIP leaves out `verification` and parts of `startup/suite/options`. BASE also needs the MO2 and USVFS files that `build` and `package` in `package_full.py` name, such as BASE/manager5/originals and BASE/release7/publish. They are not part of the release, and each one is checked by its hash.
 
 ## RC 15 Full · 1.2.3.14
 
@@ -31,9 +59,7 @@ Use `Boost-1.2.3.14-rc.15-Sources.zip` with `Boost-Dependencies-1.2.3.14.zip` an
 
 Setup 12 knows when the core leaves the common boost to the original mod. The core writes `SUITE_MODULE1 module=DataLoader skipped_legacy=1` if FasterSaveAndStartupLoading, PluginFileMap or EnableParentIndex is on, and it does not write `ActiveStartupSuite.Loader.log` in that launch. Up to Setup 11 the result screen called this an incomplete record and asked for another launch, which gave the same result. `RunResults.Original` now holds it, and the common boost row says who does the work.
 
-For Full, put the core archive, the sources and the dependencies in BASE/fullRC15/release/publish, create BASE/fullRC15/installer and run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC15/installer`. The output is fullRC15/release/github.
-
-`package_nexus` accepts only the released DLL, by its hash. A DLL that you build has another build time and debug identifier, so pack the one from the release instead. `package_full` runs in a checkout of tag `v1.2.3.14-rc.15`, because the source ZIP leaves out `verification` and parts of `startup/suite/options`. BASE also needs the MO2 and USVFS files that `build` and `package` in `package_full.py` name, such as BASE/manager5/originals and BASE/release7/publish. They are not part of the release, and each one is checked by its hash.
+The RC 15 kit was packed from BASE/fullRC15/release/publish by the `package_full.py` of tag `v1.2.3.14-rc.15`.
 
 ## RC 14 Full · 1.2.3.13
 
