@@ -75,7 +75,9 @@ python -B tests/check_universal_exports.py --rc16 <DLL>
 
 RC 15의 본체는 `--rc15`, RC 14의 본체는 `--rc14`, RC 13의 본체는 `--rc13`, RC 12의 본체는 `--rc12`, RC 10과 RC 11의 본체는 `--rc10`, RC 8과 RC 9의 본체는 `--rc8`로 확인한다.
 
-공개 저장소의 CI는 `main` 푸시, PR, 수동 실행에서만 돈다. RC 브랜치 `codex/mod-update-compat`에 푸시해도 자동으로 돌지 않는다.
+공개 저장소의 CI는 `main`과 RC 브랜치 `codex/mod-update-compat`의 푸시, PR, 수동 실행에서 돈다. RC 브랜치에서는 본체를 소스로 빌드하고, 공개 파일로 돌 수 있는 Python 시험을 모두 돌린다. 판과 의존성은 `package_full.py`의 고정값에서 읽으므로 새 판을 낼 때 CI를 따로 고치지 않는다. 릴리스를 늦게 공개해서 CI가 배포본을 찾지 못하고 실패하면 손으로 다시 돌린다. 공개하지 않은 파일이 필요한 시험을 더하면 `tests/run_public_ci.py`의 `LOCAL`에 적는다. `main`의 CI는 Test 7의 소스를 검사한다.
+
+다음 본체의 판은 1.2.3.16이 아니라 1.2.4.0이다. SKSE의 판 번호는 마지막 자리에 4비트만 쓰므로 1.2.3.16은 1.2.3.0으로 읽힌다.
 
 ## 지킬 것
 

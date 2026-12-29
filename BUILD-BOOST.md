@@ -2,6 +2,18 @@
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
 
+## Public CI
+
+The [Windows workflow](.github/workflows/ci.yml) runs for each push to `main` and to `codex/mod-update-compat`, for pull requests and by hand. It builds the core from a clean source archive and runs the native tests of the build. Then it checks the new DLL and the published DLL with `check_universal_exports.py`. It publishes nothing and does not launch the game.
+
+[public_release.py](tests/public_release.py) downloads the dependencies and the published core. It reads their names and hashes from the pins in `startup/suite/options/package_full.py`, so the workflow needs no edit for a new version. A new version is pushed before its release is public. If a file is not in the release of this version yet, the script looks for it in the older releases and tries again for ten minutes. The workflow asks for the core only after the build. If a release comes later than that, run the workflow again by hand.
+
+[Fixture preparation](tests/prepare_public_ci.py) verifies three MO2 2.5.2 source files and compiles the Windows directory tests. The [test runner](tests/run_public_ci.py) runs every Python test. Its list `LOCAL` names the classes and tests that need files that are not public. If any other test skips itself, or a test from `REQUIRED` is gone, the run fails. The runner also compares the published DLL with its pinned hash, and the exports and the INI of the new build with the published ones.
+
+The workflow does not build the setup helper. The helper needs MO2 and USVFS files that are not part of the release.
+
+The [Phase 1 summary](verification/suitePhase1/readme-summary.json) contains only the published [trial measurements](verification/suitePhase1/RESULTS.md#4-실게임-abba) and the timeout note excerpt. CI checks the matching sections in the [package README](startup/suite/docs/README.md) and [project README](README.md). Local runs also check the original summary when available.
+
 ## RC 16 Full · 1.2.3.15
 
 RC 16 has a new core and a new setup helper. The dependencies, the core INI and the shared MO2 and USVFS files keep the RC 15 pins. The [results](verification/suitePhase3/RESULTS.md#본체-12315--crdw가-없을-때의-폴더-목록) list the trials.
@@ -198,14 +210,6 @@ Use only the matching source revision for each historical release. Without the s
 Run `python -B tests/check_universal_exports.py --runtime7 <Test7-DLL> <Test6-DLL>`. Use `python -B -m startup.suite.package_nexus <Test7-DLL-directory> --test7` to package the verified pair. See [installation and limitations](startup/suite/docs/Test7.md).
 
 For the full set, download Boost-Full-Test5.zip, Boost-USVFS-Test5.zip and Boost-MO2-Test5.zip from [Test 5](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.1.14-test.5) into one directory. Run `python -B -m startup.suite.options.package_test7 <Test7-DLL-directory> <Test5-downloads> <output-directory>`. This verifies the pinned pair and all three published archives. Full embeds the identical SKSE ZIP and retains the TEST 05 manager with its original sources, licenses and pins. The single-option archives omit the SKSE ZIP. Rerun after an interrupted write. If a different archive already exists, select a fresh output directory. The two option source archives and the Test 6 dependency ZIP are unchanged and included as separate Test 7 release assets. See [options and restore](startup/suite/options/Options7.md).
-
-### Public CI
-
-The [Windows workflow](.github/workflows/ci.yml) builds the plugin from a clean source archive. It checks the published Test 7 DLL against the release hash and verifies the new build's exports, INI and supported runtimes separately. It does not publish the build or launch the game.
-
-[Fixture preparation](tests/prepare_public_ci.py) verifies three MO2 2.5.2 source files and compiles the Windows directory tests. The [test runner](tests/run_public_ci.py) requires the four directory tests, MO2 refresh, notices, licenses, the Test 7 DLL and the Phase 1 README measurements to pass.
-
-The [Phase 1 summary](verification/suitePhase1/readme-summary.json) contains only the published [trial measurements](verification/suitePhase1/RESULTS.md#4-실게임-abba) and the timeout note excerpt. CI checks the matching sections in the [package README](startup/suite/docs/README.md) and [project README](README.md). Local runs also check the original summary when available. The two historical tests that require the 1.1.0 DLL and Beta 2 ZIP remain local.
 
 ## Test 6 · 1.2.3.1
 

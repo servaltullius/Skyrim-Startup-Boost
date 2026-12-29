@@ -1,4 +1,4 @@
-"""Run the public CI selection and require the tests backed by public fixtures."""
+"""Run every test that a public checkout can run. A test that skips itself counts as a failure."""
 import os
 from pathlib import Path
 import sys
@@ -8,23 +8,26 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from startup.suite import package_nexus as nexus, package_suite as pkg
 
+LOCAL = (  # Classes and tests that need builds, archives or trial records that are not public.
+    'test_beta1_common.MeasuredAssets',
+    'test_clients_d3d.ClientsWithD3DCache',
+    'test_early.EarlyTests.test_archive',
+    'test_early.EarlyTests.test_different_roots',
+    'test_inventory.Inventory',
+    'test_kit_archive.LocalArchive',
+    'test_mo2.MO2Reports.test_archive',
+    'test_mo2.MO2Reports.test_local_launches',
+    'test_ordered.Ordered.test_transform_scope',
+    'test_portability.Portability',
+    'test_portable_clients.Clients',
+    'test_suite_package.Beta2Release.test_release_receipt_and_default_cli',
+    'test_suite_package.PeExports.test_real_dll_exports',
+    'test_suite_package.RealPackage.test_current_tree_reproduces_archive',
+    'test_suite_package.RealPackage.test_every_distributed_archive_verifies',
+    'test_suite_package.RealPackage.test_receipt_archive_verifies',
+)
 
-class Test7DLL(unittest.TestCase):
-    def test_test7_dll_exports(self):
-        # Only the published binary has a reproducible size and SHA-256.
-        release = Path(os.environ['SKYRIM_TEST7_DLL']).read_bytes()
-        pin = pkg.Pin(1_796_096, nexus.BUILDS[nexus.TEST7])
-        self.assertEqual(pkg.check_dll(release, pin), list(pkg.EXPORTS))
-
-        # Require the exact export set and the matching Test 7 INI from this build.
-        build = Path(os.environ['SKYRIM_TEST7_OUTPUT'])
-        self.assertEqual(pkg.pe_exports((build / 'ActiveStartupSuite.dll').read_bytes()),
-                         list(pkg.EXPORTS))
-        self.assertEqual(pkg.digest((build / 'ActiveStartupSuite.ini').read_bytes()),
-                         nexus.TEST7_INI)
-
-
-REQUIRED = {
+REQUIRED = {  # The public fixtures and documents are there for these.
     'test_nexus_trial.NexusTrialTests.test_refresh_without_local_marker',
     'test_shared_dirs.SharedPhysical.test_exact',
     'test_shared_dirs.SharedPhysical.test_lifetime',
@@ -33,25 +36,38 @@ REQUIRED = {
     'test_suite_package.Documents.test_vendored_licenses_match_build_trees',
     'test_suite_package.Documents.test_notices_match_the_real_dll',
     'test_suite_package.Documents.test_readme_numbers_match_trial_summary',
-    Test7DLL('test_test7_dll_exports').id(),
 }
 
 
-class PublicResult(unittest.TextTestResult):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.passed = set()
+class ReleaseCore(unittest.TestCase):
+    def test_release_and_fresh_build(self):
+        release, build = (Path(os.environ[name]) for name in ('SKYRIM_RELEASE_DLL', 'SKYRIM_FRESH_DLL'))
+        # Only the published binary has a reproducible SHA-256.
+        dll = release.read_bytes()
+        pin = pkg.Pin(len(dll), nexus.BUILDS[nexus.RCS[-1]])
+        self.assertEqual(pkg.check_dll(dll, pin), list(pkg.EXPORTS))
+        self.assertEqual(pkg.pe_exports(build.read_bytes()), list(pkg.EXPORTS))
+        self.assertEqual(build.with_suffix('.ini').read_bytes(), release.with_suffix('.ini').read_bytes())
 
-    def addSuccess(self, test):
-        super().addSuccess(test)
-        self.passed.add(test.id())
+
+def flat(suite):
+    for test in suite:
+        if isinstance(test, unittest.TestSuite):
+            yield from flat(test)
+        else:
+            yield test
 
 
 if __name__ == '__main__':
-    suite = unittest.defaultTestLoader.loadTestsFromNames(sys.argv[1:])
-    suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(Test7DLL))
-    result = unittest.TextTestRunner(verbosity=2, resultclass=PublicResult).run(suite)
-    missing = REQUIRED - result.passed
+    found = list(flat(unittest.defaultTestLoader.discover(str(Path(__file__).parent))))
+    names = {name for test in found for name in (test.id(), test.id().rpartition('.')[0])}
+    missing = sorted((REQUIRED | set(LOCAL)) - names)
     if missing:
-        sys.exit('Required public tests did not pass: ' + ', '.join(sorted(missing)))
+        sys.exit('No test has these names: ' + ', '.join(missing))
+    suite = unittest.TestSuite(test for test in found
+                               if test.id() not in LOCAL and test.id().rpartition('.')[0] not in LOCAL)
+    suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(ReleaseCore))
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    if result.skipped:
+        sys.exit('Skipped public tests: ' + ', '.join(f'{test.id()} ({why})' for test, why in result.skipped))
     sys.exit(0 if result.wasSuccessful() else 1)
