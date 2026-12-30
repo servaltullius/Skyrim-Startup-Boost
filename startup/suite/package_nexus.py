@@ -25,12 +25,14 @@ RC13 = '1.2.3.12-rc.13'
 RC14 = '1.2.3.13-rc.14'
 RC15 = '1.2.3.14-rc.15'
 RC16 = '1.2.3.15-rc.16'
-RCS = (RC1, RC2, RC3, RC4, RC8, RC10, RC12, RC13, RC14, RC15, RC16)
-RC14_INI = '312D33091D19DE0288167A0C6A58C08B9F480B4115AC44A595CF663DBF290CE8'  # RC14.ini, the first change since Test 7. RC 15 and RC 16 ship it too.
+RC17 = '1.2.4.0-rc.17'  # SKSE keeps four bits for the last number.
+RCS = (RC1, RC2, RC3, RC4, RC8, RC10, RC12, RC13, RC14, RC15, RC16, RC17)
+RC14_INI = '312D33091D19DE0288167A0C6A58C08B9F480B4115AC44A595CF663DBF290CE8'  # RC14.ini, the first change since Test 7. Every later release ships it too.
 TEST7_INI = '8CBC8B2402DB5076EA5D59B33D4C2A7888B60F72892D9985FE4D6F07F1C45D16'
 TEST6_INI = '9DE97CDB021700D6136008A085FC3662B3A909550D86813ACEC521E3D616D733'
 TEST6_LICENSE = 'D397CED2B9DB8F2493C47160192D3EAE874D2A8C6A43EAD95BCB4B7696BEAF76'
 BUILDS = {
+    RC17: 'B9978C59DCC6E7677F2A0BA713C15C18F13E8A2C9D4B303558BE0D03BE40050E',
     RC16: '38065A55E31C3F6A39631064EF91985D523489DFD689C3D19775B2B96F15AC26',
     RC15: '65E51797F149A65B6BD1AF4D6BBF2CE0D21AB6BF0CA5C386E8898FF431F7794E',
     RC14: 'FA79998EC99E9C330966186423C6BA12B28F4FF6DE5011128856C1D59EB0B6E2',
@@ -52,6 +54,11 @@ BUILDS = {
 }
 
 
+def since(version):
+    """This release and every later one."""
+    return RCS[RCS.index(version):]
+
+
 def assemble(folder, version=VERSION):
     dll = (folder/'ActiveStartupSuite.dll').read_bytes()
     ini = (folder/'ActiveStartupSuite.ini').read_bytes()
@@ -64,14 +71,14 @@ def assemble(folder, version=VERSION):
     target = dict(runtime=['1.5.97', '1.6.1170'], skse=['2.0.20', '2.2.8']) if universal else {}
     three_runtimes = version in (TEST7, *RCS)
     modern = version == TEST6 or three_runtimes
-    config = 'RC14.ini' if version in (RC14, RC15, RC16) else 'Test6.ini' if modern else 'Universal.ini' if universal else 'NexusTrial.ini'
+    config = 'RC14.ini' if version in since(RC14) else 'Test6.ini' if modern else 'Universal.ini' if universal else 'NexusTrial.ini'
     expected = (pkg.SUITE/config).read_bytes()
     if three_runtimes:
         target = dict(runtime=['1.5.97', '1.6.1170', '1.7.104'], skse=['2.0.20', '2.2.8', '2.3.1'])
         expected = expected.replace(b'1.5.97 and 1.6.1170', b'1.5.97, 1.6.1170 and 1.7.104')
     pkg.require(ini==expected, 'Wrong trial configuration')
     pkg.require(pkg.digest(dll)==BUILDS[version]
-                and pkg.digest(ini)==(RC14_INI if version in (RC14, RC15, RC16) else TEST7_INI if three_runtimes else TEST6_INI if version == TEST6 else
+                and pkg.digest(ini)==(RC14_INI if version in since(RC14) else TEST7_INI if three_runtimes else TEST6_INI if version == TEST6 else
                    '147A008B171A45A58A49C24DD7CF5A8E07D7AE028A995C311AC5E79F95FBF23C' if universal else
                    '33D143D7422203973E3948CAD8BD0569EF831AB8B543BC8F5DD0CDBD38D5A493'),
                 'Build differs from the pinned pair')
@@ -79,7 +86,9 @@ def assemble(folder, version=VERSION):
     date = b'package was linked on 2026-12-15.'
     pkg.require(template.count(date) == 1, 'Link date marker drift')
     notices = template.replace(date, b'package was linked on 2026-12-17.' if universal else b'package was linked on 2026-12-16.')
-    if version in (RC15, RC16):
+    if version == RC17:
+        notices = template.replace(date, b'package was linked on 2026-12-30.')
+    elif version in (RC15, RC16):
         notices = template.replace(date, b'package was linked on 2026-12-29.')
     elif version == RC14:
         notices = template.replace(date, b'package was linked on 2026-12-27.')
@@ -99,7 +108,7 @@ def assemble(folder, version=VERSION):
         notices = template.replace(date, b'package was linked on 2026-12-19.')
     notices = notices.replace(b'startup/trace/build-msvc.ps1, startup/BuildRoot.ps1,',
                               b'startup/kid/KidLoops.asm, startup/trace/build-msvc.ps1, startup/BuildRoot.ps1,')
-    for key, title in [('loader','FasterSaveAndStartupLoading '+('2.1.0' if version in (RC15, RC16) else '2.0.1')),
+    for key, title in [('loader','FasterSaveAndStartupLoading '+('2.1.0' if version in since(RC15) else '2.0.1')),
                        ('graphics','AsyncShaderStartup 1.0.3')]:
         files = source_files(key)
         pkg.require(fingerprint(files)==PINS[key], 'License or dependency drift')
@@ -116,7 +125,7 @@ def assemble(folder, version=VERSION):
             entries[pkg.README_ENTRY].replace(b'1.2.1.7',b'1.2.1.8')+
             b'\nPipeline trial: early ESM prefetch and 4 ms idle wait. Revert to 1.2.1.7 to disable both.\n','README')
     if modern:
-        readme = {TEST6: 'Test6.md', TEST7: 'Test7.md', RC1: 'RC1.md', RC2: 'RC2.md', RC3: 'RC3.md', RC4: 'RC4.md', RC8: 'RC8.md', RC10: 'RC10.md', RC12: 'RC12.md', RC13: 'RC13.md', RC14: 'RC14.md', RC15: 'RC15.md', RC16: 'RC16.md'}[version]
+        readme = {TEST6: 'Test6.md', TEST7: 'Test7.md'}.get(version) or f"RC{version.rsplit('.', 1)[1]}.md"
         document = (pkg.DOCS/readme).read_bytes()
         if three_runtimes:
             document = document.replace(b'\r\n', b'\n')
@@ -144,7 +153,7 @@ def assemble(folder, version=VERSION):
                 notices = notices.replace(b'Test 7 source', f'Boost-{version}-Sources.zip'.encode('ascii'))
             notices = notices.replace(b'and startup/suite/build-test6.ps1.',
                                       b'and run startup/suite/build-test6.ps1 with -Runtime170104.')
-            if version in (RC15, RC16):  # RC 15 has the first other dependencies since Test 6, and RC 16 uses the same.
+            if version in since(RC15):  # RC 15 has the first other dependencies since Test 6. Every later release uses the same.
                 old = (b' and download\n   Boost-Dependencies-1.2.3.1.zip from\n'
                        b'   https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.1-test.6\n')
                 pkg.require(notices.count(old) == 1, 'Dependency notice drift')
@@ -187,24 +196,15 @@ if __name__=='__main__':
     mode.add_argument("--ordered",action="store_true")
     mode.add_argument("--boost",action="store_true")
     mode.add_argument("--test6",action="store_true")
-    mode.add_argument("--rc16",action="store_true")
-    mode.add_argument("--rc15",action="store_true")
-    mode.add_argument("--rc14",action="store_true")
-    mode.add_argument("--rc13",action="store_true")
-    mode.add_argument("--rc12",action="store_true")
-    mode.add_argument("--rc10",action="store_true")
-    mode.add_argument("--rc8",action="store_true")
-    mode.add_argument("--rc4",action="store_true")
-    mode.add_argument("--rc3",action="store_true")
-    mode.add_argument("--rc2",action="store_true")
-    mode.add_argument("--rc1",action="store_true")
+    for release in RCS:
+        mode.add_argument("--rc"+release.rsplit('.',1)[1],action="store_const",const=release,dest="release")
     mode.add_argument("--test7",action="store_true")
     mode.add_argument("--universal",action="store_true")
     args = parser.parse_args()
-    version = RC16 if args.rc16 else RC15 if args.rc15 else RC14 if args.rc14 else RC13 if args.rc13 else RC12 if args.rc12 else RC10 if args.rc10 else RC8 if args.rc8 else RC4 if args.rc4 else RC3 if args.rc3 else RC2 if args.rc2 else RC1 if args.rc1 else TEST7 if args.test7 else TEST6 if args.test6 else UNIVERSAL if args.universal else BOOST if args.boost else ORDERED if args.ordered else PIPELINE if args.pipeline else VERSION
+    version = args.release or (TEST7 if args.test7 else TEST6 if args.test6 else UNIVERSAL if args.universal else BOOST if args.boost else ORDERED if args.ordered else PIPELINE if args.pipeline else VERSION)
     body = assemble(args.folder,version)
     path = pkg.DIST/pkg.archive_name(body,version)
-    if args.universal or args.test6 or args.test7 or args.rc1 or args.rc2 or args.rc3 or args.rc4 or args.rc8 or args.rc10 or args.rc12 or args.rc13 or args.rc14 or args.rc15 or args.rc16:
+    if args.universal or args.test6 or args.test7 or args.release:
         path = pkg.DIST / f'Skyrim-Startup-Boost-SKSE-{version}-MO2.zip'
     if args.boost:
         path = pkg.DIST / f'Skyrim-Startup-Boost-SKSE-AE1170-{BOOST}-MO2.zip'

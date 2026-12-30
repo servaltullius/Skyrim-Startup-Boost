@@ -1,8 +1,8 @@
 #pragma once
 #include "Nodes.h"
 #include "../suite/ImageKey.h"
+#include "../suite/PluginNotice.h"
 #include "../suite/ScopedImport.h"
-#include <winternl.h>
 #include <intrin.h>
 #include <atomic>
 #include <list>
@@ -192,35 +192,21 @@ namespace startup::suite::AddressLists {
         return CreateFileW(path, access, share, security, disposition, flags, model);
     }
 
-    // Windows calls this after it has filled in the imports of a DLL and before any code of the DLL runs.
-    struct Image {
-        ULONG flags;
-        const UNICODE_STRING* path;
-        const UNICODE_STRING* name;
-        void* base;
-        ULONG size;
-    };
-    inline void CALLBACK loaded(ULONG reason, const Image* image, void*) noexcept {
-        if (reason == 2) return plugins.remove(image->base);
-        if (reason != 1 || !loading()) return;
-        const std::wstring_view path{image->path->Buffer, image->path->Length / sizeof(wchar_t)};
-        constexpr std::wstring_view folder = L"\\SKSE\\Plugins\\";
-        const auto name = path.rfind(L'\\') + 1;
-        if (name < folder.size() || _wcsnicmp(path.data() + name - folder.size(), folder.data(), folder.size())) return;
-        try { plugins.add(image->base, image->size, path.substr(name)); }
+    inline void CALLBACK loaded(ULONG reason, const ImageNotice* image, void*) noexcept {
+        if (reason == ImageNotice::unloaded) return plugins.remove(image->base);
+        if (reason != ImageNotice::loaded || !loading()) return;
+        const auto name = image->plugin();
+        if (name.empty()) return;
+        try { plugins.add(image->base, image->size, name); }
         catch (...) {}
     }
 
     inline bool install(bool audit) {
-        using Register = NTSTATUS(NTAPI*)(ULONG, decltype(&loaded), void*, void**);
-        const auto add = reinterpret_cast<Register>(GetProcAddress(GetModuleHandleW(L"ntdll.dll"), "LdrRegisterDllNotification"));
-        if (!add) return false;
         heap = GetProcessHeap();
         if (audit) watch = new Watch;
         plugins.begin();
         owner = GetCurrentThreadId();
-        void* cookie{};
-        if (add(0, &loaded, nullptr, &cookie) >= 0) return true;
+        if (ImageNotice::subscribe(&loaded)) return true;
         owner = 0;
         return false;
     }

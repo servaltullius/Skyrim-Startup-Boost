@@ -7,11 +7,11 @@ import re
 
 from .check_exit import check_exit, check_oar_exit
 from .compat import COMMON, FOLDERS, LOADER_ERROR, ROUTES, decisions, require, text_decisions
-from ..package_nexus import BUILDS, RC1, RC2, RC3, RC4, RC8, RC10, RC12, RC13, RC14, RC14_INI, RC15, RC16, TEST7, TEST7_INI
+from ..package_nexus import BUILDS, RC1, RC2, RC3, RC4, RC8, RC10, RC12, RC13, RC14, RC14_INI, RC15, RC16, RC17, TEST7, TEST7_INI, since
 
-METADATA = {TEST7: "01020032", RC1: "01020033", RC2: "01020034", RC3: "01020035", RC4: "01020036", RC8: "01020038", RC10: "01020039", RC12: "0102003B", RC13: "0102003C", RC14: "0102003D", RC15: "0102003E", RC16: "0102003F"}
-DEDICATED = (RC4, RC8, RC10, RC12, RC13, RC14, RC15, RC16)  # Cell stream, KID file filter and startup icons.
-SHARED = (RC14, RC15, RC16)  # They report COMMON and ship RC14.ini.
+METADATA = {TEST7: "01020032", RC1: "01020033", RC2: "01020034", RC3: "01020035", RC4: "01020036", RC8: "01020038", RC10: "01020039", RC12: "0102003B", RC13: "0102003C", RC14: "0102003D", RC15: "0102003E", RC16: "0102003F", RC17: "01020040"}
+DEDICATED = since(RC4)  # Cell stream, KID file filter and startup icons.
+SHARED = since(RC14)  # They report COMMON and ship RC14.ini.
 
 RUNTIMES = {
     'se': ('1.5.97', '2.0.20', '01050610', 27),
@@ -141,8 +141,8 @@ def check_features(logs: Path, suite: str, fixture: str, release=TEST7):
     if fixture == 'ae':
         require('SUITE_RUNTIME version=1.7.104 address_library=5' in suite and
                 re.findall(r'module=(\w+) native=runtime_170104', suite) ==
-                ['CompassWait' if release in (RC8, RC10, RC12, RC13, RC14, RC15, RC16) else 'RaceModelProbe'], 'Missing 1.7.104 policy')
-        require(release not in (RC8, RC10, RC12, RC13, RC14, RC15, RC16) or not re.search(r'\bCNO_(?:WAIT|DONE|EXIT) ', suite), 'Compass ran on 1.7.104')
+                ['CompassWait' if release in since(RC8) else 'RaceModelProbe'], 'Missing 1.7.104 policy')
+        require(release not in since(RC8) or not re.search(r'\bCNO_(?:WAIT|DONE|EXIT) ', suite), 'Compass ran on 1.7.104')
     if fixture == 'se':
         require(re.search(r'CNO_DONE skipped_waits=\d+ disable=0\b', suite) and
                 'CNO_EXIT installed=true' in suite and
@@ -179,11 +179,27 @@ def check_text_routes(suite, mods, release=RC2):
                 row['restored'] and not row['different'], f'No verified text acceleration for {name}')
 
 
+def check_data_list(suite):
+    """Require that the game got the shared list of Data. The row of MissingFiles also counts other answers.
+
+    No mod of the fixtures lists Data, so used= can stay 0."""
+    rows = {}
+    for name in ('START', 'GAME', 'RESULT'):
+        found = re.findall(rf'\bDATA_LIST_{name} ([^\r\n]*)', suite)
+        require(len(found) == 1, f'No single record of the shared list: {name}')
+        rows[name] = dict(re.findall(r'(\w+)=("[^"]*"|\S+)', found[0]))
+    start, game, result = rows.values()
+    require((start.get('shared'), start.get('notified'), game.get('attached')) == ('1', '1', '1'), 'The shared list did not start')
+    require(all(result.get(key, '').isdigit() and int(result[key]) for key in ('names', 'game', 'checked')),
+            'The game did not use the shared list, or nothing checked it')
+    require(result.get('different') == '0' and result.get('ended') == '""', 'The shared list ended before the menu')
+
+
 def check_rc_routes(suite, fixture, mods=None, release=RC3):
     # Two features of the core may use the same function of a mod. Neither may keep the other one out.
     require(' skipped=imports' not in suite, 'A feature found its import taken')
     rows = decisions(suite)
-    wanted = {**(COMMON if release in SHARED else {}), **(FOLDERS if release == RC16 else {})}
+    wanted = {**(COMMON if release in SHARED else {}), **(FOLDERS if release in since(RC16) else {})}
     common = {name: rows.pop(name) for name in COMMON | FOLDERS if name in rows}
     require(set(common) == set(wanted), 'Missing or unexpected common decision')
     for name, row in common.items():
@@ -194,9 +210,11 @@ def check_rc_routes(suite, fixture, mods=None, release=RC3):
                        name, {('active', 'applied'), ('native', 'no_eligible_input')})
         require((row['state'], row['reason']) in allowed, f'Unexpected outcome for {name}')
         require(name not in ('MissingFiles', 'FolderLists') or row['checked'], f'Answers of {name} that nothing checked')
+    if release in since(RC17):
+        check_data_list(suite)
     updated = release in DEDICATED and mods == 'combined'
     dedicated = release in DEDICATED and mods in ('before', 'combined')
-    limited = release not in (RC12, RC13, RC14, RC15, RC16)  # These cores leave no feature out for the game version alone.
+    limited = release not in since(RC12)  # These cores leave no feature out for the game version alone.
     expected_routes = dict(ROUTES)
     if updated:
         expected_routes.update(PhotoMode='wic_icons', KID='plugin_filter')

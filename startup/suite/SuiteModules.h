@@ -166,7 +166,7 @@ namespace startup::suite {
     namespace LiveWalk { void start(); void inputLoaded(); void finish(); }
 #endif
 #ifdef STARTUP_MISSING_FILES
-    namespace MissingFiles { void start(); void finish(); bool owns(const void* function) noexcept; }
+    namespace MissingFiles { void load(); void start(); void inputLoaded(); void finish(); bool owns(const void* function) noexcept; }
 #endif
 #ifdef STARTUP_STEAM_INPUT
     namespace SteamInput { void start(); void finish(); }

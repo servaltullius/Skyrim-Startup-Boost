@@ -1,17 +1,20 @@
 #pragma once
 #include "Changes.h"
+#include "DataList.h"
 #include "Folders.h"
 #include <algorithm>
 #include <vector>
 
 namespace startup::suite::MissingFiles {
     // Stands in for the file calls of the game and of the plugins. A name that the folder
-    // listings prove absent fails at once, and everything else goes to Windows.
+    // listings prove absent fails at once, a search through Data gets rows that are read once,
+    // and everything else goes to Windows.
     class Session {
         Tree tree;
         std::string root;  // The same folder as the game spells it, with a separator at the end.
         bool plain{};      // Whether that is ASCII. Letters inside other characters have no case.
         Created created;
+        DataList list;
         Changes changes;
         std::atomic_bool running{}, opened{};
         std::atomic_uint64_t calls{}, turns{}, used{}, opens{}, asked{}, checked{}, different{}, late{}, renewed{}, other{};
@@ -21,8 +24,9 @@ namespace startup::suite::MissingFiles {
             const auto lower = [](wchar_t c) { return c >= L'A' && c <= L'Z' ? static_cast<wchar_t>(c + 32) : c; };
             return lower(a) == lower(b);
         }
-        static DWORD current(char* at) noexcept { return GetCurrentDirectoryA(MAX_PATH, at); }
-        static DWORD current(wchar_t* at) noexcept { return GetCurrentDirectoryW(MAX_PATH, at); }
+        // The length of the current folder, or 0. In the USVFS of MO2 2.5.2 the ANSI function also counts the end of the text.
+        static std::size_t current(char* at) noexcept { return GetCurrentDirectoryA(MAX_PATH, at) - 1u < MAX_PATH - 1u ? strnlen_s(at, MAX_PATH) : 0; }
+        static std::size_t current(wchar_t* at) noexcept { return GetCurrentDirectoryW(MAX_PATH, at) - 1u < MAX_PATH - 1u ? wcsnlen_s(at, MAX_PATH) : 0; }
         // The part of the path below the game's folder, or nothing.
         template<class Char>
         std::basic_string_view<Char> below(std::basic_string_view<Char> path, const std::basic_string<Char>& game) const noexcept {
@@ -60,19 +64,36 @@ namespace startup::suite::MissingFiles {
         }
 
         // Windows treats longer paths in its own way.
-        bool locate(LPCSTR path, Parts& parts) const noexcept {
-            const auto name = below(std::string_view{path, strnlen_s(path, MAX_PATH)}, root);
+        bool locate(LPCSTR path, Parts& parts) const noexcept { return locate(text(path), parts); }
+        bool locate(LPCWSTR path, Parts& parts) const noexcept { return locate(text(path), parts); }
+        static std::string_view text(LPCSTR path) noexcept { return {path, strnlen_s(path, MAX_PATH)}; }
+        static std::wstring_view text(LPCWSTR path) noexcept { return {path, wcsnlen_s(path, MAX_PATH)}; }
+        bool locate(std::string_view path, Parts& parts) const noexcept {
+            const auto name = below(path, root);
             return !name.empty() && root.size() + name.size() < MAX_PATH - 12 && parts.parse(name);
         }
-        bool locate(LPCWSTR path, Parts& parts) const noexcept {
-            const auto name = below(std::wstring_view{path, wcsnlen_s(path, MAX_PATH)}, tree.root);
+        bool locate(std::wstring_view path, Parts& parts) const noexcept {
+            const auto name = below(path, tree.root);
             if (name.empty() || tree.root.size() + name.size() >= MAX_PATH - 12) return false;
-            char text[MAX_PATH];
+            char narrow[MAX_PATH];
             for (std::size_t i = 0; i < name.size(); ++i) {
                 if (name[i] > L'~') return false;
-                text[i] = static_cast<char>(name[i]);
+                narrow[i] = static_cast<char>(name[i]);
             }
-            return parts.parse({text, name.size()});
+            return parts.parse({narrow, name.size()});
+        }
+
+        // Whether the path means all names in the folder Data.
+        template<class Char>
+        bool listsData(std::basic_string_view<Char> path) const noexcept {
+            if (path.empty() || path.size() >= MAX_PATH || path.back() != '*') return false;  // text() ends there.
+            path.remove_suffix(1);
+            const auto whole = path.size();
+            while (!path.empty() && (path.back() == '\\' || path.back() == '/')) path.remove_suffix(1);
+            if (path.size() == whole) return false;  // Names that begin with Data.
+            while (path.size() > 2 && path[0] == '.' && (path[1] == '\\' || path[1] == '/')) path.remove_prefix(2);
+            Parts parts;
+            return locate(path, parts) && parts.count == 1 && parts.name[0] == "DATA";
         }
 
         // One question in many, and all of them in an audit, also goes to Windows.
@@ -145,6 +166,7 @@ namespace startup::suite::MissingFiles {
             std::uint64_t calls, used, opens, asked, checked, different, late, renewed, other, created, listings, entries, microseconds;
         };
         bool audit{};
+        bool idle{};  // Since close(): no plugin is in the middle of a search through Data.
         decltype(&GetFileAttributesExA) getAttributes{&GetFileAttributesExA};
         decltype(&GetFileAttributesExW) getAttributesWide{&GetFileAttributesExW};
         decltype(&CreateFileA) createFile{&CreateFileA};
@@ -166,14 +188,20 @@ namespace startup::suite::MissingFiles {
         // MO2 lets the game see new files of other folders too. False if Windows does not report changes.
         bool open(std::vector<std::wstring> others = {}) {
             others.push_back(tree.root);
-            if (!changes.start(others, [this](std::wstring_view path) { changed(path); }, [this] { stop(); })) return false;
+            if (!changes.start(others, Changes::names, [this](std::size_t, DWORD, std::wstring_view path) { changed(path); }, [this] { stop(); })) return false;
             opened = true;
             running.store(true, std::memory_order_release);
             return true;
         }
+        // Begins with the list of Data, which works without open(). `mods` is the folder with all mods, or empty.
+        bool share(const std::vector<std::wstring>& others, const std::wstring& mods) {
+            list.audit = audit;
+            return list.start(tree.root, root, others, mods);
+        }
         // True for the first call after open(), even if the session stopped by itself.
         bool close() noexcept {
             stop();
+            idle = list.stop();
             changes.stop();
             return opened.exchange(false);
         }
@@ -181,6 +209,27 @@ namespace startup::suite::MissingFiles {
         Stats stats() const noexcept {
             return {calls, used, opens, asked, checked, different, late, renewed, other, created.size(), tree.listings, tree.entries, tree.microseconds};
         }
+
+        DataList::Stats listStats() const { return list.stats(); }
+        // The searches of std::filesystem and of the game. A handle from here means nothing to Windows.
+        HANDLE search(LPCWSTR path, FINDEX_INFO_LEVELS level, LPVOID out, FINDEX_SEARCH_OPS kind, LPVOID filter, DWORD flags) noexcept {
+            const auto prior = GetLastError();
+            const bool whole = path && out && level == FindExInfoBasic && kind == FindExSearchNameMatch && !filter && !flags && listsData(text(path));
+            SetLastError(prior);
+            if (whole) if (const auto found = list.open<PluginSearch>(path, static_cast<WIN32_FIND_DATAW*>(out))) return found;
+            return FindFirstFileExW(path, level, out, kind, filter, flags);
+        }
+        HANDLE search(LPCSTR path, LPWIN32_FIND_DATAA out) noexcept {
+            const auto prior = GetLastError();
+            const bool whole = path && out && listsData(text(path));
+            SetLastError(prior);
+            if (whole) if (const auto found = list.open<GameSearch>(path, out)) return found;
+            return FindFirstFileA(path, out);
+        }
+        BOOL next(HANDLE search, LPWIN32_FIND_DATAW out) noexcept { return list.owns(search) ? list.next<PluginSearch>(search, out) : FindNextFileW(search, out); }
+        BOOL next(HANDLE search, LPWIN32_FIND_DATAA out) noexcept { return list.owns(search) ? list.next<GameSearch>(search, out) : FindNextFileA(search, out); }
+        // `unused` tells that this was the last search from here and that no other one can follow.
+        BOOL end(HANDLE search, bool& unused) noexcept { return list.owns(search) ? list.close(search, unused) : FindClose(search); }
 
         BOOL query(LPCSTR path, GET_FILEEX_INFO_LEVELS level, LPVOID out) noexcept {
             return attributesOf(attributes, path, level, out, [&] { return getAttributes(path, level, out); });

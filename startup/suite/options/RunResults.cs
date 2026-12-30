@@ -103,7 +103,7 @@ public sealed class RunResults {
             }
         }
     }
-    // The mods that Docs/RC16.md lists and the file each one is recognized by. RDF also needs PGLite.
+    // The mods that Docs/RC17.md lists and the file each one is recognized by. RDF also needs PGLite.
     // SkyPatcher is left out: one exact DLL build is accelerated, so finding the file says little.
     public static readonly string[][] Targets={
         new[]{"Modex","Modex.dll"},new[]{"KID","po3_KeywordItemDistributor.dll"},new[]{"Photo Mode","po3_PhotoMode.dll"},

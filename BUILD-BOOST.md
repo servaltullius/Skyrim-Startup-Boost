@@ -1,4 +1,4 @@
-# Skyrim Startup Boost – SKSE | RC 16 and previous test releases
+# Skyrim Startup Boost – SKSE | RC 17 and previous test releases
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
 
@@ -13,6 +13,48 @@ The [Windows workflow](.github/workflows/ci.yml) runs for each push to `main` an
 The workflow does not build the setup helper. The helper needs MO2 and USVFS files that are not part of the release.
 
 The [Phase 1 summary](verification/suitePhase1/readme-summary.json) contains only the published [trial measurements](verification/suitePhase1/RESULTS.md#4-실게임-abba) and the timeout note excerpt. CI checks the matching sections in the [package README](startup/suite/docs/README.md) and [project README](README.md). Local runs also check the original summary when available.
+## RC 17 Full · 1.2.4.0
+
+RC 17 has a new core and a new setup helper. The version follows 1.2.3.15 because SKSE keeps only four bits for the last number. The dependencies, the core INI and the shared MO2 and USVFS files keep the RC 16 pins. There is no new INI section and no new `SUITE_COMPAT` row. The [results](verification/suitePhase3/RESULTS.md#본체-1240--data-폴더의-목록-나눠-쓰기) list the trials.
+
+Many SKSE plugins look through all names in `Data` for INI files of their own, and the game does it three times. With 7,393 names each search takes about 0.2 seconds in the USVFS of the Full release. The original one of MO2 2.5.2 takes about 0.1 ms for each name. `[MissingFiles]` now reads the folder once for each of the two kinds of search and hands these rows to every one of them.
+
+- `startup/missing/DataList.h` holds the rows. A thread reads them while SKSE loads the plugins, once the way `std::filesystem` asks and once the way the game asks. Nothing is stored on the disk.
+- `startup/missing/Install.h` replaces `FindFirstFileExW`, `FindNextFileW` and `FindClose` in the import table of each SKSE plugin that has all three, and `FindFirstFileA`, `FindNextFileA` and `FindClose` in the one of the game. Windows also goes on with a search in the other kind of text, so a plugin that imports `FindNextFileA` too gets that one replaced as well. If it is called for such a search, the core opens a search of Windows, moves it to the same row and leaves the rest to it. `LdrRegisterDllNotification` reports a plugin after Windows filled its table and before its code runs (`startup/suite/PluginNotice.h`, which `[AddressLists]` uses too). The game's table changes at `kInputLoaded`, after `[LiveWalk]` gave it back. CRDW and Open Animation Replacer keep their own searches, because `[LiveWalk]` and `[OarProjects]` take those over and accept only the functions of Windows there.
+- Only a search for `Data\*` with the arguments of `std::filesystem` or of `FindFirstFileA` gets the rows. All other searches go to Windows, also those with a mask such as `*.ini`.
+- `startup/missing/Changes.h` asks Windows to report changes in `Data`, `overwrite`, the folder of the game and, with MO2, the folder with all mods. For the rows it reports names, attributes, sizes, and the times of the last write and of the creation, whatever program makes the change. `Changes::update` takes these reports before each search.
+- With MO2 the core finds the folder with all mods from the place of its own DLL. If the DLL is not in a mod, or Windows does not report changes there, the rows are not used and the log says `shared=0`.
+- A plugin that asks before the first reading is done waits for it, but only while new rows come in. After 0.1 seconds without one it asks Windows itself. The thread cannot run while Windows loads another plugin, and the USVFS of MO2 2.5.2 can make it sleep. The lock of that USVFS (`RecursiveBenaphore`) can lose the signal for a waiting thread, which then goes on after four waits of 0.2 seconds. The log of the USVFS has `never released the mutex` in these cases. In `se640` KID waited 0.63 seconds for the thread that way.
+- When a name in `Data` appears or goes away, the thread reads the folder again once nothing has changed for 0.1 seconds. Until it is done, Windows answers. The pause is there for other programs in the same MO2. Windows reports what they do before their USVFS shows it, and without the pause the thread could keep the rows from before the change. After 32 readings, two for each change, Windows answers for good.
+- When only the contents, times or attributes of a file changed, the core asks Windows about this name before the next search. It may be a file of a mod that is switched off or loses to another mod. po3_LockVariations also opens five INI files for writing and changes nothing. `GetFileAttributesExW` comes first. If it does not agree with the row, a search for the name decides, because with MO2 such a search takes 3 to 5 milliseconds. If the search differs too, the row gets the new values in both lists, and the folder is not read again. The core asks again before each later search until 0.1 seconds have passed since the last report.
+- The folder is read again after all if the name has letters outside ASCII, if the file is a link to another place, or if the thread is still reading one of the lists.
+- The row `..` has the time of the folder of the game, which changes in every start of the large profile. It is renewed in the same way.
+- The row `.` has the time of `Data`. In the USVFS the list shows the time of the real folder, and `GetFileAttributesExW` shows the one of `overwrite` after a file was made there. So here the thread reads the folder again when Windows reports `Data` itself. That also covers another folder that gets the name `Data`.
+- One search in eight makes the thread read the folder again and compare it with the rows. `Audit=1` in `[MissingFiles]` compares every row of every search and passes on what Windows said. After the first difference Windows answers everything.
+- The comparison covers the times of folders. It leaves out only the time of the last access, because Windows does not report it reliably.
+- At the menu everything is handed back. A search that is still going on then keeps its rows and the functions that know its handle. When the last one is closed, the original functions return to the import tables.
+
+These cases are left. The first two leave an old row until a comparison finds it.
+
+- A file has two names in the same folder through a hard link, and a program writes through one of them. Windows reports only that name. In a random test this was 10 of 5,400 rows.
+- A program under MO2 moves a file onto itself. The USVFS drops the name from its list and nothing changes on the disk.
+- A plugin passes the handle of its search to another DLL that closes or continues it, or it does so itself through an address from `GetProcAddress`. Windows would then get a handle that it does not know, and the call can hang or crash. The core answers only calls with the arguments of `std::filesystem`, which keeps the handle to itself, so this is unlikely. It was not checked plugin by plugin.
+- The thread makes the lost signal in the lock of the USVFS more frequent with MO2 2.5.2. It showed in 10 of 24 small trials with this core and in 4 of 20 with earlier ones. The thread that loses it is held up for 0.8 seconds and then goes on without the lock. The cause is in that USVFS, and the core cannot remove it. The one of the Full release does not have this lock.
+- `LdrRegisterDllNotification` calls the core while Windows holds the loader lock, and Microsoft does not promise that calls to other modules are safe there. The core changes only the import table of the new plugin at that point. It calls `VirtualQuery` and `VirtualProtect`, takes memory from the heap and takes one lock of its own, and nothing that holds this lock calls the loader. One test loads and frees plugins in six threads while they search and while the answers end. It loaded them 44,684 times in 100 processes without a hang. `[AddressLists]` has used the notification since an earlier release.
+
+The log has the lines `DATA_LIST_START`, `DATA_LIST_GAME` and `DATA_LIST_RESULT`. `shared=` tells whether the rows are used, and `watched=` counts the folders that Windows reports on. `reads=` counts how often the folder was read, `renewed=` counts the rows that got new values, `changed=` has the first names that made the thread read again, and `ended=` tells why the rows ended before the menu. `?changes` means that Windows lost count of the changes, `?read` comes with the error of a search, and `?different` follows a comparison that failed. The counts are also part of the `MissingFiles` row.
+
+Use `Boost-1.2.4.0-rc.17-Sources.zip` with the `Boost-Dependencies-1.2.3.14.zip` of [RC 15](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.14-rc.15) and `cellz.lib`, and build it as the RC 12 section says. `-MissingFileTrial` also runs the new test. Check the result with `python -B tests/check_universal_exports.py --rc17 <DLL>` and pack the MO2 archive with `python -B -X utf8 -m startup.suite.package_nexus <DLL-directory> --rc17`.
+
+The test is `tests/DataList.cpp`. It compiles as a plugin and as the program that loads it, and compares every byte, error and row with Windows for 36 kinds of changes, by the plugin and by other programs. One case makes thousands of random changes and fails if a row changed without a report. Two make the thread hang or go on slowly while a plugin asks. One stops a thread between two rows that it renews while another one searches. One lets every allocation after the first replaced function fail, and the thread too, and looks for functions that did not come back. With a folder as the third argument it runs in virtual folders of MO2.
+
+In the USVFS of MO2 2.5.2 `GetCurrentDirectoryA` returns one more than the length of the path. `Session::current` therefore counts the characters itself. Up to 1.2.3.15 the core did not recognize a relative ANSI path there. That changed little, because 319 of 73,470 questions about files went to Windows in a trial with that USVFS (`se632`) and 314 to 347 in trials with the one of the Full release.
+
+Setup 14 turns off a core from RC 4 to RC 16 when it installs the new one. `FullPins.Sound` in the generated `Pins.cs` names the cores that start with FasterSaveAndStartupLoading 2.1.0 and Modex, RC 15 and later. If Undo turns on an older one, Setup warns about that.
+
+For Full, put the core archive, the sources and the dependencies in BASE/fullRC17/release/publish, create BASE/fullRC17/installer and run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC17/installer`. The output is fullRC17/release/github.
+
+`package_nexus` accepts only the released DLL, by its hash. A DLL that you build has another build time and debug identifier, so pack the one from the release instead. `package_full` runs in a checkout of tag `v1.2.4.0-rc.17`, because the source ZIP leaves out `verification` and parts of `startup/suite/options`. BASE also needs the MO2 and USVFS files that `build` and `package` in `package_full.py` name, such as BASE/manager5/originals and BASE/release7/publish. They are not part of the release, and each one is checked by its hash.
 
 ## RC 16 Full · 1.2.3.15
 
@@ -38,9 +80,7 @@ Use `Boost-1.2.3.15-rc.16-Sources.zip` with the `Boost-Dependencies-1.2.3.14.zip
 
 Setup 13 lists the folder lists as a part of the common boost and turns off a core from RC 4 to RC 15 when it installs the new one.
 
-For Full, put the core archive, the sources and the dependencies in BASE/fullRC16/release/publish, create BASE/fullRC16/installer and run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC16/installer`. The output is fullRC16/release/github.
-
-`package_nexus` accepts only the released DLL, by its hash. A DLL that you build has another build time and debug identifier, so pack the one from the release instead. `package_full` runs in a checkout of tag `v1.2.3.15-rc.16`, because the source ZIP leaves out `verification` and parts of `startup/suite/options`. BASE also needs the MO2 and USVFS files that `build` and `package` in `package_full.py` name, such as BASE/manager5/originals and BASE/release7/publish. They are not part of the release, and each one is checked by its hash.
+The RC 16 kit was packed from BASE/fullRC16/release/publish by the `package_full.py` of tag `v1.2.3.15-rc.16`.
 
 ## RC 15 Full · 1.2.3.14
 

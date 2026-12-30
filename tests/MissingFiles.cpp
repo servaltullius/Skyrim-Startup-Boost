@@ -1,11 +1,11 @@
 #include "../startup/missing/Install.h"
+#include "FileChanges.h"
 #include <TlHelp32.h>
 #include <optional>
 #include <chrono>
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
-#include <process.h>
 #include <random>
 #include <thread>
 #include <vector>
@@ -36,30 +36,6 @@ static bool sameFolder(const wchar_t* a, const wchar_t* b) {
         if (!known) return false;
     }
     return rows[0].dwVolumeSerialNumber == rows[1].dwVolumeSerialNumber && rows[0].nFileIndexHigh == rows[1].nFileIndexHigh && rows[0].nFileIndexLow == rows[1].nFileIndexLow;
-}
-// Changes a file or folder: make, write, move over, replace, rename, delete, or open without sharing.
-static bool change(std::wstring_view how, const fs::path& path) {
-    const auto name = path.wstring(), other = name + L".other";
-    const auto opens = [&](DWORD access, DWORD share, DWORD disposition, const std::wstring& at) {
-        const auto h = CreateFileW(at.c_str(), access, share, nullptr, disposition, 0, nullptr);
-        DWORD size;
-        const bool done = h != INVALID_HANDLE_VALUE && (access != GENERIC_WRITE || WriteFile(h, "new", 3, &size, nullptr));
-        if (h != INVALID_HANDLE_VALUE) CloseHandle(h);
-        return done;
-    };
-    if (how == L"make") return opens(GENERIC_WRITE, 0, CREATE_NEW, name);
-    if (how == L"write") return opens(GENERIC_WRITE, 0, TRUNCATE_EXISTING, name);
-    if (how == L"alone") return opens(GENERIC_READ, 0, OPEN_EXISTING, name);
-    if (how == L"over") return opens(GENERIC_WRITE, 0, CREATE_NEW, other) && MoveFileExW(other.c_str(), name.c_str(), MOVEFILE_REPLACE_EXISTING);
-    if (how == L"replace") return opens(GENERIC_WRITE, 0, CREATE_NEW, other) && ReplaceFileW(name.c_str(), other.c_str(), nullptr, 0, nullptr, nullptr);
-    if (how == L"rename") return MoveFileExW(name.c_str(), other.c_str(), 0);
-    if (how == L"delete") return DeleteFileW(name.c_str()) || RemoveDirectoryW(name.c_str());
-    return false;
-}
-// The same in another process.
-static bool elsewhere(std::wstring_view how, const fs::path& path) {
-    wchar_t program[1024];
-    return GetModuleFileNameW(nullptr, program, 1024) && !_wspawnl(_P_WAIT, program, L"MissingFiles", L"change", how.data(), (L'"' + path.wstring() + L'"').c_str(), nullptr);
 }
 // Another process that makes one new file each time it is told to, and says so at once.
 struct Maker {
@@ -242,13 +218,13 @@ static int run(const wchar_t* prefix) {
         std::atomic_bool wait{true}, lost{};
         std::atomic_int names{};
         Changes changes;
-        if (!changes.start({base.wstring(), where}, [&](std::wstring_view) { ++names; while (wait) Sleep(1); }, [&] { lost = true; })) return 80;
+        if (!changes.start({base.wstring(), where}, Changes::names, [&](std::size_t, DWORD, std::wstring_view) { ++names; while (wait) Sleep(1); }, [&] { lost = true; })) return 80;
         for (int i = 0; i < 1500; ++i) change(L"make", extra / (std::string(80, 'x') + std::to_string(i)));
         wait = false;
         for (int i = 0; i < 2000 && !lost; ++i) Sleep(1);
         if (!lost || !names) return 81;
         changes.stop();
-        if (changes.start({extra.wstring(), (top / "nowhere").wstring()}, [](std::wstring_view) {}, [] {})) return 82;
+        if (changes.start({extra.wstring(), (top / "nowhere").wstring()}, Changes::names, [](std::size_t, DWORD, std::wstring_view) {}, [] {})) return 82;
         for (const auto& file : fs::directory_iterator(extra)) fs::remove(file);
     }
     if (!session.open({where})) return 3;

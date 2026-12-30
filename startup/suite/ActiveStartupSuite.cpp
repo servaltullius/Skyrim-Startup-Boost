@@ -43,7 +43,7 @@ namespace startup::suite {
             return candidate == runtime;
         }
 #ifdef STARTUP_RUNTIME_170104
-        constexpr REL::Version version{1, 2, 3, 15};
+        constexpr REL::Version version{1, 2, 4, 0};
         static_assert(moduleCount == 31);
 #elif defined(STARTUP_LIVE_WALK)
         constexpr REL::Version version{1, 2, 3, 1};
@@ -367,6 +367,9 @@ namespace startup::suite {
 #ifdef STARTUP_LIVE_WALK
                 if (config.allows(Module::LiveWalk)) invokeModule(Module::LiveWalk, LiveWalk::inputLoaded);
 #endif
+#ifdef STARTUP_MISSING_FILES
+                if (config.allows(Module::MissingFiles)) invokeModule(Module::MissingFiles, MissingFiles::inputLoaded);
+#endif
 #ifdef STARTUP_MENU_FACES
                 if (config.allows(Module::MenuFaces)) invokeModule(Module::MenuFaces, MenuFaces::finish);
 #endif
@@ -600,6 +603,9 @@ namespace startup::suite {
             if (config.allows(Module::Placement)) invokeModule(Module::Placement, Placement::onLoad);
 #ifdef STARTUP_ADDRESS_LISTS
             if (config.allows(Module::AddressLists)) invokeModule(Module::AddressLists, AddressLists::start);
+#endif
+#ifdef STARTUP_MISSING_FILES
+            if (config.allows(Module::MissingFiles)) invokeModule(Module::MissingFiles, MissingFiles::load);
 #endif
 #ifdef STARTUP_OVERLAP_STUDY
             if (config.allows(Module::SourceLists)) invokeModule(Module::SourceLists, OverlapStudy::prepare);

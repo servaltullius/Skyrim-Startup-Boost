@@ -47,13 +47,13 @@ class FullSetupTests(unittest.TestCase):
 
     def test_core_and_helper_belong_together(self):
         """The mod folder and the recovery record are named after the core they belong to."""
-        self.assertEqual(full.FULL, "Boost-Full-1.2.3.15-rc.16.zip")
-        self.assertEqual(full.CORE, "Skyrim-Startup-Boost-SKSE-1.2.3.15-rc.16-MO2.zip")
+        self.assertEqual(full.FULL, "Boost-Full-1.2.4.0-rc.17.zip")
+        self.assertEqual(full.CORE, "Skyrim-Startup-Boost-SKSE-1.2.4.0-rc.17-MO2.zip")
         self.assertTrue({"RunResults.cs", "SetupScene.cs", "SetupWindow.cs"} <= set(full.CS))
         core = (full.SOURCE / "Setup.cs").read_text(encoding="utf8")
-        for marker in ("SKSE 1.2.3.15 RC 16", "SkyrimStartupBoost-12315.restore", "SSB-RC16-1"):
+        for marker in ("SKSE 1.2.4.0 RC 17", "SkyrimStartupBoost-1240.restore", "SSB-RC17-1"):
             self.assertIn(marker, core)
-        self.assertIn("Full 1.2.3.15 RC 16", (full.SOURCE / "Full.md").read_text(encoding="utf8"))
+        self.assertIn("Full 1.2.4.0 RC 17", (full.SOURCE / "Full.md").read_text(encoding="utf8"))
 
     def test_core_substitution_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -81,10 +81,13 @@ class FullSetupTests(unittest.TestCase):
         self.assertIn(full.digest(b"dll").upper(), source)
         for old in (full.nexus.TEST7, full.nexus.RC4, full.nexus.RC8, full.nexus.RC10, full.nexus.RC12, full.nexus.RC13):
             self.assertIn(full.nexus.BUILDS[old] + " " + full.nexus.TEST7_INI, source)
-        for old in (full.nexus.RC14, full.nexus.RC15):
-            self.assertIn(full.nexus.BUILDS[old] + " " + full.nexus.RC14_INI, source)
+        sound = re.search(r"string\[\] Sound = (.*);", source)[1]
+        for old in (full.nexus.RC14, full.nexus.RC15, full.nexus.RC16):
+            pair = full.nexus.BUILDS[old] + " " + full.nexus.RC14_INI
+            self.assertIn(pair, source)
+            self.assertEqual(pair in sound, old != full.nexus.RC14)  # Undo warns about RC 14 and older ones.
         for h in full.opts.release_trials().values():
             self.assertIn(h, source)
-        self.assertIn('Release = "1.2.3.15 RC 16"', source)
+        self.assertIn('Release = "1.2.4.0 RC 17"', source)
         for original, program in {**full.opts.load_programs(), **full.opts.load_boosted(full.opts.release_trials())}.items():
             self.assertIn(f'{{"{original}", "{program}"}}', source)

@@ -660,6 +660,16 @@ try {
                     if ($LASTEXITCODE) { throw 'Missing file test link failed' }
                     & "$test.Missing.exe"
                     if ($LASTEXITCODE) { throw "Missing file test failed: $LASTEXITCODE" }
+                    cl.exe @testFlags /W4 /WX /DPLUGIN "/Fo$test.ListPlugin.obj" "tests\DataList.cpp"
+                    if ($LASTEXITCODE) { throw 'Data list plugin compilation failed' }
+                    link.exe /nologo /machine:x64 /DLL "/out:$test.ListPlugin.dll" "$test.ListPlugin.obj" @($sdkFlags.Library)
+                    if ($LASTEXITCODE) { throw 'Data list plugin link failed' }
+                    cl.exe @testFlags /W4 /WX "/Fo$test.DataList.obj" "tests\DataList.cpp"
+                    if ($LASTEXITCODE) { throw 'Data list test compilation failed' }
+                    link.exe /nologo /machine:x64 "/out:$test.DataList.exe" "$test.DataList.obj" @($sdkFlags.Library)
+                    if ($LASTEXITCODE) { throw 'Data list test link failed' }
+                    & "$test.DataList.exe" "$test.ListPlugin.dll"
+                    if ($LASTEXITCODE) { throw "Data list test failed: $LASTEXITCODE" }
                 }
                 if ($SteamInputTrial) {
                     cl.exe @testFlags /W4 /WX "/Fo$test.Steam.obj" "tests\SteamInput.cpp"

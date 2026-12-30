@@ -19,7 +19,7 @@ using System.Windows.Threading;
 static class SetupSelectionTests {
     const BindingFlags Any=BindingFlags.Instance|BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic;
     static SetupWindow window;
-    static string home,copied;
+    static string home,copied;static bool sound;
     static int checks;
 
     static void Require(bool ok,string why) {
@@ -346,9 +346,11 @@ static class SetupSelectionTests {
         File.WriteAllText(List("시험 01"),active);
         Recheck();
         string plan=Review("UndoCore");
-        Require(plan.Contains("백업 폴더로 옮깁니다") && plan.Contains("이전판을 다시 켭니다: Old") && plan.Contains("FasterSaveAndStartupLoading을 끄세요"),"Own folder");
+        const string clash="FasterSaveAndStartupLoading을 끄세요";
+        Require(plan.Contains("백업 폴더로 옮깁니다") && plan.Contains("이전판을 다시 켭니다: Old"),"Own folder");
+        Require(plan.Contains(clash)==!sound,"The plan warns about the wrong previous version: "+plan);
         Click("Go");
-        Require(Headline=="게임 가속을 되돌렸습니다" && Hint.Contains("FasterSaveAndStartupLoading을 끄세요"),"Undo names the crash of the previous version: "+Hint);
+        Require(Headline=="게임 가속을 되돌렸습니다" && Hint.Contains(clash)==!sound,"Undo warns about the wrong previous version: "+Hint);
         Require(!Directory.Exists(folder) && File.ReadAllText(List("시험 01")).Contains("+Old"),"Own folder moved");
     }
     static void Failures() {
@@ -425,7 +427,8 @@ static class SetupSelectionTests {
     }
     [STAThread] public static int Main(string[] args) {
         Console.OutputEncoding=Encoding.UTF8;
-        home=Path.GetFullPath(args.Single());
+        home=Path.GetFullPath(args[0]);
+        sound=args.Length>1;  // The previous version in the fixture is one that undo does not warn about.
         SetupIO.Korean=true;
         typeof(SetupWindow).GetField("prefs",Any).SetValue(null,Path.Combine(home,"prefs.txt"));
         // Clicks come from this method, not from a running dispatcher.

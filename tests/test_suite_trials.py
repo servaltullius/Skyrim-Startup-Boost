@@ -26,8 +26,9 @@ class Counts(unittest.TestCase):
         def line(index):
             return f'[11:12:13:005] Item [0xFF{index:06X}] added to 10/20\n'
         self.assertEqual(distribution(line(2)), distribution(line(38)))
-        threads = [distribution(line(2).replace('] ', f'] [{n}] [I] ', 1)) for n in (88724, 24124)]
-        self.assertEqual(*threads)
+        threads = [distribution(line(2).replace('] ', f'] [{n}] [I] ', 1)) for n in (88724, 24124, '6668 ')]
+        self.assertEqual(threads[0], threads[1])
+        self.assertEqual(threads[0], threads[2])
         self.assertNotEqual(threads[0], distribution(line(2).replace('] ', '] [88724] [I] ', 1).replace('10/', '11/')))
         self.assertNotEqual(distribution(line(1)), distribution(line(2) + line(3)))
 
