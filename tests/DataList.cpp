@@ -110,8 +110,19 @@ struct Test {
         SetFileAttributesW((folder / "Plugin number 7.esp").c_str(), FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_READONLY);
         fs::copy_file(dll, folder / "SKSE/Plugins/Lister.dll");
     }
+    // The core leaves the search to Windows if the code page lacks a letter of the game folder. So this name has letters
+    // that the code page of this computer knows.
+    static std::wstring name() {
+        const bool utf8 = GetACP() == CP_UTF8;
+        for (const auto name : {L"DataList-\xd55c\xae00-", L"DataList-\xe9t\xe9-"}) {
+            BOOL lost{};
+            WideCharToMultiByte(CP_ACP, utf8 ? 0 : WC_NO_BEST_FIT_CHARS, name, -1, nullptr, 0, nullptr, utf8 ? nullptr : &lost);
+            if (!lost) return name;
+        }
+        return L"DataList-";
+    }
     Test(const wchar_t* dll, const wchar_t* folders)
-        : made(!folders), top(folders ? fs::path(folders) : fs::temp_directory_path() / (L"DataList-\xd55c\xae00-" + std::to_wstring(GetCurrentProcessId()))), library(dll) {
+        : made(!folders), top(folders ? fs::path(folders) : fs::temp_directory_path() / (name() + std::to_wstring(GetCurrentProcessId()))), library(dll) {
         if (made) {
             fill(data, library);
             fs::create_directories(extra);
