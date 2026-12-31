@@ -9,6 +9,7 @@ import struct
 import subprocess
 
 ORIGINALS = Path(__file__).with_name("originals.json")
+MO2 = "moLock/lock1/build/modorganizer"  # The released ModOrganizer.exe below the build root.
 
 
 def sha(p):
@@ -17,9 +18,9 @@ def sha(p):
 
 def release_trials():
     ids = json.loads(Path("verification/usvfsOptional2p/revision1/identity.json").read_bytes())
-    mo = json.loads(Path("verification/mo2native/refresh-always.json").read_bytes())
+    mo = json.loads(Path("verification/mo2native/settings-lock.json").read_bytes())
     return {**{name: item["candidate"]["sha256"] for name, item in ids.items()},
-            "ModOrganizer.exe": mo["built_sha256"]}
+            "ModOrganizer.exe": mo["identity"]["built_sha256"]}
 
 
 def load_originals(trials, root=None, *, manifest=ORIGINALS):
@@ -43,21 +44,29 @@ def load_originals(trials, root=None, *, manifest=ORIGINALS):
     return originals, labels
 
 
+# Offset and length of the header fields that count, as in Boost.Fields.
+FIELDS = (16, 4), (24, 16), (48, 4), (60, 4), (68, 2), (72, 32), (108, 20), (136, 8), (156, 4), (168, 72)
+
+
 def program_hash(data):
     """SHA-256 of a 64-bit program without its resources, as Boost.ProgramHash computes it.
 
-    A changed icon keeps this value. A change to any other section, the number of sections, the build time
-    or the entry point does not. The remaining header fields and data after the last section do not count.
+    A changed icon keeps this value. A change to any other section or to a header field that Windows needs to
+    start the program does not. Fields that a tool may write anew and data after the last section do not count.
+    Boost.ProgramHash also refuses a file whose sections do not fit together. The pinned files need no such check.
     """
     header = struct.unpack_from("<I", data, 60)[0]
     optional = header + 24
     count, size = struct.unpack_from("<H", data, header + 6)[0], struct.unpack_from("<H", data, header + 20)[0]
-    resources = struct.unpack_from("<I", data, optional + 128)[0]
-    digest = hashlib.sha256(data[header:header + 12] + data[optional + 16:optional + 20])
+    resources, relocations = (struct.unpack_from("<I", data, optional + at)[0] for at in (128, 152))
+    digest = hashlib.sha256(data[header:header + 12] + data[header + 22:header + 26])
+    for at, length in FIELDS:
+        digest.update(data[optional + at:optional + at + length])
     for section in range(optional + size, optional + size + 40 * count, 40):
         address, length, start = struct.unpack_from("<3I", data, section + 12)
         if address != resources:
-            digest.update(data[section:section + 12] + data[start:start + length])
+            digest.update(data[section:section + 12] + data[section + 36:section + 40])
+            digest.update(bytes([address == relocations]) + data[start:start + length])
     return digest.hexdigest().upper()
 
 
@@ -87,7 +96,26 @@ def load_boosted(trials, files=None, *, manifest=ORIGINALS):
     return programs
 
 
-def pins_source(title, release, selected, originals, trials, labels, programs):
+def load_earlier(trials, files=None, *, manifest=ORIGINALS):
+    """The boosted files of earlier releases, which an install replaces with the ones of this release.
+
+    Returns the hashes for each file name, and hash to program hash. files holds a copy for each hash.
+    """
+    data = json.loads(manifest.read_bytes()).get("earlier", {})
+    if not set(data) <= set(trials):
+        raise ValueError("Unknown earlier file")
+    programs = {}
+    for name, known in data.items():
+        for digest, program in known.items():
+            if not all(re.fullmatch("[A-F0-9]{64}", h) for h in (digest, program)) or digest == trials[name]:
+                raise ValueError(f"Invalid earlier hash: {name}")
+            if files is not None and (sha(files[digest]), program_hash(files[digest].read_bytes())) != (digest, program):
+                raise ValueError(f"Unexpected earlier program: {name}")
+            programs[digest] = program
+    return {name: list(data.get(name, {})) for name in trials}, programs
+
+
+def pins_source(title, release, selected, originals, trials, labels, programs, earlier):
     def array(items):
         return 'new string[]{' + ', '.join(map(json.dumps, items)) + '}'
 
@@ -98,6 +126,7 @@ def pins_source(title, release, selected, originals, trials, labels, programs):
     for field, items, value_type, render in (
         ("Originals", originals, "string[]", array),
         ("Trial", trials, "string", json.dumps),
+        ("Earlier", earlier, "string[]", array),
         ("OriginalNames", labels, "string", json.dumps),
         ("Programs", programs, "string", json.dumps),
     ):
@@ -114,12 +143,13 @@ def build(base, out, originals_root=None, release="TEST 05"):
     launcher = "ModOrganizer.exe"
     usvfs = [name for name in trials if name != launcher]
     bins = {name: base / "usvfsOptional2p1/candidate" / name for name in usvfs}
-    bins[launcher] = base / "moAlways/build/modorganizer" / launcher
+    bins[launcher] = base / MO2 / launcher
     for name, path in bins.items():
         if sha(path) != trials[name]:
             raise ValueError("Unexpected trial binary: " + name)
         print("Trial", name, trials[name])
-    programs = {**load_programs(originals_root), **load_boosted(trials, bins)}
+    earlier, older = load_earlier(trials)
+    programs = {**load_programs(originals_root), **load_boosted(trials, bins), **older}
     csc = Path(os.environ["WINDIR"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
     managers = [("Full", "MO2 Refresh + USVFS 2P.1", list(trials)),
                 ("USVFS", "USVFS 2P.1", usvfs), ("MO2", "MO2 Refresh", [launcher])]
@@ -127,7 +157,7 @@ def build(base, out, originals_root=None, release="TEST 05"):
         dest = out / key
         dest.mkdir(exist_ok=True,parents=True)
         meta = dest / "Pins.cs"
-        meta.write_text(pins_source(title, release, selected, originals, trials, labels, programs),
+        meta.write_text(pins_source(title, release, selected, originals, trials, labels, programs, earlier),
                         encoding="utf-8")
         exe = dest / "BoostManager.exe"
         subprocess.run([str(csc),"/nologo","/codepage:65001","/target:winexe","/platform:x64","/optimize+","/debug-","/out:"+str(exe),

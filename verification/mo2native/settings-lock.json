@@ -1,0 +1,449 @@
+{
+ "state": "in RC 18 Full",
+ "build": "startup/mo2native/build-refresh.ps1 -Lock",
+ "identity": {
+  "stock_sha256": "442B354A8F34754DA0048654C44D27F51628FEBA54CE46C3187CF58D6C43E622",
+  "built_sha256": "2BEC3556E6DEF644ADE6D5C7AB5DB031EFAD8CB1D72B16D388489A2D912D2C52",
+  "new_system_libraries": [
+   "msvcp140_atomic_wait.dll"
+  ],
+  "removed_system_libraries": [],
+  "direct_application_dependencies": {
+   "archive.dll": {
+    "stock": 1,
+    "built": 1,
+    "added": 0,
+    "removed": 0,
+    "checked_copies": 2
+   },
+   "libbsarch.dll": {
+    "stock": 9,
+    "built": 9,
+    "added": 0,
+    "removed": 0,
+    "checked_copies": 1
+   },
+   "liblz4.dll": {
+    "stock": 4,
+    "built": 4,
+    "added": 0,
+    "removed": 0,
+    "checked_copies": 1
+   },
+   "qt6core.dll": {
+    "stock": 1008,
+    "built": 1009,
+    "added": 1,
+    "removed": 0,
+    "checked_copies": 1
+   },
+   "qt6gui.dll": {
+    "stock": 344,
+    "built": 344,
+    "added": 0,
+    "removed": 0,
+    "checked_copies": 1
+   },
+   "qt6network.dll": {
+    "stock": 93,
+    "built": 93,
+    "added": 0,
+    "removed": 0,
+    "checked_copies": 1
+   },
+   "qt6webchannel.dll": {
+    "stock": 6,
+    "built": 6,
+    "added": 0,
+    "removed": 0,
+    "checked_copies": 1
+   },
+   "qt6webenginecore.dll": {
+    "stock": 26,
+    "built": 26,
+    "added": 0,
+    "removed": 0,
+    "checked_copies": 1
+   },
+   "qt6webenginewidgets.dll": {
+    "stock": 26,
+    "built": 26,
+    "added": 0,
+    "removed": 0,
+    "checked_copies": 1
+   },
+   "qt6websockets.dll": {
+    "stock": 13,
+    "built": 13,
+    "added": 0,
+    "removed": 0,
+    "checked_copies": 1
+   },
+   "qt6widgets.dll": {
+    "stock": 1669,
+    "built": 1669,
+    "added": 0,
+    "removed": 0,
+    "checked_copies": 1
+   },
+   "uibase.dll": {
+    "stock": 277,
+    "built": 277,
+    "added": 0,
+    "removed": 0,
+    "checked_copies": 1
+   },
+   "usvfs_x64.dll": {
+    "stock": 29,
+    "built": 29,
+    "added": 0,
+    "removed": 0,
+    "checked_copies": 1
+   }
+  }
+ },
+ "windows": "15 steps in a portable MO2 with 316 mods: same mod states, initweaks.ini, visible files and dialogs as the release",
+ "race": {
+  "how": "two threads of a plugin ask organizer.persistent while MO2 lists the mods and stores its settings with 6000 programs. Far more questions than in a real start",
+  "release": {
+   "launches": 12,
+   "good": 0,
+   "measured_to_the_end": 11,
+   "with_wrong_answers": 11,
+   "questions": 11515600,
+   "wrong": 1005456,
+   "exit_codes": {
+    "0x0": 11,
+    "0xc0000374": 1
+   },
+   "programs_kept": [
+    6000
+   ],
+   "files_seen": [
+    0,
+    4318
+   ]
+  },
+  "candidate": {
+   "launches": 12,
+   "good": 12,
+   "measured_to_the_end": 12,
+   "with_wrong_answers": 0,
+   "questions": 15988400,
+   "wrong": 0,
+   "exit_codes": {
+    "0x0": 12
+   },
+   "programs_kept": [
+    6000
+   ],
+   "files_seen": [
+    4318
+   ]
+  },
+  "candidate_again": {
+   "launches": 30,
+   "good": 30,
+   "questions": 8566800,
+   "wrong": 0,
+   "exit_codes": {
+    "0x0": 30
+   }
+  }
+ },
+ "python_starts": {
+  "how": "MO2 alone starts Python again and again with 6000 programs in ModOrganizer.ini, 22 minutes. Another build, which was not released, ended once with 0xc0000005 at this point of the race",
+  "runs": 769,
+  "good": 769
+ },
+ "cost": {
+  "how": "14 pairs in a portable MO2 with 3316 mods and 12 programs, from the start of MO2 to its end",
+  "main_thread_gcycles": {
+   "release": 15.107,
+   "candidate": 15.029,
+   "median_difference": -0.03,
+   "candidate_higher": "6 of 14"
+  },
+  "main_thread_cpu_sec": {
+   "release": 3.211,
+   "candidate": 3.203,
+   "median_difference": -0.016,
+   "candidate_higher": "4 of 14"
+  },
+  "all_threads_gcycles": {
+   "release": 40.496,
+   "candidate": 40.645,
+   "median_difference": 0.186,
+   "candidate_higher": "7 of 14"
+  }
+ },
+ "fair": "median use of other programs below 2.5 cores in the whole start and below 2 in its last ten seconds. The first ten seconds hold the work of MO2 and are not part of this rule",
+ "trials": [
+  {
+   "tag": "T819",
+   "kind": "release",
+   "fair": false,
+   "other_cores": {
+    "whole": 9.62,
+    "first_ten_sec": 9.35,
+    "last_ten_sec": 9.58
+   },
+   "stages": {
+    "log": 0.688,
+    "game plugin": 2.34,
+    "tree begins": 3.445,
+    "tree ends": 0.669,
+    "root begins": 3.167,
+    "root ends": 1.118,
+    "to the game": 2.212,
+    "all": 13.639
+   },
+   "main_cpu_sec": 8.09,
+   "menu_sec": 98.2
+  },
+  {
+   "tag": "T820",
+   "kind": "candidate",
+   "fair": false,
+   "other_cores": {
+    "whole": 4.92,
+    "first_ten_sec": 4.92,
+    "last_ten_sec": 3.81
+   },
+   "stages": {
+    "log": 1.054,
+    "game plugin": 2.358,
+    "tree begins": 3.615,
+    "tree ends": 0.852,
+    "root begins": 4.189,
+    "root ends": 1.141,
+    "to the game": 2.831,
+    "all": 16.04
+   },
+   "main_cpu_sec": 10.34,
+   "menu_sec": 78.2
+  },
+  {
+   "tag": "T821",
+   "kind": "release",
+   "fair": false,
+   "other_cores": {
+    "whole": 3.56,
+    "first_ten_sec": 3.42,
+    "last_ten_sec": 4.12
+   },
+   "stages": {
+    "log": 0.604,
+    "game plugin": 2.452,
+    "tree begins": 2.146,
+    "tree ends": 0.655,
+    "root begins": 1.879,
+    "root ends": 0.881,
+    "to the game": 2.466,
+    "all": 11.084
+   },
+   "main_cpu_sec": 7.75,
+   "menu_sec": 68.8
+  },
+  {
+   "tag": "T822",
+   "kind": "candidate",
+   "fair": false,
+   "other_cores": {
+    "whole": 8.76,
+    "first_ten_sec": 3.39,
+    "last_ten_sec": 9.08
+   },
+   "stages": {
+    "log": 0.815,
+    "game plugin": 2.016,
+    "tree begins": 3.044,
+    "tree ends": 0.674,
+    "root begins": 3.258,
+    "root ends": 0.792,
+    "to the game": 2.616,
+    "all": 13.214
+   },
+   "main_cpu_sec": 8.53,
+   "menu_sec": 79.0
+  },
+  {
+   "tag": "T823",
+   "kind": "candidate",
+   "fair": false,
+   "other_cores": {
+    "whole": 4.42,
+    "first_ten_sec": 4.73,
+    "last_ten_sec": 4.66
+   },
+   "stages": {
+    "log": 0.945,
+    "game plugin": 2.771,
+    "tree begins": 5.206,
+    "tree ends": 0.921,
+    "root begins": 3.047,
+    "root ends": 1.072,
+    "to the game": 3.192,
+    "all": 17.154
+   },
+   "main_cpu_sec": 11.66,
+   "menu_sec": 85.4,
+   "load_sec": 29.2
+  },
+  {
+   "tag": "T824",
+   "kind": "release",
+   "fair": false,
+   "other_cores": {
+    "whole": 5.23,
+    "first_ten_sec": 3.33,
+    "last_ten_sec": 4.69
+   },
+   "stages": {
+    "log": 0.621,
+    "game plugin": 2.034,
+    "tree begins": 3.259,
+    "tree ends": 0.69,
+    "root begins": 3.503,
+    "root ends": 0.83,
+    "to the game": 2.289,
+    "all": 13.226
+   },
+   "main_cpu_sec": 8.12,
+   "menu_sec": 72.7,
+   "load_sec": 24.7
+  },
+  {
+   "tag": "T825",
+   "kind": "candidate",
+   "fair": true,
+   "other_cores": {
+    "whole": 2.36,
+    "first_ten_sec": 1.8,
+    "last_ten_sec": 1.6
+   },
+   "stages": {
+    "log": 0.635,
+    "game plugin": 1.516,
+    "tree begins": 2.161,
+    "tree ends": 0.68,
+    "root begins": 2.948,
+    "root ends": 0.762,
+    "to the game": 2.072,
+    "all": 10.773
+   },
+   "main_cpu_sec": 7.08,
+   "menu_sec": 66.6
+  },
+  {
+   "tag": "T826",
+   "kind": "release",
+   "fair": true,
+   "other_cores": {
+    "whole": 1.79,
+    "first_ten_sec": 3.78,
+    "last_ten_sec": 1.49
+   },
+   "stages": {
+    "log": 0.825,
+    "game plugin": 2.318,
+    "tree begins": 2.507,
+    "tree ends": 0.745,
+    "root begins": 2.112,
+    "root ends": 0.968,
+    "to the game": 2.856,
+    "all": 12.331
+   },
+   "main_cpu_sec": 8.62,
+   "menu_sec": 70.8
+  },
+  {
+   "tag": "T827",
+   "kind": "candidate",
+   "fair": true,
+   "other_cores": {
+    "whole": 1.9,
+    "first_ten_sec": 2.61,
+    "last_ten_sec": 1.81
+   },
+   "stages": {
+    "log": 0.62,
+    "game plugin": 1.809,
+    "tree begins": 3.498,
+    "tree ends": 0.661,
+    "root begins": 3.027,
+    "root ends": 0.729,
+    "to the game": 2.108,
+    "all": 12.452
+   },
+   "main_cpu_sec": 7.8,
+   "menu_sec": 69.7
+  },
+  {
+   "tag": "T828",
+   "kind": "release",
+   "fair": false,
+   "other_cores": {
+    "whole": 1.94,
+    "first_ten_sec": 2.12,
+    "last_ten_sec": 2.06
+   },
+   "stages": {
+    "log": 0.545,
+    "game plugin": 1.554,
+    "tree begins": 2.022,
+    "tree ends": 0.66,
+    "root begins": 1.477,
+    "root ends": 0.765,
+    "to the game": 2.073,
+    "all": 9.096
+   },
+   "main_cpu_sec": 6.7,
+   "menu_sec": 59.4
+  },
+  {
+   "tag": "T829",
+   "kind": "candidate",
+   "fair": true,
+   "other_cores": {
+    "whole": 1.81,
+    "first_ten_sec": 1.79,
+    "last_ten_sec": 1.8
+   },
+   "stages": {
+    "log": 0.572,
+    "game plugin": 1.524,
+    "tree begins": 2.02,
+    "tree ends": 0.624,
+    "root begins": 1.442,
+    "root ends": 0.767,
+    "to the game": 2.153,
+    "all": 9.101
+   },
+   "main_cpu_sec": 6.72,
+   "menu_sec": 59.8
+  },
+  {
+   "tag": "T830",
+   "kind": "release",
+   "fair": true,
+   "other_cores": {
+    "whole": 1.4,
+    "first_ten_sec": 1.34,
+    "last_ten_sec": 1.44
+   },
+   "stages": {
+    "log": 0.567,
+    "game plugin": 1.543,
+    "tree begins": 1.897,
+    "tree ends": 0.639,
+    "root begins": 1.478,
+    "root ends": 0.774,
+    "to the game": 2.103,
+    "all": 9.001
+   },
+   "main_cpu_sec": 6.72,
+   "menu_sec": 58.1
+  }
+ ]
+}

@@ -6,6 +6,7 @@
  [Parameter(Mandatory)][string]$Qt,
  [Parameter(Mandatory)][string]$Games,
  [Parameter(Mandatory)][string]$Test7,
+ [Parameter(Mandatory)][string]$Earlier,
  [string]$Log,
  [switch]$Screen
 )
@@ -19,6 +20,7 @@ $asm=[Reflection.Assembly]::LoadFile((Resolve-Path -LiteralPath $Tool).Path)
 $names=$asm.GetType('Pins').GetField('Selected').GetValue($null)
 $name=$asm.GetType('CoreInstall').GetField('Name').GetRawConstantValue()
 $plan=$asm.GetType('SetupPlan')
+$trial=$asm.GetType('Pins').GetField('Trial').GetValue($null)['ModOrganizer.exe']
 $io=$asm.GetType('SetupIO')
 $io.GetField('Korean').SetValue($null,$true)
 $utf=New-Object Text.UTF8Encoding($false)
@@ -105,6 +107,9 @@ Add-Type -Namespace Qa -Name Resources -MemberDefinition @'
 [DllImport("kernel32",CharSet=CharSet.Unicode,SetLastError=true)] static extern IntPtr BeginUpdateResourceW(string file,bool clear);
 [DllImport("kernel32",SetLastError=true)] static extern bool UpdateResourceW(IntPtr update,IntPtr type,IntPtr name,ushort language,byte[] data,int size);
 [DllImport("kernel32",SetLastError=true)] static extern bool EndUpdateResourceW(IntPtr update,bool discard);
+[DllImport("kernel32",CharSet=CharSet.Unicode,SetLastError=true)] static extern IntPtr LoadLibraryExW(string file,IntPtr reserved,uint flags);
+[DllImport("kernel32")] public static extern bool FreeLibrary(IntPtr module);
+public static IntPtr Map(string file) { return LoadLibraryExW(file,IntPtr.Zero,0x20); } // A mapped program can be renamed but not deleted.
 public static void AddIcon(string file,byte[] image) {
  IntPtr update=BeginUpdateResourceW(file,false);
  if(update==IntPtr.Zero || !UpdateResourceW(update,(IntPtr)3,(IntPtr)900,1033,image,image.Length) || !EndUpdateResourceW(update,false))
@@ -163,7 +168,7 @@ foreach($key in 'prev','se','ae'){
   Save-Preview 'recommended' $true
   $null=$p.Execute('install',$true)
   $p=New-Plan
-  Assert-Result ($p.Core.Active -and $p.Core.Undo -and $p.KeptOrganizer -and !$p.Mo -and $p.Us -eq 4 -and $p.UndoOptions -and !$p.OptionError) 'recommended installation'
+  Assert-Result ($p.Core.Active -and $p.Core.Undo -and $p.KeptOrganizer -and !$p.Mo -and $p.Us -eq 4 -and $p.UndoOptions -and !$p.OptionError -and !$p.OfferUpdate) 'recommended installation'
   Assert-Result ((Get-FileHash $exe).Hash -eq (Get-FileHash "$source\ModOrganizer.exe").Hash) 'changed MO2'
   Save-Preview 'retained' $true
   # MO2 itself was not replaced here. A new icon on it must not look like a damaged install.
@@ -205,6 +210,15 @@ foreach($key in 'prev','se','ae'){
  Assert-Result ((Read-Text $other) -eq '# other') 'other profile modified'
  Test-Rejected {$p.Execute('install',$true)}
  if($key -eq 'ae'){
+  # An update of all five files must not end in the recommended four.
+  [IO.File]::Copy($Earlier,$exe,$true)
+  $p=New-Plan
+  Assert-Result ($p.RecommendStock -and $p.OfferUpdate -and $p.CanStart($true)) 'no update on 1.7.104'
+  Save-Preview 'update' $true
+  Save-Preview 'updateenglish' $false
+  $null=$p.Execute('install',$true)
+  $p=New-Plan
+  Assert-Result ((Get-FileHash $exe).Hash -eq $trial -and $p.Mo -eq 1 -and $p.Us -eq 4 -and $p.UndoOptions -and !$p.OptionError -and !$p.OfferUpdate) 'update on 1.7.104'
   $null=$p.Execute('restore-core',$false)
   $p=New-Plan
   Assert-Result ($p.CanStart($false) -and !$p.CanStart($true) -and $p.UndoOptions) 'existing 5/5 not recognized'
@@ -372,6 +386,100 @@ $null=$p.Execute('restore-options',$false);$null=(New-Plan).Execute('restore-cor
 foreach($n in $names){Assert-Result ((Get-FileHash "$dir\$n").Hash -eq $before[$n]) "pack restore $n"}
 Assert-Result ((Get-FileHash $list).Hash -eq $originalList -and (New-Plan).CanStart($true)) 'pack restore'
 'PASS separate folders and changed icons, full install, icon changed again, own icon restored byte for byte'
+# ModOrganizer.exe of an earlier release. Only that file may change, and the backup still holds the original.
+function Get-Rest{(@(Get-ChildItem -LiteralPath $dir,$files -Recurse -File | Where-Object {$_.FullName -ne $exe} | Sort-Object FullName | ForEach-Object {$_.FullName+' '+(Get-FileHash -LiteralPath $_.FullName).Hash})) -join "`n"}
+function Set-Older([int]$icon){[IO.File]::Copy($Earlier,$exe,$true);if($icon){[Qa.Resources]::AddIcon($exe,(New-Object byte[] $icon))}}
+$older=(Get-FileHash $Earlier).Hash
+$null=(New-Plan).Execute('install',$true)
+Assert-Result ((Get-FileHash $exe).Hash -eq $trial -and $older -ne $trial) 'the earlier file is the new one'
+$rest=Get-Rest
+foreach($icon in 0,30000){
+ Set-Older $icon
+ $old=(Get-FileHash $exe).Hash
+ $p=New-Plan
+ Assert-Result ($p.Core.Active -and $p.OfferUpdate -and !$p.OfferOptions -and $p.Mo -eq 1 -and $p.Us -eq 4 -and $p.UndoOptions -and !$p.OptionError -and $p.CanStart($true) -and !$p.CanStart($false)) "earlier MO2 ($icon): $($p.OptionError)"
+ Assert-Result $p.Facts.Contains("ModOrganizer.exe    적용 (이전판)$(if($icon){' (아이콘 등 변경)'})    $old") 'the copied record hides the earlier MO2'
+ # A file that cannot be replaced leaves everything as it was.
+ $lock=[IO.File]::Open($exe,'Open','Read','Read')
+ try{Test-Rejected {$p.Execute('install',$true)}}finally{$lock.Dispose()}
+ Assert-Result ((Get-FileHash $exe).Hash -eq $old -and (Get-Rest) -ceq $rest) 'a failed update left something behind'
+ $null=(New-Plan).Execute('install',$true)
+ $p=New-Plan
+ Assert-Result ((Get-FileHash $exe).Hash -eq $trial -and (Get-Rest) -ceq $rest -and $p.Mo -eq 1 -and !$p.OfferUpdate -and !$p.CanStart($true) -and !$p.OptionError) "update of the earlier MO2 ($icon)"
+}
+# Together with the core. A failure takes the core back out as well.
+$null=(New-Plan).Execute('restore-core',$false)
+Set-Older 0
+$p=New-Plan
+Assert-Result ($p.Core.CanInstall -and $p.OfferUpdate -and $p.CanStart($true) -and $p.CanStart($false)) 'core and update together'
+$lock=[IO.File]::Open($exe,'Open','Read','Read')
+try{Test-Rejected {$p.Execute('install',$true)}}finally{$lock.Dispose()}
+$p=New-Plan
+Assert-Result ($p.Core.CanInstall -and $p.OfferUpdate -and (Get-FileHash $exe).Hash -eq $older) 'a failed update left the core'
+$null=$p.Execute('install',$false)
+$p=New-Plan
+Assert-Result ($p.Core.Active -and $p.OfferUpdate -and (Get-FileHash $exe).Hash -eq $older) 'the core alone changed MO2'
+$null=$p.Execute('restore-core',$false)
+# Windows may not delete the old file while another program reads it. The update is complete all the same.
+$map=[Qa.Resources]::Map($exe);Assert-Result ($map -ne [IntPtr]::Zero) 'the old MO2 cannot be mapped'
+try{$null=(New-Plan).Execute('install',$true)}finally{$null=[Qa.Resources]::FreeLibrary($map)}
+Assert-Result ((New-Plan).Core.Active -and (Get-FileHash $exe).Hash -eq $trial) 'core and update'
+$left=@(Get-ChildItem "$dir\SkyrimStartupBoost.backup-v1" -Filter *.tmp)
+Assert-Result ($left.Count -eq 1 -and (Get-FileHash $left[0].FullName).Hash -eq $older) 'the old MO2 that was in use'
+[IO.File]::Delete($left[0].FullName)
+# What is not a complete install of an earlier release is not offered an update.
+Set-Older 0
+$bytes=[IO.File]::ReadAllBytes($exe);$bytes[0x1000]=$bytes[0x1000] -bxor 1;[IO.File]::WriteAllBytes($exe,$bytes)
+$p=New-Plan
+Assert-Result ($p.OptionError -and !$p.OfferUpdate) 'changed code in the earlier MO2 accepted'
+Set-Older 0
+$one="$dir\usvfs_x86.dll";$bytes=[IO.File]::ReadAllBytes($one)
+[IO.File]::Copy("$dir\SkyrimStartupBoost.backup-v1\usvfs_x86.dll",$one,$true)
+$p=New-Plan
+Assert-Result ($p.OptionError -and !$p.OfferUpdate -and !$p.CanStart($true)) 'update of a partial install'
+[IO.File]::WriteAllBytes($one,$bytes)
+$save="$dir\SkyrimStartupBoost.backup-v1\ModOrganizer.exe";$bytes=[IO.File]::ReadAllBytes($save)
+foreach($damage in 'missing','changed'){
+ if($damage -eq 'missing'){[IO.File]::Delete($save)}else{Write-Text $save 'bad'}
+ $p=New-Plan
+ Assert-Result ($p.BackupProblem -and !$p.OfferUpdate -and !$p.UndoOptions -and !$p.CanStart($true)) "update without the original ($damage)"
+ Test-Rejected {$p.Execute('install',$true)}
+ Assert-Result ((Get-FileHash $exe).Hash -eq $older) 'updated without the original'
+}
+# A damaged original is not one with another icon. An update or an undo would leave an MO2 that does not start.
+$pe=[BitConverter]::ToInt32($bytes,60)
+foreach($at in 0,($pe+22),($pe+24),($pe+51),($pe+92),($pe+145),($pe+177)){ # MZ, kind, magic, address in memory, subsystem, imports, relocations
+ $bad=[byte[]]$bytes.Clone();$bad[$at]=$bad[$at] -bxor 0x21;[IO.File]::WriteAllBytes($save,$bad)
+ $p=New-Plan
+ Assert-Result ($p.BackupProblem -and !$p.OfferUpdate -and !$p.UndoOptions -and !$p.CanStart($true)) "damaged header of the original accepted at $at"
+ Test-Rejected {$p.Execute('install',$true)};Test-Rejected {$p.Execute('restore-options',$false)}
+ Assert-Result ((Get-FileHash $exe).Hash -eq $older) "changed MO2 beside a damaged original at $at"
+}
+[IO.File]::WriteAllBytes($save,$bytes)
+# Only the file that was checked may be replaced, and only our own file may be deleted. Another program may write there at any time.
+$private=[Reflection.BindingFlags]'NonPublic,Instance';$boost=[Activator]::CreateInstance($asm.GetType('Boost'),[object[]]@($exe))
+$update=$asm.GetType('Boost').GetMethod('Update',$private);$putBack=$asm.GetType('Boost').GetMethod('PutBack',$private)
+$old="$dir\SkyrimStartupBoost.backup-v1\putback.tmp"
+function Get-Aside{@(Get-ChildItem "$dir\SkyrimStartupBoost.backup-v1" -Filter ModOrganizer.exe.*.previous)}
+function Invoke-PutBack{$null=$putBack.Invoke($boost,[object[]]@('ModOrganizer.exe',$old,$trial))}
+$kept=(Get-Aside).Count
+Write-Text $exe 'other';Test-Rejected {$update.Invoke($boost,[object[]]@('ModOrganizer.exe'))}
+Assert-Result ((Read-Text $exe) -eq 'other') 'an unknown file was replaced'
+Set-Older 0;Invoke-PutBack;Assert-Result ((Get-FileHash $exe).Hash -eq $older) 'nothing to put back'
+[IO.File]::WriteAllBytes($exe,$boosted);[IO.File]::Copy($Earlier,$old);Invoke-PutBack
+Assert-Result ((Get-FileHash $exe).Hash -eq $older -and !(Test-Path $old) -and (Get-Aside).Count -eq $kept) 'put back over the new file'
+[IO.File]::Delete($exe);[IO.File]::Copy($Earlier,$old);Invoke-PutBack
+Assert-Result ((Get-FileHash $exe).Hash -eq $older -and !(Test-Path $old) -and (Get-Aside).Count -eq $kept) 'put back to an empty place'
+Write-Text $exe 'other';[IO.File]::Copy($Earlier,$old);Invoke-PutBack
+$aside=@(Get-Aside | Where-Object {(Read-Text $_.FullName) -eq 'other'})
+Assert-Result ((Get-FileHash $exe).Hash -eq $older -and !(Test-Path $old) -and $aside.Count -eq 1) 'put back over an unknown file'
+[IO.File]::Delete($aside[0].FullName)
+# An undo goes from the earlier release straight to the original.
+Assert-Result ((New-Plan).OfferUpdate) 'earlier MO2 before the undo'
+$null=(New-Plan).Execute('restore-options',$false);$null=(New-Plan).Execute('restore-core',$false)
+foreach($n in $names){Assert-Result ((Get-FileHash "$dir\$n").Hash -eq $before[$n]) "undo of an earlier release $n"}
+Assert-Result ((Get-FileHash $list).Hash -eq $originalList -and !(Get-ChildItem "$dir\SkyrimStartupBoost.backup-v1" -Filter *.tmp)) 'undo of an earlier release'
+'PASS update of an earlier MO2 alone and with the core, own icon, failures, partial and damaged installs, undo'
 # Everything except the icon still has to match.
 $bytes=[IO.File]::ReadAllBytes($exe)
 foreach($at in 0x1000,([int]($bytes.Length*0.5))){

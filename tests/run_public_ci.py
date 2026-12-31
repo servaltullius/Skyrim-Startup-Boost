@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from startup.suite import package_nexus as nexus, package_suite as pkg
 
-LOCAL = (  # Classes and tests that need builds, archives or trial records that are not public.
+LOCAL = (  # Classes and tests that need builds, archives, the Qt of MO2 or trial records that are not public.
     'test_beta1_common.MeasuredAssets',
     'test_clients_d3d.ClientsWithD3DCache',
     'test_early.EarlyTests.test_archive',
@@ -17,6 +17,9 @@ LOCAL = (  # Classes and tests that need builds, archives or trial records that 
     'test_kit_archive.LocalArchive',
     'test_mo2.MO2Reports.test_archive',
     'test_mo2.MO2Reports.test_local_launches',
+    'test_mo2_settings_lock.SettingsLock.test_every_use_of_the_settings_is_locked',
+    'test_mo2_settings_lock.SettingsLock.test_one_thread_at_a_time_uses_the_settings',
+    'test_mo2_settings_lock.SettingsLock.test_only_adds_the_lock_to_the_released_build',
     'test_ordered.Ordered.test_transform_scope',
     'test_portability.Portability',
     'test_portable_clients.Clients',

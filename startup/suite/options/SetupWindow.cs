@@ -152,7 +152,8 @@ public sealed class SetupWindow {
     // The game boost cannot be used here, so nothing on the result side may read as if it were.
     bool Refused {get{return plan!=null && !Working && plan.CoreError!=null;}}
     bool SharedProblem {get{return plan!=null && (plan.BackupProblem || (plan.OptionError!=null && (plan.Mo+plan.Us>0 || plan.UndoOptions)));}}
-    bool OfferShared {get{return Usable && plan.OfferOptions && (plan.Core.CanInstall || plan.Core.Active);}}
+    bool OfferShared {get{return Usable && (plan.OfferOptions || plan.OfferUpdate) && (plan.Core.CanInstall || plan.Core.Active);}}
+    bool Updating {get{return WithShared && plan.OfferUpdate;}}
     bool WithShared {get{return OfferShared && shared.IsChecked==true;}}
     bool WithOrganizer {get{return WithShared && (!plan.RecommendStock || organizer.IsChecked==true);}}
     bool Ready {get{return plan!=null && !SharedProblem && plan.CanStart(WithShared);}}
@@ -260,7 +261,7 @@ public sealed class SetupWindow {
             seen=Times(); // Before the plan reads them.
             plan=await Task.Run(()=>new SetupPlan(exe,ini,profile));
             inspectError=error;
-            shared.IsChecked=plan.OfferOptions && plan.Core!=null && (plan.Core.CanInstall?!refused:added);
+            shared.IsChecked=OfferShared && (plan.Core.CanInstall || plan.OfferUpdate?!refused:added);
             organizer.IsChecked=replaced;
         } catch(Exception e) {
             exe=null;plan=null;inspectError=e.Message;
@@ -277,6 +278,7 @@ public sealed class SetupWindow {
         changes.ItemsSource=Changes(what);
         Open(Panel.Review);
     }
+    static string Everyone {get{return T("같은 MO2를 쓰는 다른 게임과 모든 프로필에 적용됩니다.","Applies to every game and profile that uses this MO2.");}}
     IEnumerable<Row> Changes(string what) {
         var c=plan.Core;
         var rows=new List<Row>();
@@ -293,14 +295,20 @@ public sealed class SetupWindow {
                     c.KeepsFolder()?T("그대로 둡니다. 다른 곳에서 쓰거나, 설치 전부터 있었거나, 내용이 바뀐 폴더입니다.","Stays in place. It is used elsewhere, was there before setup, or has changed."):
                     T("백업 폴더로 옮깁니다.","Moves to the backup folder.")});
         }
-        if(what=="restore-options" || install && WithShared) {
+        if(install && Updating)
+            rows.Add(new Row{Name="ModOrganizer.exe",Path=Path.GetDirectoryName(exe)+"\n"+T("원본 백업: ","Original backup: ")+Path.Combine(Path.GetDirectoryName(exe),"SkyrimStartupBoost.backup-v1"),
+                Work=T("이전판의 파일을 새 파일로 바꿉니다. 게임을 띄우는 중에 MO2가 드물게 꺼지던 문제를 고쳤습니다. USVFS 파일과 원본 백업은 그대로 둡니다.",
+                    "Replaces the file of an earlier release. The new one fixes a rare crash of MO2 while it starts the game. The USVFS files and the backup of the original stay as they are."),
+                Caution=Everyone+(!plan.OwnIcon?"":T("\nMO2 아이콘은 기본 모양이 됩니다. 다시 바꾸려면 새 ModOrganizer.exe에 넣으세요. 예전 ModOrganizer.exe로 덮어쓰면 이번에 고친 것이 빠집니다.",
+                    "\nMO2 shows its standard icon after this. To use your icon again, add it to the new ModOrganizer.exe. Copying your old ModOrganizer.exe over it removes the fix."))});
+        else if(what=="restore-options" || install && WithShared) {
             bool four=install?!WithOrganizer:plan.Mo==0;
             var root=Path.GetDirectoryName(exe);
             rows.Add(new Row{Name=four?T("USVFS 파일 4개","Four USVFS files"):T("ModOrganizer.exe와 USVFS 파일 4개","ModOrganizer.exe and four USVFS files"),
                 Path=root+(install?"\n"+T("백업: ","Backup: "):"\n"+T("원본: ","Originals: "))+Path.Combine(root,"SkyrimStartupBoost.backup-v1"),
                 Work=install?T("원본을 백업하고 빠른 버전으로 교체합니다.","Backs up the originals and replaces them with the faster build."):
                     T("백업해 둔 원본으로 되돌립니다.","Puts the backed-up originals back."),
-                Caution=T("같은 MO2를 쓰는 다른 게임과 모든 프로필에 적용됩니다.","Applies to every game and profile that uses this MO2.")+
+                Caution=Everyone+
                     (four || !plan.OwnIcon?"":install?T("\nMO2 아이콘은 기본 모양이 되고, 되돌리면 지금 아이콘으로 돌아옵니다. 설치한 뒤 아이콘을 다시 넣으려면 새 ModOrganizer.exe에 넣으세요. 예전 ModOrganizer.exe로 덮어쓰면 MO2 가속이 풀립니다.",
                         "\nMO2 shows its standard icon until you undo this. To use your icon again, add it to the new ModOrganizer.exe. Copying your old ModOrganizer.exe over it removes the boost."):
                         T("\nMO2 아이콘은 설치하기 전 모양으로 돌아갑니다.","\nMO2 goes back to the icon it had before setup."))});
@@ -310,11 +318,12 @@ public sealed class SetupWindow {
     async void Run() {
         bool options=WithShared && action.StartsWith("install",StringComparison.Ordinal);
         var current=plan;
+        bool update=Updating && current.Core.Active; // Nothing else on this screen would change.
         outcome=failure=null;finished=action;
         Working=true;panel=Panel.Main;Paint();
         try {
             string done=await Task.Run(()=>current.Execute(action,options));
-            outcome=action.StartsWith("restore",StringComparison.Ordinal)?done:null;
+            outcome=update || action.StartsWith("restore",StringComparison.Ordinal)?done:null;
             try {
                 SetupIO.Safe(prefs);
                 Directory.CreateDirectory(Path.GetDirectoryName(prefs));
@@ -332,9 +341,10 @@ public sealed class SetupWindow {
     static void Show(UIElement e,bool visible){e.Visibility=visible?Visibility.Visible:Visibility.Collapsed;}
     static void Name(DependencyObject e,string s){AutomationProperties.SetName(e,s);}
     void Say(string tone,string title,string next){Put(headline,title);headline.Foreground=Tone(tone);Put(hint,next??"");}
-    // WPF may break a line between any two Hangul syllables. A word joiner keeps each word whole.
+    // WPF may break a line between any two Hangul syllables, and before the one that follows a name such as MO2.
+    // A word joiner keeps each word whole.
     static void Put(TextBlock block,string s){block.Text=Whole(s);Name(block,s);}
-    static string Whole(string s){return Regex.Replace(s,@"(?<=[\uAC00-\uD7A3])(?=[\uAC00-\uD7A3.,)])","\u2060");}
+    static string Whole(string s){return Regex.Replace(s,@"(?<=[\uAC00-\uD7A3])(?=[\uAC00-\uD7A3.,)])|(?<=[0-9A-Za-z)])(?=[\uAC00-\uD7A3])","\u2060");}
 
     void Paint() {
         var c=plan==null?null:plan.Core;
@@ -398,9 +408,10 @@ public sealed class SetupWindow {
         View.Cursor=Working?Cursors.AppStarting:null;
     }
     // Full means that everything you chose is in place. The MO2 boost is optional, so leaving it out is complete too.
+    // A file of an earlier release still has to be replaced.
     double Installed() {
-        double core=plan.Core!=null && plan.Core.Active?1:0,files=plan.Mo+plan.Us;
-        return files==0?core:(core+(plan.KeptOrganizer?1:files/5))/2;
+        double core=plan.Core!=null && plan.Core.Active?1:0,files=plan.Mo+plan.Us,current=files-(plan.OldOrganizer?1:0);
+        return files==0?core:(core+(plan.KeptOrganizer?1:current/5))/2;
     }
     void State(TextBlock block,string tone,string text) {
         block.Text=(plan==null || Working?"":tone=="Ash"?"\u25C7  ":"\u25C6  ")+Whole(text);
@@ -427,8 +438,8 @@ public sealed class SetupWindow {
         undoShared.IsEnabled=!Working && plan!=null && plan.Busy==null;
         bool offer=!Working && OfferShared && !Pick;
         Show(shared,offer);
-        Show(organizer,offer && plan.RecommendStock);
-        shared.Content=plan!=null && plan.RecommendStock?T("MO2 가속도 설치 (USVFS만)","Install the MO2 boost too (USVFS only)"):T("MO2 가속도 설치","Install the MO2 boost too");
+        Show(organizer,offer && plan.RecommendStock && !plan.OfferUpdate);
+        shared.Content=plan!=null && plan.OfferUpdate?T("MO2 가속을 새 판으로 바꾸기","Update the MO2 boost"):plan!=null && plan.RecommendStock?T("MO2 가속도 설치 (USVFS만)","Install the MO2 boost too (USVFS only)"):T("MO2 가속도 설치","Install the MO2 boost too");
         organizer.Content=T("MO2 실행 파일도 교체 (메뉴가 늦게 뜰 수 있음)","Replace ModOrganizer.exe too (the menu may open later)");
         organizer.IsEnabled=!Working && WithShared;
         string tone="Ash",text="";
@@ -436,6 +447,7 @@ public sealed class SetupWindow {
         else if(plan==null)text=T("MO2가 게임을 띄우는 시간을 줄입니다. 선택 사항입니다.","Shortens the time MO2 needs to launch the game. Optional.");
         else if(SharedProblem){tone="Health";text=First(plan.OptionError);}
         else if(plan.KeptOrganizer){tone="Stamina";text=T("USVFS 설치됨. MO2는 원본을 유지합니다.","USVFS installed. MO2 stays original.");}
+        else if(plan.OfferUpdate){tone="Septim";text=T("이전판이 설치되어 있습니다. 게임을 띄우는 중에 MO2가 드물게 꺼질 수 있습니다.","Installed by an earlier release. In rare cases its MO2 closes while it starts the game.");}
         else if(plan.Mo+plan.Us==5){tone="Stamina";text=T("설치됨","Installed");}
         else if(plan.OptionError!=null)text=T("지금 쓰는 파일은 지원하는 원본과 달라 바꾸지 않습니다. ","These files differ from the supported originals and stay as they are. ")+
             (plan.Core!=null && (plan.Core.CanInstall || plan.Core.Active)?T("게임 가속은 그대로 쓸 수 있습니다. ","The game boost still works. "):"")+
@@ -575,6 +587,7 @@ public sealed class SetupWindow {
         if(problem!=null || c==null){Say("Health",T("이 프로필에는 설치할 수 없습니다","Setup cannot use this profile"),First(problem));return;}
         if(c.Disabled){Say("Septim",T("게임 가속이 MO2에서 꺼져 있습니다","The game boost is turned off in MO2"),
             T("MO2에서 다시 켜거나, 쓰지 않으려면 되돌리기를 누르세요.","Turn it back on in MO2, or undo it if you no longer want it."));return;}
+        if(outcome!=null && finished=="install"){Say("Frost",T("MO2 가속을 새 판으로 바꿨습니다","MO2 boost updated"),outcome);return;}
         if(outcome!=null){Say("Frost",finished=="restore-core"?T("게임 가속을 되돌렸습니다","Game boost undone"):T("MO2 가속을 되돌렸습니다","MO2 boost undone"),(outcome+" "+(plan.UndoOptions?T("MO2 가속은 아직 설치되어 있습니다.","The MO2 boost is still installed."):
             c.Undo?T("게임 가속은 아직 설치되어 있습니다.","The game boost is still installed."):"")).TrimEnd());return;}
         if(c.Relocated){Say("Septim",T("복제하거나 옮긴 프로필입니다","This profile was copied or moved"),
@@ -583,6 +596,8 @@ public sealed class SetupWindow {
         if(!c.Active){Say("Frost",T("설치할 수 있습니다","Ready to install"),
             plan.OptionError!=null?T("게임 가속만 설치합니다. MO2 파일은 그대로 둡니다.","Installs the game boost only. MO2 files stay as they are."):
             T("설치를 누르면 바꿀 파일을 먼저 보여 주고, 그 파일만 백업합니다.","You will see every file it changes first. Only those files are backed up."));return;}
+        if(Updating){Say("Frost",T("MO2 가속의 새 판이 있습니다","There is an update for the MO2 boost"),
+            T("설치를 누르면 ModOrganizer.exe만 바꿉니다. 게임 가속은 그대로입니다.","Install replaces only ModOrganizer.exe. The game boost stays as it is."));return;}
         if(!plan.Report.Menu){Say("Frost",T("설치했습니다","Installed"),
             T("MO2에서 이 프로필을 고르고 SKSE로 메인 메뉴까지 실행하세요. 게임과 MO2를 닫고 돌아오면 결과가 나옵니다.",
               "In MO2, choose this profile and run SKSE to the main menu. Close both and come back to see the result."));return;}

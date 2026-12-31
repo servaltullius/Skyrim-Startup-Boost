@@ -1,4 +1,4 @@
-# Skyrim Startup Boost – SKSE | RC 17 and previous test releases
+# Skyrim Startup Boost – SKSE | RC 18 and previous test releases
 
 Copyright 2026 servaltullius. Original ActiveStartupSuite code by the author is offered under the GNU General Public License, version 3 or any later version (SPDX GPL-3.0-or-later), without warranty. See [LICENSE](LICENSE). This grant covers the author's code for this integrated plugin, including its original build and integration code. Third-party code retains its original notices, licenses and exceptions. Research and benchmark data are not part of this grant.
 
@@ -13,6 +13,22 @@ The [Windows workflow](.github/workflows/ci.yml) runs for each push to `main` an
 The workflow does not build the setup helper. The helper needs MO2 and USVFS files that are not part of the release.
 
 The [Phase 1 summary](verification/suitePhase1/readme-summary.json) contains only the published [trial measurements](verification/suitePhase1/RESULTS.md#4-실게임-abba) and the timeout note excerpt. CI checks the matching sections in the [package README](startup/suite/docs/README.md) and [project README](README.md). Local runs also check the original summary when available.
+## RC 18 Full · 1.2.4.0
+
+RC 18 has a new `ModOrganizer.exe` and a new setup helper. The SKSE package, its sources, the dependencies and the four USVFS files keep the RC 17 pins, and so do the mod name and the restore record.
+
+In MO2 2.5.2 several threads share the `QSettings` object of `ModOrganizer.ini`. Qt allows that only with a lock. Without one, a thread can read a wrong value, or MO2 closes with `0xc0000374` while it starts the game. `startup/mo2native/settings_lock.py` adds 21 lines to `settings.cpp`, `settingsutilities.h` and `settingsutilities.cpp`, which put a lock around every use of the object. The [results](verification/suitePhase3/RESULTS.md#배포판-mo2에-충돌-고침을-넣은-후보) list the trials.
+
+Build this MO2 with `startup/mo2native/build-refresh.ps1 -Lock`, as [OptionalSources.md](startup/suite/docs/OptionalSources.md) says. `MO2-Refresh-Sources-A6FFB9E9E9.zip` has the sources, and `python -B -X utf8 -m startup.suite.optional_sources build MO2` packs them. A program that you build has another hash, and the helper accepts only the released one.
+
+- `originals.json` has the hash of the new `ModOrganizer.exe` under `boosted` and the one of all earlier releases under `earlier`. Next to each stands the hash of the program without its resources, because users may put their own icon on the file.
+- Setup 15 offers an update if it finds the earlier file, the four USVFS files and an intact backup of the original. It replaces only `ModOrganizer.exe`. If the installed core is not the one of RC 17, the same step replaces the core too. If any part fails, Setup puts everything back.
+- Up to Setup 14 that second hash left out most of the file header, so an original with a damaged header passed as one with a new icon. Setup 15 also covers the header fields that Windows needs to start the program, and it refuses a file whose sections do not fit together.
+- Setup replaces only the file that it has just checked, and it deletes only its own files. Any other file that turns up in the place of `ModOrganizer.exe` stays there or goes to the backup folder.
+- Undo goes from either release straight to the original file. Setup 14 and earlier do not know the new file. They leave it alone and can still undo their own core.
+
+With the RC 17 files in BASE/fullRC17/release/publish and the MO2 and USVFS source archives in BASE/boost/options/sources, create BASE/fullRC18/installer and run `python -B -X utf8 -m startup.suite.options.package_full BASE BASE/fullRC18/installer`. The output is fullRC18/release/github. `qa_full.ps1` and `qa_upgrade.ps1` test the helper on synthetic copies of MO2. `qa_full.ps1` needs the `ModOrganizer.exe` of an earlier release as `-Earlier`.
+
 ## RC 17 Full · 1.2.4.0
 
 RC 17 has a new core and a new setup helper. The version follows 1.2.3.15 because SKSE keeps only four bits for the last number. The dependencies, the core INI and the shared MO2 and USVFS files keep the RC 16 pins. There is no new INI section and no new `SUITE_COMPAT` row. The [results](verification/suitePhase3/RESULTS.md#본체-1240--data-폴더의-목록-나눠-쓰기) list the trials.

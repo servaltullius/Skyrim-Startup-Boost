@@ -6,12 +6,13 @@ from io import BytesIO
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 from tarfile import open as open_tar
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from startup.mo2native.refresh import sources
+from startup.mo2native.settings_lock import sources
 from startup.usvfsOptional2p.package import encode, verify, inputs as usvfs_inputs
 
 
@@ -130,10 +131,10 @@ def mo2(root, assets, vcpkg, registries):
     local = REPO / ".local/moBuild138"
     upstream = local / "out/modorganizer_super"
     original = assets / MO2_ORIGINAL
-    record = EVIDENCE / "mo2native/refresh-always.json"
+    identity = read_json(EVIDENCE / "mo2native/settings-lock.json")["identity"]
     exe = root / "build/modorganizer/ModOrganizer.exe"
-    files = {"binary-identity.json": record.read_bytes()}
-    require(digest(exe.read_bytes()) == read_json(record)["built_sha256"].lower(),
+    files = {"binary-identity.json": json.dumps(identity, indent=2).encode() + b"\n"}
+    require(digest(exe.read_bytes()) == identity["built_sha256"].lower(),
             "MO2 executable drift")
     for name in ("qtbase-v6.7.1.tar.gz", "lz4-v1.9.4.tar.gz"):
         expected = MO2_ASSETS[name]
@@ -151,7 +152,9 @@ def mo2(root, assets, vcpkg, registries):
     staged(files, vcpkg / "downloads/Microsoft-DirectXTex-oct2025.tar.gz",
            "dependencies/DirectXTex-oct2025.tar.gz",
            "d3de2f2de6209dcd468e3d29612488034601cdcc22f6f9976a836ace75f84991")
-    zlib = vcpkg / "packages/zlib_x64-windows-static/share/zlib"
+    # The package that this build linked.
+    linked = re.search(r"^ZROOT:PATH=(.+)$", (root / "build/CMakeCache.txt").read_text(encoding="utf8"), re.M)[1]
+    zlib = Path(linked) / "share/zlib"
     vcpkg_sources(files, [zlib / "vcpkg.spdx.json"], vcpkg, registries)
     files["notices/zlib.txt"] = (zlib / "copyright").read_bytes()
     files["notices/Boost.txt"] = (local / "deps/boost/LICENSE_1_0.txt").read_bytes()
@@ -174,14 +177,14 @@ def mo2(root, assets, vcpkg, registries):
                 files[f"upstream/{component}/{name}"] = body
         files["LICENSE"] = (Path(pristine) / "modorganizer/LICENSE").read_bytes()
         source = Path(pristine) / "modorganizer/src"
-        changed = sources(source, always=True)
+        changed = sources(source)
         expected = file_tree(source)
         for name, generated in changed.items():
             expected[name] = generated.replace("\n", "\r\n").encode()
             files[f"changes/{name}"] = expected[name]
         require(expected == file_tree(root / "src"), "MO2 generated source drift")
-    for name in ("CMakeLists.txt", "build-refresh.ps1", "refresh.py", "prepare.py",
-                 "generate.py", "definitions.py"):
+    for name in ("CMakeLists.txt", "build-refresh.ps1", "settings_lock.py", "refresh.py",
+                 "prepare.py", "generate.py", "definitions.py"):
         name = "startup/mo2native/" + name
         files["build/" + name] = (REPO / name).read_bytes()
     for name in ("archive.def", "uibase.def", "usvfs_x64.def"):
@@ -195,6 +198,8 @@ def mo2(root, assets, vcpkg, registries):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("build", "verify"))
+    parser.add_argument("part", choices=("USVFS", "MO2"),
+                        help="the published USVFS archive holds the notice of its own date, so a new build of it gets another name")
     parser.add_argument("--build-root", type=Path, default=BUILD)
     parser.add_argument("--assets", type=Path)
     parser.add_argument("--vcpkg", type=Path, default=Path.home() / "vcpkg")
@@ -204,20 +209,21 @@ def main():
     root = args.build_root
     assets = args.assets or root / "boost/options/sources"
     registries = (args.vcpkg, args.registry_cache)
-    for name, files in (
-            ("USVFS-2P.1-Sources", usvfs(root / "usvfsOptional2p1", args.vcpkg, registries)),
-            ("MO2-Refresh-Sources", mo2(root / "moAlways", assets, args.vcpkg, registries))):
-        files["NOTICE.md"] = DOC.read_bytes()
-        files["SHA256SUMS"] = "".join(f"{digest(body)}  {path}\n"
-                                      for path, body in sorted(files.items())).encode()
-        data = encode(files)
-        output = assets / f"{name}-{digest(data)[:10].upper()}.zip"
-        if args.mode == "build" and not output.exists():
-            with output.open("xb") as destination:
-                destination.write(data)
-        require(digest(output.read_bytes()) == digest(data), f"Zip drift: {output.name}")
-        verify(output.read_bytes(), files)
-        print(f"{output.name} {digest(data)} {len(data)} bytes {len(files)} entries", flush=True)
+    if args.part == "USVFS":
+        name, files = "USVFS-2P.1-Sources", usvfs(root / "usvfsOptional2p1", args.vcpkg, registries)
+    else:
+        name, files = "MO2-Refresh-Sources", mo2(root / "moLock/lock1", assets, args.vcpkg, registries)
+    files["NOTICE.md"] = DOC.read_bytes()
+    files["SHA256SUMS"] = "".join(f"{digest(body)}  {path}\n"
+                                  for path, body in sorted(files.items())).encode()
+    data = encode(files)
+    output = assets / f"{name}-{digest(data)[:10].upper()}.zip"
+    if args.mode == "build" and not output.exists():
+        with output.open("xb") as destination:
+            destination.write(data)
+    require(digest(output.read_bytes()) == digest(data), f"Zip drift: {output.name}")
+    verify(output.read_bytes(), files)
+    print(f"{output.name} {digest(data)} {len(data)} bytes {len(files)} entries", flush=True)
 
 
 if __name__ == "__main__":

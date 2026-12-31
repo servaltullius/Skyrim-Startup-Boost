@@ -1,16 +1,18 @@
 # 통합 본체 인수인계
 
-2026-12-30 KST 기준이다. 이 문서는 12월 15일에 Phase 2 착수 지시서로 시작했다. 당시의 해시, 명령, 제약은 더 이상 맞지 않으므로 새로 썼다. 이전 내용은 `git log -- HANDOFF_PHASE2_ASTRA.md`에서 볼 수 있다. 회차별 근거는 각 단계의 검증 기록에 있다.
+2026-12-31 KST 기준이다. 이 문서는 12월 15일에 Phase 2 착수 지시서로 시작했다. 당시의 해시, 명령, 제약은 더 이상 맞지 않으므로 새로 썼다. 이전 내용은 `git log -- HANDOFF_PHASE2_ASTRA.md`에서 볼 수 있다. 회차별 근거는 각 단계의 검증 기록에 있다.
 
 ## 현재 상태
 
-배포 기준은 1.2.4.0 RC 17 Full이다. Steam 1.5.97, 1.6.1170, 1.7.104를 지원한다. 여러 모드와 게임이 시작하면서 `Data` 맨 위 폴더를 각자 읽는 대신, 본체가 모드용과 게임용으로 한 번씩 읽은 목록을 쓴다. 세 게임 버전에서 원래 결과와 다른 답이 없었다. 권장하는 구성(CRDW와 Full)의 1.6.1170 대형 프로필에서 메뉴까지의 평균이 RC 16의 60.4초에서 58.3초로 줄었다. 다른 작업 뒤의 첫 실행은 더 오래 걸린다. CRDW를 쓸 수 있는 버전에는 CRDW를 계속 권한다. INI는 `RC14.ini`, 의존성은 RC 15의 것 그대로다. [설치 안내](startup/suite/options/Full.md) · [본체 안내](startup/suite/docs/RC17.md) · [검증](verification/suitePhase3/RESULTS.md#rc-17-full-본체-1240-도우미-14) · [본체의 회차](verification/suitePhase3/RESULTS.md#본체-1240--data-폴더의-목록-나눠-쓰기) · [바뀐 것](BUILD-BOOST.md#rc-17-full--1240)
+배포 기준은 1.2.4.0 RC 18 Full이다. 본체와 USVFS 파일은 RC 17의 것이고, MO2가 게임을 띄우는 중에 드물게 꺼지는 결함을 고친 `ModOrganizer.exe`와 도우미 15가 새로 들어간다. [검증](verification/suitePhase3/RESULTS.md#rc-18-full-도우미-15) · [바뀐 것](BUILD-BOOST.md#rc-18-full--1240)
 
-공개된 최신판은 [1.2.4.0 RC 17 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.4.0-rc.17) 사전 릴리스다(2026-12-30). 앞선 판은 [1.2.3.15 RC 16 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.15-rc.16)(2026-12-29), [1.2.3.14 RC 15 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.14-rc.15)(2026-12-29), [1.2.3.13 RC 14 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.13-rc.14)(2026-12-27), [1.2.3.12 RC 13 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.12-rc.13)(2026-12-26), [1.2.3.11 RC 12 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.11-rc.12)(2026-12-26), [1.2.3.9 RC 11 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.9-rc.11)(2026-12-25), [1.2.3.9 RC 10 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.9-rc.10)(2026-12-25)과 [1.2.3.8 RC 9 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.8-rc.9)이다(2026-12-23). RC 4부터 RC 7까지는 본체 1.2.3.6을 함께 쓴다.
+본체 1.2.4.0은 RC 17에서 나왔다. Steam 1.5.97, 1.6.1170, 1.7.104를 지원한다. 여러 모드와 게임이 시작하면서 `Data` 맨 위 폴더를 각자 읽는 대신, 본체가 모드용과 게임용으로 한 번씩 읽은 목록을 쓴다. 세 게임 버전에서 원래 결과와 다른 답이 없었다. 권장하는 구성(CRDW와 Full)의 1.6.1170 대형 프로필에서 메뉴까지의 평균이 RC 16의 60.4초에서 58.3초로 줄었다. 다른 작업 뒤의 첫 실행은 더 오래 걸린다. CRDW를 쓸 수 있는 버전에는 CRDW를 계속 권한다. INI는 `RC14.ini`, 의존성은 RC 15의 것 그대로다. [설치 안내](startup/suite/options/Full.md) · [본체 안내](startup/suite/docs/RC17.md) · [검증](verification/suitePhase3/RESULTS.md#rc-17-full-본체-1240-도우미-14) · [본체의 회차](verification/suitePhase3/RESULTS.md#본체-1240--data-폴더의-목록-나눠-쓰기) · [바뀐 것](BUILD-BOOST.md#rc-17-full--1240)
+
+공개된 최신판은 [1.2.4.0 RC 18 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.4.0-rc.18) 사전 릴리스다(2026-12-31). 앞선 판은 [1.2.4.0 RC 17 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.4.0-rc.17)(2026-12-30), [1.2.3.15 RC 16 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.15-rc.16)(2026-12-29), [1.2.3.14 RC 15 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.14-rc.15)(2026-12-29), [1.2.3.13 RC 14 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.13-rc.14)(2026-12-27), [1.2.3.12 RC 13 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.12-rc.13)(2026-12-26), [1.2.3.11 RC 12 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.11-rc.12)(2026-12-26), [1.2.3.9 RC 11 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.9-rc.11)(2026-12-25), [1.2.3.9 RC 10 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.9-rc.10)(2026-12-25)과 [1.2.3.8 RC 9 Full](https://github.com/servaltullius/Skyrim-Startup-Boost/releases/tag/v1.2.3.8-rc.9)이다(2026-12-23). RC 4부터 RC 7까지는 본체 1.2.3.6을 함께 쓴다.
 
 | 구성 | 파일 | SHA-256 |
 |---|---|---|
-| RC 17 본체 DLL | `ActiveStartupSuite.dll` | `B9978C59DCC6E7677F2A0BA713C15C18F13E8A2C9D4B303558BE0D03BE40050E` |
+| RC 17·RC 18 본체 DLL | `ActiveStartupSuite.dll` | `B9978C59DCC6E7677F2A0BA713C15C18F13E8A2C9D4B303558BE0D03BE40050E` |
 | RC 16 본체 DLL | `ActiveStartupSuite.dll` | `38065A55E31C3F6A39631064EF91985D523489DFD689C3D19775B2B96F15AC26` |
 | RC 15 본체 DLL | `ActiveStartupSuite.dll` | `65E51797F149A65B6BD1AF4D6BBF2CE0D21AB6BF0CA5C386E8898FF431F7794E` |
 | RC 14 본체 DLL | `ActiveStartupSuite.dll` | `FA79998EC99E9C330966186423C6BA12B28F4FF6DE5011128856C1D59EB0B6E2` |
@@ -19,8 +21,9 @@
 | RC 10·RC 11 본체 DLL | `ActiveStartupSuite.dll` | `F1C39A5E4C7112F13EC9128510398F5F8F3633F92F4F45EE22D6FBC55CCB12FC` |
 | RC 8·RC 9 본체 DLL | `ActiveStartupSuite.dll` | `C4BFAA9B9AD0EA1EB75269AFAE1E2EC78DE8A2273C492F263090930E5833647A` |
 | RC 4~RC 7 본체 DLL | `ActiveStartupSuite.dll` | `3F0164C0B5D8483DF49E72FA85A86EA00915664228DBB8C7676A4FE4B759E47A` |
-| RC 14~RC 17 본체 INI | `ActiveStartupSuite.ini` | `312D33091D19DE0288167A0C6A58C08B9F480B4115AC44A595CF663DBF290CE8` |
+| RC 14~RC 18 본체 INI | `ActiveStartupSuite.ini` | `312D33091D19DE0288167A0C6A58C08B9F480B4115AC44A595CF663DBF290CE8` |
 | RC 13까지의 본체 INI | `ActiveStartupSuite.ini` | `8CBC8B2402DB5076EA5D59B33D4C2A7888B60F72892D9985FE4D6F07F1C45D16` |
+| RC 18 Full ZIP | `Boost-Full-1.2.4.0-rc.18.zip` | `C126D3DC06823401C719300C39C8B7DE374CA4927090C24F0541CD50F19860B9` |
 | RC 17 Full ZIP | `Boost-Full-1.2.4.0-rc.17.zip` | `BE6E7C566E6ACDEDC8403852B06009CCD540DFAABF4193E5D14DF546457B840A` |
 | RC 16 Full ZIP | `Boost-Full-1.2.3.15-rc.16.zip` | `5068D2DC49066220D4FF9B9FC53FA555104C0AB9841407137E10DEA806589DD2` |
 | RC 15 Full ZIP | `Boost-Full-1.2.3.14-rc.15.zip` | `26960C7D22FF9727C2ED9A3CD3BBB8E9F4A58E60A07C3AD01F54BB0A6DB141E9` |
@@ -32,7 +35,8 @@
 | RC 9 Full ZIP | `Boost-Full-1.2.3.8-rc.9.zip` | `1BEB520069D0ECE5E53806C42DC512D31D378D1B015118A01BA8D2472914D14A` |
 | RC 8 Full ZIP | `Boost-Full-1.2.3.8-rc.8.zip` | `F42185504E06751A3939C5916EC4DAAAF702CE5A239AC5EF091101221140B557` |
 | RC 7 Full ZIP | `Boost-Full-1.2.3.6-rc.7.zip` | `4BE636CAFD0987AC2FA6ECF773CE8A28EB97A45044B44D5FE33FB19F7F4CA26B` |
-| 선택 옵션 MO2 | `ModOrganizer.exe` | `73F34ADE32E5100B83116F0837B90EB080FCB726F8FAFD2AC93757FA1371C1A8` |
+| RC 18 선택 옵션 MO2 | `ModOrganizer.exe` | `2BEC3556E6DEF644ADE6D5C7AB5DB031EFAD8CB1D72B16D388489A2D912D2C52` |
+| RC 17까지의 선택 옵션 MO2 | `ModOrganizer.exe` | `73F34ADE32E5100B83116F0837B90EB080FCB726F8FAFD2AC93757FA1371C1A8` |
 
 공용 파일과 본체 1.2.3.6은 대형 프로필(플러그인 4,261개)에서 기능, 저장·재로드, 복구 시험을 통과했다. 시간은 RC 2와 한 짝만 비교했다. [기록](verification/suitePhase3/RESULTS.md#rc-6-full-대형-프로필) 본체 1.2.3.7은 같은 프로필에서 이미지 전수 대조와 이전판 위 설치, 첫 로드, 되돌리기를 통과했다(T394, T399). 저장·재로드는 격리한 1.5.97과 1.7.104에서만 다시 확인했다. 본체 1.2.3.8도 같은 프로필에서 첫 로드까지 통과했다. 지금 모드로는 T417, 이전 모드 버전 아홉 개로는 T418(전수 대조)과 T419(가속)이다. T414~T416은 다시 빌드하기 전의 본체다. 본체 1.2.3.9도 지금 모드로 첫 로드까지 통과했다(T429). T427과 T428은 종료 보호를 고치는 중의 본체다.
 
@@ -68,7 +72,7 @@ RC 8 Full의 적용 전후는 대형 프로필에서 번갈아 3번씩 쟀다. �
 
 ## 빌드와 검사
 
-[빌드 안내](BUILD-BOOST.md)의 RC 17, RC 16, RC 15, RC 14, RC 13, RC 12, RC 11, RC 10, RC 8, RC 7, Test 6 절을 차례로 읽는다. VS 2026의 MSVC 14.50과 별도 빌드 루트를 쓴다. 다시 빌드한 DLL은 해시가 달라질 수 있으며 패키지 도구는 실측한 해시만 받는다. 본체를 바꾸면 세 런타임 시험과 대형 프로필 시험을 다시 한 뒤 고정 해시를 갱신한다.
+[빌드 안내](BUILD-BOOST.md)의 RC 18, RC 17, RC 16, RC 15, RC 14, RC 13, RC 12, RC 11, RC 10, RC 8, RC 7, Test 6 절을 차례로 읽는다. VS 2026의 MSVC 14.50과 별도 빌드 루트를 쓴다. 다시 빌드한 DLL은 해시가 달라질 수 있으며 패키지 도구는 실측한 해시만 받는다. 본체를 바꾸면 세 런타임 시험과 대형 프로필 시험을 다시 한 뒤 고정 해시를 갱신한다.
 
 ```powershell
 python -B -X utf8 -m unittest discover -s tests -p "test_*.py"

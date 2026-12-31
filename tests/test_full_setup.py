@@ -47,13 +47,13 @@ class FullSetupTests(unittest.TestCase):
 
     def test_core_and_helper_belong_together(self):
         """The mod folder and the recovery record are named after the core they belong to."""
-        self.assertEqual(full.FULL, "Boost-Full-1.2.4.0-rc.17.zip")
+        self.assertEqual(full.FULL, "Boost-Full-1.2.4.0-rc.18.zip")
         self.assertEqual(full.CORE, "Skyrim-Startup-Boost-SKSE-1.2.4.0-rc.17-MO2.zip")
         self.assertTrue({"RunResults.cs", "SetupScene.cs", "SetupWindow.cs"} <= set(full.CS))
         core = (full.SOURCE / "Setup.cs").read_text(encoding="utf8")
         for marker in ("SKSE 1.2.4.0 RC 17", "SkyrimStartupBoost-1240.restore", "SSB-RC17-1"):
             self.assertIn(marker, core)
-        self.assertIn("Full 1.2.4.0 RC 17", (full.SOURCE / "Full.md").read_text(encoding="utf8"))
+        self.assertIn("Full 1.2.4.0 RC 18", (full.SOURCE / "Full.md").read_text(encoding="utf8"))
 
     def test_core_substitution_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -88,6 +88,10 @@ class FullSetupTests(unittest.TestCase):
             self.assertEqual(pair in sound, old != full.nexus.RC14)  # Undo warns about RC 14 and older ones.
         for h in full.opts.release_trials().values():
             self.assertIn(h, source)
-        self.assertIn('Release = "1.2.4.0 RC 17"', source)
-        for original, program in {**full.opts.load_programs(), **full.opts.load_boosted(full.opts.release_trials())}.items():
+        self.assertIn('Release = "1.2.4.0 RC 18"', source)
+        trials = full.opts.release_trials()
+        earlier, older = full.opts.load_earlier(trials)
+        self.assertEqual(set(earlier["ModOrganizer.exe"]), set(full.OLDER_MO2))
+        self.assertIn(f'{{"ModOrganizer.exe", new string[]{{"{earlier["ModOrganizer.exe"][0]}"}}}}', source)
+        for original, program in {**full.opts.load_programs(), **full.opts.load_boosted(trials), **older}.items():
             self.assertIn(f'{{"{original}", "{program}"}}', source)

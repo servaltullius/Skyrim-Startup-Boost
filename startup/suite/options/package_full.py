@@ -1,6 +1,7 @@
-"""Build the offline RC 17 installer and publishable Full kit from pinned packages.
+"""Build the offline RC 18 installer and publishable Full kit from pinned packages.
 Run from repo root with Python -m startup.suite.options.package_full BASE OUT.
-RC 17 ships the core 1.2.4.0 with Setup 14. Everything is read from and written to fullRC17/release.
+RC 18 ships the core 1.2.4.0 of RC 17 with Setup 15 and a new ModOrganizer.exe. The core packages come from
+fullRC17/release, the result goes to fullRC18/release.
 """
 import argparse
 import hashlib
@@ -16,7 +17,7 @@ from startup.suite.options import build_options as opts
 
 SOURCE = Path(__file__).parent
 EXE = "설치 시작 - Start Setup.exe"
-FULL = "Boost-Full-1.2.4.0-rc.17.zip"
+FULL = "Boost-Full-1.2.4.0-rc.18.zip"
 CORE = "Skyrim-Startup-Boost-SKSE-1.2.4.0-rc.17-MO2.zip"
 CS = ("Boost.cs", "Setup.cs", "SetupPlan.cs", "RunResults.cs", "SetupScene.cs", "SetupWindow.cs")
 ASSETS = ("SetupWindow.xaml", "Setup.ico")  # Embedded in the EXE.
@@ -24,9 +25,10 @@ INPUTS = {
     CORE: "f8296f8c5a8a8a429b30fe9a2166b2da59027c6b894d9d323b059b514c45196f",
     "Boost-1.2.4.0-rc.17-Sources.zip": "6e40030cc79864b098c2a38bb38b1f6850acd1b69adbd7f1e4792fa1235b5a5d",
     "Boost-Dependencies-1.2.3.14.zip": "42726d5dfce844329c7ffdc6f58ca026568081526e8eae737d8b114aef957a8e",
-    "MO2-Refresh-Sources-B431433C54.zip": "b431433c54e90901230d875a975a3dd247d7162fafdf4619fd8882c53aaed8f8",
+    "MO2-Refresh-Sources-A6FFB9E9E9.zip": "a6ffb9e9e94f5e80b30addca358c65204b96ab5b38dab73474aa14c25d147c8a",
     "USVFS-2P.1-Sources-CDA6FB205B.zip": "cda6fb205b5080a4fb4980ae60c7ae2cdbafdf04accae94329d82a6d72eaca57",
 }
+OLDER_MO2 = {"73F34ADE32E5100B83116F0837B90EB080FCB726F8FAFD2AC93757FA1371C1A8": "moAlways/build/modorganizer/ModOrganizer.exe"}
 OLD = "6610efd8b8f568b35a786808bd3a33c8c175c2de503bb53edf9653396e63f54e"
 
 
@@ -47,8 +49,9 @@ def pins(core):
     require(opts.sha(core).lower() == INPUTS[CORE], "Core package drift")
     trials = opts.release_trials()
     originals, labels = opts.load_originals(trials)
-    head = opts.pins_source("MO2 Refresh + USVFS 2P.1", "1.2.4.0 RC 17",
-                            list(trials), originals, trials, labels, {**opts.load_programs(), **opts.load_boosted(trials)})
+    earlier, older = opts.load_earlier(trials)
+    head = opts.pins_source("MO2 Refresh + USVFS 2P.1", "1.2.4.0 RC 18", list(trials), originals, trials, labels,
+                            {**opts.load_programs(), **opts.load_boosted(trials), **older}, earlier)
     with zipfile.ZipFile(core) as archive:
         files = {n: digest(archive.read(n)).upper() for n in archive.namelist()}
     previous = [nexus.BUILDS[v] + " " + ini for v, ini in (
@@ -86,11 +89,11 @@ def build(base, dest, core):
     trials = opts.release_trials()
     opts.load_originals(trials, base / "manager5/originals")
     opts.load_programs(base / "manager5/originals")
-    resources = {n: base / ("moAlways/build/modorganizer" if n == "ModOrganizer.exe"
-                             else "usvfsOptional2p1/candidate") / n for n in trials}
+    resources = {n: base / (opts.MO2 if n == "ModOrganizer.exe" else "usvfsOptional2p1/candidate") / n for n in trials}
     for name, file in resources.items():
         require(opts.sha(file) == trials[name], name)
     opts.load_boosted(trials, resources)
+    opts.load_earlier(trials, {digest: base / file for digest, file in OLDER_MO2.items()})
     resources["Core.zip"] = core
     resources.update({n: SOURCE / n for n in ASSETS})
     generated = dest / "Pins.cs"
@@ -109,11 +112,11 @@ def build(base, dest, core):
 
 def package(base, dest, release):
     prior = base / "release7/publish"
-    out = base / "fullRC17/release/github"
+    out = base / "fullRC18/release/github"
     out.mkdir(parents=True, exist_ok=True)
     require({p.name for p in out.iterdir()} <= {*INPUTS, FULL, "SHA256.txt"}, "Unexpected public files")
     for n, expected in INPUTS.items():
-        src = (prior if n.startswith(("MO2-", "USVFS-")) else release / "publish") / n
+        src = (base / "boost/options/sources" if n.startswith(("MO2-", "USVFS-")) else release / "publish") / n
         require(opts.sha(src).lower() == expected, n)
         if not (out / n).exists():
             shutil.copyfile(src, out / n)
@@ -131,12 +134,13 @@ def package(base, dest, release):
     payload["Docs/Manager/Pins.cs"] = (dest / "Pins.cs").read_bytes()
     payload["Manual/" + CORE] = (out / CORE).read_bytes()
     payload["Docs/RC17.md"] = (SOURCE.parent / "docs/RC17.md").read_bytes()
+    payload["Docs/NOTICE.md"] = (SOURCE.parent / "docs/OptionalSources.md").read_bytes()
     payload["README.md"] = (SOURCE / "Full.md").read_bytes()
     payload[EXE] = (dest / EXE).read_bytes()
     payload["SHA256.txt"] = "".join(digest(payload[n]) + "  " + n + "\n" for n in sorted(payload)).encode()
     with zipfile.ZipFile(out / FULL, "w") as z:
         for name in [EXE, *sorted(set(payload) - {EXE})]:
-            z.writestr(zipfile.ZipInfo(name, (2026, 12, 30, 0, 0, 0)), payload[name], zipfile.ZIP_DEFLATED, 9)
+            z.writestr(zipfile.ZipInfo(name, (2026, 12, 31, 0, 0, 0)), payload[name], zipfile.ZIP_DEFLATED, 9)
     with zipfile.ZipFile(out / FULL) as z:
         require(len(z.infolist()) == len(payload) and all(z.read(n) == data for n, data in payload.items()),
                 "Full payload mismatch")

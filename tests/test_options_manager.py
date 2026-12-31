@@ -15,9 +15,10 @@ class OriginalsTests(unittest.TestCase):
     def test_generated_pins_allow_the_public_usvfs_originals_and_one_mo2_exe(self):
         trials = build_options.release_trials()
         originals, labels = build_options.load_originals(trials)
-        pins = build_options.pins_source('Full options', 'TEST 05', trials, originals, trials, labels, build_options.load_programs())
+        earlier, _ = build_options.load_earlier(trials)
+        pins = build_options.pins_source('Full options', 'TEST 05', trials, originals, trials, labels, build_options.load_programs(), earlier)
         old_usvfs = json.loads(Path('verification/usvfsOptional2p/revision1/identity.json').read_bytes())
-        old_mo2 = json.loads(Path('verification/mo2native/refresh-always.json').read_bytes())
+        old_mo2, new_mo2 = (json.loads(Path('verification/mo2native', f).read_bytes()) for f in ('refresh-always.json', 'settings-lock.json'))
         self.assertIn('public const string Release = "TEST 05";', pins)
         self.assertIn('Dictionary<string, string[]> Originals', pins)
         self.assertIn('Dictionary<string, string> Trial', pins)
@@ -32,6 +33,12 @@ class OriginalsTests(unittest.TestCase):
             self.assertIn(f'{{"{name}", new string[]{{{accepted}}}}}', pins)
             self.assertIn(f'{{"{name}", "{item["candidate"]["sha256"]}"}}', pins)
         self.assertIn(f'{{"ModOrganizer.exe", new string[]{{"{old_mo2["stock_sha256"]}"}}}}', pins)
+        self.assertIn(f'{{"ModOrganizer.exe", "{new_mo2["identity"]["built_sha256"]}"}}', pins)
+        # The launcher of the releases before is known by name, and no USVFS file has an earlier release.
+        self.assertIn('Dictionary<string, string[]> Earlier', pins)
+        self.assertEqual(earlier, {name: [old_mo2['built_sha256']] if name == 'ModOrganizer.exe' else [] for name in trials})
+        self.assertIn(f'{{"ModOrganizer.exe", new string[]{{"{old_mo2["built_sha256"]}"}}}}', pins)
+        self.assertIn('{"usvfs_x64.dll", new string[]{}}', pins)
         self.assertIn('"USVFS 0.5.7.2-pr99-alpha.9"', pins)
         self.assertIn('"MO2 2.5.2 official"', pins)
 
@@ -68,8 +75,9 @@ def program(parts, entry=0x1010, built=7):
     for i, (name, (address, content)) in enumerate(parts.items()):
         struct.pack_into("<8s4I", head, table + 40 * i, name.encode(), len(content), address, len(content), start + len(body))
         body += content
-        if name == ".rsrc":
-            struct.pack_into("<2I", head, 0x80 + 24 + 128, address, len(content))
+        for section, directory in ((".rsrc", 128), (".reloc", 152)):
+            if name == section:
+                struct.pack_into("<2I", head, 0x80 + 24 + directory, address, len(content))
     return bytes(head) + body
 
 
@@ -96,6 +104,20 @@ class ProgramHashTests(unittest.TestCase):
             self.assertNotEqual(build_options.program_hash(program(parts, entry=0x1011)), expected)
             self.assertNotEqual(build_options.program_hash(program(parts, built=8)), expected)
 
+    def test_a_damaged_header_is_another_program(self):
+        data, optional = program(self.parts(random.Random(4))), 0x80 + 24
+        expected = build_options.program_hash(data)
+
+        def flipped(at):
+            return build_options.program_hash(data[:at] + bytes([data[at] ^ 0x21]) + data[at + 1:])
+
+        # Data size, size in memory, checksum, protections, resources, signature and debug information.
+        for at in (8, 56, 64, 70, 132, 144, 160):
+            self.assertEqual(flipped(optional + at), expected, at)
+        fields = [optional + start + i for start, length in build_options.FIELDS for i in range(length)]
+        for at in (0x80 + 22, optional, *fields, optional + 153, optional + 240 + 36):  # Kind, relocations and access rights of .text
+            self.assertNotEqual(flipped(at), expected, at)
+
     def test_only_mo2_itself_may_have_another_icon(self):
         data = json.loads(build_options.ORIGINALS.read_bytes())
         self.assertEqual(set(data["programs"]), {"ModOrganizer.exe"})
@@ -112,6 +134,31 @@ class ProgramHashTests(unittest.TestCase):
             file.write_bytes(program(self.parts(random.Random(2))))
             with self.assertRaisesRegex(ValueError, f"Unexpected boosted program: {name}"):
                 build_options.load_boosted(trials, {name: file})
+
+    def test_an_earlier_release_has_its_own_hashes(self):
+        name, rng = "ModOrganizer.exe", random.Random(3)
+        old, new = (program(self.parts(rng)) for _ in range(2))
+        trials = {name: pkg.digest(new), "usvfs_x64.dll": pkg.digest(b"usvfs")}
+        with TemporaryDirectory() as folder:
+            file, manifest = Path(folder) / name, Path(folder) / "originals.json"
+            file.write_bytes(old)
+
+            def load(files, known=None):
+                manifest.write_text(json.dumps({"earlier": known or {name: {pkg.digest(old): build_options.program_hash(old)}}}), encoding="utf-8")
+                return build_options.load_earlier(trials, files, manifest=manifest)
+
+            self.assertEqual(load({pkg.digest(old): file}), ({name: [pkg.digest(old)], "usvfs_x64.dll": []},
+                                                              {pkg.digest(old): build_options.program_hash(old)}))
+            for wrong in ({name: {pkg.digest(new): build_options.program_hash(new)}}, {name: {"0": "0"}}):
+                with self.assertRaisesRegex(ValueError, f"Invalid earlier hash: {name}"):
+                    load(None, wrong)
+            with self.assertRaisesRegex(ValueError, "Unknown earlier file"):
+                load(None, {"other.exe": {}})
+            file.write_bytes(new)
+            with self.assertRaisesRegex(ValueError, f"Unexpected earlier program: {name}"):
+                load({pkg.digest(old): file})
+            manifest.write_text("{}", encoding="utf-8")
+            self.assertEqual(build_options.load_earlier(trials, manifest=manifest), ({n: [] for n in trials}, {}))
 
     def test_manifest_must_match_the_original_program(self):
         name, source = "ModOrganizer.exe", "mo2-2.5.2-official"

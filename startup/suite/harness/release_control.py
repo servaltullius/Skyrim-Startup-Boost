@@ -16,6 +16,21 @@ def pins():
     return {n: (v.lower(), originals[n][OFFICIAL].lower()) for n, v in installed.items()}
 
 
+def earlier():
+    """The hashes that earlier releases installed under the same names."""
+    known = read(live.HERE.parent / "options/originals.json").get("earlier", {})
+    return {n: {h.lower() for h in hashes} for n, hashes in known.items()}
+
+
+def recorded(trial):
+    """The files that this trial exchanged. It may be older than the present release, but only known files may come back."""
+    pairs, current, older = read(trial.d / "switch.json"), pins(), earlier()
+    require(pairs.keys() == current.keys() and all(
+        stock == current[n][1] and installed in {current[n][0], *older.get(n, ())}
+        for n, (installed, stock) in pairs.items()), "Unknown manager files in the record")
+    return {n: tuple(pairs[n]) for n in current}
+
+
 def check_absent(log):
     rows = decisions(log)
     require(rows.keys() == ROUTES.keys(), "Missing decisions")
@@ -39,7 +54,7 @@ def checked(path, digest):
 def restore(trial):
     trial.own()
     store = exact(trial.d / "manager")
-    for name, (installed, stock) in reversed(list(pins().items())):
+    for name, (installed, stock) in reversed(list(recorded(trial).items())):
         target = exact(trial.root / name)
         held = exact(store / "saved" / name)
         if held.exists():

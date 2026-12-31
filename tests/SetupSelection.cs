@@ -1,5 +1,6 @@
 // Compile with Framework64 csc /codepage:65001 /r:<Full setup EXE> and the WPF assemblies.
-// Run beside that EXE. The only argument is a disposable copy of the 1.7.104 fixture that qa_full.ps1 leaves behind.
+// Run beside that EXE. The arguments are a disposable copy of the 1.7.104 fixture that qa_full.ps1 leaves behind and
+// ModOrganizer.exe of an earlier release.
 // It drives the real window class through choices, installs and undos, and checks what the window says about them.
 using System;
 using System.Collections.Generic;
@@ -19,7 +20,7 @@ using System.Windows.Threading;
 static class SetupSelectionTests {
     const BindingFlags Any=BindingFlags.Instance|BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic;
     static SetupWindow window;
-    static string home,copied;static bool sound;
+    static string home,earlier,copied;static bool sound;
     static int checks;
 
     static void Require(bool ok,string why) {
@@ -161,6 +162,53 @@ static class SetupSelectionTests {
         Require(changes.Contains("USVFS 파일 4개") && !changes.Contains("ModOrganizer.exe와"),"Recommended install listed");
         Click("Go");
         Require(window.Preview.KeptOrganizer && window.Preview.Mo==0 && window.Preview.Us==4,"Recommended install");
+    }
+    // ModOrganizer.exe comes from an earlier release, and the game boost is already installed.
+    static void Update() {
+        const string offer="MO2 가속의 새 판이 있습니다";
+        string mo2=Path.Combine(home,"ModOrganizer.exe");
+        Review("UndoShared");Click("Go");
+        Shared.IsChecked=true;Organizer.IsChecked=true;
+        Review("Go");Click("Go");
+        var now=File.ReadAllBytes(mo2);
+        File.Copy(earlier,mo2,true);
+        Recheck();
+        Require(Headline==offer && Go=="설치" && Shared.IsChecked==true && !Organizer.IsVisible && (string)Shared.Content=="MO2 가속을 새 판으로 바꾸기","No update offered: "+Shared.Content);
+        Require(TextOf("SharedState").Contains("이전판이 설치되어 있습니다") && Part<Button>("UndoShared").IsVisible,"The earlier release is not named: "+TextOf("SharedState"));
+        Require(Part<TextBlock>("SharedState").Text.Contains("MO2\u2060가"),"A line may break inside a word");
+        Require((double)Call("Installed")<1,"The gauge is full before the update");
+        // The result of the last launch comes back when the update is refused.
+        Launch("SUITE_COMPAT feature=KID route=plugin_filter state=active reason=applied checked=26 used=2058 different=0");
+        Require(Headline==offer && Go=="설치","The last launch hides the update");
+        Shared.IsChecked=false;
+        Require(Headline=="모드 기능 1개를 가속했습니다" && Go=="닫기","A refused update hides the result");
+        Recheck();
+        Require(Shared.IsChecked==false && Go=="다시 확인","The refusal is forgotten");
+        Shared.IsChecked=true;
+        string changes=Review("Go");
+        Require(changes.Contains("ModOrganizer.exe") && changes.Contains("원본 백업은 그대로") && !changes.Contains("모드 목록") && !changes.Contains("아이콘"),"Update listed: "+changes);
+        Click("Cancel");
+        double w=window.View.Width,h=window.View.Height;
+        window.View.Width=780;window.View.Height=540;
+        foreach(var language in new[]{"ko","en"}) {
+            window.View.UpdateLayout();
+            foreach(var text in Texts((FrameworkElement)window.View.Content).Where(x=>x.IsVisible && x.TextTrimming==TextTrimming.None))
+                Require(LayoutInformation.GetLayoutClip(text)==null,"Cut text of the update ("+language+"): "+Plain(text.Text));
+            Click("Language");
+        }
+        window.View.Width=w;window.View.Height=h;window.View.UpdateLayout();
+        Require(Shared.IsChecked==true,"The language button drops the update");
+        Review("Go");Click("Go");
+        Require(File.ReadAllBytes(mo2).SequenceEqual(now) && Headline=="MO2 가속을 새 판으로 바꿨습니다" && !Hint.Contains("아직") && Go=="다시 확인","The update");
+        Require(TextOf("SharedState").EndsWith("설치됨") && !Shared.IsVisible,"After the update: "+TextOf("SharedState"));
+        Require((double)Call("Installed")==1,"The gauge after the update");
+        Recheck();
+        Require(Headline=="설치했습니다","The result of the update stays");
+        // Back to the recommended choice for the tests below.
+        Review("UndoShared");Click("Go");
+        Shared.IsChecked=true;
+        Review("Go");Click("Go");
+        Require(window.Preview.KeptOrganizer,"Recommended install after the update");
     }
     static void Results() {
         const string kid="SUITE_COMPAT feature=KID route=plugin_filter state=active reason=applied checked=26 used=2058 different=0";
@@ -428,7 +476,8 @@ static class SetupSelectionTests {
     [STAThread] public static int Main(string[] args) {
         Console.OutputEncoding=Encoding.UTF8;
         home=Path.GetFullPath(args[0]);
-        sound=args.Length>1;  // The previous version in the fixture is one that undo does not warn about.
+        earlier=Path.GetFullPath(args[1]);
+        sound=args.Length>2;  // The previous version in the fixture is one that undo does not warn about.
         SetupIO.Korean=true;
         typeof(SetupWindow).GetField("prefs",Any).SetValue(null,Path.Combine(home,"prefs.txt"));
         // Clicks come from this method, not from a running dispatcher.
@@ -439,7 +488,7 @@ static class SetupSelectionTests {
         window.View.WindowStartupLocation=WindowStartupLocation.Manual;
         window.View.Show();
         try {
-            foreach(var test in new Action[]{Choices,Checklist,SmallWindow,SwitchToRecommended,Results,Reasons,Copies,CopiedProfile,Previews,Failures,Names,DoubleClick}) {
+            foreach(var test in new Action[]{Choices,Checklist,SmallWindow,SwitchToRecommended,Update,Results,Reasons,Copies,CopiedProfile,Previews,Failures,Names,DoubleClick}) {
                 try {test();}catch(Exception e){throw new Exception(test.Method.Name+": "+e.Message,e);}
                 Console.WriteLine("PASS "+test.Method.Name);
             }

@@ -15,6 +15,7 @@ public sealed class SetupPlan {
     public readonly string Facts; // The part of Details that never holds a path or a name: file hashes and parsed records.
     public readonly bool UndoOptions;
     public readonly bool KeptOrganizer;
+    public readonly bool OldOrganizer; // ModOrganizer.exe is the boosted one of an earlier release.
     public readonly bool OwnIcon; // ModOrganizer.exe is the supported or the boosted program with a changed icon.
     public readonly List<string> Supported; // Null when the profile was not read.
     public bool RecommendStock {get{return Core!=null && Core.Runtime=="1.7.104";}}
@@ -34,10 +35,12 @@ public sealed class SetupPlan {
     public readonly bool LogWarning,BackupProblem;
     public readonly string[] FileIssues=new string[2];
     public bool OfferOptions {get{return OptionError==null && Mo+Us==0;}}
+    public bool OfferUpdate {get{return OptionError==null && OldOrganizer;}} // Such a boost is complete, or OptionError says so.
     public bool CanStart(bool withOptions) {
+        bool offer=OfferOptions || OfferUpdate;
         return Busy==null && Core!=null && (Mo+Us==0 || OptionError==null)
-            && (Core.CanInstall || (Core.Active && withOptions && OfferOptions))
-            && (!withOptions || OfferOptions);
+            && (Core.CanInstall || (Core.Active && withOptions && offer))
+            && (!withOptions || offer);
     }
     static string T(string ko,string en){return SetupIO.T(ko,en);}
     public SetupPlan(string exe,string ini,string profile) {
@@ -67,12 +70,14 @@ public sealed class SetupPlan {
                 SetupIO.Safe(backup);
                 string saved=SetupIO.Exists(backup)?SetupIO.FileHash(backup):null;
                 state.AppendLine(n+" "+h+" "+saved);
-                bool applied=Boost.Boosted(n,file,h);
+                string boosted=Boost.Boosted(n,file,h);
+                bool applied=boosted!=null,old=applied && boosted!=Pins.Trial[n];
                 if(applied){if(n=="ModOrganizer.exe")Mo++;else Us++;}
+                if(old)OldOrganizer=true;
                 string label,original=applied?null:Boost.Original(n,file,h);
                 if(applied || original!=null) {
-                    label=applied?T("적용","Applied"):Pins.OriginalNames[original];
-                    if(h!=(original??Pins.Trial[n])){label+=T(" (아이콘 등 변경)"," (edited, such as its icon)");OwnIcon=true;}
+                    label=!applied?Pins.OriginalNames[original]:old?T("적용 (이전판)","Applied (an earlier release)"):T("적용","Applied");
+                    if(h!=(original??boosted)){label+=T(" (아이콘 등 변경)"," (edited, such as its icon)");OwnIcon=true;}
                 } else {
                     string version=System.Diagnostics.FileVersionInfo.GetVersionInfo(file).FileVersion;
                     label=T("미지원","Unsupported")+" ("+(String.IsNullOrWhiteSpace(version)?T("버전 정보 없음","no version"):version)+")";
@@ -303,7 +308,7 @@ public sealed class SetupPlan {
                 if(created)core.Install();
                 if(options) {
                     try {
-                        bool keep=next.RecommendStock && !forceRefresh;
+                        bool keep=next.RecommendStock && !forceRefresh && !next.OfferUpdate;
                         boost.Apply(true,keep);
                         if(keep) {
                             try {SetupIO.Write(next.receipt,SetupIO.Utf.GetBytes(next.StockReceipt(SetupIO.FileHash(Exe))));}
@@ -319,6 +324,8 @@ public sealed class SetupPlan {
                         throw;
                     }
                 }
+                if(options && next.OfferUpdate)return T("다음에 MO2를 열 때부터 새 ModOrganizer.exe를 씁니다. 더 할 일은 없습니다.",
+                    "The new ModOrganizer.exe runs from the next time you open MO2. Nothing else to do.");
                 return T("파일을 적용했습니다. 아래 결과를 확인하세요.","Changes written. Review the checks below.");
             } finally {mutex.ReleaseMutex();}
         }

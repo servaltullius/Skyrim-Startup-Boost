@@ -22,7 +22,7 @@ from .installed_guard import (MISSING, exact_warning, missing_plugins, install_r
                               profile_copy, read, record, redirected, require, restore_file, sha, stamp, verify_pair, without_wsl)
 from .clone import audit
 from .support.pg_cache import SMART_TALK, classification
-from ..options.build_options import release_trials
+from ..options.build_options import load_earlier, release_trials
 from ...engine.combat import INDOOR
 
 sys.path[:] = without_wsl(sys.path)
@@ -286,10 +286,11 @@ def suite_name(profile):
 
 
 def managers():
-    """MO2 builds accepted on the live installation: the released one and both tested successors."""
+    """MO2 builds accepted on the live installation: the released ones and the tested personal ones."""
     tested = HERE.parents[2] / "verification/mo2native"
-    return (release_trials()["ModOrganizer.exe"], read(tested / "readahead.json")["identity"]["built_sha256"],
-            read(tested / "firstrun.json")["final_sha256"])
+    released = release_trials()
+    return (released["ModOrganizer.exe"], *load_earlier(released)[0]["ModOrganizer.exe"], read(tested / "readahead.json")["identity"]["built_sha256"],
+            read(tested / "firstrun.json")["final_sha256"], read(tested / "remember.json")["final_sha256"])
 
 
 def provider(profile, root, name):

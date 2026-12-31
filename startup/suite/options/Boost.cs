@@ -39,39 +39,65 @@ public sealed class Boost {
     string Target(string n) { return Path.Combine(root,n); }
     string Saved(string n) { return Path.Combine(backup,n); }
     static bool Selected(string n) { return Pins.Selected.Contains(n); }
-    // Modpacks put their own icon on ModOrganizer.exe. Such an edit changes only the resources, so compare the program
-    // itself: signature, build time, entry point and every other section. Other header fields and appended data do not count.
-    // Returns null for a file that is not a complete program.
+    // Offset and length of the header fields of a 64-bit program that Windows needs to start it and that a new icon keeps.
+    static readonly int[] Fields={
+        16,4,   // Entry point
+        24,16,  // Address in memory, alignments
+        48,4,   // Version of the subsystem
+        60,4,   // Size of the headers
+        68,2,   // Subsystem
+        72,32,  // Stack and heap
+        108,20, // Number of data directories, exports and imports
+        136,8,  // Exception table
+        156,4,  // Size of the relocations
+        168,72, // The directories behind the debug information
+    };
+    // Modpacks put their own icon on ModOrganizer.exe. Such an edit changes the resources and moves what lies behind them, so
+    // compare the program itself: the fields above and every other section. Fields that a tool may write anew, such as
+    // the checksum, the signature and the protections, and appended data do not count. Returns null for a file that is not a complete program.
     static string ProgramHash(string path) {
         var image=File.ReadAllBytes(path);
         try {
             int header=BitConverter.ToInt32(image,60), optional=header+24;
             int sections=optional+BitConverter.ToUInt16(image,header+20);
-            uint resources=BitConverter.ToUInt32(image,optional+128); // The third data directory of a 64-bit program.
+            uint resources=BitConverter.ToUInt32(image,optional+128), relocations=BitConverter.ToUInt32(image,optional+152);
+            long unit=BitConverter.ToUInt32(image,optional+32), next=0;
+            if (image[0]!='M' || image[1]!='Z' || unit==0) return null;
             using (var sha=SHA256.Create()) {
-                sha.TransformBlock(image,header,12,null,0);     // Signature, machine, number of sections and build time
-                sha.TransformBlock(image,optional+16,4,null,0); // Entry point
+                sha.TransformBlock(image,header,12,null,0);   // Signature, machine, number of sections and build time
+                sha.TransformBlock(image,header+22,4,null,0); // Kind of program
+                for (int i=0; i<Fields.Length; i+=2) sha.TransformBlock(image,optional+Fields[i],Fields[i+1],null,0);
                 for (int i=0, count=BitConverter.ToUInt16(image,header+6); i<count; i++) {
-                    int section=sections+40*i;
-                    if (BitConverter.ToUInt32(image,section+12)==resources) continue;
-                    sha.TransformBlock(image,section,12,null,0); // Name and size in memory
-                    sha.TransformBlock(image,BitConverter.ToInt32(image,section+20),BitConverter.ToInt32(image,section+16),null,0);
+                    int section=sections+40*i, length=BitConverter.ToInt32(image,section+16), start=BitConverter.ToInt32(image,section+20);
+                    uint address=BitConverter.ToUInt32(image,section+12);
+                    if (i>0 && address!=next) return null; // Windows allows no gap between sections.
+                    next=(address+BitConverter.ToUInt32(image,section+8)+unit-1)/unit*unit;
+                    if (address==resources) {
+                        if (start<0 || length<0 || (long)start+length>image.Length) return null;
+                        continue;
+                    }
+                    sha.TransformBlock(image,section,12,null,0);   // Name and size in memory
+                    sha.TransformBlock(image,section+36,4,null,0); // Access rights
+                    sha.TransformBlock(new[]{(byte)(address==relocations?1:0)},0,1,null,0); // A larger icon moves them.
+                    sha.TransformBlock(image,start,length,null,0);
                 }
+                if (BitConverter.ToUInt32(image,optional+56)<next) return null; // Size in memory
                 sha.TransformFinalBlock(image,0,0);
                 return BitConverter.ToString(sha.Hash).Replace("-","");
             }
         } catch (ArgumentException) { return null; }
     }
-    // The supported original that this file is, or null. It has another hash when only its icon was changed.
-    internal static string Original(string n, string path, string hash) {
-        if (Pins.Originals[n].Contains(hash)) return hash;
+    // Which of the known files this one is, or null. It has another hash when only its icon was changed.
+    static string Known(string[] known, string path, string hash) {
+        if (known.Contains(hash)) return hash;
         string program=null;
-        return Pins.Originals[n].FirstOrDefault(h => Pins.Programs.ContainsKey(h) && Pins.Programs[h]==(program=program??ProgramHash(path)));
+        return known.FirstOrDefault(h => Pins.Programs.ContainsKey(h) && Pins.Programs[h]==(program=program??ProgramHash(path)));
     }
-    // The boosted file. ModOrganizer.exe stays recognized when its icon was changed after the install.
-    internal static bool Boosted(string n, string path, string hash) {
-        string program;
-        return hash==Pins.Trial[n] || Pins.Programs.TryGetValue(Pins.Trial[n],out program) && program==ProgramHash(path);
+    // The supported original that this file is, or null.
+    internal static string Original(string n, string path, string hash) { return Known(Pins.Originals[n],path,hash); }
+    // The boosted file that this one is, or null. It may come from an earlier release, and Pins.Trial holds the one of this release.
+    internal static string Boosted(string n, string path, string hash) {
+        return Known(new[]{Pins.Trial[n]}.Concat(Pins.Earlier[n]).ToArray(),path,hash);
     }
     static bool IsOriginal(string n, string path, string hash) { return Original(n,path,hash)!=null; }
     IOException Unsupported(string n, string file, string hash) {
@@ -100,7 +126,7 @@ public sealed class Boost {
         int count=0;
         foreach(var n in Pins.Selected) {
             var hash=Hash(Target(n));
-            if (Boosted(n,Target(n),hash)) {
+            if (Boosted(n,Target(n),hash)!=null) {
                 OriginalBackup(n);
                 count++;
             } else if (!IsOriginal(n,Target(n),hash)) {
@@ -116,7 +142,7 @@ public sealed class Boost {
         var optimized = new List<string>();
         foreach (var n in others) {
             var hash = Hash(Target(n));
-            if (Boosted(n,Target(n),hash)) optimized.Add(n);
+            if (Boosted(n,Target(n),hash)!=null) optimized.Add(n);
             else if (!IsOriginal(n,Target(n),hash)) throw Unsupported(n,Target(n),hash);
         }
         if (optimized.Count > 0 && optimized.Count != others.Length)
@@ -178,22 +204,40 @@ public sealed class Boost {
         } finally { DeleteTemp(temp); }
     }
     void Switch(string n, bool install) {
-        string dest=Target(n), before=Hash(dest), trial=Pins.Trial[n], after;
+        string dest=Target(n), before=Hash(dest), after;
         if (install) {
             if (!IsOriginal(n,dest,before)) throw Unsupported(n,dest,before);
             if (OriginalBackup(n)!=before)
                 throw new IOException("원본 백업이 현재 파일과 일치하지 않습니다. / Backup does not match current file: " + n);
-            after=trial;
+            after=Pins.Trial[n];
         } else {
             if (IsOriginal(n,dest,before)) return;
-            if (!Boosted(n,dest,before)) throw Unsupported(n,dest,before);
+            if (Boosted(n,dest,before)==null) throw Unsupported(n,dest,before);
             after=OriginalBackup(n);
         }
+        Replace(n,install,before,after,false);
+    }
+    bool Outdated(string n) {
+        string known=Boosted(n,Target(n),Hash(Target(n)));
+        return known!=null && known!=Pins.Trial[n];
+    }
+    // Puts the file of this release in the place of the one from an earlier release. The backup holds the original, so it stays.
+    // It may have changed since Outdated saw it, so only the file that is checked here may be replaced.
+    void Update(string n) {
+        string dest=Target(n), before=Hash(dest);
+        if (Boosted(n,dest,before)==null) throw Unsupported(n,dest,before);
+        OriginalBackup(n);
+        Replace(n,true,before,Pins.Trial[n],true);
+    }
+    // embedded: the new file comes from this program, else from the backup.
+    // putBack: a new file that turns out wrong makes room for the old one again. An install undoes all files instead.
+    void Replace(string n, bool embedded, string before, string after, bool putBack) {
+        var dest=Target(n);
         var stage=Temp();
         var previous=Temp();
         bool replacedAndVerified=false;
         try {
-            if (install) {
+            if (embedded) {
                 using (var input=typeof(Boost).Assembly.GetManifestResourceStream(n))
                 using (var output=new FileStream(stage,FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
                     input.CopyTo(output); output.Flush(true);
@@ -208,9 +252,25 @@ public sealed class Boost {
             Expect(dest,after);
             replacedAndVerified=true;
         } finally {
-            DeleteTemp(stage);
-            if (replacedAndVerified) DeleteTemp(previous);
+            if (putBack && !replacedAndVerified) PutBack(n,previous,after);
+            Discard(stage);
+            if (replacedAndVerified) Discard(previous);
         }
+    }
+    // The files are in place by now. A program that still reads the old one, such as a virus scanner, can keep Windows from
+    // deleting it. That is no reason to report a failure, so the old file then stays in the backup folder.
+    static void Discard(string path) {
+        try { DeleteTemp(path); }
+        catch (IOException) {}
+        catch (UnauthorizedAccessException) {}
+    }
+    // Puts the old file back. Only our own new file may be deleted, and any other one stays in the backup folder.
+    void PutBack(string n, string previous, string after) {
+        if (!File.Exists(previous)) return; // Windows had not moved the old file yet.
+        if (!File.Exists(Target(n))) { File.Move(previous,Target(n)); return; }
+        var aside=Saved(n)+"."+Guid.NewGuid().ToString("N")+".previous";
+        File.Replace(previous,Target(n),aside);
+        if (Hash(aside)==after) Discard(aside);
     }
     public void Apply(bool install) {
         Apply(install,false);
@@ -226,7 +286,13 @@ public sealed class Boost {
                 Idle();
                 int old=Inspect();
                 int expected=install ? files.Length : 0;
-                if(old==expected) return;
+                if(old==expected) {
+                    // Every file changes at once or not at all, and a boosted file of either release works with the others.
+                    var outdated=install ? files.Where(Outdated).ToArray() : new string[0];
+                    if(outdated.Length>0) CanInstall();
+                    foreach(var n in outdated) Update(n);
+                    return;
+                }
                 if (install) {
                     if(old!=0) throw new IOException("일부만 적용됨. 원본 복구를 먼저 실행하세요. / Partial installation. Restore originals first.");
                     CanInstall();

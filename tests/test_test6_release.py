@@ -136,7 +136,9 @@ class Release(unittest.TestCase):
             path = f.root / 'example.bin'
             saved = folder / 'saved' / path.name
             saved.write_bytes(b'original')
-            pins = {path.name: (live.sha(saved), hashlib.sha256(b'stock').hexdigest())}
+            stock = hashlib.sha256(b'stock').hexdigest()
+            pins = {path.name: (live.sha(saved), stock)}
+            live.record(f.d / 'switch.json', pins)
             with patch.object(control, 'pins', return_value=pins):
                 path.write_bytes(b'foreign')
                 with self.assertRaisesRegex(ValueError, 'Unknown'):
@@ -151,3 +153,18 @@ class Release(unittest.TestCase):
                 control.restore(f)
                 self.assertEqual(path.read_bytes(), b'original')
                 self.assertEqual((folder / 'official' / path.name).read_bytes(), b'stock')
+            # A trial that was interrupted under an earlier release gets the file of that release back.
+            path.rename(saved)
+            (folder / 'official' / path.name).rename(path)
+            newer = {path.name: (hashlib.sha256(b'newer').hexdigest(), stock)}
+            with patch.object(control, 'pins', return_value=newer), patch.object(control, 'earlier') as known:
+                known.return_value = {}
+                with self.assertRaisesRegex(ValueError, 'Unknown manager files'):
+                    control.restore(f)
+                self.assertEqual((path.read_bytes(), saved.read_bytes()), (b'stock', b'original'))
+                known.return_value = {path.name: {pins[path.name][0]}}
+                control.restore(f)
+                self.assertEqual(path.read_bytes(), b'original')
+
+    def test_the_mo2_of_earlier_releases_is_known(self):
+        self.assertEqual(control.earlier(), {'ModOrganizer.exe': {'73f34ade32e5100b83116f0837b90eb080fcb726f8fafd2ac93757fa1371c1a8'}})
